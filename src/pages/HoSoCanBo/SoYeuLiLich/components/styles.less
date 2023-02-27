@@ -1,0 +1,73 @@
+@import '~antd/es/style/themes/default.less';
+
+.locked-title {
+  max-width: 300px;
+  margin: auto;
+  padding: 8px 16px;
+  color: #e1ba00;
+  font-weight: 500;
+  text-align: center;
+  background: #f7f3d929;
+  border: 2px solid #ffef2d;
+}
+
+.avatar-upload .ant-upload-list {
+  text-align: center;
+}
+
+.ant-upload-list-picture-card-container {
+  width: 100px;
+  height: 150px;
+}
+
+.ant-upload-list-picture-card .ant-upload-list-item {
+  padding: 0;
+}
+
+.ant-upload-list-picture-card .ant-upload-list-item-info:before {
+  left: 0;
+}
+
+.ant-upload-list-picture-card .ant-upload-list-item-thumbnail img {
+  object-fit: cover;
+}
+
+.draft-list {
+  margin-top: 12px;
+
+  .draft-list-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: cubic-bezier(0.075, 0.82, 0.165, 1) 0.3s;
+
+    &:hover {
+      border-color: #007eb933;
+    }
+
+    &.selected {
+      border-color: #007eb9;
+      box-shadow: inset 1px 3px 4px #007eb933, 2px 4px 10px 2px #3333331c;
+    }
+  }
+}
+
+@media (max-width: @screen-xs) {
+  .draft-list {
+    max-height: 200px;
+    overflow: scroll;
+  }
+}
+
+.scroll-custom {
+  .ant-tabs-nav-list {
+    overflow-x: scroll !important;
+  }
+}
+.ant-tabs-nav-operations {
+  display: none !important;
+}
