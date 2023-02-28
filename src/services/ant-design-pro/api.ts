@@ -50,7 +50,7 @@ export async function loginMobile(payload: {
 }
 
 export async function adminlogin(payload: { username?: string; password?: string }) {
-  return axios.post(`${ip3}/auth/login/web`, payload);
+  return axios.post(`${ip3}/auth/login`, { ...payload, platform: 'Web' });
 }
 
 export async function changePassword(payload: { oldPassword: string; newPassword: string }) {

@@ -26,7 +26,7 @@ export const initialStateConfig = {
 
 export interface IInitialState {
   settings?: Partial<LayoutSettings>;
-  currentUser?: Login.Profile & Login.ProfileAdmin;
+  currentUser?: (Login.Profile & Login.ProfileAdmin) | any;
   partner_id?: number;
   fetchUserInfo?: () => Promise<{ data: { data: Login.Profile & Login.ProfileAdmin } } | undefined>;
   authorizedRoles?: any[];

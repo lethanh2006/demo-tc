@@ -1,0 +1,116 @@
+import TableBase from '@/components/Table';
+import type { IColumn } from '@/utils/interfaces';
+import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { Button, Divider, Popconfirm, Popover, Tooltip } from 'antd';
+import { useState } from 'react';
+import { useModel } from 'umi';
+import Form from './components/Form';
+
+const KhoanThu = () => {
+  const [form, setForm] = useState<string>('edit');
+  const { setEdit, setVisibleForm, setRecord, getModel, page, limit, condition, deleteModel } =
+    useModel('khoanthu');
+  const getData = () => {
+    getModel(undefined, 'page', undefined, undefined);
+  };
+
+  const handleEdit = (record: KhoanThu.Record) => {
+    setForm('edit');
+    setRecord(record);
+    setVisibleForm(true);
+    setEdit(true);
+  };
+  const columns: IColumn<KhoanThu.Record>[] = [
+    {
+      title: 'STT',
+      dataIndex: 'index',
+      align: 'center',
+      width: 60,
+    },
+    {
+      title: 'Mã',
+      dataIndex: 'ma',
+      align: 'center',
+      width: 80,
+      search: 'search',
+    },
+    {
+      title: 'Tên khoản thu',
+      dataIndex: 'ten',
+      align: 'center',
+      width: 150,
+      search: 'search',
+    },
+    {
+      title: 'Nguồn thu',
+      dataIndex: 'nguonThu',
+      align: 'center',
+      width: 150,
+      search: 'search',
+    },
+    {
+      title: 'Định kỳ',
+      dataIndex: 'dinhKy',
+      align: 'center',
+      width: 80,
+      search: 'filterString',
+    },
+    {
+      title: 'Thao tác',
+      align: 'center',
+      width: 60,
+      fixed: 'right',
+      render: (record: KhoanThu.Record) => (
+        <Popover
+          placement="left"
+          content={
+            <>
+              <Tooltip title="Thêm mức thu">
+                <Button onClick={() => {}} type="default" shape="circle">
+                  <PlusCircleOutlined />
+                </Button>
+              </Tooltip>
+              <Tooltip title="Chỉnh sửa">
+                <Button onClick={() => handleEdit(record)} type="default" shape="circle">
+                  <EditOutlined />
+                </Button>
+              </Tooltip>
+              <Divider type="vertical" />
+              <Tooltip title="Xóa">
+                <Popconfirm
+                  onConfirm={() => deleteModel(record._id, getData)}
+                  title="Bạn có chắc chắn muốn đợt này?"
+                >
+                  <Button type="primary" shape="circle">
+                    <DeleteOutlined />
+                  </Button>
+                </Popconfirm>
+              </Tooltip>
+            </>
+          }
+        >
+          <Button type="primary" icon={<EditOutlined />} />
+        </Popover>
+      ),
+    },
+  ];
+
+  const formTable = Form;
+  return (
+    <TableBase
+      columns={columns}
+      getData={getData}
+      loading={false}
+      hascreate
+      dependencies={[page, limit, condition]}
+      modelName="khoanthu"
+      title="Khoản thu"
+      Form={formTable}
+      formType="Modal"
+      widthDrawer={form === 'statistic' ? 1200 : 800}
+      scroll={{ x: 500 }}
+    />
+  );
+};
+
+export default KhoanThu;
