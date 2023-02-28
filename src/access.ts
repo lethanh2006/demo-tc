@@ -38,6 +38,12 @@ export default function access(initialState: IInitialState) {
       (token && vaiTro && vaiTro === 'Admin') ||
       initialState?.phanNhom?.nhom_vai_tro?.includes(route?.maChucNang) ||
       false,
+    adminManyAccessFilter: (route: any) =>
+      (token && vaiTro && vaiTro === 'Admin') ||
+      route?.listChucNang?.filter((role: string) =>
+        initialState?.phanNhom?.nhom_vai_tro?.includes(role),
+      )?.length ||
+      false,
     nhanVienAccessFilter: (route: any) =>
       (token && vaiTro && vaiTro === 'nhan_vien') ||
       (token && vaiTro && vaiTro === 'Admin') ||

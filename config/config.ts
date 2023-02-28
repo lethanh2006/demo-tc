@@ -33,13 +33,6 @@ export default defineConfig({
   // umi routes: https://umijs.org/docs/routing
   routes: [
     {
-      path: '/admin/login',
-      layout: false,
-      hideInMenu: true,
-      name: 'login',
-      component: './user/Login/adminlogin',
-    },
-    {
       path: '/user',
       layout: false,
       routes: [
@@ -49,22 +42,9 @@ export default defineConfig({
           name: 'login',
           component: './user/Login',
         },
-
         {
           path: '/user',
           redirect: '/user/login',
-        },
-        {
-          name: 'register-result',
-          icon: 'smile',
-          path: '/user/register-result',
-          component: './user/register-result',
-        },
-        {
-          name: 'register',
-          icon: 'smile',
-          path: '/user/register',
-          component: './user/register',
         },
         {
           component: '404',
