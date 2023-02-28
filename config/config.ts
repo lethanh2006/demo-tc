@@ -30,15 +30,7 @@ export default defineConfig({
   targets: {
     ie: 11,
   },
-  // umi routes: https://umijs.org/docs/routing
   routes: [
-    {
-      path: '/admin/login',
-      layout: false,
-      hideInMenu: true,
-      name: 'login',
-      component: './user/Login/adminlogin',
-    },
     {
       path: '/user',
       layout: false,
@@ -53,18 +45,6 @@ export default defineConfig({
         {
           path: '/user',
           redirect: '/user/login',
-        },
-        {
-          name: 'register-result',
-          icon: 'smile',
-          path: '/user/register-result',
-          component: './user/register-result',
-        },
-        {
-          name: 'register',
-          icon: 'smile',
-          path: '/user/register',
-          component: './user/register',
         },
         {
           component: '404',
@@ -1487,6 +1467,47 @@ export default defineConfig({
           path: './cauhinh',
           access: 'admin',
           component: './CauHinh',
+        },
+      ],
+    },
+
+    // TAI CHINH
+    {
+      name: 'TaiChinh',
+      path: '/taichinh',
+      icon: 'DollarOutlined',
+      // access: 'nhanVien',
+      routes: [
+        {
+          name: 'Thu',
+          path: 'thu',
+          // access: 'admin',
+          routes: [
+            {
+              name: 'NguonThu',
+              path: './nguonthu',
+              // access: 'admin',
+              component: './TaiChinh/Thu/TaiChinhNguonThu',
+            },
+            {
+              name: 'KhoanThu',
+              path: './khoanthu',
+              // access: 'admin',
+              component: './TaiChinh/Thu/KhoanThu',
+            },
+            // {
+            //   name: 'ChucNang',
+            //   path: './phanchucnang',
+            //   access: 'admin',
+            //   component: './PhanQuyen',
+            // },
+            // {
+            //   name: 'PhanNhom',
+            //   path: './phannhom',
+            //   access: 'admin',
+            //   component: './PhanQuyen/UserQLDT',
+            // },
+          ],
         },
       ],
     },
