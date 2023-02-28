@@ -170,7 +170,7 @@ export default {
   'menu.QuanTri.DanhGiaGiangVien.QuanLyBieuMau': 'Biểu mẫu',
   'menu.QuanTri.DanhGiaGiangVien.ThongKeDanhGia': 'Thống kê',
 
-  'menu.TaiChinh': 'Thanh toán',
+  'menu.TaiChinh': 'Tài chính',
   'menu.TaiChinh.Thu': 'Thu',
   'menu.TaiChinh.Thu.NguonThu': 'Nguồn thu',
   'menu.TaiChinh.Thu.KhoanThu': 'Khoản thu',

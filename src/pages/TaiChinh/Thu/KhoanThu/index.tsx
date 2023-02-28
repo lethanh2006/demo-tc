@@ -1,25 +1,25 @@
 import TableBase from '@/components/Table';
+import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import type { IColumn } from '@/utils/interfaces';
-import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, MenuOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { Button, Divider, Popconfirm, Popover, Tooltip } from 'antd';
-import { useState } from 'react';
 import { useModel } from 'umi';
 import Form from './components/Form';
 
-const KhoanThu = () => {
-  const [form, setForm] = useState<string>('edit');
+const KhoanThuPage = () => {
   const { setEdit, setVisibleForm, setRecord, getModel, page, limit, condition, deleteModel } =
     useModel('khoanthu');
+
   const getData = () => {
     getModel(undefined, 'page', undefined, undefined);
   };
 
   const handleEdit = (record: KhoanThu.Record) => {
-    setForm('edit');
     setRecord(record);
     setVisibleForm(true);
     setEdit(true);
   };
+
   const columns: IColumn<KhoanThu.Record>[] = [
     {
       title: 'STT',
@@ -66,10 +66,11 @@ const KhoanThu = () => {
           content={
             <>
               <Tooltip title="Thêm mức thu">
-                <Button onClick={() => {}} type="default" shape="circle">
+                <Button onClick={() => {}} type="primary" shape="circle">
                   <PlusCircleOutlined />
                 </Button>
               </Tooltip>
+              <Divider type="vertical" />
               <Tooltip title="Chỉnh sửa">
                 <Button onClick={() => handleEdit(record)} type="default" shape="circle">
                   <EditOutlined />
@@ -79,9 +80,9 @@ const KhoanThu = () => {
               <Tooltip title="Xóa">
                 <Popconfirm
                   onConfirm={() => deleteModel(record._id, getData)}
-                  title="Bạn có chắc chắn muốn đợt này?"
+                  title="Bạn có chắc chắn muốn khoản thu này?"
                 >
-                  <Button type="primary" shape="circle">
+                  <Button danger shape="circle">
                     <DeleteOutlined />
                   </Button>
                 </Popconfirm>
@@ -89,7 +90,7 @@ const KhoanThu = () => {
             </>
           }
         >
-          <Button type="primary" icon={<EditOutlined />} />
+          <Button type="primary" icon={<MenuOutlined />} />
         </Popover>
       ),
     },
@@ -107,10 +108,10 @@ const KhoanThu = () => {
       title="Khoản thu"
       Form={formTable}
       formType="Modal"
-      widthDrawer={form === 'statistic' ? 1200 : 800}
+      widthDrawer={600}
       scroll={{ x: 500 }}
     />
   );
 };
 
-export default KhoanThu;
+export default KhoanThuPage;

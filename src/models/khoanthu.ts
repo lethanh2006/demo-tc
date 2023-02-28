@@ -1,4 +1,5 @@
 import useInitModel from '@/hooks/useInitModel';
+import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import { getNguonThu } from '@/services/TaiChinh/Thu/TaiChinhNguonThu/taichinhnguonthu';
 import { useState } from 'react';
 
