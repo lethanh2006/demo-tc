@@ -1,5 +1,5 @@
 // axios.js
-import {message, notification} from 'antd';
+import { message, notification } from 'antd';
 import axios from 'axios';
 import { history } from 'umi';
 import data from './data';
@@ -68,7 +68,7 @@ axios.interceptors.response.use(
 
     switch (error?.response?.status) {
       case 400: {
-        if(descriptionError !== 'Đã khai báo đánh giá') {
+        if (descriptionError !== 'Đã khai báo đánh giá') {
           notification.error({
             message: 'Bad request',
             description: descriptionError,
@@ -132,7 +132,7 @@ axios.interceptors.response.use(
         break;
 
       default:
-        message.error('Gửi file lỗi, vui lòng tải lại file lên')
+        message.error('Gửi file lỗi, vui lòng tải lại file lên');
         break;
     }
     // Do something with response error

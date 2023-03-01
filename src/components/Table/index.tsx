@@ -148,7 +148,7 @@ const TableBase = (props: Props) => {
             width: 188,
             marginBottom: 8,
             display: 'block',
-            outlineColor: '#dc3545',
+            outlineColor: '#007EB9',
           }}
         />
         <Button
@@ -219,12 +219,12 @@ const TableBase = (props: Props) => {
     };
   };
 
-  const getFilterS = (dataIndex: any, columnKey: any) => ({
+  const getFilterS = (dataIndex: any, columnKey: any, dataFilter?: any[]) => ({
     // cần đảm bảo trong file data.js đã có dữ liệu
     // trangThaiDon  = [ 'Đang xử lý', 'Đã xử lý']
     // dataIndex : 'trangThaiHienThi'
     // columnKey :'trangThaiDon'
-    filters: (data?.[columnKey || dataIndex] ?? []).map((item: any) => {
+    filters: (dataFilter ?? data?.[columnKey || dataIndex] ?? []).map((item: any) => {
       const type = typeof item;
       return {
         text: type === 'string' ? item : item?.text ?? '', // cai hien thi ở ô lọc
@@ -271,7 +271,7 @@ const TableBase = (props: Props) => {
     if (item.search === 'filterString') {
       return {
         ...item,
-        ...getFilterS(item.dataIndex, item?.columnKey),
+        ...getFilterS(item.dataIndex, item?.columnKey, item?.dataFilter),
       };
     }
     if (item.search === 'search') {

@@ -1,4 +1,5 @@
 import TableBase from '@/components/Table';
+import { EDinhKy } from '@/services/TaiChinh/constant';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import type { IColumn } from '@/utils/interfaces';
 import { DeleteOutlined, EditOutlined, MenuOutlined, PlusCircleOutlined } from '@ant-design/icons';
@@ -54,6 +55,11 @@ const KhoanThuPage = () => {
       align: 'center',
       width: 80,
       search: 'filterString',
+      dataFilter: Object.keys(EDinhKy)?.map((item) => ({
+        key: item,
+        value: EDinhKy[item],
+        text: `Theo ${EDinhKy[item].toLowerCase()}`,
+      })),
     },
     {
       title: 'Thao tác',

@@ -10,7 +10,7 @@ const TrangChu = () => {
   return (
     <>
       <Row gutter={[20, 20]}>
-        {access.sinhVien && <BlockSinhVien />}
+        {/* {access.sinhVien && <BlockSinhVien />}
         {(access.admin || access.quanTri || access.guest) && <BlockAdmin />}
         {access.sinhVienVaNhanVien && (
           <>
@@ -21,7 +21,7 @@ const TrangChu = () => {
               <TinTucDashboard />
             </Col>
           </>
-        )}
+        )} */}
       </Row>
     </>
   );

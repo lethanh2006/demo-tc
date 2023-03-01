@@ -8,4 +8,5 @@ export interface IColumn<T> extends ICol<T> {
   typeFilter?: 'query' | 'condition';
   children?: any[];
   typeDataSearch?: 'number';
+  dataFilter?: string[] | { text: string; value: string }[];
 }

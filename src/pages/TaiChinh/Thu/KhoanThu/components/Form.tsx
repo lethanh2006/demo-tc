@@ -85,7 +85,7 @@ const FormKhoanThu = () => {
               name="nguonThu"
               label="Nguồn thu"
               rules={[...rules.required]}
-              initialValue={record?.nguonThu?._id}
+              initialValue={record?.nguonThu?._id ?? record?.nguonThu}
             >
               <Select
                 placeholder="Chọn nguồn thu"
@@ -101,6 +101,7 @@ const FormKhoanThu = () => {
             <Form.Item initialValue={record?.dinhKy} name="dinhKy" label="Định kỳ">
               <Select
                 placeholder="Định kỳ"
+                allowClear
                 options={Object.keys(EDinhKy)?.map((item) => ({
                   key: item,
                   value: EDinhKy[item],
