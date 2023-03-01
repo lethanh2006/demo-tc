@@ -1,4 +1,4 @@
-import { EDinhKy, EThuocTinhLocKhoanThu, ThuocTinhLocKhoanThu } from '@/services/TaiChinh/constant';
+import { EDinhKy, EMaDoiTuongApDung, EDoiTuongApDung } from '@/services/TaiChinh/constant';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import rules from '@/utils/rules';
 import { Button, Card, Checkbox, Col, Form, Input, Row, Select } from 'antd';
@@ -120,10 +120,10 @@ const FormKhoanThu = () => {
               <Select
                 mode="multiple"
                 placeholder="Đối tượng áp dụng"
-                options={Object.keys(EThuocTinhLocKhoanThu)?.map((item) => ({
+                options={Object.keys(EMaDoiTuongApDung)?.map((item) => ({
                   key: item,
-                  value: EThuocTinhLocKhoanThu[item],
-                  label: ThuocTinhLocKhoanThu[EThuocTinhLocKhoanThu[item]],
+                  value: EMaDoiTuongApDung[item],
+                  label: EDoiTuongApDung[EMaDoiTuongApDung[item]],
                 }))}
               />
             </Form.Item>

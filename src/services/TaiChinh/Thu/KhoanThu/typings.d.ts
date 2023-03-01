@@ -1,4 +1,4 @@
-import type { EThuocTinhLocKhoanThu } from '../../constant';
+import type { EMaDoiTuongApDung } from '../../constant';
 
 declare module KhoanThu {
   export interface Record {
@@ -8,6 +8,6 @@ declare module KhoanThu {
     dinhKy: string;
     thuTheoDot: boolean;
     nguonThu: NguonThu.Record;
-    thuocTinhLoc: EThuocTinhLocKhoanThu[];
+    thuocTinhLoc: EMaDoiTuongApDung[];
   }
 }

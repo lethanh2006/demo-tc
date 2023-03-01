@@ -6,22 +6,28 @@ export enum EDinhKy {
   NAM_HOC = 'Năm học',
 }
 
-export enum EThuocTinhLocKhoanThu {
-  CO_SO_DAO_TAO = 'coSoDaoTao',
-  NAM_HOC = 'namHoc',
-  HOC_KY = 'hocKy',
+export enum EMaDoiTuongApDung {
+  // CO_SO_DAO_TAO = 'coSoDaoTao',
+  // NAM_HOC = 'namHoc',
+  // HOC_KY = 'hocKy',
   HINH_THUC_DAO_TAO = 'hinhThucDaoTao',
   NIEN_KHOA = 'nienKhoa',
-  KHOA = 'khoa',
   NGANH = 'nganh',
+  KHOA = 'khoa',
+  LOP_HANH_CHINH = 'lopHanhChinh',
+  LOP_TIN_CHI = 'lopTinChi',
+  NGUOI_DUNG_CU_THE = 'nguoiDungCuThe',
 }
 
-export const ThuocTinhLocKhoanThu = {
-  [EThuocTinhLocKhoanThu.CO_SO_DAO_TAO]: 'Cơ sở đào tạo',
-  [EThuocTinhLocKhoanThu.NAM_HOC]: 'Năm học',
-  [EThuocTinhLocKhoanThu.HOC_KY]: 'Học kỳ',
-  [EThuocTinhLocKhoanThu.HINH_THUC_DAO_TAO]: 'Hình thức đào tạo',
-  [EThuocTinhLocKhoanThu.NIEN_KHOA]: 'Niên khóa',
-  [EThuocTinhLocKhoanThu.KHOA]: 'Khoa',
-  [EThuocTinhLocKhoanThu.NGANH]: 'Ngành',
+export const EDoiTuongApDung = {
+  // [EMaDoiTuongApDung.CO_SO_DAO_TAO]: 'Cơ sở đào tạo',
+  // [EMaDoiTuongApDung.NAM_HOC]: 'Năm học',
+  // [EMaDoiTuongApDung.HOC_KY]: 'Học kỳ',
+  [EMaDoiTuongApDung.HINH_THUC_DAO_TAO]: 'Hệ đào tạo',
+  [EMaDoiTuongApDung.NIEN_KHOA]: 'Niên khóa',
+  [EMaDoiTuongApDung.NGANH]: 'Ngành',
+  [EMaDoiTuongApDung.KHOA]: 'Khoa',
+  [EMaDoiTuongApDung.LOP_HANH_CHINH]: 'Lớp hành chính',
+  [EMaDoiTuongApDung.LOP_TIN_CHI]: 'Lớp tín chỉ',
+  [EMaDoiTuongApDung.NGUOI_DUNG_CU_THE]: 'Người dùng cụ thể',
 };
