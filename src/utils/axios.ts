@@ -1,8 +1,36 @@
 // axios.js
+import { adminLogout } from '@/services/ant-design-pro/api';
 import { message, notification } from 'antd';
 import axios from 'axios';
 import { history } from 'umi';
 import data from './data';
+import { ip3 } from './ip';
+
+function routeLogin(errorCode: string) {
+  notification.warning({
+    message: 'Vui lòng đăng nhập lại',
+    description: data.error[errorCode],
+  });
+  adminLogout();
+  localStorage.clear();
+  history.replace({
+    pathname: '/user/login',
+  });
+}
+
+// for multiple request
+let isRefreshing = false;
+let failedQueue: any[] = [];
+const processQueue = (error: any, token: any = null) => {
+  failedQueue.forEach((prom) => {
+    if (error) {
+      prom.reject(error);
+    } else {
+      prom.resolve(token);
+    }
+  });
+  failedQueue = [];
+};
 
 // Add a request interceptor
 axios.interceptors.request.use(
@@ -15,7 +43,6 @@ axios.interceptors.request.use(
       if (token) {
         // eslint-disable-next-line no-param-reassign
         config.headers.Authorization = `Bearer ${token}`;
-        // config.headers.Authorization = `Bearer ${token}`;
       }
     }
     return config;
@@ -66,6 +93,7 @@ axios.interceptors.response.use(
         break;
     }
 
+    const originalRequest = error.config;
     switch (error?.response?.status) {
       case 400: {
         if (descriptionError !== 'Đã khai báo đánh giá') {
@@ -78,18 +106,54 @@ axios.interceptors.response.use(
       }
 
       case 401:
-        notification.error({
-          message: 'Vui lòng đăng nhập lại',
-          description: descriptionError,
+        if (originalRequest._retry) break;
+        const refreshToken = localStorage.getItem('refreshToken');
+        if (!refreshToken || error?.request?.responseURL?.includes('refresh')) {
+          return routeLogin(error?.response?.data?.errorCode);
+        }
+        // Nếu đang có 1 cái refresh thì thêm request này vào queue;
+        if (isRefreshing) {
+          return new Promise((resolve, reject) => {
+            failedQueue.push({ resolve, reject });
+          })
+            .then((token) => {
+              // gán lại token mới cho request này rồi gửi lại nó
+              originalRequest.headers.Authorization = 'Bearer ' + token;
+              return axios(originalRequest);
+            })
+            .catch((err) => {
+              return Promise.reject(err);
+            });
+        }
+
+        originalRequest._retry = true;
+        isRefreshing = true; // Request đầu tiên bị lỗi => call refresh token => isRefreshing
+
+        return new Promise((resolve, reject) => {
+          axios
+            .post(`${ip3}/auth/refresh`, { refreshToken })
+            .then((response) => {
+              // Lưu token mới vào localStorage
+              localStorage.setItem('token', response?.data?.data?.accessToken);
+              localStorage.setItem('refreshToken', response?.data?.data?.refreshToken);
+              // Set lại token cho axios
+              axios.defaults.headers.common.Authorization = `Bearer ${response?.data?.data?.accessToken}`;
+              originalRequest.headers.Authorization = `Bearer ${response?.data?.data?.accessToken}`;
+              processQueue(null, response?.data?.data?.accessToken); // Chạy lại các request ở trong queue với token mới
+              resolve(axios(originalRequest)); // Gửi lại request đầu tiên
+            })
+            .catch((err) => {
+              processQueue(err, null);
+              reject(err);
+              routeLogin(error?.response?.data?.errorCode);
+            })
+            .then(() => {
+              isRefreshing = false;
+            });
         });
-        localStorage.removeItem('vaiTro');
-        localStorage.removeItem('token');
-        history.replace({
-          pathname: '/user/login',
-        });
-        break;
 
       case 403:
+      case 405:
         notification.error({
           message: 'Thao tác không được phép',
           description: error?.response?.data?.detail?.message || error.message,
@@ -99,14 +163,7 @@ axios.interceptors.response.use(
       case 404:
         notification.error({
           message:
-            'Lỗi không tìm thấy dữ liệu, bạn hãy thử f5 refresh lại trình duyệt để cập nhật phiên bản mới nhất.',
-          description: descriptionError,
-        });
-        break;
-
-      case 405:
-        notification.error({
-          message: 'Truy vấn không được phép',
+            'Lỗi không tìm thấy dữ liệu, bạn hãy thử f5 refresh lại trình duyệt để cập nhật phiên bản mới nhất',
           description: descriptionError,
         });
         break;
@@ -119,11 +176,6 @@ axios.interceptors.response.use(
         break;
 
       case 500:
-        notification.error({
-          message: 'Server gặp lỗi',
-          description: error?.response?.data?.detail?.message || error.message,
-        });
-        break;
       case 502:
         notification.error({
           message: 'Server gặp lỗi',
@@ -132,7 +184,7 @@ axios.interceptors.response.use(
         break;
 
       default:
-        message.error('Gửi file lỗi, vui lòng tải lại file lên');
+        message.error('Có lỗi xảy ra. Vui lòng thử lại');
         break;
     }
     // Do something with response error

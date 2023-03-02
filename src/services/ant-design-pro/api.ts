@@ -66,11 +66,19 @@ export async function forgotPassword(payload: { email: string }) {
 }
 
 export async function adminLogout() {
-  return axios.post(`${ip3}/auth/logout`);
+  const refreshToken = localStorage.getItem('refreshToken');
+  if (refreshToken) {
+    return axios.post(`${ip3}/auth/logout`, { refreshToken });
+  }
+  return Promise.reject('NA');
 }
 
 export async function userLogout() {
-  return axios.post(`${ip3}/odoo-auth/logout`);
+  const refreshToken = localStorage.getItem('refreshToken');
+  if (refreshToken) {
+    return axios.post(`${ip3}/auth/logout`, { refreshToken });
+  }
+  return Promise.reject('NA');
 }
 
 export async function loginWithKeyCloak(payload: { accessToken: string; oneSignalId: string }) {

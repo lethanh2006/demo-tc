@@ -40,19 +40,27 @@ const Login: React.FC = () => {
   const [oneSignalId, setOneSignalId] = useState<string | null | undefined>();
   const recaptchaRef = useRef(null);
   const intl = useIntl();
+
   const getUserIdOnesignal = async () => {
     const id = await OneSignal.getUserId();
     setOneSignalId(id);
   };
+
   useEffect(() => {
     getUserIdOnesignal();
   }, []);
-  const handleRole = async (role: { accessToken: string; user?: Login.Profile }) => {
+
+  const handleRole = async (role: {
+    accessToken: string;
+    refreshToken: string;
+    user?: Login.Profile;
+  }) => {
     const defaultloginSuccessMessage = intl.formatMessage({
       id: 'pages.login.success',
       defaultMessage: 'success',
     });
     localStorage.setItem('token', role?.accessToken);
+    localStorage.setItem('refreshToken', role?.refreshToken);
     localStorage.setItem('vaiTro', role?.user?.vai_tro ?? 'guest');
     const info = await getInfo();
     let phanNhom;
@@ -102,6 +110,7 @@ const Login: React.FC = () => {
             defaultMessage: 'success',
           });
           localStorage.setItem('token', msg?.data?.data?.accessToken);
+          localStorage.setItem('refreshToken', msg?.data?.data?.refreshToken);
           localStorage.setItem('vaiTro', 'Admin');
           // localStorage.setItem('vaiTro', msg?.data?.data.user.systemRole);
           const info = await getInfoAdmin();

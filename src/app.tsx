@@ -56,17 +56,6 @@ export async function getInitialState(): Promise<IInitialState> {
       const token = localStorage.getItem('token');
       let currentUser;
 
-      // const fakeAdmin = {
-      //   _id: '63fd607909c805c600c67419',
-      //   username: 'admin',
-      //   email: 'administrator@aisoft.com.vn',
-      //   fullname: 'Administrator',
-      //   gender: 'Male',
-      //   dob: '1970-01-01',
-      //   systemRole: 'Admin',
-      // };
-      // return fakeAdmin;
-
       if (auth && token) {
         if (auth === 'Admin') currentUser = (await getInfoAdmin())?.data?.data;
         else currentUser = (await getInfo())?.data?.data;
