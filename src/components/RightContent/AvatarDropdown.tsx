@@ -116,7 +116,7 @@ const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu }) => {
             alt="avatar"
           />
           <span className={`${styles.name} anticon`}>
-            {currentUser?.name || currentUser?.profile?.lastname || ''}
+            {currentUser?.fullname || currentUser?.profile?.lastname || ''}
           </span>
         </span>
       </HeaderDropdown>

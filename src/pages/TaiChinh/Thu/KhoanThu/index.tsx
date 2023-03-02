@@ -44,7 +44,7 @@ const KhoanThuPage = () => {
     },
     {
       title: 'Nguồn thu',
-      dataIndex: 'nguonThu',
+      dataIndex: ['nguonThu', 'name'],
       align: 'center',
       width: 150,
       search: 'search',

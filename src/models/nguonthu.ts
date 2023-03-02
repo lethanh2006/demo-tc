@@ -17,7 +17,7 @@ export default () => {
     if (!idNguonThu) return;
     setLoading(true);
     await kichHoatNguonThu(idNguonThu);
-    message.success('Xử lý thành công');
+    message.success('Kích hoạt thành công');
     getData();
   };
 
@@ -25,7 +25,7 @@ export default () => {
     if (!idNguonThu) return;
     setLoading(true);
     await tatKichHoatNguonThu(idNguonThu);
-    message.success('Xử lý thành công');
+    message.success('Đã hủy kích hoạt');
     getData();
   };
 

@@ -96,31 +96,20 @@ const Login: React.FC = () => {
         }
         setSubmitting(true);
         const msg = await adminlogin({ ...values, username: values?.login ?? '' });
-        console.log('🚀 ~ file: index.tsx:99 ~ handleSubmit ~ msg:', msg);
         if (msg.status === 200 && msg?.data?.data?.accessToken) {
           const defaultloginSuccessMessage = intl.formatMessage({
             id: 'pages.login.success',
             defaultMessage: 'success',
           });
-          const fakeAdmin = {
-            _id: '63fd607909c805c600c67419',
-            username: 'admin',
-            email: 'administrator@aisoft.com.vn',
-            fullname: 'Administrator',
-            gender: 'Male',
-            dob: '1970-01-01',
-            systemRole: 'Admin',
-          };
           localStorage.setItem('token', msg?.data?.data?.accessToken);
-          localStorage.setItem('vaiTro', fakeAdmin.systemRole);
-          // const info = await getInfoAdmin();
+          localStorage.setItem('vaiTro', msg?.data?.data.user.systemRole);
+          const info = await getInfoAdmin();
           setInitialState({
             ...initialState,
-            currentUser: { ...fakeAdmin },
+            currentUser: info?.data?.data,
           });
           message.success(defaultloginSuccessMessage);
-          // history.push(data?.path?.[msg?.data?.data?.user?.systemRole] ?? '/');
-          history.push(data?.path?.[fakeAdmin.systemRole] ?? '/');
+          history.push(data?.path?.[msg?.data?.data?.user?.systemRole] ?? '/');
           localStorage.removeItem('failed');
           return;
         }
