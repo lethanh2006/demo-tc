@@ -6,7 +6,7 @@ import { Button, Divider, Popconfirm, Switch, Tooltip } from 'antd';
 import { useModel } from 'umi';
 import FormItem from './components/Form';
 
-const MucThuPage = () => {
+const MucThuPage = (props: { khoanThu?: string }) => {
   const {
     setEdit,
     setVisibleForm,
@@ -19,8 +19,10 @@ const MucThuPage = () => {
     kichHoatMucThuModel,
     tatKichHoatMucThuModel,
   } = useModel('mucthu');
+  const { record: recordKhoanThu } = useModel('khoanthu');
+  const { khoanThu } = props;
 
-  const getData = () => getModel(undefined, 'page', undefined, undefined);
+  const getData = () => getModel({ khoanThu });
 
   const handleKichHoat = (record: MucThu.Record) => kichHoatMucThuModel(record?._id, getData);
 
@@ -127,13 +129,14 @@ const MucThuPage = () => {
       getData={getData}
       loading={false}
       hascreate
-      dependencies={[page, limit, condition]}
+      dependencies={[page, limit, condition, khoanThu]}
       modelName="mucthu"
-      title="Mức thu"
+      title={`Mức thu ${khoanThu && recordKhoanThu ? 'cho khoản thu ' + recordKhoanThu.ten : ''}`}
       Form={FormItem}
       formType="Modal"
       widthDrawer={800}
       scroll={{ x: 700 }}
+      formProps={{ khoanThu }}
     />
   );
 };

@@ -7,8 +7,9 @@ import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
-const FormItem = () => {
+const FormItem = (props: any) => {
   const [form] = Form.useForm();
+  const { khoanThu: khoanThuCoDinh } = props;
   const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('mucthu');
   // const { getNguonThuKichHoatModel, danhSach: danhSachNguonThu } = useModel('nguonthu');
   const {
@@ -35,6 +36,7 @@ const FormItem = () => {
     setDonViTienTe(record?.donViTienTe ?? 'VNĐ');
     // if (record?.nguonThu?._id) onChangeNguonThu(record.nguonThu._id);
     if (record?.khoanThu?._id) getKhoanThuById(record.khoanThu._id);
+    else if (khoanThuCoDinh) getKhoanThuById(khoanThuCoDinh);
     else setRecordKhoanThu(undefined);
   }, [record?._id]);
 
@@ -143,7 +145,7 @@ const FormItem = () => {
               name="khoanThu"
               label="Khoản thu"
               rules={[...rules.required]}
-              initialValue={record?.khoanThu?._id}
+              initialValue={khoanThuCoDinh ?? record?.khoanThu?._id}
             >
               <Select
                 options={danhSachKhoanThu?.map((item) => ({
@@ -153,6 +155,7 @@ const FormItem = () => {
                 }))}
                 onChange={onChangeKhoanThu}
                 placeholder="Chọn khoản thu"
+                disabled={!!khoanThuCoDinh}
               />
             </Form.Item>
           </Col>

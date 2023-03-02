@@ -39,6 +39,7 @@ type Props = {
   hideCard?: boolean;
   emptyText?: string;
   scroll?: { x?: number; y?: number };
+  formProps?: any;
 };
 
 const TableBase = (props: Props) => {
@@ -434,7 +435,7 @@ const TableBase = (props: Props) => {
               bodyStyle={{ padding: 0 }}
               visible={visibleForm}
             >
-              <Form />
+              <Form {...props.formProps} />
               <CloseOutlined
                 onClick={() => {
                   setVisibleForm(false);
@@ -454,7 +455,7 @@ const TableBase = (props: Props) => {
               bodyStyle={{ padding: 0 }}
               visible={visibleForm}
             >
-              <Form />
+              <Form {...props.formProps} />
             </Modal>
           )}
         </>
