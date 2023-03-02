@@ -14,16 +14,8 @@ const FormKhoanThu = () => {
   const { danhSach: danhSachNguonThu, getModel: getModelNguonThu } = useModel('nguonthu');
   const [formSubmiting, setFormSubmiting] = useState(false);
 
-  const getData = () => {
-    getModel(undefined, 'page', undefined, undefined);
-  };
-
-  const getListNguonThu = () => {
-    getModelNguonThu(undefined, 'page', undefined, undefined);
-  };
-
   useEffect(() => {
-    getListNguonThu();
+    getModelNguonThu();
   }, []);
 
   const onFinish = async (values: KhoanThu.Record) => {
@@ -34,20 +26,17 @@ const FormKhoanThu = () => {
       ...record,
       ...values,
       thuTheoDot,
-      // chua sua api, sau sua thi bo di 2 trường dưới ko cần
-      donViKhoanThu: '',
-      kichHoat: false,
     };
 
     if (edit) {
-      putModel(record?._id ?? '', payload, getData);
-    } else postModel(payload, getData);
+      putModel(record?._id ?? '', payload, getModel);
+    } else postModel(payload, getModel);
   };
 
   return (
     <Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
-      <Form labelCol={{ span: 24 }} onFinish={onFinish} form={form} layout="vertical">
-        <Row gutter={[16, 0]}>
+      <Form onFinish={onFinish} form={form} layout="vertical">
+        <Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
           <Col xs={24}>
             <Form.Item
               name="ten"
@@ -70,12 +59,7 @@ const FormKhoanThu = () => {
           </Col>
           <Col xs={12}>
             <Form.Item name="thuTheoDot" label=" " initialValue={record?.thuTheoDot}>
-              <Checkbox
-                onChange={(e) => {
-                  setThuTheoDot(e.target.checked);
-                }}
-                checked={thuTheoDot}
-              >
+              <Checkbox onChange={(e) => setThuTheoDot(e.target.checked)} checked={thuTheoDot}>
                 Thu theo đợt
               </Checkbox>
             </Form.Item>
@@ -137,7 +121,7 @@ const FormKhoanThu = () => {
             htmlType="submit"
             type="primary"
           >
-            {!edit ? 'Thêm mới' : 'Lưu'}
+            {!edit ? 'Thêm khoản thu' : 'Lưu lại'}
           </Button>
           <Button onClick={() => setVisibleForm(false)}>Đóng</Button>
         </Form.Item>

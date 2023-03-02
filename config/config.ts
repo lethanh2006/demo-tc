@@ -1500,6 +1500,12 @@ export default defineConfig({
               // access: 'admin',
               component: './TaiChinh/Thu/MucThu',
             },
+              {
+              name: 'DotThu',
+              path: './dot-thu',
+              // access: 'admin',
+              component: './TaiChinh/Thu/DotThu',
+            },
           ],
         },
       ],

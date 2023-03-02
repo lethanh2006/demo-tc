@@ -232,7 +232,7 @@ const FormItem = () => {
             htmlType="submit"
             type="primary"
           >
-            {!edit ? 'Thêm mới' : 'Lưu'}
+            {!edit ? 'Thêm mức thu' : 'Lưu lại'}
           </Button>
           <Button onClick={() => setVisibleForm(false)}>Đóng</Button>
         </Form.Item>

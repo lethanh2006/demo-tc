@@ -8,10 +8,6 @@ const FormNguonThu = () => {
   const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('nguonthu');
   const [formSubmiting, setFormSubmiting] = useState(false);
 
-  const getData = () => {
-    getModel(undefined, 'page', undefined, undefined);
-  };
-
   const onFinish = async (values: NguonThu.Record) => {
     if (formSubmiting) return;
     setFormSubmiting(true);
@@ -19,19 +15,18 @@ const FormNguonThu = () => {
     const payload = {
       ...record,
       ...values,
-      description: '',
       kichHoat: false,
     };
 
     if (edit) {
-      putModel(record?._id ?? '', payload, getData);
-    } else postModel(payload, getData);
+      putModel(record?._id ?? '', payload, getModel);
+    } else postModel(payload, getModel);
   };
 
   return (
     <Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
-      <Form labelCol={{ span: 24 }} onFinish={onFinish} form={form} layout="vertical">
-        <Row gutter={[16, 0]}>
+      <Form onFinish={onFinish} form={form} layout="vertical">
+        <Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
           <Col xs={24}>
             <Form.Item
               name="name"
@@ -61,7 +56,7 @@ const FormNguonThu = () => {
             htmlType="submit"
             type="primary"
           >
-            {!edit ? 'Thêm mới' : 'Lưu'}
+            {!edit ? 'Thêm nguồn thu' : 'Lưu lại'}
           </Button>
           <Button onClick={() => setVisibleForm(false)}>Đóng</Button>
         </Form.Item>
