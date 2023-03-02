@@ -1,0 +1,19 @@
+import type { EMaDoiTuongApDung } from '../../constant';
+import type { KhoanThu } from '../KhoanThu/typings';
+
+declare module MucThu {
+  export interface Record {
+    _id: string;
+    donViTienTe: string; //'string';
+    donGia: number; // 0;
+    ten: string; //'string';
+    ma: string; //'string';
+    nguonThu: NguonThu.Record;
+    khoanThu: KhoanThu.Record; // {};
+    kichHoat: boolean; // true;
+    loc: {
+      [EMaDoiTuongApDung]: any;
+    };
+    metadata: any; // {};
+  }
+}

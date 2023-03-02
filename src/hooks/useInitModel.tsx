@@ -47,7 +47,7 @@ const useInitModel = (
     };
     payload[fieldNameCondtion] = { ...condition, ...paramCondition };
     payload.sort = { ...sort, ...sortParam };
-    const response = await getService({ ...payload, ...queryParam }, path);
+    const response = await getService({ ...payload, ...queryParam }, path ?? 'page');
     if (page > 1 && response?.data?.data?.result?.length === 0) setPage(page - 1);
     else {
       if (setDanhSach) setDanhSach(response?.data?.data?.result ?? []);
@@ -56,9 +56,9 @@ const useInitModel = (
     }
   };
 
-  const getAllModel = async (isSetRecord?: boolean, sortParam?: any) => {
+  const getAllModel = async (isSetRecord?: boolean, sortParam?: any, conditionParam?: any) => {
     setLoading(true);
-    const response = await getAllService();
+    const response = await getAllService({ condition: conditionParam });
     const data: any[] = response?.data?.data ?? [];
     if (sortParam) data.sort(sortParam);
     setDanhSach(data);

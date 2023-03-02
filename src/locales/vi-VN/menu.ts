@@ -174,6 +174,7 @@ export default {
   'menu.TaiChinh.Thu': 'Thu',
   'menu.TaiChinh.Thu.NguonThu': 'Nguồn thu',
   'menu.TaiChinh.Thu.KhoanThu': 'Khoản thu',
+  'menu.TaiChinh.Thu.MucThu': 'Mức thu',
 
   'menu.QuanTri.QuanTriTienIchKhac': 'Tiện ích khác',
   'menu.QuanTri.QuanTriTienIchKhac.QuanTriPhanHoi': 'Quản lý phản hồi',

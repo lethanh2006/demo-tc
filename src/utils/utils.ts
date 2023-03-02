@@ -593,3 +593,17 @@ export function calculateTitleAndListVaiTro(record?: RequestThanhVien.Record) {
 
   return { title, listVaiTro };
 }
+
+/**
+ * Number to currency format
+ * @param number value
+ */
+export const inputFormat = (value?: number): string =>
+  `${value}`.replace(/(?=(\d{3})+(?!\d))\B/g, ',');
+
+/**
+ * Input value to number
+ * @param string value
+ */
+export const inputParse = (value?: string): number =>
+  +(value?.replace(/\₫\s?|(,*)[^\d]/g, '') ?? 0);

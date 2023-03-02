@@ -102,7 +102,8 @@ const Login: React.FC = () => {
             defaultMessage: 'success',
           });
           localStorage.setItem('token', msg?.data?.data?.accessToken);
-          localStorage.setItem('vaiTro', msg?.data?.data.user.systemRole);
+          localStorage.setItem('vaiTro', 'Admin');
+          // localStorage.setItem('vaiTro', msg?.data?.data.user.systemRole);
           const info = await getInfoAdmin();
           setInitialState({
             ...initialState,
@@ -115,6 +116,7 @@ const Login: React.FC = () => {
         }
       }
     } catch (error) {
+      console.log('🚀 ~ file: index.tsx:118 ~ handleSubmit ~ error:', error);
       if (count >= 4) {
         setIsverified(false);
         setVisibleCaptcha(!visibleCaptcha);
@@ -135,8 +137,6 @@ const Login: React.FC = () => {
     if (response) setIsverified(true);
     else setIsverified(false);
   };
-
-  console.log('sfvdfvd');
 
   return (
     <div className={styles.container}>

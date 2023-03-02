@@ -205,97 +205,97 @@ export default defineConfig({
 
     /////////////////////////////////////////
     // MENU GIANG VIEN - CAN BO
-    {
-      name: 'LopTinChi',
-      icon: 'SolutionOutlined',
-      path: '/loptinchi',
-      access: 'accessFilter',
-      maChucNang: 'LOP_TIN_CHI',
-      routes: [
-        {
-          name: 'DanhSachLop',
-          path: 'danhsachlop',
-          routes: [
-            {
-              path: './',
-              component: './LopTinChi',
-              hideInMenu: true,
-              exact: true,
-            },
-            {
-              path: './:id',
-              component: './LopTinChi/$id',
-              hideInMenu: true,
-              exact: true,
-            },
-          ],
-        },
-        {
-          name: 'ThongKeGioGiang',
-          path: 'thongkegiogiang',
-          component: './ThongKeGioGiang',
-        },
-      ],
-    },
-    {
-      name: 'LopHanhChinh',
-      icon: 'TeamOutlined',
-      path: '/lophanhchinh',
-      access: 'accessFilter',
-      maChucNang: 'LOP_HANH_CHINH',
-      routes: [
-        {
-          path: './',
-          component: './LopHanhChinh/GiangVien',
-          hideInMenu: true,
-          exact: true,
-        },
-        {
-          path: './:id',
-          component: './LopHanhChinh/GiangVien/$id',
-          hideInMenu: true,
-          exact: true,
-        },
-      ],
-    },
+    // {
+    //   name: 'LopTinChi',
+    //   icon: 'SolutionOutlined',
+    //   path: '/loptinchi',
+    //   access: 'accessFilter',
+    //   maChucNang: 'LOP_TIN_CHI',
+    //   routes: [
+    //     {
+    //       name: 'DanhSachLop',
+    //       path: 'danhsachlop',
+    //       routes: [
+    //         {
+    //           path: './',
+    //           component: './LopTinChi',
+    //           hideInMenu: true,
+    //           exact: true,
+    //         },
+    //         {
+    //           path: './:id',
+    //           component: './LopTinChi/$id',
+    //           hideInMenu: true,
+    //           exact: true,
+    //         },
+    //       ],
+    //     },
+    //     {
+    //       name: 'ThongKeGioGiang',
+    //       path: 'thongkegiogiang',
+    //       component: './ThongKeGioGiang',
+    //     },
+    //   ],
+    // },
+    // {
+    //   name: 'LopHanhChinh',
+    //   icon: 'TeamOutlined',
+    //   path: '/lophanhchinh',
+    //   access: 'accessFilter',
+    //   maChucNang: 'LOP_HANH_CHINH',
+    //   routes: [
+    //     {
+    //       path: './',
+    //       component: './LopHanhChinh/GiangVien',
+    //       hideInMenu: true,
+    //       exact: true,
+    //     },
+    //     {
+    //       path: './:id',
+    //       component: './LopHanhChinh/GiangVien/$id',
+    //       hideInMenu: true,
+    //       exact: true,
+    //     },
+    //   ],
+    // },
 
     // TUONG TAC
-    {
-      name: 'TuongTac',
-      icon: 'bell',
-      path: './tuongtac',
-      // access: 'adminVaQuanTri',
-      routes: [
-        {
-          name: 'ThongBao',
-          path: 'thongbao',
-          component: './ThongBao/index.tsx',
-          access: 'routeFilter',
-          maChucNang: 'thong-bao:read',
-        },
-        // {
-        //   name: 'Zalo',
-        //   path: 'zalo',
-        //   // component: './ThongBao/index.tsx',
-        //   access: 'adminAccessFilter',
-        //   maChucNang: 'zalo:send',
-        // },
-        // {
-        //   name: 'Email',
-        //   path: 'email',
-        //   // component: './ThongBao/index.tsx',
-        //   access: 'adminAccessFilter',
-        //   maChucNang: 'email:send',
-        // },
-        // {
-        //   name: 'OneSignal',
-        //   path: 'onesignal',
-        //   // component: './ThongBao/index.tsx',
-        //   access: 'adminAccessFilter',
-        //   maChucNang: 'onesignal:send',
-        // },
-      ],
-    },
+    // {
+    //   name: 'TuongTac',
+    //   icon: 'bell',
+    //   path: './tuongtac',
+    //   // access: 'adminVaQuanTri',
+    //   routes: [
+    //     {
+    //       name: 'ThongBao',
+    //       path: 'thongbao',
+    //       component: './ThongBao/index.tsx',
+    //       access: 'routeFilter',
+    //       maChucNang: 'thong-bao:read',
+    //     },
+    //     // {
+    //     //   name: 'Zalo',
+    //     //   path: 'zalo',
+    //     //   // component: './ThongBao/index.tsx',
+    //     //   access: 'adminAccessFilter',
+    //     //   maChucNang: 'zalo:send',
+    //     // },
+    //     // {
+    //     //   name: 'Email',
+    //     //   path: 'email',
+    //     //   // component: './ThongBao/index.tsx',
+    //     //   access: 'adminAccessFilter',
+    //     //   maChucNang: 'email:send',
+    //     // },
+    //     // {
+    //     //   name: 'OneSignal',
+    //     //   path: 'onesignal',
+    //     //   // component: './ThongBao/index.tsx',
+    //     //   access: 'adminAccessFilter',
+    //     //   maChucNang: 'onesignal:send',
+    //     // },
+    //   ],
+    // },
 
     // VAN PHONG SO
     // {
@@ -1278,202 +1278,202 @@ export default defineConfig({
 
     //////////////////////////////////////
     // QUAN TRI
-    {
-      name: 'QuanTri',
-      path: '/quantri',
-      icon: 'ControlOutlined',
-      // access: 'nhanVien',
-      routes: [
-        {
-          name: 'DanhGiaGiangVien',
-          path: 'danhgiagiangvien',
-          routes: [
-            {
-              name: 'QuanLyBieuMau',
-              path: './quanlybieumau',
-              component: './DanhGiaGiangVien/QuanLyBieuMau',
-            },
-            {
-              name: 'QuanLyDotDanhGia',
-              path: './quanlydotdanhgia',
-              component: './DanhGiaGiangVien/QuanLyDotDanhGia',
-            },
-            {
-              name: 'ThongKeDanhGia',
-              path: './thongkedanhgia',
-              component: './DanhGiaGiangVien/ThongKe',
-            },
-          ],
-          access: 'quanTri',
-        },
-        {
-          name: 'BieuMau',
-          path: 'bieumauv2',
-          routes: [
-            {
-              name: 'QuanLyBieuMau',
-              path: './quanlybieumau',
-              component: './BieuMauV2/QuanLyBieuMau',
-              access: 'adminVaQuanTri',
-            },
-            {
-              name: 'QuanLyDot',
-              path: './quanlydot',
-              component: './BieuMauV2/QuanLyDot',
-              access: 'adminVaQuanTri',
-            },
-          ],
-        },
-        {
-          name: 'TinTuc',
-          path: 'quantritintuc',
-          access: 'adminAccessFilter',
-          maChucNang: 'tin-tuc:create',
-          routes: [
-            {
-              name: 'ChuDeChung',
-              path: './chude',
-              component: './DanhMuc/ChuDe',
-            },
-            {
-              name: 'TinTuc',
-              path: './tintuc',
-              component: './DanhMuc/TinTuc',
-            },
-          ],
-        },
-        // {
-        //   name: 'BieuMau',
-        //   path: 'bieumau',
-        //   access: 'adminVaQuanTri',
-        //   routes: [
-        //     // {
-        //     //   name: 'KhaoSat',
-        //     //   path: './khaosat',
-        //     //   component: './BieuMau/KhaoSat',
-        //     //   access: 'adminVaQuanTri',
-        //     // },
-        //     {
-        //       name: 'TracNghiem',
-        //       path: './tracnghiem',
-        //       component: './BieuMau/TracNghiem',
-        //       access: 'adminVaQuanTri',
-        //     },
-        //     {
-        //       name: 'KhaiBaoSucKhoe',
-        //       path: './khaibaosuckhoe',
-        //       component: './BieuMau/KhaiBaoSucKhoe',
-        //       access: 'adminVaQuanTri',
-        //     },
-        //   ],
-        // },
-        {
-          name: 'LopHanhChinhAdmin',
-          path: './lophanhchinhadmin',
-          component: './LopHanhChinh/Admin',
-          access: 'adminAccessFilter',
-          maChucNang: 'lop-hanh-chinh:read',
-        },
-        // {
-        //   name: 'CoCauToChuc',
-        //   icon: 'ApartmentOutlined',
-        //   path: './cocautochuc',
-        //   component: './CoCauToChuc',
-        //   access: 'routeFilter',
-        //   maChucNang: 'co-cau-to-chuc:read',
-        // },
-        // {
-        //   name: 'QuanLyTaiKhoan',
-        //   icon: 'UserOutlined',
-        //   path: './quanlytaikhoan',
-        //   component: './QuanLyTaiKhoan',
-        //   access: 'routeFilter',
-        //   maChucNang: 'tai-khoan:read',
-        // },
-        // {
-        //   name: 'QuanLyTaiKhoan',
-        //   icon: 'UserOutlined',
-        //   path: '/quanlytaikhoan',
-        //   component: './QuanLyTaiKhoan',
-        //   access: 'admin',
-        // },
+    // {
+    //   name: 'QuanTri',
+    //   path: '/quantri',
+    //   icon: 'ControlOutlined',
+    //   // access: 'nhanVien',
+    //   routes: [
+    //     {
+    //       name: 'DanhGiaGiangVien',
+    //       path: 'danhgiagiangvien',
+    //       routes: [
+    //         {
+    //           name: 'QuanLyBieuMau',
+    //           path: './quanlybieumau',
+    //           component: './DanhGiaGiangVien/QuanLyBieuMau',
+    //         },
+    //         {
+    //           name: 'QuanLyDotDanhGia',
+    //           path: './quanlydotdanhgia',
+    //           component: './DanhGiaGiangVien/QuanLyDotDanhGia',
+    //         },
+    //         {
+    //           name: 'ThongKeDanhGia',
+    //           path: './thongkedanhgia',
+    //           component: './DanhGiaGiangVien/ThongKe',
+    //         },
+    //       ],
+    //       access: 'quanTri',
+    //     },
+    //     {
+    //       name: 'BieuMau',
+    //       path: 'bieumauv2',
+    //       routes: [
+    //         {
+    //           name: 'QuanLyBieuMau',
+    //           path: './quanlybieumau',
+    //           component: './BieuMauV2/QuanLyBieuMau',
+    //           access: 'adminVaQuanTri',
+    //         },
+    //         {
+    //           name: 'QuanLyDot',
+    //           path: './quanlydot',
+    //           component: './BieuMauV2/QuanLyDot',
+    //           access: 'adminVaQuanTri',
+    //         },
+    //       ],
+    //     },
+    //     {
+    //       name: 'TinTuc',
+    //       path: 'quantritintuc',
+    //       access: 'adminAccessFilter',
+    //       maChucNang: 'tin-tuc:create',
+    //       routes: [
+    //         {
+    //           name: 'ChuDeChung',
+    //           path: './chude',
+    //           component: './DanhMuc/ChuDe',
+    //         },
+    //         {
+    //           name: 'TinTuc',
+    //           path: './tintuc',
+    //           component: './DanhMuc/TinTuc',
+    //         },
+    //       ],
+    //     },
+    //     // {
+    //     //   name: 'BieuMau',
+    //     //   path: 'bieumau',
+    //     //   access: 'adminVaQuanTri',
+    //     //   routes: [
+    //     //     // {
+    //     //     //   name: 'KhaoSat',
+    //     //     //   path: './khaosat',
+    //     //     //   component: './BieuMau/KhaoSat',
+    //     //     //   access: 'adminVaQuanTri',
+    //     //     // },
+    //     //     {
+    //     //       name: 'TracNghiem',
+    //     //       path: './tracnghiem',
+    //     //       component: './BieuMau/TracNghiem',
+    //     //       access: 'adminVaQuanTri',
+    //     //     },
+    //     //     {
+    //     //       name: 'KhaiBaoSucKhoe',
+    //     //       path: './khaibaosuckhoe',
+    //     //       component: './BieuMau/KhaiBaoSucKhoe',
+    //     //       access: 'adminVaQuanTri',
+    //     //     },
+    //     //   ],
+    //     // },
+    //     {
+    //       name: 'LopHanhChinhAdmin',
+    //       path: './lophanhchinhadmin',
+    //       component: './LopHanhChinh/Admin',
+    //       access: 'adminAccessFilter',
+    //       maChucNang: 'lop-hanh-chinh:read',
+    //     },
+    //     // {
+    //     //   name: 'CoCauToChuc',
+    //     //   icon: 'ApartmentOutlined',
+    //     //   path: './cocautochuc',
+    //     //   component: './CoCauToChuc',
+    //     //   access: 'routeFilter',
+    //     //   maChucNang: 'co-cau-to-chuc:read',
+    //     // },
+    //     // {
+    //     //   name: 'QuanLyTaiKhoan',
+    //     //   icon: 'UserOutlined',
+    //     //   path: './quanlytaikhoan',
+    //     //   component: './QuanLyTaiKhoan',
+    //     //   access: 'routeFilter',
+    //     //   maChucNang: 'tai-khoan:read',
+    //     // },
+    //     // {
+    //     //   name: 'QuanLyTaiKhoan',
+    //     //   icon: 'UserOutlined',
+    //     //   path: '/quanlytaikhoan',
+    //     //   component: './QuanLyTaiKhoan',
+    //     //   access: 'admin',
+    //     // },
 
-        {
-          name: 'PhanQuyen',
-          path: 'phanquyen',
-          access: 'admin',
-          routes: [
-            {
-              name: 'NhomVaiTro',
-              path: './nhomvaitro',
-              access: 'admin',
-              component: './PhanQuyen/NhomVaiTro',
-            },
-            {
-              name: 'ChucNang',
-              path: './phanchucnang',
-              access: 'admin',
-              component: './PhanQuyen',
-            },
-            {
-              name: 'PhanNhom',
-              path: './phannhom',
-              access: 'admin',
-              component: './PhanQuyen/UserQLDT',
-            },
-          ],
-        },
-        {
-          name: 'QuanTriTienIchKhac',
-          path: 'tienichkhac',
-          routes: [
-            {
-              name: 'QuanTriPhanHoi',
-              path: './quanlyphanhoihoidap',
-              maChucNang: 'phan-hoi:read',
-              access: 'adminAccessFilter',
-              routes: [
-                {
-                  name: 'TatCaPhanHoi',
-                  path: './all',
-                  component: './PhanHoi/Admin.tsx',
-                },
-                {
-                  name: 'PhanHoiDonVi',
-                  path: './guidentoi',
-                  component: './PhanHoi/GuiDenToi.tsx',
-                },
-              ],
-            },
-            {
-              name: 'VanBanHuongDan',
-              path: 'quanlyvanbanhuongdan',
-              component: './VanBanHuongDan/Admin.tsx',
-              access: 'adminAccessFilter',
-              maChucNang: 'thu-muc-van-ban:read',
-            },
-            {
-              name: 'KhaiBaoSucKhoe',
-              path: 'quanlykhaibaosuckhoe',
-              component: './KhaiBaoSucKhoe/Admin.tsx',
-              access: 'adminAccessFilter',
-              maChucNang: 'khai-bao-suc-khoe:read',
-            },
-          ],
-        },
-        {
-          name: 'CauHinh',
-          path: './cauhinh',
-          access: 'admin',
-          component: './CauHinh',
-        },
-      ],
-    },
+    //     {
+    //       name: 'PhanQuyen',
+    //       path: 'phanquyen',
+    //       access: 'admin',
+    //       routes: [
+    //         {
+    //           name: 'NhomVaiTro',
+    //           path: './nhomvaitro',
+    //           access: 'admin',
+    //           component: './PhanQuyen/NhomVaiTro',
+    //         },
+    //         {
+    //           name: 'ChucNang',
+    //           path: './phanchucnang',
+    //           access: 'admin',
+    //           component: './PhanQuyen',
+    //         },
+    //         {
+    //           name: 'PhanNhom',
+    //           path: './phannhom',
+    //           access: 'admin',
+    //           component: './PhanQuyen/UserQLDT',
+    //         },
+    //       ],
+    //     },
+    //     {
+    //       name: 'QuanTriTienIchKhac',
+    //       path: 'tienichkhac',
+    //       routes: [
+    //         {
+    //           name: 'QuanTriPhanHoi',
+    //           path: './quanlyphanhoihoidap',
+    //           maChucNang: 'phan-hoi:read',
+    //           access: 'adminAccessFilter',
+    //           routes: [
+    //             {
+    //               name: 'TatCaPhanHoi',
+    //               path: './all',
+    //               component: './PhanHoi/Admin.tsx',
+    //             },
+    //             {
+    //               name: 'PhanHoiDonVi',
+    //               path: './guidentoi',
+    //               component: './PhanHoi/GuiDenToi.tsx',
+    //             },
+    //           ],
+    //         },
+    //         {
+    //           name: 'VanBanHuongDan',
+    //           path: 'quanlyvanbanhuongdan',
+    //           component: './VanBanHuongDan/Admin.tsx',
+    //           access: 'adminAccessFilter',
+    //           maChucNang: 'thu-muc-van-ban:read',
+    //         },
+    //         {
+    //           name: 'KhaiBaoSucKhoe',
+    //           path: 'quanlykhaibaosuckhoe',
+    //           component: './KhaiBaoSucKhoe/Admin.tsx',
+    //           access: 'adminAccessFilter',
+    //           maChucNang: 'khai-bao-suc-khoe:read',
+    //         },
+    //       ],
+    //     },
+    //     {
+    //       name: 'CauHinh',
+    //       path: './cauhinh',
+    //       access: 'admin',
+    //       component: './CauHinh',
+    //     },
+    //   ],
+    // },
 
     // TAI CHINH
     {
       name: 'TaiChinh',
-      path: '/taichinh',
+      path: '/tai-chinh',
       icon: 'DollarOutlined',
       // access: 'nhanVien',
       routes: [
@@ -1484,28 +1484,22 @@ export default defineConfig({
           routes: [
             {
               name: 'NguonThu',
-              path: './nguonthu',
+              path: './nguon-thu',
               // access: 'admin',
               component: './TaiChinh/Thu/TaiChinhNguonThu',
             },
             {
               name: 'KhoanThu',
-              path: './khoanthu',
+              path: './khoan-thu',
               // access: 'admin',
               component: './TaiChinh/Thu/KhoanThu',
             },
-            // {
-            //   name: 'ChucNang',
-            //   path: './phanchucnang',
-            //   access: 'admin',
-            //   component: './PhanQuyen',
-            // },
-            // {
-            //   name: 'PhanNhom',
-            //   path: './phannhom',
-            //   access: 'admin',
-            //   component: './PhanQuyen/UserQLDT',
-            // },
+            {
+              name: 'MucThu',
+              path: './muc-thu',
+              // access: 'admin',
+              component: './TaiChinh/Thu/MucThu',
+            },
           ],
         },
       ],

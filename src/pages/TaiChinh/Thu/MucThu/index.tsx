@@ -1,0 +1,141 @@
+import TableBase from '@/components/Table';
+import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
+import type { IColumn } from '@/utils/interfaces';
+import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { Button, Divider, Popconfirm, Switch, Tooltip } from 'antd';
+import { useModel } from 'umi';
+import FormItem from './components/Form';
+
+const MucThuPage = () => {
+  const {
+    setEdit,
+    setVisibleForm,
+    setRecord,
+    getModel,
+    page,
+    limit,
+    condition,
+    deleteModel,
+    kichHoatMucThuModel,
+    tatKichHoatMucThuModel,
+  } = useModel('mucthu');
+
+  const getData = () => getModel(undefined, 'page', undefined, undefined);
+
+  const handleKichHoat = (record: MucThu.Record) => kichHoatMucThuModel(record?._id, getData);
+
+  const handleTatKichHoat = (record: MucThu.Record) => tatKichHoatMucThuModel(record?._id, getData);
+
+  const handleEdit = (record: MucThu.Record) => {
+    setRecord(record);
+    setVisibleForm(true);
+    setEdit(true);
+  };
+
+  const columns: IColumn<MucThu.Record>[] = [
+    {
+      title: 'STT',
+      dataIndex: 'index',
+      align: 'center',
+      width: 60,
+    },
+    {
+      title: 'Mã',
+      dataIndex: 'ma',
+      align: 'center',
+      width: 80,
+      search: 'search',
+    },
+    {
+      title: 'Tên mức thu',
+      dataIndex: 'name',
+      align: 'center',
+      width: 150,
+      search: 'search',
+    },
+    {
+      title: 'Mức thu',
+      dataIndex: 'donGia',
+      align: 'center',
+      width: 80,
+    },
+    {
+      title: 'Khoản thu',
+      dataIndex: ['khoanThu', 'ten'],
+      align: 'center',
+      width: 120,
+    },
+    {
+      title: 'Trạng thái',
+      dataIndex: 'kichHoat',
+      align: 'center',
+      width: 60,
+      render: (val, record) => (
+        <Switch
+          checkedChildren="Mở"
+          unCheckedChildren="Đóng"
+          checked={record?.kichHoat}
+          onChange={
+            !record?.kichHoat
+              ? () => {
+                  handleKichHoat(record);
+                }
+              : () => {
+                  handleTatKichHoat(record);
+                }
+          }
+        />
+      ),
+    },
+    {
+      title: 'Thao tác',
+      align: 'center',
+      width: 60,
+      fixed: 'right',
+      render: (val, record) => (
+        <>
+          <Tooltip title="Chỉnh sửa">
+            <Button
+              onClick={() => handleEdit(record)}
+              type="primary"
+              shape="circle"
+              disabled={record?.kichHoat}
+            >
+              <EditOutlined />
+            </Button>
+          </Tooltip>
+          <Divider type="vertical" />
+          <Tooltip title="Xóa">
+            <Popconfirm
+              disabled={record?.kichHoat}
+              onConfirm={() => deleteModel(record._id, getData)}
+              title="Bạn có chắc chắn muốn nguồn thu này?"
+            >
+              <Button danger shape="circle" disabled={record?.kichHoat}>
+                <DeleteOutlined />
+              </Button>
+            </Popconfirm>
+          </Tooltip>
+        </>
+      ),
+    },
+  ];
+
+  return (
+    <TableBase
+      columns={columns}
+      getData={getData}
+      loading={false}
+      hascreate
+      dependencies={[page, limit, condition]}
+      modelName="mucthu"
+      title="Mức thu"
+      Form={FormItem}
+      formType="Modal"
+      widthDrawer={800}
+      scroll={{ x: 700 }}
+    />
+  );
+};
+
+export default MucThuPage;
