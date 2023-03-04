@@ -1,9 +1,10 @@
+import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
 import { Button, Card, Col, DatePicker, Form, Input, Row, Select } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
-const FormNguonThu = () => {
+const FormDotThu = () => {
   const [form] = Form.useForm();
   const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('dotthu');
   const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
@@ -22,7 +23,7 @@ const FormNguonThu = () => {
     if (record?.khoanThu?._id) onChangeKhoanThu(record.khoanThu._id);
   }, [record?._id]);
 
-  const onFinish = async (values: NguonThu.Record) => {
+  const onFinish = async (values: DotThu.Record & { thoiGian: any[] }) => {
     if (formSubmiting) return;
     setFormSubmiting(true);
 
@@ -31,6 +32,8 @@ const FormNguonThu = () => {
       ...values,
       description: '',
       kichHoat: false,
+      thoiGianBatDau: values.thoiGian[0],
+      thoiGianKetThuc: values.thoiGian[1],
     };
 
     if (edit) {
@@ -117,4 +120,4 @@ const FormNguonThu = () => {
   );
 };
 
-export default FormNguonThu;
+export default FormDotThu;
