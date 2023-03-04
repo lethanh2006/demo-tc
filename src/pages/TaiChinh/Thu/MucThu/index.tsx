@@ -1,6 +1,7 @@
 import TableBase from '@/components/Table';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import type { IColumn } from '@/utils/interfaces';
+import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Divider, Popconfirm, Switch, Tooltip } from 'antd';
 import { useModel } from 'umi';
@@ -50,7 +51,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
     },
     {
       title: 'Tên mức thu',
-      dataIndex: 'name',
+      dataIndex: 'ten',
       align: 'center',
       width: 150,
       search: 'search',
@@ -60,12 +61,13 @@ const MucThuPage = (props: { khoanThu?: string }) => {
       dataIndex: 'donGia',
       align: 'center',
       width: 80,
+      render: (val, rec) => inputFormat(val) + ' ' + rec.donViTienTe,
     },
     {
       title: 'Khoản thu',
       dataIndex: ['khoanThu', 'ten'],
       align: 'center',
-      width: 120,
+      width: 100,
     },
     {
       title: 'Trạng thái',
@@ -92,7 +94,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
     {
       title: 'Thao tác',
       align: 'center',
-      width: 60,
+      width: 80,
       fixed: 'right',
       render: (val, record) => (
         <>

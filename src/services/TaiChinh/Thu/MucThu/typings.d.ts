@@ -8,7 +8,7 @@ declare module MucThu {
     donGia: number; // 0;
     ten: string; //'string';
     ma: string; //'string';
-    nguonThu: NguonThu.Record;
+    // nguonThu: NguonThu.Record;
     khoanThu: KhoanThu.Record; // {};
     kichHoat: boolean; // true;
     loc: {

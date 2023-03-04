@@ -1,5 +1,5 @@
 import { ip3 } from '@/utils/ip';
-import axios from 'axios';
+import axios from '@/utils/axios';
 
 export async function getNguonThu(payload: { page: number; limit: number }) {
   return axios.get(`${ip3}/nguon-thu/page?page=${payload.page}&limit=${payload.limit}`);

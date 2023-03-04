@@ -11,32 +11,60 @@ const FormItem = (props: any) => {
   const [form] = Form.useForm();
   const { khoanThu: khoanThuCoDinh } = props;
   const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('mucthu');
-  // const { getNguonThuKichHoatModel, danhSach: danhSachNguonThu } = useModel('nguonthu');
   const {
     getAllModel: getModelKhoanThu,
     danhSach: danhSachKhoanThu,
     record: recordKhoanThu,
     setRecord: setRecordKhoanThu,
-    getByIdModel: getKhoanThuById,
   } = useModel('khoanthu');
+  const {
+    getAllNamHocModel,
+    getAllLopTinChiModel,
+    getAllLopHanhChinhModel,
+    getAllNganhModel,
+    getAllChuyenNganhModel,
+    getAllHinhThucDaoTaoModel,
+    getAllNienKhoaModel,
+  } = useModel('odoo');
+  const [danhSachNamHoc, setDanhSachNamHoc] = useState<OdooObject.INamHoc[]>([]);
+  const [danhSachHeDaoTao, setDanhSachHeDaoTao] = useState<OdooObject.IHinhThucDaoTao[]>([]);
+  const [danhSachNienKhoa, setDanhSachNienKhoa] = useState<OdooObject.IKhoaSinhVien[]>([]);
+  const [danhSachNganh, setDanhSachNganh] = useState<OdooObject.INganh[]>([]);
+  const [danhSachChuyenNganh, setDanhSachChuyenNganh] = useState<OdooObject.IChuyenNganh[]>([]);
+  const [danhSachLopHanhChinh, setDanhSachLopHanhChinh] = useState<OdooObject.ILopHanhChinh[]>([]);
+  const [danhSachLopTinChi, setDanhSachLopTinChi] = useState<OdooObject.ILopTinChi[]>([]);
   const [formSubmiting, setFormSubmiting] = useState(false);
   const [donViTienTe, setDonViTienTe] = useState<string>();
 
-  // const onChangeNguonThu = (nguonThu: string) => getModelKhoanThu(false, undefined, { nguonThu });
+  const onChangeKhoanThu = (value: string) => {
+    const kt = danhSachKhoanThu?.find((item) => item._id === value);
+    setRecordKhoanThu(kt);
+    if (kt?.dinhKy === EDinhKy.NAM_HOC && !danhSachNamHoc.length)
+      getAllNamHocModel(['id', 'ten_nam_hoc']).then(setDanhSachNamHoc);
 
-  const onChangeKhoanThu = (value: string) =>
-    setRecordKhoanThu(danhSachKhoanThu?.find((item) => item._id === value));
+    const loc = kt?.thuocTinhLoc;
+    if (loc?.includes(EMaDoiTuongApDung.LOP_TIN_CHI) && !danhSachLopTinChi.length)
+      getAllLopTinChiModel(['id', 'ma_lop']).then(setDanhSachLopTinChi);
+    if (loc?.includes(EMaDoiTuongApDung.LOP_HANH_CHINH) && !danhSachLopHanhChinh.length)
+      getAllLopHanhChinhModel(['id', 'ten_lop_hanh_chinh']).then(setDanhSachLopHanhChinh);
+    if (loc?.includes(EMaDoiTuongApDung.NGANH) && !danhSachNganh.length)
+      getAllNganhModel(['id', 'name']).then(setDanhSachNganh);
+    if (loc?.includes(EMaDoiTuongApDung.KHOA) && !danhSachChuyenNganh.length)
+      getAllChuyenNganhModel(['id', 'name']).then(setDanhSachChuyenNganh);
+    if (loc?.includes(EMaDoiTuongApDung.NIEN_KHOA) && !danhSachNienKhoa.length)
+      getAllNienKhoaModel(['id', 'ten_hien_thi']).then(setDanhSachNienKhoa);
+    if (loc?.includes(EMaDoiTuongApDung.HINH_THUC_DAO_TAO) && !danhSachHeDaoTao.length)
+      getAllHinhThucDaoTaoModel(['id', 'ten_hinh_thuc_dao_tao']).then(setDanhSachHeDaoTao);
+  };
 
   useEffect(() => {
-    // getNguonThuKichHoatModel();
     getModelKhoanThu();
   }, []);
 
   useEffect(() => {
     setDonViTienTe(record?.donViTienTe ?? 'VNĐ');
-    // if (record?.nguonThu?._id) onChangeNguonThu(record.nguonThu._id);
-    if (record?.khoanThu?._id) getKhoanThuById(record.khoanThu._id);
-    else if (khoanThuCoDinh) getKhoanThuById(khoanThuCoDinh);
+    if (record?.khoanThu?._id || khoanThuCoDinh)
+      onChangeKhoanThu(khoanThuCoDinh ?? record?.khoanThu._id);
     else setRecordKhoanThu(undefined);
   }, [record?._id]);
 
@@ -69,15 +97,101 @@ const FormItem = (props: any) => {
     return (
       <Col md={12} key={maDoiTuongApDung}>
         <Form.Item
-          name={`loc.${maDoiTuongApDung}`}
+          name={['loc', maDoiTuongApDung]}
           label={EDoiTuongApDung[maDoiTuongApDung]}
-          // rules={[...rules.required]}
+          rules={[...rules.required]}
+          initialValue={record?.loc?.[maDoiTuongApDung]}
         >
-          <Select placeholder={`Chọn ${EDoiTuongApDung[maDoiTuongApDung].toLowerCase()}`} />
+          <Select
+            placeholder={`Chọn ${EDoiTuongApDung[maDoiTuongApDung].toLowerCase()}`}
+            showSearch
+            optionFilterProp="label"
+            options={
+              maDoiTuongApDung === EMaDoiTuongApDung.LOP_TIN_CHI
+                ? danhSachLopTinChi.map((item) => ({
+                    key: item.id,
+                    value: item.id.toString(),
+                    label: item.ma_lop,
+                  }))
+                : maDoiTuongApDung === EMaDoiTuongApDung.LOP_HANH_CHINH
+                ? danhSachLopHanhChinh.map((item) => ({
+                    key: item.id,
+                    value: item.id.toString(),
+                    label: item.ten_lop_hanh_chinh,
+                  }))
+                : maDoiTuongApDung === EMaDoiTuongApDung.NGANH
+                ? danhSachNganh.map((item) => ({
+                    key: item.id,
+                    value: item.id.toString(),
+                    label: item.name?.[1],
+                  }))
+                : maDoiTuongApDung === EMaDoiTuongApDung.KHOA
+                ? danhSachChuyenNganh.map((item) => ({
+                    key: item.id,
+                    value: item.id.toString(),
+                    label: item.name,
+                  }))
+                : maDoiTuongApDung === EMaDoiTuongApDung.HINH_THUC_DAO_TAO
+                ? danhSachHeDaoTao.map((item) => ({
+                    key: item.id,
+                    value: item.id.toString(),
+                    label: item.ten_hinh_thuc_dao_tao,
+                  }))
+                : maDoiTuongApDung === EMaDoiTuongApDung.NIEN_KHOA
+                ? danhSachNienKhoa.map((item) => ({
+                    key: item.id,
+                    value: item.id.toString(),
+                    label: item.ten_hien_thi,
+                  }))
+                : undefined
+            }
+          />
         </Form.Item>
       </Col>
     );
   };
+
+  const selectDinhKy = (dinhKy: EDinhKy) => (
+    <Form.Item
+      name={['metadata', dinhKy]}
+      initialValue={record?.metadata?.[dinhKy]}
+      label={dinhKy}
+      rules={[...rules.required]}
+    >
+      <Select
+        options={
+          dinhKy === EDinhKy.NAM
+            ? _.range(2023, 2033).map((item) => ({
+                key: item,
+                value: item,
+                label: item,
+              }))
+            : dinhKy === EDinhKy.QUY
+            ? _.range(1, 5).map((item) => ({
+                key: item,
+                value: item,
+                label: item,
+              }))
+            : dinhKy === EDinhKy.THANG
+            ? _.range(1, 13).map((item) => ({
+                key: item,
+                value: item,
+                label: item,
+              }))
+            : dinhKy === EDinhKy.NAM_HOC
+            ? danhSachNamHoc.map((item) => ({
+                key: item.id,
+                value: item.id,
+                label: item.ten_nam_hoc,
+              }))
+            : undefined
+        }
+        placeholder={`Chọn ${dinhKy?.toLowerCase()}`}
+        showSearch
+        optionFilterProp="label"
+      />
+    </Form.Item>
+  );
 
   return (
     <Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
@@ -121,24 +235,6 @@ const FormItem = (props: any) => {
               />
             </Form.Item>
           </Col>
-          {/* <Col md={12}>
-            <Form.Item
-              name="nguonThu"
-              label="Nguồn thu"
-              rules={[...rules.required]}
-              initialValue={record?.nguonThu?._id}
-            >
-              <Select
-                options={danhSachNguonThu?.map((item) => ({
-                  key: item._id,
-                  value: item._id,
-                  label: item.ma + ' - ' + item.name,
-                }))}
-                onChange={onChangeNguonThu}
-                placeholder="Chọn nguồn thu"
-              />
-            </Form.Item>
-          </Col> */}
 
           <Col md={12}>
             <Form.Item
@@ -166,54 +262,7 @@ const FormItem = (props: any) => {
             <Col span={24}>
               <b>Định kỳ</b>
             </Col>
-            <Col md={12}>
-              {recordKhoanThu?.dinhKy === EDinhKy.NAM ? (
-                <Form.Item
-                  name="metadata"
-                  label={recordKhoanThu.dinhKy}
-                  rules={[...rules.required]}
-                >
-                  <Select
-                    options={_.range(2023, 2033).map((item) => ({
-                      key: item,
-                      value: item,
-                      label: item,
-                    }))}
-                    placeholder={`Chọn ${recordKhoanThu.dinhKy?.toLowerCase()}`}
-                  />
-                </Form.Item>
-              ) : recordKhoanThu?.dinhKy === EDinhKy.QUY ? (
-                <Form.Item
-                  name="metadata"
-                  label={recordKhoanThu.dinhKy}
-                  rules={[...rules.required]}
-                >
-                  <Select
-                    options={_.range(1, 5).map((item) => ({
-                      key: item,
-                      value: item,
-                      label: item,
-                    }))}
-                    placeholder={`Chọn ${recordKhoanThu.dinhKy?.toLowerCase()}`}
-                  />
-                </Form.Item>
-              ) : recordKhoanThu?.dinhKy === EDinhKy.THANG ? (
-                <Form.Item
-                  name="metadata"
-                  label={recordKhoanThu.dinhKy}
-                  rules={[...rules.required]}
-                >
-                  <Select
-                    options={_.range(1, 13).map((item) => ({
-                      key: item,
-                      value: item,
-                      label: item,
-                    }))}
-                    placeholder={`Chọn ${recordKhoanThu.dinhKy?.toLowerCase()}`}
-                  />
-                </Form.Item>
-              ) : null}
-            </Col>
+            <Col md={12}>{selectDinhKy(recordKhoanThu.dinhKy)}</Col>
           </Row>
         ) : null}
 
