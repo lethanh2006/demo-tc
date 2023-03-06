@@ -1,8 +1,22 @@
 declare module OdooObject {
+  export interface ICoSoDaoTao {
+    id: number; // 'NUMBER';
+    ten_co_so_dao_tao: string; // 'CHAR';
+    ky_hieu_co_so_dao_tao: string; // 'CHAR';
+    dia_chi: string; // 'CHAR';
+    so_dien_thoai: string; // 'CHAR';
+  }
+
   export interface INamHoc {
     id: number;
     ten_nam_hoc: string; // "2021-2022"
     nam_hoc: number; // 2021
+  }
+
+  export interface IHocKy {
+    id: number; //'NUMBER';
+    ma_ky_nam_hoc: string; //'CHAR';
+    so_thu_tu_ky: string; //'CHAR';
   }
 
   export interface ILopTinChi {
@@ -19,6 +33,14 @@ declare module OdooObject {
     id: number;
     so_thu_tu_khoa: number;
     ten_hien_thi: string;
+  }
+
+  export interface IKhoa {
+    id: number; // 'NUMBER';
+    ten_don_vi: string; // 'CHAR';
+    ma_don_vi: string; // 'CHAR';
+    don_vi_cap_tren_id?: [number, string]; // 'MANY2ONE';
+    cap_don_vi: string; // 'SELECTION';
   }
 
   export interface INganh {

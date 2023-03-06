@@ -22,7 +22,8 @@ const FormItem = (props: any) => {
     getAllLopTinChiModel,
     getAllLopHanhChinhModel,
     getAllNganhModel,
-    getAllChuyenNganhModel,
+    getAllKhoaModel,
+    getAllHocKyModel,
     getAllHinhThucDaoTaoModel,
     getAllNienKhoaModel,
   } = useModel('odoo');
@@ -30,7 +31,8 @@ const FormItem = (props: any) => {
   const [danhSachHeDaoTao, setDanhSachHeDaoTao] = useState<OdooObject.IHinhThucDaoTao[]>([]);
   const [danhSachNienKhoa, setDanhSachNienKhoa] = useState<OdooObject.IKhoaSinhVien[]>([]);
   const [danhSachNganh, setDanhSachNganh] = useState<OdooObject.INganh[]>([]);
-  const [danhSachChuyenNganh, setDanhSachChuyenNganh] = useState<OdooObject.IChuyenNganh[]>([]);
+  const [danhSachKhoa, setDanhSachKhoa] = useState<OdooObject.IKhoa[]>([]);
+  const [danhSachHocKy, setDanhSachHocKy] = useState<OdooObject.IHocKy[]>([]);
   const [danhSachLopHanhChinh, setDanhSachLopHanhChinh] = useState<OdooObject.ILopHanhChinh[]>([]);
   const [danhSachLopTinChi, setDanhSachLopTinChi] = useState<OdooObject.ILopTinChi[]>([]);
   const [formSubmiting, setFormSubmiting] = useState(false);
@@ -41,6 +43,8 @@ const FormItem = (props: any) => {
     setRecordKhoanThu(kt);
     if (kt?.dinhKy === EDinhKy.NAM_HOC && !danhSachNamHoc.length)
       getAllNamHocModel(['id', 'ten_nam_hoc']).then(setDanhSachNamHoc);
+    else if (kt?.dinhKy === EDinhKy.KY_HOC && !danhSachHocKy.length)
+      getAllHocKyModel(['id', 'ma_ky_nam_hoc']).then(setDanhSachHocKy);
 
     const loc = kt?.thuocTinhLoc;
     if (loc?.includes(EMaDoiTuongApDung.LOP_TIN_CHI) && !danhSachLopTinChi.length)
@@ -49,8 +53,8 @@ const FormItem = (props: any) => {
       getAllLopHanhChinhModel(['id', 'ten_lop_hanh_chinh']).then(setDanhSachLopHanhChinh);
     if (loc?.includes(EMaDoiTuongApDung.NGANH) && !danhSachNganh.length)
       getAllNganhModel(['id', 'name']).then(setDanhSachNganh);
-    if (loc?.includes(EMaDoiTuongApDung.KHOA) && !danhSachChuyenNganh.length)
-      getAllChuyenNganhModel(['id', 'name']).then(setDanhSachChuyenNganh);
+    if (loc?.includes(EMaDoiTuongApDung.KHOA) && !danhSachKhoa.length)
+      getAllKhoaModel(['id', 'ten_don_vi', 'ma_don_vi']).then(setDanhSachKhoa);
     if (loc?.includes(EMaDoiTuongApDung.NIEN_KHOA) && !danhSachNienKhoa.length)
       getAllNienKhoaModel(['id', 'ten_hien_thi']).then(setDanhSachNienKhoa);
     if (loc?.includes(EMaDoiTuongApDung.HINH_THUC_DAO_TAO) && !danhSachHeDaoTao.length)
@@ -126,10 +130,10 @@ const FormItem = (props: any) => {
                     label: item.name?.[1],
                   }))
                 : maDoiTuongApDung === EMaDoiTuongApDung.KHOA
-                ? danhSachChuyenNganh.map((item) => ({
+                ? danhSachKhoa.map((item) => ({
                     key: item.id,
                     value: item.id.toString(),
-                    label: item.name,
+                    label: item.ma_don_vi + ' - ' + item.ten_don_vi,
                   }))
                 : maDoiTuongApDung === EMaDoiTuongApDung.HINH_THUC_DAO_TAO
                 ? danhSachHeDaoTao.map((item) => ({
@@ -184,7 +188,11 @@ const FormItem = (props: any) => {
                 value: item.id,
                 label: item.ten_nam_hoc,
               }))
-            : undefined
+            : danhSachHocKy.map((item) => ({
+                key: item.id,
+                value: item.id,
+                label: item.ma_ky_nam_hoc,
+              }))
         }
         placeholder={`Chọn ${dinhKy?.toLowerCase()}`}
         showSearch
