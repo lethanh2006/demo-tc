@@ -7,9 +7,6 @@ export enum EDinhKy {
 }
 
 export enum EMaDoiTuongApDung {
-  // CO_SO_DAO_TAO = 'coSoDaoTao',
-  // NAM_HOC = 'namHoc',
-  // HOC_KY = 'hocKy',
   HINH_THUC_DAO_TAO = 'hinhThucDaoTao',
   NIEN_KHOA = 'nienKhoa',
   NGANH = 'nganh',
@@ -20,9 +17,6 @@ export enum EMaDoiTuongApDung {
 }
 
 export const EDoiTuongApDung = {
-  // [EMaDoiTuongApDung.CO_SO_DAO_TAO]: 'Cơ sở đào tạo',
-  // [EMaDoiTuongApDung.NAM_HOC]: 'Năm học',
-  // [EMaDoiTuongApDung.HOC_KY]: 'Học kỳ',
   [EMaDoiTuongApDung.HINH_THUC_DAO_TAO]: 'Hệ đào tạo',
   [EMaDoiTuongApDung.NIEN_KHOA]: 'Niên khóa',
   [EMaDoiTuongApDung.NGANH]: 'Ngành',
@@ -31,3 +25,30 @@ export const EDoiTuongApDung = {
   [EMaDoiTuongApDung.LOP_TIN_CHI]: 'Lớp tín chỉ',
   [EMaDoiTuongApDung.NGUOI_DUNG_CU_THE]: 'Người dùng cụ thể',
 };
+
+export enum EMaDoiTuongApDungCanBo {
+  DON_VI_KHOA = 'donViKhoa',
+  VAI_TRO = 'vaiTro',
+  HOC_HAM = 'hocHam',
+  HOC_VI = 'hocVi',
+  NGUOI_DUNG_CU_THE = 'nguoiDungCuThe',
+}
+
+export const EDoiTuongApDungCanBo = {
+  [EMaDoiTuongApDungCanBo.DON_VI_KHOA]: 'Đơn vị / Khoa',
+  [EMaDoiTuongApDungCanBo.VAI_TRO]: 'Vai trò',
+  [EMaDoiTuongApDungCanBo.HOC_HAM]: 'Học hàm',
+  [EMaDoiTuongApDungCanBo.HOC_VI]: 'Học vị',
+  [EMaDoiTuongApDungCanBo.NGUOI_DUNG_CU_THE]: 'Người dùng cụ thể',
+};
+
+export enum EPhamViKhoanChi {
+  SINH_VIEN = 'Sinh viên',
+  CAN_BO = 'Cán bộ, giảng viên',
+}
+
+export enum ETrangThaiThanhToan {
+  CHUA_THANH_TOAN = 'Chưa thanh toán',
+  CHUA_THANH_TOAN_DU = 'Chưa thanh toán đủ',
+  DA_THANH_TOAN_DU = 'Đã thanh toán đủ',
+}

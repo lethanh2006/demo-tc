@@ -1500,12 +1500,55 @@ export default defineConfig({
               // access: 'admin',
               component: './TaiChinh/Thu/MucThu',
             },
-              {
+            {
               name: 'DotThu',
               path: './dot-thu',
               // access: 'admin',
               component: './TaiChinh/Thu/DotThu',
             },
+            {
+              name: 'ChiTietThu',
+              path: './chi-tiet-thu',
+              // access: 'admin',
+              component: './TaiChinh/Thu/ChiTietThu',
+            },
+          ],
+        },
+        {
+          name: 'Chi',
+          path: 'chi',
+          // access: 'admin',
+          routes: [
+            {
+              name: 'NguonChi',
+              path: './nguon-chi',
+              // access: 'admin',
+              component: './TaiChinh/Chi/TaiChinhNguonChi',
+            },
+            {
+              name: 'KhoanChi',
+              path: './khoan-chi',
+              // access: 'admin',
+              component: './TaiChinh/Chi/KhoanChi',
+            },
+            // {
+            //   name: 'MucThu',
+            //   path: './muc-thu',
+            //   // access: 'admin',
+            //   component: './TaiChinh/Thu/MucThu',
+            // },
+            // {
+            //   name: 'DotThu',
+            //   path: './dot-thu',
+            //   // access: 'admin',
+            //   component: './TaiChinh/Thu/DotThu',
+            // },
+            // {
+            //   name: 'ChiTietThu',
+            //   path: './chi-tiet-thu',
+            //   // access: 'admin',
+            //   component: './TaiChinh/Thu/ChiTietThu',
+            // },
           ],
         },
       ],
