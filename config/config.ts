@@ -1537,12 +1537,12 @@ export default defineConfig({
               // access: 'admin',
               component: './TaiChinh/Chi/MucChi',
             },
-            // {
-            //   name: 'DotThu',
-            //   path: './dot-thu',
-            //   // access: 'admin',
-            //   component: './TaiChinh/Thu/DotThu',
-            // },
+            {
+              name: 'DotChi',
+              path: './dot-chi',
+              // access: 'admin',
+              component: './TaiChinh/Chi/DotChi',
+            },
             // {
             //   name: 'ChiTietThu',
             //   path: './chi-tiet-thu',
