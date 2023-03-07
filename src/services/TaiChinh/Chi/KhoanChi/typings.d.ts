@@ -14,6 +14,6 @@ declare module KhoanChi {
     chiTheoDot: boolean;
     nguonChi: NguonThu.Record;
     phamVi?: EPhamViKhoanChi;
-    thuocTinhLoc: EMaDoiTuongApDung[] | EMaDoiTuongApDungCanBo[];
+    thuocTinhLoc: (EMaDoiTuongApDung | EMaDoiTuongApDungCanBo)[];
   }
 }

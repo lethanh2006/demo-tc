@@ -1531,12 +1531,12 @@ export default defineConfig({
               // access: 'admin',
               component: './TaiChinh/Chi/KhoanChi',
             },
-            // {
-            //   name: 'MucThu',
-            //   path: './muc-thu',
-            //   // access: 'admin',
-            //   component: './TaiChinh/Thu/MucThu',
-            // },
+            {
+              name: 'MucChi',
+              path: './muc-chi',
+              // access: 'admin',
+              component: './TaiChinh/Chi/MucChi',
+            },
             // {
             //   name: 'DotThu',
             //   path: './dot-thu',

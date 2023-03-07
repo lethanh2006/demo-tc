@@ -6,7 +6,7 @@ import { DeleteOutlined, EditOutlined, MenuOutlined, PlusCircleOutlined } from '
 import { Button, Divider, Modal, Popconfirm, Popover, Tooltip } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
-// import MucThuPage from '../MucThu';
+import MucChiPage from '../MucChi';
 import Form from './components/Form';
 
 const KhoanChiPage = () => {
@@ -15,7 +15,7 @@ const KhoanChiPage = () => {
     setVisibleForm,
     setRecord,
     getModel,
-    // record,
+    record,
     page,
     limit,
     condition,
@@ -140,7 +140,7 @@ const KhoanChiPage = () => {
         bodyStyle={{ padding: 0 }}
         width={1000}
       >
-        {/* {record?._id ? <MucThuPage khoanChi={record._id} /> : null} */}
+        {record?._id ? <MucChiPage khoanChi={record._id} /> : null}
       </Modal>
     </>
   );
