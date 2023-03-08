@@ -1551,6 +1551,12 @@ export default defineConfig({
             // },
           ],
         },
+        {
+          name: 'Quy',
+          path: './quy',
+          // access: 'admin',
+          component: './TaiChinh/Quy',
+        },
       ],
     },
 
