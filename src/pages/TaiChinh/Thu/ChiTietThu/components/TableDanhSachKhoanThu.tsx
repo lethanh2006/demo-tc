@@ -9,10 +9,16 @@ import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 const TableDanhSachKhoanThu = (props: any) => {
-  const value: ChiTietThu.IChiTietKhoanThu[] = props.value;
-  const onChange: (data: ChiTietThu.IChiTietKhoanThu[]) => any = props.onChange;
+  const value: ChiTietThu.IThongTinSanPham[] = props.value;
+  const onChange: (data: ChiTietThu.IThongTinSanPham[]) => any = props.onChange;
   const {
-    getAllModel,
+    danhSach: danhSachNguonThu,
+    record: recordNguonThu,
+    setRecord: setRecordNguonThu,
+    getNguonThuKichHoatModel,
+  } = useModel('nguonthu');
+  const {
+    getAllModel: getAllKhoanThu,
     danhSach: danhSachKhoanThu,
     record: recordKhoanThu,
     setRecord: setRecordKhoanThu,
@@ -24,19 +30,22 @@ const TableDanhSachKhoanThu = (props: any) => {
     setRecord: setRecordMucThu,
   } = useModel('mucthu');
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
-  const [form] = Form.useForm<ChiTietThu.IChiTietKhoanThu>();
+  const [form] = Form.useForm<ChiTietThu.IThongTinSanPham>();
 
   useEffect(() => {
-    getAllModel();
+    getNguonThuKichHoatModel();
   }, []);
 
-  const onFinish = (val: ChiTietThu.IChiTietKhoanThu) => {
+  const onFinish = (val: ChiTietThu.IThongTinSanPham) => {
     onChange([
       ...value,
       {
+        nguonThu: recordNguonThu ?? ({} as NguonThu.Record),
         khoanThu: recordKhoanThu ?? ({} as KhoanThu.Record),
         mucThu: recordMucThu,
-        soTienPhaiThu: val.soTienPhaiThu,
+        soTien: val.soTien ?? 0,
+        soLuongSanPham: 1,
+        layTuMucThu: !!recordMucThu?._id,
       },
     ]);
     setVisibleModal(false);
@@ -48,26 +57,35 @@ const TableDanhSachKhoanThu = (props: any) => {
     onChange(data);
   };
 
+  const onChangeNguonThu = (val: string) => {
+    setRecordNguonThu(danhSachNguonThu?.find((i) => i._id === val));
+    getAllKhoanThu(false, undefined, { nguonThu: val });
+    setRecordKhoanThu(undefined);
+    setRecordMucThu(undefined);
+    form.setFieldsValue({ khoanThu: undefined, mucThu: undefined, soTien: undefined });
+  };
+
   const onChangeKhoanThu = (val: string) => {
     setRecordKhoanThu(danhSachKhoanThu?.find((i) => i._id === val));
     getAllMucThu(false, undefined, { khoanThu: val });
     setRecordMucThu(undefined);
-    form.setFieldsValue({ mucThu: undefined, soTienPhaiThu: undefined });
+    form.setFieldsValue({ mucThu: undefined, soTien: undefined });
   };
 
   const onChangeMucThu = (val: string) => {
     const mt = danhSachMucThu?.find((i) => i._id === val);
     setRecordMucThu(mt);
-    form.setFieldsValue({ soTienPhaiThu: mt?.donGia });
+    form.setFieldsValue({ soTien: mt?.donGia });
   };
 
-  const columns: IColumn<ChiTietThu.IChiTietKhoanThu>[] = [
+  const columns: IColumn<ChiTietThu.IThongTinSanPham>[] = [
     { title: 'STT', dataIndex: 'stt', width: 60, align: 'center' },
+    { title: 'Nguồn thu', dataIndex: ['nguonThu', 'name'], width: 100, align: 'center' },
     { title: 'Khoản thu', dataIndex: ['khoanThu', 'ten'], width: 120, align: 'center' },
     { title: 'Mức thu', dataIndex: ['mucThu', 'ten'], width: 120, align: 'center' },
     {
       title: 'Số tiền phải thu',
-      dataIndex: 'soTienPhaiThu',
+      dataIndex: 'soTien',
       width: 80,
       align: 'center',
       render: (val) => inputFormat(val),
@@ -106,15 +124,15 @@ const TableDanhSachKhoanThu = (props: any) => {
           size="small"
           summary={(data) => {
             let sum = 0;
-            data.forEach(({ soTienPhaiThu }) => (sum += soTienPhaiThu));
+            data.forEach(({ soTien }) => (sum += soTien ?? 0));
             return (
               <Table.Summary fixed>
                 <Table.Summary.Row>
-                  <Table.Summary.Cell index={0} colSpan={3} align="center">
-                    Tổng cộng
+                  <Table.Summary.Cell index={0} colSpan={4} align="center">
+                    <b>Tổng cộng</b>
                   </Table.Summary.Cell>
                   <Table.Summary.Cell index={1} align="center">
-                    {inputFormat(sum)}
+                    <b>{inputFormat(sum)}</b>
                   </Table.Summary.Cell>
                   <Table.Summary.Cell index={2} />
                 </Table.Summary.Row>
@@ -131,8 +149,23 @@ const TableDanhSachKhoanThu = (props: any) => {
         footer={null}
         title="Thêm mới"
         width={500}
+        bodyStyle={{ paddingTop: 12 }}
       >
         <Form form={form} layout="vertical" onFinish={onFinish}>
+          <Form.Item name={'nguonThu'} label="Nguồn thu" rules={[...rules.required]}>
+            <Select
+              showSearch
+              optionFilterProp="label"
+              options={danhSachNguonThu?.map((item) => ({
+                key: item._id,
+                value: item._id,
+                label: item.ma + ' - ' + item.name,
+              }))}
+              onChange={onChangeNguonThu}
+              placeholder="Chọn nguồn thu"
+            />
+          </Form.Item>
+
           <Form.Item name={'khoanThu'} label="Khoản thu" rules={[...rules.required]}>
             <Select
               showSearch
@@ -163,7 +196,7 @@ const TableDanhSachKhoanThu = (props: any) => {
             </Form.Item>
           ) : null}
 
-          <Form.Item name="soTienPhaiThu" label="Số tiền phải thu" rules={[...rules.required]}>
+          <Form.Item name="soTien" label="Số tiền phải thu" rules={[...rules.required]}>
             <InputNumber
               placeholder="Số tiền phải thu"
               min={0}

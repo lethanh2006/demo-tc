@@ -1,6 +1,7 @@
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
 import { Button, Card, Col, DatePicker, Form, Input, Row, Select } from 'antd';
+import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
@@ -60,7 +61,11 @@ const FormDotThu = () => {
               name="thoiGian"
               label="Thời gian"
               rules={[...rules.required]}
-              initialValue={[record?.thoiGianBatDau, record?.thoiGianKetThuc]}
+              initialValue={
+                record?.thoiGianBatDau && record?.thoiGianKetThuc
+                  ? [moment(record?.thoiGianBatDau), moment(record?.thoiGianKetThuc)]
+                  : []
+              }
             >
               <DatePicker.RangePicker style={{ width: '100%' }} format="DD/MM/YYYY" />
             </Form.Item>

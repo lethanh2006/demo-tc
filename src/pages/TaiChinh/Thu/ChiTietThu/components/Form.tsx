@@ -14,14 +14,25 @@ const FormChiTietThu = () => {
     if (formSubmiting) return;
     setFormSubmiting(true);
 
-    const payload = {
+    const payload: any = {
       ...record,
       ...values,
     };
 
+    payload.thongTinSanPham?.forEach((item: ChiTietThu.IThongTinSanPham, index: number) => {
+      payload.thongTinSanPham[index].nguonThu = item?.nguonThu?._id;
+      payload.thongTinSanPham[index].khoanThu = item?.khoanThu?._id;
+      payload.thongTinSanPham[index].mucThu = item?.mucThu?._id;
+    });
+
     if (edit) {
-      putModel(record?._id ?? '', payload, getModel);
-    } else postModel(payload, getModel);
+      putModel(record?._id ?? '', payload, getModel)
+        .then()
+        .finally(() => setFormSubmiting(false));
+    } else
+      postModel(payload, getModel)
+        .then()
+        .finally(() => setFormSubmiting(false));
   };
 
   return (
@@ -30,10 +41,10 @@ const FormChiTietThu = () => {
         <Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
           <Col xs={12}>
             <Form.Item
-              name="hoVaTen"
+              name="hoTen"
               label="Họ và tên"
               rules={[...rules.required]}
-              initialValue={record?.hoVaTen}
+              initialValue={record?.khachHang?.hoTen}
             >
               <Input placeholder="Họ và tên" />
             </Form.Item>
@@ -41,10 +52,10 @@ const FormChiTietThu = () => {
 
           <Col xs={24}>
             <Form.Item
-              name="chiTietKhoanThu"
+              name="thongTinSanPham"
               label="Chi tiết"
               rules={[...rules.required]}
-              initialValue={record?.chiTietKhoanThu ?? []}
+              initialValue={record?.thongTinSanPham ?? []}
             >
               <TableDanhSachKhoanThu />
             </Form.Item>
