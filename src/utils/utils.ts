@@ -24,7 +24,6 @@ import {
   EVaiTroSach,
   TagColor,
 } from './constants';
-import { handleRedirectFile } from '@/pages/QuanLyThuVien/Until';
 
 const reg =
   /(((^https?:(?:\/\/)?)(?:[-;:&=\+\$,\w]+@)?[A-Za-z0-9.-]+(?::\d+)?|(?:www.|[-;:&=\+\$,\w]+@)[A-Za-z0-9.-]+)((?:\/[\+~%\/.\w-_]*)?\??(?:[-\+=&;%@.\w_]*)#?(?:[\w]*))?)$/;
@@ -532,6 +531,7 @@ export const removeHtmlTags = (html: string) =>
     ?.replace(/<\/?[^>]+(>|$)/g, '')
     ?.replace(/&nbsp;/g, '')
     ?.trim();
+
 export function calculateTitleAndListVaiTro(record?: RequestThanhVien.Record) {
   let title = '';
   let listVaiTro: any = EVaiTroDeTai;
@@ -607,3 +607,13 @@ export const inputFormat = (value?: number): string =>
  */
 export const inputParse = (value?: string): number =>
   +(value?.replace(/\₫\s?|(,*)[^\d]/g, '') ?? 0);
+
+/**
+ * Chuẩn hóa Object trước khi lưu
+ * trim string
+ */
+export const chuanHoaObject = (obj: any) => {
+  if (typeof obj !== 'object') return trim(obj);
+  Object.keys(obj).forEach((key) => (obj[key] = chuanHoaObject(obj[key])));
+  return obj;
+};

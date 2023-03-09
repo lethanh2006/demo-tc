@@ -1,3 +1,4 @@
+import { chuanHoaObject } from '@/utils/utils';
 import { message } from 'antd';
 import { useState } from 'react';
 import useInitService from './useInitService';
@@ -78,7 +79,7 @@ const useInitModel = (
   const postModel = async (payload: any, getData?: any) => {
     try {
       setLoading(true);
-      await postService(payload);
+      await postService(chuanHoaObject(payload));
       message.success('Thêm mới thành công');
       setLoading(false);
       if (getData) getData();
@@ -92,7 +93,7 @@ const useInitModel = (
   const putModel = async (id: string | number, payload: any, getData?: any, notGet?: boolean) => {
     try {
       setLoading(true);
-      await putService(id, payload);
+      await putService(id, chuanHoaObject(payload));
       message.success('Lưu thành công');
       setLoading(false);
       if (getData) getData();
