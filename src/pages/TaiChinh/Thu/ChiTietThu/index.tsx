@@ -1,0 +1,146 @@
+import TableBase from '@/components/Table';
+import { ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
+import type { IColumn } from '@/utils/interfaces';
+import { inputFormat } from '@/utils/utils';
+import { EditOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import { Button, Divider, Modal, Tooltip } from 'antd';
+import { useState } from 'react';
+import { useModel } from 'umi';
+import Form from './components/Form';
+import ThongTinThanhToan from './components/ThongTinThanhToan';
+
+const ChiTietThuPage = () => {
+  const { setEdit, setVisibleForm, setRecord, getModel, record, page, limit, condition } =
+    useModel('chitietthu');
+  const [visibleModal, setVisibleModal] = useState<boolean>(false);
+
+  const handleEdit = (rec: ChiTietThu.Record) => {
+    setRecord(rec);
+    setVisibleForm(true);
+    setEdit(true);
+  };
+
+  const handleDetail = (rec: ChiTietThu.Record) => {
+    setRecord(rec);
+    setVisibleModal(true);
+  };
+
+  const columns: IColumn<ChiTietThu.Record>[] = [
+    {
+      title: 'STT',
+      dataIndex: 'index',
+      align: 'center',
+      width: 60,
+    },
+    {
+      title: 'Họ và tên',
+      dataIndex: 'ma',
+      align: 'center',
+      width: 120,
+      search: 'search',
+    },
+    {
+      title: 'Nguồn thu',
+      dataIndex: 'ten',
+      align: 'center',
+      width: 100,
+      search: 'search',
+    },
+    {
+      title: 'Khoản thu',
+      dataIndex: ['nguonThu', 'name'],
+      align: 'center',
+      width: 150,
+      search: 'search',
+    },
+    {
+      title: 'Trạng thái',
+      dataIndex: 'dinhKy',
+      align: 'center',
+      width: 80,
+      search: 'filterString',
+      dataFilter: Object.values(ETrangThaiThanhToan).map((item) => ({
+        key: item,
+        value: item,
+        text: item,
+      })),
+    },
+    {
+      title: 'Số tiền phải thu',
+      dataIndex: 'ten',
+      align: 'center',
+      width: 100,
+      render: (val) => inputFormat(val),
+    },
+    {
+      title: 'Số tiền đã thu',
+      dataIndex: 'ten',
+      align: 'center',
+      width: 100,
+      render: (val) => inputFormat(val),
+    },
+    {
+      title: 'Thao tác',
+      align: 'center',
+      width: 80,
+      fixed: 'right',
+      render: (val, rec) => (
+        <>
+          <Tooltip title="Thông tin thanh toán">
+            <Button onClick={() => handleDetail(rec)} type="primary" shape="circle">
+              <UnorderedListOutlined />
+            </Button>
+          </Tooltip>
+          <Divider type="vertical" />
+          <Tooltip title="Chỉnh sửa">
+            <Button onClick={() => handleEdit(rec)} type="default" shape="circle">
+              <EditOutlined />
+            </Button>
+          </Tooltip>
+          {/* <Divider type="vertical" />
+          <Tooltip title="Xóa">
+            <Popconfirm
+              onConfirm={() => deleteModel(rec._id, getModel)}
+              title="Bạn có chắc chắn muốn khoản thu này?"
+            >
+              <Button danger shape="circle">
+                <DeleteOutlined />
+              </Button>
+            </Popconfirm>
+          </Tooltip> */}
+        </>
+      ),
+    },
+  ];
+
+  return (
+    <>
+      <TableBase
+        columns={columns}
+        getData={getModel}
+        loading={false}
+        hascreate
+        dependencies={[page, limit, condition]}
+        modelName="chitietthu"
+        title="Chi tiết thu"
+        Form={Form}
+        formType="Modal"
+        widthDrawer={800}
+        scroll={{ x: 800 }}
+      />
+
+      <Modal
+        visible={visibleModal}
+        onCancel={() => setVisibleModal(false)}
+        footer={null}
+        bodyStyle={{ padding: 0 }}
+        width={1000}
+      >
+        {record?._id ? <ThongTinThanhToan /> : null}
+      </Modal>
+    </>
+  );
+};
+
+export default ChiTietThuPage;
