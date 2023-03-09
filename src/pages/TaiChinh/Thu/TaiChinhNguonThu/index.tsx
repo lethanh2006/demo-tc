@@ -65,8 +65,6 @@ const TaiChinhNguonThu = () => {
       width: 60,
       render: (val, record) => (
         <Switch
-          checkedChildren="Mở"
-          unCheckedChildren="Đóng"
           checked={record?.kichHoat}
           onChange={
             !record?.kichHoat
@@ -102,7 +100,8 @@ const TaiChinhNguonThu = () => {
             <Popconfirm
               disabled={record?.kichHoat}
               onConfirm={() => deleteModel(record._id, getData)}
-              title="Bạn có chắc chắn muốn nguồn thu này?"
+              title="Bạn có chắc chắn muốn xóa nguồn thu này?"
+              placement="topLeft"
             >
               <Button danger shape="circle" disabled={record?.kichHoat}>
                 <DeleteOutlined />

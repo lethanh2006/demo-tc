@@ -76,8 +76,6 @@ const MucThuPage = (props: { khoanThu?: string }) => {
       width: 60,
       render: (val, record) => (
         <Switch
-          checkedChildren="Mở"
-          unCheckedChildren="Đóng"
           checked={record?.kichHoat}
           onChange={
             !record?.kichHoat
@@ -113,7 +111,8 @@ const MucThuPage = (props: { khoanThu?: string }) => {
             <Popconfirm
               disabled={record?.kichHoat}
               onConfirm={() => deleteModel(record._id, getData)}
-              title="Bạn có chắc chắn muốn nguồn thu này?"
+              title="Bạn có chắc chắn muốn xóa mức thu này?"
+              placement="topLeft"
             >
               <Button danger shape="circle" disabled={record?.kichHoat}>
                 <DeleteOutlined />

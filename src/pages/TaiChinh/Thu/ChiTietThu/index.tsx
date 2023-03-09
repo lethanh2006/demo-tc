@@ -35,7 +35,7 @@ const ChiTietThuPage = () => {
     },
     {
       title: 'Họ và tên',
-      dataIndex: 'ma',
+      dataIndex: ['khachHang', 'hoTen'],
       align: 'center',
       width: 120,
       search: 'search',
@@ -71,19 +71,19 @@ const ChiTietThuPage = () => {
       dataIndex: 'ten',
       align: 'center',
       width: 100,
-      render: (val) => inputFormat(val),
+      render: (val) => inputFormat(val ?? 0),
     },
     {
       title: 'Số tiền đã thu',
       dataIndex: 'ten',
       align: 'center',
       width: 100,
-      render: (val) => inputFormat(val),
+      render: (val) => inputFormat(val ?? 0),
     },
     {
       title: 'Thao tác',
       align: 'center',
-      width: 80,
+      width: 100,
       fixed: 'right',
       render: (val, rec) => (
         <>
