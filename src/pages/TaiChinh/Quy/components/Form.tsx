@@ -1,6 +1,7 @@
+import { QuyMacDinh } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
-import { Button, Card, Col, Form, Input, InputNumber, Row, Select } from 'antd';
+import { AutoComplete, Button, Card, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import _ from 'lodash';
 import moment from 'moment';
 import { useState } from 'react';
@@ -41,7 +42,15 @@ const FormQuy = () => {
               rules={[...rules.required, ...rules.text, ...rules.length(20)]}
               initialValue={record?.maKhoanTrichLapQuy}
             >
-              <Input placeholder="Mã khoản trích lập quỹ" />
+              <AutoComplete
+                options={Object.entries(QuyMacDinh).map(([value, title]) => ({
+                  value,
+                  label: value + ' - ' + title,
+                  title,
+                }))}
+                onSelect={(val, option) => form.setFieldsValue({ tenKhoanTrichQuy: option.title })}
+                placeholder="Mã khoản trích lập quỹ"
+              />
             </Form.Item>
           </Col>
           <Col xs={24}>

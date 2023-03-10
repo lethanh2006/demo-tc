@@ -71,3 +71,12 @@ export const ELoaiThanhToan = {
   bank: 'Tài khoản ngân hàng',
   manual: 'Chuyên viên cập nhật',
 };
+
+export const QuyMacDinh = {
+  quy01: 'Quỹ Phát triển hoạt động sự nghiệp',
+  quy02: 'Quỹ khen thưởng và phúc lợi',
+  quy03: 'Quỹ lương',
+  quy04: 'Quỹ khoa học và công nghệ',
+  quy05: 'Quỹ học bổng khuyến khích học tập',
+  quy06: 'Quỹ khen thưởng sinh viên',
+};
