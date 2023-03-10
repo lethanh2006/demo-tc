@@ -47,8 +47,27 @@ export enum EPhamViKhoanChi {
   CAN_BO = 'Cán bộ, giảng viên',
 }
 
-export enum ETrangThaiThanhToan {
-  CHUA_THANH_TOAN = 'Chưa thanh toán',
-  CHUA_THANH_TOAN_DU = 'Chưa thanh toán đủ',
-  DA_THANH_TOAN_DU = 'Đã thanh toán đủ',
+export enum EMaTrangThaiThanhToan {
+  CHUA_THANH_TOAN_DU = 'open',
+  DA_THANH_TOAN_DU = 'paid',
+  THANH_TOAN_THUA = 'overpaid',
+  DONG = 'closed',
 }
+
+export const ETrangThaiThanhToan = {
+  [EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]: 'Chưa thanh toán đủ',
+  [EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]: 'Đã thanh toán đủ',
+  [EMaTrangThaiThanhToan.THANH_TOAN_THUA]: 'Thanh toán thừa',
+  [EMaTrangThaiThanhToan.DONG]: 'Đóng',
+};
+
+export const ELoaiGiaoDich = {
+  editPaid: 'asd',
+  pay: 'asd',
+  refund: 'asd',
+};
+
+export const ELoaiThanhToan = {
+  bank: 'Tài khoản ngân hàng',
+  manual: 'Chuyên viên cập nhật',
+};

@@ -1,5 +1,5 @@
 import TableBase from '@/components/Table';
-import { ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import { EMaTrangThaiThanhToan, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import type { IColumn } from '@/utils/interfaces';
 import { inputFormat } from '@/utils/utils';
@@ -56,26 +56,27 @@ const ChiTietThuPage = () => {
     },
     {
       title: 'Trạng thái',
-      dataIndex: 'dinhKy',
+      dataIndex: 'trangThai',
       align: 'center',
-      width: 80,
+      width: 100,
+      render: (val) => ETrangThaiThanhToan?.[val] ?? '',
       search: 'filterString',
-      dataFilter: Object.values(ETrangThaiThanhToan).map((item) => ({
-        key: item,
-        value: item,
-        text: item,
+      dataFilter: Object.values(EMaTrangThaiThanhToan).map((ma) => ({
+        key: ma,
+        value: ma,
+        text: ETrangThaiThanhToan?.[ma],
       })),
     },
     {
       title: 'Số tiền phải thu',
-      dataIndex: 'ten',
+      dataIndex: 'soTienPhaiTra',
       align: 'center',
       width: 100,
       render: (val) => inputFormat(val ?? 0),
     },
     {
       title: 'Số tiền đã thu',
-      dataIndex: 'ten',
+      dataIndex: 'soTienDaTra',
       align: 'center',
       width: 100,
       render: (val) => inputFormat(val ?? 0),
@@ -92,12 +93,16 @@ const ChiTietThuPage = () => {
               <UnorderedListOutlined />
             </Button>
           </Tooltip>
-          <Divider type="vertical" />
-          <Tooltip title="Chỉnh sửa">
-            <Button onClick={() => handleEdit(rec)} type="default" shape="circle">
-              <EditOutlined />
-            </Button>
-          </Tooltip>
+          {/* {rec.danhSachGiaoDich.length === 0 ? (
+            <>
+              <Divider type="vertical" />
+              <Tooltip title="Chỉnh sửa">
+                <Button onClick={() => handleEdit(rec)} type="default" shape="circle">
+                  <EditOutlined />
+                </Button>
+              </Tooltip>
+            </>
+          ) : null} */}
           {/* <Divider type="vertical" />
           <Tooltip title="Xóa">
             <Popconfirm
@@ -127,7 +132,7 @@ const ChiTietThuPage = () => {
         Form={Form}
         formType="Modal"
         widthDrawer={800}
-        scroll={{ x: 800 }}
+        scroll={{ x: 900 }}
       />
 
       <Modal
@@ -136,8 +141,9 @@ const ChiTietThuPage = () => {
         footer={null}
         bodyStyle={{ padding: 0 }}
         width={1000}
+        destroyOnClose
       >
-        {record?._id ? <ThongTinThanhToan /> : null}
+        {record?._id ? <ThongTinThanhToan setVisible={setVisibleModal} /> : null}
       </Modal>
     </>
   );

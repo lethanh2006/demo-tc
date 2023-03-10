@@ -56,42 +56,12 @@ axios.interceptors.response.use(
     // Do something with response data
     response,
   (error) => {
-    // const { response } = error;
-    // const payloadRequest = JSON.parse(response?.config?.data ?? '');
-    // if (payloadRequest?.showMes === false) {
-    //   return Promise.reject(error);
-    // }
-    let descriptionError =
+    const descriptionError =
       data.error[error?.response?.data?.detail?.errorCode || error?.response?.data?.errorCode] ||
+      error?.response?.data?.message ||
       error?.response?.data?.errorDescription ||
       error?.data?.detail?.message ||
       error?.message;
-
-    switch (descriptionError) {
-      case 'NO_DIEM':
-        descriptionError = 'Hiện tại điểm của bạn chưa được cập nhật!';
-        break;
-      case 'NOT_DGGV':
-        descriptionError = 'Bạn cần đánh giá giảng viên!';
-        break;
-      case 'BAD_REQUEST_DA_KHAI_BAO':
-        descriptionError = 'Đã khai báo đánh giá!';
-        break;
-      case 'BAD_REQUEST_CHUA_CO_DIEM':
-        descriptionError = 'Hiện tại điểm của bạn chưa được cập nhật!';
-        break;
-      case 'BAD_REQUEST_NO_ACCESS_DOT':
-        descriptionError = 'Không có đợt đánh giá hợp lệ!';
-        break;
-      case 'BAD_REQUEST_NO_ACCESS_KY_HOC':
-        descriptionError = 'Kỳ học không hợp lệ!';
-        break;
-      case 'BAD_REQUEST_NO_ACCESS_LOP_TIN_CHI':
-        descriptionError = 'Lớp tín chỉ không hợp lệ!';
-        break;
-      default:
-        break;
-    }
 
     const originalRequest = error.config;
     switch (error?.response?.status) {

@@ -10,7 +10,7 @@ import { useModel } from 'umi';
 
 const TableDanhSachKhoanThu = (props: any) => {
   const value: ChiTietThu.IThongTinSanPham[] = props.value;
-  const onChange: (data: ChiTietThu.IThongTinSanPham[]) => any = props.onChange;
+  const onChange: (data: ChiTietThu.IThongTinSanPham[]) => any | undefined = props.onChange;
   const {
     danhSach: danhSachNguonThu,
     record: recordNguonThu,
@@ -43,7 +43,7 @@ const TableDanhSachKhoanThu = (props: any) => {
         nguonThu: recordNguonThu ?? ({} as NguonThu.Record),
         khoanThu: recordKhoanThu ?? ({} as KhoanThu.Record),
         mucThu: recordMucThu,
-        soTien: val.soTien ?? 0,
+        giaTien: val.giaTien ?? 0,
         soLuongSanPham: 1,
         layTuMucThu: !!recordMucThu?._id,
       },
@@ -62,20 +62,20 @@ const TableDanhSachKhoanThu = (props: any) => {
     getAllKhoanThu(false, undefined, { nguonThu: val });
     setRecordKhoanThu(undefined);
     setRecordMucThu(undefined);
-    form.setFieldsValue({ khoanThu: undefined, mucThu: undefined, soTien: undefined });
+    form.setFieldsValue({ khoanThu: undefined, mucThu: undefined, giaTien: undefined });
   };
 
   const onChangeKhoanThu = (val: string) => {
     setRecordKhoanThu(danhSachKhoanThu?.find((i) => i._id === val));
     getAllMucThu(false, undefined, { khoanThu: val });
     setRecordMucThu(undefined);
-    form.setFieldsValue({ mucThu: undefined, soTien: undefined });
+    form.setFieldsValue({ mucThu: undefined, giaTien: undefined });
   };
 
   const onChangeMucThu = (val: string) => {
     const mt = danhSachMucThu?.find((i) => i._id === val);
     setRecordMucThu(mt);
-    form.setFieldsValue({ soTien: mt?.donGia });
+    form.setFieldsValue({ giaTien: mt?.donGia });
   };
 
   const columns: IColumn<ChiTietThu.IThongTinSanPham>[] = [
@@ -85,15 +85,17 @@ const TableDanhSachKhoanThu = (props: any) => {
     { title: 'Mức thu', dataIndex: ['mucThu', 'ten'], width: 120, align: 'center' },
     {
       title: 'Số tiền phải thu',
-      dataIndex: 'soTien',
+      dataIndex: 'giaTien',
       width: 80,
       align: 'center',
       render: (val) => inputFormat(val),
     },
+    { title: 'Số lượng', dataIndex: 'soLuong', width: 60, align: 'center' },
     {
       title: 'Thao tác',
       width: 60,
       align: 'center',
+      hide: !onChange,
       render: (val, rec) => (
         <>
           <Popconfirm title="Xác nhận xóa mục chi tiết này?" onConfirm={() => onDelete(rec)}>
@@ -106,25 +108,28 @@ const TableDanhSachKhoanThu = (props: any) => {
 
   return (
     <Row gutter={[12, 12]}>
-      <Col span={24}>
-        <Button
-          size="small"
-          type="primary"
-          icon={<PlusOutlined />}
-          onClick={() => setVisibleModal(true)}
-        >
-          Thêm mới
-        </Button>
-      </Col>
+      {!!onChange ? (
+        <Col span={24}>
+          <Button
+            size="small"
+            type="primary"
+            icon={<PlusOutlined />}
+            onClick={() => setVisibleModal(true)}
+          >
+            Thêm mới
+          </Button>
+        </Col>
+      ) : null}
       <Col span={24}>
         <Table
-          columns={columns}
+          columns={columns.filter((item) => !item.hide)}
           dataSource={value.map((item, index) => ({ ...item, stt: index + 1 }))}
           scroll={{ x: 400 }}
           size="small"
+          rowKey={(rec) => rec.stt ?? -1}
           summary={(data) => {
             let sum = 0;
-            data.forEach(({ soTien }) => (sum += soTien ?? 0));
+            data.forEach(({ giaTien }) => (sum += giaTien ?? 0));
             return (
               <Table.Summary fixed>
                 <Table.Summary.Row>
@@ -196,7 +201,7 @@ const TableDanhSachKhoanThu = (props: any) => {
             </Form.Item>
           ) : null}
 
-          <Form.Item name="soTien" label="Số tiền phải thu" rules={[...rules.required]}>
+          <Form.Item name="giaTien" label="Số tiền phải thu" rules={[...rules.required]}>
             <InputNumber
               placeholder="Số tiền phải thu"
               min={0}
@@ -206,6 +211,10 @@ const TableDanhSachKhoanThu = (props: any) => {
               parser={inputParse}
               disabled={!!recordMucThu}
             />
+          </Form.Item>
+
+          <Form.Item name="soLuong" label="Số lượng" rules={[...rules.required]}>
+            <InputNumber placeholder="Số lượng" min={1} style={{ width: '100%' }} />
           </Form.Item>
 
           <Form.Item style={{ textAlign: 'center', marginBottom: 0, marginTop: 18 }}>

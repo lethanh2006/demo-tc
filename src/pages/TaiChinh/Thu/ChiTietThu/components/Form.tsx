@@ -7,7 +7,8 @@ import TableDanhSachKhoanThu from './TableDanhSachKhoanThu';
 
 const FormChiTietThu = () => {
   const [form] = Form.useForm();
-  const { postModel, putModel, getModel, record, edit, setVisibleForm } = useModel('chitietthu');
+  const { postModel, putChiTietThuModel, getModel, record, edit, setVisibleForm } =
+    useModel('chitietthu');
   const [formSubmiting, setFormSubmiting] = useState(false);
 
   const onFinish = async (values: ChiTietThu.Record) => {
@@ -19,15 +20,17 @@ const FormChiTietThu = () => {
       ...values,
     };
 
-    payload.thongTinSanPham?.forEach((item: ChiTietThu.IThongTinSanPham, index: number) => {
-      payload.thongTinSanPham[index].nguonThu = item?.nguonThu?._id;
-      payload.thongTinSanPham[index].khoanThu = item?.khoanThu?._id;
-      payload.thongTinSanPham[index].mucThu = item?.mucThu?._id;
+    payload.danhSachSanPham?.forEach((item: ChiTietThu.IThongTinSanPham, index: number) => {
+      payload.danhSachSanPham[index].nguonThu = item?.nguonThu?._id;
+      payload.danhSachSanPham[index].khoanThu = item?.khoanThu?._id;
+      payload.danhSachSanPham[index].mucThu = item?.mucThu?._id;
     });
 
     if (edit) {
-      putModel(record?._id ?? '', payload, getModel)
-        .then()
+      putChiTietThuModel(record?.ma ?? '', payload)
+        .then(() => {
+          getModel();
+        })
         .finally(() => setFormSubmiting(false));
     } else
       postModel(payload, getModel)
@@ -41,7 +44,7 @@ const FormChiTietThu = () => {
         <Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
           <Col xs={12}>
             <Form.Item
-              name="hoTen"
+              name={['khachHang', 'hoTen']}
               label="Họ và tên"
               rules={[...rules.required]}
               initialValue={record?.khachHang?.hoTen}
@@ -49,13 +52,43 @@ const FormChiTietThu = () => {
               <Input placeholder="Họ và tên" />
             </Form.Item>
           </Col>
+          <Col xs={12}>
+            <Form.Item
+              name={['khachHang', 'maKhachHang']}
+              label="Mã sinh viên"
+              rules={[...rules.required]}
+              initialValue={record?.khachHang?.maKhachHang}
+            >
+              <Input placeholder="Mã sinh viên" />
+            </Form.Item>
+          </Col>
+          <Col xs={12}>
+            <Form.Item
+              name={['khachHang', 'cmtCccd']}
+              label="Số CCCD"
+              rules={[...rules.CMND]}
+              initialValue={record?.khachHang?.cmtCccd}
+            >
+              <Input placeholder="Số CCCD" />
+            </Form.Item>
+          </Col>
+          <Col xs={12}>
+            <Form.Item
+              name={['khachHang', 'soDienThoai']}
+              label="Số điện thoại"
+              rules={[...rules.soDienThoai]}
+              initialValue={record?.khachHang?.soDienThoai}
+            >
+              <Input placeholder="Số điện thoại" />
+            </Form.Item>
+          </Col>
 
           <Col xs={24}>
             <Form.Item
-              name="thongTinSanPham"
+              name="danhSachSanPham"
               label="Chi tiết"
               rules={[...rules.required]}
-              initialValue={record?.thongTinSanPham ?? []}
+              initialValue={record?.danhSachSanPham ?? []}
             >
               <TableDanhSachKhoanThu />
             </Form.Item>
