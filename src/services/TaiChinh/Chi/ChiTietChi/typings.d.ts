@@ -7,7 +7,7 @@ declare module ChiTietChi {
   export interface Record {
     _id: string;
     ma: string;
-    danhSachSanPhamChi: IThongTinSanPham[];
+    danhSachSanPham: IThongTinSanPham[];
     khachHang: ChiTietThu.IThongTinKhachHang;
     moTa: string; // 'string';
     trangThai: EMaTrangThaiThanhToan; // 'open';

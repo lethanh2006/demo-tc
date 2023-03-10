@@ -119,7 +119,7 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
         <Tabs.TabPane key={'2'} tab="Lịch sử thanh toán" />
       </Tabs>
       {activeTab === '1' ? (
-        <TableDanhSachKhoanChi value={record?.danhSachSanPhamChi ?? []} />
+        <TableDanhSachKhoanChi value={record?.danhSachSanPham ?? []} />
       ) : (
         <TableDanhSachGiaoDich value={record?.danhSachGiaoDich ?? []} onChange={onFinish} />
       )}

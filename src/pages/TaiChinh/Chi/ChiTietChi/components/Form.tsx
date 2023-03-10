@@ -21,9 +21,9 @@ const FormChiTietChi = () => {
     };
 
     payload.danhSachSanPham?.forEach((item: ChiTietChi.IThongTinSanPham, index: number) => {
-      payload.danhSachSanPham[index].nguonThu = item?.nguonChi?._id;
-      payload.danhSachSanPham[index].khoanThu = item?.khoanChi?._id;
-      payload.danhSachSanPham[index].mucThu = item?.mucChi?._id;
+      payload.danhSachSanPham[index].nguonChi = item?.nguonChi?._id;
+      payload.danhSachSanPham[index].khoanChi = item?.khoanChi?._id;
+      payload.danhSachSanPham[index].mucChi = item?.mucChi?._id;
     });
 
     if (edit) {
@@ -88,7 +88,7 @@ const FormChiTietChi = () => {
               name="danhSachSanPham"
               label="Chi tiết"
               rules={[...rules.required]}
-              initialValue={record?.danhSachSanPhamChi ?? []}
+              initialValue={record?.danhSachSanPham ?? []}
             >
               <TableDanhSachKhoanChi />
             </Form.Item>
