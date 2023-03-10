@@ -3,8 +3,8 @@ import { EMaTrangThaiThanhToan, ETrangThaiThanhToan } from '@/services/TaiChinh/
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import type { IColumn } from '@/utils/interfaces';
 import { inputFormat } from '@/utils/utils';
-import { EditOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Button, Divider, Modal, Tooltip } from 'antd';
+import { UnorderedListOutlined } from '@ant-design/icons';
+import { Button, Modal, Tooltip } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import Form from './components/Form';
@@ -59,6 +59,7 @@ const ChiTietThuPage = () => {
       dataIndex: 'trangThai',
       align: 'center',
       width: 100,
+      notRegex: true,
       render: (val) => ETrangThaiThanhToan?.[val] ?? '',
       search: 'filterString',
       dataFilter: Object.values(EMaTrangThaiThanhToan).map((ma) => ({
@@ -133,7 +134,12 @@ const ChiTietThuPage = () => {
         formType="Modal"
         widthDrawer={800}
         scroll={{ x: 900 }}
-      />
+      >
+        <div style={{ display: 'inline-flex', gap: 8 }}>
+          <Button>Nhập dữ liệu</Button>
+          <Button>Xuất dữ liệu</Button>
+        </div>
+      </TableBase>
 
       <Modal
         visible={visibleModal}

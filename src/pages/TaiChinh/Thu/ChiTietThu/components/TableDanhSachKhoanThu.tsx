@@ -44,7 +44,7 @@ const TableDanhSachKhoanThu = (props: any) => {
         khoanThu: recordKhoanThu ?? ({} as KhoanThu.Record),
         mucThu: recordMucThu,
         giaTien: val.giaTien ?? 0,
-        soLuongSanPham: 1,
+        soLuong: val.soLuong,
         layTuMucThu: !!recordMucThu?._id,
       },
     ]);

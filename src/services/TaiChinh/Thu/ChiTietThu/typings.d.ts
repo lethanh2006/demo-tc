@@ -30,7 +30,7 @@ declare module ChiTietThu {
     nguonThu: NguonThu.Record; // 'string';
     khoanThu: KhoanThu.Record; // 'string';
     mucThu?: MucThu.Record; // 'string';
-    soLuongSanPham: number; // 0;
+    soLuong: number; // 0;
     giaTien: number; // 0;
     layTuMucThu: boolean; // true;
   }

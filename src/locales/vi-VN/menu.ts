@@ -183,6 +183,7 @@ export default {
   'menu.TaiChinh.Chi.KhoanChi': 'Khoản chi',
   'menu.TaiChinh.Chi.MucChi': 'Mức chi',
   'menu.TaiChinh.Chi.DotChi': 'Đợt chi',
+  'menu.TaiChinh.Chi.ChiTietChi': 'Chi tiết chi',
 
   'menu.TaiChinh.Quy': 'Quỹ',
 
