@@ -157,7 +157,7 @@ export const Setting = {
   pwa: false,
   logo: '/favicon.ico',
   iconfontUrl: '',
-  version: 'v1.0',
+  version: '',
   tenTruong: 'Học viện Phụ nữ Việt Nam',
 };
 

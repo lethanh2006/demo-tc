@@ -179,6 +179,5 @@ export const layout: RunTimeLayoutConfig = ({ initialState }) => {
     },
     menuHeaderRender: undefined,
     ...initialState?.settings,
-    title: 'VWA S-Link',
   };
 };

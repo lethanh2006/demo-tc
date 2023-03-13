@@ -4,17 +4,19 @@ const Settings: LayoutSettings & {
   pwa?: boolean;
   logo?: string;
 } = {
-  navTheme: 'dark',
+  navTheme: 'light',
   primaryColor: '#007EB9',
   layout: 'mix',
   contentWidth: 'Fluid',
   fixedHeader: false,
   fixSiderbar: true,
   colorWeak: false,
-  title: 'VWA S-Link',
+  title: '',
   pwa: false,
-  logo: '/favicon.ico',
+  logo: '/logo-full-white.svg',
   iconfontUrl: '',
+  headerTheme: 'dark',
+  headerHeight: 60,
 };
 
 export default Settings;

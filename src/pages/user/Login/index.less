@@ -5,7 +5,11 @@
   flex-direction: column;
   height: 100vh;
   overflow: auto;
-  background: @layout-body-background;
+  background-color: @primary-color;
+}
+
+.ant-layout-footer {
+  background-color: @primary-color;
 }
 
 .lang {
@@ -20,20 +24,7 @@
 
 .content {
   flex: 1;
-  padding: 32px 0;
-}
-
-@media (min-width: @screen-md-min) {
-  .container {
-    background-image: url('https://gw.alipayobjects.com/zos/rmsportal/TVYTbAXWheQpRcWDaDMu.svg');
-    background-repeat: no-repeat;
-    background-position: center 110px;
-    background-size: 100%;
-  }
-
-  .content {
-    padding: 32px 0 24px;
-  }
+  padding: 32px 12px;
 }
 
 .top {
@@ -42,7 +33,7 @@
 }
 
 .header {
-  height: 185px;
+  margin-top: 50px;
   line-height: 60px;
   a {
     text-decoration: none;
@@ -50,8 +41,8 @@
 }
 
 .logo {
-  height: 44px;
-  margin-right: 16px;
+  width: 100%;
+  max-width: 400px;
   vertical-align: top;
 }
 
@@ -90,11 +81,49 @@
 }
 
 .main {
-  width: 335px;
+  position: relative;
+  z-index: 99;
+  width: 440px;
   margin: 0 auto;
+  margin-top: 32px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 24px;
+
+  &::before {
+    position: absolute;
+    top: -65px;
+    left: -424px;
+    z-index: -1;
+    width: 600px;
+    height: 300px;
+    background-image: url('/frame1.svg');
+    background-size: 100%;
+    content: '';
+  }
+
+  &::after {
+    position: absolute;
+    top: -56px;
+    right: -443px;
+    z-index: -1;
+    width: 600px;
+    height: 300px;
+    background-image: url('/frame2.svg');
+    background-repeat: no-repeat;
+    background-size: 100%;
+    content: '';
+  }
+
   @media screen and (max-width: @screen-sm) {
-    width: 95%;
-    max-width: 335px;
+    max-width: 100%;
+    &::before {
+      display: none;
+    }
+    &::after {
+      top: 300px;
+      right: -66px;
+    }
   }
 
   :global {

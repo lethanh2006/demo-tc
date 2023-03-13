@@ -1,9 +1,75 @@
 @import '~antd/es/style/themes/default.less';
 
+@primary-color: #007eb9;
+
 html,
 body,
 #root {
   height: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ant-pro-header-light {
+  .ant-pro-global-header-layout-mix {
+    background-color: @primary-color;
+
+    .ant-pro-global-header-logo a img {
+      height: 100%;
+      padding: 5px 0;
+
+      @media (max-width: @screen-xs) {
+        max-width: 160px;
+      }
+    }
+  }
+}
+
+.ant-menu-light.ant-pro-sider-menu {
+  padding: 24px 16px;
+  font-weight: 500;
+
+  .ant-menu-item {
+    padding-left: 20px !important;
+    border-radius: 12px;
+
+    &::after {
+      border: none;
+    }
+  }
+
+  li.ant-menu-item-selected {
+    padding-left: 20px !important;
+    color: white;
+    background-color: @primary-color;
+  }
+
+  .ant-menu-submenu {
+    & > .ant-menu-submenu-title {
+      padding-left: 20px !important;
+      border-radius: 12px;
+    }
+
+    .ant-menu-sub {
+      border-radius: 12px;
+      .ant-menu-sub {
+        .ant-menu-item-only-child {
+          padding-left: 40px !important;
+        }
+      }
+    }
+  }
+}
+
+.login-footer .ant-layout-footer {
+  background-color: @primary-color;
+}
+
+.ant-layout-content {
+  @media (max-width: @screen-xs) {
+    margin: 12px !important;
+  }
 }
 
 .ant-badge-status {
@@ -60,11 +126,11 @@ body,
 }
 
 .ant-input:hover {
-  border-color: #007eb9;
+  border-color: @primary-color;
 }
 
 .ant-input:focus {
-  border-color: #007eb9;
+  border-color: @primary-color;
 }
 
 .ant-layout {
@@ -82,7 +148,7 @@ body,
     input {
       width: 85px;
       margin-left: 10px;
-      color: #007eb9;
+      color: @primary-color;
       font-weight: 700;
       font-size: 1.1rem;
       line-height: 1.2;
@@ -112,19 +178,13 @@ canvas {
   display: block;
 }
 
-body {
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 ul,
 ol {
   list-style: none;
 }
 
 .filter-node {
-  color: #007eb9;
+  color: @primary-color;
 }
 
 // .ant-collapse-content > .ant-collapse-content-box {
@@ -185,7 +245,7 @@ ol {
 
   &.active {
     background-color: rgba(160, 160, 160, 0.2);
-    border: 1px solid #007eb9;
+    border: 1px solid @primary-color;
   }
 }
 

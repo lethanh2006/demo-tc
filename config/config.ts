@@ -1557,6 +1557,12 @@ export default defineConfig({
           // access: 'admin',
           component: './TaiChinh/Quy',
         },
+        {
+          name: 'BaoCaoThongKe',
+          path: './bao-cao-thong-ke',
+          // access: 'admin',
+          component: './TaiChinh/BaoCaoThongKe',
+        },
       ],
     },
 
@@ -1614,6 +1620,7 @@ export default defineConfig({
   // Theme for antd: https://ant.design/docs/react/customize-theme-cn
   theme: {
     'primary-color': defaultSettings.primaryColor,
+    'border-radius-base': '8px',
   },
   // esbuild is father build tools
   // https://umijs.org/plugins/plugin-esbuild
