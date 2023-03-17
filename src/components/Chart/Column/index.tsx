@@ -38,13 +38,13 @@ const ColumnChart = (props: {
       }}
       tooltip={{
         formatter: (...args) => ({
-          name: props.xLabel,
+          name: props.yLabel,
           value: new Intl.NumberFormat('vi-VN').format(args[1]),
         }),
       }}
       title={{
         visible: true,
-        text: props.xLabel ?? 'Số lượng',
+        text: props.yLabel ?? 'Số lượng',
         style: {
           fontSize: 14,
           fontFamily: "'Segoe UI', sans-serif",
@@ -52,7 +52,7 @@ const ColumnChart = (props: {
       }}
       meta={{
         y: {
-          alias: props?.xLabel ?? 'Số lượng',
+          alias: props?.yLabel ?? 'Số lượng',
         },
       }}
       onReady={(plot: any) => {

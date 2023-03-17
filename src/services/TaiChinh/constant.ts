@@ -80,3 +80,15 @@ export const QuyMacDinh = {
   quy05: 'Quỹ học bổng khuyến khích học tập',
   quy06: 'Quỹ khen thưởng sinh viên',
 };
+
+export enum EKieuHienThi {
+  NAM = 'nam',
+  THANG = 'thang',
+  NGAY = 'ngay',
+}
+
+export const KieuHienThi = {
+  [EKieuHienThi.NAM]: 'năm',
+  [EKieuHienThi.THANG]: 'tháng',
+  [EKieuHienThi.NGAY]: 'ngày',
+};

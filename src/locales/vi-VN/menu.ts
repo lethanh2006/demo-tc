@@ -186,6 +186,7 @@ export default {
   'menu.TaiChinh.Chi.ChiTietChi': 'Chi tiết chi',
 
   'menu.TaiChinh.Quy': 'Quỹ',
+  'menu.TaiChinh.BaoCaoThongKe': 'Báo cáo thống kê',
 
   'menu.QuanTri.QuanTriTienIchKhac': 'Tiện ích khác',
   'menu.QuanTri.QuanTriTienIchKhac.QuanTriPhanHoi': 'Quản lý phản hồi',
