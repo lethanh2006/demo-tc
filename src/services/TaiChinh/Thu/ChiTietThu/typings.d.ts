@@ -1,4 +1,5 @@
 import type { EDinhKy, EMaDoiTuongApDung, EMaTrangThaiThanhToan } from '../../constant';
+import { type DotThu } from '../DotThu/typings';
 import { type KhoanThu } from '../KhoanThu/typings';
 import { type MucThu } from '../MucThu/typings';
 
@@ -15,11 +16,15 @@ declare module ChiTietThu {
     soTienDaTra: number; // 0;
     soTienConLai: number; // 0;
     soTienHoanTra: number; // 0;
+    dotThu?: DotThu.Record;
+    metadata?: any;
   }
 
   export interface IThongTinKhachHang {
     maKhachHang: string; // 'string';
     hoTen: string; // 'string';
+    email: string; //'string';
+    diaChi: string; // 'string';
     cmtCccd?: string; // 'string';
     soDienThoai?: string; // 'string';
     ngaySinh?: string; // '2000-12-31';

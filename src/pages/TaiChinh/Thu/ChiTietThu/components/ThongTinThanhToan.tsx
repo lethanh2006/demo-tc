@@ -11,16 +11,16 @@ import TableDanhSachKhoanThu from './TableDanhSachKhoanThu';
 
 const ThongTinThanhToan = (props: { setVisible: any }) => {
   const { setVisible } = props;
-  const { record, putChiTietThuModel, getByIdModel, getModel } = useModel('chitietthu');
+  const { record, putThanhToanThuModel, getByIdModel, getModel } = useModel('chitietthu');
   const [activeTab, setActiveTab] = useState('1');
   const [form] = Form.useForm<ChiTietThu.IThongTinGiaoDich>();
 
   const onFinish = (val: ChiTietThu.IThongTinGiaoDich) => {
-    putChiTietThuModel(
-      record?.ma ?? '',
+    putThanhToanThuModel(
       {
+        maChiTietThu: record?.ma ?? '',
         soTien: val.soTienDaTra,
-        thoiGianGiaoDich: val.thoiGianThucHien,
+        thoiGianThucHien: val.thoiGianThucHien,
       },
       false,
     ).then(() => {

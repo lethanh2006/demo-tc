@@ -1,5 +1,5 @@
 import useInitModel from '@/hooks/useInitModel';
-import { deleteChiTietThu, putChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
+import { deleteChiTietThu, putThanhToanThu } from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import { message } from 'antd';
 import { useState } from 'react';
@@ -10,10 +10,13 @@ export default () => {
   const objInit = useInitModel('chi-tiet-thu', 'condition', setDanhSach, setRecord);
   const { setLoading, setVisibleForm } = objInit;
 
-  const putChiTietThuModel = async (ma: string, payload: any, setVisible?: boolean) => {
+  const putThanhToanThuModel = async (
+    payload: { maChiTietThu: string; thoiGianThucHien: string; soTien: number },
+    setVisible?: boolean,
+  ) => {
     try {
       setLoading(true);
-      const res = await putChiTietThu(ma, payload);
+      const res = await putThanhToanThu(payload);
       message.success('Lưu thành công');
 
       if (setVisible !== false) setVisibleForm(false);
@@ -41,7 +44,7 @@ export default () => {
     setRecord,
     danhSach,
     setDanhSach,
-    putChiTietThuModel,
+    putThanhToanThuModel,
     deleteChiTietThuModel,
     ...objInit,
   };

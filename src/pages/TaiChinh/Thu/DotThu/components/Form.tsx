@@ -1,3 +1,4 @@
+import Upload from '@/components/Upload/UploadMultiFile';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
 import { Button, Card, Col, DatePicker, Form, Input, Row, Select } from 'antd';
@@ -28,18 +29,24 @@ const FormDotThu = () => {
     if (formSubmiting) return;
     setFormSubmiting(true);
 
+    // const urlFileDinhKem = await uploadMultiFile(values?.urlFile?.fileList);
+
     const payload = {
       ...record,
       ...values,
-      description: '',
       kichHoat: false,
       thoiGianBatDau: values.thoiGian[0],
       thoiGianKetThuc: values.thoiGian[1],
     };
 
     if (edit) {
-      putModel(record?._id ?? '', payload, getModel);
-    } else postModel(payload, getModel);
+      putModel(record?._id ?? '', payload, getModel)
+        .then()
+        .finally(() => setFormSubmiting(false));
+    } else
+      postModel(payload, getModel)
+        .then()
+        .finally(() => setFormSubmiting(false));
   };
 
   return (
@@ -107,6 +114,24 @@ const FormDotThu = () => {
               />
             </Form.Item>
           </Col>
+          {!edit ? (
+            <Col span={24}>
+              <Form.Item
+                extra={<div>Dung lượng file không quá 8Mb.</div>}
+                name="urlFile"
+                label="Danh sách thu"
+              >
+                <Upload
+                  otherProps={{
+                    accept: '.xls, .xlsx',
+                    maxCount: 1,
+                    multiple: false,
+                    showUploadList: { showDownloadIcon: false },
+                  }}
+                />
+              </Form.Item>
+            </Col>
+          ) : null}
         </Row>
 
         <Form.Item style={{ textAlign: 'center', marginBottom: 0 }}>

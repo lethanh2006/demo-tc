@@ -3,23 +3,24 @@ import { EMaTrangThaiThanhToan, ETrangThaiThanhToan } from '@/services/TaiChinh/
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import type { IColumn } from '@/utils/interfaces';
 import { inputFormat } from '@/utils/utils';
-import { UnorderedListOutlined } from '@ant-design/icons';
+import { ImportOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { Button, Modal, Tooltip } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import Form from './components/Form';
+import ModalImportChiTietThu from './components/ModalImportChiTietThu';
 import ThongTinThanhToan from './components/ThongTinThanhToan';
 
 const ChiTietThuPage = () => {
-  const { setEdit, setVisibleForm, setRecord, getModel, record, page, limit, condition } =
-    useModel('chitietthu');
+  const { setRecord, getModel, record, page, limit, condition } = useModel('chitietthu');
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
+  const [visibleImport, setVisibleImport] = useState(false);
 
-  const handleEdit = (rec: ChiTietThu.Record) => {
-    setRecord(rec);
-    setVisibleForm(true);
-    setEdit(true);
-  };
+  // const handleEdit = (rec: ChiTietThu.Record) => {
+  //   setRecord(rec);
+  //   setVisibleForm(true);
+  //   setEdit(true);
+  // };
 
   const handleDetail = (rec: ChiTietThu.Record) => {
     setRecord(rec);
@@ -34,6 +35,12 @@ const ChiTietThuPage = () => {
       width: 60,
     },
     {
+      title: 'Mã thanh toán',
+      dataIndex: 'ma',
+      align: 'center',
+      width: 100,
+    },
+    {
       title: 'Họ và tên',
       dataIndex: ['khachHang', 'hoTen'],
       align: 'center',
@@ -41,8 +48,8 @@ const ChiTietThuPage = () => {
       search: 'search',
     },
     {
-      title: 'Nguồn thu',
-      dataIndex: 'ten',
+      title: 'Đợt thu',
+      dataIndex: ['dotThu', 'tenDot'],
       align: 'center',
       width: 100,
       search: 'search',
@@ -133,10 +140,12 @@ const ChiTietThuPage = () => {
         Form={Form}
         formType="Modal"
         widthDrawer={800}
-        scroll={{ x: 900 }}
+        scroll={{ x: 1000 }}
       >
         <div style={{ display: 'inline-flex', gap: 8 }}>
-          <Button>Nhập dữ liệu</Button>
+          <Button icon={<ImportOutlined />} onClick={() => setVisibleImport(true)}>
+            Nhập dữ liệu
+          </Button>
           <Button>Xuất dữ liệu</Button>
         </div>
       </TableBase>
@@ -151,6 +160,8 @@ const ChiTietThuPage = () => {
       >
         {record?._id ? <ThongTinThanhToan setVisible={setVisibleModal} /> : null}
       </Modal>
+
+      <ModalImportChiTietThu visible={visibleImport} setVisible={setVisibleImport} />
     </>
   );
 };

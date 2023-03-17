@@ -23,7 +23,13 @@ const BaoCaoThu = () => {
   }, []);
 
   const onFinish = async (values: ThongKeTaiChinh.TFilterBaoCaoThu) => {
-    await getThongKeThuModel({ ...values, kieuHienThi });
+    const { thoiGian, ...val } = values;
+    await getThongKeThuModel({
+      ...val,
+      thoiGianBatDau: thoiGian?.[0],
+      thoiGianKetThuc: thoiGian?.[1],
+      kieuHienThi,
+    });
   };
 
   const onChangeNguonThu = (nguonThu: any) => {
@@ -43,7 +49,13 @@ const BaoCaoThu = () => {
   const onChangeKieuHienThi = (val: EKieuHienThi) => {
     setKieuHienThi(val);
     form.validateFields().then((values) => {
-      getThongKeThuModel({ ...values, kieuHienThi: val });
+      const { thoiGian, ...val1 } = values;
+      getThongKeThuModel({
+        ...val1,
+        thoiGianBatDau: thoiGian?.[0],
+        thoiGianKetThuc: thoiGian?.[1],
+        kieuHienThi: val,
+      });
     });
   };
 
@@ -101,7 +113,7 @@ const BaoCaoThu = () => {
             />
           </Form.Item>
           <Form.Item name="thoiGian" label="">
-            <DatePicker.RangePicker format={'DD/MM/YYYY'} style={{ width: 250 }} clearIcon />
+            <DatePicker.RangePicker format={'DD/MM/YYYY'} style={{ width: 250 }} allowClear />
           </Form.Item>
           <Button htmlType="submit" type="primary" icon={<ExportOutlined />}>
             Xuất thống kê

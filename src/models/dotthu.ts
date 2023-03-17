@@ -8,7 +8,7 @@ export default () => {
   const [record, setRecord] = useState<DotThu.Record>();
   const [danhSach, setDanhSach] = useState<DotThu.Record[]>();
   const objInit = useInitModel('dot-thu', 'condition', setDanhSach, setRecord);
-  const { setLoading } = objInit;
+  const { setLoading, getAllModel } = objInit;
 
   const kichHoatDotThuModel = async (idDotThu: string, getData: any) => {
     if (!idDotThu) return;
@@ -26,6 +26,10 @@ export default () => {
     getData();
   };
 
+  const getDotThuKichHoatModel = async () => {
+    return getAllModel(false, null, { kichHoat: true });
+  };
+
   return {
     kichHoatDotThuModel,
     tatKichHoatDotThuModel,
@@ -33,6 +37,7 @@ export default () => {
     setRecord,
     danhSach,
     setDanhSach,
+    getDotThuKichHoatModel,
     ...objInit,
   };
 };
