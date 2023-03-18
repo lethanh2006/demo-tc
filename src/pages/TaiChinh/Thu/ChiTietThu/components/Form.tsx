@@ -7,8 +7,7 @@ import TableDanhSachKhoanThu from './TableDanhSachKhoanThu';
 
 const FormChiTietThu = () => {
   const [form] = Form.useForm();
-  const { postModel, putChiTietThuModel, getModel, record, edit, setVisibleForm } =
-    useModel('chitietthu');
+  const { postModel, putModel, getModel, record, edit, setVisibleForm } = useModel('chitietthu');
   const [formSubmiting, setFormSubmiting] = useState(false);
 
   const onFinish = async (values: ChiTietThu.Record) => {
@@ -27,7 +26,7 @@ const FormChiTietThu = () => {
     });
 
     if (edit) {
-      putChiTietThuModel(record?.ma ?? '', payload)
+      putModel(record?.ma ?? '', payload)
         .then(() => {
           getModel();
         })

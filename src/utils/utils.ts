@@ -516,6 +516,14 @@ export const b64toBlob = (b64Data?: string, contentType = '', sliceSize = 512) =
   return blob;
 };
 
+export const blobToBase64 = (file: Blob) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = (error) => reject(error);
+  });
+
 export const ellipse = (text: string | any[], length: number = 20) => {
   let s = '';
   if (text?.length < length) return text;
