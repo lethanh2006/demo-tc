@@ -1,8 +1,11 @@
 import ColumnChart from '@/components/Chart/Column';
 import { EKieuHienThi, KieuHienThi } from '@/services/TaiChinh/constant';
+import { getExportThongKeThu, getTongHopThu } from '@/services/TaiChinh/ThongKe';
 import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
-import { ExportOutlined } from '@ant-design/icons';
+import { tienVietNam } from '@/utils/utils';
+import { ExportOutlined, FilterOutlined } from '@ant-design/icons';
 import { Button, Col, DatePicker, Empty, Form, Row, Select, Spin } from 'antd';
+import fileDownload from 'js-file-download';
 import _ from 'lodash';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
@@ -13,6 +16,7 @@ const BaoCaoThu = () => {
   const { danhSach: danhSachNguonThu, getNguonThuKichHoatModel } = useModel('nguonthu');
   const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
   const { danhSach: danhSachDotThu, getAllModel: getAllDotThu } = useModel('dotthu');
+  const [dataTongHop, setDataTongHop] = useState<{ tongPhaiThu: number; tongDaThu: number }>();
   const [kieuHienThi, setKieuHienThi] = useState(EKieuHienThi.NAM);
   const [form] = Form.useForm<ThongKeTaiChinh.TFilterBaoCaoThu>();
   const currentYear = moment().year();
@@ -24,11 +28,30 @@ const BaoCaoThu = () => {
 
   const onFinish = async (values: ThongKeTaiChinh.TFilterBaoCaoThu) => {
     const { thoiGian, ...val } = values;
-    await getThongKeThuModel({
+    const params = {
       ...val,
       thoiGianBatDau: thoiGian?.[0],
       thoiGianKetThuc: thoiGian?.[1],
       kieuHienThi,
+    };
+    getTongHopThu(params).then((response) => {
+      setDataTongHop(response.data?.data);
+    });
+    await getThongKeThuModel(params);
+  };
+
+  const onExport = () => {
+    form.validateFields().then((values) => {
+      const { thoiGian, ...val } = values;
+      const params = {
+        ...val,
+        thoiGianBatDau: thoiGian?.[0],
+        thoiGianKetThuc: thoiGian?.[1],
+        kieuHienThi,
+      };
+      getExportThongKeThu(params).then((response) => {
+        fileDownload(response.data, 'Thống kê thu.xlsx');
+      });
     });
   };
 
@@ -115,7 +138,10 @@ const BaoCaoThu = () => {
           <Form.Item name="thoiGian" label="">
             <DatePicker.RangePicker format={'DD/MM/YYYY'} style={{ width: 250 }} allowClear />
           </Form.Item>
-          <Button htmlType="submit" type="primary" icon={<ExportOutlined />}>
+          <Button htmlType="submit" type="primary" icon={<FilterOutlined />}>
+            Thống kê
+          </Button>
+          <Button icon={<ExportOutlined />} onClick={onExport}>
             Xuất thống kê
           </Button>
         </Row>
@@ -123,9 +149,9 @@ const BaoCaoThu = () => {
 
       <Row gutter={[16, 16]}>
         <Col span={24} md={12}>
-          Tổng phải thu: <b>23.000.000.000đ</b>
+          Tổng phải thu: <b>{tienVietNam(dataTongHop?.tongPhaiThu ?? 0)}</b>
           <br />
-          Tổng đã thu: <b>23.000.000.000đ</b>
+          Tổng đã thu: <b>{tienVietNam(dataTongHop?.tongDaThu ?? 0)}</b>
         </Col>
         <Col span={24} md={12} style={{ textAlign: 'right' }}>
           <Select

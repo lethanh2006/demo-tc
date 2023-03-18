@@ -6,7 +6,7 @@ const BaoCaoThongKePage = () => {
   const [activeTab, setActiveTab] = useState('Thu');
 
   return (
-    <Card title="Báo cáo thống kê" bodyStyle={{ paddingTop: 6 }}>
+    <Card title="Báo cáo thống kê" bodyStyle={{ paddingTop: 18 }}>
       <Tabs onChange={(tab) => setActiveTab(tab)} activeKey={activeTab} type="card">
         <Tabs.TabPane key="Thu" tab="Thu" />
         <Tabs.TabPane key="Chi" tab="Chi" />
