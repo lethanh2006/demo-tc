@@ -26,8 +26,8 @@ export default () => {
     getData();
   };
 
-  const getDotThuKichHoatModel = async () => {
-    return getAllModel(false, null, { kichHoat: true });
+  const getDotThuKichHoatModel = async (khoanThu?: string) => {
+    return getAllModel(false, null, { kichHoat: true, khoanThu });
   };
 
   return {

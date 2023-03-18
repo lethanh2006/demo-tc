@@ -10,3 +10,13 @@ export async function putThanhToanThu(payload: any) {
 export async function deleteChiTietThu(ma: string | number) {
   return axios.delete(`${ip3}/${url}/dong/ma/${ma}`);
 }
+
+export async function getTemplateImport() {
+  return axios.get(`${ip3}/${url}/import/xlsx/template`, {
+    responseType: 'arraybuffer',
+  });
+}
+
+export async function importChiTietThu(payload: any) {
+  return axios.post(`${ip3}/${url}/import/xlsx`, payload);
+}

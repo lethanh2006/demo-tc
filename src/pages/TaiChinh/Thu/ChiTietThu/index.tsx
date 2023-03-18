@@ -1,10 +1,12 @@
 import TableBase from '@/components/Table';
 import { EMaTrangThaiThanhToan, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import type { IColumn } from '@/utils/interfaces';
 import { inputFormat } from '@/utils/utils';
 import { ImportOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Button, Modal, Tooltip } from 'antd';
+import { Button, Dropdown, Menu, Modal, Tooltip } from 'antd';
+import fileDownload from 'js-file-download';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import Form from './components/Form';
@@ -143,9 +145,27 @@ const ChiTietThuPage = () => {
         scroll={{ x: 1000 }}
       >
         <div style={{ display: 'inline-flex', gap: 8 }}>
-          <Button icon={<ImportOutlined />} onClick={() => setVisibleImport(true)}>
-            Nhập dữ liệu
-          </Button>
+          <Dropdown
+            overlay={
+              <Menu>
+                <Menu.Item
+                  key="1"
+                  onClick={() =>
+                    getTemplateImport().then((response) => {
+                      fileDownload(response.data, 'Biểu mẫu import Chi tiết thu.xlsx');
+                    })
+                  }
+                >
+                  Tải biểu mẫu
+                </Menu.Item>
+                <Menu.Item key="2" onClick={() => setVisibleImport(true)}>
+                  Nhập dữ liệu
+                </Menu.Item>
+              </Menu>
+            }
+          >
+            <Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
+          </Dropdown>
           <Button>Xuất dữ liệu</Button>
         </div>
       </TableBase>

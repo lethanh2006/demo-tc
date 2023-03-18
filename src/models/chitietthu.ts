@@ -1,5 +1,9 @@
 import useInitModel from '@/hooks/useInitModel';
-import { deleteChiTietThu, putThanhToanThu } from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
+import {
+  deleteChiTietThu,
+  importChiTietThu,
+  putThanhToanThu,
+} from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import { message } from 'antd';
 import { useState } from 'react';
@@ -39,6 +43,17 @@ export default () => {
     }
   };
 
+  const importChiTietThuModel = async (payload: any) => {
+    try {
+      setLoading(true);
+      await importChiTietThu(payload);
+      message.success('Import thành công');
+    } catch (err) {
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return {
     record,
     setRecord,
@@ -46,6 +61,7 @@ export default () => {
     setDanhSach,
     putThanhToanThuModel,
     deleteChiTietThuModel,
+    importChiTietThuModel,
     ...objInit,
   };
 };
