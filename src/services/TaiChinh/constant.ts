@@ -88,7 +88,7 @@ export enum EKieuHienThi {
 }
 
 export const KieuHienThi = {
-  [EKieuHienThi.NAM]: 'năm',
-  [EKieuHienThi.THANG]: 'tháng',
-  [EKieuHienThi.NGAY]: 'ngày',
+  [EKieuHienThi.NAM]: 'Năm',
+  [EKieuHienThi.THANG]: 'Tháng',
+  [EKieuHienThi.NGAY]: 'Ngày',
 };

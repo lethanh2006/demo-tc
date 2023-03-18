@@ -2,41 +2,50 @@ import Upload from '@/components/Upload/UploadMultiFile';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
 import { Button, Card, Col, DatePicker, Form, Input, Row, Select } from 'antd';
-import moment from 'moment';
+import moment, { type Moment } from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 const FormDotThu = () => {
-  const [form] = Form.useForm();
+  const [form] = Form.useForm<DotThu.Record & { thoiGian: Moment[] }>();
   const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('dotthu');
+  const { danhSach: danhSachNguonThu, getAllModel: getAllNguonThu } = useModel('nguonthu');
   const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
   const { danhSach: danhSachMucThu, getAllModel: getAllMucThu } = useModel('mucthu');
   const [formSubmiting, setFormSubmiting] = useState(false);
 
+  const onChangeNguonThu = (nguonThu: string) => {
+    getAllKhoanThu(false, undefined, { nguonThu });
+    form.setFieldsValue({ khoanThu: undefined, danhSachMucThu: [] });
+  };
+
   const onChangeKhoanThu = (khoanThu: string) => {
     getAllMucThu(false, undefined, { khoanThu });
+    form.setFieldsValue({ danhSachMucThu: [] });
   };
 
   useEffect(() => {
-    getAllKhoanThu();
+    getAllNguonThu();
   }, []);
 
   useEffect(() => {
+    if (record?.nguonThu?._id) onChangeNguonThu(record.nguonThu._id);
     if (record?.khoanThu?._id) onChangeKhoanThu(record.khoanThu._id);
   }, [record?._id]);
 
-  const onFinish = async (values: DotThu.Record & { thoiGian: any[] }) => {
+  const onFinish = async (values: DotThu.Record & { thoiGian: Moment[] }) => {
     if (formSubmiting) return;
     setFormSubmiting(true);
 
     // const urlFileDinhKem = await uploadMultiFile(values?.urlFile?.fileList);
 
+    const { thoiGian, ...val } = values;
     const payload = {
       ...record,
-      ...values,
+      ...val,
       kichHoat: false,
-      thoiGianBatDau: values.thoiGian[0],
-      thoiGianKetThuc: values.thoiGian[1],
+      thoiGianBatDau: values.thoiGian[0].toISOString(),
+      thoiGianKetThuc: values.thoiGian[1].toISOString(),
     };
 
     if (edit) {
@@ -75,6 +84,25 @@ const FormDotThu = () => {
               }
             >
               <DatePicker.RangePicker style={{ width: '100%' }} format="DD/MM/YYYY" />
+            </Form.Item>
+          </Col>
+
+          <Col span={24}>
+            <Form.Item
+              name={'nguonThu'}
+              label="Nguồn thu"
+              rules={[...rules.required]}
+              initialValue={record?.nguonThu?._id}
+            >
+              <Select
+                options={danhSachNguonThu?.map((item) => ({
+                  key: item._id,
+                  value: item._id,
+                  label: [item.ma, item.name].join(' - '),
+                }))}
+                onChange={onChangeNguonThu}
+                placeholder="Chọn nguồn thu"
+              />
             </Form.Item>
           </Col>
 

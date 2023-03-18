@@ -1,3 +1,4 @@
+import { Moment } from 'moment';
 import { type EKieuHienThi } from '../constant';
 
 declare module ThongKeTaiChinh {
@@ -15,7 +16,7 @@ declare module ThongKeTaiChinh {
     nguon?: string;
     khoan?: string;
     dot?: string;
-    thoiGian?: string[];
+    thoiGian?: Moment[];
     thoiGianBatDau?: string;
     thoiGianKetThuc?: string;
     kieuHienThi?: EKieuHienThi;

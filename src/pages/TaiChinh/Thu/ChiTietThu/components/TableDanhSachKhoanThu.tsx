@@ -129,7 +129,7 @@ const TableDanhSachKhoanThu = (props: any) => {
           rowKey={(rec) => rec.stt ?? -1}
           summary={(data) => {
             let sum = 0;
-            data.forEach(({ giaTien }) => (sum += giaTien ?? 0));
+            data.forEach(({ giaTien, soLuong }) => (sum += giaTien * soLuong));
             return (
               <Table.Summary fixed>
                 <Table.Summary.Row>

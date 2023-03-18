@@ -3,8 +3,8 @@ import { EKieuHienThi, KieuHienThi } from '@/services/TaiChinh/constant';
 import { getExportThongKeThu, getTongHopThu } from '@/services/TaiChinh/ThongKe';
 import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
 import { tienVietNam } from '@/utils/utils';
-import { ExportOutlined, FilterOutlined } from '@ant-design/icons';
-import { Button, Col, DatePicker, Empty, Form, Row, Select, Spin } from 'antd';
+import { ExportOutlined } from '@ant-design/icons';
+import { Button, Col, DatePicker, Empty, Form, Radio, Row, Select, Spin } from 'antd';
 import fileDownload from 'js-file-download';
 import _ from 'lodash';
 import moment from 'moment';
@@ -18,65 +18,74 @@ const BaoCaoThu = () => {
   const { danhSach: danhSachDotThu, getAllModel: getAllDotThu } = useModel('dotthu');
   const [dataTongHop, setDataTongHop] = useState<{ tongPhaiThu: number; tongDaThu: number }>();
   const [kieuHienThi, setKieuHienThi] = useState(EKieuHienThi.NAM);
+  const [filterParams, setFilterParams] = useState<ThongKeTaiChinh.TFilterBaoCaoThu>();
   const [form] = Form.useForm<ThongKeTaiChinh.TFilterBaoCaoThu>();
   const currentYear = moment().year();
+
+  const getParams = (values: ThongKeTaiChinh.TFilterBaoCaoThu) => {
+    const { thoiGian, ...val } = values;
+    const params = {
+      ...val,
+      thoiGianBatDau: thoiGian?.[0].toISOString(),
+      thoiGianKetThuc: thoiGian?.[1].toISOString(),
+      kieuHienThi,
+    };
+    setFilterParams(params);
+    return params;
+  };
+
+  const onFinish = () => {
+    form.validateFields().then((values) => {
+      const params = getParams(values);
+      getTongHopThu(params).then((response) => {
+        setDataTongHop(response.data?.data);
+      });
+      getThongKeThuModel(params);
+    });
+  };
 
   useEffect(() => {
     form.setFieldsValue({ nam: currentYear });
     getNguonThuKichHoatModel();
+    onFinish();
   }, []);
-
-  const onFinish = async (values: ThongKeTaiChinh.TFilterBaoCaoThu) => {
-    const { thoiGian, ...val } = values;
-    const params = {
-      ...val,
-      thoiGianBatDau: thoiGian?.[0],
-      thoiGianKetThuc: thoiGian?.[1],
-      kieuHienThi,
-    };
-    getTongHopThu(params).then((response) => {
-      setDataTongHop(response.data?.data);
-    });
-    await getThongKeThuModel(params);
-  };
 
   const onExport = () => {
     form.validateFields().then((values) => {
-      const { thoiGian, ...val } = values;
-      const params = {
-        ...val,
-        thoiGianBatDau: thoiGian?.[0],
-        thoiGianKetThuc: thoiGian?.[1],
-        kieuHienThi,
-      };
+      const params = getParams(values);
       getExportThongKeThu(params).then((response) => {
         fileDownload(response.data, 'Thống kê thu.xlsx');
       });
     });
   };
 
+  const onChangeNam = (nam: any) => {
+    if (kieuHienThi === EKieuHienThi.NGAY && !nam) setKieuHienThi(EKieuHienThi.NAM);
+    onFinish();
+  };
+
   const onChangeNguonThu = (nguonThu: any) => {
     if (nguonThu) {
       getAllKhoanThu(false, undefined, { nguonThu });
-      form.setFieldsValue({ khoan: undefined, dot: undefined });
     }
+    form.setFieldsValue({ khoan: undefined, dot: undefined });
+    onFinish();
   };
 
   const onChangeKhoanThu = (khoanThu: any) => {
     if (khoanThu) {
-      getAllDotThu(false, undefined, { khoanThu });
       form.setFieldsValue({ dot: undefined });
     }
+    getAllDotThu(false, undefined, { khoanThu });
+    onFinish();
   };
 
   const onChangeKieuHienThi = (val: EKieuHienThi) => {
     setKieuHienThi(val);
     form.validateFields().then((values) => {
-      const { thoiGian, ...val1 } = values;
+      const params = getParams(values);
       getThongKeThuModel({
-        ...val1,
-        thoiGianBatDau: thoiGian?.[0],
-        thoiGianKetThuc: thoiGian?.[1],
+        ...params,
         kieuHienThi: val,
       });
     });
@@ -84,7 +93,7 @@ const BaoCaoThu = () => {
 
   return (
     <>
-      <Form form={form} onFinish={onFinish} layout="vertical">
+      <Form form={form} layout="vertical">
         <Row style={{ gap: 8, marginBottom: 16 }}>
           <Form.Item name="nam" label="">
             <Select
@@ -92,6 +101,7 @@ const BaoCaoThu = () => {
               optionFilterProp="label"
               style={{ width: 100 }}
               allowClear
+              onChange={onChangeNam}
             />
           </Form.Item>
           <Form.Item name="nguon" label="">
@@ -108,7 +118,7 @@ const BaoCaoThu = () => {
               allowClear
             />
           </Form.Item>
-          <Form.Item name="khoanThu" label="">
+          <Form.Item name="khoan" label="">
             <Select
               options={danhSachKhoanThu?.map((y) => ({
                 key: y._id,
@@ -122,7 +132,7 @@ const BaoCaoThu = () => {
               allowClear
             />
           </Form.Item>
-          <Form.Item name="dotThu" label="">
+          <Form.Item name="dot" label="">
             <Select
               options={danhSachDotThu?.map((y) => ({
                 key: y._id,
@@ -132,16 +142,20 @@ const BaoCaoThu = () => {
               optionFilterProp="label"
               style={{ width: 250 }}
               placeholder="Chọn đợt thu"
+              onChange={onChangeNam}
               allowClear
             />
           </Form.Item>
           <Form.Item name="thoiGian" label="">
-            <DatePicker.RangePicker format={'DD/MM/YYYY'} style={{ width: 250 }} allowClear />
+            <DatePicker.RangePicker
+              format={'DD/MM/YYYY'}
+              style={{ width: 250 }}
+              onChange={(values) => onChangeNam(values?.[0])}
+              allowClear
+            />
           </Form.Item>
-          <Button htmlType="submit" type="primary" icon={<FilterOutlined />}>
-            Thống kê
-          </Button>
-          <Button icon={<ExportOutlined />} onClick={onExport}>
+
+          <Button type="primary" icon={<ExportOutlined />} onClick={onExport}>
             Xuất thống kê
           </Button>
         </Row>
@@ -154,15 +168,19 @@ const BaoCaoThu = () => {
           Tổng đã thu: <b>{tienVietNam(dataTongHop?.tongDaThu ?? 0)}</b>
         </Col>
         <Col span={24} md={12} style={{ textAlign: 'right' }}>
-          <Select
+          <Radio.Group
+            value={kieuHienThi}
             options={Object.entries(EKieuHienThi).map(([val, item]) => ({
               key: val,
               value: item,
-              label: 'Xem theo ' + KieuHienThi[item],
+              label: KieuHienThi[item],
+              disabled:
+                item === EKieuHienThi.NGAY &&
+                (!filterParams?.nam || !filterParams.dot || !filterParams.thoiGianBatDau),
             }))}
-            value={kieuHienThi}
-            style={{ width: 200, textAlign: 'left' }}
-            onChange={(val) => onChangeKieuHienThi(val)}
+            optionType="button"
+            buttonStyle="solid"
+            onChange={(val) => onChangeKieuHienThi(val.target.value)}
           />
         </Col>
 
