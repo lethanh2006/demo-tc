@@ -92,3 +92,25 @@ export const KieuHienThi = {
   [EKieuHienThi.THANG]: 'Tháng',
   [EKieuHienThi.NGAY]: 'Ngày',
 };
+
+export enum EKieuDichVuThongKe {
+  NGUON = 'nguon',
+  KHOAN = 'khoan',
+  MUC = 'muc',
+}
+
+export const KieuDichVuThu = {
+  [EKieuDichVuThongKe.NGUON]: 'Nguồn thu',
+  [EKieuDichVuThongKe.KHOAN]: 'Khoản thu',
+  [EKieuDichVuThongKe.MUC]: 'Mức thu',
+};
+
+export enum EMaLoaiDichVuKhoanThu {
+  KHONG_TINH_THUE = 'khong',
+  TINH_THUE = 'tinh',
+}
+
+export const LoaiDichVuKhoanThu = {
+  [EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE]: 'Dịch vụ không tính thuế',
+  [EMaLoaiDichVuKhoanThu.TINH_THUE]: 'Dịch vụ có tính thuế',
+};

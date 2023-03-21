@@ -1,3 +1,4 @@
+import { EKieuHienThi } from '@/services/TaiChinh/constant';
 import { getThongKeThu } from '@/services/TaiChinh/ThongKe';
 import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
 import { useState } from 'react';
@@ -5,8 +6,11 @@ import { useState } from 'react';
 export default () => {
   const [record, setRecord] = useState<ThongKeTaiChinh.IRecord>();
   const [loading, setLoading] = useState<boolean>(false);
+  const [filterParams, setFilterParams] = useState<ThongKeTaiChinh.TFilterBaoCao>({
+    kieuHienThi: EKieuHienThi.NAM,
+  } as ThongKeTaiChinh.TFilterBaoCao);
 
-  const getThongKeThuModel = async (params: ThongKeTaiChinh.TFilterBaoCaoThu) => {
+  const getThongKeThuModel = async (params: ThongKeTaiChinh.TFilterBaoCao) => {
     setLoading(true);
     try {
       const res = await getThongKeThu(params);
@@ -24,5 +28,7 @@ export default () => {
     setLoading,
     record,
     getThongKeThuModel,
+    filterParams,
+    setFilterParams,
   };
 };

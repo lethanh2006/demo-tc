@@ -3,6 +3,7 @@ import { Axis, Chart, Coord, Geom, Guide, Label, Legend, Tooltip } from 'bizchar
 
 const Donut = (props: {
   data: { x: any; y: any }[];
+  color?: string[];
   hideLabel?: boolean;
   hideLegend?: boolean;
   height?: number;
@@ -54,7 +55,7 @@ const Donut = (props: {
         <Geom
           type="intervalStack"
           position="percent"
-          color="x"
+          color={props.color ? ['x', props.color] : 'x'}
           tooltip={[
             'x*y*percent',
             (x, y, percent) => {

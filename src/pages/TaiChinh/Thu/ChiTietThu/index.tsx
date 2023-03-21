@@ -5,7 +5,7 @@ import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import type { IColumn } from '@/utils/interfaces';
 import { inputFormat } from '@/utils/utils';
 import { ImportOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Menu, Modal, Tooltip } from 'antd';
+import { Button, Dropdown, Menu, Modal, Tag, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -67,9 +67,23 @@ const ChiTietThuPage = () => {
       title: 'Trạng thái',
       dataIndex: 'trangThai',
       align: 'center',
-      width: 100,
+      width: 120,
       notRegex: true,
-      render: (val) => ETrangThaiThanhToan?.[val] ?? '',
+      render: (val) => (
+        <Tag
+          color={
+            val === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU
+              ? 'green'
+              : val === EMaTrangThaiThanhToan.THANH_TOAN_THUA
+              ? 'orange'
+              : val === EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU
+              ? 'gold'
+              : undefined
+          }
+        >
+          {ETrangThaiThanhToan?.[val] ?? ''}
+        </Tag>
+      ),
       search: 'filterString',
       dataFilter: Object.values(EMaTrangThaiThanhToan).map((ma) => ({
         key: ma,
@@ -94,7 +108,7 @@ const ChiTietThuPage = () => {
     {
       title: 'Thao tác',
       align: 'center',
-      width: 100,
+      width: 80,
       fixed: 'right',
       render: (val, rec) => (
         <>
@@ -142,7 +156,7 @@ const ChiTietThuPage = () => {
         Form={Form}
         formType="Modal"
         widthDrawer={800}
-        scroll={{ x: 1000 }}
+        scroll={{ x: 1100 }}
       >
         <div style={{ display: 'inline-flex', gap: 8 }}>
           <Dropdown

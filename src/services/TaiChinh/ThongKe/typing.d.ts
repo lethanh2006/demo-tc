@@ -11,7 +11,7 @@ declare module ThongKeTaiChinh {
     }[];
   }
 
-  export type TFilterBaoCaoThu = {
+  export type TFilterBaoCao = {
     nam: number;
     nguon?: string;
     khoan?: string;

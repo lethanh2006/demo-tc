@@ -4,22 +4,21 @@ import type { ChiTietChi } from '@/services/TaiChinh/Chi/ChiTietChi/typings';
 import type { IColumn } from '@/utils/interfaces';
 import { inputFormat } from '@/utils/utils';
 import { UnorderedListOutlined } from '@ant-design/icons';
-import { Button, Modal, Tooltip } from 'antd';
+import { Button, Modal, Tag, Tooltip } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import Form from './components/Form';
 import ThongTinThanhToan from './components/ThongTinThanhToan';
 
 const ChiTietChiPage = () => {
-  const { setEdit, setVisibleForm, setRecord, getModel, record, page, limit, condition } =
-    useModel('chitietchi');
+  const { setRecord, getModel, record, page, limit, condition } = useModel('chitietchi');
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
-  const handleEdit = (rec: ChiTietChi.Record) => {
-    setRecord(rec);
-    setVisibleForm(true);
-    setEdit(true);
-  };
+  // const handleEdit = (rec: ChiTietChi.Record) => {
+  //   setRecord(rec);
+  //   setVisibleForm(true);
+  //   setEdit(true);
+  // };
 
   const handleDetail = (rec: ChiTietChi.Record) => {
     setRecord(rec);
@@ -56,8 +55,22 @@ const ChiTietChiPage = () => {
       title: 'Trạng thái',
       dataIndex: 'trangThai',
       align: 'center',
-      width: 100,
-      render: (val) => ETrangThaiThanhToan?.[val] ?? '',
+      width: 120,
+      render: (val) => (
+        <Tag
+          color={
+            val === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU
+              ? 'green'
+              : val === EMaTrangThaiThanhToan.THANH_TOAN_THUA
+              ? 'orange'
+              : val === EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU
+              ? 'gold'
+              : undefined
+          }
+        >
+          {ETrangThaiThanhToan?.[val] ?? ''}
+        </Tag>
+      ),
       search: 'filterString',
       dataFilter: Object.values(EMaTrangThaiThanhToan).map((ma) => ({
         key: ma,
@@ -82,7 +95,7 @@ const ChiTietChiPage = () => {
     {
       title: 'Thao tác',
       align: 'center',
-      width: 100,
+      width: 80,
       fixed: 'right',
       render: (val, rec) => (
         <>
@@ -130,7 +143,7 @@ const ChiTietChiPage = () => {
         Form={Form}
         formType="Modal"
         widthDrawer={800}
-        scroll={{ x: 900 }}
+        scroll={{ x: 1000 }}
       >
         <div style={{ display: 'inline-flex', gap: 8 }}>
           <Button>Nhập dữ liệu</Button>

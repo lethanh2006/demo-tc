@@ -1,7 +1,13 @@
-import { EDinhKy, EMaDoiTuongApDung, EDoiTuongApDung } from '@/services/TaiChinh/constant';
+import {
+  EDinhKy,
+  EMaDoiTuongApDung,
+  EDoiTuongApDung,
+  LoaiDichVuKhoanThu,
+  EMaLoaiDichVuKhoanThu,
+} from '@/services/TaiChinh/constant';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import rules from '@/utils/rules';
-import { Button, Card, Checkbox, Col, Form, Input, Row, Select } from 'antd';
+import { Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
@@ -13,6 +19,9 @@ const FormKhoanThu = () => {
   );
   const { danhSach: danhSachNguonThu, getModel: getModelNguonThu } = useModel('nguonthu');
   const [formSubmiting, setFormSubmiting] = useState(false);
+  const [loaiDichVu, setLoaiDichVu] = useState<EMaLoaiDichVuKhoanThu>(
+    EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE,
+  );
 
   useEffect(() => {
     getModelNguonThu();
@@ -94,6 +103,43 @@ const FormKhoanThu = () => {
               />
             </Form.Item>
           </Col>
+
+          <Col xs={12}>
+            <Form.Item
+              name="loaiDichVu"
+              label="Loại dịch vụ"
+              rules={[...rules.required]}
+              initialValue={record?.ma ?? EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE}
+            >
+              <Select
+                options={Object.entries(EMaLoaiDichVuKhoanThu).map(([item, value]) => ({
+                  key: value,
+                  value,
+                  label: LoaiDichVuKhoanThu[value],
+                }))}
+                onChange={(val) => setLoaiDichVu(val as EMaLoaiDichVuKhoanThu)}
+              />
+            </Form.Item>
+          </Col>
+          {loaiDichVu === EMaLoaiDichVuKhoanThu.TINH_THUE ? (
+            <Col xs={12}>
+              <Form.Item
+                name="phanTramThue"
+                label="Mức thuế GTGT"
+                rules={[...rules.required]}
+                initialValue={record?.thuTheoDot}
+              >
+                <InputNumber
+                  min={0}
+                  max={100}
+                  formatter={(value) => `${value}%`}
+                  parser={(value) => Number.parseInt(value!.replace('%', ''))}
+                  style={{ width: '100%' }}
+                />
+              </Form.Item>
+            </Col>
+          ) : null}
+
           <Col xs={24}>
             <Form.Item
               name="thuocTinhLoc"

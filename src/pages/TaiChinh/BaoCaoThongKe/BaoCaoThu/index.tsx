@@ -1,34 +1,34 @@
-import ColumnChart from '@/components/Chart/Column';
-import { EKieuHienThi, KieuHienThi } from '@/services/TaiChinh/constant';
+import { EKieuHienThi } from '@/services/TaiChinh/constant';
 import { getExportThongKeThu, getTongHopThu } from '@/services/TaiChinh/ThongKe';
 import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
 import { tienVietNam } from '@/utils/utils';
 import { ExportOutlined } from '@ant-design/icons';
-import { Button, Col, DatePicker, Empty, Form, Radio, Row, Select, Spin } from 'antd';
+import { Button, Col, DatePicker, Form, Row, Select } from 'antd';
 import fileDownload from 'js-file-download';
 import _ from 'lodash';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
+import BaoCaoThuTheoDichVu from './BaoCaoThuTheoDichVu';
+import BaoCaoThuTheoNgay from './BaoCaoThuTheoNgay';
+import BaoCaoThuTheoTrangThai from './BaoCaoThuTheoTrangThai';
 
 const BaoCaoThu = () => {
-  const { getThongKeThuModel, record, loading } = useModel('thongketaichinh');
+  const { setFilterParams, filterParams } = useModel('thongketaichinh');
   const { danhSach: danhSachNguonThu, getNguonThuKichHoatModel } = useModel('nguonthu');
   const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
   const { danhSach: danhSachDotThu, getAllModel: getAllDotThu } = useModel('dotthu');
   const [dataTongHop, setDataTongHop] = useState<{ tongPhaiThu: number; tongDaThu: number }>();
-  const [kieuHienThi, setKieuHienThi] = useState(EKieuHienThi.NAM);
-  const [filterParams, setFilterParams] = useState<ThongKeTaiChinh.TFilterBaoCaoThu>();
-  const [form] = Form.useForm<ThongKeTaiChinh.TFilterBaoCaoThu>();
+  const [form] = Form.useForm<ThongKeTaiChinh.TFilterBaoCao>();
   const currentYear = moment().year();
 
-  const getParams = (values: ThongKeTaiChinh.TFilterBaoCaoThu) => {
-    const { thoiGian, ...val } = values;
+  const getParams = (values: ThongKeTaiChinh.TFilterBaoCao) => {
+    const { thoiGian, kieuHienThi, ...val } = values;
     const params = {
+      ...filterParams,
       ...val,
       thoiGianBatDau: thoiGian?.[0].toISOString(),
       thoiGianKetThuc: thoiGian?.[1].toISOString(),
-      kieuHienThi,
     };
     setFilterParams(params);
     return params;
@@ -40,12 +40,10 @@ const BaoCaoThu = () => {
       getTongHopThu(params).then((response) => {
         setDataTongHop(response.data?.data);
       });
-      getThongKeThuModel(params);
     });
   };
 
   useEffect(() => {
-    form.setFieldsValue({ nam: currentYear });
     getNguonThuKichHoatModel();
     onFinish();
   }, []);
@@ -60,7 +58,8 @@ const BaoCaoThu = () => {
   };
 
   const onChangeNam = (nam: any) => {
-    if (kieuHienThi === EKieuHienThi.NGAY && !nam) setKieuHienThi(EKieuHienThi.NAM);
+    if (filterParams?.kieuHienThi === EKieuHienThi.NGAY && !nam)
+      setFilterParams({ ...filterParams, kieuHienThi: EKieuHienThi.NAM });
     onFinish();
   };
 
@@ -80,22 +79,11 @@ const BaoCaoThu = () => {
     onFinish();
   };
 
-  const onChangeKieuHienThi = (val: EKieuHienThi) => {
-    setKieuHienThi(val);
-    form.validateFields().then((values) => {
-      const params = getParams(values);
-      getThongKeThuModel({
-        ...params,
-        kieuHienThi: val,
-      });
-    });
-  };
-
   return (
     <>
       <Form form={form} layout="vertical">
         <Row style={{ gap: 8, marginBottom: 16 }}>
-          <Form.Item name="nam" label="">
+          <Form.Item name="nam" label="" initialValue={currentYear}>
             <Select
               options={_.range(2023, currentYear + 1).map((y) => ({ key: y, value: y, label: y }))}
               optionFilterProp="label"
@@ -162,41 +150,20 @@ const BaoCaoThu = () => {
       </Form>
 
       <Row gutter={[16, 16]}>
-        <Col span={24} md={12}>
+        <Col span={24}>
           Tổng phải thu: <b>{tienVietNam(dataTongHop?.tongPhaiThu ?? 0)}</b>
           <br />
           Tổng đã thu: <b>{tienVietNam(dataTongHop?.tongDaThu ?? 0)}</b>
         </Col>
-        <Col span={24} md={12} style={{ textAlign: 'right' }}>
-          <Radio.Group
-            value={kieuHienThi}
-            options={Object.entries(EKieuHienThi).map(([val, item]) => ({
-              key: val,
-              value: item,
-              label: KieuHienThi[item],
-              disabled:
-                item === EKieuHienThi.NGAY &&
-                (!filterParams?.nam || !filterParams.dot || !filterParams.thoiGianBatDau),
-            }))}
-            optionType="button"
-            buttonStyle="solid"
-            onChange={(val) => onChangeKieuHienThi(val.target.value)}
-          />
-        </Col>
 
         <Col span={24}>
-          <Spin spinning={loading}>
-            {record?.duLieu.length ? (
-              <ColumnChart
-                height={500}
-                xLabel={record?.tenTrucX}
-                yLabel={record?.tenTrucY}
-                data={record?.duLieu?.map((item) => ({ x: item.ten, y: item.giaTri })) ?? []}
-              />
-            ) : (
-              <Empty description="Không có dữ liệu thống kê" style={{ margin: '32px 0' }} />
-            )}
-          </Spin>
+          <BaoCaoThuTheoNgay />
+        </Col>
+        <Col span={24}>
+          <BaoCaoThuTheoDichVu />
+        </Col>
+        <Col span={24}>
+          <BaoCaoThuTheoTrangThai />
         </Col>
       </Row>
     </>
