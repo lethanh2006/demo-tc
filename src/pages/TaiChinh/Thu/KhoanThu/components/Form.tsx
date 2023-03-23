@@ -4,6 +4,8 @@ import {
   EDoiTuongApDung,
   LoaiDichVuKhoanThu,
   EMaLoaiDichVuKhoanThu,
+  ELoaiXuatHoaDon,
+  LoaiXuatHoaDon,
 } from '@/services/TaiChinh/constant';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import rules from '@/utils/rules';
@@ -20,7 +22,7 @@ const FormKhoanThu = () => {
   const { danhSach: danhSachNguonThu, getModel: getModelNguonThu } = useModel('nguonthu');
   const [formSubmiting, setFormSubmiting] = useState(false);
   const [loaiDichVu, setLoaiDichVu] = useState<EMaLoaiDichVuKhoanThu>(
-    EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE,
+    record?.loaiDichVu ?? EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE,
   );
 
   useEffect(() => {
@@ -38,14 +40,19 @@ const FormKhoanThu = () => {
     };
 
     if (edit) {
-      putModel(record?._id ?? '', payload, getModel);
-    } else postModel(payload, getModel);
+      putModel(record?._id ?? '', payload, getModel)
+        .then()
+        .finally(() => setFormSubmiting(false));
+    } else
+      postModel(payload, getModel)
+        .then()
+        .finally(() => setFormSubmiting(false));
   };
 
   return (
     <Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
       <Form onFinish={onFinish} form={form} layout="vertical">
-        <Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+        <Row gutter={[12, 12]}>
           <Col xs={24}>
             <Form.Item
               name="ten"
@@ -66,14 +73,7 @@ const FormKhoanThu = () => {
               <Input placeholder="Mã khoản thu" />
             </Form.Item>
           </Col>
-          <Col xs={12}>
-            <Form.Item name="thuTheoDot" label=" " initialValue={record?.thuTheoDot}>
-              <Checkbox onChange={(e) => setThuTheoDot(e.target.checked)} checked={thuTheoDot}>
-                Thu theo đợt
-              </Checkbox>
-            </Form.Item>
-          </Col>
-          <Col xs={24}>
+          <Col xs={24} md={12}>
             <Form.Item
               name="nguonThu"
               label="Nguồn thu"
@@ -90,7 +90,8 @@ const FormKhoanThu = () => {
               />
             </Form.Item>
           </Col>
-          <Col span={24}>
+
+          <Col span={24} md={12}>
             <Form.Item initialValue={record?.dinhKy} name="dinhKy" label="Định kỳ">
               <Select
                 placeholder="Định kỳ"
@@ -103,13 +104,20 @@ const FormKhoanThu = () => {
               />
             </Form.Item>
           </Col>
+          <Col xs={12}>
+            <Form.Item name="thuTheoDot" label=" " initialValue={record?.thuTheoDot}>
+              <Checkbox onChange={(e) => setThuTheoDot(e.target.checked)} checked={thuTheoDot}>
+                Thu theo đợt
+              </Checkbox>
+            </Form.Item>
+          </Col>
 
           <Col xs={12}>
             <Form.Item
               name="loaiDichVu"
               label="Loại dịch vụ"
               rules={[...rules.required]}
-              initialValue={record?.ma ?? EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE}
+              initialValue={record?.loaiDichVu ?? EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE}
             >
               <Select
                 options={Object.entries(EMaLoaiDichVuKhoanThu).map(([item, value]) => ({
@@ -124,10 +132,10 @@ const FormKhoanThu = () => {
           {loaiDichVu === EMaLoaiDichVuKhoanThu.TINH_THUE ? (
             <Col xs={12}>
               <Form.Item
-                name="phanTramThue"
+                name="mucThue"
                 label="Mức thuế GTGT"
                 rules={[...rules.required]}
-                initialValue={record?.thuTheoDot}
+                initialValue={record?.mucThue}
               >
                 <InputNumber
                   min={0}
@@ -139,8 +147,35 @@ const FormKhoanThu = () => {
               </Form.Item>
             </Col>
           ) : null}
+        </Row>
 
-          <Col xs={24}>
+        <Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+          <Col span={24} md={12}>
+            <Form.Item
+              label="Đơn vị tính"
+              name="donViKhoanThu"
+              rules={[...rules.text, ...rules.length(20)]}
+              initialValue={record?.donViKhoanThu}
+            >
+              <Input />
+            </Form.Item>
+          </Col>
+          <Col span={24} md={12}>
+            <Form.Item
+              label="Xuất hóa đơn"
+              name="xuatHoaDon"
+              initialValue={record?.xuatHoaDon ?? ELoaiXuatHoaDon.TRUC_TIEP}
+            >
+              <Select
+                options={Object.values(ELoaiXuatHoaDon).map((item) => ({
+                  key: item,
+                  value: item,
+                  label: LoaiXuatHoaDon[item],
+                }))}
+              />
+            </Form.Item>
+          </Col>
+          <Col span={24}>
             <Form.Item
               name="thuocTinhLoc"
               label="Đối tượng áp dụng"

@@ -2,7 +2,7 @@ export enum EDinhKy {
   THANG = 'Tháng',
   QUY = 'Quý',
   NAM = 'Năm',
-  KY_HOC = 'Kỳ học',
+  HOC_KY = 'Học kỳ',
   NAM_HOC = 'Năm học',
 }
 
@@ -106,11 +106,21 @@ export const KieuDichVuThu = {
 };
 
 export enum EMaLoaiDichVuKhoanThu {
-  KHONG_TINH_THUE = 'khong',
-  TINH_THUE = 'tinh',
+  KHONG_TINH_THUE = 'KHONG_TINH_THUE',
+  TINH_THUE = 'TINH_THUE',
 }
 
 export const LoaiDichVuKhoanThu = {
   [EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE]: 'Dịch vụ không tính thuế',
   [EMaLoaiDichVuKhoanThu.TINH_THUE]: 'Dịch vụ có tính thuế',
+};
+
+export enum ELoaiXuatHoaDon {
+  NHAP = 'NHAP',
+  TRUC_TIEP = 'TRUC_TIEP',
+}
+
+export const LoaiXuatHoaDon = {
+  [ELoaiXuatHoaDon.NHAP]: 'Xuất nháp',
+  [ELoaiXuatHoaDon.TRUC_TIEP]: 'Xuất trực tiếp',
 };

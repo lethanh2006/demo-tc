@@ -43,7 +43,7 @@ const FormItem = (props: any) => {
     setRecordKhoanChi(kt);
     if (kt?.dinhKy === EDinhKy.NAM_HOC && !danhSachNamHoc.length)
       getAllNamHocModel(['id', 'ten_nam_hoc']).then(setDanhSachNamHoc);
-    else if (kt?.dinhKy === EDinhKy.KY_HOC && !danhSachHocKy.length)
+    else if (kt?.dinhKy === EDinhKy.HOC_KY && !danhSachHocKy.length)
       getAllHocKyModel(['id', 'ma_ky_nam_hoc']).then(setDanhSachHocKy);
 
     const loc = kt?.thuocTinhLoc;
