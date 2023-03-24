@@ -106,8 +106,8 @@ export const KieuDichVuThu = {
 };
 
 export enum EMaLoaiDichVuKhoanThu {
-  KHONG_TINH_THUE = 'KHONG_TINH_THUE',
-  TINH_THUE = 'TINH_THUE',
+  KHONG_TINH_THUE = 'Không tính thuế',
+  TINH_THUE = 'Tính thuế',
 }
 
 export const LoaiDichVuKhoanThu = {
@@ -116,8 +116,8 @@ export const LoaiDichVuKhoanThu = {
 };
 
 export enum ELoaiXuatHoaDon {
-  NHAP = 'NHAP',
-  TRUC_TIEP = 'TRUC_TIEP',
+  NHAP = 'Nháp',
+  TRUC_TIEP = 'Trực tiếp',
 }
 
 export const LoaiXuatHoaDon = {

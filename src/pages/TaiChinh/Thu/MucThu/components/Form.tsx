@@ -77,15 +77,19 @@ const FormItem = (props: any) => {
     setFormSubmiting(true);
 
     const payload = {
-      ...record,
       ...values,
-      kichHoat: false,
+      kichHoat: true,
       donViTienTe,
     };
 
     if (edit) {
-      putModel(record?._id ?? '', payload, getModel).finally(() => setFormSubmiting(false));
-    } else postModel(payload, getModel).finally(() => setFormSubmiting(false));
+      putModel(record?._id ?? '', payload, () => getModel({ khoanThu: khoanThuCoDinh })).finally(
+        () => setFormSubmiting(false),
+      );
+    } else
+      postModel(payload, () => getModel({ khoanThu: khoanThuCoDinh })).finally(() =>
+        setFormSubmiting(false),
+      );
   };
 
   const selectAfter = (
@@ -236,6 +240,7 @@ const FormItem = (props: any) => {
               <InputNumber
                 placeholder="Mức thu"
                 min={0}
+                max={1000000000000}
                 addonAfter={selectAfter}
                 style={{ width: '100%' }}
                 formatter={inputFormat}

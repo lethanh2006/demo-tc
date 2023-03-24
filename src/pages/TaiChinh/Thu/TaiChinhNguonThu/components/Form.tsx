@@ -15,12 +15,17 @@ const FormNguonThu = () => {
     const payload = {
       ...record,
       ...values,
-      kichHoat: false,
+      kichHoat: true,
     };
 
     if (edit) {
-      putModel(record?._id ?? '', payload, getModel);
-    } else postModel(payload, getModel);
+      putModel(record?._id ?? '', payload, getModel)
+        .then()
+        .finally(() => setFormSubmiting(false));
+    } else
+      postModel(payload, getModel)
+        .then()
+        .finally(() => setFormSubmiting(false));
   };
 
   return (

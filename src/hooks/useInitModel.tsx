@@ -101,7 +101,9 @@ const useInitModel = (
       setVisibleForm(false);
     } catch (err) {
       setLoading(false);
+      return Promise.reject(err);
     }
+    return 'ok';
   };
 
   const deleteModel = async (id: string | number, getData?: any) => {

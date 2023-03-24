@@ -621,6 +621,7 @@ export const inputParse = (value?: string): number =>
  * trim string
  */
 export const chuanHoaObject = (obj: any) => {
+  if (!obj) return obj; // undefined or null
   if (typeof obj !== 'object') return trim(obj);
   Object.keys(obj).forEach((key) => (obj[key] = chuanHoaObject(obj[key])));
   return obj;

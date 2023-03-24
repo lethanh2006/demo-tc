@@ -34,9 +34,9 @@ const FormKhoanThu = () => {
     setFormSubmiting(true);
 
     const payload = {
-      ...record,
       ...values,
       thuTheoDot,
+      dinhKy: values.dinhKy ?? null,
     };
 
     if (edit) {
@@ -157,7 +157,7 @@ const FormKhoanThu = () => {
               rules={[...rules.text, ...rules.length(20)]}
               initialValue={record?.donViKhoanThu}
             >
-              <Input />
+              <Input placeholder="Đơn vị tính" />
             </Form.Item>
           </Col>
           <Col span={24} md={12}>

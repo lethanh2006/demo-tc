@@ -1,26 +1,27 @@
 import Upload from '@/components/Upload/UploadMultiFile';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
+import { blobToBase64 } from '@/utils/utils';
 import { Button, Card, Col, DatePicker, Form, Input, Row, Select } from 'antd';
 import moment, { type Moment } from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 const FormDotThu = () => {
-  const [form] = Form.useForm<DotThu.Record & { thoiGian: Moment[] }>();
+  const [form] = Form.useForm<DotThu.Record & { thoiGian: Moment[]; urlFile: any }>();
   const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('dotthu');
   const { danhSach: danhSachNguonThu, getAllModel: getAllNguonThu } = useModel('nguonthu');
   const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
   const { danhSach: danhSachMucThu, getAllModel: getAllMucThu } = useModel('mucthu');
   const [formSubmiting, setFormSubmiting] = useState(false);
 
-  const onChangeNguonThu = (nguonThu: string) => {
-    getAllKhoanThu(false, undefined, { nguonThu });
-    form.setFieldsValue({ khoanThu: undefined, danhSachMucThu: [] });
+  const onChangeNguonThu = (nguonThu: string[]) => {
+    getAllKhoanThu(false, undefined, { nguonThu: { $in: nguonThu } });
+    form.setFieldsValue({ danhSachKhoanThu: [], danhSachMucThu: [] });
   };
 
-  const onChangeKhoanThu = (khoanThu: string) => {
-    getAllMucThu(false, undefined, { khoanThu });
+  const onChangeKhoanThu = (khoanThu: string[]) => {
+    getAllMucThu(false, undefined, { khoanThu: { $in: khoanThu } });
     form.setFieldsValue({ danhSachMucThu: [] });
   };
 
@@ -29,21 +30,21 @@ const FormDotThu = () => {
   }, []);
 
   useEffect(() => {
-    if (record?.nguonThu?._id) onChangeNguonThu(record.nguonThu._id);
-    if (record?.khoanThu?._id) onChangeKhoanThu(record.khoanThu._id);
+    if (record?.danhSachNguonThu) onChangeNguonThu(record.danhSachNguonThu.map((item) => item._id));
+    if (record?.danhSachKhoanThu) onChangeKhoanThu(record.danhSachKhoanThu.map((item) => item._id));
   }, [record?._id]);
 
-  const onFinish = async (values: DotThu.Record & { thoiGian: Moment[] }) => {
+  const onFinish = async (values: DotThu.Record & { thoiGian: Moment[]; urlFile: any }) => {
     if (formSubmiting) return;
     setFormSubmiting(true);
 
-    // const urlFileDinhKem = await uploadMultiFile(values?.urlFile?.fileList);
+    const { urlFile, thoiGian, ...val } = values;
+    const fileBase64 = await blobToBase64(urlFile.fileList[0].originFileObj);
 
-    const { thoiGian, ...val } = values;
     const payload = {
-      ...record,
       ...val,
-      kichHoat: false,
+      fileBase64,
+      kichHoat: true,
       thoiGianBatDau: values.thoiGian[0].toISOString(),
       thoiGianKetThuc: values.thoiGian[1].toISOString(),
     };
@@ -89,10 +90,10 @@ const FormDotThu = () => {
 
           <Col span={24}>
             <Form.Item
-              name={'nguonThu'}
+              name={'danhSachNguonThu'}
               label="Nguồn thu"
               rules={[...rules.required]}
-              initialValue={record?.nguonThu?._id}
+              initialValue={record?.danhSachNguonThu?.map((item) => item._id) ?? []}
             >
               <Select
                 options={danhSachNguonThu?.map((item) => ({
@@ -100,6 +101,7 @@ const FormDotThu = () => {
                   value: item._id,
                   label: [item.ma, item.name].join(' - '),
                 }))}
+                mode="multiple"
                 onChange={onChangeNguonThu}
                 placeholder="Chọn nguồn thu"
               />
@@ -108,10 +110,10 @@ const FormDotThu = () => {
 
           <Col span={24}>
             <Form.Item
-              name={'khoanThu'}
+              name={'danhSachKhoanThu'}
               label="Khoản thu"
               rules={[...rules.required]}
-              initialValue={record?.khoanThu?._id}
+              initialValue={record?.danhSachKhoanThu?.map((item) => item._id) ?? []}
             >
               <Select
                 options={danhSachKhoanThu?.map((item) => ({
@@ -119,6 +121,7 @@ const FormDotThu = () => {
                   value: item._id,
                   label: [item.ma, item.ten].join(' - '),
                 }))}
+                mode="multiple"
                 onChange={onChangeKhoanThu}
                 placeholder="Chọn khoản thu"
               />

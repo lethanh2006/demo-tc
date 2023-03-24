@@ -1,5 +1,6 @@
 import TableBase from '@/components/Table';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
+import { type KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import type { IColumn } from '@/utils/interfaces';
 import { DeleteOutlined, EditOutlined, MenuOutlined, PieChartOutlined } from '@ant-design/icons';
 import { Button, Divider, Popconfirm, Popover, Switch, Tooltip } from 'antd';
@@ -56,8 +57,9 @@ const TaiChinhDotThu = () => {
     },
     {
       title: 'Khoản thu',
-      dataIndex: ['khoanThu', 'ten'],
+      dataIndex: 'danhSachKhoanThu',
       align: 'center',
+      render: (val: KhoanThu.Record[]) => val.map((item) => item.ten).join(', '),
       width: 100,
     },
     {

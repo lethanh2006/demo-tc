@@ -58,7 +58,8 @@ axios.interceptors.response.use(
   (error) => {
     const descriptionError =
       data.error[error?.response?.data?.detail?.errorCode || error?.response?.data?.errorCode] ||
-      error?.response?.data?.detail?.exception?.response?.message?.join(', ') ||
+      (Array.isArray(error?.response?.data?.detail?.exception?.response?.message) &&
+        error?.response?.data?.detail?.exception?.response?.message?.join(', ')) ||
       error?.response?.data?.message ||
       error?.response?.data?.errorDescription ||
       error?.data?.detail?.message ||

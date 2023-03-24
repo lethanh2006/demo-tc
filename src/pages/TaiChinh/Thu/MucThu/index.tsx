@@ -68,6 +68,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
       dataIndex: ['khoanThu', 'ten'],
       align: 'center',
       width: 100,
+      hide: !!khoanThu,
     },
     {
       title: 'Trạng thái',
