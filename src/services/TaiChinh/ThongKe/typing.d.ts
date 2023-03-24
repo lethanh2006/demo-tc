@@ -12,13 +12,13 @@ declare module ThongKeTaiChinh {
   }
 
   export type TFilterBaoCao = {
-    nam: number;
+    nam?: number;
     nguon?: string;
     khoan?: string;
     dot?: string;
     thoiGian?: Moment[];
     thoiGianBatDau?: string;
     thoiGianKetThuc?: string;
-    kieuHienThi?: EKieuHienThi;
+    kieuHienThi: EKieuHienThi;
   };
 }

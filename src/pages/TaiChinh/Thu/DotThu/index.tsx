@@ -59,7 +59,7 @@ const TaiChinhDotThu = () => {
       title: 'Khoản thu',
       dataIndex: 'danhSachKhoanThu',
       align: 'center',
-      render: (val: KhoanThu.Record[]) => val.map((item) => item.ten).join(', '),
+      render: (val: KhoanThu.Record[]) => val?.map((item) => item.ten)?.join(', '),
       width: 100,
     },
     {
