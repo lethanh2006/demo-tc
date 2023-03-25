@@ -87,6 +87,8 @@ const FormKhoanThu = () => {
                   value: item?._id,
                   label: item?.name,
                 }))}
+                showSearch
+                optionFilterProp="label"
               />
             </Form.Item>
           </Col>
@@ -190,6 +192,7 @@ const FormKhoanThu = () => {
                   value: EMaDoiTuongApDung[item],
                   label: EDoiTuongApDung[EMaDoiTuongApDung[item]],
                 }))}
+                showArrow
               />
             </Form.Item>
           </Col>

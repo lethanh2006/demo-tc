@@ -1,6 +1,5 @@
 import TableBase from '@/components/Table';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
-import { type KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import type { IColumn } from '@/utils/interfaces';
 import { DeleteOutlined, EditOutlined, MenuOutlined, PieChartOutlined } from '@ant-design/icons';
 import { Button, Divider, Popconfirm, Popover, Switch, Tooltip } from 'antd';
@@ -55,17 +54,17 @@ const TaiChinhDotThu = () => {
       width: 150,
       search: 'search',
     },
-    {
-      title: 'Khoản thu',
-      dataIndex: 'danhSachKhoanThu',
-      align: 'center',
-      render: (val: KhoanThu.Record[]) => val?.map((item) => item.ten)?.join(', '),
-      width: 100,
-    },
+    // {
+    //   title: 'Khoản thu',
+    //   dataIndex: 'danhSachKhoanThu',
+    //   align: 'center',
+    //   render: (val: KhoanThu.Record[]) => val?.map((item) => item.ten)?.join(', '),
+    //   width: 100,
+    // },
     {
       title: 'Thời gian',
       align: 'center',
-      width: 150,
+      width: 120,
       render: (val, rec) =>
         [
           moment(rec.thoiGianBatDau).format('DD/MM/YYYY'),
@@ -155,7 +154,6 @@ const TaiChinhDotThu = () => {
         title="Đợt thu"
         Form={Form}
         formType="Modal"
-        widthDrawer={600}
         scroll={{ x: 500 }}
       />
 

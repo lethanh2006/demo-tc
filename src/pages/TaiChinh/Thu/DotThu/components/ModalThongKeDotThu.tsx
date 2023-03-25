@@ -9,7 +9,7 @@ import { useModel } from 'umi';
 
 const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) => any }) => {
   const { record: recordDotThu } = useModel('dotthu');
-  const { setFilterParams } = useModel('thongketaichinh');
+  const { setFilterParams, filterParams } = useModel('thongketaichinh');
   const { visible, setVisible } = props;
   const [dataTongHop, setDataTongHop] = useState<{ tongPhaiThu: number; tongDaThu: number }>();
 
@@ -41,9 +41,11 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
           Tổng đã thu: <b>{tienVietNam(dataTongHop?.tongDaThu ?? 0)}</b>
         </Col>
 
-        <Col span={24}>
-          <BaoCaoThuTheoNgay />
-        </Col>
+        {filterParams.dot ? (
+          <Col span={24}>
+            <BaoCaoThuTheoNgay />
+          </Col>
+        ) : null}
 
         <Col span={24}>
           <div style={{ textAlign: 'center' }}>

@@ -265,6 +265,8 @@ const FormItem = (props: any) => {
                 onChange={onChangeKhoanThu}
                 placeholder="Chọn khoản thu"
                 disabled={!!khoanThuCoDinh}
+                showSearch
+                optionFilterProp="label"
               />
             </Form.Item>
           </Col>

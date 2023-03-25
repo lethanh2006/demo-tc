@@ -17,7 +17,7 @@ const ColumnChart = (props: {
       xAxis={{
         label: {
           autoHide: true,
-          autoRotate: false,
+          autoRotate: true,
           style: {
             fontSize: 12,
           },
@@ -27,14 +27,19 @@ const ColumnChart = (props: {
           visible: false,
         },
       }}
+      columnSize={30}
       yAxis={{
         label: {
           formatter: (name) => new Intl.NumberFormat('vi-VN').format(Number.parseInt(name)),
+          autoRotate: true,
         },
         visible: true,
         title: {
           visible: false,
         },
+      }}
+      scrollbar={{
+        type: 'horizontal',
       }}
       tooltip={{
         formatter: (...args) => ({

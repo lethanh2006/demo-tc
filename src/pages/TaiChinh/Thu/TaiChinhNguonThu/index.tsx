@@ -125,7 +125,6 @@ const TaiChinhNguonThu = () => {
       title="Nguồn thu"
       Form={formTable}
       formType="Modal"
-      widthDrawer={600}
       scroll={{ x: 500 }}
     />
   );

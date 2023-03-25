@@ -2,37 +2,38 @@ import Upload from '@/components/Upload/UploadMultiFile';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
 import { blobToBase64 } from '@/utils/utils';
-import { Button, Card, Col, DatePicker, Form, Input, Row, Select } from 'antd';
+import { DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { Button, Card, Col, DatePicker, Form, Input, Popover, Row } from 'antd';
 import moment, { type Moment } from 'moment';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useModel } from 'umi';
 
 const FormDotThu = () => {
   const [form] = Form.useForm<DotThu.Record & { thoiGian: Moment[]; urlFile: any }>();
   const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('dotthu');
-  const { danhSach: danhSachNguonThu, getAllModel: getAllNguonThu } = useModel('nguonthu');
-  const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
-  const { danhSach: danhSachMucThu, getAllModel: getAllMucThu } = useModel('mucthu');
+  // const { danhSach: danhSachNguonThu, getAllModel: getAllNguonThu } = useModel('nguonthu');
+  // const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
+  // const { danhSach: danhSachMucThu, getAllModel: getAllMucThu } = useModel('mucthu');
   const [formSubmiting, setFormSubmiting] = useState(false);
 
-  const onChangeNguonThu = (nguonThu: string[]) => {
-    getAllKhoanThu(false, undefined, { nguonThu: { $in: nguonThu } });
-    form.setFieldsValue({ danhSachKhoanThu: [], danhSachMucThu: [] });
-  };
+  // const onChangeNguonThu = (nguonThu: string[]) => {
+  //   getAllKhoanThu(false, undefined, { nguonThu: { $in: nguonThu } });
+  //   form.setFieldsValue({ danhSachKhoanThu: [], danhSachMucThu: [] });
+  // };
 
-  const onChangeKhoanThu = (khoanThu: string[]) => {
-    getAllMucThu(false, undefined, { khoanThu: { $in: khoanThu } });
-    form.setFieldsValue({ danhSachMucThu: [] });
-  };
+  // const onChangeKhoanThu = (khoanThu: string[]) => {
+  //   getAllMucThu(false, undefined, { khoanThu: { $in: khoanThu } });
+  //   form.setFieldsValue({ danhSachMucThu: [] });
+  // };
 
-  useEffect(() => {
-    getAllNguonThu();
-  }, []);
+  // useEffect(() => {
+  //   getAllNguonThu();
+  // }, []);
 
-  useEffect(() => {
-    if (record?.danhSachNguonThu) onChangeNguonThu(record.danhSachNguonThu.map((item) => item._id));
-    if (record?.danhSachKhoanThu) onChangeKhoanThu(record.danhSachKhoanThu.map((item) => item._id));
-  }, [record?._id]);
+  // useEffect(() => {
+  //   if (record?.danhSachNguonThu) onChangeNguonThu(record.danhSachNguonThu.map((item) => item._id));
+  //   if (record?.danhSachKhoanThu) onChangeKhoanThu(record.danhSachKhoanThu.map((item) => item._id));
+  // }, [record?._id]);
 
   const onFinish = async (values: DotThu.Record & { thoiGian: Moment[]; urlFile: any }) => {
     if (formSubmiting) return;
@@ -88,7 +89,7 @@ const FormDotThu = () => {
             </Form.Item>
           </Col>
 
-          <Col span={24}>
+          {/* <Col span={24}>
             <Form.Item
               name={'danhSachNguonThu'}
               label="Nguồn thu"
@@ -144,13 +145,33 @@ const FormDotThu = () => {
                 placeholder="Chọn mức thu"
               />
             </Form.Item>
-          </Col>
+          </Col> */}
           {!edit ? (
             <Col span={24}>
               <Form.Item
                 extra={<div>Dung lượng file không quá 8Mb.</div>}
                 name="urlFile"
-                label="Danh sách thu"
+                label={
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                    <span>Danh sách thu</span>
+                    <Popover
+                      title="Danh sách thu"
+                      content={
+                        <>
+                          <p>
+                            Nhập danh sách chi tiết của đợt thu từ file Excel.
+                            <br />
+                          </p>
+                          <Button icon={<DownloadOutlined />} type="link">
+                            Tải về biểu mẫu
+                          </Button>
+                        </>
+                      }
+                    >
+                      <InfoCircleOutlined />
+                    </Popover>
+                  </div>
+                }
               >
                 <Upload
                   otherProps={{
