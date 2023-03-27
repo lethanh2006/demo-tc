@@ -1,5 +1,5 @@
 import { type Moment } from 'moment';
-import { type EKieuHienThi } from '../constant';
+import { type EKieuDichVuThongKe, type EKieuHienThi } from '../constant';
 
 declare module ThongKeTaiChinh {
   export interface IRecord {
@@ -20,5 +20,6 @@ declare module ThongKeTaiChinh {
     thoiGianBatDau?: string;
     thoiGianKetThuc?: string;
     kieuHienThi: EKieuHienThi;
+    dichVu?: EKieuDichVuThongKe;
   };
 }

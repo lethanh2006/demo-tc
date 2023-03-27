@@ -8,6 +8,14 @@ export async function getThongKeThu(params: ThongKeTaiChinh.TFilterBaoCao) {
   return axios.get(`${ip3}/${url}/bang/thu`, { params });
 }
 
+export async function getThongKeThuDichVu(params: ThongKeTaiChinh.TFilterBaoCao) {
+  return axios.get(`${ip3}/${url}/bang/dich-vu`, { params });
+}
+
+export async function getThongKeThuTrangThai(params: ThongKeTaiChinh.TFilterBaoCao) {
+  return axios.get(`${ip3}/${url}/bang/trang-thai`, { params });
+}
+
 export async function getTongHopThu(params: ThongKeTaiChinh.TFilterBaoCao) {
   return axios.get(`${ip3}/${url}/tong-hop/thu/giao-dich`, { params });
 }

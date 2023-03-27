@@ -1,19 +1,35 @@
-import ColumnChart from '@/components/Chart/Column';
-import { EKieuDichVuThongKe, KieuDichVuThu } from '@/services/TaiChinh/constant';
+import ColumnChart from '@/components/Chart/ColumnChart';
+import { EKieuDichVuThongKe } from '@/services/TaiChinh/constant';
+import { getThongKeThuDichVu } from '@/services/TaiChinh/ThongKe';
+import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
 import { Col, Empty, Radio, Row, Spin } from 'antd';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 const BaoCaoThuTheoDichVu = () => {
-  const { loading, record, filterParams, setFilterParams, getThongKeThuModel } =
-    useModel('thongketaichinh');
+  const { filterParams, dichVu, setDichVu } = useModel('thongketaichinh');
+  const [loading, setLoading] = useState(false);
+  const [record, setRecord] = useState<ThongKeTaiChinh.IRecord>();
+
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      const res = await getThongKeThuDichVu({ ...filterParams, dichVu });
+      setRecord(res.data?.data);
+      return res.data?.data;
+    } catch (e) {
+      return Promise.reject(e);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    if (filterParams) getThongKeThuModel(filterParams);
-  }, [JSON.stringify(filterParams)]);
+    if (filterParams) fetchData();
+  }, [JSON.stringify(filterParams), dichVu]);
 
-  const onChangeKieuHienThi = (kieuHienThi: EKieuDichVuThongKe) => {
-    // setFilterParams({ ...filterParams, kieuHienThi });
+  const onChangeKieuHienThi = (dv: EKieuDichVuThongKe) => {
+    setDichVu(dv);
   };
 
   return (
@@ -23,11 +39,11 @@ const BaoCaoThuTheoDichVu = () => {
       </Col>
       <Col span={24} md={12} style={{ textAlign: 'right' }}>
         <Radio.Group
-          value={EKieuDichVuThongKe.NGUON}
+          value={dichVu}
           options={Object.entries(EKieuDichVuThongKe).map(([val, item]) => ({
             key: val,
             value: item,
-            label: KieuDichVuThu[item],
+            label: item,
           }))}
           optionType="button"
           buttonStyle="solid"
@@ -40,9 +56,9 @@ const BaoCaoThuTheoDichVu = () => {
           {record?.duLieu.length ? (
             <ColumnChart
               height={500}
-              xLabel={record?.tenTrucX}
               yLabel={record?.tenTrucY}
-              data={record?.duLieu?.map((item) => ({ x: item.ten, y: item.giaTri })) ?? []}
+              xAxis={record?.duLieu?.map((item) => item.ten)}
+              yAxis={record?.duLieu?.map((item) => item.giaTri)}
             />
           ) : (
             <Empty description="Không có dữ liệu thống kê" style={{ margin: '32px 0' }} />

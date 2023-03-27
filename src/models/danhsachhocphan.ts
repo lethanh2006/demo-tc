@@ -1,9 +1,5 @@
 import { useState } from 'react';
-import {
-  getDanhSachHocPhan,
-  getDanhSachMon,
-  getDanhSachMon2,
-} from '@/services/Danhsachhocphan/danhsachocphan';
+import { getDanhSachHocPhan, getDanhSachMon } from '@/services/Danhsachhocphan/danhsachocphan';
 export interface Course {
   hinh_thuc_dao_tao_id: any;
   id: number;
@@ -58,11 +54,11 @@ export default () => {
   };
   const getDanhSachMonData2 = async () => {
     setLoading(true);
-    const res = await getDanhSachMon2(condition);
-    if (res) {
-      setDanhSach(res?.data?.data ?? []);
-      setTotal(res?.data?.data.length ?? 0);
-    }
+    // const res = await getDanhSachMon2(condition);
+    // if (res) {
+    //   setDanhSach(res?.data?.data ?? []);
+    //   setTotal(res?.data?.data.length ?? 0);
+    // }
     setLoading(false);
   };
   return {

@@ -81,7 +81,7 @@ const CardThongKeNgay = () => {
             </Button>
           </Col>
           <Col span={24} style={{ padding: '0 -16px' }}>
-            {data && <ColumnChart xLabel="Số tiền đã thu" yLabel="Ngày" data={data} height={300} />}
+            {/* {data && <ColumnChart xLabel="Số tiền đã thu" yLabel="Ngày" data={data} height={300} />} */}
           </Col>
         </Row>
       </Card>

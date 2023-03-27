@@ -1,4 +1,4 @@
-import { EKieuHienThi } from '@/services/TaiChinh/constant';
+import { EKieuDichVuThongKe, EKieuHienThi } from '@/services/TaiChinh/constant';
 import { getThongKeThu } from '@/services/TaiChinh/ThongKe';
 import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
 import { useState } from 'react';
@@ -9,6 +9,8 @@ export default () => {
   const [filterParams, setFilterParams] = useState<ThongKeTaiChinh.TFilterBaoCao>({
     kieuHienThi: EKieuHienThi.NAM,
   } as ThongKeTaiChinh.TFilterBaoCao);
+  const [kieuHienThi, setKieuHienThi] = useState<EKieuHienThi>(EKieuHienThi.NAM);
+  const [dichVu, setDichVu] = useState<EKieuDichVuThongKe>(EKieuDichVuThongKe.NGUON);
 
   const getThongKeThuModel = async (params: ThongKeTaiChinh.TFilterBaoCao) => {
     setLoading(true);
@@ -30,5 +32,9 @@ export default () => {
     getThongKeThuModel,
     filterParams,
     setFilterParams,
+    kieuHienThi,
+    setKieuHienThi,
+    dichVu,
+    setDichVu,
   };
 };

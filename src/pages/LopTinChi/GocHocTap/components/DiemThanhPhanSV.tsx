@@ -1,4 +1,3 @@
-import LineChart from '@/components/Chart/Line';
 import TableBaseStatic from '@/components/Table/Table';
 import ThacMacDiemComponent from '@/pages/ThacMacDiem';
 import { getInfoSinhVien } from '@/services/ant-design-pro/api';
@@ -9,7 +8,6 @@ import { convertNumberScoreToAlphabet } from '@/utils/utils';
 import { Card, Col, Row, Tabs, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
-import ChonHocKyKetQuaHocTap from './ChonHocKyKetQuaHocTap';
 import GiaLapDiem from './GiaLapDiem';
 import ModalChiTietDiemThanhPhan from './ModalChiTietDiemThanhPhan';
 

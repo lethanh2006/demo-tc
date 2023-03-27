@@ -1,18 +1,16 @@
-import DemoPie from '@/components/Chart/Pie';
-import { useModel } from '@@/plugin-model/useModel';
-import React, { useEffect, useState } from 'react';
-import { history } from '@@/core/history';
-import { reqGetNganHangCauHoi } from '@/models/nganhangcauhoi';
+// import DemoPie from '@/components/Chart/Pie';
 import { Term } from '@/models/danhsachhocphan';
-import {Card, Col, Divider, Row, Table, Typography} from 'antd';
-import {DataStatistic} from "@/models/khoikienthuc";
+import { DataStatistic } from '@/models/khoikienthuc';
+import { useModel } from '@@/plugin-model/useModel';
+import { Card, Col, Row, Table, Typography } from 'antd';
+import { useEffect, useState } from 'react';
 interface Iprops {
   dataRecord: Term;
   tabUpdate?: number;
 }
 
 const OverView = (props: Iprops) => {
-  const { listKhoiKienThucTheoMon, getKhoiKienThucByIdData,satistic } = useModel('khoikienthuc');
+  const { listKhoiKienThucTheoMon, getKhoiKienThucByIdData, satistic } = useModel('khoikienthuc');
   const { getCauHoiModel, dataDanhSachCauHoi, setMaMonHoc } = useModel('nganhangcauhoi');
   const [loaiDeThi] = useState<string>('Thi');
   const [dataStatistic, setDataStatistic] = useState<DataStatistic[]>([]);
@@ -57,10 +55,10 @@ const OverView = (props: Iprops) => {
       count += value[`${dataSort}`];
     });
     let arrObj: any[] = [...dataStatisticObject];
-     const arr1 =arrObj.filter((item)=>{
-      return item[`${dataSort}`]?.name
-    })
-    if (arr1.length===0){
+    const arr1 = arrObj.filter((item) => {
+      return item[`${dataSort}`]?.name;
+    });
+    if (arr1.length === 0) {
       let obj = {
         [dataSort]: {
           name: dataSort,
@@ -75,11 +73,7 @@ const OverView = (props: Iprops) => {
   return (
     <Row>
       <Col xs={24} lg={12}>
-        <Card
-          bordered={false}
-          bodyStyle={{ padding: 0 }}
-          title=""
-        >
+        <Card bordered={false} bodyStyle={{ padding: 0 }} title="">
           <DemoPie
             height={350}
             hideLegend
@@ -89,25 +83,27 @@ const OverView = (props: Iprops) => {
               y: item?.count,
             }))}
           />
-          <div style={{display:'flex',justifyContent:'center'}}>
-            <p style={{fontSize:'16px',fontWeight:"bold"}}>Thống kê câu hỏi theo khối kiến thức</p>
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <p style={{ fontSize: '16px', fontWeight: 'bold' }}>
+              Thống kê câu hỏi theo khối kiến thức
+            </p>
           </div>
         </Card>
       </Col>
       <Col xs={24} lg={12}>
         <Card bordered={false} bodyStyle={{ padding: 0 }} title="">
-          <DemoPie
+          {/* <DemoPie
             height={350}
             hideLegend
             hideLabel
-            data={satistic?.map((item:any) => ({
+            data={satistic?.map((item: any) => ({
               x: item?.name || 'Đang cập nhật',
               y: item.count,
             }))}
-          />
-         <div style={{display:'flex',justifyContent:'center'}}>
-           <p style={{fontSize:'16px',fontWeight:"bold"}}>Thống kế câu theo độ khó</p>
-         </div>
+          /> */}
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <p style={{ fontSize: '16px', fontWeight: 'bold' }}>Thống kế câu theo độ khó</p>
+          </div>
         </Card>
       </Col>
       <Col span={24}>
@@ -137,13 +133,11 @@ const OverView = (props: Iprops) => {
                 title: 'Câu dễ',
                 dataIndex: 'cauDe',
                 align: 'center',
-
               },
               {
                 title: 'Câu trung bình',
                 dataIndex: 'cauTrungBinh',
                 align: 'center',
-
               },
               {
                 title: 'Câu khó',
@@ -154,10 +148,12 @@ const OverView = (props: Iprops) => {
                 title: 'Câu rất khó',
                 dataIndex: 'cauRatKho',
                 align: 'center',
-
               },
             ]}
-            dataSource={listKhoiKienThucTheoMon?.map((item, index) => ({ ...item, index: index + 1 }))}
+            dataSource={listKhoiKienThucTheoMon?.map((item, index) => ({
+              ...item,
+              index: index + 1,
+            }))}
           />
         </Card>
       </Col>

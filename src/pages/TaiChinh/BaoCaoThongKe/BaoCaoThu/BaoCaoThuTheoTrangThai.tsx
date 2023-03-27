@@ -1,8 +1,34 @@
+import DonutChart from '@/components/Chart/DonutChart';
+import { EMauTrangThaiThanhToan, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import { getThongKeThuTrangThai } from '@/services/TaiChinh/ThongKe';
 import { Col, Empty, Row, Spin } from 'antd';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
+type TThongKeTrangThai = {
+  trangThai: string;
+  giaTri: number;
+};
+
 const BaoCaoThuTheoTrangThai = () => {
-  const { loading } = useModel('thongketaichinh');
+  const { loading, setLoading, filterParams } = useModel('thongketaichinh');
+  const [record, setRecord] = useState<TThongKeTrangThai[]>([]);
+
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      const res = await getThongKeThuTrangThai(filterParams);
+      setRecord(res?.data?.data?.duLieu ?? []);
+    } catch (e) {
+      console.log(e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (filterParams) fetchData();
+  }, [JSON.stringify(filterParams)]);
 
   return (
     <Row gutter={[8, 8]}>
@@ -12,7 +38,16 @@ const BaoCaoThuTheoTrangThai = () => {
 
       <Col span={24}>
         <Spin spinning={loading}>
-          {<Empty description="Không có dữ liệu thống kê" style={{ margin: '32px 0' }} />}
+          {record?.length ? (
+            <DonutChart
+              xAxis={record.map((item) => item.trangThai)}
+              yAxis={record.map((item) => item.giaTri)}
+              yLabel="Số tiền"
+              colors={record?.map((item) => EMauTrangThaiThanhToan?.[item.trangThai] ?? '#007EB9')}
+            />
+          ) : (
+            <Empty description="Không có dữ liệu thống kê" style={{ margin: '32px 0' }} />
+          )}
         </Spin>
       </Col>
     </Row>

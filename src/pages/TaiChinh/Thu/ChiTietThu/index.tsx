@@ -1,5 +1,9 @@
 import TableBase from '@/components/Table';
-import { EMaTrangThaiThanhToan, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import {
+  EMaTrangThaiThanhToan,
+  EMauTrangThaiThanhToan,
+  ETrangThaiThanhToan,
+} from '@/services/TaiChinh/constant';
 import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import type { IColumn } from '@/utils/interfaces';
@@ -70,19 +74,7 @@ const ChiTietThuPage = () => {
       width: 120,
       notRegex: true,
       render: (val) => (
-        <Tag
-          color={
-            val === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU
-              ? 'green'
-              : val === EMaTrangThaiThanhToan.THANH_TOAN_THUA
-              ? 'orange'
-              : val === EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU
-              ? 'gold'
-              : undefined
-          }
-        >
-          {ETrangThaiThanhToan?.[val] ?? ''}
-        </Tag>
+        <Tag color={EMauTrangThaiThanhToan?.[val]}>{ETrangThaiThanhToan?.[val] ?? ''}</Tag>
       ),
       search: 'filterString',
       dataFilter: Object.values(EMaTrangThaiThanhToan).map((ma) => ({

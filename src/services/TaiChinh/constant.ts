@@ -61,6 +61,13 @@ export const ETrangThaiThanhToan = {
   [EMaTrangThaiThanhToan.DONG]: 'Đóng',
 };
 
+export const EMauTrangThaiThanhToan = {
+  [EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]: 'gold',
+  [EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]: 'green',
+  [EMaTrangThaiThanhToan.THANH_TOAN_THUA]: 'orange',
+  [EMaTrangThaiThanhToan.DONG]: undefined,
+};
+
 export const ELoaiGiaoDich = {
   editPaid: 'asd',
   pay: 'asd',
@@ -94,16 +101,10 @@ export const KieuHienThi = {
 };
 
 export enum EKieuDichVuThongKe {
-  NGUON = 'nguon',
-  KHOAN = 'khoan',
-  MUC = 'muc',
+  NGUON = 'Nguồn thu',
+  KHOAN = 'Khoản thu',
+  MUC = 'Mức thu',
 }
-
-export const KieuDichVuThu = {
-  [EKieuDichVuThongKe.NGUON]: 'Nguồn thu',
-  [EKieuDichVuThongKe.KHOAN]: 'Khoản thu',
-  [EKieuDichVuThongKe.MUC]: 'Mức thu',
-};
 
 export enum EMaLoaiDichVuKhoanThu {
   KHONG_TINH_THUE = 'Không tính thuế',

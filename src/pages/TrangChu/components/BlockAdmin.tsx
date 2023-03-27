@@ -1,4 +1,4 @@
-import DemoPie from '@/components/Chart/Pie';
+// import DemoPie from '@/components/Chart/Pie';
 import {
   thongKeDonVi,
   thongKeNhanSu,
@@ -87,7 +87,9 @@ const BlockAdmin = () => {
         <Card>
           <Statistic
             title={<div style={{ fontSize: 16 }}>Tổng số tài khoản</div>}
-            value={dataThongKeNhanSu?.soLuongNhanVien??0 + dataThongKeNhanSu?.soLuongSinhVien??0}
+            value={
+              dataThongKeNhanSu?.soLuongNhanVien ?? 0 + dataThongKeNhanSu?.soLuongSinhVien ?? 0
+            }
           />
           <Badge color="blue" />
           Cán bộ/Giảng viên: {dataThongKeNhanSu?.soLuongNhanVien}
@@ -153,7 +155,7 @@ const BlockAdmin = () => {
           bodyStyle={{ padding: 0 }}
           title="Thống kê cán bộ/giảng viên theo đơn vị"
         >
-          <DemoPie
+          {/* <DemoPie
             height={350}
             hideLegend
             labelTotal={''}
@@ -162,12 +164,12 @@ const BlockAdmin = () => {
               x: item?.tenDonVi || 'Đang cập nhật',
               y: item.soLuongNhanVien,
             }))}
-          />
+          /> */}
         </Card>
       </Col>
       <Col xs={24} lg={12}>
         <Card loading={loading} bodyStyle={{ padding: 0 }} title="Thống kê sinh viên theo đơn vị">
-          <DemoPie
+          {/* <DemoPie
             height={350}
             hideLegend
             labelTotal={''}
@@ -176,7 +178,7 @@ const BlockAdmin = () => {
               x: item?.tenDonVi || 'Đang cập nhật',
               y: item.soLuongSinhVien,
             }))}
-          />
+          /> */}
         </Card>
       </Col>
       <Col span={24}>

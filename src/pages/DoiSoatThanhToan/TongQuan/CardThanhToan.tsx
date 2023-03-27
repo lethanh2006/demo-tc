@@ -1,4 +1,4 @@
-import Donut from '@/components/Chart/Pie';
+// import Donut from '@/components/Chart/Pie';
 import { getThongKe } from '@/services/DoiSoatThanhToan';
 import { tienVietNam } from '@/utils/utils';
 import { Card, Col, Row } from 'antd';
@@ -42,7 +42,7 @@ const CardThanhToan = () => {
           </div>
         </Col>
         <Col span={24} md={12} xxl={8}>
-          <Donut
+          {/* <Donut
             data={[
               { x: 'Đã thu', y: data.daThu },
               { x: 'Chưa thu', y: data.phaiThu - data.daThu },
@@ -51,7 +51,7 @@ const CardThanhToan = () => {
             hideGuide
             isPie
             height={200}
-          />
+          /> */}
         </Col>
       </Row>
     </Card>

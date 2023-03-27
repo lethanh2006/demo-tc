@@ -1,4 +1,4 @@
-import Donut from '@/components/Chart/Pie';
+// import Donut from '@/components/Chart/Pie';
 import {
   adminGetSoDonHomNay,
   adminGetTongSoDon,
@@ -113,14 +113,14 @@ const ThongTinTongHop = () => {
             </div>
           }
         >
-          <Donut
+          {/* <Donut
             labelTotal="đơn"
             height={272}
             data={recordTongSoDon?.map((item) => ({
               x: TrangThaiDonDVMC?.[item.trangThai],
               y: item.soLuong,
             }))}
-          />
+          /> */}
         </Card>
       </Col>
       <Col />

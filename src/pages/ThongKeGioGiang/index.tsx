@@ -102,10 +102,10 @@ const ThongKeGioGiang = () => {
         <Row gutter={[16, 0]}>
           <Col xl={18} lg={12} md={12} sm={24} xs={24}>
             <b style={{ marginBottom: 8 }}>Thông tin chung</b>
-            <ColumnChart
+            {/* <ColumnChart
               xLabel="Giờ"
               data={danhSachThongKeGioGiang?.map((item) => ({ x: item.hinhThuc, y: item.gio }))}
-            />
+            /> */}
           </Col>
           <Col xl={6} lg={12} md={12} sm={24} xs={24}>
             <br />
