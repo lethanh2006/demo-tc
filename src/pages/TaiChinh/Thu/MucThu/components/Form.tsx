@@ -12,7 +12,6 @@ const FormItem = (props: any) => {
   const { khoanThu: khoanThuCoDinh } = props;
   const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('mucthu');
   const {
-    getAllModel: getModelKhoanThu,
     danhSach: danhSachKhoanThu,
     record: recordKhoanThu,
     setRecord: setRecordKhoanThu,
@@ -62,15 +61,11 @@ const FormItem = (props: any) => {
   };
 
   useEffect(() => {
-    getModelKhoanThu();
-  }, []);
-
-  useEffect(() => {
     setDonViTienTe(record?.donViTienTe ?? 'VNĐ');
     if (record?.khoanThu?._id || khoanThuCoDinh)
       onChangeKhoanThu(khoanThuCoDinh ?? record?.khoanThu._id);
     else setRecordKhoanThu(undefined);
-  }, [record?._id]);
+  }, [record?._id, khoanThuCoDinh]);
 
   const onFinish = async (values: MucThu.Record) => {
     if (formSubmiting) return;

@@ -2,10 +2,11 @@ import TableBase from '@/components/Table';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import type { IColumn } from '@/utils/interfaces';
 import { inputFormat } from '@/utils/utils';
-import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
-import { Button, Divider, Popconfirm, Switch, Tooltip } from 'antd';
+import { CopyOutlined, DeleteOutlined, EditOutlined, MenuOutlined } from '@ant-design/icons';
+import { Button, Divider, Popconfirm, Popover, Switch, Tooltip } from 'antd';
 import { useModel } from 'umi';
 import FormItem from './components/Form';
+import { useEffect } from 'react';
 
 const MucThuPage = (props: { khoanThu?: string }) => {
   const {
@@ -20,8 +21,12 @@ const MucThuPage = (props: { khoanThu?: string }) => {
     kichHoatMucThuModel,
     tatKichHoatMucThuModel,
   } = useModel('mucthu');
-  const { record: recordKhoanThu } = useModel('khoanthu');
+  const { record: recordKhoanThu, getAllModel: getModelKhoanThu } = useModel('khoanthu');
   const { khoanThu } = props;
+
+  useEffect(() => {
+    getModelKhoanThu();
+  }, []);
 
   const getData = () => getModel({ khoanThu });
 
@@ -33,6 +38,12 @@ const MucThuPage = (props: { khoanThu?: string }) => {
     setRecord(record);
     setVisibleForm(true);
     setEdit(true);
+  };
+
+  const handleCopy = (record: MucThu.Record) => {
+    setRecord({ ...record, ten: '', ma: '' });
+    setEdit(false);
+    setVisibleForm(true);
   };
 
   const columns: IColumn<MucThu.Record>[] = [
@@ -96,31 +107,42 @@ const MucThuPage = (props: { khoanThu?: string }) => {
       width: 80,
       fixed: 'right',
       render: (val, record) => (
-        <>
-          <Tooltip title="Chỉnh sửa">
-            <Button
-              onClick={() => handleEdit(record)}
-              type="primary"
-              shape="circle"
-              disabled={record?.kichHoat}
-            >
-              <EditOutlined />
-            </Button>
-          </Tooltip>
-          <Divider type="vertical" />
-          <Tooltip title="Xóa">
-            <Popconfirm
-              disabled={record?.kichHoat}
-              onConfirm={() => deleteModel(record._id, getData)}
-              title="Bạn có chắc chắn muốn xóa mức thu này?"
-              placement="topLeft"
-            >
-              <Button danger shape="circle" disabled={record?.kichHoat}>
-                <DeleteOutlined />
-              </Button>
-            </Popconfirm>
-          </Tooltip>
-        </>
+        <Popover
+          placement="left"
+          content={
+            <>
+              <Tooltip title="Sao chép">
+                <Button icon={<CopyOutlined />} shape="circle" onClick={() => handleCopy(record)} />
+              </Tooltip>
+              <Divider type="vertical" />
+              <Tooltip title="Chỉnh sửa">
+                <Button
+                  onClick={() => handleEdit(record)}
+                  type="primary"
+                  shape="circle"
+                  disabled={record?.kichHoat}
+                >
+                  <EditOutlined />
+                </Button>
+              </Tooltip>
+              <Divider type="vertical" />
+              <Tooltip title="Xóa">
+                <Popconfirm
+                  disabled={record?.kichHoat}
+                  onConfirm={() => deleteModel(record._id, getData)}
+                  title="Bạn có chắc chắn muốn xóa mức thu này?"
+                  placement="topLeft"
+                >
+                  <Button danger shape="circle" disabled={record?.kichHoat}>
+                    <DeleteOutlined />
+                  </Button>
+                </Popconfirm>
+              </Tooltip>
+            </>
+          }
+        >
+          <Button type="primary" icon={<MenuOutlined />} />
+        </Popover>
       ),
     },
   ];
