@@ -1,4 +1,3 @@
-import { Setting } from '@/utils/constants';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Space } from 'antd';
 import React from 'react';
@@ -32,7 +31,6 @@ const GlobalHeaderRight: React.FC = () => {
 
       {!access.admin && !access.guest && <NoticeIcon />}
       <Avatar menu />
-      <div style={{ color: '#fff' }}>{Setting.version}</div>
     </Space>
   );
 };

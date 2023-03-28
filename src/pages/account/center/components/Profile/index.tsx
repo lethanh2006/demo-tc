@@ -1,6 +1,5 @@
 import UploadAvatar from '@/components/Upload/UploadAvatar';
 import { getInfo, putInfo } from '@/services/ant-design-pro/api';
-import { getURLImg } from '@/services/LopTinChi/loptinchi';
 import rules from '@/utils/rules';
 import { renderFileListUrl } from '@/utils/utils';
 import { Button, Col, DatePicker, Form, Input, message, Row, Select } from 'antd';
@@ -41,15 +40,15 @@ class BaseView extends Component<BaseViewProps> {
   handleFinish = async (val: any) => {
     const { dispatch } = this.props;
 
-    let avatar_path = '';
-    if (val.avatar_path.fileList?.[0]?.originFileObj) {
-      const responseUpload = await getURLImg({
-        filename: 'url1',
-        public: true,
-        file: val?.avatar_path.fileList?.[0].originFileObj,
-      });
-      avatar_path = responseUpload?.data?.data?.url;
-    } else avatar_path = val.avatar_path.fileList?.[0]?.url;
+    const avatar_path = '';
+    // if (val.avatar_path.fileList?.[0]?.originFileObj) {
+    //   const responseUpload = await getURLImg({
+    //     filename: 'url1',
+    //     public: true,
+    //     file: val?.avatar_path.fileList?.[0].originFileObj,
+    //   });
+    //   avatar_path = responseUpload?.data?.data?.url;
+    // } else avatar_path = val.avatar_path.fileList?.[0]?.url;
     const response = await putInfo({
       ...val,
       avatar_path,
@@ -140,7 +139,7 @@ class BaseView extends Component<BaseViewProps> {
                 <Input.TextArea rows={3} placeholder="Địa chỉ hiện nay" />
               </Form.Item>
               <Form.Item>
-                <Button htmlType="submit" type="primary" style={{marginRight:'16px'}}>
+                <Button htmlType="submit" type="primary" style={{ marginRight: '16px' }}>
                   Cập nhật
                 </Button>
                 <a

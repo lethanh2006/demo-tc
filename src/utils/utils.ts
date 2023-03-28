@@ -1,29 +1,10 @@
-/* eslint-disable no-return-assign */
 import { getPhanNhomUserCurrent } from '@/services/PhanQuyen/phanquyen';
-import type { RequestThanhVien } from '@/services/QuanLyKhoaHoc/RequestThanhVien/typings';
-import type { DotDangKy } from '@/services/QuanLyKhoaHocV2/DotDangKy/typings';
 import { uploadFile } from '@/services/uploadFile';
 import { message } from 'antd';
-import _ from 'lodash';
 import type { Moment } from 'moment';
 import moment from 'moment';
 import { parse } from 'path';
 import { useModel } from 'umi';
-import {
-  ELoaiCongTrinhKhoaHoc,
-  ELoaiHinhDeTaiNhiemVu,
-  ELoaiTacPhamThanhTich,
-  ELoaiThanhTich,
-  ETrangThaiDiemDanhHoiDongQLKH,
-  EVaiTroBaiBao,
-  EVaiTroBangSangChe,
-  EVaiTroDeTai,
-  EVaiTroHuongDanDeTaiSinhVien,
-  EVaiTroKHCN,
-  EVaiTroNCKHSinhVienGV,
-  EVaiTroSach,
-  TagColor,
-} from './constants';
 
 const reg =
   /(((^https?:(?:\/\/)?)(?:[-;:&=\+\$,\w]+@)?[A-Za-z0-9.-]+(?::\d+)?|(?:www.|[-;:&=\+\$,\w]+@)[A-Za-z0-9.-]+)((?:\/[\+~%\/.\w-_]*)?\??(?:[-\+=&;%@.\w_]*)#?(?:[\w]*))?)$/;
@@ -381,19 +362,6 @@ export const buildFormData = (payload: any) => {
   return form;
 };
 
-export const handleLichHoc = (lichHoc: DangKyTinChi.LichHoc[]): any[] => {
-  const objectLichHoc = _.groupBy(lichHoc, 'thu');
-  return _.sortBy(
-    Object.keys(objectLichHoc)?.map((item) => ({
-      thu: item,
-      tietBatDau: objectLichHoc[item]?.[0]?.tietBatDau,
-      tietKetThuc: objectLichHoc[item]?.[0]?.tietKetThuc,
-      tuan: objectLichHoc[item]?.map((lich) => lich.tuan)?.join(', '),
-    })),
-    'thu',
-  );
-};
-
 const _checkTrungLich = (
   lop: { start: number; end: number; idLop: number; maLop: string },
   danhSachLop: { start: number; end: number; idLop: number; maLop: string }[],
@@ -441,15 +409,6 @@ export const checkTrungLich = async (
   return result;
 };
 
-export const checkDotTrongThoiGian = (
-  dot: DotDangKy.Record,
-  fieldNameCheck: string[],
-  recordDotDangKy?: DotDangKy.Record,
-) => {
-  if (dot._id === recordDotDangKy?._id) return true;
-  return moment(dot?.[fieldNameCheck[0]]).isBefore() && moment(dot?.[fieldNameCheck[1]]).isAfter();
-};
-
 export const range = (start: number, end: number) => {
   const result = [];
   for (let i = start; i < end; i++) {
@@ -473,24 +432,6 @@ export const disabledRangeTime = (
     : {};
 };
 
-export const calculateColorTagByTrangThaiDiemDanh = (trangThai: ETrangThaiDiemDanhHoiDongQLKH) => {
-  let color = TagColor.GREEN;
-  switch (trangThai) {
-    case ETrangThaiDiemDanhHoiDongQLKH.CO_MAT:
-      color = TagColor.GREEN;
-      break;
-    case ETrangThaiDiemDanhHoiDongQLKH.VANG_CO_PHEP:
-      color = TagColor.YELLOW;
-      break;
-    case ETrangThaiDiemDanhHoiDongQLKH.VANG_KHONG_PHEP:
-      color = TagColor.RED;
-      break;
-    default:
-      color = TagColor.ORANGE;
-      break;
-  }
-  return color;
-};
 export const tienVietNam = (number: number) => {
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(number);
 };
@@ -539,68 +480,6 @@ export const removeHtmlTags = (html: string) =>
     ?.replace(/<\/?[^>]+(>|$)/g, '')
     ?.replace(/&nbsp;/g, '')
     ?.trim();
-
-export function calculateTitleAndListVaiTro(record?: RequestThanhVien.Record) {
-  let title = '';
-  let listVaiTro: any = EVaiTroDeTai;
-  const type = record?.danhMucNCKH ?? ELoaiCongTrinhKhoaHoc.DE_TAI_NHIEM_VU_KHCN;
-  switch (type) {
-    case ELoaiCongTrinhKhoaHoc.DE_TAI_NHIEM_VU_KHCN: {
-      title = 'Danh sách thành viên';
-      listVaiTro =
-        record?.congTrinh?.loaiHinh === ELoaiHinhDeTaiNhiemVu.HUONG_DAN_DE_TAI_SINH_VIEN
-          ? EVaiTroHuongDanDeTaiSinhVien
-          : EVaiTroDeTai;
-      break;
-    }
-    case ELoaiCongTrinhKhoaHoc.GIAO_TRINH_SACH_CHUONG_SACH: {
-      title = 'Danh sách tác giả';
-      listVaiTro = EVaiTroSach;
-      break;
-    }
-    case ELoaiCongTrinhKhoaHoc.BAI_BAO_KHOA_HOC: {
-      title = 'Danh sách tác giả';
-      listVaiTro = EVaiTroBaiBao;
-      break;
-    }
-    // case ELoaiCongTrinhKhoaHoc.CHUONG_TRINH_NGHIEN_CUU: {
-    //   break;
-    // }
-
-    case ELoaiCongTrinhKhoaHoc.BANG_SANG_CHE: {
-      title = 'Danh sách tác giả';
-      listVaiTro = EVaiTroBangSangChe;
-      break;
-    }
-    case ELoaiCongTrinhKhoaHoc.TAC_PHAM_THANH_TICH: {
-      const loai = record?.congTrinh?.loai;
-      const loaiThanhTich = record?.congTrinh?.loaiThanhTich;
-      listVaiTro =
-        loai === ELoaiTacPhamThanhTich.TAC_PHAM
-          ? [EVaiTroKHCN.TGC, EVaiTroKHCN.DTG]
-          : [EVaiTroKHCN.GV_HD_CHINH, EVaiTroKHCN.DONG_GV_HD];
-      if (
-        loai === ELoaiTacPhamThanhTich.THANH_TICH &&
-        loaiThanhTich === ELoaiThanhTich.THAM_GIA_THI_DAU
-      )
-        listVaiTro = [EVaiTroKHCN.VAN_DONG_VIEN];
-      title = 'Danh sách thành viên';
-      break;
-    }
-    case ELoaiCongTrinhKhoaHoc.HOI_THAO_KHOA_HOC: {
-      title = 'Danh sách tác giả';
-      listVaiTro = EVaiTroBaiBao;
-      break;
-    }
-    case ELoaiCongTrinhKhoaHoc.HUONG_DAN_NCS: {
-      title = 'Giảng viên hướng dẫn cùng';
-      listVaiTro = EVaiTroNCKHSinhVienGV;
-      break;
-    }
-  }
-
-  return { title, listVaiTro };
-}
 
 /**
  * Number to currency format

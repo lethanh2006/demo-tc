@@ -1,5 +1,4 @@
 import avatar from '@/assets/logo.png';
-import { Role } from '@/utils/constants';
 import {
   CalendarOutlined,
   ContactsOutlined,
@@ -137,7 +136,6 @@ class Center extends Component<CenterProps, CenterState> {
                   <div className={styles.avatarHolder}>
                     <img alt="" src={currentUser?.avatar_path || avatar} />
                     <div className={styles.name}>{currentUser?.name || 'Chưa cập nhật'}</div>
-                    <div>{Role?.[currentUser?.vai_tro ?? ''] || 'Chưa cập nhật'}</div>
                   </div>
                   {this.renderUserInfo(currentUser)}
                 </div>

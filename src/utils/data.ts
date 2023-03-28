@@ -1,13 +1,3 @@
-import {
-  ECapQuanLy,
-  ELoaiDeTai,
-  ELoaiHinhDeTaiNhiemVu,
-  EPhaseDeTaiKHCN,
-  ETrangThaiDangKy,
-  ETrangThaiDotDangKyDeTaiQLKH,
-  ETrangThaiKhoa,
-} from './constants';
-
 const data: any = {
   status: [
     { value: 'open', text: 'Chưa thanh toán' },
@@ -18,34 +8,6 @@ const data: any = {
       text: 'Đã thanh toán',
     },
   ],
-  hetHan: [
-    ETrangThaiDotDangKyDeTaiQLKH.CHUA_DIEN_RA,
-    ETrangThaiDotDangKyDeTaiQLKH.DANG_DIEN_RA,
-    ETrangThaiDotDangKyDeTaiQLKH.DA_KET_THUC,
-  ],
-
-  loaiDeTai: Object.keys(ELoaiDeTai),
-  trangThaiDangKy: Object.values(ETrangThaiDangKy),
-  trangThaiXetDuyet: Object.values(ETrangThaiDangKy),
-  lock: [
-    { value: true, text: ETrangThaiKhoa.DA_KHOA },
-    { value: false, text: ETrangThaiKhoa.CHUA_KHOA },
-  ],
-
-  lockXetDuyet: [
-    { value: true, text: ETrangThaiKhoa.DA_KHOA },
-    { value: false, text: ETrangThaiKhoa.CHUA_KHOA },
-  ],
-  lockDeCuong: [
-    { value: true, text: ETrangThaiKhoa.DA_KHOA },
-    { value: false, text: ETrangThaiKhoa.CHUA_KHOA },
-  ],
-  lockNghiemThu: [
-    { value: true, text: ETrangThaiKhoa.DA_KHOA },
-    { value: false, text: ETrangThaiKhoa.CHUA_KHOA },
-  ],
-
-  phaseDeTaiKhcn: Object.values(EPhaseDeTaiKHCN),
 
   trangThai: [
     { value: 'PROCESSING', text: 'Đang xử lý' },
@@ -100,10 +62,6 @@ const data: any = {
     { value: false, text: 'Chưa sao kê' },
     { value: true, text: 'Đã sao kê' },
   ],
-
-  capQuanLy: Object.values(ECapQuanLy),
-
-  loaiHinh: Object.values(ELoaiHinhDeTaiNhiemVu),
 
   loaiHinhDaoTao: ['Đại học Chính quy', 'Đại học Phi chính quy', 'Sau Đại học', 'Liên kết quốc tế'],
 
