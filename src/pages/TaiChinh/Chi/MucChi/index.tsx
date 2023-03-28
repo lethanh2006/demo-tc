@@ -19,6 +19,7 @@ const MucChiPage = (props: { khoanChi?: string }) => {
     deleteModel,
     kichHoatMucChiModel,
     tatKichHoatMucChiModel,
+    loading,
   } = useModel('mucchi');
   const { record: recordKhoanChi } = useModel('khoanchi');
   const { khoanChi } = props;
@@ -128,7 +129,7 @@ const MucChiPage = (props: { khoanChi?: string }) => {
     <TableBase
       columns={columns}
       getData={getData}
-      loading={false}
+      loading={loading}
       hascreate
       dependencies={[page, limit, condition, khoanChi]}
       modelName="mucchi"

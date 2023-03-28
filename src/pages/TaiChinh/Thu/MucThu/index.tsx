@@ -20,6 +20,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
     deleteModel,
     kichHoatMucThuModel,
     tatKichHoatMucThuModel,
+    loading,
   } = useModel('mucthu');
   const { record: recordKhoanThu, getAllModel: getModelKhoanThu } = useModel('khoanthu');
   const { khoanThu } = props;
@@ -151,7 +152,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
     <TableBase
       columns={columns}
       getData={getData}
-      loading={false}
+      loading={loading}
       hascreate
       dependencies={[page, limit, condition, khoanThu]}
       modelName="mucthu"

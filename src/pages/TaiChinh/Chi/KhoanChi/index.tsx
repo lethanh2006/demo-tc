@@ -20,6 +20,7 @@ const KhoanChiPage = () => {
     limit,
     condition,
     deleteModel,
+    loading,
   } = useModel('khoanchi');
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
@@ -122,7 +123,7 @@ const KhoanChiPage = () => {
       <TableBase
         columns={columns}
         getData={getModel}
-        loading={false}
+        loading={loading}
         hascreate
         dependencies={[page, limit, condition]}
         modelName="khoanchi"

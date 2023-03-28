@@ -17,6 +17,7 @@ const TaiChinhNguonThu = () => {
     deleteModel,
     kichHoatNguonThuModel,
     tatKichHoatNguonThuModel,
+    loading,
   } = useModel('nguonthu');
 
   const getData = () => {
@@ -118,7 +119,7 @@ const TaiChinhNguonThu = () => {
     <TableBase
       columns={columns}
       getData={getData}
-      loading={false}
+      loading={loading}
       hascreate
       dependencies={[page, limit, condition]}
       modelName="nguonthu"

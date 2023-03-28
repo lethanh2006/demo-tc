@@ -18,7 +18,7 @@ import ModalImportChiTietThu from './components/ModalImportChiTietThu';
 import ThongTinThanhToan from './components/ThongTinThanhToan';
 
 const ChiTietThuPage = () => {
-  const { setRecord, getModel, record, page, limit, condition } = useModel('chitietthu');
+  const { setRecord, getModel, record, page, limit, condition, loading } = useModel('chitietthu');
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
   const [visibleImport, setVisibleImport] = useState(false);
 
@@ -140,7 +140,7 @@ const ChiTietThuPage = () => {
       <TableBase
         columns={columns}
         getData={getModel}
-        loading={false}
+        loading={loading}
         hascreate
         dependencies={[page, limit, condition]}
         modelName="chitietthu"

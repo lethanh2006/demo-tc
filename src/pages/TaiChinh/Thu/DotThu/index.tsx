@@ -21,6 +21,7 @@ const TaiChinhDotThu = () => {
     deleteModel,
     kichHoatDotThuModel,
     tatKichHoatDotThuModel,
+    loading,
   } = useModel('dotthu');
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
@@ -147,7 +148,7 @@ const TaiChinhDotThu = () => {
       <TableBase
         columns={columns}
         getData={getModel}
-        loading={false}
+        loading={loading}
         hascreate
         dependencies={[page, limit, condition]}
         modelName="dotthu"
