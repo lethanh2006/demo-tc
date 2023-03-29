@@ -4,12 +4,15 @@ import {
   EMauTrangThaiThanhToan,
   ETrangThaiThanhToan,
 } from '@/services/TaiChinh/constant';
-import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
+import {
+  getTemplateImport,
+  postTachHoaDonThu,
+} from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import type { IColumn } from '@/utils/interfaces';
 import { inputFormat } from '@/utils/utils';
 import { ImportOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Menu, Modal, Tag, Tooltip } from 'antd';
+import { Button, Dropdown, Menu, message, Modal, Popconfirm, Tag, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -31,6 +34,14 @@ const ChiTietThuPage = () => {
   const handleDetail = (rec: ChiTietThu.Record) => {
     setRecord(rec);
     setVisibleModal(true);
+  };
+
+  const onPhanTach = () => {
+    postTachHoaDonThu()
+      .then(() => {
+        message.success('Phân tách thành công');
+      })
+      .catch((er) => console.log(er));
   };
 
   const columns: IColumn<ChiTietThu.Record>[] = [
@@ -171,6 +182,10 @@ const ChiTietThuPage = () => {
             <Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
           </Dropdown>
           <Button>Xuất dữ liệu</Button>
+
+          <Popconfirm title="Xác nhận phân tách hóa đơn?" onConfirm={onPhanTach}>
+            <Button>Phân tách hóa đơn</Button>
+          </Popconfirm>
         </div>
       </TableBase>
 

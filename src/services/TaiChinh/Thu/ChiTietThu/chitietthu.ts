@@ -20,3 +20,7 @@ export async function getTemplateImport() {
 export async function importChiTietThu(payload: any) {
   return axios.post(`${ip3}/${url}/import/xlsx`, payload);
 }
+
+export async function postTachHoaDonThu() {
+  return axios.post(`${ip3}/${url}/tach-hoa-don`);
+}
