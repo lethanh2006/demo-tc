@@ -17,8 +17,10 @@ export async function getTemplateImport() {
   });
 }
 
-export async function importChiTietThu(payload: any) {
-  return axios.post(`${ip3}/${url}/import/xlsx`, payload);
+export async function importChiTietThu(dot: number, file: any) {
+  const form = new FormData();
+  form.append('file', file);
+  return axios.post(`${ip3}/${url}/import/chi-tiet-thu-by-dot/${dot}`, form);
 }
 
 export async function postTachHoaDonThu() {

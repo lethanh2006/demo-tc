@@ -43,10 +43,10 @@ export default () => {
     }
   };
 
-  const importChiTietThuModel = async (payload: any) => {
+  const importChiTietThuModel = async (dot: number, file: any) => {
     try {
       setLoading(true);
-      await importChiTietThu(payload);
+      await importChiTietThu(dot, file);
       message.success('Import thành công');
     } catch (err) {
     } finally {

@@ -3,37 +3,32 @@ import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
 import { blobToBase64 } from '@/utils/utils';
 import { DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
-import { Button, Card, Col, DatePicker, Form, Input, Popover, Row } from 'antd';
+import { Button, Card, Col, DatePicker, Form, Input, Popover, Row, Select } from 'antd';
 import moment, { type Moment } from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 const FormDotThu = () => {
-  const [form] = Form.useForm<DotThu.Record & { thoiGian: Moment[]; urlFile: any }>();
+  const [form] = Form.useForm();
   const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('dotthu');
-  // const { danhSach: danhSachNguonThu, getAllModel: getAllNguonThu } = useModel('nguonthu');
-  // const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
-  // const { danhSach: danhSachMucThu, getAllModel: getAllMucThu } = useModel('mucthu');
+  const { danhSach: danhSachNguonThu, getAllModel: getAllNguonThu } = useModel('nguonthu');
+  const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
+  const { danhSach: danhSachMucThu, getAllModel: getAllMucThu } = useModel('mucthu');
   const [formSubmiting, setFormSubmiting] = useState(false);
 
-  // const onChangeNguonThu = (nguonThu: string[]) => {
-  //   getAllKhoanThu(false, undefined, { nguonThu: { $in: nguonThu } });
-  //   form.setFieldsValue({ danhSachKhoanThu: [], danhSachMucThu: [] });
-  // };
+  const onChangeNguonThu = (nguonThu: string[]) => {
+    getAllKhoanThu(false, undefined, { nguonThu: { $in: nguonThu } });
+    form.setFieldsValue({ danhSachKhoanThu: [], danhSachMucThu: [] });
+  };
 
-  // const onChangeKhoanThu = (khoanThu: string[]) => {
-  //   getAllMucThu(false, undefined, { khoanThu: { $in: khoanThu } });
-  //   form.setFieldsValue({ danhSachMucThu: [] });
-  // };
+  const onChangeKhoanThu = (khoanThu: string[]) => {
+    getAllMucThu(false, undefined, { khoanThu: { $in: khoanThu } });
+    form.setFieldsValue({ danhSachMucThu: [] });
+  };
 
-  // useEffect(() => {
-  //   getAllNguonThu();
-  // }, []);
-
-  // useEffect(() => {
-  //   if (record?.danhSachNguonThu) onChangeNguonThu(record.danhSachNguonThu.map((item) => item._id));
-  //   if (record?.danhSachKhoanThu) onChangeKhoanThu(record.danhSachKhoanThu.map((item) => item._id));
-  // }, [record?._id]);
+  useEffect(() => {
+    getAllNguonThu();
+  }, []);
 
   useEffect(() => {
     if (record?._id)
@@ -43,8 +38,14 @@ const FormDotThu = () => {
           record?.thoiGianBatDau && record?.thoiGianKetThuc
             ? [moment(record?.thoiGianBatDau), moment(record?.thoiGianKetThuc)]
             : [],
+        danhSachNguonThu: record?.danhSachNguonThu?.map((item) => item._id) ?? [],
+        danhSachKhoanThu: record?.danhSachKhoanThu?.map((item) => item._id) ?? [],
+        danhSachMucThu: record?.danhSachMucThu?.map((item) => item._id) ?? [],
       });
     else form.resetFields();
+
+    if (record?.danhSachNguonThu) onChangeNguonThu(record.danhSachNguonThu.map((item) => item._id));
+    if (record?.danhSachKhoanThu) onChangeKhoanThu(record.danhSachKhoanThu.map((item) => item._id));
   }, [record?._id]);
 
   const onFinish = async (values: DotThu.Record & { thoiGian: Moment[]; urlFile: any }) => {
@@ -52,7 +53,9 @@ const FormDotThu = () => {
     setFormSubmiting(true);
 
     const { urlFile, thoiGian, ...val } = values;
-    const fileBase64 = await blobToBase64(urlFile.fileList[0].originFileObj);
+    const fileBase64 = urlFile?.fileList?.length
+      ? await blobToBase64(urlFile.fileList[0].originFileObj)
+      : undefined;
 
     const payload = {
       ...val,
@@ -91,13 +94,8 @@ const FormDotThu = () => {
             </Form.Item>
           </Col>
 
-          {/* <Col span={24}>
-            <Form.Item
-              name={'danhSachNguonThu'}
-              label="Nguồn thu"
-              rules={[...rules.required]}
-              initialValue={record?.danhSachNguonThu?.map((item) => item._id) ?? []}
-            >
+          <Col span={24}>
+            <Form.Item name={'danhSachNguonThu'} label="Nguồn thu">
               <Select
                 options={danhSachNguonThu?.map((item) => ({
                   key: item._id,
@@ -112,12 +110,7 @@ const FormDotThu = () => {
           </Col>
 
           <Col span={24}>
-            <Form.Item
-              name={'danhSachKhoanThu'}
-              label="Khoản thu"
-              rules={[...rules.required]}
-              initialValue={record?.danhSachKhoanThu?.map((item) => item._id) ?? []}
-            >
+            <Form.Item name={'danhSachKhoanThu'} label="Khoản thu">
               <Select
                 options={danhSachKhoanThu?.map((item) => ({
                   key: item._id,
@@ -131,12 +124,7 @@ const FormDotThu = () => {
             </Form.Item>
           </Col>
           <Col span={24}>
-            <Form.Item
-              name={'danhSachMucThu'}
-              label="Mức thu"
-              rules={[...rules.required]}
-              initialValue={record?.danhSachMucThu?.map((item) => item._id)}
-            >
+            <Form.Item name={'danhSachMucThu'} label="Mức thu">
               <Select
                 options={danhSachMucThu?.map((item) => ({
                   key: item._id,
@@ -147,7 +135,8 @@ const FormDotThu = () => {
                 placeholder="Chọn mức thu"
               />
             </Form.Item>
-          </Col> */}
+          </Col>
+
           {!edit ? (
             <Col span={24}>
               <Form.Item

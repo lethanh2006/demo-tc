@@ -1,14 +1,11 @@
+import Upload from '@/components/Upload/UploadMultiFile';
+import rules from '@/utils/rules';
 import { Button, Form, Modal, Select } from 'antd';
 import { useEffect, useState } from 'react';
-import Upload from '@/components/Upload/UploadMultiFile';
 import { useModel } from 'umi';
-import rules from '@/utils/rules';
-import { blobToBase64 } from '@/utils/utils';
 
 const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any }) => {
   const { visible, setVisible } = props;
-  // const { danhSach: danhSachNguonThu, getNguonThuKichHoatModel } = useModel('nguonthu');
-  // const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
   const { danhSach, getDotThuKichHoatModel } = useModel('dotthu');
   const { importChiTietThuModel, getModel } = useModel('chitietthu');
   const [formSubmiting, setFormSubmiting] = useState(false);
@@ -18,23 +15,11 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any }) => 
     getDotThuKichHoatModel();
   }, []);
 
-  // const onChangeNguonThu = (nguonThu: string) => {
-  //   getAllKhoanThu(false, undefined, { nguonThu });
-  //   form.setFieldsValue({ khoan: undefined, dot: undefined });
-  // };
-
-  // const onChangeKhoanThu = (khoanThu: string) => {
-  //   getDotThuKichHoatModel(khoanThu);
-  //   form.setFieldsValue({ dot: undefined });
-  // };
-
   const onFinish = async (values: any) => {
     if (formSubmiting) return;
     setFormSubmiting(true);
 
-    const { urlFile, ...val } = values;
-    const fileBase64 = await blobToBase64(urlFile.fileList[0].originFileObj);
-    importChiTietThuModel({ ...val, fileBase64 })
+    importChiTietThuModel(values.dot, values.urlFile.fileList[0].originFileObj)
       .then(() => {
         setVisible(false);
         getModel();
@@ -64,7 +49,7 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any }) => 
         <Form.Item
           extra={<div>Dung lượng file không quá 8Mb.</div>}
           name="urlFile"
-          rules={[...rules.required]}
+          rules={[...rules.required, ...rules.fileRequired]}
           label="Danh sách thu"
         >
           <Upload
