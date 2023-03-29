@@ -101,15 +101,10 @@ const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu }) => {
       <HeaderDropdown overlay={menuHeaderDropdown}>
         <span className={`${styles.action} ${styles.account}`}>
           <Avatar
-            size="small"
             className={styles.avatar}
             src={
               <img
-                style={
-                  currentUser?.avatar_path
-                    ? {}
-                    : { objectFit: 'cover', maxWidth: 18, maxHeight: 22 }
-                }
+                style={currentUser?.avatar_path ? {} : { objectFit: 'cover' }}
                 src={currentUser.avatar_path || logo}
               />
             }
