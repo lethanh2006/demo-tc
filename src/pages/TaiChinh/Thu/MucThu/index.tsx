@@ -2,11 +2,18 @@ import TableBase from '@/components/Table';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import type { IColumn } from '@/utils/interfaces';
 import { inputFormat } from '@/utils/utils';
-import { CopyOutlined, DeleteOutlined, EditOutlined, MenuOutlined } from '@ant-design/icons';
-import { Button, Divider, Popconfirm, Popover, Switch, Tooltip } from 'antd';
+import {
+  CopyOutlined,
+  DeleteOutlined,
+  EditOutlined,
+  ImportOutlined,
+  MenuOutlined,
+} from '@ant-design/icons';
+import { Button, Divider, Dropdown, Menu, Popconfirm, Popover, Switch, Tooltip } from 'antd';
 import { useModel } from 'umi';
 import FormItem from './components/Form';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import ModalImportMucThu from './components/ModalImportMucThu';
 
 const MucThuPage = (props: { khoanThu?: string }) => {
   const {
@@ -23,6 +30,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
   } = useModel('mucthu');
   const { record: recordKhoanThu, getAllModel: getModelKhoanThu } = useModel('khoanthu');
   const { khoanThu } = props;
+  const [visibleImport, setVisibleImport] = useState(false);
 
   useEffect(() => {
     getModelKhoanThu();
@@ -159,7 +167,34 @@ const MucThuPage = (props: { khoanThu?: string }) => {
       formType="Modal"
       widthDrawer={800}
       formProps={{ khoanThu }}
-    />
+    >
+      <div style={{ display: 'inline-flex', gap: 8 }}>
+        <Dropdown
+          overlay={
+            <Menu>
+              <Menu.Item
+                key="1"
+                onClick={
+                  () => {}
+                  // getTemplateImport().then((response) => {
+                  //   fileDownload(response.data, 'Biểu mẫu import Chi tiết thu.xlsx');
+                  // })
+                }
+              >
+                Tải biểu mẫu
+              </Menu.Item>
+              <Menu.Item key="2" onClick={() => setVisibleImport(true)}>
+                Nhập dữ liệu
+              </Menu.Item>
+            </Menu>
+          }
+        >
+          <Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
+        </Dropdown>
+      </div>
+
+      <ModalImportMucThu visible={visibleImport} setVisible={setVisibleImport} />
+    </TableBase>
   );
 };
 

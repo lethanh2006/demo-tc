@@ -1,5 +1,9 @@
 import useInitModel from '@/hooks/useInitModel';
-import { kichHoatMucThu, tatKichHoatMucThu } from '@/services/TaiChinh/Thu/MucThu/mucthu';
+import {
+  importMucThu,
+  kichHoatMucThu,
+  tatKichHoatMucThu,
+} from '@/services/TaiChinh/Thu/MucThu/mucthu';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { message } from 'antd';
 import { useState } from 'react';
@@ -26,6 +30,17 @@ export default () => {
     getData();
   };
 
+  const importMucThuModel = async (file: any) => {
+    try {
+      setLoading(true);
+      await importMucThu(file);
+      message.success('Import thành công');
+    } catch (err) {
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return {
     kichHoatMucThuModel,
     tatKichHoatMucThuModel,
@@ -33,6 +48,7 @@ export default () => {
     setRecord,
     danhSach,
     setDanhSach,
+    importMucThuModel,
     ...objInit,
   };
 };
