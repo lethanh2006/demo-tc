@@ -7,17 +7,8 @@ import { useModel } from 'umi';
 import Form from './components/Form';
 
 const QuyTaiChinhPage = () => {
-  const {
-    setEdit,
-    setVisibleForm,
-    setRecord,
-    getModel,
-    page,
-    limit,
-    condition,
-    deleteModel,
-    loading,
-  } = useModel('quytaichinh');
+  const { setEdit, setVisibleForm, setRecord, getModel, page, limit, condition, deleteModel } =
+    useModel('quytaichinh');
 
   const handleEdit = (record: QuyTaiChinh.Record) => {
     setRecord(record);
@@ -92,7 +83,6 @@ const QuyTaiChinhPage = () => {
     <TableBase
       columns={columns}
       getData={getModel}
-      loading={loading}
       hascreate
       dependencies={[page, limit, condition]}
       modelName="quytaichinh"
@@ -100,7 +90,6 @@ const QuyTaiChinhPage = () => {
       Form={Form}
       formType="Modal"
       widthDrawer={600}
-      scroll={{ x: 600 }}
     />
   );
 };

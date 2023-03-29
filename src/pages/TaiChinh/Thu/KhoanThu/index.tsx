@@ -20,7 +20,6 @@ const KhoanThuPage = () => {
     limit,
     condition,
     deleteModel,
-    loading,
   } = useModel('khoanthu');
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
@@ -127,7 +126,6 @@ const KhoanThuPage = () => {
       <TableBase
         columns={columns}
         getData={getData}
-        loading={loading}
         hascreate
         dependencies={[page, limit, condition]}
         modelName="khoanthu"
@@ -135,7 +133,6 @@ const KhoanThuPage = () => {
         Form={Form}
         formType="Modal"
         widthDrawer={600}
-        scroll={{ x: 500 }}
       />
 
       <Modal

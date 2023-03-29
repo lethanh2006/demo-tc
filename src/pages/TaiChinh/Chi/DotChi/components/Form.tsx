@@ -1,6 +1,7 @@
 import type { DotChi } from '@/services/TaiChinh/Chi/DotChi/typings';
 import rules from '@/utils/rules';
 import { Button, Card, Col, DatePicker, Form, Input, Row, Select } from 'antd';
+import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
@@ -20,6 +21,20 @@ const FormDotChi = () => {
   }, []);
 
   useEffect(() => {
+    if (record?._id)
+      form.setFieldsValue({
+        ...record,
+        thoiGian:
+          record.thoiGianBatDau && record.thoiGianKetThuc
+            ? [moment(record.thoiGianBatDau), moment(record.thoiGianKetThuc)]
+            : [],
+        khoanChi: record.khoanChi?._id,
+        danhSachMucChi: record?.danhSachMucChi?.map((item) => item._id),
+      });
+    else form.resetFields();
+  }, [record?._id]);
+
+  useEffect(() => {
     if (record?.khoanChi?._id) onChangeKhoanChi(record.khoanChi._id);
   }, [record?._id]);
 
@@ -32,13 +47,18 @@ const FormDotChi = () => {
       ...values,
       description: '',
       kichHoat: false,
-      thoiGianBatDau: values.thoiGian[0],
-      thoiGianKetThuc: values.thoiGian[1],
+      thoiGianBatDau: values.thoiGian[0].toISOString(),
+      thoiGianKetThuc: values.thoiGian[1].toISOString(),
     };
 
     if (edit) {
-      putModel(record?._id ?? '', payload, getModel);
-    } else postModel(payload, getModel);
+      putModel(record?._id ?? '', payload, getModel)
+        .then()
+        .finally(() => setFormSubmiting(false));
+    } else
+      postModel(payload, getModel)
+        .then(() => form.resetFields())
+        .finally(() => setFormSubmiting(false));
   };
 
   return (
@@ -50,29 +70,18 @@ const FormDotChi = () => {
               name="tenDot"
               label="Tên đợt chi"
               rules={[...rules.required, ...rules.text, ...rules.length(250)]}
-              initialValue={record?.tenDot}
             >
               <Input placeholder="Tên đợt chi" />
             </Form.Item>
           </Col>
           <Col span={24}>
-            <Form.Item
-              name="thoiGian"
-              label="Thời gian"
-              rules={[...rules.required]}
-              initialValue={[record?.thoiGianBatDau, record?.thoiGianKetThuc]}
-            >
+            <Form.Item name="thoiGian" label="Thời gian" rules={[...rules.required]}>
               <DatePicker.RangePicker style={{ width: '100%' }} format="DD/MM/YYYY" />
             </Form.Item>
           </Col>
 
           <Col span={24}>
-            <Form.Item
-              name={'khoanChi'}
-              label="Khoản chi"
-              rules={[...rules.required]}
-              initialValue={record?.khoanChi?._id}
-            >
+            <Form.Item name={'khoanChi'} label="Khoản chi" rules={[...rules.required]}>
               <Select
                 options={danhSachKhoanChi?.map((item) => ({
                   key: item._id,
@@ -85,12 +94,7 @@ const FormDotChi = () => {
             </Form.Item>
           </Col>
           <Col span={24}>
-            <Form.Item
-              name={'danhSachMucChi'}
-              label="Mức chi"
-              rules={[...rules.required]}
-              initialValue={record?.danhSachMucChi?.map((item) => item._id)}
-            >
+            <Form.Item name={'danhSachMucChi'} label="Mức chi" rules={[...rules.required]}>
               <Select
                 options={danhSachMucChi?.map((item) => ({
                   key: item._id,

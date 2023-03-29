@@ -20,7 +20,7 @@ type Props = {
   widthDrawer?: string | number;
   getData: Function;
   dependencies?: any[];
-  loading: boolean;
+  loading?: boolean;
   params?: any;
   children?: React.ReactNode;
   border?: boolean;
@@ -40,6 +40,7 @@ type Props = {
   emptyText?: string;
   scroll?: { x?: number; y?: number };
   formProps?: any;
+  destroyModal?: boolean;
 };
 
 const TableBase = (props: Props) => {
@@ -50,7 +51,6 @@ const TableBase = (props: Props) => {
     getData,
     dependencies = [],
     formType,
-    loading,
     children,
     params,
     border,
@@ -64,12 +64,14 @@ const TableBase = (props: Props) => {
     newName,
     pageable,
     scroll,
+    destroyModal,
   } = props;
   let { columns } = props;
   const {
     visibleForm,
     setVisibleForm,
     total: totalTmp,
+    loading: loadingTmp,
     page: pageTmp,
     limit: limitTmp,
     setPage: setPageTmp,
@@ -98,6 +100,7 @@ const TableBase = (props: Props) => {
   const setFilterInfo = newName ? model?.[`setFilterInfo${newName}`] : setFilterInfoTmp;
   const sort = newName ? model?.[`sort${newName}`] : sortTmp;
   const setSort = newName ? model?.[`setSort${newName}`] : setSortTmp;
+  const loading = newName ? model?.[`loading${newName}`] : loadingTmp;
 
   const totalRef = useRef<any>();
 
@@ -340,6 +343,8 @@ const TableBase = (props: Props) => {
     setCondition(tmpCond);
   };
 
+  const finalColumns = columns?.filter((item) => item?.hide !== true);
+
   const mainContent = (
     <>
       {hascreate && (
@@ -387,7 +392,7 @@ const TableBase = (props: Props) => {
         )}
       >
         <Table
-          scroll={scroll ?? { x: 1100 }}
+          scroll={scroll ?? { x: _.sum(finalColumns.map((item) => item.width ?? 80)) }}
           rowSelection={
             props?.rowSelection
               ? {
@@ -418,7 +423,7 @@ const TableBase = (props: Props) => {
               key: index,
             };
           })}
-          columns={columns?.filter((item) => item?.hide !== true)}
+          columns={finalColumns as any[]}
           {...otherProps}
         />
       </ConfigProvider>
@@ -427,15 +432,14 @@ const TableBase = (props: Props) => {
         <>
           {formType === 'Drawer' ? (
             <Drawer
-              closeIcon={false}
               maskClosable={maskCloseableForm || true}
               width={widthDrawer}
-              destroyOnClose
               footer={false}
               bodyStyle={{ padding: 0 }}
               visible={visibleForm}
+              destroyOnClose={destroyModal}
             >
-              <Form {...props.formProps} />
+              <Form title={title} {...props.formProps} />
               <CloseOutlined
                 onClick={() => {
                   setVisibleForm(false);
@@ -447,15 +451,13 @@ const TableBase = (props: Props) => {
             <Modal
               maskClosable={maskCloseableForm || true}
               width={widthDrawer}
-              onCancel={() => {
-                setVisibleForm(false);
-              }}
-              destroyOnClose
+              onCancel={() => setVisibleForm(false)}
               footer={false}
               bodyStyle={{ padding: 0 }}
               visible={visibleForm}
+              destroyOnClose={destroyModal}
             >
-              <Form {...props.formProps} />
+              <Form title={title} {...props.formProps} />
             </Modal>
           )}
         </>

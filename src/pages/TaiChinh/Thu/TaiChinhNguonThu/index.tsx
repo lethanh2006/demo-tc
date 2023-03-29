@@ -17,7 +17,6 @@ const TaiChinhNguonThu = () => {
     deleteModel,
     kichHoatNguonThuModel,
     tatKichHoatNguonThuModel,
-    loading,
   } = useModel('nguonthu');
 
   const getData = () => {
@@ -63,7 +62,7 @@ const TaiChinhNguonThu = () => {
       title: 'Trạng thái',
       dataIndex: 'kichHoat',
       align: 'center',
-      width: 60,
+      width: 80,
       render: (val, record) => (
         <Switch
           checked={record?.kichHoat}
@@ -82,7 +81,7 @@ const TaiChinhNguonThu = () => {
     {
       title: 'Thao tác',
       align: 'center',
-      width: 60,
+      width: 120,
       fixed: 'right',
       render: (record: NguonThu.Record) => (
         <>
@@ -119,14 +118,12 @@ const TaiChinhNguonThu = () => {
     <TableBase
       columns={columns}
       getData={getData}
-      loading={loading}
       hascreate
       dependencies={[page, limit, condition]}
       modelName="nguonthu"
       title="Nguồn thu"
       Form={formTable}
       formType="Modal"
-      scroll={{ x: 500 }}
     />
   );
 };

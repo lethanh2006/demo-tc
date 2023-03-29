@@ -1,6 +1,6 @@
 import type { ColumnType as ICol } from 'rc-table/lib/interface';
 
-export interface IColumn<T> extends ICol<T> {
+export interface IColumn<T> extends Omit<ICol<T>, 'dataIndex' | 'width'> {
   hide?: boolean;
   search?: 'search' | 'filter' | 'sort' | 'filterTF' | 'filterString';
   columnKey?: string;
@@ -9,4 +9,6 @@ export interface IColumn<T> extends ICol<T> {
   children?: any[];
   typeDataSearch?: 'number';
   dataFilter?: string[] | { text: string; value: string }[];
+  dataIndex?: keyof T | 'index' | string[];
+  width?: number;
 }

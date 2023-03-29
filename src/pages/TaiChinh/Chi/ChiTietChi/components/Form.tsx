@@ -1,7 +1,7 @@
 import type { ChiTietChi } from '@/services/TaiChinh/Chi/ChiTietChi/typings';
 import rules from '@/utils/rules';
 import { Button, Card, Col, Form, Input, Row } from 'antd';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import TableDanhSachKhoanChi from './TableDanhSachKhoanChi';
 
@@ -10,6 +10,11 @@ const FormChiTietChi = () => {
   const { postModel, putChiTietChiModel, getModel, record, edit, setVisibleForm } =
     useModel('chitietchi');
   const [formSubmiting, setFormSubmiting] = useState(false);
+
+  useEffect(() => {
+    if (record?._id) form.setFieldsValue(record);
+    else form.resetFields();
+  }, [record?._id]);
 
   const onFinish = async (values: ChiTietChi.Record) => {
     if (formSubmiting) return;
@@ -34,7 +39,7 @@ const FormChiTietChi = () => {
         .finally(() => setFormSubmiting(false));
     } else
       postModel(payload, getModel)
-        .then()
+        .then(() => form.resetFields())
         .finally(() => setFormSubmiting(false));
   };
 
@@ -43,12 +48,7 @@ const FormChiTietChi = () => {
       <Form onFinish={onFinish} form={form} layout="vertical">
         <Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
           <Col xs={12}>
-            <Form.Item
-              name={['khachHang', 'hoTen']}
-              label="Họ và tên"
-              rules={[...rules.required]}
-              initialValue={record?.khachHang?.hoTen}
-            >
+            <Form.Item name={['khachHang', 'hoTen']} label="Họ và tên" rules={[...rules.required]}>
               <Input placeholder="Họ và tên" />
             </Form.Item>
           </Col>
@@ -57,18 +57,12 @@ const FormChiTietChi = () => {
               name={['khachHang', 'maKhachHang']}
               label="Mã sinh viên"
               rules={[...rules.required]}
-              initialValue={record?.khachHang?.maKhachHang}
             >
               <Input placeholder="Mã sinh viên" />
             </Form.Item>
           </Col>
           <Col xs={12}>
-            <Form.Item
-              name={['khachHang', 'cmtCccd']}
-              label="Số CCCD"
-              rules={[...rules.CMND]}
-              initialValue={record?.khachHang?.cmtCccd}
-            >
+            <Form.Item name={['khachHang', 'cmtCccd']} label="Số CCCD" rules={[...rules.CMND]}>
               <Input placeholder="Số CCCD" />
             </Form.Item>
           </Col>
@@ -77,24 +71,18 @@ const FormChiTietChi = () => {
               name={['khachHang', 'soDienThoai']}
               label="Số điện thoại"
               rules={[...rules.soDienThoai]}
-              initialValue={record?.khachHang?.soDienThoai}
             >
               <Input placeholder="Số điện thoại" />
             </Form.Item>
           </Col>
 
           <Col xs={24}>
-            <Form.Item
-              name="danhSachSanPham"
-              label="Chi tiết"
-              rules={[...rules.required]}
-              initialValue={record?.danhSachSanPham ?? []}
-            >
+            <Form.Item name="danhSachSanPham" label="Chi tiết" rules={[...rules.required]}>
               <TableDanhSachKhoanChi />
             </Form.Item>
           </Col>
           <Col xs={24}>
-            <Form.Item name="moTa" label="Mô tả" initialValue={record?.moTa}>
+            <Form.Item name="moTa" label="Mô tả">
               <Input.TextArea rows={3} />
             </Form.Item>
           </Col>

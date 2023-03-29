@@ -17,7 +17,6 @@ const TaiChinhNguonChi = () => {
     deleteModel,
     kichHoatNguonChiModel,
     tatKichHoatNguonChiModel,
-    loading,
   } = useModel('nguonchi');
 
   const handleKichHoat = (record: NguonChi.Record) => {
@@ -115,7 +114,6 @@ const TaiChinhNguonChi = () => {
     <TableBase
       columns={columns}
       getData={getModel}
-      loading={loading}
       hascreate
       dependencies={[page, limit, condition]}
       modelName="nguonchi"
@@ -123,7 +121,6 @@ const TaiChinhNguonChi = () => {
       Form={formTable}
       formType="Modal"
       widthDrawer={600}
-      scroll={{ x: 500 }}
     />
   );
 };

@@ -1,12 +1,22 @@
 import rules from '@/utils/rules';
 import { Button, Card, Col, Form, Input, Row } from 'antd';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
-const FormNguonThu = () => {
+const FormNguonThu = (props: any) => {
   const [form] = Form.useForm();
   const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('nguonthu');
   const [formSubmiting, setFormSubmiting] = useState(false);
+  const { title } = props;
+
+  /**
+   * Điền giá trị cho form
+   * Vì Modal không destroyOnClose nên phải chú ý chỗ này
+   */
+  useEffect(() => {
+    if (record?._id) form.setFieldsValue(record);
+    else form.resetFields();
+  }, [record?._id]);
 
   const onFinish = async (values: NguonThu.Record) => {
     if (formSubmiting) return;
@@ -20,11 +30,11 @@ const FormNguonThu = () => {
 
     if (edit) {
       putModel(record?._id ?? '', payload, getModel)
-        .then()
+        .then(() => form.resetFields())
         .finally(() => setFormSubmiting(false));
     } else
       postModel(payload, getModel)
-        .then()
+        .then(() => form.resetFields())
         .finally(() => setFormSubmiting(false));
   };
 
@@ -37,7 +47,6 @@ const FormNguonThu = () => {
               name="name"
               label="Tên nguồn thu"
               rules={[...rules.required, ...rules.text, ...rules.length(250)]}
-              initialValue={record?.name}
             >
               <Input placeholder="Tên nguồn thu" />
             </Form.Item>
@@ -47,7 +56,6 @@ const FormNguonThu = () => {
               name="ma"
               label="Mã"
               rules={[...rules.required, ...rules.text, ...rules.length(20)]}
-              initialValue={record?.ma}
             >
               <Input placeholder="Mã nguồn thu" />
             </Form.Item>
@@ -61,7 +69,7 @@ const FormNguonThu = () => {
             htmlType="submit"
             type="primary"
           >
-            {!edit ? 'Thêm nguồn thu' : 'Lưu lại'}
+            {!edit ? 'Thêm mới ' + title?.toLowerCase() : 'Lưu lại'}
           </Button>
           <Button onClick={() => setVisibleForm(false)}>Đóng</Button>
         </Form.Item>

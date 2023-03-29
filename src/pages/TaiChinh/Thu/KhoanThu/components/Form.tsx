@@ -22,12 +22,24 @@ const FormKhoanThu = () => {
   const { danhSach: danhSachNguonThu, getModel: getModelNguonThu } = useModel('nguonthu');
   const [formSubmiting, setFormSubmiting] = useState(false);
   const [loaiDichVu, setLoaiDichVu] = useState<EMaLoaiDichVuKhoanThu>(
-    record?.loaiDichVu ?? EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE,
+    EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE,
   );
 
   useEffect(() => {
     getModelNguonThu();
   }, []);
+
+  useEffect(() => {
+    if (record?._id) form.setFieldsValue({ ...record, nguonThu: record?.nguonThu?._id });
+    else {
+      form.resetFields();
+      form.setFieldsValue({
+        loaiDichVu: EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE,
+        xuatHoaDon: ELoaiXuatHoaDon.TRUC_TIEP,
+      });
+    }
+    setLoaiDichVu(record?.loaiDichVu ?? EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE);
+  }, [record?._id]);
 
   const onFinish = async (values: KhoanThu.Record) => {
     if (formSubmiting) return;
@@ -45,7 +57,7 @@ const FormKhoanThu = () => {
         .finally(() => setFormSubmiting(false));
     } else
       postModel(payload, getModel)
-        .then()
+        .then(() => form.resetFields())
         .finally(() => setFormSubmiting(false));
   };
 
@@ -58,7 +70,6 @@ const FormKhoanThu = () => {
               name="ten"
               label="Tên khoản thu"
               rules={[...rules.required, ...rules.text, ...rules.length(250)]}
-              initialValue={record?.ten}
             >
               <Input placeholder="Tên khoản thu" />
             </Form.Item>
@@ -68,18 +79,12 @@ const FormKhoanThu = () => {
               name="ma"
               label="Mã khoản thu"
               rules={[...rules.required, ...rules.text, ...rules.length(20)]}
-              initialValue={record?.ma}
             >
               <Input placeholder="Mã khoản thu" />
             </Form.Item>
           </Col>
           <Col xs={24} md={12}>
-            <Form.Item
-              name="nguonThu"
-              label="Nguồn thu"
-              rules={[...rules.required]}
-              initialValue={record?.nguonThu?._id ?? record?.nguonThu}
-            >
+            <Form.Item name="nguonThu" label="Nguồn thu" rules={[...rules.required]}>
               <Select
                 placeholder="Chọn nguồn thu"
                 options={danhSachNguonThu?.map((item) => ({
@@ -94,7 +99,7 @@ const FormKhoanThu = () => {
           </Col>
 
           <Col span={24} md={12}>
-            <Form.Item initialValue={record?.dinhKy} name="dinhKy" label="Định kỳ">
+            <Form.Item name="dinhKy" label="Định kỳ">
               <Select
                 placeholder="Định kỳ"
                 allowClear
@@ -107,7 +112,7 @@ const FormKhoanThu = () => {
             </Form.Item>
           </Col>
           <Col xs={12}>
-            <Form.Item name="thuTheoDot" label=" " initialValue={record?.thuTheoDot}>
+            <Form.Item name="thuTheoDot" label=" ">
               <Checkbox onChange={(e) => setThuTheoDot(e.target.checked)} checked={thuTheoDot}>
                 Thu theo đợt
               </Checkbox>
@@ -115,12 +120,7 @@ const FormKhoanThu = () => {
           </Col>
 
           <Col xs={12}>
-            <Form.Item
-              name="loaiDichVu"
-              label="Loại dịch vụ"
-              rules={[...rules.required]}
-              initialValue={record?.loaiDichVu ?? EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE}
-            >
+            <Form.Item name="loaiDichVu" label="Loại dịch vụ" rules={[...rules.required]}>
               <Select
                 options={Object.entries(EMaLoaiDichVuKhoanThu).map(([item, value]) => ({
                   key: value,
@@ -133,12 +133,7 @@ const FormKhoanThu = () => {
           </Col>
           {loaiDichVu === EMaLoaiDichVuKhoanThu.TINH_THUE ? (
             <Col xs={12}>
-              <Form.Item
-                name="mucThue"
-                label="Mức thuế GTGT"
-                rules={[...rules.required]}
-                initialValue={record?.mucThue}
-              >
+              <Form.Item name="mucThue" label="Mức thuế GTGT" rules={[...rules.required]}>
                 <InputNumber
                   min={0}
                   max={100}
@@ -157,17 +152,12 @@ const FormKhoanThu = () => {
               label="Đơn vị tính"
               name="donViKhoanThu"
               rules={[...rules.text, ...rules.length(20)]}
-              initialValue={record?.donViKhoanThu}
             >
               <Input placeholder="Đơn vị tính" />
             </Form.Item>
           </Col>
           <Col span={24} md={12}>
-            <Form.Item
-              label="Xuất hóa đơn"
-              name="xuatHoaDon"
-              initialValue={record?.xuatHoaDon ?? ELoaiXuatHoaDon.TRUC_TIEP}
-            >
+            <Form.Item label="Xuất hóa đơn" name="xuatHoaDon">
               <Select
                 options={Object.values(ELoaiXuatHoaDon).map((item) => ({
                   key: item,
@@ -178,12 +168,7 @@ const FormKhoanThu = () => {
             </Form.Item>
           </Col>
           <Col span={24}>
-            <Form.Item
-              name="thuocTinhLoc"
-              label="Đối tượng áp dụng"
-              rules={[...rules.required]}
-              initialValue={edit ? record?.thuocTinhLoc : []}
-            >
+            <Form.Item name="thuocTinhLoc" label="Đối tượng áp dụng" rules={[...rules.required]}>
               <Select
                 mode="multiple"
                 placeholder="Đối tượng áp dụng"

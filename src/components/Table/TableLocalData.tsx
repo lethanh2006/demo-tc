@@ -40,7 +40,7 @@ const TableLocalData = (props: {
       )}
       <Table
         scroll={{ x: 1000 }}
-        columns={columns.filter((item) => item.hide !== true)}
+        columns={columns.filter((item) => item.hide !== true) as any[]}
         dataSource={danhSach.map((item, index) => ({ ...item, index: index + 1 }))}
         {...props?.otherProps}
       />

@@ -18,7 +18,7 @@ import ModalImportChiTietThu from './components/ModalImportChiTietThu';
 import ThongTinThanhToan from './components/ThongTinThanhToan';
 
 const ChiTietThuPage = () => {
-  const { setRecord, getModel, record, page, limit, condition, loading } = useModel('chitietthu');
+  const { setRecord, getModel, record, page, limit, condition } = useModel('chitietthu');
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
   const [visibleImport, setVisibleImport] = useState(false);
 
@@ -140,7 +140,6 @@ const ChiTietThuPage = () => {
       <TableBase
         columns={columns}
         getData={getModel}
-        loading={loading}
         hascreate
         dependencies={[page, limit, condition]}
         modelName="chitietthu"
@@ -148,7 +147,6 @@ const ChiTietThuPage = () => {
         Form={Form}
         formType="Modal"
         widthDrawer={800}
-        scroll={{ x: 1100 }}
       >
         <div style={{ display: 'inline-flex', gap: 8 }}>
           <Dropdown

@@ -21,7 +21,6 @@ const TaiChinhDotThu = () => {
     deleteModel,
     kichHoatDotThuModel,
     tatKichHoatDotThuModel,
-    loading,
   } = useModel('dotthu');
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
@@ -148,14 +147,12 @@ const TaiChinhDotThu = () => {
       <TableBase
         columns={columns}
         getData={getModel}
-        loading={loading}
         hascreate
         dependencies={[page, limit, condition]}
         modelName="dotthu"
         title="Đợt thu"
         Form={Form}
         formType="Modal"
-        scroll={{ x: 500 }}
       />
 
       <ModalThongKeDotThu visible={visibleModal} setVisible={setVisibleModal} />

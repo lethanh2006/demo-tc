@@ -12,16 +12,16 @@ const TableDanhSachGiaoDich = (props: any) => {
   const value: ChiTietThu.IThongTinGiaoDich[] = props.value;
   const onChange: (val: ChiTietThu.IThongTinGiaoDich) => any = props.onChange;
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
-  const [record, setRecord] = useState<ChiTietThu.IThongTinGiaoDich>();
-  const [form] = Form.useForm<ChiTietThu.IThongTinGiaoDich>();
+  const [form] = Form.useForm();
 
   const onFinish = (val: ChiTietThu.IThongTinGiaoDich) => {
     onChange(val);
     setVisibleModal(false);
+    form.resetFields();
   };
 
   const columns: IColumn<ChiTietThu.IThongTinGiaoDich>[] = [
-    { title: 'STT', dataIndex: 'stt', width: 60, align: 'center' },
+    { title: 'STT', dataIndex: 'index', width: 60, align: 'center' },
     {
       title: 'Số tiền',
       dataIndex: 'soTienDaTra',
@@ -53,7 +53,7 @@ const TableDanhSachGiaoDich = (props: any) => {
           icon={<EditOutlined />}
           shape="circle"
           onClick={() => {
-            setRecord(rec);
+            form.setFieldsValue({ ...rec, thoiGianThucHien: moment(rec.thoiGianThucHien) });
             setVisibleModal(true);
           }}
         />
@@ -66,7 +66,7 @@ const TableDanhSachGiaoDich = (props: any) => {
       <Col span={24}>
         <Table
           columns={columns.filter((item) => !item.hide)}
-          dataSource={value.map((item, index) => ({ ...item, stt: index + 1 }))}
+          dataSource={value.map((item, index) => ({ ...item, index: index + 1 }))}
           scroll={{ x: 400 }}
           size="small"
           rowKey={(rec) => rec.ma}
@@ -83,12 +83,7 @@ const TableDanhSachGiaoDich = (props: any) => {
         bodyStyle={{ paddingTop: 12 }}
       >
         <Form form={form} layout="vertical" onFinish={onFinish}>
-          <Form.Item
-            name="soTienDaTra"
-            label="Số tiền"
-            rules={[...rules.required]}
-            initialValue={record?.soTienDaTra}
-          >
+          <Form.Item name="soTienDaTra" label="Số tiền" rules={[...rules.required]}>
             <InputNumber
               placeholder="Số tiền đã trả"
               min={0}
@@ -102,7 +97,6 @@ const TableDanhSachGiaoDich = (props: any) => {
             name="thoiGianThucHien"
             label="Thời gian thực hiện"
             rules={[...rules.required]}
-            initialValue={moment(record?.thoiGianThucHien)}
           >
             <DatePicker
               placeholder="Thời gian thực hiện"

@@ -1,12 +1,17 @@
 import rules from '@/utils/rules';
 import { Button, Card, Col, Form, Input, Row } from 'antd';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 const FormNguonChi = () => {
   const [form] = Form.useForm();
   const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('nguonchi');
   const [formSubmiting, setFormSubmiting] = useState(false);
+
+  useEffect(() => {
+    if (record?._id) form.setFieldsValue(record);
+    else form.resetFields();
+  }, [record?._id]);
 
   const onFinish = async (values: NguonChi.Record) => {
     if (formSubmiting) return;
@@ -15,12 +20,17 @@ const FormNguonChi = () => {
     const payload = {
       ...record,
       ...values,
-      kichHoat: false,
+      kichHoat: true,
     };
 
     if (edit) {
-      putModel(record?._id ?? '', payload, getModel);
-    } else postModel(payload, getModel);
+      putModel(record?._id ?? '', payload, getModel)
+        .then(() => form.resetFields())
+        .finally(() => setFormSubmiting(false));
+    } else
+      postModel(payload, getModel)
+        .then(() => form.resetFields())
+        .finally(() => setFormSubmiting(false));
   };
 
   return (
@@ -32,7 +42,6 @@ const FormNguonChi = () => {
               name="name"
               label="Tên nguồn chi"
               rules={[...rules.required, ...rules.text, ...rules.length(250)]}
-              initialValue={record?.name}
             >
               <Input placeholder="Tên nguồn chi" />
             </Form.Item>
@@ -42,7 +51,6 @@ const FormNguonChi = () => {
               name="ma"
               label="Mã"
               rules={[...rules.required, ...rules.text, ...rules.length(20)]}
-              initialValue={record?.ma}
             >
               <Input placeholder="Mã nguồn chi" />
             </Form.Item>

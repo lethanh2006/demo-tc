@@ -21,7 +21,6 @@ const TaiChinhDotChi = () => {
     deleteModel,
     kichHoatDotChiModel,
     tatKichHoatDotChiModel,
-    loading,
   } = useModel('dotchi');
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
@@ -147,7 +146,6 @@ const TaiChinhDotChi = () => {
       <TableBase
         columns={columns}
         getData={getModel}
-        loading={loading}
         hascreate
         dependencies={[page, limit, condition]}
         modelName="dotchi"
@@ -155,7 +153,6 @@ const TaiChinhDotChi = () => {
         Form={Form}
         formType="Modal"
         widthDrawer={600}
-        scroll={{ x: 500 }}
       />
 
       <ModalThongKeDotChi visible={visibleModal} setVisible={setVisibleModal} />

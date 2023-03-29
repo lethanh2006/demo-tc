@@ -61,6 +61,12 @@ const FormItem = (props: any) => {
   };
 
   useEffect(() => {
+    if (record?._id) form.setFieldsValue({ record });
+    else form.resetFields();
+    form.setFieldsValue({ khoanThu: khoanThuCoDinh ?? record?.khoanThu?._id });
+  }, [record?._id]);
+
+  useEffect(() => {
     setDonViTienTe(record?.donViTienTe ?? 'VNĐ');
     if (record?.khoanThu?._id || khoanThuCoDinh)
       onChangeKhoanThu(khoanThuCoDinh ?? record?.khoanThu._id);
@@ -82,9 +88,9 @@ const FormItem = (props: any) => {
         () => setFormSubmiting(false),
       );
     } else
-      postModel(payload, () => getModel({ khoanThu: khoanThuCoDinh })).finally(() =>
-        setFormSubmiting(false),
-      );
+      postModel(payload, () => getModel({ khoanThu: khoanThuCoDinh }))
+        .then(() => form.resetFields())
+        .finally(() => setFormSubmiting(false));
   };
 
   const selectAfter = (
@@ -103,7 +109,6 @@ const FormItem = (props: any) => {
           name={['loc', maDoiTuongApDung]}
           label={EDoiTuongApDung[maDoiTuongApDung]}
           rules={[...rules.required]}
-          initialValue={record?.loc?.[maDoiTuongApDung]}
         >
           <Select
             placeholder={`Chọn ${EDoiTuongApDung[maDoiTuongApDung].toLowerCase()}`}
@@ -155,12 +160,7 @@ const FormItem = (props: any) => {
   };
 
   const selectDinhKy = (dinhKy: EDinhKy) => (
-    <Form.Item
-      name={['metadata', dinhKy]}
-      initialValue={record?.metadata?.[dinhKy]}
-      label={dinhKy}
-      rules={[...rules.required]}
-    >
+    <Form.Item name={['metadata', dinhKy]} label={dinhKy} rules={[...rules.required]}>
       <Select
         options={
           dinhKy === EDinhKy.NAM
@@ -209,7 +209,6 @@ const FormItem = (props: any) => {
               name="ten"
               label="Tên mức thu"
               rules={[...rules.required, ...rules.text, ...rules.length(250)]}
-              initialValue={record?.ten}
             >
               <Input placeholder="Tên mức thu" />
             </Form.Item>
@@ -219,19 +218,13 @@ const FormItem = (props: any) => {
               name="ma"
               label="Mã mức thu"
               rules={[...rules.required, ...rules.text, ...rules.length(20)]}
-              initialValue={record?.ma}
             >
               <Input placeholder="Mã mức thu" />
             </Form.Item>
           </Col>
 
           <Col md={12}>
-            <Form.Item
-              name="donGia"
-              label="Mức thu"
-              rules={[...rules.required]}
-              initialValue={record?.donGia}
-            >
+            <Form.Item name="donGia" label="Mức thu" rules={[...rules.required]}>
               <InputNumber
                 placeholder="Mức thu"
                 min={0}
@@ -245,12 +238,7 @@ const FormItem = (props: any) => {
           </Col>
 
           <Col md={12}>
-            <Form.Item
-              name="khoanThu"
-              label="Khoản thu"
-              rules={[...rules.required]}
-              initialValue={khoanThuCoDinh ?? record?.khoanThu?._id}
-            >
+            <Form.Item name="khoanThu" label="Khoản thu" rules={[...rules.required]}>
               <Select
                 options={danhSachKhoanThu?.map((item) => ({
                   key: item._id,

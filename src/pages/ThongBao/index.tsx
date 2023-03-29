@@ -210,11 +210,9 @@ const ThongBao = () => {
   return (
     <>
       <TableBase
-        scroll={{ x: 1400 }}
         title="Quản lý thông báo"
         columns={columns}
         modelName="thongbao"
-        loading={loading}
         hascreate={canCreate}
         Form={Form}
         widthDrawer="60%"

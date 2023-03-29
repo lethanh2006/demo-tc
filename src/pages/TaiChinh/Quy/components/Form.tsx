@@ -4,13 +4,21 @@ import { inputFormat, inputParse } from '@/utils/utils';
 import { AutoComplete, Button, Card, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import _ from 'lodash';
 import moment from 'moment';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 const FormQuy = () => {
   const [form] = Form.useForm();
   const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('quytaichinh');
   const [formSubmiting, setFormSubmiting] = useState(false);
+
+  useEffect(() => {
+    if (record?._id) form.setFieldsValue(record);
+    else {
+      form.resetFields();
+      form.setFieldsValue({ namTaiChinh: moment().year() });
+    }
+  }, [record?._id]);
 
   const onFinish = async (values: QuyTaiChinh.Record) => {
     if (formSubmiting) return;
@@ -27,7 +35,7 @@ const FormQuy = () => {
         .finally(() => setFormSubmiting(false));
     } else
       postModel(payload, getModel)
-        .then()
+        .then(() => form.resetFields())
         .finally(() => setFormSubmiting(false));
   };
 
@@ -40,7 +48,6 @@ const FormQuy = () => {
               name="maKhoanTrichLapQuy"
               label="Mã khoản trích lập quỹ"
               rules={[...rules.required, ...rules.text, ...rules.length(20)]}
-              initialValue={record?.maKhoanTrichLapQuy}
             >
               <AutoComplete
                 options={Object.entries(QuyMacDinh).map(([value, title]) => ({
@@ -58,19 +65,13 @@ const FormQuy = () => {
               name="tenKhoanTrichQuy"
               label="Tên khoản trích lập quỹ"
               rules={[...rules.required, ...rules.text, ...rules.length(250)]}
-              initialValue={record?.tenKhoanTrichQuy}
             >
               <Input placeholder="Tên khoản trích lập quỹ" />
             </Form.Item>
           </Col>
 
           <Col xs={12}>
-            <Form.Item
-              name="namTaiChinh"
-              label="Năm tài chính"
-              rules={[...rules.required]}
-              initialValue={record?.namTaiChinh ?? moment().year()}
-            >
+            <Form.Item name="namTaiChinh" label="Năm tài chính" rules={[...rules.required]}>
               <Select
                 placeholder="Chọn năm tài chính"
                 options={_.range(2023, 2033).map((item) => ({
@@ -83,12 +84,7 @@ const FormQuy = () => {
             </Form.Item>
           </Col>
           <Col xs={12}>
-            <Form.Item
-              name="soTienQuy"
-              label="Số tiền"
-              rules={[...rules.required]}
-              initialValue={record?.soTienQuy}
-            >
+            <Form.Item name="soTienQuy" label="Số tiền" rules={[...rules.required]}>
               <InputNumber
                 placeholder="Số tiền"
                 min={0}

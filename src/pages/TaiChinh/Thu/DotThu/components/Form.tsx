@@ -5,7 +5,7 @@ import { blobToBase64 } from '@/utils/utils';
 import { DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import { Button, Card, Col, DatePicker, Form, Input, Popover, Row } from 'antd';
 import moment, { type Moment } from 'moment';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 const FormDotThu = () => {
@@ -35,6 +35,18 @@ const FormDotThu = () => {
   //   if (record?.danhSachKhoanThu) onChangeKhoanThu(record.danhSachKhoanThu.map((item) => item._id));
   // }, [record?._id]);
 
+  useEffect(() => {
+    if (record?._id)
+      form.setFieldsValue({
+        ...record,
+        thoiGian:
+          record?.thoiGianBatDau && record?.thoiGianKetThuc
+            ? [moment(record?.thoiGianBatDau), moment(record?.thoiGianKetThuc)]
+            : [],
+      });
+    else form.resetFields();
+  }, [record?._id]);
+
   const onFinish = async (values: DotThu.Record & { thoiGian: Moment[]; urlFile: any }) => {
     if (formSubmiting) return;
     setFormSubmiting(true);
@@ -56,7 +68,7 @@ const FormDotThu = () => {
         .finally(() => setFormSubmiting(false));
     } else
       postModel(payload, getModel)
-        .then()
+        .then(() => form.resetFields())
         .finally(() => setFormSubmiting(false));
   };
 
@@ -69,22 +81,12 @@ const FormDotThu = () => {
               name="tenDot"
               label="Tên đợt thu"
               rules={[...rules.required, ...rules.text, ...rules.length(250)]}
-              initialValue={record?.tenDot}
             >
               <Input placeholder="Tên đợt thu" />
             </Form.Item>
           </Col>
           <Col span={24}>
-            <Form.Item
-              name="thoiGian"
-              label="Thời gian"
-              rules={[...rules.required]}
-              initialValue={
-                record?.thoiGianBatDau && record?.thoiGianKetThuc
-                  ? [moment(record?.thoiGianBatDau), moment(record?.thoiGianKetThuc)]
-                  : []
-              }
-            >
+            <Form.Item name="thoiGian" label="Thời gian" rules={[...rules.required]}>
               <DatePicker.RangePicker style={{ width: '100%' }} format="DD/MM/YYYY" />
             </Form.Item>
           </Col>

@@ -11,7 +11,7 @@ import Form from './components/Form';
 import ThongTinThanhToan from './components/ThongTinThanhToan';
 
 const ChiTietChiPage = () => {
-  const { setRecord, getModel, record, page, limit, condition, loading } = useModel('chitietchi');
+  const { setRecord, getModel, record, page, limit, condition } = useModel('chitietchi');
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
   // const handleEdit = (rec: ChiTietChi.Record) => {
@@ -135,7 +135,6 @@ const ChiTietChiPage = () => {
       <TableBase
         columns={columns}
         getData={getModel}
-        loading={loading}
         hascreate
         dependencies={[page, limit, condition]}
         modelName="chitietchi"
@@ -143,7 +142,6 @@ const ChiTietChiPage = () => {
         Form={Form}
         formType="Modal"
         widthDrawer={800}
-        scroll={{ x: 1000 }}
       >
         <div style={{ display: 'inline-flex', gap: 8 }}>
           <Button>Nhập dữ liệu</Button>
