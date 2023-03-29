@@ -1,12 +1,12 @@
 import rules from '@/utils/rules';
 import { Button, Card, Col, Form, Input, Row } from 'antd';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
 
 const FormNguonChi = () => {
   const [form] = Form.useForm();
-  const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('nguonchi');
-  const [formSubmiting, setFormSubmiting] = useState(false);
+  const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting } =
+    useModel('nguonchi');
 
   useEffect(() => {
     if (record?._id) form.setFieldsValue(record);
@@ -14,9 +14,6 @@ const FormNguonChi = () => {
   }, [record?._id]);
 
   const onFinish = async (values: NguonChi.Record) => {
-    if (formSubmiting) return;
-    setFormSubmiting(true);
-
     const payload = {
       ...record,
       ...values,
@@ -26,11 +23,11 @@ const FormNguonChi = () => {
     if (edit) {
       putModel(record?._id ?? '', payload, getModel)
         .then(() => form.resetFields())
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
     } else
       postModel(payload, getModel)
         .then(() => form.resetFields())
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
   };
 
   return (

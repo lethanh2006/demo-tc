@@ -35,12 +35,6 @@ const TaiChinhNguonChi = () => {
 
   const columns: IColumn<NguonChi.Record>[] = [
     {
-      title: 'STT',
-      dataIndex: 'index',
-      align: 'center',
-      width: 60,
-    },
-    {
       title: 'Mã',
       dataIndex: 'ma',
       align: 'center',

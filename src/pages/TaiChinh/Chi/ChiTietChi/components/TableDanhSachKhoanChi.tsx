@@ -123,7 +123,7 @@ const TableDanhSachKhoanChi = (props: any) => {
       <Col span={24}>
         <Table
           columns={columns.filter((item) => !item.hide)}
-          dataSource={value.map((item, index) => ({ ...item, stt: index + 1 }))}
+          dataSource={value?.map((item, index) => ({ ...item, stt: index + 1 }))}
           scroll={{ x: 400 }}
           size="small"
           rowKey={(rec) => rec.stt ?? -1}

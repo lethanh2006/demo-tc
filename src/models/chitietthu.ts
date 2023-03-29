@@ -9,7 +9,7 @@ import { message } from 'antd';
 
 export default () => {
   const objInit = useInitModel<ChiTietThu.Record>('chi-tiet-thu');
-  const { setLoading, setVisibleForm } = objInit;
+  const { setLoading, setVisibleForm, formSubmiting, setFormSubmiting } = objInit;
 
   const putThanhToanThuModel = async (
     payload: { maChiTietThu: string; thoiGianThucHien: string; soTien: number },
@@ -41,13 +41,16 @@ export default () => {
   };
 
   const importChiTietThuModel = async (dot: number, file: any) => {
+    if (formSubmiting) return;
+    setFormSubmiting(true);
     try {
-      setLoading(true);
-      await importChiTietThu(dot, file);
+      const res = await importChiTietThu(dot, file);
       message.success('Import thành công');
+      return res.data;
     } catch (err) {
+      return Promise.reject(err);
     } finally {
-      setLoading(false);
+      setFormSubmiting(false);
     }
   };
 

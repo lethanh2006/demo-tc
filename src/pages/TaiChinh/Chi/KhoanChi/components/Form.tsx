@@ -1,12 +1,12 @@
+import type { KhoanChi } from '@/services/TaiChinh/Chi/KhoanChi/typings';
 import {
   EDinhKy,
-  EMaDoiTuongApDung,
   EDoiTuongApDung,
-  EPhamViKhoanChi,
-  EMaDoiTuongApDungCanBo,
   EDoiTuongApDungCanBo,
+  EMaDoiTuongApDung,
+  EMaDoiTuongApDungCanBo,
+  EPhamViKhoanChi,
 } from '@/services/TaiChinh/constant';
-import type { KhoanChi } from '@/services/TaiChinh/Chi/KhoanChi/typings';
 import rules from '@/utils/rules';
 import { Button, Card, Checkbox, Col, Form, Input, Row, Select } from 'antd';
 import { useEffect, useState } from 'react';
@@ -14,13 +14,13 @@ import { useModel } from 'umi';
 
 const FormKhoanChi = () => {
   const [form] = Form.useForm();
-  const { postModel, putModel, getModel, record, edit, setVisibleForm } = useModel('khoanchi');
+  const { postModel, putModel, getModel, record, edit, setVisibleForm, formSubmiting } =
+    useModel('khoanchi');
   const [chiTheoDot, setChiTheoDot] = useState<boolean>(record?.chiTheoDot ?? false);
   const [phamVi, setPhamVi] = useState<EPhamViKhoanChi>(
     record?.phamVi ?? EPhamViKhoanChi.SINH_VIEN,
   );
   const { danhSach: danhSachNguonChi, getModel: getModelNguonChi } = useModel('nguonchi');
-  const [formSubmiting, setFormSubmiting] = useState(false);
 
   useEffect(() => {
     getModelNguonChi();
@@ -35,9 +35,6 @@ const FormKhoanChi = () => {
   }, [record?._id]);
 
   const onFinish = async (values: KhoanChi.Record) => {
-    if (formSubmiting) return;
-    setFormSubmiting(true);
-
     const payload = {
       ...record,
       ...values,
@@ -47,11 +44,11 @@ const FormKhoanChi = () => {
     if (edit) {
       putModel(record?._id ?? '', payload, getModel)
         .then()
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
     } else
       postModel(payload, getModel)
         .then(() => form.resetFields())
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
   };
 
   return (

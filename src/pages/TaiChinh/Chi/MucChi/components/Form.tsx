@@ -1,5 +1,5 @@
-import { EDinhKy, EDoiTuongApDung, EMaDoiTuongApDung } from '@/services/TaiChinh/constant';
 import type { MucChi } from '@/services/TaiChinh/Chi/MucChi/typings';
+import { EDinhKy, EDoiTuongApDung, EMaDoiTuongApDung } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, InputNumber, Row, Select } from 'antd';
@@ -10,7 +10,8 @@ import { useModel } from 'umi';
 const FormItem = (props: any) => {
   const [form] = Form.useForm();
   const { khoanChi: khoanChiCoDinh } = props;
-  const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('mucchi');
+  const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting } =
+    useModel('mucchi');
   const {
     getAllModel: getModelKhoanChi,
     danhSach: danhSachKhoanChi,
@@ -35,7 +36,6 @@ const FormItem = (props: any) => {
   const [danhSachHocKy, setDanhSachHocKy] = useState<OdooObject.IHocKy[]>([]);
   const [danhSachLopHanhChinh, setDanhSachLopHanhChinh] = useState<OdooObject.ILopHanhChinh[]>([]);
   const [danhSachLopTinChi, setDanhSachLopTinChi] = useState<OdooObject.ILopTinChi[]>([]);
-  const [formSubmiting, setFormSubmiting] = useState(false);
   const [donViTienTe, setDonViTienTe] = useState<string>();
 
   const onChangeKhoanChi = (value: string) => {
@@ -77,9 +77,6 @@ const FormItem = (props: any) => {
   }, [record?._id]);
 
   const onFinish = async (values: MucChi.Record) => {
-    if (formSubmiting) return;
-    setFormSubmiting(true);
-
     const payload = {
       ...record,
       ...values,
@@ -90,11 +87,11 @@ const FormItem = (props: any) => {
     if (edit) {
       putModel(record?._id ?? '', payload, getModel)
         .then()
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
     } else
       postModel(payload, getModel)
         .then(() => form.resetFields())
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
   };
 
   const selectAfter = (

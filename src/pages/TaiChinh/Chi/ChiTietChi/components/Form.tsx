@@ -1,15 +1,14 @@
 import type { ChiTietChi } from '@/services/TaiChinh/Chi/ChiTietChi/typings';
 import rules from '@/utils/rules';
 import { Button, Card, Col, Form, Input, Row } from 'antd';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
 import TableDanhSachKhoanChi from './TableDanhSachKhoanChi';
 
 const FormChiTietChi = () => {
   const [form] = Form.useForm();
-  const { postModel, putChiTietChiModel, getModel, record, edit, setVisibleForm } =
+  const { postModel, putChiTietChiModel, getModel, record, edit, setVisibleForm, formSubmiting } =
     useModel('chitietchi');
-  const [formSubmiting, setFormSubmiting] = useState(false);
 
   useEffect(() => {
     if (record?._id) form.setFieldsValue(record);
@@ -17,9 +16,6 @@ const FormChiTietChi = () => {
   }, [record?._id]);
 
   const onFinish = async (values: ChiTietChi.Record) => {
-    if (formSubmiting) return;
-    setFormSubmiting(true);
-
     const payload: any = {
       ...record,
       ...values,
@@ -33,14 +29,12 @@ const FormChiTietChi = () => {
 
     if (edit) {
       putChiTietChiModel(record?.ma ?? '', payload)
-        .then(() => {
-          getModel();
-        })
-        .finally(() => setFormSubmiting(false));
+        .then()
+        .catch((er) => console.log(er));
     } else
       postModel(payload, getModel)
         .then(() => form.resetFields())
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
   };
 
   return (

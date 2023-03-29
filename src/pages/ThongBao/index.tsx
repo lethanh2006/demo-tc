@@ -75,13 +75,6 @@ const ThongBao = () => {
   });
   const columns: IColumn<ThongBao.Record>[] = [
     {
-      title: 'STT',
-      dataIndex: 'index',
-      align: 'center',
-      width: 80,
-      onCell,
-    },
-    {
       title: 'Người gửi',
       dataIndex: 'senderName',
       align: 'center',

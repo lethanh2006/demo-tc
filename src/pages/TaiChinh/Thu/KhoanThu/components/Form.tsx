@@ -13,17 +13,18 @@ import { Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select } fr
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
-const FormKhoanThu = () => {
+const FormKhoanThu = (props: any) => {
   const [form] = Form.useForm();
-  const { postModel, putModel, getModel, record, edit, setVisibleForm } = useModel('khoanthu');
+  const { postModel, putModel, getModel, record, edit, setVisibleForm, formSubmiting } =
+    useModel('khoanthu');
   const [thuTheoDot, setThuTheoDot] = useState<boolean>(
     record?.thuTheoDot ? record?.thuTheoDot : false,
   );
   const { danhSach: danhSachNguonThu, getModel: getModelNguonThu } = useModel('nguonthu');
-  const [formSubmiting, setFormSubmiting] = useState(false);
   const [loaiDichVu, setLoaiDichVu] = useState<EMaLoaiDichVuKhoanThu>(
     EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE,
   );
+  const title: string = props.title;
 
   useEffect(() => {
     getModelNguonThu();
@@ -42,9 +43,6 @@ const FormKhoanThu = () => {
   }, [record?._id]);
 
   const onFinish = async (values: KhoanThu.Record) => {
-    if (formSubmiting) return;
-    setFormSubmiting(true);
-
     const payload = {
       ...values,
       thuTheoDot,
@@ -54,11 +52,11 @@ const FormKhoanThu = () => {
     if (edit) {
       putModel(record?._id ?? '', payload, getModel)
         .then()
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
     } else
       postModel(payload, getModel)
         .then(() => form.resetFields())
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
   };
 
   return (
@@ -168,7 +166,7 @@ const FormKhoanThu = () => {
             </Form.Item>
           </Col>
           <Col span={24}>
-            <Form.Item name="thuocTinhLoc" label="Đối tượng áp dụng" rules={[...rules.required]}>
+            <Form.Item name="thuocTinhLoc" label="Đối tượng áp dụng">
               <Select
                 mode="multiple"
                 placeholder="Đối tượng áp dụng"
@@ -190,7 +188,7 @@ const FormKhoanThu = () => {
             htmlType="submit"
             type="primary"
           >
-            {!edit ? 'Thêm khoản thu' : 'Lưu lại'}
+            {!edit ? 'Thêm mới ' + title.toLocaleLowerCase() : 'Lưu lại'}
           </Button>
           <Button onClick={() => setVisibleForm(false)}>Đóng</Button>
         </Form.Item>

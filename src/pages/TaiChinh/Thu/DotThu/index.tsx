@@ -42,12 +42,6 @@ const TaiChinhDotThu = () => {
 
   const columns: IColumn<DotThu.Record>[] = [
     {
-      title: 'STT',
-      dataIndex: 'index',
-      align: 'center',
-      width: 60,
-    },
-    {
       title: 'Tên đợt thu',
       dataIndex: 'tenDot',
       align: 'center',

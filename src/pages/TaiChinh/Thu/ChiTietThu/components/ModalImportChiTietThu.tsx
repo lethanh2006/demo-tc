@@ -1,14 +1,13 @@
 import Upload from '@/components/Upload/UploadMultiFile';
 import rules from '@/utils/rules';
 import { Button, Form, Modal, Select } from 'antd';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
 
 const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any }) => {
   const { visible, setVisible } = props;
+  const { importChiTietThuModel, getModel, formSubmiting } = useModel('chitietthu');
   const { danhSach, getDotThuKichHoatModel } = useModel('dotthu');
-  const { importChiTietThuModel, getModel } = useModel('chitietthu');
-  const [formSubmiting, setFormSubmiting] = useState(false);
   const [form] = Form.useForm();
 
   useEffect(() => {
@@ -16,17 +15,10 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any }) => 
   }, []);
 
   const onFinish = async (values: any) => {
-    if (formSubmiting) return;
-    setFormSubmiting(true);
-
-    importChiTietThuModel(values.dot, values.urlFile.fileList[0].originFileObj)
-      .then(() => {
-        setVisible(false);
-        getModel();
-      })
-      .finally(() => {
-        setFormSubmiting(false);
-      });
+    importChiTietThuModel(values.dot, values.urlFile.fileList[0].originFileObj).then(() => {
+      setVisible(false);
+      getModel();
+    });
   };
 
   return (

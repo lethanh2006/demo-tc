@@ -35,12 +35,6 @@ const KhoanThuPage = () => {
 
   const columns: IColumn<KhoanThu.Record>[] = [
     {
-      title: 'STT',
-      dataIndex: 'index',
-      align: 'center',
-      width: 60,
-    },
-    {
       title: 'Mã',
       dataIndex: 'ma',
       align: 'center',

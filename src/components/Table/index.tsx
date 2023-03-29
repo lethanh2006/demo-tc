@@ -41,6 +41,7 @@ type Props = {
   scroll?: { x?: number; y?: number };
   formProps?: any;
   destroyModal?: boolean;
+  addStt?: boolean;
 };
 
 const TableBase = (props: Props) => {
@@ -65,6 +66,7 @@ const TableBase = (props: Props) => {
     pageable,
     scroll,
     destroyModal,
+    addStt,
   } = props;
   let { columns } = props;
   const {
@@ -344,6 +346,13 @@ const TableBase = (props: Props) => {
   };
 
   const finalColumns = columns?.filter((item) => item?.hide !== true);
+  if (addStt !== false)
+    finalColumns.unshift({
+      title: 'STT',
+      dataIndex: 'index',
+      align: 'center',
+      width: 60,
+    });
 
   const mainContent = (
     <>

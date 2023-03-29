@@ -27,12 +27,6 @@ const ChiTietChiPage = () => {
 
   const columns: IColumn<ChiTietChi.Record>[] = [
     {
-      title: 'STT',
-      dataIndex: 'index',
-      align: 'center',
-      width: 60,
-    },
-    {
       title: 'Họ và tên',
       dataIndex: ['khachHang', 'hoTen'],
       align: 'center',

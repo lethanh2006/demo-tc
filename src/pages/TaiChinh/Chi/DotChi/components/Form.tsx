@@ -2,15 +2,15 @@ import type { DotChi } from '@/services/TaiChinh/Chi/DotChi/typings';
 import rules from '@/utils/rules';
 import { Button, Card, Col, DatePicker, Form, Input, Row, Select } from 'antd';
 import moment from 'moment';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
 
 const FormDotChi = () => {
   const [form] = Form.useForm();
-  const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('dotchi');
+  const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting } =
+    useModel('dotchi');
   const { danhSach: danhSachKhoanChi, getAllModel: getAllKhoanChi } = useModel('khoanchi');
   const { danhSach: danhSachMucChi, getAllModel: getAllMucChi } = useModel('mucchi');
-  const [formSubmiting, setFormSubmiting] = useState(false);
 
   const onChangeKhoanChi = (khoanChi: string) => {
     getAllMucChi(false, undefined, { khoanChi });
@@ -39,9 +39,6 @@ const FormDotChi = () => {
   }, [record?._id]);
 
   const onFinish = async (values: DotChi.Record & { thoiGian: any[] }) => {
-    if (formSubmiting) return;
-    setFormSubmiting(true);
-
     const payload = {
       ...record,
       ...values,
@@ -54,11 +51,11 @@ const FormDotChi = () => {
     if (edit) {
       putModel(record?._id ?? '', payload, getModel)
         .then()
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
     } else
       postModel(payload, getModel)
         .then(() => form.resetFields())
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
   };
 
   return (

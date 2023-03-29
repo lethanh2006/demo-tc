@@ -49,18 +49,12 @@ const MucThuPage = (props: { khoanThu?: string }) => {
   };
 
   const handleCopy = (record: MucThu.Record) => {
-    setRecord({ ...record, ten: '', ma: '' });
+    setRecord({ ...record, _id: '-' + record._id, ten: '', ma: '' });
     setEdit(false);
     setVisibleForm(true);
   };
 
   const columns: IColumn<MucThu.Record>[] = [
-    {
-      title: 'STT',
-      dataIndex: 'index',
-      align: 'center',
-      width: 60,
-    },
     {
       title: 'Mã',
       dataIndex: 'ma',
@@ -164,7 +158,6 @@ const MucThuPage = (props: { khoanThu?: string }) => {
       modelName="mucthu"
       title={`Mức thu ${khoanThu && recordKhoanThu ? 'cho khoản thu ' + recordKhoanThu.ten : ''}`}
       Form={FormItem}
-      formType="Modal"
       widthDrawer={800}
       formProps={{ khoanThu }}
     >

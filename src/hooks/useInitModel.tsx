@@ -16,7 +16,7 @@ const useInitModel = <T,>(
   initCondition?: any,
 ) => {
   const [danhSach, setDanhSach] = useState<T[]>([]);
-  const [record, setRecord] = useState<T>({} as T);
+  const [record, setRecord] = useState<T>();
   const [page, setPage] = useState<number>(1);
   const [limit, setLimit] = useState<number>(10);
   const [loading, setLoading] = useState<boolean>(false);

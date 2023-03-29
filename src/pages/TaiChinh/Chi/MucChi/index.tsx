@@ -37,12 +37,6 @@ const MucChiPage = (props: { khoanChi?: string }) => {
 
   const columns: IColumn<MucChi.Record>[] = [
     {
-      title: 'STT',
-      dataIndex: 'index',
-      align: 'center',
-      width: 60,
-    },
-    {
       title: 'Mã',
       dataIndex: 'ma',
       align: 'center',

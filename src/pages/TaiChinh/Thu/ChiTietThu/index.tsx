@@ -46,12 +46,6 @@ const ChiTietThuPage = () => {
 
   const columns: IColumn<ChiTietThu.Record>[] = [
     {
-      title: 'STT',
-      dataIndex: 'index',
-      align: 'center',
-      width: 60,
-    },
-    {
       title: 'Mã thanh toán',
       dataIndex: 'ma',
       align: 'center',

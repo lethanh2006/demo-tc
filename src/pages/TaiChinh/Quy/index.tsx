@@ -18,12 +18,6 @@ const QuyTaiChinhPage = () => {
 
   const columns: IColumn<QuyTaiChinh.Record>[] = [
     {
-      title: 'STT',
-      dataIndex: 'index',
-      align: 'center',
-      width: 60,
-    },
-    {
       title: 'Mã khoản trích lập quỹ',
       dataIndex: 'maKhoanTrichLapQuy',
       align: 'center',

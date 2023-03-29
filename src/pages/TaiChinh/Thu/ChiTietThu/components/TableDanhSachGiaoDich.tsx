@@ -66,7 +66,7 @@ const TableDanhSachGiaoDich = (props: any) => {
       <Col span={24}>
         <Table
           columns={columns.filter((item) => !item.hide)}
-          dataSource={value.map((item, index) => ({ ...item, index: index + 1 }))}
+          dataSource={value?.map((item, index) => ({ ...item, index: index + 1 }))}
           scroll={{ x: 400 }}
           size="small"
           rowKey={(rec) => rec.ma}

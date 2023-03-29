@@ -10,7 +10,8 @@ import { useModel } from 'umi';
 const FormItem = (props: any) => {
   const [form] = Form.useForm();
   const { khoanThu: khoanThuCoDinh } = props;
-  const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('mucthu');
+  const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting } =
+    useModel('mucthu');
   const {
     danhSach: danhSachKhoanThu,
     record: recordKhoanThu,
@@ -34,7 +35,6 @@ const FormItem = (props: any) => {
   const [danhSachHocKy, setDanhSachHocKy] = useState<OdooObject.IHocKy[]>([]);
   const [danhSachLopHanhChinh, setDanhSachLopHanhChinh] = useState<OdooObject.ILopHanhChinh[]>([]);
   const [danhSachLopTinChi, setDanhSachLopTinChi] = useState<OdooObject.ILopTinChi[]>([]);
-  const [formSubmiting, setFormSubmiting] = useState(false);
   const [donViTienTe, setDonViTienTe] = useState<string>();
 
   const onChangeKhoanThu = (value: string) => {
@@ -61,7 +61,7 @@ const FormItem = (props: any) => {
   };
 
   useEffect(() => {
-    if (record?._id) form.setFieldsValue({ record });
+    if (record?._id) form.setFieldsValue(record);
     else form.resetFields();
     form.setFieldsValue({ khoanThu: khoanThuCoDinh ?? record?.khoanThu?._id });
   }, [record?._id]);
@@ -74,9 +74,6 @@ const FormItem = (props: any) => {
   }, [record?._id, khoanThuCoDinh]);
 
   const onFinish = async (values: MucThu.Record) => {
-    if (formSubmiting) return;
-    setFormSubmiting(true);
-
     const payload = {
       ...values,
       kichHoat: true,
@@ -84,13 +81,13 @@ const FormItem = (props: any) => {
     };
 
     if (edit) {
-      putModel(record?._id ?? '', payload, () => getModel({ khoanThu: khoanThuCoDinh })).finally(
-        () => setFormSubmiting(false),
-      );
+      putModel(record?._id ?? '', payload, () => getModel({ khoanThu: khoanThuCoDinh }))
+        .then()
+        .catch((er) => console.log(er));
     } else
       postModel(payload, () => getModel({ khoanThu: khoanThuCoDinh }))
         .then(() => form.resetFields())
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
   };
 
   const selectAfter = (

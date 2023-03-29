@@ -1,28 +1,19 @@
 import Upload from '@/components/Upload/UploadMultiFile';
 import rules from '@/utils/rules';
 import { Button, Form, Modal } from 'antd';
-import { useState } from 'react';
 import { useModel } from 'umi';
 
 const ModalImportMucThu = (props: { visible: boolean; setVisible: any }) => {
   const { visible, setVisible } = props;
-  const { importMucThuModel, getModel } = useModel('mucthu');
-  const [formSubmiting, setFormSubmiting] = useState(false);
+  const { importMucThuModel, getModel, formSubmiting } = useModel('mucthu');
   const [form] = Form.useForm();
 
   const onFinish = async (values: any) => {
-    if (formSubmiting) return;
-    setFormSubmiting(true);
-
     const { urlFile } = values;
-    importMucThuModel(urlFile.fileList[0].originFileObj)
-      .then(() => {
-        setVisible(false);
-        getModel();
-      })
-      .finally(() => {
-        setFormSubmiting(false);
-      });
+    importMucThuModel(urlFile.fileList[0].originFileObj).then(() => {
+      setVisible(false);
+      getModel();
+    });
   };
 
   return (

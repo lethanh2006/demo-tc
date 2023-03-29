@@ -4,13 +4,13 @@ import { inputFormat, inputParse } from '@/utils/utils';
 import { AutoComplete, Button, Card, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import _ from 'lodash';
 import moment from 'moment';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
 
 const FormQuy = () => {
   const [form] = Form.useForm();
-  const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('quytaichinh');
-  const [formSubmiting, setFormSubmiting] = useState(false);
+  const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting } =
+    useModel('quytaichinh');
 
   useEffect(() => {
     if (record?._id) form.setFieldsValue(record);
@@ -21,9 +21,6 @@ const FormQuy = () => {
   }, [record?._id]);
 
   const onFinish = async (values: QuyTaiChinh.Record) => {
-    if (formSubmiting) return;
-    setFormSubmiting(true);
-
     const payload = {
       ...record,
       ...values,
@@ -32,11 +29,11 @@ const FormQuy = () => {
     if (edit) {
       putModel(record?._id ?? '', payload, getModel)
         .then()
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
     } else
       postModel(payload, getModel)
         .then(() => form.resetFields())
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
   };
 
   return (

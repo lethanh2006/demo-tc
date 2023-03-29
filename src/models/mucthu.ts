@@ -9,7 +9,7 @@ import { message } from 'antd';
 
 export default () => {
   const objInit = useInitModel<MucThu.Record>('muc-thu');
-  const { setLoading } = objInit;
+  const { setLoading, setFormSubmiting, formSubmiting } = objInit;
 
   const kichHoatMucThuModel = async (idMucThu: string, getData: any) => {
     if (!idMucThu) return;
@@ -28,13 +28,16 @@ export default () => {
   };
 
   const importMucThuModel = async (file: any) => {
+    if (formSubmiting) return;
+    setFormSubmiting(true);
     try {
-      setLoading(true);
-      await importMucThu(file);
+      const res = await importMucThu(file);
       message.success('Import thành công');
+      return res.data;
     } catch (err) {
+      return Promise.reject(err);
     } finally {
-      setLoading(false);
+      setFormSubmiting(false);
     }
   };
 

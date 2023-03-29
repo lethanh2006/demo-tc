@@ -40,7 +40,7 @@ const BaoCaoThuTheoTrangThai = () => {
         <Spin spinning={loading}>
           {record?.length ? (
             <DonutChart
-              xAxis={record.map((item) => item.trangThai)}
+              xAxis={record.map((item) => ETrangThaiThanhToan?.[item.trangThai] ?? item.trangThai)}
               yAxis={record.map((item) => item.giaTri)}
               yLabel="Số tiền"
               colors={record?.map((item) => EMauTrangThaiThanhToan?.[item.trangThai] ?? '#007EB9')}
