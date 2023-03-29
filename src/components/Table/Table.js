@@ -1,5 +1,5 @@
 import { SearchOutlined, PlusOutlined } from '@ant-design/icons';
-import { Button, Input, Table, Drawer, Modal } from 'antd';
+import { Button, Input, Table, Drawer, Modal, ConfigProvider, Empty } from 'antd';
 import React, { useEffect, useState, useRef } from 'react';
 import Highlighter from 'react-highlight-words';
 
@@ -155,20 +155,31 @@ const TableBaseStatic = (props) => {
           />
         </h4>
       )}
-      <Table
-        rowKey={(rec) => rec['id']}
-        {...props?.otherProps}
-        title={props?.title ? () => props.title : false}
-        columns={columns}
-        dataSource={props?.data ?? []}
-        onChange={(pagination, filters, sorter, extra) => {
-          setTotal(extra.currentDataSource.length ?? pagination.total);
-          setPage(pagination.current ?? 1);
-          setLimit(pagination.pageSize ?? 999);
-          refTotal.current.focus();
-        }}
-        loading={props?.loading}
-      />
+
+      <ConfigProvider
+        renderEmpty={() => (
+          <Empty
+            style={{ marginTop: 32, marginBottom: 32 }}
+            description={props.emptyText ?? 'Không có dữ liệu'}
+          />
+        )}
+      >
+        <Table
+          rowKey={(rec) => rec['index']}
+          {...props?.otherProps}
+          title={props?.title ? () => props.title : false}
+          columns={columns}
+          dataSource={props?.data ?? []}
+          onChange={(pagination, filters, sorter, extra) => {
+            setTotal(extra.currentDataSource.length ?? pagination.total);
+            setPage(pagination.current ?? 1);
+            setLimit(pagination.pageSize ?? 999);
+            refTotal.current.focus();
+          }}
+          loading={props?.loading}
+        />
+      </ConfigProvider>
+
       {Form && (
         <>
           {props?.formType === 'Drawer' ? (

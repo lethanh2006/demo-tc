@@ -122,6 +122,12 @@ export default defineConfig({
               // access: 'admin',
               component: './TaiChinh/Thu/ChiTietThu',
             },
+            {
+              name: 'DoiSoat',
+              path: './doi-soat',
+              // access: 'admin',
+              component: './TaiChinh/Thu/DoiSoat',
+            },
           ],
         },
         {
