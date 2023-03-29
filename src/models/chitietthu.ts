@@ -6,12 +6,9 @@ import {
 } from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import { message } from 'antd';
-import { useState } from 'react';
 
 export default () => {
-  const [record, setRecord] = useState<ChiTietThu.Record>();
-  const [danhSach, setDanhSach] = useState<ChiTietThu.Record[]>();
-  const objInit = useInitModel('chi-tiet-thu', 'condition', setDanhSach, setRecord);
+  const objInit = useInitModel<ChiTietThu.Record>('chi-tiet-thu');
   const { setLoading, setVisibleForm } = objInit;
 
   const putThanhToanThuModel = async (
@@ -55,10 +52,6 @@ export default () => {
   };
 
   return {
-    record,
-    setRecord,
-    danhSach,
-    setDanhSach,
     putThanhToanThuModel,
     deleteChiTietThuModel,
     importChiTietThuModel,

@@ -2,12 +2,9 @@ import useInitModel from '@/hooks/useInitModel';
 import { kichHoatMucChi, tatKichHoatMucChi } from '@/services/TaiChinh/Chi/MucChi/mucchi';
 import type { MucChi } from '@/services/TaiChinh/Chi/MucChi/typings';
 import { message } from 'antd';
-import { useState } from 'react';
 
 export default () => {
-  const [record, setRecord] = useState<MucChi.Record>();
-  const [danhSach, setDanhSach] = useState<MucChi.Record[]>();
-  const objInit = useInitModel('muc-Chi', 'condition', setDanhSach, setRecord);
+  const objInit = useInitModel<MucChi.Record>('muc-Chi');
   const { setLoading } = objInit;
 
   const kichHoatMucChiModel = async (idMucChi: string, getData: any) => {
@@ -29,10 +26,6 @@ export default () => {
   return {
     kichHoatMucChiModel,
     tatKichHoatMucChiModel,
-    record,
-    setRecord,
-    danhSach,
-    setDanhSach,
     ...objInit,
   };
 };

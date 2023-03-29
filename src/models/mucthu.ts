@@ -6,12 +6,9 @@ import {
 } from '@/services/TaiChinh/Thu/MucThu/mucthu';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { message } from 'antd';
-import { useState } from 'react';
 
 export default () => {
-  const [record, setRecord] = useState<MucThu.Record>();
-  const [danhSach, setDanhSach] = useState<MucThu.Record[]>();
-  const objInit = useInitModel('muc-thu', 'condition', setDanhSach, setRecord);
+  const objInit = useInitModel<MucThu.Record>('muc-thu');
   const { setLoading } = objInit;
 
   const kichHoatMucThuModel = async (idMucThu: string, getData: any) => {
@@ -44,10 +41,6 @@ export default () => {
   return {
     kichHoatMucThuModel,
     tatKichHoatMucThuModel,
-    record,
-    setRecord,
-    danhSach,
-    setDanhSach,
     importMucThuModel,
     ...objInit,
   };

@@ -19,16 +19,12 @@ const TaiChinhNguonThu = () => {
     tatKichHoatNguonThuModel,
   } = useModel('nguonthu');
 
-  const getData = () => {
-    getModel(undefined, 'page', undefined, undefined);
-  };
-
   const handleKichHoat = (record: NguonThu.Record) => {
-    kichHoatNguonThuModel(record?._id, getData);
+    kichHoatNguonThuModel(record?._id, getModel);
   };
 
   const handleTatKichHoat = (record: NguonThu.Record) => {
-    tatKichHoatNguonThuModel(record?._id, getData);
+    tatKichHoatNguonThuModel(record?._id, getModel);
   };
 
   const handleEdit = (record: NguonThu.Record) => {
@@ -99,7 +95,7 @@ const TaiChinhNguonThu = () => {
           <Tooltip title="Xóa">
             <Popconfirm
               disabled={record?.kichHoat}
-              onConfirm={() => deleteModel(record._id, getData)}
+              onConfirm={() => deleteModel(record._id, getModel)}
               title="Bạn có chắc chắn muốn xóa nguồn thu này?"
               placement="topLeft"
             >
@@ -113,17 +109,15 @@ const TaiChinhNguonThu = () => {
     },
   ];
 
-  const formTable = Form;
   return (
     <TableBase
       columns={columns}
-      getData={getData}
+      getData={getModel}
       hascreate
       dependencies={[page, limit, condition]}
       modelName="nguonthu"
       title="Nguồn thu"
-      Form={formTable}
-      formType="Modal"
+      Form={Form}
     />
   );
 };

@@ -2,12 +2,9 @@ import useInitModel from '@/hooks/useInitModel';
 import { deleteChiTietChi, putChiTietChi } from '@/services/TaiChinh/Chi/ChiTietChi/chitietchi';
 import type { ChiTietChi } from '@/services/TaiChinh/Chi/ChiTietChi/typings';
 import { message } from 'antd';
-import { useState } from 'react';
 
 export default () => {
-  const [record, setRecord] = useState<ChiTietChi.Record>();
-  const [danhSach, setDanhSach] = useState<ChiTietChi.Record[]>();
-  const objInit = useInitModel('chi-tiet-chi', 'condition', setDanhSach, setRecord);
+  const objInit = useInitModel<ChiTietChi.Record>('chi-tiet-chi');
   const { setLoading, setVisibleForm } = objInit;
 
   const putChiTietChiModel = async (ma: string, payload: any, setVisible?: boolean) => {
@@ -37,10 +34,6 @@ export default () => {
   };
 
   return {
-    record,
-    setRecord,
-    danhSach,
-    setDanhSach,
     putChiTietChiModel,
     deleteChiTietChiModel,
     ...objInit,

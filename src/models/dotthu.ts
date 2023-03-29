@@ -2,12 +2,9 @@ import useInitModel from '@/hooks/useInitModel';
 import { kichHoatDotThu, tatKichHoatDotThu } from '@/services/TaiChinh/Thu/DotThu/dotthu';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import { message } from 'antd';
-import { useState } from 'react';
 
 export default () => {
-  const [record, setRecord] = useState<DotThu.Record>();
-  const [danhSach, setDanhSach] = useState<DotThu.Record[]>();
-  const objInit = useInitModel('dot-thu', 'condition', setDanhSach, setRecord);
+  const objInit = useInitModel<DotThu.Record>('dot-thu');
   const { setLoading, getAllModel } = objInit;
 
   const kichHoatDotThuModel = async (idDotThu: string, getData: any) => {
@@ -33,10 +30,6 @@ export default () => {
   return {
     kichHoatDotThuModel,
     tatKichHoatDotThuModel,
-    record,
-    setRecord,
-    danhSach,
-    setDanhSach,
     getDotThuKichHoatModel,
     ...objInit,
   };

@@ -7,21 +7,20 @@ import useInitService from './useInitService';
  *
  * @param url path api
  * @param fieldNameCondtion condition | cond
- * @param setDanhSach useState setDanhSach
- * @param setRecord  useState setRecord
  * @param initCondition initConditionValue
  * @returns
  */
-const useInitModel = (
+const useInitModel = <T,>(
   url: string,
-  fieldNameCondtion: 'condition' | 'cond',
-  setDanhSach?: any,
-  setRecord?: any,
+  fieldNameCondtion?: 'condition' | 'cond',
   initCondition?: any,
 ) => {
+  const [danhSach, setDanhSach] = useState<T[]>([]);
+  const [record, setRecord] = useState<T>({} as T);
   const [page, setPage] = useState<number>(1);
   const [limit, setLimit] = useState<number>(10);
   const [loading, setLoading] = useState<boolean>(false);
+  const [formSubmiting, setFormSubmiting] = useState<boolean>(false);
   const [filterInfo, setFilterInfo] = useState<any>({});
   const [condition, setCondition] = useState<any>(initCondition || {});
   const [sort, setSort] = useState<any>({});
@@ -46,7 +45,7 @@ const useInitModel = (
       limit: paramLimit || limit,
       sort,
     };
-    payload[fieldNameCondtion] = { ...condition, ...paramCondition };
+    payload[fieldNameCondtion ?? 'condition'] = { ...condition, ...paramCondition };
     payload.sort = { ...sort, ...sortParam };
     const response = await getService({ ...payload, ...queryParam }, path ?? 'page');
     if (page > 1 && response?.data?.data?.result?.length === 0) setPage(page - 1);
@@ -77,43 +76,63 @@ const useInitModel = (
   };
 
   const postModel = async (payload: any, getData?: any) => {
+    if (formSubmiting) return;
+    setFormSubmiting(true);
     try {
-      setLoading(true);
-      await postService(chuanHoaObject(payload));
+      const res = await postService(chuanHoaObject(payload));
       message.success('Thêm mới thành công');
       setLoading(false);
       if (getData) getData();
       else getModel();
       setVisibleForm(false);
+
+      return res.data?.data;
     } catch (err) {
-      setLoading(false);
+      return Promise.reject(err);
+    } finally {
+      setFormSubmiting(false);
     }
   };
 
   const putModel = async (id: string | number, payload: any, getData?: any, notGet?: boolean) => {
+    if (formSubmiting) return;
+    setFormSubmiting(true);
     try {
-      setLoading(true);
-      await putService(id, chuanHoaObject(payload));
+      const res = await putService(id, chuanHoaObject(payload));
       message.success('Lưu thành công');
       setLoading(false);
       if (getData) getData();
       else if (!notGet) getModel();
       setVisibleForm(false);
+
+      return res.data?.data;
     } catch (err) {
-      setLoading(false);
       return Promise.reject(err);
+    } finally {
+      setFormSubmiting(false);
     }
-    return 'ok';
   };
 
   const deleteModel = async (id: string | number, getData?: any) => {
+    setLoading(true);
     try {
-      setLoading(true);
-      await deleteService(id);
+      const res = await deleteService(id);
       message.success('Xóa thành công');
+
+      const maxPage = Math.ceil((total - 1) / limit);
+      let newPage = page;
+      if (newPage > maxPage) {
+        newPage = maxPage || 1;
+        setPage(newPage);
+      }
+
       if (getData) getData();
       else getModel();
+
+      return res.data;
     } catch (err) {
+      return Promise.reject(err);
+    } finally {
       setLoading(false);
     }
   };
@@ -143,6 +162,12 @@ const useInitModel = (
     setVisibleForm,
     total,
     setTotal,
+    formSubmiting,
+    setFormSubmiting,
+    danhSach,
+    setDanhSach,
+    record,
+    setRecord,
   };
 };
 

@@ -5,16 +5,16 @@ import { blobToBase64 } from '@/utils/utils';
 import { DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import { Button, Card, Col, DatePicker, Form, Input, Popover, Row, Select } from 'antd';
 import moment, { type Moment } from 'moment';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
 
 const FormDotThu = () => {
   const [form] = Form.useForm();
-  const { record, setVisibleForm, edit, postModel, putModel, getModel } = useModel('dotthu');
+  const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting } =
+    useModel('dotthu');
   const { danhSach: danhSachNguonThu, getAllModel: getAllNguonThu } = useModel('nguonthu');
   const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
   const { danhSach: danhSachMucThu, getAllModel: getAllMucThu } = useModel('mucthu');
-  const [formSubmiting, setFormSubmiting] = useState(false);
 
   const onChangeNguonThu = (nguonThu: string[]) => {
     getAllKhoanThu(false, undefined, { nguonThu: { $in: nguonThu } });
@@ -49,9 +49,6 @@ const FormDotThu = () => {
   }, [record?._id]);
 
   const onFinish = async (values: DotThu.Record & { thoiGian: Moment[]; urlFile: any }) => {
-    if (formSubmiting) return;
-    setFormSubmiting(true);
-
     const { urlFile, thoiGian, ...val } = values;
     const fileBase64 = urlFile?.fileList?.length
       ? await blobToBase64(urlFile.fileList[0].originFileObj)
@@ -68,11 +65,11 @@ const FormDotThu = () => {
     if (edit) {
       putModel(record?._id ?? '', payload, getModel)
         .then()
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
     } else
       postModel(payload, getModel)
         .then(() => form.resetFields())
-        .finally(() => setFormSubmiting(false));
+        .catch((er) => console.log(er));
   };
 
   return (

@@ -2,12 +2,9 @@ import useInitModel from '@/hooks/useInitModel';
 import { kichHoatDotChi, tatKichHoatDotChi } from '@/services/TaiChinh/Chi/DotChi/dotchi';
 import type { DotChi } from '@/services/TaiChinh/Chi/DotChi/typings';
 import { message } from 'antd';
-import { useState } from 'react';
 
 export default () => {
-  const [record, setRecord] = useState<DotChi.Record>();
-  const [danhSach, setDanhSach] = useState<DotChi.Record[]>();
-  const objInit = useInitModel('dot-chi', 'condition', setDanhSach, setRecord);
+  const objInit = useInitModel<DotChi.Record>('dot-chi');
   const { setLoading } = objInit;
 
   const kichHoatDotChiModel = async (idDotChi: string, getData: any) => {
@@ -29,10 +26,6 @@ export default () => {
   return {
     kichHoatDotChiModel,
     tatKichHoatDotChiModel,
-    record,
-    setRecord,
-    danhSach,
-    setDanhSach,
     ...objInit,
   };
 };

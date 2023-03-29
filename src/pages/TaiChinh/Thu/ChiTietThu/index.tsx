@@ -61,14 +61,14 @@ const ChiTietThuPage = () => {
       title: 'Họ và tên',
       dataIndex: ['khachHang', 'hoTen'],
       align: 'center',
-      width: 120,
+      width: 150,
       search: 'search',
     },
     {
       title: 'Đợt thu',
       dataIndex: ['dotThu', 'tenDot'],
       align: 'center',
-      width: 100,
+      width: 150,
       search: 'search',
     },
     {
@@ -82,7 +82,7 @@ const ChiTietThuPage = () => {
       title: 'Trạng thái',
       dataIndex: 'trangThai',
       align: 'center',
-      width: 120,
+      width: 140,
       notRegex: true,
       render: (val) => (
         <Tag color={EMauTrangThaiThanhToan?.[val]}>{ETrangThaiThanhToan?.[val] ?? ''}</Tag>
@@ -98,14 +98,14 @@ const ChiTietThuPage = () => {
       title: 'Số tiền phải thu',
       dataIndex: 'soTienPhaiTra',
       align: 'center',
-      width: 100,
+      width: 120,
       render: (val) => inputFormat(val ?? 0),
     },
     {
       title: 'Số tiền đã thu',
       dataIndex: 'soTienDaTra',
       align: 'center',
-      width: 100,
+      width: 120,
       render: (val) => inputFormat(val ?? 0),
     },
     {
@@ -159,7 +159,7 @@ const ChiTietThuPage = () => {
         formType="Modal"
         widthDrawer={800}
       >
-        <div style={{ display: 'inline-flex', gap: 8 }}>
+        <div style={{ display: 'inline-flex', gap: 8, flexWrap: 'wrap' }}>
           <Dropdown
             overlay={
               <Menu>

@@ -4,12 +4,9 @@ import {
   tatKichHoatNguonChi,
 } from '@/services/TaiChinh/Chi/TaiChinhNguonChi/taichinhnguonchi';
 import { message } from 'antd';
-import { useState } from 'react';
 
 export default () => {
-  const [record, setRecord] = useState<NguonChi.Record>();
-  const [danhSach, setDanhSach] = useState<NguonChi.Record[]>();
-  const objInit = useInitModel('nguon-chi', 'condition', setDanhSach, setRecord);
+  const objInit = useInitModel<NguonChi.Record>('nguon-chi');
   const { setLoading, getAllModel } = objInit;
 
   const kichHoatNguonChiModel = async (idNguonChi: string, getData: any) => {
@@ -35,10 +32,6 @@ export default () => {
   return {
     kichHoatNguonChiModel,
     tatKichHoatNguonChiModel,
-    record,
-    setRecord,
-    danhSach,
-    setDanhSach,
     ...objInit,
     getNguonChiKichHoatModel,
   };
