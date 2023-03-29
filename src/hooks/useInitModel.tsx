@@ -13,17 +13,17 @@ import useInitService from './useInitService';
 const useInitModel = <T,>(
   url: string,
   fieldNameCondtion?: 'condition' | 'cond',
-  initCondition?: any,
+  initCondition?: { [k in keyof T]: any },
 ) => {
   const [danhSach, setDanhSach] = useState<T[]>([]);
-  const [record, setRecord] = useState<T>();
+  const [record, setRecord] = useState<T>({} as T);
   const [page, setPage] = useState<number>(1);
   const [limit, setLimit] = useState<number>(10);
   const [loading, setLoading] = useState<boolean>(false);
   const [formSubmiting, setFormSubmiting] = useState<boolean>(false);
-  const [filterInfo, setFilterInfo] = useState<any>({});
-  const [condition, setCondition] = useState<any>(initCondition || {});
-  const [sort, setSort] = useState<any>({});
+  const [filterInfo, setFilterInfo] = useState<{ [k in keyof T]: any }>();
+  const [condition, setCondition] = useState<{ [k in keyof T]: any } | undefined>(initCondition);
+  const [sort, setSort] = useState<{ [k in keyof T]: any }>();
   const [edit, setEdit] = useState<boolean>(false);
   const [visibleForm, setVisibleForm] = useState<boolean>(false);
   const [total, setTotal] = useState<number>(0);
@@ -66,8 +66,8 @@ const useInitModel = <T,>(
     setLoading(false);
   };
 
-  const getByIdModel = async (id: string | number) => {
-    if (!id) return;
+  const getByIdModel = async (id: string | number): Promise<T> => {
+    if (!id) return Promise.reject();
     setLoading(true);
     const response = await getByIdService(id);
     if (setRecord) setRecord(response?.data?.data ?? null);
@@ -75,8 +75,8 @@ const useInitModel = <T,>(
     return response?.data?.data ?? null;
   };
 
-  const postModel = async (payload: any, getData?: any) => {
-    if (formSubmiting) return;
+  const postModel = async (payload: T, getData?: any): Promise<T> => {
+    if (formSubmiting) Promise.reject('form submiting');
     setFormSubmiting(true);
     try {
       const res = await postService(chuanHoaObject(payload));
@@ -84,7 +84,6 @@ const useInitModel = <T,>(
       setLoading(false);
       if (getData) getData();
       else getModel();
-      setVisibleForm(false);
 
       return res.data?.data;
     } catch (err) {
@@ -94,8 +93,13 @@ const useInitModel = <T,>(
     }
   };
 
-  const putModel = async (id: string | number, payload: any, getData?: any, notGet?: boolean) => {
-    if (formSubmiting) return;
+  const putModel = async (
+    id: string | number,
+    payload: T,
+    getData?: any,
+    notGet?: boolean,
+  ): Promise<T> => {
+    if (formSubmiting) return Promise.reject('form submiting');
     setFormSubmiting(true);
     try {
       const res = await putService(id, chuanHoaObject(payload));
@@ -113,7 +117,7 @@ const useInitModel = <T,>(
     }
   };
 
-  const deleteModel = async (id: string | number, getData?: any) => {
+  const deleteModel = async (id: string | number, getData?: any): Promise<any> => {
     setLoading(true);
     try {
       const res = await deleteService(id);
