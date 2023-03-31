@@ -10,10 +10,11 @@ const ModalImportMucThu = (props: { visible: boolean; setVisible: any }) => {
 
   const onFinish = async (values: any) => {
     const { urlFile } = values;
-    importMucThuModel(urlFile.fileList[0].originFileObj).then(() => {
-      setVisible(false);
-      getModel();
-    });
+    if (urlFile?.fileList?.length && urlFile.fileList[0]?.originfileObj)
+      importMucThuModel(urlFile.fileList[0].originFileObj).then(() => {
+        setVisible(false);
+        getModel();
+      });
   };
 
   return (
