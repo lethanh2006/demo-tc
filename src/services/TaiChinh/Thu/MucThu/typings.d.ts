@@ -16,4 +16,13 @@ declare module MucThu {
     };
     metadata: any; // {};
   }
+
+  export interface IDataImport {
+    dataInsert: Record[];
+    danhSachLoi: {
+      dong: number;
+      loi: string[];
+    }[];
+    success: boolean;
+  }
 }

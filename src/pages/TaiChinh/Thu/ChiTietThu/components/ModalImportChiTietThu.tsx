@@ -20,11 +20,12 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any }) => 
   }, []);
 
   const onFinish = async (values: any) => {
-    importChiTietThuModel(values.dot, values.urlFile.fileList[0].originFileObj).then(() => {
-      setVisible(false);
-      setVisibleResult(true);
-      getModel();
-    });
+    if (values.urlFile?.fileList?.length)
+      importChiTietThuModel(values.dot, values.urlFile?.fileList?.[0]?.originFileObj).then(() => {
+        setVisible(false);
+        setVisibleResult(true);
+        getModel();
+      });
   };
 
   const columnLoi: IColumn<any>[] = [
@@ -95,7 +96,7 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any }) => 
       </Modal>
 
       <Modal
-        title="Kết quả import"
+        title="Kết quả xử lý"
         visible={visibleResult}
         okButtonProps={{ hidden: true }}
         onCancel={() => setVisibleResult(false)}
