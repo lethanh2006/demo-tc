@@ -26,6 +26,7 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any }) => 
           setVisible(false);
           setVisibleResult(true);
           getModel();
+          form.resetFields();
         },
       );
   };
