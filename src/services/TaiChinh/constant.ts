@@ -62,10 +62,10 @@ export const ETrangThaiThanhToan = {
 };
 
 export const EMauTrangThaiThanhToan = {
-  [EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]: 'gold',
-  [EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]: 'green',
-  [EMaTrangThaiThanhToan.THANH_TOAN_THUA]: 'orange',
-  [EMaTrangThaiThanhToan.DONG]: undefined,
+  [ETrangThaiThanhToan[EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]]: 'gold',
+  [ETrangThaiThanhToan[EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]]: 'green',
+  [ETrangThaiThanhToan[EMaTrangThaiThanhToan.THANH_TOAN_THUA]]: 'orange',
+  [ETrangThaiThanhToan[EMaTrangThaiThanhToan.DONG]]: undefined,
 };
 
 export const ELoaiGiaoDich = {

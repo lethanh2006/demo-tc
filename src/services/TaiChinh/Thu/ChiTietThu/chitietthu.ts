@@ -12,15 +12,16 @@ export async function deleteChiTietThu(ma: string | number) {
 }
 
 export async function getTemplateImport() {
-  return axios.get(`${ip3}/${url}/import/xlsx/template`, {
+  return axios.get(`${ip3}/${url}/mau-import`, {
     responseType: 'arraybuffer',
   });
 }
 
-export async function importChiTietThu(dot: number, file: any) {
+export async function importChiTietThu(dot: string, file: any) {
   const form = new FormData();
   form.append('file', file);
-  return axios.post(`${ip3}/${url}/import/chi-tiet-thu-by-dot/${dot}`, form);
+  form.append('idDot', dot);
+  return axios.post(`${ip3}/${url}/import/xlsx/v2`, form);
 }
 
 export async function postTachHoaDonThu() {

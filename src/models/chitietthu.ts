@@ -6,10 +6,12 @@ import {
 } from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import { message } from 'antd';
+import { useState } from 'react';
 
 export default () => {
   const objInit = useInitModel<ChiTietThu.Record>('chi-tiet-thu');
   const { setLoading, setVisibleForm, formSubmiting, setFormSubmiting } = objInit;
+  const [dataImport, setDataImport] = useState<ChiTietThu.IDataImport>();
 
   const putThanhToanThuModel = async (
     payload: { maChiTietThu: string; thoiGianThucHien: string; soTien: number },
@@ -40,13 +42,14 @@ export default () => {
     }
   };
 
-  const importChiTietThuModel = async (dot: number, file: any) => {
+  const importChiTietThuModel = async (dot: string, file: any) => {
     if (formSubmiting) return;
     setFormSubmiting(true);
     try {
       const res = await importChiTietThu(dot, file);
-      message.success('Import thành công');
-      return res.data;
+      setDataImport(res.data?.data);
+      message.success('Đã xử lý dữ liệu');
+      return res.data?.data;
     } catch (err) {
       return Promise.reject(err);
     } finally {
@@ -58,6 +61,8 @@ export default () => {
     putThanhToanThuModel,
     deleteChiTietThuModel,
     importChiTietThuModel,
+    dataImport,
+    setDataImport,
     ...objInit,
   };
 };

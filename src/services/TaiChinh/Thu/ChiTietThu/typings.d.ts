@@ -52,4 +52,13 @@ declare module ChiTietThu {
     };
     thoiGianThucHien: string; // '2023-03-09T04:23:27.168Z';
   }
+
+  export interface IDataImport {
+    danhSachChiTietThu: Record[];
+    danhSachLoi: {
+      dong: number;
+      loi: string[];
+    }[];
+    success: boolean;
+  }
 }
