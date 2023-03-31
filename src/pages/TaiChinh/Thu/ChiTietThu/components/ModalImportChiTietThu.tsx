@@ -52,7 +52,7 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any }) => 
         footer={null}
       >
         <Form onFinish={onFinish} form={form} layout="vertical">
-          <Form.Item name="dot" label="Đợt thu" rules={[...rules.required]}>
+          <Form.Item name="dot" label="Đợt thu">
             <Select
               placeholder="Chọn đợt thu"
               options={danhSach?.map((item) => ({
@@ -62,6 +62,7 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any }) => 
               }))}
               optionFilterProp="label"
               showSearch
+              allowClear
             />
           </Form.Item>
 
