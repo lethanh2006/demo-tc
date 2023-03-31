@@ -21,11 +21,13 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any }) => 
 
   const onFinish = async (values: any) => {
     if (values.urlFile?.fileList?.length)
-      importChiTietThuModel(values.dot, values.urlFile?.fileList?.[0]?.originFileObj).then(() => {
-        setVisible(false);
-        setVisibleResult(true);
-        getModel();
-      });
+      importChiTietThuModel(values.dot ?? '', values.urlFile?.fileList?.[0]?.originFileObj).then(
+        () => {
+          setVisible(false);
+          setVisibleResult(true);
+          getModel();
+        },
+      );
   };
 
   const columnLoi: IColumn<any>[] = [
