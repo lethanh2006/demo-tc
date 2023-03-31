@@ -7,6 +7,7 @@ export enum EDinhKy {
 }
 
 export enum EMaDoiTuongApDung {
+  TRINH_DO_DAO_TAO = 'trinhDoDaoTao',
   HINH_THUC_DAO_TAO = 'hinhThucDaoTao',
   NIEN_KHOA = 'nienKhoa',
   NGANH = 'nganh',
@@ -17,6 +18,7 @@ export enum EMaDoiTuongApDung {
 }
 
 export const EDoiTuongApDung = {
+  [EMaDoiTuongApDung.TRINH_DO_DAO_TAO]: 'Trình độ đào tạo',
   [EMaDoiTuongApDung.HINH_THUC_DAO_TAO]: 'Hệ đào tạo',
   [EMaDoiTuongApDung.NIEN_KHOA]: 'Niên khóa',
   [EMaDoiTuongApDung.NGANH]: 'Ngành',

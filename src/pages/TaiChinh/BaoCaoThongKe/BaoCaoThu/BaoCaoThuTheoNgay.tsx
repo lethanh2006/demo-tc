@@ -1,4 +1,5 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
+import LineChart from '@/components/Chart/LineChart';
 import { EKieuHienThi, KieuHienThi } from '@/services/TaiChinh/constant';
 import { getThongKeThu } from '@/services/TaiChinh/ThongKe';
 import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
@@ -59,13 +60,23 @@ const BaoCaoThuTheoNgay = () => {
       <Col span={24}>
         <Spin spinning={loading}>
           {record?.duLieu.length ? (
-            <ColumnChart
-              height={500}
-              yLabel={record?.tenTrucY}
-              xAxis={record?.duLieu?.map((item) => item.ten)}
-              yAxis={record?.duLieu?.map((item) => item.giaTri)}
-              type={kieuHienThi === EKieuHienThi.NGAY ? 'area' : 'bar'}
-            />
+            <>
+              {kieuHienThi === EKieuHienThi.NGAY ? (
+                <LineChart
+                  height={500}
+                  yLabel={record?.tenTrucY}
+                  xAxis={record?.duLieu?.map((item) => item.ten)}
+                  yAxis={record?.duLieu?.map((item) => item.giaTri)}
+                />
+              ) : (
+                <ColumnChart
+                  height={500}
+                  yLabel={record?.tenTrucY}
+                  xAxis={record?.duLieu?.map((item) => item.ten)}
+                  yAxis={record?.duLieu?.map((item) => item.giaTri)}
+                />
+              )}
+            </>
           ) : (
             <Empty description="Không có dữ liệu thống kê" style={{ margin: '32px 0' }} />
           )}
