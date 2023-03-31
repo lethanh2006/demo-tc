@@ -7,8 +7,8 @@ import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import columns from './columns';
 
-const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any }) => {
-  const { visible, setVisible } = props;
+const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotThu?: string }) => {
+  const { visible, setVisible, dotThu } = props;
   const { importChiTietThuModel, getModel, formSubmiting, dataImport } = useModel('chitietthu');
   const { danhSach, getDotThuKichHoatModel } = useModel('dotthu');
   const [form] = Form.useForm();
@@ -18,6 +18,10 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any }) => 
   useEffect(() => {
     getDotThuKichHoatModel();
   }, []);
+
+  useEffect(() => {
+    form.setFieldsValue({ dot: dotThu });
+  }, [dotThu]);
 
   const onFinish = async (values: any) => {
     if (values.urlFile?.fileList?.length)

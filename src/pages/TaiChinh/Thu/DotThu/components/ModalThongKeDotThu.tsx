@@ -1,12 +1,12 @@
 import BaoCaoThuTheoNgay from '@/pages/TaiChinh/BaoCaoThongKe/BaoCaoThu/BaoCaoThuTheoNgay';
-import { EKieuHienThi } from '@/services/TaiChinh/constant';
 import { getTongHopThu } from '@/services/TaiChinh/ThongKe';
 import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
+import { EKieuHienThi } from '@/services/TaiChinh/constant';
 import { tienVietNam } from '@/utils/utils';
 import { Button, Col, Modal, Row, Tabs } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
-import ChiTietThuPage from '../../ChiTietThu';
+import TableChiTietThu from '../../ChiTietThu/components/TableChiTietThu';
 
 const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) => any }) => {
   const { record: recordDotThu } = useModel('dotthu');
@@ -57,7 +57,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
           ) : null}
         </Row>
       ) : (
-        <ChiTietThuPage dotThu={recordDotThu?._id} />
+        <TableChiTietThu dotThu={recordDotThu?._id} />
       )}
 
       <div style={{ textAlign: 'center', marginTop: 12 }}>
