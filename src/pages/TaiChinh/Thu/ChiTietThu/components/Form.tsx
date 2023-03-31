@@ -48,16 +48,16 @@ const FormChiTietThu = () => {
           </Col>
           <Col xs={12}>
             <Form.Item
-              name={['khachHang', 'maKhachHang']}
-              label="Mã sinh viên"
+              name={['khachHang', 'maDinhDanh']}
+              label="Mã định danh"
               rules={[...rules.required]}
             >
-              <Input placeholder="Mã sinh viên" />
+              <Input placeholder="Mã định danh" />
             </Form.Item>
           </Col>
           <Col xs={12}>
-            <Form.Item name={['khachHang', 'cmtCccd']} label="Số CCCD" rules={[...rules.CMND]}>
-              <Input placeholder="Số CCCD" />
+            <Form.Item name={['khachHang', 'email']} label="Địa chỉ email" rules={[...rules.email]}>
+              <Input placeholder="Địa chỉ email" />
             </Form.Item>
           </Col>
           <Col xs={12}>

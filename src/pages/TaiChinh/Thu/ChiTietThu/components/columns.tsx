@@ -2,7 +2,7 @@ import { Tag } from 'antd';
 
 import {
   EMaTrangThaiThanhToan,
-  EMauTrangThaiThanhToan,
+  EMauTrangThaiThanhToanTable,
   ETrangThaiThanhToan,
 } from '@/services/TaiChinh/constant';
 import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
@@ -44,7 +44,7 @@ const columns: IColumn<ChiTietThu.Record>[] = [
     width: 140,
     notRegex: true,
     render: (val) => (
-      <Tag color={EMauTrangThaiThanhToan?.[val]}>{ETrangThaiThanhToan?.[val] ?? ''}</Tag>
+      <Tag color={EMauTrangThaiThanhToanTable?.[val]}>{ETrangThaiThanhToan?.[val] ?? ''}</Tag>
     ),
     search: 'filterString',
     dataFilter: Object.values(EMaTrangThaiThanhToan).map((ma) => ({

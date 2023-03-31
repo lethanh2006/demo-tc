@@ -92,7 +92,7 @@ const ChiTietThuPage = (props: { dotThu?: string }) => {
         formType="Modal"
         widthDrawer={800}
         hideCard={!!dotThuCoDinh}
-        otherProps={{ size: !!dotThuCoDinh ? 'small' : 'middle' }}
+        otherProps={{ size: !!dotThuCoDinh ? 'small' : undefined }}
       >
         {!dotThuCoDinh ? (
           <>

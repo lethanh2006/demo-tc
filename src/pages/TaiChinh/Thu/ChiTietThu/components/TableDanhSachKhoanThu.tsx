@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 const TableDanhSachKhoanThu = (props: any) => {
-  const value: ChiTietThu.IThongTinSanPham[] = props.value;
+  const value: ChiTietThu.IThongTinSanPham[] = props.value ?? [];
   const onChange: (data: ChiTietThu.IThongTinSanPham[]) => any | undefined = props.onChange;
   const {
     danhSach: danhSachNguonThu,

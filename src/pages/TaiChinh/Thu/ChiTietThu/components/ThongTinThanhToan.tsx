@@ -4,28 +4,34 @@ import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { EditOutlined } from '@ant-design/icons';
 import { Button, Card, Col, DatePicker, Descriptions, Form, InputNumber, Row, Tabs } from 'antd';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import TableDanhSachGiaoDich from './TableDanhSachGiaoDich';
 import TableDanhSachKhoanThu from './TableDanhSachKhoanThu';
+import moment from 'moment';
 
 const ThongTinThanhToan = (props: { setVisible: any }) => {
   const { setVisible } = props;
   const { record, putThanhToanThuModel, getByIdModel, getModel } = useModel('chitietthu');
   const [activeTab, setActiveTab] = useState('1');
-  const [form] = Form.useForm<ChiTietThu.IThongTinGiaoDich>();
+  const [form] = Form.useForm();
+
+  useEffect(() => {
+    form.setFieldsValue({ thoiGianThucHien: moment() });
+  }, [record?._id]);
 
   const onFinish = (val: ChiTietThu.IThongTinGiaoDich) => {
     putThanhToanThuModel(
       {
         maChiTietThu: record?.ma ?? '',
-        soTien: val.soTienDaTra,
+        soTien: val.soTien,
         thoiGianThucHien: val.thoiGianThucHien,
       },
       false,
     ).then(() => {
       getModel();
       getByIdModel(record?._id ?? '');
+      form.resetFields();
     });
   };
 
@@ -104,7 +110,7 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
             {inputFormat(record?.soTienHoanTra ?? 0)}
           </Descriptions.Item>
           <Descriptions.Item label="Thanh toán">
-            <Form.Item name="soTienDaTra" label="" rules={[...rules.required]}>
+            <Form.Item name="soTien" label="" rules={[...rules.required]}>
               <InputNumber
                 placeholder="Số tiền thanh toán"
                 min={0}

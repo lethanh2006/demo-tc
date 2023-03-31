@@ -21,11 +21,10 @@ declare module ChiTietThu {
   }
 
   export interface IThongTinKhachHang {
-    maKhachHang: string; // 'string';
+    maDinhDanh: string; // 'string';
     hoTen: string; // 'string';
     email: string; //'string';
     diaChi: string; // 'string';
-    cmtCccd?: string; // 'string';
     soDienThoai?: string; // 'string';
     ngaySinh?: string; // '2000-12-31';
   }
@@ -44,7 +43,7 @@ declare module ChiTietThu {
     ma: string; // 'string';
     loai: 'editPaid' | 'pay' | 'refund'; // 'editPaid';
     loaiThanhToan?: 'bank' | 'manual'; // 'bank';
-    soTienDaTra: number; //0;
+    soTien: number; //0;
     tacNhanXuLy: {
       ma: string; // 'string';
       ten: string; // 'string';
