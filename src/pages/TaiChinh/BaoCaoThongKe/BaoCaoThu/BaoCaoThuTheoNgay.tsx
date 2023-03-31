@@ -46,7 +46,9 @@ const BaoCaoThuTheoNgay = () => {
             label: KieuHienThi[item],
             disabled:
               item === EKieuHienThi.NGAY &&
-              (!filterParams?.nam || !filterParams.dot || !filterParams.thoiGianBatDau),
+              !filterParams?.nam &&
+              !filterParams.dot &&
+              !filterParams.thoiGianBatDau,
           }))}
           optionType="button"
           buttonStyle="solid"
@@ -62,7 +64,7 @@ const BaoCaoThuTheoNgay = () => {
               yLabel={record?.tenTrucY}
               xAxis={record?.duLieu?.map((item) => item.ten)}
               yAxis={record?.duLieu?.map((item) => item.giaTri)}
-              type={filterParams.kieuHienThi === EKieuHienThi.NGAY ? 'area' : 'bar'}
+              type={kieuHienThi === EKieuHienThi.NGAY ? 'area' : 'bar'}
             />
           ) : (
             <Empty description="Không có dữ liệu thống kê" style={{ margin: '32px 0' }} />

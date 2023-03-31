@@ -14,16 +14,19 @@ import ModalImportChiTietThu from './components/ModalImportChiTietThu';
 import ThongTinThanhToan from './components/ThongTinThanhToan';
 import columns from './components/columns';
 
-const ChiTietThuPage = () => {
+const ChiTietThuPage = (props: { dotThu?: string }) => {
   const { setRecord, getModel, record, page, limit, condition } = useModel('chitietthu');
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
   const [visibleImport, setVisibleImport] = useState(false);
+  const { dotThu: dotThuCoDinh } = props;
 
   // const handleEdit = (rec: ChiTietThu.Record) => {
   //   setRecord(rec);
   //   setVisibleForm(true);
   //   setEdit(true);
   // };
+
+  const getData = () => getModel({ dotThu: dotThuCoDinh });
 
   const handleDetail = (rec: ChiTietThu.Record) => {
     setRecord(rec);
@@ -68,7 +71,7 @@ const ChiTietThuPage = () => {
                 {/* <Divider type="vertical" />
           <Tooltip title="Xóa">
             <Popconfirm
-              onConfirm={() => deleteModel(rec._id, getModel)}
+              onConfirm={() => deleteModel(rec._id, getData)}
               title="Bạn có chắc chắn muốn khoản thu này?"
             >
               <Button danger shape="circle">
@@ -80,41 +83,47 @@ const ChiTietThuPage = () => {
             ),
           },
         ]}
-        getData={getModel}
-        hascreate
+        getData={getData}
+        hascreate={!dotThuCoDinh}
         dependencies={[page, limit, condition]}
         modelName="chitietthu"
         title="Chi tiết thu"
         Form={Form}
         formType="Modal"
         widthDrawer={800}
+        hideCard={!!dotThuCoDinh}
+        otherProps={{ size: !!dotThuCoDinh ? 'small' : 'middle' }}
       >
-        <Dropdown
-          overlay={
-            <Menu>
-              <Menu.Item
-                key="1"
-                onClick={() =>
-                  getTemplateImport().then((response) => {
-                    fileDownload(response.data, 'Biểu mẫu import Chi tiết thu.xlsx');
-                  })
-                }
-              >
-                Tải biểu mẫu
-              </Menu.Item>
-              <Menu.Item key="2" onClick={() => setVisibleImport(true)}>
-                Nhập dữ liệu
-              </Menu.Item>
-            </Menu>
-          }
-        >
-          <Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
-        </Dropdown>
-        <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button>
+        {!dotThuCoDinh ? (
+          <>
+            <Dropdown
+              overlay={
+                <Menu>
+                  <Menu.Item
+                    key="1"
+                    onClick={() =>
+                      getTemplateImport().then((response) => {
+                        fileDownload(response.data, 'Biểu mẫu import Chi tiết thu.xlsx');
+                      })
+                    }
+                  >
+                    Tải biểu mẫu
+                  </Menu.Item>
+                  <Menu.Item key="2" onClick={() => setVisibleImport(true)}>
+                    Nhập dữ liệu
+                  </Menu.Item>
+                </Menu>
+              }
+            >
+              <Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
+            </Dropdown>
+            <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button>
 
-        <Popconfirm title="Xác nhận phân tách hóa đơn?" onConfirm={onPhanTach}>
-          <Button>Phân tách hóa đơn</Button>
-        </Popconfirm>
+            <Popconfirm title="Xác nhận phân tách hóa đơn?" onConfirm={onPhanTach}>
+              <Button>Phân tách hóa đơn</Button>
+            </Popconfirm>
+          </>
+        ) : null}
       </TableBase>
 
       <Modal
@@ -128,7 +137,9 @@ const ChiTietThuPage = () => {
         {record?._id ? <ThongTinThanhToan setVisible={setVisibleModal} /> : null}
       </Modal>
 
-      <ModalImportChiTietThu visible={visibleImport} setVisible={setVisibleImport} />
+      {!dotThuCoDinh ? (
+        <ModalImportChiTietThu visible={visibleImport} setVisible={setVisibleImport} />
+      ) : null}
     </>
   );
 };

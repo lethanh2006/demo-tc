@@ -101,7 +101,7 @@ const FormDotThu = () => {
                 }))}
                 mode="multiple"
                 onChange={onChangeNguonThu}
-                placeholder="Chọn nguồn thu"
+                placeholder="Chọn các nguồn thu"
               />
             </Form.Item>
           </Col>
@@ -116,7 +116,7 @@ const FormDotThu = () => {
                 }))}
                 mode="multiple"
                 onChange={onChangeKhoanThu}
-                placeholder="Chọn khoản thu"
+                placeholder="Chọn các khoản thu"
               />
             </Form.Item>
           </Col>
@@ -129,7 +129,7 @@ const FormDotThu = () => {
                   label: [item.ma, item.ten].join(' - '),
                 }))}
                 mode="multiple"
-                placeholder="Chọn mức thu"
+                placeholder="Chọn các mức thu"
               />
             </Form.Item>
           </Col>
