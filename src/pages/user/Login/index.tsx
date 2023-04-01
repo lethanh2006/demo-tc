@@ -8,15 +8,14 @@ import {
   loginWithKeyCloak,
 } from '@/services/ant-design-pro/api';
 import data from '@/utils/data';
+import rules from '@/utils/rules';
 import { getPhanNhom } from '@/utils/utils';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
-import ProForm, { ProFormText } from '@ant-design/pro-form';
-import { Button, ConfigProvider, message, Tabs } from 'antd';
-import viVN from 'antd/lib/locale/vi_VN';
+import { Button, Form, Input, Tabs, message } from 'antd';
 import React, { useEffect, useRef, useState } from 'react';
 import OneSignal from 'react-onesignal';
 import Recaptcha from 'react-recaptcha';
-import { FormattedMessage, history, useIntl, useModel } from 'umi';
+import { history, useIntl, useModel } from 'umi';
 import styles from './index.less';
 
 const goto = () => {
@@ -36,10 +35,10 @@ const Login: React.FC = () => {
   const [isVerified, setIsverified] = useState<boolean>(true);
   const [visibleCaptcha, setVisibleCaptcha] = useState<boolean>(false);
   const [visibleCaptcha2, setVisibleCaptcha2] = useState<boolean>(false);
-  // const [visibleForgotPassword, setVisibleForgotPassword] = useState<boolean>(false);
   const [oneSignalId, setOneSignalId] = useState<string | null | undefined>();
   const recaptchaRef = useRef(null);
   const intl = useIntl();
+  const [form] = Form.useForm();
 
   const getUserIdOnesignal = async () => {
     const id = await OneSignal.getUserId();
@@ -157,151 +156,105 @@ const Login: React.FC = () => {
             </div>
           </div>
         </div>
-        <ConfigProvider locale={viVN}>
-          <div className={styles.main}>
-            <ProForm
-              isKeyPressSubmit
-              initialValues={{
-                autoLogin: true,
-              }}
-              submitter={{
-                searchConfig: {
-                  submitText: intl.formatMessage({
-                    id: 'pages.login.submit',
-                    defaultMessage: 'submit',
-                  }),
-                },
-                render: (_, dom) => {
-                  return (
-                    <>
-                      {type === 'accountAdmin' && <>{dom.pop()}</>}
-                      {type !== 'accountAdmin' && (
-                        <LoginWithKeycloak
-                          title="Đăng nhập với Slink ID"
-                          oneSignalId={oneSignalId}
-                          onLoginSuccess={handleLoginWithKeycloak}
-                        />
-                      )}
-                    </>
-                  );
-                },
-                submitButtonProps: {
-                  loading: submitting,
-                  size: 'large',
-                  style: {
-                    width: '100%',
-                  },
-                },
-              }}
-              onFinish={async (values) => {
-                handleSubmit(values as { login: string; password: string });
-              }}
-            >
-              <Tabs activeKey={type} onChange={setType}>
-                <Tabs.TabPane
-                  key="account"
-                  tab={intl.formatMessage({
-                    id: 'pages.login.accountLogin.tab',
-                    defaultMessage: 'tab',
-                  })}
-                />
-                <Tabs.TabPane
-                  key="accountAdmin"
-                  tab={intl.formatMessage({
-                    id: 'pages.login.accountLoginAdmin.tab',
-                    defaultMessage: 'tab',
-                  })}
-                />
-              </Tabs>
 
-              {type === 'accountAdmin' && (
-                <>
-                  <ProFormText
-                    name="login"
-                    fieldProps={{
-                      size: 'large',
-                      prefix: <UserOutlined className={styles.prefixIcon} />,
-                    }}
-                    placeholder={intl.formatMessage({
-                      id: 'pages.login.username.placeholder',
-                      defaultMessage: 'Nhập tên đăng nhập',
-                    })}
-                    rules={[
-                      {
-                        required: true,
-                        message: (
-                          <FormattedMessage
-                            id="pages.login.username.required"
-                            defaultMessage="required!"
-                          />
-                        ),
-                      },
-                      // ...rules.username,
-                    ]}
-                  />
-                  <ProFormText.Password
-                    name="password"
-                    fieldProps={{
-                      size: 'large',
-                      prefix: <LockOutlined className={styles.prefixIcon} />,
-                    }}
-                    placeholder={intl.formatMessage({
-                      id: 'pages.login.password.placeholder',
-                      defaultMessage: 'placeholder: ant.design',
-                    })}
-                    rules={[
-                      {
-                        required: true,
-                        message: (
-                          <FormattedMessage
-                            id="pages.login.password.required"
-                            defaultMessage="required"
-                          />
-                        ),
-                      },
-                      // ...rules.password,
-                    ]}
-                  />
-                </>
-              )}
-            </ProForm>
-            <br />
-            <div style={{ textAlign: 'center' }}>
-              <Button
-                onClick={() => {
-                  window.open(
-                    'https://slinkid.ptit.edu.vn/auth/realms/master/login-actions/reset-credentials',
-                  );
-                }}
-                type="link"
-              >
-                Quên mật khẩu?
+        <div className={styles.main}>
+          <Tabs activeKey={type} onChange={setType}>
+            <Tabs.TabPane
+              key="account"
+              tab={intl.formatMessage({
+                id: 'pages.login.accountLogin.tab',
+                defaultMessage: 'tab',
+              })}
+            />
+            <Tabs.TabPane
+              key="accountAdmin"
+              tab={intl.formatMessage({
+                id: 'pages.login.accountLoginAdmin.tab',
+                defaultMessage: 'tab',
+              })}
+            />
+          </Tabs>
+
+          {type === 'account' ? (
+            <LoginWithKeycloak
+              title="Đăng nhập với SSO"
+              oneSignalId={oneSignalId}
+              onLoginSuccess={handleLoginWithKeycloak}
+            />
+          ) : type === 'accountAdmin' ? (
+            <Form
+              form={form}
+              onFinish={async (values) =>
+                handleSubmit(values as { login: string; password: string })
+              }
+              layout="vertical"
+            >
+              <Form.Item label="" name="login" rules={[...rules.required]}>
+                <Input
+                  placeholder={intl.formatMessage({
+                    id: 'pages.login.username.placeholder',
+                    defaultMessage: 'Nhập tên đăng nhập',
+                  })}
+                  prefix={<UserOutlined className={styles.prefixIcon} />}
+                  size="large"
+                />
+              </Form.Item>
+              <Form.Item label="" name="password" rules={[...rules.required]}>
+                <Input.Password
+                  placeholder={intl.formatMessage({
+                    id: 'pages.login.password.placeholder',
+                    defaultMessage: 'Nhập mật khẩu',
+                  })}
+                  prefix={<LockOutlined className={styles.prefixIcon} />}
+                  size="large"
+                />
+              </Form.Item>
+
+              <Button type="primary" block size="large" loading={submitting}>
+                {intl.formatMessage({
+                  id: 'pages.login.submit',
+                  defaultMessage: 'submit',
+                })}
               </Button>
-              {type === 'accountAdmin' && visibleCaptcha && count >= 5 && (
-                <Recaptcha
-                  ref={recaptchaRef}
-                  size="normal"
-                  sitekey="6LelHsEeAAAAAJmsVdeC2EPNCAVEtfRBUGSKireh"
-                  render="explicit"
-                  hl="vi"
-                  // onloadCallback={callback}
-                  verifyCallback={verifyCallback}
-                />
-              )}
-              {type === 'accountAdmin' && !visibleCaptcha && visibleCaptcha2 && count >= 5 && (
-                <Recaptcha
-                  ref={recaptchaRef}
-                  size="normal"
-                  sitekey="6LelHsEeAAAAAJmsVdeC2EPNCAVEtfRBUGSKireh"
-                  render="explicit"
-                  hl="vi"
-                  // onloadCallback={callback}
-                  verifyCallback={verifyCallback}
-                />
-              )}
-            </div>
+            </Form>
+          ) : null}
+
+          <br />
+          <div style={{ textAlign: 'center' }}>
+            <Button
+              onClick={() => {
+                window.open(
+                  'https://slinkid.ptit.edu.vn/auth/realms/master/login-actions/reset-credentials',
+                );
+              }}
+              type="link"
+            >
+              Quên mật khẩu?
+            </Button>
+            {type === 'accountAdmin' && visibleCaptcha && count >= 5 && (
+              <Recaptcha
+                ref={recaptchaRef}
+                size="normal"
+                sitekey="6LelHsEeAAAAAJmsVdeC2EPNCAVEtfRBUGSKireh"
+                render="explicit"
+                hl="vi"
+                // onloadCallback={callback}
+                verifyCallback={verifyCallback}
+              />
+            )}
+            {type === 'accountAdmin' && !visibleCaptcha && visibleCaptcha2 && count >= 5 && (
+              <Recaptcha
+                ref={recaptchaRef}
+                size="normal"
+                sitekey="6LelHsEeAAAAAJmsVdeC2EPNCAVEtfRBUGSKireh"
+                render="explicit"
+                hl="vi"
+                // onloadCallback={callback}
+                verifyCallback={verifyCallback}
+              />
+            )}
           </div>
-        </ConfigProvider>
+        </div>
       </div>
 
       <div className="login-footer">
