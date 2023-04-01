@@ -6,6 +6,14 @@ export enum EDinhKy {
   NAM_HOC = 'Năm học',
 }
 
+export const EMaDinhKy = {
+  [EDinhKy.THANG]: 'thang',
+  [EDinhKy.QUY]: 'quy',
+  [EDinhKy.NAM]: 'nam',
+  [EDinhKy.HOC_KY]: 'hocKy',
+  [EDinhKy.NAM_HOC]: 'namHoc',
+};
+
 export enum EMaDoiTuongApDung {
   TRINH_DO_DAO_TAO = 'trinhDoDaoTao',
   HINH_THUC_DAO_TAO = 'hinhThucDaoTao',

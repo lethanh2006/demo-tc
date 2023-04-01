@@ -1,4 +1,9 @@
-import { EDinhKy, EDoiTuongApDung, EMaDoiTuongApDung } from '@/services/TaiChinh/constant';
+import {
+  EDinhKy,
+  EDoiTuongApDung,
+  EMaDinhKy,
+  EMaDoiTuongApDung,
+} from '@/services/TaiChinh/constant';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
@@ -160,7 +165,7 @@ const FormItem = (props: any) => {
   };
 
   const selectDinhKy = (dinhKy: EDinhKy) => (
-    <Form.Item name={['metadata', dinhKy]} label={dinhKy} rules={[...rules.required]}>
+    <Form.Item name={EMaDinhKy[dinhKy]} label={dinhKy} rules={[...rules.required]}>
       <Select
         options={
           dinhKy === EDinhKy.NAM

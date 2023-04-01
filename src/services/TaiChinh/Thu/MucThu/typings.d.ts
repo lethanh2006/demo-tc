@@ -14,7 +14,11 @@ declare module MucThu {
     loc: {
       [EMaDoiTuongApDung]: any;
     };
-    metadata: any; // {};
+    thang?: number;
+    quy?: number;
+    nam?: number;
+    hocKy?: string;
+    namHoc?: string;
   }
 
   export interface IDataImport {
