@@ -43,10 +43,10 @@ const useInitModel = <T,>(
     const payload = {
       page: paramPage || page,
       limit: paramLimit || limit,
-      sort,
+      sort: { ...sort, ...sortParam },
+      [fieldNameCondtion ?? 'condition']: { ...condition, ...paramCondition },
     };
-    payload[fieldNameCondtion ?? 'condition'] = { ...condition, ...paramCondition };
-    payload.sort = { ...sort, ...sortParam };
+
     const response = await getService({ ...payload, ...queryParam }, path ?? 'page');
     if (page > 1 && response?.data?.data?.result?.length === 0) setPage(page - 1);
     else {
@@ -84,6 +84,7 @@ const useInitModel = <T,>(
       setLoading(false);
       if (getData) getData();
       else getModel();
+      setVisibleForm(false);
 
       return res.data?.data;
     } catch (err) {
