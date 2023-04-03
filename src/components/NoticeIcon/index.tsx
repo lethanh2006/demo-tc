@@ -39,8 +39,14 @@ const getNoticeData = (notices: ThongBao.Record[]): ThongBao.Record[] => {
 
 const NoticeIconView = () => {
   const { initialState } = useModel('@@initialState');
-  const { danhSachNoticeIcon, getThongBaoModel, totalNoticeIcon, pageNoticeIcon, limitNoticeIcon } =
-    useModel('thongbao');
+  const {
+    danhSachNoticeIcon,
+    getThongBaoModel,
+    totalNoticeIcon,
+    pageNoticeIcon,
+    limitNoticeIcon,
+    loading,
+  } = useModel('thongbao');
   const { currentUser } = initialState || {};
   const [notices, setNotices] = useState<ThongBao.Record[]>([]);
   const [view, setView] = useState<boolean>(false);

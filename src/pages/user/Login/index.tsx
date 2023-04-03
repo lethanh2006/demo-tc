@@ -210,7 +210,7 @@ const Login: React.FC = () => {
                 />
               </Form.Item>
 
-              <Button type="primary" block size="large" loading={submitting}>
+              <Button type="primary" block size="large" loading={submitting} htmlType="submit">
                 {intl.formatMessage({
                   id: 'pages.login.submit',
                   defaultMessage: 'submit',
