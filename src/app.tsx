@@ -15,7 +15,6 @@ import NotAccessible from './pages/exception/403';
 import NotFoundContent from './pages/exception/404';
 import { getInfo, getInfoAdmin } from './services/ant-design-pro/api';
 import data from './utils/data';
-import { getPhanNhom } from './utils/utils';
 
 const loginPath = '/user/login';
 const pathAuth = ['/admin/login', '/chitietxe/public'];

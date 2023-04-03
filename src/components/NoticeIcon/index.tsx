@@ -77,7 +77,7 @@ const NoticeIconView = () => {
           getThongBaoModel();
         }}
         onClear={() => clearReadState()}
-        loading={loading}
+        loading={false}
         clearText="Đánh dấu tất cả là đã đọc"
         popupVisible={visiblePopup}
         clearClose
