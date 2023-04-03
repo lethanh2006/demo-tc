@@ -1,11 +1,9 @@
-import TableBaseStatic from '@/components/Table/Table';
 import Upload from '@/components/Upload/UploadMultiFile';
-import { type IColumn } from '@/utils/interfaces';
 import rules from '@/utils/rules';
-import { Button, Form, Modal, Select, Tabs } from 'antd';
+import { Button, Form, Modal, Select } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
-import columns from './columns';
+import ModalKetQuaImportChiTietThu from './ModalKetQuaImportChiTietThu';
 
 const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotThu?: string }) => {
   const { visible, setVisible, dotThu } = props;
@@ -13,7 +11,6 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotTh
   const { danhSach, getDotThuKichHoatModel } = useModel('dotthu');
   const [form] = Form.useForm();
   const [visibleResult, setVisibleResult] = useState(false);
-  const [tabActive, setTabActive] = useState('1');
 
   useEffect(() => {
     getDotThuKichHoatModel();
@@ -34,21 +31,6 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotTh
         },
       );
   };
-
-  const columnLoi: IColumn<any>[] = [
-    {
-      title: 'Dòng thứ',
-      dataIndex: 'dong',
-      width: 60,
-      align: 'center',
-    },
-    {
-      title: 'Chi tiết lỗi',
-      dataIndex: 'loi',
-      width: 350,
-      render: (val) => val.map((line: string) => <div key={line}>{line}</div>),
-    },
-  ];
 
   return (
     <>
@@ -103,36 +85,13 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotTh
         </Form>
       </Modal>
 
-      <Modal
-        title="Kết quả xử lý"
-        visible={visibleResult}
-        okButtonProps={{ hidden: true }}
-        onCancel={() => setVisibleResult(false)}
-        cancelText="Đóng"
-        width={800}
-        bodyStyle={{ paddingTop: 0 }}
-      >
-        <Tabs activeKey={tabActive} onChange={(tab) => setTabActive(tab)}>
-          <Tabs.TabPane key="1" tab="Thành công" />
-          <Tabs.TabPane key="2" tab="Không thành công" />
-        </Tabs>
-
-        {tabActive === '1' ? (
-          <TableBaseStatic
-            columns={columns}
-            data={dataImport?.danhSachChiTietThu}
-            addStt
-            otherProps={{ size: 'small', scroll: { x: 1000 } }}
-          />
-        ) : (
-          <TableBaseStatic
-            columns={columnLoi}
-            data={dataImport?.danhSachLoi}
-            addStt
-            otherProps={{ size: 'small' }}
-          />
-        )}
-      </Modal>
+      {dataImport ? (
+        <ModalKetQuaImportChiTietThu
+          dataImport={dataImport}
+          visible={visibleResult}
+          setVisible={setVisibleResult}
+        />
+      ) : null}
     </>
   );
 };
