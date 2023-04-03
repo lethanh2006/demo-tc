@@ -132,7 +132,7 @@ const useInitModel = <T,>(
       }
 
       if (getData) getData();
-      else getModel();
+      else getModel(undefined, undefined, newPage);
 
       return res.data;
     } catch (err) {
