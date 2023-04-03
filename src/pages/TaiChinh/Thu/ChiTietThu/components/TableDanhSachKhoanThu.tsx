@@ -48,6 +48,7 @@ const TableDanhSachKhoanThu = (props: any) => {
         layTuMucThu: !!recordMucThu?._id,
       },
     ]);
+    form.resetFields();
     setVisibleModal(false);
   };
 

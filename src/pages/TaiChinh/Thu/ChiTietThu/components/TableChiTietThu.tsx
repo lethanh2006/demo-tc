@@ -73,7 +73,7 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
           },
         ]}
         getData={getData}
-        hascreate={!dotThuCoDinh}
+        hascreate={!dotThuCoDinh && !phanTach}
         dependencies={[page, limit, condition, phanTach]}
         modelName="chitietthu"
         Form={Form}
@@ -81,7 +81,7 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
         hideCard
         otherProps={{ size: !!dotThuCoDinh ? 'small' : undefined }}
       >
-        {!dotThuCoDinh ? (
+        {!dotThuCoDinh && !phanTach ? (
           <>
             <Dropdown
               overlay={

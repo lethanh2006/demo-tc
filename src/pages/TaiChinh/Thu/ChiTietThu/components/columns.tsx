@@ -43,7 +43,7 @@ const columns: IColumn<ChiTietThu.Record>[] = [
     align: 'center',
     width: 140,
     notRegex: true,
-    render: (val) => (
+    render: (val: EMaTrangThaiThanhToan) => (
       <Tag color={EMauTrangThaiThanhToanTable?.[val]}>{ETrangThaiThanhToan?.[val] ?? ''}</Tag>
     ),
     search: 'filterString',
