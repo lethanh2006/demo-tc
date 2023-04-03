@@ -39,7 +39,7 @@ const ColumnChart = (props: DataChartType) => {
     plotOptions: {
       bar: {
         horizontal: false,
-        columnWidth: '50%',
+        columnWidth: '20%',
       },
     },
     markers: {
