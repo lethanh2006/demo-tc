@@ -123,14 +123,14 @@ export enum EKieuDichVuThongKe {
   MUC = 'Mức thu',
 }
 
-export enum EMaLoaiDichVuKhoanThu {
+export enum EMaLoaiTinhThueKhoanThu {
   KHONG_TINH_THUE = 'Không tính thuế',
   TINH_THUE = 'Tính thuế',
 }
 
-export const LoaiDichVuKhoanThu = {
-  [EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE]: 'Dịch vụ không tính thuế',
-  [EMaLoaiDichVuKhoanThu.TINH_THUE]: 'Dịch vụ có tính thuế',
+export const LoaiTinhThueKhoanThu = {
+  [EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE]: 'Dịch vụ không tính thuế',
+  [EMaLoaiTinhThueKhoanThu.TINH_THUE]: 'Dịch vụ có tính thuế',
 };
 
 export enum ELoaiXuatHoaDon {

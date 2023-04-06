@@ -7,7 +7,7 @@ declare module KhoanThu {
     ten: string;
     dinhKy?: EDinhKy | null;
     thuTheoDot: boolean;
-    loaiDichVu: EMaLoaiDichVuKhoanThu;
+    loaiTinhThue: EMaLoaiTinhThueKhoanThu;
     mucThue?: number;
     donViKhoanThu?: string;
     xuatHoaDon: ELoaiXuatHoaDon;

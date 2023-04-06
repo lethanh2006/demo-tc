@@ -16,7 +16,7 @@ const FormDotThu = () => {
   const [form] = Form.useForm();
   const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting } =
     useModel('dotthu');
-  const { danhSach: danhSachNguonThu, getAllModel: getAllNguonThu } = useModel('nguonthu');
+  const { danhSach: danhSachNguonThu, getNguonThuKichHoatModel } = useModel('nguonthu');
   const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
   const { danhSach: danhSachMucThu, getAllModel: getAllMucThu } = useModel('mucthu');
   const [visibleResult, setVisibleResult] = useState(false);
@@ -33,7 +33,7 @@ const FormDotThu = () => {
   };
 
   useEffect(() => {
-    getAllNguonThu();
+    getNguonThuKichHoatModel();
   }, []);
 
   useEffect(() => {
