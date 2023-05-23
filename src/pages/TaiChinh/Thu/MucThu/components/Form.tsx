@@ -1,4 +1,9 @@
-import { EDinhKy, EDoiTuongApDung, EMaDoiTuongApDung } from '@/services/TaiChinh/constant';
+import {
+  EDinhKy,
+  EDoiTuongApDung,
+  EMaDinhKy,
+  EMaDoiTuongApDung,
+} from '@/services/TaiChinh/constant';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
@@ -35,7 +40,7 @@ const FormItem = (props: any) => {
   const [danhSachHocKy, setDanhSachHocKy] = useState<OdooObject.IHocKy[]>([]);
   const [danhSachLopHanhChinh, setDanhSachLopHanhChinh] = useState<OdooObject.ILopHanhChinh[]>([]);
   const [danhSachLopTinChi, setDanhSachLopTinChi] = useState<OdooObject.ILopTinChi[]>([]);
-  const [donViTienTe, setDonViTienTe] = useState<string>();
+  const [donViTienTe, setDonViTienTe] = useState<string>('VNĐ');
 
   const onChangeKhoanThu = (value: string) => {
     const kt = danhSachKhoanThu?.find((item) => item._id === value);
@@ -86,7 +91,10 @@ const FormItem = (props: any) => {
         .catch((er) => console.log(er));
     } else
       postModel(payload, () => getModel({ khoanThu: khoanThuCoDinh }))
-        .then(() => form.resetFields())
+        .then(() => {
+          form.resetFields();
+          if (!khoanThuCoDinh) setRecordKhoanThu(undefined);
+        })
         .catch((er) => console.log(er));
   };
 
@@ -157,7 +165,7 @@ const FormItem = (props: any) => {
   };
 
   const selectDinhKy = (dinhKy: EDinhKy) => (
-    <Form.Item name={['metadata', dinhKy]} label={dinhKy} rules={[...rules.required]}>
+    <Form.Item name={EMaDinhKy[dinhKy]} label={dinhKy} rules={[...rules.required]}>
       <Select
         options={
           dinhKy === EDinhKy.NAM
@@ -261,7 +269,7 @@ const FormItem = (props: any) => {
           </Row>
         ) : null}
 
-        {recordKhoanThu?.thuocTinhLoc ? (
+        {recordKhoanThu?.thuocTinhLoc && recordKhoanThu.thuocTinhLoc?.length ? (
           <Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
             <Col span={24}>
               <b>Đối tượng áp dụng</b>

@@ -1,12 +1,16 @@
 import DonutChart from '@/components/Chart/DonutChart';
-import { EMauTrangThaiThanhToan, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import {
+  EMauTrangThaiThanhToan,
+  ETrangThaiThanhToan,
+  type EMaTrangThaiThanhToan,
+} from '@/services/TaiChinh/constant';
 import { getThongKeThuTrangThai } from '@/services/TaiChinh/ThongKe';
 import { Col, Empty, Row, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 type TThongKeTrangThai = {
-  trangThai: string;
+  trangThai: EMaTrangThaiThanhToan;
   giaTri: number;
 };
 
@@ -41,7 +45,7 @@ const BaoCaoThuTheoTrangThai = () => {
           {record?.length ? (
             <DonutChart
               xAxis={record.map((item) => ETrangThaiThanhToan?.[item.trangThai] ?? item.trangThai)}
-              yAxis={record.map((item) => item.giaTri)}
+              yAxis={record.map((item) => item.giaTri ?? 0)}
               yLabel="Số tiền"
               colors={record?.map((item) => EMauTrangThaiThanhToan?.[item.trangThai] ?? '#007EB9')}
             />

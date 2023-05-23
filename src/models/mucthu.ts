@@ -6,10 +6,12 @@ import {
 } from '@/services/TaiChinh/Thu/MucThu/mucthu';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { message } from 'antd';
+import { useState } from 'react';
 
 export default () => {
   const objInit = useInitModel<MucThu.Record>('muc-thu');
   const { setLoading, setFormSubmiting, formSubmiting } = objInit;
+  const [dataImport, setDataImport] = useState<MucThu.IDataImport>();
 
   const kichHoatMucThuModel = async (idMucThu: string, getData: any) => {
     if (!idMucThu) return;
@@ -32,8 +34,9 @@ export default () => {
     setFormSubmiting(true);
     try {
       const res = await importMucThu(file);
-      message.success('Import thành công');
-      return res.data;
+      setDataImport(res.data?.data);
+      message.success('Đã xử lý dữ liệu');
+      return res.data?.data;
     } catch (err) {
       return Promise.reject(err);
     } finally {
@@ -45,6 +48,7 @@ export default () => {
     kichHoatMucThuModel,
     tatKichHoatMucThuModel,
     importMucThuModel,
+    dataImport,
     ...objInit,
   };
 };

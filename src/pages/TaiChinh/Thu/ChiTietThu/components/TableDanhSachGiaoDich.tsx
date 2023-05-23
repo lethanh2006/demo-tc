@@ -1,10 +1,11 @@
+import TableBaseStatic from '@/components/Table/Table';
 import { ELoaiThanhToan } from '@/services/TaiChinh/constant';
 import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import { type IColumn } from '@/utils/interfaces';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { EditOutlined } from '@ant-design/icons';
-import { Button, Col, DatePicker, Form, InputNumber, Modal, Row, Table } from 'antd';
+import { Button, Col, DatePicker, Form, InputNumber, Modal, Row } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 
@@ -21,10 +22,9 @@ const TableDanhSachGiaoDich = (props: any) => {
   };
 
   const columns: IColumn<ChiTietThu.IThongTinGiaoDich>[] = [
-    { title: 'STT', dataIndex: 'index', width: 60, align: 'center' },
     {
       title: 'Số tiền',
-      dataIndex: 'soTienDaTra',
+      dataIndex: 'soTien',
       width: 80,
       align: 'center',
       render: (val) => inputFormat(val),
@@ -64,13 +64,7 @@ const TableDanhSachGiaoDich = (props: any) => {
   return (
     <Row gutter={[12, 12]}>
       <Col span={24}>
-        <Table
-          columns={columns.filter((item) => !item.hide)}
-          dataSource={value?.map((item, index) => ({ ...item, index: index + 1 }))}
-          scroll={{ x: 400 }}
-          size="small"
-          rowKey={(rec) => rec.ma}
-        />
+        <TableBaseStatic columns={columns} data={value} addStt size="small" />
       </Col>
 
       <Modal
@@ -83,7 +77,7 @@ const TableDanhSachGiaoDich = (props: any) => {
         bodyStyle={{ paddingTop: 12 }}
       >
         <Form form={form} layout="vertical" onFinish={onFinish}>
-          <Form.Item name="soTienDaTra" label="Số tiền" rules={[...rules.required]}>
+          <Form.Item name="soTien" label="Số tiền" rules={[...rules.required]}>
             <InputNumber
               placeholder="Số tiền đã trả"
               min={0}

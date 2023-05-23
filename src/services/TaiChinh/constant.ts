@@ -6,7 +6,16 @@ export enum EDinhKy {
   NAM_HOC = 'Năm học',
 }
 
+export const EMaDinhKy = {
+  [EDinhKy.THANG]: 'thang',
+  [EDinhKy.QUY]: 'quy',
+  [EDinhKy.NAM]: 'nam',
+  [EDinhKy.HOC_KY]: 'hocKy',
+  [EDinhKy.NAM_HOC]: 'namHoc',
+};
+
 export enum EMaDoiTuongApDung {
+  TRINH_DO_DAO_TAO = 'trinhDoDaoTao',
   HINH_THUC_DAO_TAO = 'hinhThucDaoTao',
   NIEN_KHOA = 'nienKhoa',
   NGANH = 'nganh',
@@ -17,6 +26,7 @@ export enum EMaDoiTuongApDung {
 }
 
 export const EDoiTuongApDung = {
+  [EMaDoiTuongApDung.TRINH_DO_DAO_TAO]: 'Trình độ đào tạo',
   [EMaDoiTuongApDung.HINH_THUC_DAO_TAO]: 'Hệ đào tạo',
   [EMaDoiTuongApDung.NIEN_KHOA]: 'Niên khóa',
   [EMaDoiTuongApDung.NGANH]: 'Ngành',
@@ -61,11 +71,18 @@ export const ETrangThaiThanhToan = {
   [EMaTrangThaiThanhToan.DONG]: 'Đóng',
 };
 
-export const EMauTrangThaiThanhToan = {
+export const EMauTrangThaiThanhToanTable = {
   [EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]: 'gold',
   [EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]: 'green',
   [EMaTrangThaiThanhToan.THANH_TOAN_THUA]: 'orange',
   [EMaTrangThaiThanhToan.DONG]: undefined,
+};
+
+export const EMauTrangThaiThanhToan = {
+  [ETrangThaiThanhToan[EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]]: 'rgb(255, 215, 34)',
+  [ETrangThaiThanhToan[EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]]: 'rgb(0, 128, 16)',
+  [ETrangThaiThanhToan[EMaTrangThaiThanhToan.THANH_TOAN_THUA]]: 'rgb(255, 165, 22)',
+  [ETrangThaiThanhToan[EMaTrangThaiThanhToan.DONG]]: undefined,
 };
 
 export const ELoaiGiaoDich = {
@@ -106,14 +123,14 @@ export enum EKieuDichVuThongKe {
   MUC = 'Mức thu',
 }
 
-export enum EMaLoaiDichVuKhoanThu {
+export enum EMaLoaiTinhThueKhoanThu {
   KHONG_TINH_THUE = 'Không tính thuế',
   TINH_THUE = 'Tính thuế',
 }
 
-export const LoaiDichVuKhoanThu = {
-  [EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE]: 'Dịch vụ không tính thuế',
-  [EMaLoaiDichVuKhoanThu.TINH_THUE]: 'Dịch vụ có tính thuế',
+export const LoaiTinhThueKhoanThu = {
+  [EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE]: 'Dịch vụ không tính thuế',
+  [EMaLoaiTinhThueKhoanThu.TINH_THUE]: 'Dịch vụ có tính thuế',
 };
 
 export enum ELoaiXuatHoaDon {

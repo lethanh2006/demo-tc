@@ -4,7 +4,7 @@ import { type DataChartType } from '.';
 import vi from './vi.json';
 
 const DonutChart = (props: DataChartType) => {
-  const { title, xAxis, yAxis, yLabel, height, colors } = props;
+  const { xAxis, yAxis, height, colors } = props;
 
   const options = {
     chart: {

@@ -4,10 +4,11 @@ import { type DataChartType } from '.';
 import vi from './vi.json';
 
 const ColumnChart = (props: DataChartType) => {
-  const { title, xAxis, yAxis: yAsis, yLabel, height, type } = props;
+  const { title, xAxis, yAxis: yAsis, yLabel, height, type, id } = props;
 
   const options = {
     chart: {
+      id,
       defaultLocale: 'vi',
       locales: [vi],
       zoom: {
@@ -38,9 +39,28 @@ const ColumnChart = (props: DataChartType) => {
     plotOptions: {
       bar: {
         horizontal: false,
-        columnWidth: '50%',
+        columnWidth: '20%',
       },
     },
+    markers: {
+      size: 4,
+      strokeWidth: 2,
+      fillOpacity: 0,
+      strokeOpacity: 0,
+      hover: {
+        size: 6,
+      },
+    },
+    responsive: [
+      {
+        breakpoint: 480,
+        options: {
+          xaxis: {
+            tickAmount: 2,
+          },
+        },
+      },
+    ],
     dataLabels: {
       enabled: false,
     },
@@ -51,6 +71,12 @@ const ColumnChart = (props: DataChartType) => {
     },
     xaxis: {
       categories: xAxis || [],
+      tickAmount: 10,
+      labels: {
+        hideOverlappingLabels: true,
+        showDuplicates: false,
+      },
+      tickPlacement: 'on',
     },
     tooltip: {
       y: {

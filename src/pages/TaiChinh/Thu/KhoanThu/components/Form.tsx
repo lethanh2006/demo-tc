@@ -2,8 +2,8 @@ import {
   EDinhKy,
   EMaDoiTuongApDung,
   EDoiTuongApDung,
-  LoaiDichVuKhoanThu,
-  EMaLoaiDichVuKhoanThu,
+  LoaiTinhThueKhoanThu,
+  EMaLoaiTinhThueKhoanThu,
   ELoaiXuatHoaDon,
   LoaiXuatHoaDon,
 } from '@/services/TaiChinh/constant';
@@ -20,14 +20,14 @@ const FormKhoanThu = (props: any) => {
   const [thuTheoDot, setThuTheoDot] = useState<boolean>(
     record?.thuTheoDot ? record?.thuTheoDot : false,
   );
-  const { danhSach: danhSachNguonThu, getModel: getModelNguonThu } = useModel('nguonthu');
-  const [loaiDichVu, setLoaiDichVu] = useState<EMaLoaiDichVuKhoanThu>(
-    EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE,
+  const { danhSach: danhSachNguonThu, getNguonThuKichHoatModel } = useModel('nguonthu');
+  const [loaiTinhThue, setLoaiTinhThue] = useState<EMaLoaiTinhThueKhoanThu>(
+    EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE,
   );
   const title: string = props.title;
 
   useEffect(() => {
-    getModelNguonThu();
+    getNguonThuKichHoatModel();
   }, []);
 
   useEffect(() => {
@@ -35,11 +35,11 @@ const FormKhoanThu = (props: any) => {
     else {
       form.resetFields();
       form.setFieldsValue({
-        loaiDichVu: EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE,
+        loaiTinhThue: EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE,
         xuatHoaDon: ELoaiXuatHoaDon.TRUC_TIEP,
       });
     }
-    setLoaiDichVu(record?.loaiDichVu ?? EMaLoaiDichVuKhoanThu.KHONG_TINH_THUE);
+    setLoaiTinhThue(record?.loaiTinhThue ?? EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE);
   }, [record?._id]);
 
   const onFinish = async (values: KhoanThu.Record) => {
@@ -101,10 +101,10 @@ const FormKhoanThu = (props: any) => {
               <Select
                 placeholder="Định kỳ"
                 allowClear
-                options={Object.keys(EDinhKy)?.map((item) => ({
+                options={Object.values(EDinhKy)?.map((item) => ({
                   key: item,
-                  value: EDinhKy[item],
-                  label: `Theo ${EDinhKy[item].toLowerCase()}`,
+                  value: item,
+                  label: `Theo ${item.toLowerCase()}`,
                 }))}
               />
             </Form.Item>
@@ -118,18 +118,18 @@ const FormKhoanThu = (props: any) => {
           </Col>
 
           <Col xs={12}>
-            <Form.Item name="loaiDichVu" label="Loại dịch vụ" rules={[...rules.required]}>
+            <Form.Item name="loaiTinhThue" label="Loại dịch vụ" rules={[...rules.required]}>
               <Select
-                options={Object.entries(EMaLoaiDichVuKhoanThu).map(([item, value]) => ({
+                options={Object.entries(EMaLoaiTinhThueKhoanThu).map(([item, value]) => ({
                   key: value,
                   value,
-                  label: LoaiDichVuKhoanThu[value],
+                  label: LoaiTinhThueKhoanThu[value],
                 }))}
-                onChange={(val) => setLoaiDichVu(val as EMaLoaiDichVuKhoanThu)}
+                onChange={(val) => setLoaiTinhThue(val as EMaLoaiTinhThueKhoanThu)}
               />
             </Form.Item>
           </Col>
-          {loaiDichVu === EMaLoaiDichVuKhoanThu.TINH_THUE ? (
+          {loaiTinhThue === EMaLoaiTinhThueKhoanThu.TINH_THUE ? (
             <Col xs={12}>
               <Form.Item name="mucThue" label="Mức thuế GTGT" rules={[...rules.required]}>
                 <InputNumber
@@ -170,10 +170,10 @@ const FormKhoanThu = (props: any) => {
               <Select
                 mode="multiple"
                 placeholder="Đối tượng áp dụng"
-                options={Object.keys(EMaDoiTuongApDung)?.map((item) => ({
+                options={Object.values(EMaDoiTuongApDung)?.map((item) => ({
                   key: item,
-                  value: EMaDoiTuongApDung[item],
-                  label: EDoiTuongApDung[EMaDoiTuongApDung[item]],
+                  value: item,
+                  label: EDoiTuongApDung[item],
                 }))}
                 showArrow
               />

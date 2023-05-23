@@ -356,23 +356,25 @@ const TableBase = (props: Props) => {
 
   const mainContent = (
     <>
-      {hascreate && (
-        <Button
-          style={{ marginRight: 8 }}
-          size={props?.otherProps?.size}
-          onClick={() => {
-            setRecord({});
-            setEdit(false);
-            setVisibleForm(true);
-          }}
-          icon={<PlusCircleOutlined />}
-          type="primary"
-        >
-          Thêm mới
-        </Button>
-      )}
-      {children}
-      {props.otherButtons}
+      <div style={{ display: 'inline-flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
+        {hascreate && (
+          <Button
+            size={props?.otherProps?.size}
+            onClick={() => {
+              setRecord({});
+              setEdit(false);
+              setVisibleForm(true);
+            }}
+            icon={<PlusCircleOutlined />}
+            type="primary"
+          >
+            Thêm mới
+          </Button>
+        )}
+        {children}
+        {props.otherButtons}
+      </div>
+
       {!props?.hideTotal && (
         <h4 style={{ display: 'inline-block', margin: '0 0px 8px 50px', float: 'right' }}>
           Tổng số:
