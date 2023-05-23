@@ -17,6 +17,7 @@ declare module ChiTietThu {
     soTienConLai: number; // 0;
     soTienHoanTra: number; // 0;
     dotThu?: DotThu.Record;
+    khoanThu?: KhoanThu.Record;
     metadata?: any;
   }
 
@@ -44,6 +45,7 @@ declare module ChiTietThu {
     loai: 'editPaid' | 'pay' | 'refund'; // 'editPaid';
     loaiThanhToan?: 'bank' | 'manual'; // 'bank';
     soTien: number; //0;
+    soTienDaTra: number;
     tacNhanXuLy: {
       ma: string; // 'string';
       ten: string; // 'string';

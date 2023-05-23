@@ -1,6 +1,6 @@
 import { type ChiTietChi } from '@/services/TaiChinh/Chi/ChiTietChi/typings';
 import { type KhoanChi } from '@/services/TaiChinh/Chi/KhoanChi/typings';
-import { type IColumn } from '@/utils/interfaces';
+import { type IColumn } from '@/components/Table/typing';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
@@ -99,7 +99,7 @@ const TableDanhSachKhoanChi = (props: any) => {
       render: (val, rec) => (
         <>
           <Popconfirm title="Xác nhận xóa mục chi tiết này?" onConfirm={() => onDelete(rec)}>
-            <Button icon={<DeleteOutlined />} shape="circle" danger />
+            <Button icon={<DeleteOutlined />} danger />
           </Popconfirm>
         </>
       ),
@@ -112,7 +112,7 @@ const TableDanhSachKhoanChi = (props: any) => {
         <Col span={24}>
           <Button
             size="small"
-            type="primary"
+            type="link"
             icon={<PlusOutlined />}
             onClick={() => setVisibleModal(true)}
           >

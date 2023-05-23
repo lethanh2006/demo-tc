@@ -11,6 +11,7 @@ declare module KhoanThu {
     mucThue?: number;
     donViKhoanThu?: string;
     xuatHoaDon: ELoaiXuatHoaDon;
+    nguonthuId: string;
     nguonThu: NguonThu.Record;
     thuocTinhLoc: EMaDoiTuongApDung[];
   }

@@ -1,11 +1,12 @@
 import TableBase from '@/components/Table';
 import type { MucChi } from '@/services/TaiChinh/Chi/MucChi/typings';
-import type { IColumn } from '@/utils/interfaces';
+import { type IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Divider, Popconfirm, Switch, Tooltip } from 'antd';
 import { useModel } from 'umi';
 import FormItem from './components/Form';
+import SelectKhoanChi from '../KhoanChi/components/SelectKhoanChi';
 
 const MucChiPage = (props: { khoanChi?: string }) => {
   const {
@@ -32,7 +33,8 @@ const MucChiPage = (props: { khoanChi?: string }) => {
   const handleEdit = (record: MucChi.Record) => {
     setRecord(record);
     setVisibleForm(true);
-    setEdit(true);
+    console.log(record);
+    // setEdit(true);
   };
 
   const columns: IColumn<MucChi.Record>[] = [
@@ -41,27 +43,28 @@ const MucChiPage = (props: { khoanChi?: string }) => {
       dataIndex: 'ma',
       align: 'center',
       width: 80,
-      search: 'search',
+      filterType: 'string',
     },
     {
       title: 'Tên mức chi',
       dataIndex: 'ten',
-      align: 'center',
       width: 150,
-      search: 'search',
+      filterType: 'string',
     },
     {
       title: 'Mức chi',
       dataIndex: 'donGia',
-      align: 'center',
       width: 80,
       render: (val, rec) => inputFormat(val) + ' ' + rec.donViTienTe,
     },
+
     {
       title: 'Khoản chi',
-      dataIndex: ['khoanChi', 'ten'],
-      align: 'center',
-      width: 100,
+      dataIndex: 'khoanChiId',
+      width: 150,
+      render: (val, rec) => rec.khoanChi?.ten,
+      filterType: 'customselect',
+      filterCustomSelect: <SelectKhoanChi hasCreate={false} multiple />,
     },
     {
       title: 'Trạng thái',
@@ -71,6 +74,7 @@ const MucChiPage = (props: { khoanChi?: string }) => {
       render: (val, record) => (
         <Switch
           checked={record?.kichHoat}
+          size="small"
           onChange={
             !record?.kichHoat
               ? () => {
@@ -91,16 +95,10 @@ const MucChiPage = (props: { khoanChi?: string }) => {
       render: (val, record) => (
         <>
           <Tooltip title="Chỉnh sửa">
-            <Button
-              onClick={() => handleEdit(record)}
-              type="primary"
-              shape="circle"
-              disabled={record?.kichHoat}
-            >
+            <Button onClick={() => handleEdit(record)} type="link" disabled={record?.kichHoat}>
               <EditOutlined />
             </Button>
           </Tooltip>
-          <Divider type="vertical" />
           <Tooltip title="Xóa">
             <Popconfirm
               disabled={record?.kichHoat}
@@ -108,7 +106,7 @@ const MucChiPage = (props: { khoanChi?: string }) => {
               title="Bạn có chắc chắn muốn xóa mức chi này?"
               placement="topLeft"
             >
-              <Button danger shape="circle" disabled={record?.kichHoat}>
+              <Button danger type="link" disabled={record?.kichHoat}>
                 <DeleteOutlined />
               </Button>
             </Popconfirm>
@@ -122,12 +120,10 @@ const MucChiPage = (props: { khoanChi?: string }) => {
     <TableBase
       columns={columns}
       getData={getData}
-      hascreate
       dependencies={[page, limit, condition, khoanChi]}
       modelName="mucchi"
       title={`Mức chi ${khoanChi && recordKhoanChi ? 'cho khoản chi ' + recordKhoanChi.ten : ''}`}
       Form={FormItem}
-      formType="Modal"
       widthDrawer={800}
       formProps={{ khoanChi }}
     />

@@ -143,7 +143,7 @@ const BaoCaoThu = () => {
             />
           </Form.Item>
 
-          <Button type="primary" icon={<ExportOutlined />} onClick={onExport}>
+          <Button type="link" icon={<ExportOutlined />} onClick={onExport}>
             Xuất thống kê
           </Button>
         </Row>

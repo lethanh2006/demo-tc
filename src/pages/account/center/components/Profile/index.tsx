@@ -1,4 +1,3 @@
-import UploadAvatar from '@/components/Upload/UploadAvatar';
 import { getInfo, putInfo } from '@/services/ant-design-pro/api';
 import rules from '@/utils/rules';
 import { renderFileListUrl } from '@/utils/utils';
@@ -8,6 +7,8 @@ import type { Dispatch } from 'umi';
 import { connect } from 'umi';
 import mm from 'moment-timezone';
 import moment from 'moment';
+import UploadFile from '@/components/Upload/UploadFile';
+import MyDatePicker from '@/components/MyDatePicker';
 
 mm.tz.setDefault('Asia/Ho_Chi_Minh');
 
@@ -93,7 +94,7 @@ class BaseView extends Component<BaseViewProps> {
                       currentUser?.ngay_sinh ? moment(currentUser?.ngay_sinh) : undefined
                     }
                   >
-                    <DatePicker
+                    <MyDatePicker
                       style={{ width: '100%' }}
                       format="DD/MM/YYYY"
                       disabledDate={(cur) => moment(cur).isAfter(moment())}
@@ -159,13 +160,14 @@ class BaseView extends Component<BaseViewProps> {
                 initialValue={renderFileListUrl(currentUser?.avatar_path ?? '')}
                 rules={[...rules.fileRequired]}
               >
-                <UploadAvatar
-                  style={{
-                    width: 102,
-                    maxWidth: 102,
-                    height: 102,
-                    maxHeight: 102,
-                  }}
+                <UploadFile
+                  isAvatar
+                  // style={{
+                  //   width: 102,
+                  //   maxWidth: 102,
+                  //   height: 102,
+                  //   maxHeight: 102,
+                  // }}
                 />
               </Form.Item>
             </Col>

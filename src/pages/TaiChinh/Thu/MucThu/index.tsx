@@ -1,6 +1,6 @@
 import TableBase from '@/components/Table';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
-import type { IColumn } from '@/utils/interfaces';
+import { type IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
 import {
   CopyOutlined,
@@ -10,13 +10,14 @@ import {
   ImportOutlined,
   MenuOutlined,
 } from '@ant-design/icons';
-import { Button, Divider, Dropdown, Menu, Popconfirm, Popover, Switch, Tooltip } from 'antd';
+import { Button, Divider, Dropdown, Menu, Popconfirm, Popover, Space, Switch, Tooltip } from 'antd';
 import { useModel } from 'umi';
 import FormItem from './components/Form';
 import { useEffect, useState } from 'react';
 import ModalImportMucThu from './components/ModalImportMucThu';
 import fileDownload from 'js-file-download';
 import { getTemplateImportMucThu } from '@/services/TaiChinh/Thu/MucThu/mucthu';
+import SelectKhoanThu from '../KhoanThu/components/SelectKhoanThu';
 
 const MucThuPage = (props: { khoanThu?: string }) => {
   const {
@@ -63,27 +64,27 @@ const MucThuPage = (props: { khoanThu?: string }) => {
       dataIndex: 'ma',
       align: 'center',
       width: 80,
-      search: 'search',
+      filterType: 'string',
     },
     {
       title: 'Tên mức thu',
       dataIndex: 'ten',
-      align: 'center',
       width: 150,
-      search: 'search',
+      filterType: 'string',
     },
     {
       title: 'Mức thu',
       dataIndex: 'donGia',
-      align: 'center',
       width: 80,
       render: (val, rec) => inputFormat(val) + ' ' + rec.donViTienTe,
     },
     {
       title: 'Khoản thu',
-      dataIndex: ['khoanThu', 'ten'],
-      align: 'center',
+      dataIndex: 'khoanThuId',
       width: 100,
+      render: (val, rec) => rec.khoanThu.ten,
+      filterType: 'customselect',
+      filterCustomSelect: <SelectKhoanThu hasCreate={false} multiple />,
       hide: !!khoanThu,
     },
     {
@@ -94,6 +95,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
       render: (val, record) => (
         <Switch
           checked={record?.kichHoat}
+          size="small"
           onChange={
             !record?.kichHoat
               ? () => {
@@ -117,20 +119,13 @@ const MucThuPage = (props: { khoanThu?: string }) => {
           content={
             <>
               <Tooltip title="Sao chép">
-                <Button icon={<CopyOutlined />} shape="circle" onClick={() => handleCopy(record)} />
+                <Button icon={<CopyOutlined />} onClick={() => handleCopy(record)} type="link" />
               </Tooltip>
-              <Divider type="vertical" />
               <Tooltip title="Chỉnh sửa">
-                <Button
-                  onClick={() => handleEdit(record)}
-                  type="primary"
-                  shape="circle"
-                  disabled={record?.kichHoat}
-                >
+                <Button onClick={() => handleEdit(record)} type="link" disabled={record?.kichHoat}>
                   <EditOutlined />
                 </Button>
               </Tooltip>
-              <Divider type="vertical" />
               <Tooltip title="Xóa">
                 <Popconfirm
                   disabled={record?.kichHoat}
@@ -138,7 +133,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
                   title="Bạn có chắc chắn muốn xóa mức thu này?"
                   placement="topLeft"
                 >
-                  <Button danger shape="circle" disabled={record?.kichHoat}>
+                  <Button danger type="link" disabled={record?.kichHoat}>
                     <DeleteOutlined />
                   </Button>
                 </Popconfirm>
@@ -146,7 +141,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
             </>
           }
         >
-          <Button type="primary" icon={<MenuOutlined />} />
+          <Button type="link" icon={<MenuOutlined />} />
         </Popover>
       ),
     },
@@ -155,8 +150,6 @@ const MucThuPage = (props: { khoanThu?: string }) => {
   return (
     <TableBase
       columns={columns}
-      getData={getData}
-      hascreate
       dependencies={[page, limit, condition, khoanThu]}
       modelName="mucthu"
       title={`Mức thu ${khoanThu && recordKhoanThu ? 'cho khoản thu ' + recordKhoanThu.ten : ''}`}
@@ -164,28 +157,30 @@ const MucThuPage = (props: { khoanThu?: string }) => {
       widthDrawer={800}
       formProps={{ khoanThu }}
     >
-      <Dropdown
-        overlay={
-          <Menu>
-            <Menu.Item
-              key="1"
-              onClick={() =>
-                getTemplateImportMucThu().then((response) => {
-                  fileDownload(response.data, 'Biểu mẫu import Mức thu.xlsx');
-                })
-              }
-            >
-              Tải biểu mẫu
-            </Menu.Item>
-            <Menu.Item key="2" onClick={() => setVisibleImport(true)}>
-              Nhập dữ liệu
-            </Menu.Item>
-          </Menu>
-        }
-      >
-        <Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
-      </Dropdown>
-      <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button>
+      <Space style={{ marginBottom: 12 }}>
+        <Dropdown
+          overlay={
+            <Menu>
+              <Menu.Item
+                key="1"
+                onClick={() =>
+                  getTemplateImportMucThu().then((response) => {
+                    fileDownload(response.data, 'Biểu mẫu import Mức thu.xlsx');
+                  })
+                }
+              >
+                Tải biểu mẫu
+              </Menu.Item>
+              <Menu.Item key="2" onClick={() => setVisibleImport(true)}>
+                Nhập dữ liệu
+              </Menu.Item>
+            </Menu>
+          }
+        >
+          <Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
+        </Dropdown>
+        <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button>
+      </Space>
 
       <ModalImportMucThu visible={visibleImport} setVisible={setVisibleImport} />
     </TableBase>

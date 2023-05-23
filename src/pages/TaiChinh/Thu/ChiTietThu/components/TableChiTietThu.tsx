@@ -2,7 +2,7 @@ import TableBase from '@/components/Table';
 import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import { ExportOutlined, ImportOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Menu, Modal, Tooltip } from 'antd';
+import { Button, Dropdown, Menu, Modal, Tooltip, Space } from 'antd';
 import fileDownload from 'js-file-download';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -10,6 +10,7 @@ import Form from './Form';
 import ModalImportChiTietThu from './ModalImportChiTietThu';
 import ThongTinThanhToan from './ThongTinThanhToan';
 import columns from './columns';
+// import { create } from 'lodash';
 
 const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
   const { setRecord, getModel, record, page, limit, condition } = useModel('chitietthu');
@@ -22,8 +23,9 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
   //   setVisibleForm(true);
   //   setEdit(true);
   // };
+  // const data:string= phanTach ? 'tach-hoa-don/page' : 'page'
 
-  const getData = () => getModel({ dotThu: dotThuCoDinh }, phanTach ? 'tach-hoa-don/page' : 'page');
+  const getData = () => getModel({ dotThu: dotThuCoDinh });
 
   const handleDetail = (rec: ChiTietThu.Record) => {
     setRecord(rec);
@@ -43,15 +45,14 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
             render: (val, rec) => (
               <>
                 <Tooltip title="Thông tin thanh toán">
-                  <Button onClick={() => handleDetail(rec)} type="primary" shape="circle">
+                  <Button onClick={() => handleDetail(rec)} type="link">
                     <UnorderedListOutlined />
                   </Button>
                 </Tooltip>
                 {/* {rec.danhSachGiaoDich.length === 0 ? (
             <>
-              <Divider type="vertical" />
-              <Tooltip title="Chỉnh sửa">
-                <Button onClick={() => handleEdit(rec)} type="default" shape="circle">
+                   <Tooltip title="Chỉnh sửa">
+                <Button onClick={() => handleEdit(rec)} type="link"  >
                   <EditOutlined />
                 </Button>
               </Tooltip>
@@ -63,7 +64,7 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
               onConfirm={() => deleteModel(rec._id, getData)}
               title="Bạn có chắc chắn muốn khoản thu này?"
             >
-              <Button danger shape="circle">
+               <Button danger type="link"  >
                 <DeleteOutlined />
               </Button>
             </Popconfirm>
@@ -73,7 +74,7 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
           },
         ]}
         getData={getData}
-        hascreate={!dotThuCoDinh && !phanTach}
+        buttons={{ create: !dotThuCoDinh && !phanTach }}
         dependencies={[page, limit, condition, phanTach]}
         modelName="chitietthu"
         Form={Form}
@@ -82,7 +83,7 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
         otherProps={{ size: !!dotThuCoDinh ? 'small' : undefined }}
       >
         {!dotThuCoDinh && !phanTach ? (
-          <>
+          <Space style={{ marginBottom: 12 }}>
             <Dropdown
               overlay={
                 <Menu>
@@ -105,7 +106,7 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
               <Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
             </Dropdown>
             <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button>
-          </>
+          </Space>
         ) : null}
       </TableBase>
 

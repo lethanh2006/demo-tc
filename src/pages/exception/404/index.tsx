@@ -11,7 +11,7 @@ const NotFoundContent = () => (
     subTitle="Xin lỗi, trang bạn yêu cầu không tồn tại."
     extra={
       <Link to="/">
-        <Button type="primary">Về trang chủ</Button>
+        <Button type="link">Về trang chủ</Button>
       </Link>
     }
   />

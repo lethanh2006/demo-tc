@@ -132,7 +132,7 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
           </Descriptions.Item>
         </Descriptions>
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: 18 }}>
-          <Button htmlType="submit" icon={<EditOutlined />} type="primary">
+          <Button htmlType="submit" icon={<EditOutlined />} type="link">
             Cập nhật thông tin thanh toán
           </Button>
         </div>

@@ -43,7 +43,7 @@ const TableStaticData = (props: TableStaticProps) => {
           onPressEnter={() => handleSearch(selectedKeys, confirm, dataIndex)}
         />
         <Button
-          type="primary"
+          type="link"
           onClick={() => handleSearch(selectedKeys, confirm, dataIndex)}
           icon={<SearchOutlined />}
           style={{ width: 90 }}
@@ -127,7 +127,7 @@ const TableStaticData = (props: TableStaticProps) => {
                 if (setShowEdit) setShowEdit(true);
               }}
               icon={<PlusOutlined />}
-              type="primary"
+              type="link"
               style={{ marginBottom: 8 }}
               size={props?.size ?? 'middle'}
             >

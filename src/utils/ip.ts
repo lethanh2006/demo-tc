@@ -3,7 +3,7 @@ import { EModuleKey } from '@/services/ant-design-pro/constant';
 // const ip3 = 'https://dhs.ptit.edu.vn/odoo-user-service'; // ip prod
 // const ip = 'https://dhs.ptit.edu.vn'; // ip prod
 
-const ip3 = 'https://ais.aisenote.com/tai-chinh'; // ip dev
+const ip3 = 'https://ais.aisenote.com/tai-chinh-api'; // ip dev
 const ipSinhVien = 'https://ais.aisenote.com/slink'; // ip dev
 const ipCore = 'https://ais.aisenote.com/core';
 const ipNhanSu = 'https://ais.aisenote.com/tcns'; // ip dev

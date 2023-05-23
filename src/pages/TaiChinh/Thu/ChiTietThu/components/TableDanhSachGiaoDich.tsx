@@ -1,11 +1,11 @@
-import TableBaseStatic from '@/components/Table/Table';
-import { ELoaiThanhToan } from '@/services/TaiChinh/constant';
+import MyDatePicker from '@/components/MyDatePicker';
+import TableStaticData from '@/components/Table/TableStaticData';
+import { type IColumn } from '@/components/Table/typing';
 import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
-import { type IColumn } from '@/utils/interfaces';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { EditOutlined } from '@ant-design/icons';
-import { Button, Col, DatePicker, Form, InputNumber, Modal, Row } from 'antd';
+import { Button, Col, Form, InputNumber, Modal, Row } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 
@@ -42,7 +42,7 @@ const TableDanhSachGiaoDich = (props: any) => {
       dataIndex: 'loaiThanhToan',
       width: 120,
       align: 'center',
-      render: (val) => ELoaiThanhToan?.[val] ?? '',
+      // render: (val) => ELoaiThanhToan?.[val] ?? '',
     },
     {
       title: 'Thao tác',
@@ -51,7 +51,6 @@ const TableDanhSachGiaoDich = (props: any) => {
       render: (val, rec) => (
         <Button
           icon={<EditOutlined />}
-          shape="circle"
           onClick={() => {
             form.setFieldsValue({ ...rec, thoiGianThucHien: moment(rec.thoiGianThucHien) });
             setVisibleModal(true);
@@ -64,7 +63,7 @@ const TableDanhSachGiaoDich = (props: any) => {
   return (
     <Row gutter={[12, 12]}>
       <Col span={24}>
-        <TableBaseStatic columns={columns} data={value} addStt size="small" />
+        <TableStaticData columns={columns} data={value} addStt size="small" />
       </Col>
 
       <Modal
@@ -92,10 +91,10 @@ const TableDanhSachGiaoDich = (props: any) => {
             label="Thời gian thực hiện"
             rules={[...rules.required]}
           >
-            <DatePicker
+            <MyDatePicker
               placeholder="Thời gian thực hiện"
               style={{ width: '100%' }}
-              showTime
+              // showTime
               format={'HH:mm DD/MM/YYYY'}
             />
           </Form.Item>

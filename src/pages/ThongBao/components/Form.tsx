@@ -18,7 +18,7 @@ import { useModel, useAccess } from 'umi';
 import _ from 'lodash';
 import ImportExcel from '@/components/ImportExcel';
 import { TitleFormImport } from '@/utils/constants';
-import Upload from '@/components/Upload/UploadMultiFile';
+import UploadFile from '@/components/Upload/UploadFile';
 
 const FormThongBaoAdmin = () => {
   const access = useAccess();
@@ -75,7 +75,7 @@ const FormThongBaoAdmin = () => {
         setVisible(true);
         setImportExcelType(type);
       }}
-      type="primary"
+      type="link"
       style={{ position: 'absolute', top: 0, right: 0 }}
     >
       Import Excel
@@ -473,7 +473,7 @@ const FormThongBaoAdmin = () => {
           name="urlFile"
           label="File đính kèm"
         >
-          <Upload
+          <UploadFile
             otherProps={{
               maxCount: 5,
               multiple: true,

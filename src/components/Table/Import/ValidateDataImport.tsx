@@ -150,7 +150,7 @@ const ValidateDataImport = (props: { onChange: () => void; onBack: any; modelNam
           >
             <Button
               htmlType="submit"
-              type="primary"
+              type="link"
               loading={formSubmiting}
               icon={<SaveOutlined />}
               disabled={isError || !!errorCount}

@@ -1,5 +1,5 @@
 import Footer from '@/components/Footer';
-import LoginWithKeycloak from '@/components/KeycloakLogin';
+// import LoginWithKeycloak from '@/components/KeycloakLogin';
 import {
   adminlogin,
   getInfo,
@@ -176,11 +176,12 @@ const Login: React.FC = () => {
           </Tabs>
 
           {type === 'account' ? (
-            <LoginWithKeycloak
-              title="Đăng nhập với SSO"
-              oneSignalId={oneSignalId}
-              onLoginSuccess={handleLoginWithKeycloak}
-            />
+            // <LoginWithKeycloak
+            //   title="Đăng nhập với SSO"
+            //   oneSignalId={oneSignalId}
+            //   onLoginSuccess={handleLoginWithKeycloak}
+            // />
+            <></>
           ) : type === 'accountAdmin' ? (
             <Form
               form={form}
@@ -210,7 +211,7 @@ const Login: React.FC = () => {
                 />
               </Form.Item>
 
-              <Button type="primary" block size="large" loading={submitting} htmlType="submit">
+              <Button type="link" block size="large" loading={submitting} htmlType="submit">
                 {intl.formatMessage({
                   id: 'pages.login.submit',
                   defaultMessage: 'submit',

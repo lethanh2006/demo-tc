@@ -9,6 +9,7 @@ declare module MucChi {
     ten: string; //'string';
     ma: string; //'string';
     // nguonChi: NguonChi.Record;
+    khoanChiId: string;
     khoanChi: KhoanChi.Record; // {};
     kichHoat: boolean; // true;
     loc: {

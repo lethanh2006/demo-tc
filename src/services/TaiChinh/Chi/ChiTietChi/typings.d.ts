@@ -7,7 +7,12 @@ declare module ChiTietChi {
   export interface Record {
     _id: string;
     ma: string;
+    nguonChiId: string;
+    nguonChi: NguonChi.Record;
+    khoanChiId: string;
+    khoanChi: KhoanChi.Record; // 'string';
     danhSachSanPham: IThongTinSanPham[];
+    khachhangId: string;
     khachHang: ChiTietThu.IThongTinKhachHang;
     moTa: string; // 'string';
     trangThai: EMaTrangThaiThanhToan; // 'open';
@@ -20,7 +25,9 @@ declare module ChiTietChi {
 
   export interface IThongTinSanPham {
     stt?: number;
+    nguonChiId: string;
     nguonChi: NguonChi.Record; // 'string';
+    khoanChiId: string;
     khoanChi: KhoanChi.Record; // 'string';
     mucChi?: MucChi.Record; // 'string';
     soLuong: number; // 0;

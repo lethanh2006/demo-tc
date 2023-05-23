@@ -196,14 +196,14 @@ const BlockAdmin = () => {
                 dataIndex: 'tenDonVi',
                 align: 'center',
                 width: 200,
-                search: 'search',
+                filterType:'string'
               },
               {
                 title: 'Mã đơn vị',
                 dataIndex: '_id',
                 align: 'center',
                 width: 200,
-                search: 'search',
+                filterType:'string'
                 render: (val: string) => <Tag color="green">{val}</Tag>,
               },
               {

@@ -39,7 +39,7 @@ const TableLocalData = (props: {
           size="small"
           icon={<PlusOutlined />}
           style={{ marginBottom: 8 }}
-          type="primary"
+          type="link"
           onClick={() => {
             setVisibleForm(true);
             setIndex(undefined);

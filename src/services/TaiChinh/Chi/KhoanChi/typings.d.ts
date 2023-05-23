@@ -12,6 +12,7 @@ declare module KhoanChi {
     ten: string;
     dinhKy?: EDinhKy;
     chiTheoDot: boolean;
+    nguonChiId: string;
     nguonChi: NguonThu.Record;
     phamVi?: EPhamViKhoanChi;
     thuocTinhLoc: (EMaDoiTuongApDung | EMaDoiTuongApDungCanBo)[];

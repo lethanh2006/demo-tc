@@ -48,7 +48,7 @@ const ChangePassword = () => {
           <Input placeholder="Nhập lại mật khẩu mới" />
         </Form.Item>
         <Form.Item>
-          <Button type="primary" htmlType="submit">
+          <Button type="link" htmlType="submit">
             Lưu
           </Button>
         </Form.Item>
