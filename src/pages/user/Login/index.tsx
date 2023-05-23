@@ -1,31 +1,15 @@
 import Footer from '@/components/Footer';
-import LoginWithKeycloak from '@/components/KeycloakLogin';
-import {
-  adminlogin,
-  getInfo,
-  getInfoAdmin,
-  login,
-  loginWithKeyCloak,
-} from '@/services/ant-design-pro/api';
-import data from '@/utils/data';
+import LoginWithKeycloak from '@/pages/user/Login/KeycloakLogin';
+import { adminlogin, getInfo } from '@/services/ant-design-pro/api';
 import rules from '@/utils/rules';
-import { getPhanNhom } from '@/utils/utils';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Form, Input, Tabs, message } from 'antd';
-import React, { useEffect, useRef, useState } from 'react';
-import OneSignal from 'react-onesignal';
+import React, { useRef, useState } from 'react';
+// import OneSignal from 'react-onesignal';
+import { keycloakAuthority } from '@/utils/ip';
 import Recaptcha from 'react-recaptcha';
 import { history, useIntl, useModel } from 'umi';
 import styles from './index.less';
-
-const goto = () => {
-  if (!history) return;
-  setTimeout(() => {
-    const { query } = history.location;
-    const { redirect } = query as { redirect: string };
-    history.push(redirect || '/');
-  }, 2000);
-};
 
 const Login: React.FC = () => {
   const [count, setCount] = useState<number>(Number(localStorage?.getItem('failed')) || 0);
@@ -35,96 +19,57 @@ const Login: React.FC = () => {
   const [isVerified, setIsverified] = useState<boolean>(true);
   const [visibleCaptcha, setVisibleCaptcha] = useState<boolean>(false);
   const [visibleCaptcha2, setVisibleCaptcha2] = useState<boolean>(false);
-  const [oneSignalId, setOneSignalId] = useState<string | null | undefined>();
+  // const [oneSignalId, setOneSignalId] = useState<string | null | undefined>();
   const recaptchaRef = useRef(null);
   const intl = useIntl();
   const [form] = Form.useForm();
 
-  const getUserIdOnesignal = async () => {
-    const id = await OneSignal.getUserId();
-    setOneSignalId(id);
-  };
+  // const getUserIdOnesignal = async () => {
+  //   const id = await OneSignal.getUserId();
+  //   setOneSignalId(id);
+  // };
 
-  useEffect(() => {
-    getUserIdOnesignal();
-  }, []);
+  /**
+   * Xử lý token, get info sau khi đăng nhập
+   */
+  const handleRole = async (role: { access_token: string; refresh_token: string }) => {
+    // Tobe removed
+    localStorage.setItem('token', role?.access_token);
+    localStorage.setItem('refreshToken', role?.refresh_token);
 
-  const handleRole = async (role: {
-    accessToken: string;
-    refreshToken: string;
-    user?: Login.Profile;
-  }) => {
+    // const decoded = jwt_decode(role?.access_token) as any;
+    const info = await getInfo();
+    setInitialState({
+      ...initialState,
+      currentUser: info?.data?.data,
+      // authorizedPermissions: decoded?.authorization?.permissions,
+    });
+
     const defaultloginSuccessMessage = intl.formatMessage({
       id: 'pages.login.success',
       defaultMessage: 'success',
     });
-    localStorage.setItem('token', role?.accessToken);
-    localStorage.setItem('refreshToken', role?.refreshToken);
-    localStorage.setItem('vaiTro', role?.user?.vai_tro ?? 'guest');
-    const info = await getInfo();
-    let phanNhom;
-    if (role?.user?.systemRole !== 'Guest') phanNhom = await getPhanNhom();
-    setInitialState({
-      ...initialState,
-      currentUser: info?.data?.data ?? {},
-      phanNhom,
-    });
     message.success(defaultloginSuccessMessage);
-    history.push(data?.path?.[role?.user?.vai_tro ?? 'guest'] ?? '/');
+    history.push('/dashboard');
   };
 
-  // Callback after login with KeyCloak
-  const handleLoginWithKeycloak = async (accessToken: string, oneId: string) => {
-    const msg = await loginWithKeyCloak({
-      accessToken,
-      oneSignalId: oneId || '',
-    });
-    if (msg.status === 201) {
-      handleRole(msg?.data?.data);
-    }
-  };
+  // useEffect(() => {
+  //   getUserIdOnesignal();
+  // }, []);
 
   const handleSubmit = async (values: { login: string; password: string }) => {
     try {
-      if (type === 'account') {
-        setSubmitting(true);
-        const msg = await login({
-          ...values,
-          deviceId: 'deviceId',
-          oneSignalId: oneSignalId || '',
-        });
-        if (msg.status === 201) {
-          handleRole(msg?.data?.data);
-        }
-      } else {
-        if (!isVerified) {
-          message.error('Vui lòng xác thực Captcha');
-          return;
-        }
-        setSubmitting(true);
-        const msg = await adminlogin({ ...values, username: values?.login ?? '' });
-        if (msg.status === 200 && msg?.data?.data?.accessToken) {
-          const defaultloginSuccessMessage = intl.formatMessage({
-            id: 'pages.login.success',
-            defaultMessage: 'success',
-          });
-          localStorage.setItem('token', msg?.data?.data?.accessToken);
-          localStorage.setItem('refreshToken', msg?.data?.data?.refreshToken);
-          localStorage.setItem('vaiTro', 'Admin');
-          // localStorage.setItem('vaiTro', msg?.data?.data.user.systemRole);
-          const info = await getInfoAdmin();
-          setInitialState({
-            ...initialState,
-            currentUser: info?.data?.data,
-          });
-          message.success(defaultloginSuccessMessage);
-          history.push(data?.path?.[msg?.data?.data?.user?.systemRole] ?? '/');
-          localStorage.removeItem('failed');
-          return;
-        }
+      if (!isVerified) {
+        message.error('Vui lòng xác thực Captcha');
+        return;
+      }
+      setSubmitting(true);
+      const msg = await adminlogin({ ...values, username: values?.login ?? '' });
+      if (msg.status === 200 && msg?.data?.data?.accessToken) {
+        handleRole(msg?.data?.data);
+        localStorage.removeItem('failed');
       }
     } catch (error) {
-      console.log('🚀 ~ file: index.tsx:118 ~ handleSubmit ~ error:', error);
       if (count >= 4) {
         setIsverified(false);
         setVisibleCaptcha(!visibleCaptcha);
@@ -166,21 +111,17 @@ const Login: React.FC = () => {
                 defaultMessage: 'tab',
               })}
             />
-            <Tabs.TabPane
+            {/* <Tabs.TabPane
               key="accountAdmin"
               tab={intl.formatMessage({
                 id: 'pages.login.accountLoginAdmin.tab',
                 defaultMessage: 'tab',
               })}
-            />
+            /> */}
           </Tabs>
 
           {type === 'account' ? (
-            <LoginWithKeycloak
-              title="Đăng nhập với SSO"
-              oneSignalId={oneSignalId}
-              onLoginSuccess={handleLoginWithKeycloak}
-            />
+            <LoginWithKeycloak />
           ) : type === 'accountAdmin' ? (
             <Form
               form={form}
@@ -210,7 +151,7 @@ const Login: React.FC = () => {
                 />
               </Form.Item>
 
-              <Button type="primary" block size="large" loading={submitting} htmlType="submit">
+              <Button type="primary" block size="large" loading={submitting}>
                 {intl.formatMessage({
                   id: 'pages.login.submit',
                   defaultMessage: 'submit',
@@ -223,14 +164,13 @@ const Login: React.FC = () => {
           <div style={{ textAlign: 'center' }}>
             <Button
               onClick={() => {
-                window.open(
-                  'https://slinkid.ptit.edu.vn/auth/realms/master/login-actions/reset-credentials',
-                );
+                window.open(keycloakAuthority + '/login-actions/reset-credentials');
               }}
               type="link"
             >
               Quên mật khẩu?
             </Button>
+
             {type === 'accountAdmin' && visibleCaptcha && count >= 5 && (
               <Recaptcha
                 ref={recaptchaRef}
@@ -242,6 +182,7 @@ const Login: React.FC = () => {
                 verifyCallback={verifyCallback}
               />
             )}
+
             {type === 'accountAdmin' && !visibleCaptcha && visibleCaptcha2 && count >= 5 && (
               <Recaptcha
                 ref={recaptchaRef}
@@ -265,5 +206,3 @@ const Login: React.FC = () => {
 };
 
 export default Login;
-
-export { goto };
