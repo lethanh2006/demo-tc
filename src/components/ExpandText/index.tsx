@@ -1,7 +1,8 @@
 import { Typography } from 'antd';
-import React, { useState } from 'react';
-import {TooltipProps} from "antd/lib/tooltip";
- interface EllipsisProps {
+import React, { useEffect, useState } from 'react';
+import { type TooltipProps } from 'antd/lib/tooltip';
+
+interface EllipsisProps {
   rows?: number;
   expandable?: boolean;
   suffix?: string;
@@ -12,11 +13,17 @@ import {TooltipProps} from "antd/lib/tooltip";
 interface IProps {
   children: any;
   style?: React.CSSProperties;
-  ellipsis: EllipsisProps;
+  ellipsis?: EllipsisProps;
 }
+
 const ExpandText = (props: IProps) => {
   const [expand, setExpand] = useState<boolean>(false);
   const [counter, setCounter] = useState<number>(0);
+
+  useEffect(() => {
+    setExpand(false);
+  }, [props.children]);
+
   const typoExpand = () => {
     setExpand(true);
     setCounter(!expand ? counter + 0 : counter + 1);
@@ -25,12 +32,16 @@ const ExpandText = (props: IProps) => {
     setExpand(false);
     setCounter(!expand ? counter + 0 : counter + 1);
   };
+
   return (
     <div key={counter}>
       <Typography.Paragraph
-        style={{...props.style}}
+        style={{ ...props.style }}
         ellipsis={{
-         ...props.ellipsis,
+          rows: 3,
+          symbol: 'Xem tiếp',
+          expandable: true,
+          ...props.ellipsis,
           onExpand: typoExpand,
         }}
       >

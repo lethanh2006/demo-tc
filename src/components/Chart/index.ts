@@ -3,7 +3,6 @@ export * from './LineChart';
 export * from './DonutChart';
 
 export type DataChartType = {
-  id?: string;
   title?: string;
   xAxis: string[];
   yAxis: number[];
@@ -11,4 +10,6 @@ export type DataChartType = {
   height?: number;
   type?: 'bar' | 'area';
   colors?: string[];
+  formatY?: (val: number) => string;
+  showTotal?: boolean;
 };

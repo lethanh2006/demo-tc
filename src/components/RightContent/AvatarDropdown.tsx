@@ -1,47 +1,42 @@
 import logo from '@/assets/logo.png';
-import { LogoutOutlined, SettingOutlined, UserOutlined } from '@ant-design/icons';
+import { LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import { Avatar, Menu, Spin } from 'antd';
 import type { MenuInfo } from 'rc-menu/lib/interface';
 import React, { useCallback } from 'react';
+import { useAuth } from 'react-oidc-context';
 import { history, useModel } from 'umi';
-import HeaderDropdown from '../HeaderDropdown';
+import HeaderDropdown from './HeaderDropdown';
 import styles from './index.less';
-import { useAccess } from 'umi';
-import { adminLogout, userLogout } from '@/services/ant-design-pro/api';
-import { keycloakLogoutEndpoint } from '@/utils/ip';
 
 export type GlobalHeaderRightProps = {
   menu?: boolean;
 };
 
-const loginOut = async () => {
-  const { query = {} } = history.location;
-  const { redirect } = query;
-  if (window.location.pathname !== '/user/login' && !redirect) {
-    // history.replace({
-    //   pathname: '/user/login',
-    // });
-    window.location.href = keycloakLogoutEndpoint;
-  }
-};
 const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu }) => {
-  const access = useAccess();
   const { initialState, setInitialState } = useModel('@@initialState');
+  const auth = useAuth();
+
+  const loginOut = async () => {
+    const { query = {} } = history.location;
+    const { redirect } = query;
+    if (window.location.pathname !== '/user/login' && !redirect) {
+      // auth.removeUser();
+      auth.signoutRedirect({
+        post_logout_redirect_uri: window.location.origin,
+        id_token_hint: auth.user?.id_token,
+      });
+      window.location.href = '/';
+    }
+  };
 
   const onMenuClick = useCallback(
     async (event: MenuInfo) => {
       const { key } = event;
       if (key === 'logout' && initialState) {
         loginOut();
-        if (access.admin) await adminLogout();
-        else await userLogout();
-        localStorage.removeItem('vaiTro');
-        localStorage.removeItem('token');
-        localStorage.removeItem('accessTokens');
+        localStorage.clear();
         setInitialState({ ...initialState, currentUser: undefined });
-        return;
-      }
-      history.push(`/account/${key}`);
+      } else history.push(`/account/${key}`);
     },
     [initialState, setInitialState],
   );
@@ -67,10 +62,6 @@ const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu }) => {
     return loading;
   }
 
-  const accessTokens = localStorage?.getItem('accessTokens')
-    ? JSON.parse(localStorage?.getItem('accessTokens') ?? '')
-    : [];
-
   const menuHeaderDropdown = (
     <Menu className={styles.menu} selectedKeys={[]} onClick={onMenuClick}>
       {menu && localStorage.getItem('vaiTro') !== 'Admin' && (
@@ -79,23 +70,14 @@ const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu }) => {
           Trang cá nhân
         </Menu.Item>
       )}
-
-      {menu && localStorage.getItem('vaiTro') !== 'Admin' && <Menu.Divider />}
-      {accessTokens?.length > 1 && (
-        <>
-          <Menu.Item key="settings">
-            <SettingOutlined />
-            Đổi vai trò
-          </Menu.Item>
-          <Menu.Divider />
-        </>
-      )}
+      <Menu.Divider />
       <Menu.Item key="logout">
         <LogoutOutlined />
         Đăng xuất
       </Menu.Item>
     </Menu>
   );
+
   return (
     <>
       <HeaderDropdown overlay={menuHeaderDropdown}>
@@ -104,15 +86,13 @@ const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu }) => {
             className={styles.avatar}
             src={
               <img
-                style={currentUser?.avatar_path ? {} : { objectFit: 'cover' }}
-                src={currentUser.avatar_path || logo}
+                // style={currentUser?.avatar_path ? {} : { objectFit: 'cover' }}
+                src={logo}
               />
             }
             alt="avatar"
           />
-          <span className={`${styles.name} anticon`}>
-            {currentUser?.fullname || currentUser?.profile?.lastname || ''}
-          </span>
+          <span className={`${styles.name}`}>{currentUser?.fullname || ''}</span>
         </span>
       </HeaderDropdown>
     </>

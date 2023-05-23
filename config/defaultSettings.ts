@@ -3,20 +3,24 @@ import { Settings as LayoutSettings } from '@ant-design/pro-layout';
 const Settings: LayoutSettings & {
   pwa?: boolean;
   logo?: string;
+  borderRadiusBase: string;
+  siderWidth: number;
 } = {
-  navTheme: 'light',
+  navTheme: 'dark',
   primaryColor: '#007EB9',
+  borderRadiusBase: '2px',
   layout: 'mix',
   contentWidth: 'Fluid',
   fixedHeader: false,
   fixSiderbar: true,
   colorWeak: false,
-  title: '',
+  title: 'Tài chính',
   pwa: false,
-  logo: '/logo-full-white.svg',
+  logo: '/logo.png',
   iconfontUrl: '',
   headerTheme: 'dark',
   headerHeight: 60,
+  siderWidth: 220,
 };
 
 export default Settings;

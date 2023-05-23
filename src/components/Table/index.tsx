@@ -1,61 +1,37 @@
-/* eslint-disable @typescript-eslint/ban-types */
-import data from '@/utils/data';
-import type { IColumn } from '@/utils/interfaces';
-import { toRegex } from '@/utils/utils';
-import { CloseOutlined, PlusCircleOutlined, SearchOutlined } from '@ant-design/icons';
-import type { TableProps } from 'antd';
+import {
+  CloseOutlined,
+  ExportOutlined,
+  FilterOutlined,
+  FilterTwoTone,
+  ImportOutlined,
+  PlusCircleOutlined,
+  ReloadOutlined,
+  SearchOutlined,
+} from '@ant-design/icons';
 import { Button, Card, ConfigProvider, Drawer, Empty, Input, Modal, Table } from 'antd';
 import type { PaginationProps } from 'antd/es/pagination';
+import Tooltip from 'antd/es/tooltip';
 import type { FilterValue } from 'antd/lib/table/interface';
 import _ from 'lodash';
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
+import ModalImport from './Import';
+import ModalCustomFilter from './ModalCustomFilter';
+import { EOperatorType } from './constant';
+import './style.less';
+import type { TDataOption, TFilter, TableBaseProps } from './typing';
 
-type Props = {
-  modelName: any;
-  Form?: React.FC;
-  formType?: 'Modal' | 'Drawer';
-  columns: IColumn<any>[];
-  title?: React.ReactNode;
-  widthDrawer?: string | number;
-  getData: Function;
-  dependencies?: any[];
-  loading?: boolean;
-  params?: any;
-  children?: React.ReactNode;
-  border?: boolean;
-  hascreate?: boolean;
-  dataState?: string;
-  otherProps?: TableProps<any>;
-  maskCloseableForm?: boolean;
-  noCleanUp?: boolean;
-  rowSelection?: boolean;
-  detailRow?: any;
-  total?: number;
-  newName?: string;
-  hideTotal?: boolean;
-  otherButtons?: any;
-  pageable?: boolean;
-  hideCard?: boolean;
-  emptyText?: string;
-  scroll?: { x?: number; y?: number };
-  formProps?: any;
-  destroyModal?: boolean;
-  addStt?: boolean;
-};
-
-const TableBase = (props: Props) => {
+const TableBase = (props: TableBaseProps) => {
   const {
     modelName,
     Form,
     title,
-    getData,
     dependencies = [],
     formType,
     children,
     params,
     border,
-    hascreate,
+    buttons: buttonOptions,
     widthDrawer,
     dataState,
     otherProps,
@@ -69,194 +45,62 @@ const TableBase = (props: Props) => {
     addStt,
   } = props;
   let { columns } = props;
-  const {
-    visibleForm,
-    setVisibleForm,
-    total: totalTmp,
-    loading: loadingTmp,
-    page: pageTmp,
-    limit: limitTmp,
-    setPage: setPageTmp,
-    setLimit: setLimitTmp,
-    setEdit,
-    setRecord,
-    filterInfo: filterInfoTmp,
-    condition: conditionTmp,
-    sort: sortTmp,
-    setSort: setSortTmp,
-    setFilterInfo: setFilterInfoTmp,
-    setCondition: setConditionTmp,
-    query,
-    setQuery,
-  } = useModel(modelName);
+  const { visibleForm, setVisibleForm, setEdit, setRecord } = useModel(modelName);
   const model = useModel(modelName);
 
-  const page = newName ? model?.[`page${newName}`] : pageTmp;
-  const limit = newName ? model?.[`limit${newName}`] : limitTmp;
-  const total = newName ? model?.[`total${newName}`] : totalTmp;
-  const setPage = newName ? model?.[`setPage${newName}`] : setPageTmp;
-  const setLimit = newName ? model?.[`setLimit${newName}`] : setLimitTmp;
-  const condition = newName ? model?.[`condition${newName}`] : conditionTmp;
-  const filterInfo = newName ? model?.[`filterInfo${newName}`] : filterInfoTmp;
-  const setCondition = newName ? model?.[`setCondition${newName}`] : setConditionTmp;
-  const setFilterInfo = newName ? model?.[`setFilterInfo${newName}`] : setFilterInfoTmp;
-  const sort = newName ? model?.[`sort${newName}`] : sortTmp;
-  const setSort = newName ? model?.[`setSort${newName}`] : setSortTmp;
-  const loading = newName ? model?.[`loading${newName}`] : loadingTmp;
+  const page = model?.[`page${newName ?? ''}`];
+  const limit = model?.[`limit${newName ?? ''}`];
+  const total = model?.[`total${newName ?? ''}`];
+  const setPage = model?.[`setPage${newName ?? ''}`];
+  const setLimit = model?.[`setLimit${newName ?? ''}`];
+  const condition = model?.[`condition${newName ?? ''}`];
+  const filters: TFilter<any>[] = model?.[`filters${newName ?? ''}`];
+  // const setCondition = model?.[`setCondition${newName ?? ''}`];
+  const setFilters = model?.[`setFilters${newName ?? ''}`];
+  const sort = model?.[`sort${newName ?? ''}`];
+  const setSort = model?.[`setSort${newName ?? ''}`];
+  const loading = model?.[`loading${newName ?? ''}`];
+  const getData = props.getData ?? model?.[`getModel${newName ?? ''}`];
 
-  const totalRef = useRef<any>();
+  const [visibleFilter, setVisibleFilter] = useState(false);
+  const hasFilter = columns?.filter((item) => item.filterType)?.length;
+  const [visibleImport, setVisibleImport] = useState(false);
 
   useEffect(() => {
     getData(params);
-  }, [...dependencies]);
+  }, [...dependencies, filters, condition, sort]);
 
   useEffect(() => {
     return () => {
       if (noCleanUp !== true) {
-        setCondition({});
-        setFilterInfo({});
+        // setCondition(undefined);
+        setFilters(undefined);
+        // setSort(undefined);
       }
     };
   }, []);
 
-  let searchInput: any = null;
+  /**
+   * Get current filter rule in column
+   * @date 2023-04-13
+   */
+  const getFilterColumn = (fieldName: any, operator?: EOperatorType, active?: boolean) =>
+    filters?.find(
+      (item) =>
+        item.field === fieldName &&
+        (operator === undefined || item.operator === operator) &&
+        (active === undefined || item.active === active),
+    );
 
+  //#region Get Sort Column Props
   const getCondValue = (dataIndex: any) => {
     const type = typeof dataIndex;
-    return _.get(filterInfo, type === 'string' ? dataIndex : dataIndex?.join('.'), []);
+    return _.get(sort, type === 'string' ? dataIndex : dataIndex?.join('.'), []);
   };
-
-  // kiểm tra xem dataIndex có vừa được search hay ko
-  const haveCond = (dataIndex: string) => getCondValue(dataIndex)?.length > 0;
-
-  const getSearch = (dataIndex: any) => ({
-    filterDropdown: ({
-      setSelectedKeys,
-      selectedKeys,
-      confirm,
-      clearFilters,
-    }: {
-      setSelectedKeys: Function;
-      selectedKeys: string[];
-      confirm: Function;
-      clearFilters: Function;
-    }) => (
-      <div style={{ padding: 8 }}>
-        <Input
-          ref={(node) => {
-            searchInput = node;
-          }}
-          placeholder="Tìm kiếm"
-          value={selectedKeys[0]} //  || selectedKeys[0]
-          onChange={(e) => setSelectedKeys(e.target.value ? [e.target.value] : [])}
-          onPressEnter={() => confirm()}
-          style={{
-            width: 188,
-            marginBottom: 8,
-            display: 'block',
-            outlineColor: '#007EB9',
-          }}
-        />
-        <Button
-          type="primary"
-          onClick={() => {
-            confirm();
-          }}
-          icon={<SearchOutlined />}
-          size="small"
-          style={{ width: 90, marginRight: 8 }}
-        >
-          Tìm
-        </Button>
-        <Button
-          onClick={() => {
-            clearFilters();
-            const type = typeof dataIndex;
-            const filter = { ...filterInfo };
-            const cond = { ...condition };
-            filter[type === 'string' ? dataIndex : dataIndex?.join('.')] = [];
-            cond[type === 'string' ? dataIndex : dataIndex?.join('.')] = undefined;
-            setFilterInfo(filter);
-            setCondition(cond);
-          }}
-          size="small"
-          style={{ width: 90 }}
-        >
-          Xóa
-        </Button>
-      </div>
-    ),
-    onFilterDropdownVisibleChange: (visible: any) => {
-      if (visible) {
-        setTimeout(() => searchInput && searchInput.select());
-      }
-    },
-    filteredValue: getCondValue(dataIndex),
-    onFilter: () => true,
-    filterIcon: (filtered: any) => (
-      <SearchOutlined
-        style={{
-          color: filtered || haveCond(dataIndex) ? '#007EB9' : undefined,
-        }}
-        title="Tìm kiếm"
-      />
-    ),
-  });
-
-  const getFilter = (dataIndex: any, columnKey?: string) => {
-    const newDataIndex = dataIndex?.join('.');
-    const arrValueByDataIndex: any[] = data?.[`${columnKey || newDataIndex}`] ?? [];
-    return {
-      // cần đảm bảo trong file data.js đã có dữ liệu
-      filters: arrValueByDataIndex.map((item, index) => {
-        const type = typeof item;
-        return {
-          text: type === 'string' ? item : item?.text ?? '',
-          value: type === 'string' ? index : item?.value,
-        };
-      }),
-      onFilter: () => true,
-      // đồng bộ với cond đang search
-      filteredValue: getCondValue(newDataIndex),
-      filterMultiple: false,
-      // render: (item: string | number) => {
-      //   return data?.[`${columnKey || newDataIndex}`]?.[`${+item}`] ?? 'Chưa xác định';
-      // },
-    };
-  };
-
-  const getFilterS = (dataIndex: any, columnKey: any, dataFilter?: any[]) => ({
-    // cần đảm bảo trong file data.js đã có dữ liệu
-    // trangThaiDon  = [ 'Đang xử lý', 'Đã xử lý']
-    // dataIndex : 'trangThaiHienThi'
-    // columnKey :'trangThaiDon'
-    filters: (dataFilter ?? data?.[columnKey || dataIndex] ?? []).map((item: any) => {
-      const type = typeof item;
-      return {
-        text: type === 'string' ? item : item?.text ?? '', // cai hien thi ở ô lọc
-        value: type === 'string' ? item : item?.value,
-      };
-    }),
-
-    onFilter: () => true,
-    // đồng bộ với cond đang search
-    filteredValue: getCondValue(dataIndex),
-    filterMultiple: false,
-    // render: (item: string | number) => item ?? 'Chưa xác định',
-  });
 
   const getSortValue = (dataIndex: any) => {
-    if (getCondValue('sort') !== dataIndex) {
-      return false;
-    }
-    const value = getCondValue('order');
-    if (value === 1) {
-      return 'ascend';
-    }
-    if (value === -1) {
-      return 'descend';
-    }
-    return false;
+    const value = getCondValue(dataIndex);
+    return value === 1 ? 'ascend' : value === -1 ? 'descend' : false;
   };
 
   const getSort = (dataIndex: any) => ({
@@ -264,86 +108,122 @@ const TableBase = (props: Props) => {
     sortDirections: ['ascend', 'descend'],
     sortOrder: getSortValue(dataIndex),
   });
+  //#endregion
 
-  columns = columns.map((item) => {
-    // nếu data trả về có dangj 0,1 / true,false
-    if (item.search === 'filter') {
-      return {
-        ...item,
-        ...getFilter(item.dataIndex, item?.columnKey),
-      };
+  //#region Get Search Column Props
+  const handleSearch = (dataIndex: any, value: string) => {
+    if (!value) {
+      // Remove filter of this column
+      const tempFilters = filters?.filter((item) => item.field !== dataIndex);
+      setFilters(tempFilters);
+    } else {
+      const filter = getFilterColumn(dataIndex);
+      let tempFilters: TFilter<any>[] = [...(filters ?? [])];
+      if (filter)
+        // Udpate current filter
+        tempFilters = tempFilters.map((item) =>
+          item.field === dataIndex
+            ? { ...item, active: true, operator: EOperatorType.CONTAIN, values: [value] }
+            : item,
+        );
+      // Add new filter rule for this column
+      else
+        tempFilters.push({
+          active: true,
+          field: dataIndex,
+          operator: EOperatorType.CONTAIN,
+          values: [value],
+        });
+      setFilters(tempFilters);
     }
-    // nếu data trả về có dạng string
-    if (item.search === 'filterString') {
-      return {
-        ...item,
-        ...getFilterS(item.dataIndex, item?.columnKey, item?.dataFilter),
-      };
-    }
-    if (item.search === 'search') {
-      return { ...item, ...getSearch(item.dataIndex) };
-    }
-    if (item.search === 'sort') {
-      return { ...item, ...getSort(item.dataIndex) };
-    }
-    return item;
-  });
-
-  // const handleTableChange = (pagination: PaginationProps) => {
-  //   setPage(pagination?.current ?? 1);
-  //   setLimit(pagination?.pageSize ?? 10);
-  // };
-
-  const onChange = (
-    pagination: PaginationProps,
-    filters: Record<string, FilterValue | null>,
-    sorter: any,
-  ) => {
-    // console.log('this.tableBaseRef :>> ', this.tableBaseRef);
-    // this.tableBaseRef.current.focus();
-    // this.focusTableBase();
-    // thay đổi từ phân trang || filter
-    const { current, pageSize } = pagination;
-    const { columnKey, order, field } = sorter;
-    let orderValue;
-    if (order === 'ascend') orderValue = 1;
-    else if (order === 'descend') orderValue = -1;
-
-    //  giữ lại thông tin của cond.
-
-    const tmpCond = _.clone(condition || {});
-    const tmpSort = _.clone(sort || {});
-    setFilterInfo({ ...filterInfo, ...filters, sort: columnKey || field, order: orderValue });
-    Object.keys(filters).forEach((key) => {
-      // if (!filters?.[key]?.length) {
-      //   return;
-      // }
-      const type = columns?.find((item) => item.dataIndex === key || item.key === key)?.typeFilter;
-      const value = filters?.[key]?.[0];
-      if (type === 'query') {
-        const tmpQuery = _.clone(query);
-        tmpQuery[key] = value;
-        setQuery(tmpQuery);
-        return;
-      }
-
-      const column = columns?.find((item) => item.dataIndex === key || item.key === key);
-      const notRegex = column?.notRegex;
-      const typeDataSearch = column?.typeDataSearch;
-      const isSearch = typeof value === 'string';
-      tmpCond[key] = isSearch && notRegex !== true ? toRegex(value) : value;
-      if (typeDataSearch === 'number' && value) tmpCond[key] = Number(value);
-      // return 0;
-    });
-    if (sorter && setSort) {
-      tmpSort[columnKey || field] = orderValue;
-      setSort(tmpSort);
-    }
-    totalRef?.current?.focus();
-    setPage(current);
-    setLimit(pageSize);
-    setCondition(tmpCond);
   };
+
+  const getColumnSearchProps = (dataIndex: any, columnTitle: any) => {
+    const filterColumn = getFilterColumn(dataIndex, EOperatorType.CONTAIN, true);
+    return {
+      filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }: any) => (
+        <div className="column-search-box" onKeyDown={(e) => e.stopPropagation()}>
+          <Input.Search
+            placeholder={`Tìm ${columnTitle}`}
+            allowClear
+            enterButton
+            value={selectedKeys[0]}
+            onChange={(e) => setSelectedKeys(e.target.value ? [e.target.value] : [])}
+            onSearch={(value) => handleSearch(dataIndex, value)}
+          />
+        </div>
+      ),
+      filteredValue: filterColumn?.values ?? [],
+      filterIcon: () => {
+        const values = getFilterColumn(dataIndex, undefined, true)?.values;
+        const filtered = values && values[0];
+        return <SearchOutlined className={filtered ? 'text-primary' : undefined} />;
+      },
+    };
+  };
+  //#endregion
+
+  //#region Get Filter Column Props
+
+  const handleFilter = (dataIndex: any, values: string[]) => {
+    if (!values || !values.length) {
+      // Remove filter of this column
+      const tempFilters = filters?.filter((item) => item.field !== dataIndex);
+      setFilters(tempFilters);
+    } else {
+      const filter = getFilterColumn(dataIndex);
+      let tempFilters: TFilter<any>[] = [...(filters ?? [])];
+      if (filter)
+        // Udpate current filter
+        tempFilters = tempFilters.map((item) =>
+          item.field === dataIndex
+            ? { ...item, active: true, operator: EOperatorType.INCLUDE, values }
+            : item,
+        );
+      // Add new filter rule for this column
+      else
+        tempFilters.push({
+          active: true,
+          field: dataIndex,
+          operator: EOperatorType.INCLUDE,
+          values,
+        });
+      setFilters(tempFilters);
+    }
+  };
+
+  const getFilterColumnProps = (dataIndex: any, filterData?: any[]) => {
+    const filterColumn = getFilterColumn(dataIndex, EOperatorType.INCLUDE, true);
+    return {
+      filters: filterData?.map((item: string | TDataOption) =>
+        typeof item === 'string'
+          ? { key: item, value: item, text: item }
+          : { key: item.value, value: item.value, text: item.label },
+      ),
+      filteredValue: filterColumn?.values ?? [],
+    };
+  };
+  //#endregion
+
+  //#region Get Table Columns
+  columns = columns.map((item) => ({
+    ...item,
+    ...(item.sortable && getSort(item.dataIndex)),
+    ...(item.filterType === 'string'
+      ? getColumnSearchProps(item.dataIndex, item.title)
+      : item.filterType === 'select'
+      ? getFilterColumnProps(item.dataIndex, item.filterData)
+      : undefined),
+    children: item.children?.map((child) => ({
+      ...child,
+      ...(child.sortable && getSort(child.dataIndex)),
+      ...(child.filterType === 'string'
+        ? getColumnSearchProps(child.dataIndex, child.title)
+        : child.filterType === 'select'
+        ? getFilterColumnProps(child.dataIndex, child.filterData)
+        : undefined),
+    })),
+  }));
 
   const finalColumns = columns?.filter((item) => item?.hide !== true);
   if (addStt !== false)
@@ -353,46 +233,97 @@ const TableBase = (props: Props) => {
       align: 'center',
       width: 60,
     });
+  //#endregion
+
+  /**
+   * On Table Changed
+   * @date 2023-04-13
+   */
+  const onChange = (
+    pagination: PaginationProps,
+    fil: Record<string, FilterValue | null>,
+    sorter: any,
+  ) => {
+    // Handle Filter in columns
+    Object.entries(fil).map(([field, values]) => {
+      const col = columns.find((item) => item.dataIndex === field);
+      if (col?.filterType === 'select') handleFilter(field, values as any);
+      else if (col?.filterType === 'string') handleSearch(field, values?.[0] as any);
+    });
+
+    const { order, field } = sorter;
+    const orderValue = order === 'ascend' ? 1 : order === 'descend' ? -1 : undefined;
+    if (sorter && setSort) setSort({ [field]: orderValue });
+
+    // thay đổi từ phân trang || filter
+    const { current, pageSize } = pagination;
+    setPage(current);
+    setLimit(pageSize);
+  };
 
   const mainContent = (
-    <>
-      <div style={{ display: 'inline-flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
-        {hascreate && (
-          <Button
-            size={props?.otherProps?.size}
-            onClick={() => {
-              setRecord({});
-              setEdit(false);
-              setVisibleForm(true);
-            }}
-            icon={<PlusCircleOutlined />}
-            type="primary"
-          >
-            Thêm mới
-          </Button>
-        )}
-        {children}
-        {props.otherButtons}
-      </div>
+    <div className="table-base">
+      {children}
 
-      {!props?.hideTotal && (
-        <h4 style={{ display: 'inline-block', margin: '0 0px 8px 50px', float: 'right' }}>
-          Tổng số:
-          <Input
-            size={props?.otherProps?.size}
-            style={{
-              width: '90px',
-              fontWeight: 700,
-              fontSize: 16,
-              marginLeft: 10,
-              color: '#007EB9',
-            }}
-            value={props?.total || total || 0}
-            readOnly
-            ref={totalRef}
-          />
-        </h4>
-      )}
+      <div className="header">
+        <div className="action">
+          {buttonOptions?.create !== false ? (
+            <Tooltip title="Thêm mới dữ liệu">
+              <Button
+                size={props?.otherProps?.size}
+                onClick={() => {
+                  setRecord({});
+                  setEdit(false);
+                  setVisibleForm(true);
+                }}
+                icon={<PlusCircleOutlined />}
+                type="primary"
+              >
+                Thêm mới
+              </Button>
+            </Tooltip>
+          ) : null}
+
+          {buttonOptions?.import ? (
+            <Button icon={<ImportOutlined />} onClick={() => setVisibleImport(true)}>
+              Nhập dữ liệu
+            </Button>
+          ) : null}
+          {buttonOptions?.export ? <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button> : null}
+
+          {props.otherButtons}
+        </div>
+
+        <div className="extra">
+          {buttonOptions?.reload !== false ? (
+            <Tooltip title="Tải lại dữ liệu">
+              <Button icon={<ReloadOutlined />} onClick={() => getData(params)} loading={loading}>
+                <span className="extend">Tải lại</span>
+              </Button>
+            </Tooltip>
+          ) : null}
+
+          {buttonOptions?.filter !== false && hasFilter ? (
+            <Tooltip title="Áp dụng bộ lọc tùy chỉnh">
+              <Button
+                icon={filters?.length ? <FilterTwoTone /> : <FilterOutlined />}
+                onClick={() => setVisibleFilter(true)}
+              >
+                <span className="extend">Bộ lọc tùy chỉnh</span>
+              </Button>
+            </Tooltip>
+          ) : null}
+
+          {!props?.hideTotal ? (
+            <Tooltip title="Tổng số dữ liệu">
+              <div className="total">
+                Tổng số:
+                <span>{total || 0}</span>
+              </div>
+            </Tooltip>
+          ) : null}
+        </div>
+      </div>
 
       <ConfigProvider
         renderEmpty={() => (
@@ -413,19 +344,18 @@ const TableBase = (props: Props) => {
               : undefined
           }
           loading={loading}
-          bordered={border || false}
+          bordered={border || true}
           pagination={{
             current: page,
             pageSize: limit,
             position: ['bottomRight'],
-            total: props?.total ?? total,
+            total,
             showSizeChanger: true,
             pageSizeOptions: ['5', '10', '25', '50', '100'],
             showTotal: (tongSo: number) => {
               return <div>Tổng số: {tongSo}</div>;
             },
           }}
-          // onChange={handleTableChange}
           onChange={onChange}
           dataSource={model?.[dataState || 'danhSach']?.map((item: any, index: number) => {
             return {
@@ -438,42 +368,7 @@ const TableBase = (props: Props) => {
           {...otherProps}
         />
       </ConfigProvider>
-
-      {Form && (
-        <>
-          {formType === 'Drawer' ? (
-            <Drawer
-              maskClosable={maskCloseableForm || true}
-              width={widthDrawer}
-              footer={false}
-              bodyStyle={{ padding: 0 }}
-              visible={visibleForm}
-              destroyOnClose={destroyModal}
-            >
-              <Form title={title} {...props.formProps} />
-              <CloseOutlined
-                onClick={() => {
-                  setVisibleForm(false);
-                }}
-                style={{ position: 'absolute', top: 24, right: 24, cursor: 'pointer' }}
-              />
-            </Drawer>
-          ) : (
-            <Modal
-              maskClosable={maskCloseableForm || true}
-              width={widthDrawer}
-              onCancel={() => setVisibleForm(false)}
-              footer={false}
-              bodyStyle={{ padding: 0 }}
-              visible={visibleForm}
-              destroyOnClose={destroyModal}
-            >
-              <Form title={title} {...props.formProps} />
-            </Modal>
-          )}
-        </>
-      )}
-    </>
+    </div>
   );
 
   return (
@@ -485,6 +380,63 @@ const TableBase = (props: Props) => {
           {mainContent}
         </Card>
       )}
+
+      {Form && (
+        <>
+          {formType === 'Drawer' ? (
+            <Drawer
+              className={widthDrawer === 'full' ? 'drawer-full' : ''}
+              maskClosable={maskCloseableForm || false}
+              width={widthDrawer !== 'full' ? widthDrawer : undefined}
+              footer={false}
+              bodyStyle={{ padding: 0 }}
+              visible={visibleForm}
+              destroyOnClose={destroyModal}
+            >
+              <Form title={title ?? ''} {...props.formProps} />
+              <CloseOutlined
+                onClick={() => setVisibleForm(false)}
+                style={{ position: 'absolute', top: 24, right: 24, cursor: 'pointer' }}
+              />
+            </Drawer>
+          ) : (
+            <Modal
+              className={widthDrawer === 'full' ? 'modal-full' : ''}
+              maskClosable={maskCloseableForm || false}
+              width={widthDrawer !== 'full' ? widthDrawer : undefined}
+              onCancel={() => setVisibleForm(false)}
+              footer={false}
+              bodyStyle={{ padding: 0 }}
+              visible={visibleForm}
+              destroyOnClose={destroyModal}
+            >
+              <Form title={title ?? ''} {...props.formProps} />
+            </Modal>
+          )}
+        </>
+      )}
+
+      {buttonOptions?.filter !== false && hasFilter ? (
+        <ModalCustomFilter
+          visible={visibleFilter}
+          setVisible={setVisibleFilter}
+          columns={finalColumns}
+          filters={filters}
+          setFilters={setFilters}
+        />
+      ) : null}
+
+      {buttonOptions?.import ? (
+        <ModalImport
+          visible={visibleImport}
+          modelName={modelName}
+          onCancel={() => setVisibleImport(false)}
+          onOk={() => {
+            getData(params);
+            setVisibleImport(false);
+          }}
+        />
+      ) : null}
     </>
   );
 };
