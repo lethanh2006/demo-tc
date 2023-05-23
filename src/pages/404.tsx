@@ -1,18 +1,26 @@
-import { Button, Result } from 'antd';
-import React from 'react';
-import { history } from 'umi';
+import { Link } from 'umi';
+import { Result, Button } from 'antd';
 
-const NoFoundPage: React.FC = () => (
+const NotFoundContent = () => (
   <Result
     status="404"
     title="404"
-    subTitle="Sorry, the page you visited does not exist."
+    style={{
+      background: 'none',
+    }}
+    subTitle="Xin lỗi, trang bạn yêu cầu không tồn tại."
     extra={
+<<<<<<< HEAD
       <Button type="link" onClick={() => history.push('/')}>
         Back Home
       </Button>
+=======
+      <Link to="/">
+        <Button type="primary">Về trang chủ</Button>
+      </Link>
+>>>>>>> 9071ec3b05c105b7d610b3a7ee0eb0dd638baced
     }
   />
 );
 
-export default NoFoundPage;
+export default NotFoundContent;
