@@ -10,15 +10,9 @@ const NotFoundContent = () => (
     }}
     subTitle="Xin lỗi, trang bạn yêu cầu không tồn tại."
     extra={
-<<<<<<< HEAD
-      <Button type="link" onClick={() => history.push('/')}>
-        Back Home
-      </Button>
-=======
       <Link to="/">
         <Button type="primary">Về trang chủ</Button>
       </Link>
->>>>>>> 9071ec3b05c105b7d610b3a7ee0eb0dd638baced
     }
   />
 );

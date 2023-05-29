@@ -1,24 +1,15 @@
-<<<<<<< HEAD
-import { getInfo, putInfo } from '@/services/ant-design-pro/api';
-=======
+import MyDatePicker from '@/components/MyDatePicker';
 import UploadFile from '@/components/Upload/UploadFile';
 import { getInfo } from '@/services/ant-design-pro/api';
->>>>>>> 9071ec3b05c105b7d610b3a7ee0eb0dd638baced
+import { type Login } from '@/services/ant-design-pro/typings';
 import rules from '@/utils/rules';
 import { renderFileListUrl } from '@/utils/utils';
-import { Button, Col, DatePicker, Form, Input, Row, Select } from 'antd';
+import { Button, Col, Form, Input, Row, Select } from 'antd';
 import moment from 'moment';
 import mm from 'moment-timezone';
 import { Component } from 'react';
 import type { Dispatch } from 'umi';
 import { connect } from 'umi';
-<<<<<<< HEAD
-import mm from 'moment-timezone';
-import moment from 'moment';
-import UploadFile from '@/components/Upload/UploadFile';
-import MyDatePicker from '@/components/MyDatePicker';
-=======
->>>>>>> 9071ec3b05c105b7d610b3a7ee0eb0dd638baced
 
 mm.tz.setDefault('Asia/Ho_Chi_Minh');
 
@@ -170,19 +161,7 @@ class BaseView extends Component<BaseViewProps> {
                 initialValue={renderFileListUrl(currentUser?.avatar_path ?? '')}
                 rules={[...rules.fileRequired]}
               >
-<<<<<<< HEAD
-                <UploadFile
-                  isAvatar
-                  // style={{
-                  //   width: 102,
-                  //   maxWidth: 102,
-                  //   height: 102,
-                  //   maxHeight: 102,
-                  // }}
-                />
-=======
                 <UploadFile isAvatar />
->>>>>>> 9071ec3b05c105b7d610b3a7ee0eb0dd638baced
               </Form.Item>
             </Col>
           </Row>

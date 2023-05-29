@@ -1,18 +1,5 @@
 import Footer from '@/components/Footer';
-<<<<<<< HEAD
-// import LoginWithKeycloak from '@/components/KeycloakLogin';
-import {
-  adminlogin,
-  getInfo,
-  getInfoAdmin,
-  login,
-  loginWithKeyCloak,
-} from '@/services/ant-design-pro/api';
-import data from '@/utils/data';
-=======
-import LoginWithKeycloak from '@/pages/user/Login/KeycloakLogin';
 import { adminlogin, getInfo } from '@/services/ant-design-pro/api';
->>>>>>> 9071ec3b05c105b7d610b3a7ee0eb0dd638baced
 import rules from '@/utils/rules';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Form, Input, Tabs, message } from 'antd';
@@ -22,6 +9,7 @@ import { keycloakAuthority } from '@/utils/ip';
 import Recaptcha from 'react-recaptcha';
 import { history, useIntl, useModel } from 'umi';
 import styles from './index.less';
+import LoginWithKeycloak from './KeycloakLogin';
 
 const Login: React.FC = () => {
   const [count, setCount] = useState<number>(Number(localStorage?.getItem('failed')) || 0);
@@ -133,16 +121,7 @@ const Login: React.FC = () => {
           </Tabs>
 
           {type === 'account' ? (
-<<<<<<< HEAD
-            // <LoginWithKeycloak
-            //   title="Đăng nhập với SSO"
-            //   oneSignalId={oneSignalId}
-            //   onLoginSuccess={handleLoginWithKeycloak}
-            // />
-            <></>
-=======
             <LoginWithKeycloak />
->>>>>>> 9071ec3b05c105b7d610b3a7ee0eb0dd638baced
           ) : type === 'accountAdmin' ? (
             <Form
               form={form}
@@ -172,11 +151,7 @@ const Login: React.FC = () => {
                 />
               </Form.Item>
 
-<<<<<<< HEAD
-              <Button type="link" block size="large" loading={submitting} htmlType="submit">
-=======
               <Button type="primary" block size="large" loading={submitting}>
->>>>>>> 9071ec3b05c105b7d610b3a7ee0eb0dd638baced
                 {intl.formatMessage({
                   id: 'pages.login.submit',
                   defaultMessage: 'submit',
