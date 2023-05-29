@@ -4,10 +4,11 @@ import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { EditOutlined } from '@ant-design/icons';
-import { Button, Card, Col, DatePicker, Descriptions, Form, InputNumber, Row, Tabs } from 'antd';
+import { Button, Card, Col, Descriptions, Form, InputNumber, Row, Tabs } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import TableDanhSachKhoanChi from './TableDanhSachKhoanChi';
+import MyDatePicker from '@/components/MyDatePicker';
 
 const ThongTinThanhToan = (props: { setVisible: any }) => {
   const { setVisible } = props;
@@ -98,17 +99,12 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
           </Descriptions.Item>
           <Descriptions.Item label="Thời gian thanh toán">
             <Form.Item name="thoiGianThucHien" label="" rules={[...rules.required]}>
-              <DatePicker
-                placeholder="Thời gian thanh toán"
-                style={{ width: '100%' }}
-                showTime
-                format={'HH:mm DD/MM/YYYY'}
-              />
+              <MyDatePicker placeholder="Thời gian thanh toán" format={'HH:mm DD/MM/YYYY'} />
             </Form.Item>
           </Descriptions.Item>
         </Descriptions>
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: 18 }}>
-          <Button htmlType="submit" icon={<EditOutlined />} type="primary">
+          <Button htmlType="submit" icon={<EditOutlined />} type="link">
             Cập nhật thông tin thanh toán
           </Button>
         </div>

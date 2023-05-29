@@ -1,4 +1,3 @@
-import Upload from '@/components/Upload/UploadMultiFile';
 import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
@@ -11,6 +10,7 @@ import { useModel } from 'umi';
 import ModalKetQuaImportChiTietThu from '../../ChiTietThu/components/ModalKetQuaImportChiTietThu';
 import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
 import fileDownload from 'js-file-download';
+import UploadFile from '@/components/Upload/UploadFile';
 
 const FormDotThu = () => {
   const [form] = Form.useForm();
@@ -44,14 +44,16 @@ const FormDotThu = () => {
           record?.thoiGianBatDau && record?.thoiGianKetThuc
             ? [moment(record?.thoiGianBatDau), moment(record?.thoiGianKetThuc)]
             : [],
-        danhSachNguonThu: record?.danhSachNguonThu?.map((item) => item._id) ?? [],
-        danhSachKhoanThu: record?.danhSachKhoanThu?.map((item) => item._id) ?? [],
-        danhSachMucThu: record?.danhSachMucThu?.map((item) => item._id) ?? [],
+        danhSachNguonThu: record?.danhSachNguonThu?.map((item: any) => item._id) ?? [],
+        danhSachKhoanThu: record?.danhSachKhoanThu?.map((item: any) => item._id) ?? [],
+        danhSachMucThu: record?.danhSachMucThu?.map((item: any) => item._id) ?? [],
       });
     else form.resetFields();
 
-    if (record?.danhSachNguonThu) onChangeNguonThu(record.danhSachNguonThu.map((item) => item._id));
-    if (record?.danhSachKhoanThu) onChangeKhoanThu(record.danhSachKhoanThu.map((item) => item._id));
+    if (record?.danhSachNguonThu)
+      onChangeNguonThu(record.danhSachNguonThu.map((item: any) => item._id));
+    if (record?.danhSachKhoanThu)
+      onChangeKhoanThu(record.danhSachKhoanThu.map((item: any) => item._id));
   }, [record?._id]);
 
   const onFinish = async (values: DotThu.Record & { thoiGian: Moment[]; urlFile: any }) => {
@@ -104,6 +106,11 @@ const FormDotThu = () => {
               <DatePicker.RangePicker style={{ width: '100%' }} format="DD/MM/YYYY" />
             </Form.Item>
           </Col>
+          {/* <Col span={24}>
+            <Form.Item name="dotThu" label="Thời gian" >
+            <Select
+            </Form.Item>
+          </Col> */}
 
           <Col span={24}>
             <Form.Item name={'danhSachNguonThu'} label="Nguồn thu">
@@ -183,7 +190,7 @@ const FormDotThu = () => {
                   </div>
                 }
               >
-                <Upload
+                <UploadFile
                   otherProps={{
                     accept: '.xls, .xlsx',
                     maxCount: 1,

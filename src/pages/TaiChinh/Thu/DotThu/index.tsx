@@ -1,6 +1,6 @@
 import TableBase from '@/components/Table';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
-import type { IColumn } from '@/utils/interfaces';
+import { type IColumn } from '@/components/Table/typing';
 import { DeleteOutlined, EditOutlined, MenuOutlined, PieChartOutlined } from '@ant-design/icons';
 import { Button, Divider, Popconfirm, Popover, Switch, Tooltip } from 'antd';
 import moment from 'moment';
@@ -17,7 +17,6 @@ const TaiChinhDotThu = () => {
     getModel,
     page,
     limit,
-    condition,
     deleteModel,
     kichHoatDotThuModel,
     tatKichHoatDotThuModel,
@@ -44,9 +43,8 @@ const TaiChinhDotThu = () => {
     {
       title: 'Tên đợt thu',
       dataIndex: 'tenDot',
-      align: 'center',
       width: 150,
-      search: 'search',
+      filterType: 'string',
     },
     // {
     //   title: 'Khoản thu',
@@ -57,7 +55,6 @@ const TaiChinhDotThu = () => {
     // },
     {
       title: 'Thời gian',
-      align: 'center',
       width: 120,
       render: (val, rec) =>
         [
@@ -73,6 +70,7 @@ const TaiChinhDotThu = () => {
       render: (val, record) => (
         <Switch
           checked={record?.kichHoat}
+          size="small"
           onChange={
             !record?.kichHoat
               ? () => {
@@ -96,21 +94,19 @@ const TaiChinhDotThu = () => {
           content={
             <>
               <Tooltip title="Thống kê">
-                <Button onClick={() => handleReport(record)} shape="circle" type="primary">
+                <Button onClick={() => handleReport(record)} type="link">
                   <PieChartOutlined />
                 </Button>
               </Tooltip>
-              <Divider type="vertical" />
               <Tooltip title="Chỉnh sửa">
                 <Button
+                  type="link"
                   onClick={() => handleEdit(record)}
-                  shape="circle"
                   disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
                 >
                   <EditOutlined />
                 </Button>
               </Tooltip>
-              <Divider type="vertical" />
               <Tooltip title="Xóa">
                 <Popconfirm
                   disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
@@ -119,8 +115,8 @@ const TaiChinhDotThu = () => {
                   placement="topLeft"
                 >
                   <Button
+                    type="link"
                     danger
-                    shape="circle"
                     disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
                   >
                     <DeleteOutlined />
@@ -130,7 +126,7 @@ const TaiChinhDotThu = () => {
             </>
           }
         >
-          <Button icon={<MenuOutlined />} type="primary" />
+          <Button icon={<MenuOutlined />} type="link" />
         </Popover>
       ),
     },
@@ -140,13 +136,10 @@ const TaiChinhDotThu = () => {
     <>
       <TableBase
         columns={columns}
-        getData={getModel}
-        hascreate
-        dependencies={[page, limit, condition]}
+        dependencies={[page, limit]}
         modelName="dotthu"
         title="Đợt thu"
         Form={Form}
-        formType="Modal"
       />
 
       <ModalThongKeDotThu visible={visibleModal} setVisible={setVisibleModal} />

@@ -11,7 +11,7 @@ const ServerError = () => (
     subTitle="Xin lỗi, máy chủ trả về lỗi."
     extra={
       <Link to="/">
-        <Button type="primary">Về trang chủ</Button>
+        <Button type="link">Về trang chủ</Button>
       </Link>
     }
   />

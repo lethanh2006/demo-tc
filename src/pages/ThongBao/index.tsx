@@ -1,7 +1,7 @@
 import TableBase from '@/components/Table';
-import { PhamVi } from '@/utils/constants';
-import type { IColumn } from '@/utils/interfaces';
-import { useCheckAccess } from '@/utils/utils';
+// import { PhamVi } from '@/utils/constants';
+import { type IColumn } from '@/components/Table/typing';
+// import { useCheckAccess } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons';
 import { Button, Divider, Modal, Popconfirm, Select, Tooltip, Typography } from 'antd';
 import { useEffect, useState } from 'react';
@@ -28,43 +28,43 @@ const ThongBao = () => {
   } = useModel('thongbao');
   const [visible, setVisible] = useState<boolean>(false);
 
-  const access = useAccess();
-  const {
-    getLopHanhChinhAdminModel,
-    condition: condLopHanhChinh,
-    getAllHinhThucDaoTaoModel,
-    danhSachHinhThucDaoTao,
-  } = useModel('lophanhchinh');
-  const { getAllNganhModel } = useModel('nganh');
-  const { adminGetLopTinChi, condition: condLopTinChi } = useModel('loptinchi');
-  const { getKhoaHocModel } = useModel('khoahoc');
-  const { conditionNguoiDungCuThe, getUserMetaDataFilterModel, setConditionNguoiDungCuThe } =
-    useModel('user');
-  const { getAllDonViModel } = useModel('donvi');
-  const canCreate = useCheckAccess('thong-bao:create');
-  const canUpdate = useCheckAccess('thong-bao:update');
-  const canDelete = useCheckAccess('thong-bao:delete');
-  useEffect(() => {
-    getUserMetaDataFilterModel(1, 100);
-  }, [conditionNguoiDungCuThe]);
+  const access: any = useAccess();
+  // const {
+  //   getLopHanhChinhAdminModel,
+  //   condition: condLopHanhChinh,
+  //   getAllHinhThucDaoTaoModel,
+  //   danhSachHinhThucDaoTao,
+  // } = useModel('lophanhchinh');
+  // const { getAllNganhModel } = useModel('nganh');
+  // const { adminGetLopTinChi, condition: condLopTinChi } = useModel('loptinchi');
+  // const { getKhoaHocModel } = useModel('khoahoc');
+  // const { conditionNguoiDungCuThe, getUserMetaDataFilterModel, setConditionNguoiDungCuThe } =
+  //   useModel('user');
+  // const { getAllDonViModel } = useModel('donvi');
+  // const canCreate = useCheckAccess('thong-bao:create');
+  // const canUpdate = useCheckAccess('thong-bao:update');
+  // const canDelete = useCheckAccess('thong-bao:delete');
+  // useEffect(() => {
+  //   getUserMetaDataFilterModel(1, 100);
+  // }, [conditionNguoiDungCuThe]);
 
-  useEffect(() => {
-    adminGetLopTinChi(100);
-  }, [condLopTinChi]);
+  // useEffect(() => {
+  //   adminGetLopTinChi(100);
+  // }, [condLopTinChi]);
 
-  useEffect(() => {
-    getLopHanhChinhAdminModel({ page: 1, limit: 100 });
-  }, [condLopHanhChinh]);
+  // useEffect(() => {
+  //   getLopHanhChinhAdminModel({ page: 1, limit: 100 });
+  // }, [condLopHanhChinh]);
 
-  useEffect(() => {
-    getAllHinhThucDaoTaoModel();
-    getAllDonViModel();
-    getAllNganhModel();
-    getKhoaHocModel({ pageParam: 1, limitParam: 1000 });
-    return () => {
-      setConditionNguoiDungCuThe({});
-    };
-  }, []);
+  // useEffect(() => {
+  //   getAllHinhThucDaoTaoModel();
+  //   getAllDonViModel();
+  //   getAllNganhModel();
+  //   getKhoaHocModel({ pageParam: 1, limitParam: 1000 });
+  //   return () => {
+  //     setConditionNguoiDungCuThe({});
+  //   };
+  // }, []);
 
   const onCell = (recordThongBao: ThongBao.Record) => ({
     onClick: () => {
@@ -77,25 +77,22 @@ const ThongBao = () => {
     {
       title: 'Người gửi',
       dataIndex: 'senderName',
-      align: 'center',
       width: 150,
-      search: 'search',
-      onCell,
+      filterType: 'string',
     },
     {
       title: 'Tiêu đề',
       dataIndex: 'title',
       align: 'center',
       width: 200,
-      search: 'search',
-      onCell,
-      render: (val) => (
-        <Typography.Paragraph
-          ellipsis={{ rows: 2, expandable: true, symbol: <span>Xem tiếp</span> }}
-        >
-          {val}
-        </Typography.Paragraph>
-      ),
+      filterType: 'string',
+      // render: (val) => (
+      //   <Typography.Paragraph
+      //     ellipsis={{ rows: 2, expandable: true, symbol: <span>Xem tiếp</span> }}
+      //   >
+      //     {val}
+      //   </Typography.Paragraph>
+      // ),
     },
     {
       title: 'Mô tả',
@@ -125,14 +122,14 @@ const ThongBao = () => {
         </Typography.Paragraph>
       ),
     },
-    {
-      title: 'Đối tượng',
-      dataIndex: 'loaiDoiTuong',
-      align: 'center',
-      width: 130,
-      onCell,
-      render: (val) => <div>{val}</div>,
-    },
+    // {
+    //   title: 'Đối tượng',
+    //   dataIndex: 'loaiDoiTuong',
+    //   align: 'center',
+    //   width: 130,
+    //   onCell,
+    //   render: (val) => <div>{val}</div>,
+    // },
     {
       title: 'Hình thức đào tạo',
       dataIndex: 'hinhThucDaoTaoId',
@@ -140,13 +137,13 @@ const ThongBao = () => {
       width: 200,
       hide: !access.admin,
       onCell,
-      render: (val, recordThongBao) => (
-        <div>
-          {recordThongBao?.phamVi === 'Tất cả'
-            ? 'Tất cả'
-            : danhSachHinhThucDaoTao?.find((item) => item.id === val)?.display_name}
-        </div>
-      ),
+      // render: (val, recordThongBao) => (
+      //   <div>
+      //     {recordThongBao?.phamVi === 'Tất cả'
+      //       ? 'Tất cả'
+      //       : danhSachHinhThucDaoTao?.find((item:any) => item.id === val)?.display_name}
+      //   </div>
+      // ),
     },
     {
       title: 'Thao tác',
@@ -161,37 +158,33 @@ const ThongBao = () => {
                 setRecord(recordThongBao);
                 setVisible(true);
               }}
-              shape="circle"
-              type="primary"
+              type="link"
               icon={<EyeOutlined />}
             />
           </Tooltip>
-          <Divider type="vertical" />
           <Tooltip title="Sửa">
             <Button
-              disabled={!canUpdate}
+              // disabled={!canUpdate}
               onClick={() => {
                 setRecord(recordThongBao);
                 setEdit(true);
                 setVisibleForm(true);
               }}
-              shape="circle"
               icon={<EditOutlined />}
             />
           </Tooltip>
-          <Divider type="vertical" />
           <Tooltip title="Xóa">
             <Popconfirm
-              disabled={!canDelete}
+              // disabled={!canDelete}
               onConfirm={() => {
                 deleteThongBaoModel(recordThongBao._id);
               }}
               title="Bạn có chắc chắn muốn xóa?"
             >
               <Button
-                disabled={!canDelete}
-                shape="circle"
-                type="primary"
+                // disabled={!canDelete}
+
+                type="link"
                 icon={<DeleteOutlined />}
               />
             </Popconfirm>
@@ -202,14 +195,12 @@ const ThongBao = () => {
   ];
   return (
     <>
-      <TableBase
+      {/* <TableBase
         title="Quản lý thông báo"
         columns={columns}
         modelName="thongbao"
-        hascreate={canCreate}
+        buttons={{create: canCreate}}
         Form={Form}
-        widthDrawer="60%"
-        formType="Drawer"
         getData={getThongBaoAdminModel}
         dependencies={[page, limit, condition, phamVi]}
       >
@@ -224,7 +215,7 @@ const ThongBao = () => {
               style={{ width: 170, marginRight: 8 }}
               value={phamVi}
             >
-              {PhamVi.map((item) => (
+              {PhamVi.map((item:any) => (
                 <Select.Option value={item} key={item}>
                   {item}
                 </Select.Option>
@@ -240,7 +231,7 @@ const ThongBao = () => {
               }}
               style={{ marginBottom: 8, width: 250, marginRight: 8 }}
             >
-              {danhSachHinhThucDaoTao?.map((item) => (
+              {danhSachHinhThucDaoTao?.map((item:any) => (
                 <Select.Option key={item.id} value={item.id}>
                   {item.ten_hinh_thuc_dao_tao}
                 </Select.Option>
@@ -248,13 +239,13 @@ const ThongBao = () => {
             </Select>
           </>
         )}
-      </TableBase>
+      </TableBase> */}
       <Modal
         width="80%"
         bodyStyle={{ padding: 0 }}
         destroyOnClose
         footer={
-          <Button type="primary" onClick={() => setVisible(false)}>
+          <Button type="link" onClick={() => setVisible(false)}>
             OK
           </Button>
         }

@@ -1,12 +1,12 @@
-import TableBaseStatic from '@/components/Table/Table';
-import Upload from '@/components/Upload/UploadMultiFile';
 import { type MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
-import { type IColumn } from '@/utils/interfaces';
+import { type IColumn } from '@/components/Table/typing';
 import rules from '@/utils/rules';
 import { inputFormat } from '@/utils/utils';
 import { Button, Form, Modal, Tabs } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
+import TableStaticData from '@/components/Table/TableStaticData';
+import UploadFile from '@/components/Upload/UploadFile';
 
 const ModalImportMucThu = (props: { visible: boolean; setVisible: any }) => {
   const { visible, setVisible } = props;
@@ -32,14 +32,14 @@ const ModalImportMucThu = (props: { visible: boolean; setVisible: any }) => {
       dataIndex: 'ma',
       align: 'center',
       width: 80,
-      search: 'search',
+      filterType: 'string',
     },
     {
       title: 'Tên mức thu',
       dataIndex: 'ten',
       align: 'center',
       width: 150,
-      search: 'search',
+      filterType: 'string',
     },
     {
       title: 'Mức thu',
@@ -86,7 +86,7 @@ const ModalImportMucThu = (props: { visible: boolean; setVisible: any }) => {
             rules={[...rules.required]}
             label="Danh sách mức thu"
           >
-            <Upload
+            <UploadFile
               otherProps={{
                 accept: '.xls, .xlsx',
                 maxCount: 1,
@@ -101,7 +101,7 @@ const ModalImportMucThu = (props: { visible: boolean; setVisible: any }) => {
               loading={formSubmiting}
               style={{ marginRight: 8 }}
               htmlType="submit"
-              type="primary"
+              type="link"
             >
               Nhập dữ liệu
             </Button>
@@ -125,16 +125,16 @@ const ModalImportMucThu = (props: { visible: boolean; setVisible: any }) => {
         </Tabs>
 
         {tabActive === '1' ? (
-          <TableBaseStatic
+          <TableStaticData
             columns={columns}
-            data={dataImport?.dataInsert}
+            data={dataImport?.dataInsert ?? []}
             addStt
             otherProps={{ size: 'small' }}
           />
         ) : (
-          <TableBaseStatic
+          <TableStaticData
             columns={columnLoi}
-            data={dataImport?.danhSachLoi}
+            data={dataImport?.danhSachLoi ?? []}
             addStt
             otherProps={{ size: 'small' }}
           />

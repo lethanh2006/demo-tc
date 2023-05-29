@@ -6,6 +6,7 @@ import { Button, Card, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
+import SelectKhoanChi from '../../KhoanChi/components/SelectKhoanChi';
 
 const FormItem = (props: any) => {
   const [form] = Form.useForm();
@@ -36,7 +37,7 @@ const FormItem = (props: any) => {
   const [danhSachHocKy, setDanhSachHocKy] = useState<OdooObject.IHocKy[]>([]);
   const [danhSachLopHanhChinh, setDanhSachLopHanhChinh] = useState<OdooObject.ILopHanhChinh[]>([]);
   const [danhSachLopTinChi, setDanhSachLopTinChi] = useState<OdooObject.ILopTinChi[]>([]);
-  const [donViTienTe, setDonViTienTe] = useState<string>();
+  const [donViTienTe, setDonViTienTe] = useState<string>('VNĐ');
 
   const onChangeKhoanChi = (value: string) => {
     const kt = danhSachKhoanChi?.find((item) => item._id === value);
@@ -238,17 +239,8 @@ const FormItem = (props: any) => {
           </Col>
 
           <Col md={12}>
-            <Form.Item name="khoanChi" label="Khoản chi" rules={[...rules.required]}>
-              <Select
-                options={danhSachKhoanChi?.map((item) => ({
-                  key: item._id,
-                  value: item._id,
-                  label: item.ma + ' - ' + item.ten,
-                }))}
-                onChange={onChangeKhoanChi}
-                placeholder="Chọn khoản chi"
-                disabled={!!khoanChiCoDinh}
-              />
+            <Form.Item name="khoanChiId" label="Khoản chi" rules={[...rules.required]}>
+              <SelectKhoanChi hasCreate={false} />
             </Form.Item>
           </Col>
         </Row>

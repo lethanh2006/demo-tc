@@ -1,6 +1,6 @@
 import TableBase from '@/components/Table';
 import type { DotChi } from '@/services/TaiChinh/Chi/DotChi/typings';
-import type { IColumn } from '@/utils/interfaces';
+import { type IColumn } from '@/components/Table/typing';
 import { DeleteOutlined, EditOutlined, MenuOutlined, PieChartOutlined } from '@ant-design/icons';
 import { Button, Divider, Popconfirm, Popover, Switch, Tooltip } from 'antd';
 import moment from 'moment';
@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { useModel } from 'umi';
 import Form from './components/Form';
 import ModalThongKeDotChi from './components/ModalThongKeDotChi';
+import SelectKhoanChi from '../KhoanChi/components/SelectKhoanChi';
 
 const TaiChinhDotChi = () => {
   const {
@@ -17,7 +18,6 @@ const TaiChinhDotChi = () => {
     getModel,
     page,
     limit,
-    condition,
     deleteModel,
     kichHoatDotChiModel,
     tatKichHoatDotChiModel,
@@ -44,15 +44,16 @@ const TaiChinhDotChi = () => {
     {
       title: 'Tên đợt chi',
       dataIndex: 'tenDot',
-      align: 'center',
       width: 150,
-      search: 'search',
+      filterType: 'string',
     },
     {
       title: 'Khoản chi',
-      dataIndex: ['khoanChi', 'ten'],
-      align: 'center',
+      dataIndex: 'khoanChiId',
       width: 100,
+      render: (val, rec) => rec.khoanChi?.ten,
+      filterType: 'customselect',
+      filterCustomSelect: <SelectKhoanChi hasCreate={false} multiple />,
     },
     {
       title: 'Thời gian',
@@ -72,6 +73,7 @@ const TaiChinhDotChi = () => {
       render: (val, record) => (
         <Switch
           checked={record?.kichHoat}
+          size="small"
           onChange={
             !record?.kichHoat
               ? () => {
@@ -95,21 +97,18 @@ const TaiChinhDotChi = () => {
           content={
             <>
               <Tooltip title="Thống kê">
-                <Button onClick={() => handleReport(record)} shape="circle" type="primary">
+                <Button onClick={() => handleReport(record)} type="link">
                   <PieChartOutlined />
                 </Button>
               </Tooltip>
-              <Divider type="vertical" />
               <Tooltip title="Chỉnh sửa">
                 <Button
                   onClick={() => handleEdit(record)}
-                  shape="circle"
                   disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
                 >
                   <EditOutlined />
                 </Button>
               </Tooltip>
-              <Divider type="vertical" />
               <Tooltip title="Xóa">
                 <Popconfirm
                   disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
@@ -119,7 +118,6 @@ const TaiChinhDotChi = () => {
                 >
                   <Button
                     danger
-                    shape="circle"
                     disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
                   >
                     <DeleteOutlined />
@@ -129,7 +127,7 @@ const TaiChinhDotChi = () => {
             </>
           }
         >
-          <Button icon={<MenuOutlined />} type="primary" />
+          <Button icon={<MenuOutlined />} type="link" />
         </Popover>
       ),
     },
@@ -139,13 +137,10 @@ const TaiChinhDotChi = () => {
     <>
       <TableBase
         columns={columns}
-        getData={getModel}
-        hascreate
-        dependencies={[page, limit, condition]}
+        dependencies={[page, limit]}
         modelName="dotchi"
         title="Đợt chi"
         Form={Form}
-        formType="Modal"
         widthDrawer={600}
       />
 

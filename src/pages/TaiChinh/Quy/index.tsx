@@ -1,5 +1,5 @@
 import TableBase from '@/components/Table';
-import type { IColumn } from '@/utils/interfaces';
+import { type IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Divider, Popconfirm, Tooltip } from 'antd';
@@ -22,25 +22,22 @@ const QuyTaiChinhPage = () => {
       dataIndex: 'maKhoanTrichLapQuy',
       align: 'center',
       width: 120,
-      search: 'search',
+      filterType: 'string',
     },
     {
       title: 'Tên khoản trích lập quỹ',
       dataIndex: 'tenKhoanTrichQuy',
-      align: 'center',
       width: 150,
-      search: 'search',
+      filterType: 'string',
     },
     {
       title: 'Năm tài chính',
       dataIndex: 'namTaiChinh',
-      align: 'center',
       width: 80,
     },
     {
       title: 'Số tiền',
       dataIndex: 'soTienQuy',
-      align: 'center',
       width: 80,
       render: (val) => inputFormat(val),
     },
@@ -52,18 +49,17 @@ const QuyTaiChinhPage = () => {
       render: (record: QuyTaiChinh.Record) => (
         <>
           <Tooltip title="Chỉnh sửa">
-            <Button onClick={() => handleEdit(record)} type="primary" shape="circle">
+            <Button onClick={() => handleEdit(record)} type="link">
               <EditOutlined />
             </Button>
           </Tooltip>
-          <Divider type="vertical" />
           <Tooltip title="Xóa">
             <Popconfirm
               onConfirm={() => deleteModel(record._id, getModel)}
               title="Bạn có chắc chắn muốn xóa quỹ này?"
               placement="topLeft"
             >
-              <Button danger shape="circle">
+              <Button danger type="link">
                 <DeleteOutlined />
               </Button>
             </Popconfirm>
@@ -76,13 +72,10 @@ const QuyTaiChinhPage = () => {
   return (
     <TableBase
       columns={columns}
-      getData={getModel}
-      hascreate
-      dependencies={[page, limit, condition]}
+      dependencies={[page, limit]}
       modelName="quytaichinh"
       title="Quỹ"
       Form={Form}
-      formType="Modal"
       widthDrawer={600}
     />
   );

@@ -1,5 +1,5 @@
 import TableBase from '@/components/Table';
-import type { IColumn } from '@/utils/interfaces';
+import { type IColumn } from '@/components/Table/typing';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Divider, Popconfirm, Switch, Tooltip } from 'antd';
 import { useModel } from 'umi';
@@ -39,14 +39,13 @@ const TaiChinhNguonChi = () => {
       dataIndex: 'ma',
       align: 'center',
       width: 80,
-      search: 'search',
+      filterType: 'string',
     },
     {
       title: 'Tên nguồn chi',
       dataIndex: 'name',
-      align: 'center',
       width: 150,
-      search: 'search',
+      filterType: 'string',
     },
     {
       title: 'Trạng thái',
@@ -56,6 +55,7 @@ const TaiChinhNguonChi = () => {
       render: (val, record) => (
         <Switch
           checked={record?.kichHoat}
+          size="small"
           onChange={
             !record?.kichHoat
               ? () => {
@@ -76,16 +76,10 @@ const TaiChinhNguonChi = () => {
       render: (record: NguonChi.Record) => (
         <>
           <Tooltip title="Chỉnh sửa">
-            <Button
-              onClick={() => handleEdit(record)}
-              type="primary"
-              shape="circle"
-              disabled={record?.kichHoat}
-            >
+            <Button onClick={() => handleEdit(record)} type="link" disabled={record?.kichHoat}>
               <EditOutlined />
             </Button>
           </Tooltip>
-          <Divider type="vertical" />
           <Tooltip title="Xóa">
             <Popconfirm
               disabled={record?.kichHoat}
@@ -93,7 +87,7 @@ const TaiChinhNguonChi = () => {
               title="Bạn có chắc chắn muốn xóa nguồn chi này?"
               placement="topLeft"
             >
-              <Button danger shape="circle" disabled={record?.kichHoat}>
+              <Button danger type="link" disabled={record?.kichHoat}>
                 <DeleteOutlined />
               </Button>
             </Popconfirm>
@@ -107,13 +101,10 @@ const TaiChinhNguonChi = () => {
   return (
     <TableBase
       columns={columns}
-      getData={getModel}
-      hascreate
-      dependencies={[page, limit, condition]}
+      dependencies={[page, limit]}
       modelName="nguonchi"
       title="Nguồn chi"
       Form={formTable}
-      formType="Modal"
       widthDrawer={600}
     />
   );

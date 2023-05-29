@@ -1,9 +1,9 @@
-import TableBaseStatic from '@/components/Table/Table';
-import { type IColumn } from '@/utils/interfaces';
+import { type IColumn } from '@/components/Table/typing';
 import { Modal, Tabs } from 'antd';
 import { useState } from 'react';
 import columns from './columns';
 import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
+import TableStaticData from '@/components/Table/TableStaticData';
 
 const ModalKetQuaImportChiTietThu = (props: {
   visible: boolean;
@@ -44,14 +44,14 @@ const ModalKetQuaImportChiTietThu = (props: {
       </Tabs>
 
       {tabActive === '1' ? (
-        <TableBaseStatic
+        <TableStaticData
           columns={columns}
           data={dataImport?.danhSachChiTietThu}
           addStt
           otherProps={{ size: 'small', scroll: { x: 1000 } }}
         />
       ) : (
-        <TableBaseStatic
+        <TableStaticData
           columns={columnLoi}
           data={dataImport?.danhSachLoi}
           addStt

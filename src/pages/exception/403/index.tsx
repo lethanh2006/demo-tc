@@ -11,7 +11,7 @@ const NotAccessible = () => (
     subTitle="Xin lỗi, bạn không có quyền truy cập trang này."
     extra={
       <Link to="/">
-        <Button type="primary">Về trang chủ</Button>
+        <Button type="link">Về trang chủ</Button>
       </Link>
     }
   />

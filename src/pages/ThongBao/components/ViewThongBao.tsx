@@ -97,7 +97,7 @@ const ViewThongBao = (props: { record?: ThongBao.Record; afterViewDetail?: () =>
 
         {pathname && afterViewDetail ? (
           <Col span={24}>
-            <Button type="primary" onClick={redirectNotif}>
+            <Button type="link" onClick={redirectNotif}>
               Xem chi tiết
             </Button>
           </Col>

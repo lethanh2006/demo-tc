@@ -1,14 +1,15 @@
-import Upload from '@/components/Upload/UploadMultiFile';
 import rules from '@/utils/rules';
 import { Button, Form, Modal, Select } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import ModalKetQuaImportChiTietThu from './ModalKetQuaImportChiTietThu';
+import UploadFile from '@/components/Upload/UploadFile';
+import { buildUpLoadFile } from '@/services/uploadFile';
 
 const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotThu?: string }) => {
   const { visible, setVisible, dotThu } = props;
   const { importChiTietThuModel, getModel, formSubmiting, dataImport } = useModel('chitietthu');
-  const { danhSach, getDotThuKichHoatModel } = useModel('dotthu');
+  const { danhSach, getDotThuKichHoatModel, setFormSubmiting } = useModel('dotthu');
   const [form] = Form.useForm();
   const [visibleResult, setVisibleResult] = useState(false);
 
@@ -21,6 +22,8 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotTh
   }, [dotThu]);
 
   const onFinish = async (values: any) => {
+    setFormSubmiting(true);
+    const url = await buildUpLoadFile(values, 'urlFileUpload');
     if (values.urlFile?.fileList?.length)
       importChiTietThuModel(values.dot ?? '', values.urlFile?.fileList?.[0]?.originFileObj).then(
         () => {
@@ -28,6 +31,7 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotTh
           setVisibleResult(true);
           getModel();
           form.resetFields();
+          setFormSubmiting(false);
         },
       );
   };
@@ -61,7 +65,7 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotTh
             rules={[...rules.required, ...rules.fileRequired]}
             label="Danh sách thu"
           >
-            <Upload
+            <UploadFile
               otherProps={{
                 accept: '.xls, .xlsx',
                 maxCount: 1,
@@ -76,7 +80,7 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotTh
               loading={formSubmiting}
               style={{ marginRight: 8 }}
               htmlType="submit"
-              type="primary"
+              type="link"
             >
               Nhập dữ liệu
             </Button>

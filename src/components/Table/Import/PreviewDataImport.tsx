@@ -92,7 +92,7 @@ const PreviewDataImport = (props: { onChange: () => void; onBack: any }) => {
           </Button>
           <Button
             htmlType="submit"
-            type="primary"
+            type="link"
             onClick={() => onChange()}
             icon={<QuestionOutlined />}
             disabled={!dataImport?.length}

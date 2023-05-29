@@ -12,6 +12,8 @@ import rules from '@/utils/rules';
 import { Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
+import SelectKhoanThu from './SelectKhoanThu';
+import SelectNguonThu from '../../TaiChinhNguonThu/components/SelectnguonThu';
 
 const FormKhoanThu = (props: any) => {
   const [form] = Form.useForm();
@@ -72,6 +74,11 @@ const FormKhoanThu = (props: any) => {
               <Input placeholder="Tên khoản thu" />
             </Form.Item>
           </Col>
+          {/* <Col span={24}>
+            <Form.Item name="nguonThu" label="Nguồn thu" rules={[...rules.required]}>
+              <SelectNguonThu hasCreate={false} />
+            </Form.Item>
+          </Col> */}
           <Col xs={12}>
             <Form.Item
               name="ma"
