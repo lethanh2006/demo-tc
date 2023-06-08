@@ -50,10 +50,10 @@ const TableLocalData = (props: {
       )}
 
       <Table
-        size="small"
-        scroll={{ x: _.sum(finalColumns.map((item) => item.width ?? 80)) }}
-        columns={finalColumns as any[]}
-        dataSource={danhSach?.map((item, index) => ({ ...item, index: index + 1 }))}
+        scroll={{ x: 1000 }}
+        columns={columns.filter((item) => item.hide !== true) as any[]}
+        dataSource={danhSach.map((item, index) => ({ ...item, index: index + 1 }))}
+        bordered
         {...props?.otherProps}
       />
 
