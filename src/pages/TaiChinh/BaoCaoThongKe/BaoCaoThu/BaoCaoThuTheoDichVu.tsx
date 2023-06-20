@@ -56,9 +56,9 @@ const BaoCaoThuTheoDichVu = () => {
           {record?.duLieu.length ? (
             <ColumnChart
               height={500}
-              yLabel={record?.tenTrucY}
+              yLabel={[record?.tenTrucY]}
               xAxis={record?.duLieu?.map((item) => item.ten)}
-              yAxis={record?.duLieu?.map((item) => item.giaTri)}
+              yAxis={[record?.duLieu?.map((item) => item.giaTri)]}
             />
           ) : (
             <Empty description="Không có dữ liệu thống kê" style={{ margin: '32px 0' }} />

@@ -2,12 +2,12 @@ import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
-import { Button, Divider, Popconfirm, Tooltip } from 'antd';
+import { Button, Popconfirm, Tooltip } from 'antd';
 import { useModel } from 'umi';
 import Form from './components/Form';
 
 const QuyTaiChinhPage = () => {
-  const { setEdit, setVisibleForm, setRecord, getModel, page, limit, condition, deleteModel } =
+  const { setEdit, setVisibleForm, setRecord, getModel, page, limit, deleteModel } =
     useModel('quytaichinh');
 
   const handleEdit = (record: QuyTaiChinh.Record) => {
@@ -44,14 +44,12 @@ const QuyTaiChinhPage = () => {
     {
       title: 'Thao tác',
       align: 'center',
-      width: 80,
+      width: 90,
       fixed: 'right',
       render: (record: QuyTaiChinh.Record) => (
         <>
           <Tooltip title="Chỉnh sửa">
-            <Button onClick={() => handleEdit(record)} type="link">
-              <EditOutlined />
-            </Button>
+            <Button onClick={() => handleEdit(record)} type="link" icon={<EditOutlined />} />
           </Tooltip>
           <Tooltip title="Xóa">
             <Popconfirm
@@ -59,9 +57,7 @@ const QuyTaiChinhPage = () => {
               title="Bạn có chắc chắn muốn xóa quỹ này?"
               placement="topLeft"
             >
-              <Button danger type="link">
-                <DeleteOutlined />
-              </Button>
+              <Button danger type="link" icon={<DeleteOutlined />} />
             </Popconfirm>
           </Tooltip>
         </>

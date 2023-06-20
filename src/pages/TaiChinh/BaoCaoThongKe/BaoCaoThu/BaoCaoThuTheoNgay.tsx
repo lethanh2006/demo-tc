@@ -64,16 +64,16 @@ const BaoCaoThuTheoNgay = () => {
               {kieuHienThi === EKieuHienThi.NGAY ? (
                 <LineChart
                   height={500}
-                  yLabel={record?.tenTrucY}
+                  yLabel={[record?.tenTrucY]}
                   xAxis={record?.duLieu?.map((item) => item.ten)}
-                  yAxis={record?.duLieu?.map((item) => item.giaTri)}
+                  yAxis={[record?.duLieu?.map((item) => item.giaTri)]}
                 />
               ) : (
                 <ColumnChart
                   height={500}
-                  yLabel={record?.tenTrucY}
+                  yLabel={[record?.tenTrucY]}
                   xAxis={record?.duLieu?.map((item) => item.ten)}
-                  yAxis={record?.duLieu?.map((item) => item.giaTri)}
+                  yAxis={[record?.duLieu?.map((item) => item.giaTri)]}
                 />
               )}
             </>

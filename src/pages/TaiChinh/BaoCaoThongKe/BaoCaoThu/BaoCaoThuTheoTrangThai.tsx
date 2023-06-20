@@ -45,8 +45,8 @@ const BaoCaoThuTheoTrangThai = () => {
           {record?.length ? (
             <DonutChart
               xAxis={record.map((item) => ETrangThaiThanhToan?.[item.trangThai] ?? item.trangThai)}
-              yAxis={record.map((item) => item.giaTri ?? 0)}
-              yLabel="Số tiền"
+              yAxis={[record.map((item) => item.giaTri ?? 0)]}
+              yLabel={['Số tiền']}
               colors={record?.map((item) => EMauTrangThaiThanhToan?.[item.trangThai] ?? '#007EB9')}
             />
           ) : (
