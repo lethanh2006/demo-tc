@@ -1,18 +1,17 @@
-import { Tag } from 'antd';
-
+import { type IColumn } from '@/components/Table/typing';
+import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import {
   EMaTrangThaiThanhToan,
   EMauTrangThaiThanhToanTable,
   ETrangThaiThanhToan,
 } from '@/services/TaiChinh/constant';
-import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
-import { type IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
+import { Tag } from 'antd';
 
 const columns: IColumn<ChiTietThu.Record>[] = [
   {
     title: 'Mã thanh toán',
-    dataIndex: 'ma',
+    dataIndex: 'code',
     align: 'center',
     filterType: 'string',
     width: 100,
@@ -20,7 +19,7 @@ const columns: IColumn<ChiTietThu.Record>[] = [
   {
     title: 'Họ và tên',
     width: 150,
-    render: (val, rec) => rec.khachHang.hoTen,
+    render: (val, rec) => rec.customerInfo?.name,
   },
   {
     title: 'Đợt thu',
@@ -30,11 +29,11 @@ const columns: IColumn<ChiTietThu.Record>[] = [
   {
     title: 'Khoản thu',
     width: 150,
-    render: (val, rec) => rec.khoanThu?.ten,
+    render: (val, rec) => rec.product?.name,
   },
   {
     title: 'Trạng thái',
-    dataIndex: 'trangThai',
+    dataIndex: 'status',
     align: 'center',
     width: 140,
     render: (val: EMaTrangThaiThanhToan) => (
@@ -45,7 +44,7 @@ const columns: IColumn<ChiTietThu.Record>[] = [
   },
   {
     title: 'Số tiền phải thu',
-    dataIndex: 'soTienPhaiTra',
+    dataIndex: 'amountDue',
     filterType: 'number',
     sortable: true,
     width: 120,
@@ -53,7 +52,7 @@ const columns: IColumn<ChiTietThu.Record>[] = [
   },
   {
     title: 'Số tiền đã thu',
-    dataIndex: 'soTienDaTra',
+    dataIndex: 'amountPaid',
     filterType: 'number',
     sortable: true,
     width: 120,

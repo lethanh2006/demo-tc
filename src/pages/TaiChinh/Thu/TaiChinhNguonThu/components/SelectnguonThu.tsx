@@ -11,11 +11,11 @@ const SelectNguonThu = (props: {
   multiple?: boolean;
 }) => {
   const { value, onChange, hasCreate, multiple } = props;
-  const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } =
+  const { danhSach, setVisibleForm, visibleForm, setEdit, setRecord, getNguonThuKichHoatModel } =
     useModel('nguonthu');
 
   useEffect(() => {
-    if (!visibleForm) getAllModel();
+    if (!visibleForm) getNguonThuKichHoatModel();
   }, [visibleForm]);
 
   const onAddNew = () => {

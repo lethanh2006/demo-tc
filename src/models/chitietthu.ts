@@ -14,7 +14,7 @@ export default () => {
   const [dataImport, setDataImport] = useState<ChiTietThu.IDataImport>();
 
   const putThanhToanThuModel = async (
-    payload: { maChiTietThu: string; thoiGianThucHien: string; soTien: number },
+    payload: { maChiTietThu: string; transactionDate: string; amountPaid: number },
     setVisible?: boolean,
   ) => {
     try {

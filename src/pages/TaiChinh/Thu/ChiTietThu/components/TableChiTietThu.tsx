@@ -25,7 +25,7 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
   // };
   // const data:string= phanTach ? 'tach-hoa-don/page' : 'page'
 
-  const getData = () => getModel({ dotThu: dotThuCoDinh });
+  const getData = () => getModel({ dotThuId: dotThuCoDinh });
 
   const handleDetail = (rec: ChiTietThu.Record) => {
     setRecord(rec);
@@ -81,34 +81,37 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
         widthDrawer={800}
         hideCard
         otherProps={{ size: !!dotThuCoDinh ? 'small' : undefined }}
-      >
-        {!dotThuCoDinh && !phanTach ? (
-          <Space style={{ marginBottom: 12 }}>
-            <Dropdown
-              overlay={
-                <Menu>
-                  <Menu.Item
-                    key="1"
-                    onClick={() =>
-                      getTemplateImport().then((response) => {
-                        fileDownload(response.data, 'Biểu mẫu import Chi tiết thu.xlsx');
-                      })
-                    }
-                  >
-                    Tải biểu mẫu
-                  </Menu.Item>
-                  <Menu.Item key="2" onClick={() => setVisibleImport(true)}>
-                    Nhập dữ liệu
-                  </Menu.Item>
-                </Menu>
-              }
-            >
-              <Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
-            </Dropdown>
-            <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button>
-          </Space>
-        ) : null}
-      </TableBase>
+        otherButtons={[
+          <Space key="1">
+            {!dotThuCoDinh && !phanTach ? (
+              <>
+                <Dropdown
+                  overlay={
+                    <Menu>
+                      <Menu.Item
+                        key="1"
+                        onClick={() =>
+                          getTemplateImport().then((response) => {
+                            fileDownload(response.data, 'Biểu mẫu import Chi tiết thu.xlsx');
+                          })
+                        }
+                      >
+                        Tải biểu mẫu
+                      </Menu.Item>
+                      <Menu.Item key="2" onClick={() => setVisibleImport(true)}>
+                        Nhập dữ liệu
+                      </Menu.Item>
+                    </Menu>
+                  }
+                >
+                  <Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
+                </Dropdown>
+                <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button>
+              </>
+            ) : null}
+          </Space>,
+        ]}
+      />
 
       <Modal
         visible={visibleModal}

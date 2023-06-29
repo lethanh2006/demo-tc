@@ -1,48 +1,42 @@
+import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import {
   EDinhKy,
-  EMaDoiTuongApDung,
   EDoiTuongApDung,
-  LoaiTinhThueKhoanThu,
-  EMaLoaiTinhThueKhoanThu,
   ELoaiXuatHoaDon,
+  EMaDoiTuongApDung,
+  EMaLoaiTinhThueKhoanThu,
+  LoaiTinhThueKhoanThu,
   LoaiXuatHoaDon,
 } from '@/services/TaiChinh/constant';
-import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import rules from '@/utils/rules';
 import { Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
-import SelectKhoanThu from './SelectKhoanThu';
 import SelectNguonThu from '../../TaiChinhNguonThu/components/SelectnguonThu';
+import { resetFieldsForm } from '@/utils/utils';
 
 const FormKhoanThu = (props: any) => {
   const [form] = Form.useForm();
-  const { postModel, putModel, getModel, record, edit, setVisibleForm, formSubmiting } =
+  const { postModel, putModel, record, edit, setVisibleForm, formSubmiting, visibleForm } =
     useModel('khoanthu');
   const [thuTheoDot, setThuTheoDot] = useState<boolean>(
     record?.thuTheoDot ? record?.thuTheoDot : false,
   );
-  const { danhSach: danhSachNguonThu, getNguonThuKichHoatModel } = useModel('nguonthu');
   const [loaiTinhThue, setLoaiTinhThue] = useState<EMaLoaiTinhThueKhoanThu>(
     EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE,
   );
   const title: string = props.title;
 
   useEffect(() => {
-    getNguonThuKichHoatModel();
-  }, []);
-
-  useEffect(() => {
-    if (record?._id) form.setFieldsValue({ ...record, nguonThu: record?.nguonThu?._id });
-    else {
-      form.resetFields();
+    if (!visibleForm) {
+      resetFieldsForm(form);
       form.setFieldsValue({
         loaiTinhThue: EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE,
         xuatHoaDon: ELoaiXuatHoaDon.TRUC_TIEP,
       });
-    }
+    } else if (record?._id) form.setFieldsValue({ ...record, nguonThu: record?.nguonThu?._id });
     setLoaiTinhThue(record?.loaiTinhThue ?? EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE);
-  }, [record?._id]);
+  }, [record?._id, visibleForm]);
 
   const onFinish = async (values: KhoanThu.Record) => {
     const payload = {
@@ -52,36 +46,31 @@ const FormKhoanThu = (props: any) => {
     };
 
     if (edit) {
-      putModel(record?._id ?? '', payload, getModel)
+      putModel(record?._id ?? '', payload)
         .then()
         .catch((er) => console.log(er));
     } else
-      postModel(payload, getModel)
-        .then(() => form.resetFields())
+      postModel(payload)
+        .then()
         .catch((er) => console.log(er));
   };
 
   return (
-    <Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
+    <Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
       <Form onFinish={onFinish} form={form} layout="vertical">
-        <Row gutter={[12, 12]}>
+        <Row gutter={[12, 0]}>
           <Col xs={24}>
             <Form.Item
-              name="ten"
+              name="name"
               label="Tên khoản thu"
               rules={[...rules.required, ...rules.text, ...rules.length(250)]}
             >
               <Input placeholder="Tên khoản thu" />
             </Form.Item>
           </Col>
-          {/* <Col span={24}>
-            <Form.Item name="nguonThu" label="Nguồn thu" rules={[...rules.required]}>
-              <SelectNguonThu hasCreate={false} />
-            </Form.Item>
-          </Col> */}
           <Col xs={12}>
             <Form.Item
-              name="ma"
+              name="code"
               label="Mã khoản thu"
               rules={[...rules.required, ...rules.text, ...rules.length(20)]}
             >
@@ -89,17 +78,8 @@ const FormKhoanThu = (props: any) => {
             </Form.Item>
           </Col>
           <Col xs={24} md={12}>
-            <Form.Item name="nguonThu" label="Nguồn thu" rules={[...rules.required]}>
-              <Select
-                placeholder="Chọn nguồn thu"
-                options={danhSachNguonThu?.map((item) => ({
-                  key: item?._id,
-                  value: item?._id,
-                  label: item?.name,
-                }))}
-                showSearch
-                optionFilterProp="label"
-              />
+            <Form.Item name="nguonThuId" label="Nguồn thu" rules={[...rules.required]}>
+              <SelectNguonThu />
             </Form.Item>
           </Col>
 
@@ -155,7 +135,7 @@ const FormKhoanThu = (props: any) => {
           <Col span={24} md={12}>
             <Form.Item
               label="Đơn vị tính"
-              name="donViKhoanThu"
+              name="unitLabel"
               rules={[...rules.text, ...rules.length(20)]}
             >
               <Input placeholder="Đơn vị tính" />
@@ -188,17 +168,12 @@ const FormKhoanThu = (props: any) => {
           </Col>
         </Row>
 
-        <Form.Item style={{ textAlign: 'center', marginBottom: 0 }}>
-          <Button
-            loading={formSubmiting}
-            style={{ marginRight: 8 }}
-            htmlType="submit"
-            type="primary"
-          >
-            {!edit ? 'Thêm mới ' + title.toLocaleLowerCase() : 'Lưu lại'}
+        <div className="form-footer">
+          <Button loading={formSubmiting} htmlType="submit" type="primary">
+            {!edit ? 'Thêm mới ' : 'Lưu lại'}
           </Button>
-          <Button onClick={() => setVisibleForm(false)}>Đóng</Button>
-        </Form.Item>
+          <Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+        </div>
       </Form>
     </Card>
   );

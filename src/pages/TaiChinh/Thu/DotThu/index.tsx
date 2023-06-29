@@ -56,6 +56,7 @@ const TaiChinhDotThu = () => {
     {
       title: 'Thời gian',
       width: 120,
+      align: 'center',
       render: (val, rec) =>
         [
           moment(rec.thoiGianBatDau).format('DD/MM/YYYY'),
@@ -94,19 +95,23 @@ const TaiChinhDotThu = () => {
           content={
             <>
               <Tooltip title="Thống kê">
-                <Button onClick={() => handleReport(record)} type="link">
-                  <PieChartOutlined />
-                </Button>
+                <Button
+                  onClick={() => handleReport(record)}
+                  shape="circle"
+                  icon={<PieChartOutlined />}
+                />
               </Tooltip>
+              <Divider type="vertical" />
               <Tooltip title="Chỉnh sửa">
                 <Button
-                  type="link"
+                  type="primary"
+                  shape="circle"
                   onClick={() => handleEdit(record)}
                   disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-                >
-                  <EditOutlined />
-                </Button>
+                  icon={<EditOutlined />}
+                />
               </Tooltip>
+              <Divider type="vertical" />
               <Tooltip title="Xóa">
                 <Popconfirm
                   disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
@@ -115,12 +120,11 @@ const TaiChinhDotThu = () => {
                   placement="topLeft"
                 >
                   <Button
-                    type="link"
                     danger
+                    shape="circle"
+                    icon={<DeleteOutlined />}
                     disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-                  >
-                    <DeleteOutlined />
-                  </Button>
+                  />
                 </Popconfirm>
               </Tooltip>
             </>

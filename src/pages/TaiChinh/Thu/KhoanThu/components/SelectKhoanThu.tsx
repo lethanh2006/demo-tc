@@ -3,37 +3,51 @@ import { Button, Modal, Select } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormNguonChi from './Form';
+import { EOperatorType } from '@/components/Table/constant';
 
 const SelectKhoanThu = (props: {
   value?: string;
   onChange?: any;
   hasCreate?: boolean;
   multiple?: boolean;
+  disabled?: boolean;
+  condition?: { nguonThuId?: string };
+  filters?: { nguonThus?: string[] };
 }) => {
-  const { value, onChange, hasCreate, multiple } = props;
+  const { value, onChange, hasCreate, multiple, disabled, condition, filters } = props;
   const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } =
     useModel('khoanthu');
 
   useEffect(() => {
-    if (!visibleForm) getAllModel();
-  }, [visibleForm]);
+    if (!visibleForm)
+      getAllModel(false, undefined, condition, [
+        {
+          active: true,
+          field: 'nguonThuId',
+          values: filters?.nguonThus ?? [],
+          operator: EOperatorType.INCLUDE,
+        },
+      ]);
+  }, [visibleForm, JSON.stringify(condition), JSON.stringify(filters)]);
 
   const onAddNew = () => {
     setRecord(undefined);
     setEdit(false);
     setVisibleForm(true);
   };
+
   return (
     <div style={{ display: 'flex', gap: 8 }}>
       <div className={hasCreate !== false ? 'width-select-custom' : 'fullWidth'}>
         <Select
           mode={multiple ? 'multiple' : undefined}
           value={value}
+          disabled={disabled}
           onChange={onChange}
           options={danhSach.map((item) => ({
             key: item._id,
             value: item._id,
-            label: `${item.ten} - ${item.ma}`,
+            label: `${item.name} - ${item.code}`,
           }))}
           showSearch
           optionFilterProp="label"

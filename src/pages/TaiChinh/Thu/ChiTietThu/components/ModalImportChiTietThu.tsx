@@ -1,10 +1,9 @@
+import UploadFile from '@/components/Upload/UploadFile';
 import rules from '@/utils/rules';
 import { Button, Form, Modal, Select } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import ModalKetQuaImportChiTietThu from './ModalKetQuaImportChiTietThu';
-import UploadFile from '@/components/Upload/UploadFile';
-import { buildUpLoadFile } from '@/services/uploadFile';
 
 const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotThu?: string }) => {
   const { visible, setVisible, dotThu } = props;
@@ -22,8 +21,6 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotTh
   }, [dotThu]);
 
   const onFinish = async (values: any) => {
-    setFormSubmiting(true);
-    const url = await buildUpLoadFile(values, 'urlFileUpload');
     if (values.urlFile?.fileList?.length)
       importChiTietThuModel(values.dot ?? '', values.urlFile?.fileList?.[0]?.originFileObj).then(
         () => {
@@ -75,17 +72,12 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotTh
             />
           </Form.Item>
 
-          <Form.Item style={{ textAlign: 'center', marginBottom: 0 }}>
-            <Button
-              loading={formSubmiting}
-              style={{ marginRight: 8 }}
-              htmlType="submit"
-              type="link"
-            >
+          <div className="form-footer">
+            <Button loading={formSubmiting} htmlType="submit" type="primary">
               Nhập dữ liệu
             </Button>
-            <Button onClick={() => setVisible(false)}>Đóng</Button>
-          </Form.Item>
+            <Button onClick={() => setVisible(false)}>Hủy</Button>
+          </div>
         </Form>
       </Modal>
 

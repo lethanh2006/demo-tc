@@ -10,11 +10,11 @@ const ChiTietThuPage = () => {
       <Tabs activeKey={tabActive} onChange={(tab) => setTabActive(tab)} style={{ marginBottom: 6 }}>
         <Tabs.TabPane
           key="1"
-          tab={<span style={{ fontSize: 16, fontWeight: 500 }}>Chi tiết thu</span>}
+          tab={<span style={{ fontSize: 16, fontWeight: 600 }}>Chi tiết thu</span>}
         />
         <Tabs.TabPane
           key="2"
-          tab={<span style={{ fontSize: 16, fontWeight: 500 }}>Phân tách chi tiết</span>}
+          tab={<span style={{ fontSize: 16, fontWeight: 600 }}>Phân tách chi tiết</span>}
         />
       </Tabs>
 

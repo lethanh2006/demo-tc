@@ -6,17 +6,27 @@ import {
 } from '@/services/TaiChinh/constant';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import rules from '@/utils/rules';
-import { inputFormat, inputParse } from '@/utils/utils';
+import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
+import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
 
 const FormItem = (props: any) => {
   const [form] = Form.useForm();
   const { khoanThu: khoanThuCoDinh } = props;
-  const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting } =
-    useModel('mucthu');
+  const title: string = props.title;
+  const {
+    record,
+    setVisibleForm,
+    edit,
+    postModel,
+    putModel,
+    getModel,
+    formSubmiting,
+    visibleForm,
+  } = useModel('mucthu');
   const {
     danhSach: danhSachKhoanThu,
     record: recordKhoanThu,
@@ -66,15 +76,15 @@ const FormItem = (props: any) => {
   };
 
   useEffect(() => {
-    if (record?._id) form.setFieldsValue(record);
-    else form.resetFields();
-    form.setFieldsValue({ khoanThu: khoanThuCoDinh ?? record?.khoanThu?._id });
-  }, [record?._id]);
+    if (!visibleForm) resetFieldsForm(form);
+    else if (record?._id) form.setFieldsValue(record);
+    form.setFieldsValue({ khoanThu: khoanThuCoDinh ?? record?.product?._id });
+  }, [record?._id, visibleForm]);
 
   useEffect(() => {
-    setDonViTienTe(record?.donViTienTe ?? 'VNĐ');
-    if (record?.khoanThu?._id || khoanThuCoDinh)
-      onChangeKhoanThu(khoanThuCoDinh ?? record?.khoanThu._id);
+    setDonViTienTe(record?.currency ?? 'VNĐ');
+    if (record?.product?._id || khoanThuCoDinh)
+      onChangeKhoanThu(khoanThuCoDinh ?? record?.product._id);
     else setRecordKhoanThu(undefined);
   }, [record?._id, khoanThuCoDinh]);
 
@@ -86,13 +96,12 @@ const FormItem = (props: any) => {
     };
 
     if (edit) {
-      putModel(record?._id ?? '', payload, () => getModel({ khoanThu: khoanThuCoDinh }))
+      putModel(record?._id ?? '', payload, () => getModel({ productId: khoanThuCoDinh }))
         .then()
         .catch((er) => console.log(er));
     } else
-      postModel(payload, () => getModel({ khoanThu: khoanThuCoDinh }))
+      postModel(payload, () => getModel({ productId: khoanThuCoDinh }))
         .then(() => {
-          form.resetFields();
           if (!khoanThuCoDinh) setRecordKhoanThu(undefined);
         })
         .catch((er) => console.log(er));
@@ -206,12 +215,12 @@ const FormItem = (props: any) => {
   );
 
   return (
-    <Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
+    <Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
       <Form onFinish={onFinish} form={form} layout="vertical">
         <Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
           <Col md={12}>
             <Form.Item
-              name="ten"
+              name="name"
               label="Tên mức thu"
               rules={[...rules.required, ...rules.text, ...rules.length(250)]}
             >
@@ -220,7 +229,7 @@ const FormItem = (props: any) => {
           </Col>
           <Col md={12}>
             <Form.Item
-              name="ma"
+              name="code"
               label="Mã mức thu"
               rules={[...rules.required, ...rules.text, ...rules.length(20)]}
             >
@@ -229,7 +238,7 @@ const FormItem = (props: any) => {
           </Col>
 
           <Col md={12}>
-            <Form.Item name="donGia" label="Mức thu" rules={[...rules.required]}>
+            <Form.Item name="unitAmount" label="Mức thu" rules={[...rules.required]}>
               <InputNumber
                 placeholder="Mức thu"
                 min={0}
@@ -243,19 +252,8 @@ const FormItem = (props: any) => {
           </Col>
 
           <Col md={12}>
-            <Form.Item name="khoanThu" label="Khoản thu" rules={[...rules.required]}>
-              <Select
-                options={danhSachKhoanThu?.map((item) => ({
-                  key: item._id,
-                  value: item._id,
-                  label: item.ma + ' - ' + item.ten,
-                }))}
-                onChange={onChangeKhoanThu}
-                placeholder="Chọn khoản thu"
-                disabled={!!khoanThuCoDinh}
-                showSearch
-                optionFilterProp="label"
-              />
+            <Form.Item name="productId" label="Khoản thu" rules={[...rules.required]}>
+              <SelectKhoanThu onChange={onChangeKhoanThu} disabled={!!khoanThuCoDinh} />
             </Form.Item>
           </Col>
         </Row>
@@ -280,17 +278,12 @@ const FormItem = (props: any) => {
           </Row>
         ) : null}
 
-        <Form.Item style={{ textAlign: 'center', marginBottom: 0 }}>
-          <Button
-            loading={formSubmiting}
-            style={{ marginRight: 8 }}
-            htmlType="submit"
-            type="primary"
-          >
-            {!edit ? 'Thêm mức thu' : 'Lưu lại'}
+        <div className="form-footer">
+          <Button loading={formSubmiting} htmlType="submit" type="primary">
+            {!edit ? 'Thêm mới ' : 'Lưu lại'}
           </Button>
-          <Button onClick={() => setVisibleForm(false)}>Đóng</Button>
-        </Form.Item>
+          <Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+        </div>
       </Form>
     </Card>
   );

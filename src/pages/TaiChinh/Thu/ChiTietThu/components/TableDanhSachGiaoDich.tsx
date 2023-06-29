@@ -24,14 +24,14 @@ const TableDanhSachGiaoDich = (props: any) => {
   const columns: IColumn<ChiTietThu.IThongTinGiaoDich>[] = [
     {
       title: 'Số tiền',
-      dataIndex: 'soTien',
+      dataIndex: 'amountPaid',
       width: 80,
       align: 'center',
       render: (val) => inputFormat(val),
     },
     {
       title: 'Thời gian',
-      dataIndex: 'thoiGianThucHien',
+      dataIndex: 'transactionDate',
       width: 120,
       align: 'center',
       render: (val) => moment(val).format('HH:mm DD/MM/YYYY'),
@@ -39,7 +39,7 @@ const TableDanhSachGiaoDich = (props: any) => {
     { title: 'Người thực hiện', dataIndex: ['tacNhanXuLy', 'ten'], width: 120, align: 'center' },
     {
       title: 'Hình thức',
-      dataIndex: 'loaiThanhToan',
+      dataIndex: 'paymentType',
       width: 120,
       align: 'center',
       // render: (val) => ELoaiThanhToan?.[val] ?? '',
@@ -52,7 +52,7 @@ const TableDanhSachGiaoDich = (props: any) => {
         <Button
           icon={<EditOutlined />}
           onClick={() => {
-            form.setFieldsValue({ ...rec, thoiGianThucHien: moment(rec.thoiGianThucHien) });
+            form.setFieldsValue({ ...rec, transactionDate: moment(rec.transactionDate) });
             setVisibleModal(true);
           }}
         />
@@ -76,7 +76,7 @@ const TableDanhSachGiaoDich = (props: any) => {
         bodyStyle={{ paddingTop: 12 }}
       >
         <Form form={form} layout="vertical" onFinish={onFinish}>
-          <Form.Item name="soTien" label="Số tiền" rules={[...rules.required]}>
+          <Form.Item name="amountPaid" label="Số tiền" rules={[...rules.required]}>
             <InputNumber
               placeholder="Số tiền đã trả"
               min={0}
@@ -86,11 +86,7 @@ const TableDanhSachGiaoDich = (props: any) => {
             />
           </Form.Item>
 
-          <Form.Item
-            name="thoiGianThucHien"
-            label="Thời gian thực hiện"
-            rules={[...rules.required]}
-          >
+          <Form.Item name="transactionDate" label="Thời gian thực hiện" rules={[...rules.required]}>
             <MyDatePicker
               placeholder="Thời gian thực hiện"
               style={{ width: '100%' }}
@@ -99,12 +95,12 @@ const TableDanhSachGiaoDich = (props: any) => {
             />
           </Form.Item>
 
-          <Form.Item style={{ textAlign: 'center', marginBottom: 0, marginTop: 18 }}>
-            <Button style={{ marginRight: 8 }} htmlType="submit" type="primary">
+          <div className="form-footer">
+            <Button htmlType="submit" type="primary">
               Cập nhật
             </Button>
-            <Button onClick={() => setVisibleModal(false)}>Đóng</Button>
-          </Form.Item>
+            <Button onClick={() => setVisibleModal(false)}>Hủy</Button>
+          </div>
         </Form>
       </Modal>
     </Row>

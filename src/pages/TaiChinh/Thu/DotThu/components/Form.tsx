@@ -1,43 +1,43 @@
+import UploadFile from '@/components/Upload/UploadFile';
+import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
 import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
-import { blobToBase64 } from '@/utils/utils';
+import { blobToBase64, resetFieldsForm } from '@/utils/utils';
 import { DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
-import { Button, Card, Col, DatePicker, Form, Input, Popover, Row, Select } from 'antd';
+import { Button, Card, Col, DatePicker, Form, Input, Popover, Row } from 'antd';
+import fileDownload from 'js-file-download';
 import moment, { type Moment } from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import ModalKetQuaImportChiTietThu from '../../ChiTietThu/components/ModalKetQuaImportChiTietThu';
-import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu/chitietthu';
-import fileDownload from 'js-file-download';
-import UploadFile from '@/components/Upload/UploadFile';
+import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
+import SelectMucThu from '../../MucThu/components/Select';
+import SelectNguonThu from '../../TaiChinhNguonThu/components/SelectnguonThu';
 
-const FormDotThu = () => {
+const FormDotThu = (props: any) => {
   const [form] = Form.useForm();
-  const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting } =
+  const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm } =
     useModel('dotthu');
-  const { danhSach: danhSachNguonThu, getNguonThuKichHoatModel } = useModel('nguonthu');
-  const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
-  const { danhSach: danhSachMucThu, getAllModel: getAllMucThu } = useModel('mucthu');
   const [visibleResult, setVisibleResult] = useState(false);
   const [dataImport, setDataImport] = useState<ChiTietThu.IDataImport>();
+  const [nguonThus, setNguonThus] = useState<string[]>();
+  const [products, setProducts] = useState<string[]>();
+  const title: string = props.title;
 
   const onChangeNguonThu = (nguonThu: string[]) => {
-    getAllKhoanThu(false, undefined, { nguonThu: { $in: nguonThu } });
+    setNguonThus(nguonThu);
     form.setFieldsValue({ danhSachKhoanThu: [], danhSachMucThu: [] });
   };
 
   const onChangeKhoanThu = (khoanThu: string[]) => {
-    getAllMucThu(false, undefined, { khoanThu: { $in: khoanThu } });
+    setProducts(khoanThu);
     form.setFieldsValue({ danhSachMucThu: [] });
   };
 
   useEffect(() => {
-    getNguonThuKichHoatModel();
-  }, []);
-
-  useEffect(() => {
-    if (record?._id)
+    if (!visibleForm) resetFieldsForm(form);
+    else if (record?._id)
       form.setFieldsValue({
         ...record,
         thoiGian:
@@ -48,13 +48,12 @@ const FormDotThu = () => {
         danhSachKhoanThu: record?.danhSachKhoanThu?.map((item: any) => item._id) ?? [],
         danhSachMucThu: record?.danhSachMucThu?.map((item: any) => item._id) ?? [],
       });
-    else form.resetFields();
 
     if (record?.danhSachNguonThu)
       onChangeNguonThu(record.danhSachNguonThu.map((item: any) => item._id));
     if (record?.danhSachKhoanThu)
       onChangeKhoanThu(record.danhSachKhoanThu.map((item: any) => item._id));
-  }, [record?._id]);
+  }, [record?._id, visibleForm]);
 
   const onFinish = async (values: DotThu.Record & { thoiGian: Moment[]; urlFile: any }) => {
     const { urlFile, thoiGian, ...val } = values;
@@ -71,14 +70,12 @@ const FormDotThu = () => {
     };
 
     if (edit) {
-      putModel(record?._id ?? '', payload, getModel)
+      putModel(record?._id ?? '', payload)
         .then()
         .catch((er) => console.log(er));
     } else
-      postModel(payload, getModel)
+      postModel(payload)
         .then((res: any) => {
-          form.resetFields();
-
           if (fileBase64) {
             // Nếu nhập danh sách trong lúc tạo
             setDataImport(res?.chiTietThu); // Thì show modal kết quả xử lý import
@@ -89,7 +86,7 @@ const FormDotThu = () => {
   };
 
   return (
-    <Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
+    <Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
       <Form onFinish={onFinish} form={form} layout="vertical">
         <Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
           <Col span={24}>
@@ -114,44 +111,18 @@ const FormDotThu = () => {
 
           <Col span={24}>
             <Form.Item name={'danhSachNguonThu'} label="Nguồn thu">
-              <Select
-                options={danhSachNguonThu?.map((item) => ({
-                  key: item._id,
-                  value: item._id,
-                  label: [item.ma, item.name].join(' - '),
-                }))}
-                mode="multiple"
-                onChange={onChangeNguonThu}
-                placeholder="Chọn các nguồn thu"
-              />
+              <SelectNguonThu multiple onChange={onChangeNguonThu} />
             </Form.Item>
           </Col>
 
           <Col span={24}>
             <Form.Item name={'danhSachKhoanThu'} label="Khoản thu">
-              <Select
-                options={danhSachKhoanThu?.map((item) => ({
-                  key: item._id,
-                  value: item._id,
-                  label: [item.ma, item.ten].join(' - '),
-                }))}
-                mode="multiple"
-                onChange={onChangeKhoanThu}
-                placeholder="Chọn các khoản thu"
-              />
+              <SelectKhoanThu multiple onChange={onChangeKhoanThu} filters={{ nguonThus }} />
             </Form.Item>
           </Col>
           <Col span={24}>
             <Form.Item name={'danhSachMucThu'} label="Mức thu">
-              <Select
-                options={danhSachMucThu?.map((item) => ({
-                  key: item._id,
-                  value: item._id,
-                  label: [item.ma, item.ten].join(' - '),
-                }))}
-                mode="multiple"
-                placeholder="Chọn các mức thu"
-              />
+              <SelectMucThu multiple filters={{ products }} />
             </Form.Item>
           </Col>
 
@@ -203,17 +174,12 @@ const FormDotThu = () => {
           ) : null}
         </Row>
 
-        <Form.Item style={{ textAlign: 'center', marginBottom: 0 }}>
-          <Button
-            loading={formSubmiting}
-            style={{ marginRight: 8 }}
-            htmlType="submit"
-            type="primary"
-          >
-            {!edit ? 'Thêm đợt thu' : 'Lưu lại'}
+        <div className="form-footer">
+          <Button loading={formSubmiting} htmlType="submit" type="primary">
+            {!edit ? 'Thêm mới ' : 'Lưu lại'}
           </Button>
-          <Button onClick={() => setVisibleForm(false)}>Đóng</Button>
-        </Form.Item>
+          <Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+        </div>
       </Form>
 
       {dataImport ? (

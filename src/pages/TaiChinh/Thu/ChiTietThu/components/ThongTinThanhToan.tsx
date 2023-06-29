@@ -1,14 +1,15 @@
-import { ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import MyDatePicker from '@/components/MyDatePicker';
 import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
+import { ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { EditOutlined } from '@ant-design/icons';
-import { Button, Card, Col, DatePicker, Descriptions, Form, InputNumber, Row, Tabs } from 'antd';
+import { Button, Card, Col, Descriptions, Form, InputNumber, Row, Tabs } from 'antd';
+import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import TableDanhSachGiaoDich from './TableDanhSachGiaoDich';
 import TableDanhSachKhoanThu from './TableDanhSachKhoanThu';
-import moment from 'moment';
 
 const ThongTinThanhToan = (props: { setVisible: any }) => {
   const { setVisible } = props;
@@ -17,15 +18,15 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
   const [form] = Form.useForm();
 
   useEffect(() => {
-    form.setFieldsValue({ thoiGianThucHien: moment() });
+    form.setFieldsValue({ transactionDate: moment() });
   }, [record?._id]);
 
   const onFinish = (val: ChiTietThu.IThongTinGiaoDich) => {
     putThanhToanThuModel(
       {
-        maChiTietThu: record?.ma ?? '',
-        soTien: val.soTien,
-        thoiGianThucHien: val.thoiGianThucHien,
+        maChiTietThu: record?.code ?? '',
+        amountPaid: val.amountPaid,
+        transactionDate: val.transactionDate,
       },
       false,
     ).then(() => {
@@ -40,10 +41,10 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
       <Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
         <Col span={24}>
           <b>Trạng thái:</b>{' '}
-          {record?.trangThai ? ETrangThaiThanhToan?.[record.trangThai] : <i>Đang cập nhật</i>}
+          {record?.status ? ETrangThaiThanhToan?.[record.status] : <i>Đang cập nhật</i>}
         </Col>
         <Col span={24}>
-          <b>Họ và tên người nộp:</b> {record?.khachHang?.hoTen ?? <i>Đang cập nhật</i>}
+          <b>Họ và tên người nộp:</b> {record?.customerInfo?.name ?? <i>Đang cập nhật</i>}
         </Col>
       </Row>
 
@@ -98,16 +99,16 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
       <Form form={form} onFinish={onFinish} layout="vertical">
         <Descriptions column={1} bordered>
           <Descriptions.Item label="Số tiền phải thu">
-            {inputFormat(record?.soTienPhaiTra ?? 0)}
+            {inputFormat(record?.amountDue ?? 0)}
           </Descriptions.Item>
           <Descriptions.Item label="Số tiền đã thu">
-            {inputFormat(record?.soTienDaTra ?? 0)}
+            {inputFormat(record?.amountPaid ?? 0)}
           </Descriptions.Item>
           <Descriptions.Item label="Số tiền còn lại phải thu">
-            {inputFormat(record?.soTienConLai ?? 0)}
+            {inputFormat(record?.amountRemaining ?? 0)}
           </Descriptions.Item>
           <Descriptions.Item label="Số tiền hoàn trả">
-            {inputFormat(record?.soTienHoanTra ?? 0)}
+            {inputFormat(record?.amountRefund ?? 0)}
           </Descriptions.Item>
           <Descriptions.Item label="Thanh toán">
             <Form.Item name="soTien" label="" rules={[...rules.required]}>
@@ -121,10 +122,9 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
             </Form.Item>
           </Descriptions.Item>
           <Descriptions.Item label="Thời gian thanh toán">
-            <Form.Item name="thoiGianThucHien" label="" rules={[...rules.required]}>
-              <DatePicker
+            <Form.Item name="transactionDate" label="" rules={[...rules.required]}>
+              <MyDatePicker
                 placeholder="Thời gian thanh toán"
-                style={{ width: '100%' }}
                 showTime
                 format={'HH:mm DD/MM/YYYY'}
               />
@@ -143,9 +143,9 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
         <Tabs.TabPane key={'2'} tab="Lịch sử thanh toán" />
       </Tabs>
       {activeTab === '1' ? (
-        <TableDanhSachKhoanThu value={record?.danhSachSanPham ?? []} />
+        <TableDanhSachKhoanThu value={record?.items ?? []} />
       ) : (
-        <TableDanhSachGiaoDich value={record?.danhSachGiaoDich ?? []} onChange={onFinish} />
+        <TableDanhSachGiaoDich value={record?.paidHistory ?? []} onChange={onFinish} />
       )}
 
       <div style={{ display: 'flex', justifyContent: 'center', marginTop: 18 }}>

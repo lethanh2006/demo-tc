@@ -5,7 +5,6 @@ import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { history, useAccess } from 'umi';
 import './style.less';
-import { MaDichVuVps } from '@/utils/constants';
 
 export const OneSignalDataToPath = (oneSignalData: any, sinhVien: boolean, nhanVien: boolean) => {
   let path = '';
@@ -32,15 +31,15 @@ export const OneSignalDataToPath = (oneSignalData: any, sinhVien: boolean, nhanV
     case 'THAC_MAC_DIEM':
       path = '/hoctap/gochoctap';
       break;
-    case 'DICH_VU_MOT_CUA':
-      // path = sinhVien ? '/dichvumotcuasv' : '/vanphongsonhanvien/lichsu';
-      path = sinhVien
-        ? '/dichvumotcuasv'
-        : oneSignalData?.maDichVu === MaDichVuVps.BAO_CAO_SU_CO
-        ? '/vanphongso/baocaosuco'
-        : oneSignalData?.maDichVu === MaDichVuVps.MUON_PHONG_HOC
-        ? '/vanphongso/phonghop/dondangky'
-        : '/vanphongso/xecong/dondangky';
+      // case 'DICH_VU_MOT_CUA':
+      //   // path = sinhVien ? '/dich-vu-mot-cua-sinh-vien' : '/vanphongsonhanvien/lichsu';
+      //   path = sinhVien
+      //     ? '/dich-vu-mot-cua-sinh-vien'
+      //     : oneSignalData?.maDichVu === MaDichVuVps.BAO_CAO_SU_CO
+      //     ? '/vanphongso/baocaosuco'
+      //     : oneSignalData?.maDichVu === MaDichVuVps.MUON_PHONG_HOC
+      //     ? '/vanphongso/phonghop/dondangky'
+      //     : '/vanphongso/xecong/dondangky';
 
       break;
     default:
@@ -95,7 +94,7 @@ const ViewThongBao = (props: { record?: ThongBao.IRecord; afterViewDetail?: () =
 
         {pathname && afterViewDetail ? (
           <Col span={24}>
-            <Button type="link" onClick={redirectNotif}>
+            <Button type="primary" onClick={redirectNotif}>
               Xem chi tiết
             </Button>
           </Col>

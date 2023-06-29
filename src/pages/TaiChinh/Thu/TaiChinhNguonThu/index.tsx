@@ -1,19 +1,16 @@
 import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
-import { Button, Divider, Popconfirm, Switch, Tooltip } from 'antd';
+import { Button, Popconfirm, Switch, Tooltip } from 'antd';
 import { useModel } from 'umi';
 import Form from './components/Form';
 
 const TaiChinhNguonThu = () => {
   const {
-    setEdit,
-    setVisibleForm,
-    setRecord,
     getModel,
     page,
     limit,
-    condition,
+    handleEdit,
     deleteModel,
     kichHoatNguonThuModel,
     tatKichHoatNguonThuModel,
@@ -25,12 +22,6 @@ const TaiChinhNguonThu = () => {
 
   const handleTatKichHoat = (record: NguonThu.Record) => {
     tatKichHoatNguonThuModel(record?._id, getModel);
-  };
-
-  const handleEdit = (record: NguonThu.Record) => {
-    setRecord(record);
-    setVisibleForm(true);
-    setEdit(true);
   };
 
   const columns: IColumn<NguonThu.Record>[] = [
@@ -56,15 +47,7 @@ const TaiChinhNguonThu = () => {
         <Switch
           checked={record?.kichHoat}
           size="small"
-          onChange={
-            !record?.kichHoat
-              ? () => {
-                  handleKichHoat(record);
-                }
-              : () => {
-                  handleTatKichHoat(record);
-                }
-          }
+          onChange={() => (!record?.kichHoat ? handleKichHoat(record) : handleTatKichHoat(record))}
         />
       ),
     },
@@ -76,9 +59,12 @@ const TaiChinhNguonThu = () => {
       render: (record: NguonThu.Record) => (
         <>
           <Tooltip title="Chỉnh sửa">
-            <Button onClick={() => handleEdit(record)} type="link" disabled={record?.kichHoat}>
-              <EditOutlined />
-            </Button>
+            <Button
+              onClick={() => handleEdit(record)}
+              type="link"
+              disabled={record?.kichHoat}
+              icon={<EditOutlined />}
+            />
           </Tooltip>
           <Tooltip title="Xóa">
             <Popconfirm
@@ -87,9 +73,7 @@ const TaiChinhNguonThu = () => {
               title="Bạn có chắc chắn muốn xóa nguồn thu này?"
               placement="topLeft"
             >
-              <Button danger type="link" disabled={record?.kichHoat}>
-                <DeleteOutlined />
-              </Button>
+              <Button danger type="link" disabled={record?.kichHoat} icon={<DeleteOutlined />} />
             </Popconfirm>
           </Tooltip>
         </>

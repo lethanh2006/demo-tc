@@ -4,14 +4,13 @@ import type { KhoanThu } from '../KhoanThu/typings';
 declare module MucThu {
   export interface Record {
     _id: string;
-    donViTienTe: string; //'string';
-    donGia: number; // 0;
-    ten: string; //'string';
-    ma: string; //'string';
-    // nguonThu: NguonThu.Record;
-    khoanThuId: string;
-    khoanThu: KhoanThu.Record; // {};
-    kichHoat: boolean; // true;
+    currency: string; //'string';
+    unitAmount: number; // 0;
+    name: string; //'string';
+    code: string; //'string';
+    productId: string;
+    product: KhoanThu.Record; // {};
+    active: boolean; // true;
     loc: {
       [EMaDoiTuongApDung]: any;
     };
@@ -20,6 +19,7 @@ declare module MucThu {
     nam?: number;
     hocKy?: string;
     namHoc?: string;
+    metadata?: any;
   }
 
   export interface IDataImport {

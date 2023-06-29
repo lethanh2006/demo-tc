@@ -29,24 +29,24 @@ const ModalImportMucThu = (props: { visible: boolean; setVisible: any }) => {
   const columns: IColumn<MucThu.Record>[] = [
     {
       title: 'Mã',
-      dataIndex: 'ma',
+      dataIndex: 'code',
       align: 'center',
       width: 80,
       filterType: 'string',
     },
     {
       title: 'Tên mức thu',
-      dataIndex: 'ten',
+      dataIndex: 'name',
       align: 'center',
       width: 150,
       filterType: 'string',
     },
     {
       title: 'Mức thu',
-      dataIndex: 'donGia',
+      dataIndex: 'unitAmount',
       align: 'center',
       width: 80,
-      render: (val, rec) => inputFormat(val) + ' ' + rec.donViTienTe,
+      render: (val, rec) => inputFormat(val) + ' ' + rec.currency,
     },
     {
       title: 'Khoản thu',

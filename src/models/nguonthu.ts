@@ -26,13 +26,13 @@ export default () => {
   };
 
   const getNguonThuKichHoatModel = async () => {
-    return getAllModel(false, null, { kichHoat: true });
+    return getAllModel(false, undefined, { kichHoat: true });
   };
 
   return {
+    ...objInit,
     kichHoatNguonThuModel,
     tatKichHoatNguonThuModel,
-    ...objInit,
     getNguonThuKichHoatModel,
   };
 };
