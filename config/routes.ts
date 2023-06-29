@@ -47,6 +47,12 @@
     component: './TrangChu',
     icon: 'HomeOutlined',
   },
+  {
+    path: '/gioi-thieu',
+    name: 'About',
+    component: './TienIch/GioiThieu',
+    hideInMenu: true,
+  },
 
   // TAI CHINH
 

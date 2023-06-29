@@ -1,5 +1,7 @@
+import { type ThongBao } from '@/services/ThongBao/typing';
 import { Avatar, List, Skeleton } from 'antd';
 import classNames from 'classnames';
+import moment from 'moment';
 import React from 'react';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { useModel } from 'umi';
@@ -12,14 +14,15 @@ export type NoticeIconTabProps = {
   style?: React.CSSProperties;
   title: string;
   tabKey: string;
-  onClick?: (item: ThongBao.Record) => void;
+  onClick?: (item: ThongBao.IRecord) => void;
   onClear?: () => void;
   emptyText?: string;
   clearText?: string;
   viewMoreText?: string;
-  list: ThongBao.Record[];
+  list: ThongBao.IRecord[];
   onViewMore?: (e: any) => void;
 };
+
 const NoticeList: React.FC<NoticeIconTabProps> = ({
   list = [],
   onClick,
@@ -31,7 +34,8 @@ const NoticeList: React.FC<NoticeIconTabProps> = ({
   viewMoreText,
   showViewMore = false,
 }) => {
-  const { totalNoticeIcon, limitNoticeIcon, setLimitNoticeIcon, loading } = useModel('thongbao');
+  const { total, limit, setLimit, loading } = useModel('thongbao.noticeicon');
+
   if (!list || list.length === 0) {
     return (
       <div className={styles.notFound}>
@@ -43,10 +47,12 @@ const NoticeList: React.FC<NoticeIconTabProps> = ({
       </div>
     );
   }
+
   const loadMoreData = () => {
     if (loading) return;
-    setLimitNoticeIcon(limitNoticeIcon + 5);
+    setLimit(limit + 5);
   };
+
   return (
     <div>
       {/* <Scrollbars
@@ -63,12 +69,10 @@ const NoticeList: React.FC<NoticeIconTabProps> = ({
         }}
       >
         <InfiniteScroll
-          style={{
-            overflow: 'unset',
-          }}
+          style={{ overflow: 'unset' }}
           dataLength={list.length}
           next={loadMoreData}
-          hasMore={list.length < totalNoticeIcon}
+          hasMore={list.length < total}
           loader={
             <div style={{ padding: '12px 24px' }}>
               <Skeleton paragraph={{ rows: 1 }} active />
@@ -76,44 +80,31 @@ const NoticeList: React.FC<NoticeIconTabProps> = ({
           }
           scrollableTarget="scrollableDiv"
         >
-          <List<ThongBao.Record>
+          <List<ThongBao.IRecord>
             className={styles.list}
             dataSource={list}
-            renderItem={(item, i) => {
-              const itemCls = classNames(styles.item, {
-                [styles.read]: item.unread,
-              });
-              // eslint-disable-next-line no-nested-ternary
-              const leftIcon = item.avatar ? (
-                typeof item.avatar === 'string' ? (
-                  <Avatar className={styles.avatar} src={item.avatar} />
-                ) : (
-                  <span className={styles.iconElement}>{item.avatar}</span>
-                )
+            renderItem={(item) => {
+              const itemCls = classNames(styles.item, { [styles.read]: !item.read });
+              const leftIcon = item.imageUrl ? (
+                <Avatar className={styles.avatar} src={item.imageUrl} />
               ) : null;
 
               return (
-                <List.Item
-                  className={itemCls}
-                  key={item.key || i}
-                  onClick={() => {
-                    onClick?.(item);
-                  }}
-                >
+                <List.Item className={itemCls} key={item._id} onClick={() => onClick?.(item)}>
                   <List.Item.Meta
                     className={styles.meta}
                     avatar={leftIcon}
                     title={
                       <div className={styles.title}>
                         {item.title}
-                        <div className={styles.extra}>{item.extra}</div>
+                        {/* <div className={styles.extra}>{item.extra}</div> */}
                       </div>
                     }
                     description={
-                      <div>
+                      <>
                         <div className={styles.description}>{item.description}</div>
-                        <div className={styles.datetime}>{item.datetime}</div>
-                      </div>
+                        <div className={styles.datetime}>{moment(item.createdAt).fromNow()}</div>
+                      </>
                     }
                   />
                 </List.Item>
@@ -123,20 +114,13 @@ const NoticeList: React.FC<NoticeIconTabProps> = ({
         </InfiniteScroll>
         {/* </Scrollbars> */}
       </div>
-      <div className={styles.bottomBar}>
-        {showClear ? <div onClick={onClear}>{clearText}</div> : null}
-        {showViewMore ? (
-          <div
-            onClick={(e) => {
-              if (onViewMore) {
-                onViewMore(e);
-              }
-            }}
-          >
-            {viewMoreText}
-          </div>
-        ) : null}
-      </div>
+
+      {showClear || showViewMore ? (
+        <div className={styles.bottomBar}>
+          {showClear ? <div onClick={onClear}>{clearText}</div> : null}
+          {showViewMore ? <div onClick={(e) => onViewMore?.(e)}>{viewMoreText}</div> : null}
+        </div>
+      ) : null}
     </div>
   );
 };
