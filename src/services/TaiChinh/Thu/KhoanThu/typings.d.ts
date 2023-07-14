@@ -11,8 +11,8 @@ declare module KhoanThu {
     mucThue?: number;
     unitLabel?: string;
     xuatHoaDon: ELoaiXuatHoaDon;
-    nguonThuId: string;
-    nguonThu: NguonThu.Record;
+    nguonThu: string;
+    nguonThuChiTiet: NguonThu.Record;
     thuocTinhLoc: EMaDoiTuongApDung[];
     metaData: any;
     active: boolean;
