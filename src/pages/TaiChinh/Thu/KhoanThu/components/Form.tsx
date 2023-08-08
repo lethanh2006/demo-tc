@@ -120,7 +120,13 @@ const FormKhoanThu = (props: any) => {
           {loaiTinhThue === EMaLoaiTinhThueKhoanThu.TINH_THUE ? (
             <Col xs={12}>
               <Form.Item name="mucThue" label="Mức thuế GTGT" rules={[...rules.required]}>
-                <InputNumber addonAfter="%" min={0} max={100} style={{ width: '100%' }} />
+                <InputNumber
+                  placeholder="Mức thuế"
+                  addonAfter="%"
+                  min={0}
+                  max={100}
+                  style={{ width: '100%' }}
+                />
               </Form.Item>
             </Col>
           ) : null}
