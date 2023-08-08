@@ -9,9 +9,8 @@ import {
   EditOutlined,
   ExportOutlined,
   ImportOutlined,
-  MenuOutlined,
 } from '@ant-design/icons';
-import { Button, Divider, Dropdown, Menu, Popconfirm, Popover, Space, Switch, Tooltip } from 'antd';
+import { Button, Divider, Dropdown, Menu, Popconfirm, Space, Switch, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -36,8 +35,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
   const { record: recordKhoanThu } = useModel('khoanthu');
   const { khoanThu } = props;
   const [visibleImport, setVisibleImport] = useState(false);
-
-  const getData = () => getModel({ productId: khoanThu });
+  const getData = () => getModel(khoanThu ? { product: khoanThu } : undefined);
 
   const handleKichHoat = (record: MucThu.Record) => kichHoatMucThuModel(record?._id, getData);
 
@@ -52,7 +50,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
   const columns: IColumn<MucThu.Record>[] = [
     {
       title: 'Mã',
-      dataIndex: 'code',
+      dataIndex: 'ma',
       align: 'center',
       width: 80,
       filterType: 'string',
@@ -71,9 +69,9 @@ const MucThuPage = (props: { khoanThu?: string }) => {
     },
     {
       title: 'Khoản thu',
-      dataIndex: 'productId',
+      dataIndex: 'khoanThu',
       width: 100,
-      render: (val, rec) => rec.product.name,
+      render: (val, rec) => rec.khoanThu[0].name,
       filterType: 'customselect',
       filterCustomSelect: <SelectKhoanThu hasCreate={false} multiple />,
       hide: !!khoanThu,
@@ -94,46 +92,38 @@ const MucThuPage = (props: { khoanThu?: string }) => {
     {
       title: 'Thao tác',
       align: 'center',
-      width: 60,
+      width: 80,
       fixed: 'right',
       render: (val, record) => (
-        <Popover
-          placement="left"
-          content={
-            <>
-              <Tooltip title="Sao chép">
-                <Button icon={<CopyOutlined />} onClick={() => handleCopy(record)} shape="circle" />
-              </Tooltip>
-
-              <Divider type="vertical" />
-              <Tooltip title="Chỉnh sửa">
-                <Button
-                  onClick={() => handleEdit(record)}
-                  type="primary"
-                  shape="circle"
-                  disabled={record?.active}
-                >
-                  <EditOutlined />
-                </Button>
-              </Tooltip>
-              <Divider type="vertical" />
-              <Tooltip title="Xóa">
-                <Popconfirm
-                  disabled={record?.active}
-                  onConfirm={() => deleteModel(record._id, getData)}
-                  title="Bạn có chắc chắn muốn xóa mức thu này?"
-                  placement="topLeft"
-                >
-                  <Button danger shape="circle" disabled={record?.active}>
-                    <DeleteOutlined />
-                  </Button>
-                </Popconfirm>
-              </Tooltip>
-            </>
-          }
-        >
-          <Button type="link" icon={<MenuOutlined />} />
-        </Popover>
+        <>
+          <Tooltip title="Sao chép">
+            <CopyOutlined onClick={() => handleCopy(record)} />
+          </Tooltip>
+          <Divider type="vertical" />
+          <Tooltip title="Chỉnh sửa">
+            <Button
+              onClick={() => handleEdit(record)}
+              type="link"
+              shape="circle"
+              disabled={record?.active}
+            >
+              <EditOutlined />
+            </Button>
+          </Tooltip>
+          <Divider type="vertical" />
+          <Tooltip title="Xóa">
+            <Popconfirm
+              disabled={record?.active}
+              onConfirm={() => deleteModel(record._id, getData)}
+              title="Bạn có chắc chắn muốn xóa mức thu này?"
+              placement="topLeft"
+            >
+              <Button type="link" danger shape="circle" disabled={record?.active}>
+                <DeleteOutlined />
+              </Button>
+            </Popconfirm>
+          </Tooltip>
+        </>
       ),
     },
   ];
@@ -141,6 +131,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
   return (
     <TableBase
       columns={columns}
+      getData={getData}
       dependencies={[page, limit, condition, khoanThu]}
       modelName="mucthu"
       title={`Mức thu ${khoanThu && recordKhoanThu ? 'cho khoản thu ' + recordKhoanThu.name : ''}`}

@@ -34,7 +34,7 @@ const FormKhoanThu = (props: any) => {
         loaiTinhThue: EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE,
         xuatHoaDon: ELoaiXuatHoaDon.TRUC_TIEP,
       });
-    } else if (record?._id) form.setFieldsValue({ ...record, nguonThu: record?.nguonThu?._id });
+    } else if (record?._id) form.setFieldsValue({ ...record });
     setLoaiTinhThue(record?.loaiTinhThue ?? EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE);
   }, [record?._id, visibleForm]);
 
@@ -78,7 +78,7 @@ const FormKhoanThu = (props: any) => {
             </Form.Item>
           </Col>
           <Col xs={24} md={12}>
-            <Form.Item name="nguonThuId" label="Nguồn thu" rules={[...rules.required]}>
+            <Form.Item name="nguonThu" label="Nguồn thu" rules={[...rules.required]}>
               <SelectNguonThu />
             </Form.Item>
           </Col>
@@ -107,6 +107,7 @@ const FormKhoanThu = (props: any) => {
           <Col xs={12}>
             <Form.Item name="loaiTinhThue" label="Loại dịch vụ" rules={[...rules.required]}>
               <Select
+                placeholder="Loại dịch vụ"
                 options={Object.entries(EMaLoaiTinhThueKhoanThu).map(([item, value]) => ({
                   key: value,
                   value,
@@ -119,19 +120,10 @@ const FormKhoanThu = (props: any) => {
           {loaiTinhThue === EMaLoaiTinhThueKhoanThu.TINH_THUE ? (
             <Col xs={12}>
               <Form.Item name="mucThue" label="Mức thuế GTGT" rules={[...rules.required]}>
-                <InputNumber
-                  min={0}
-                  max={100}
-                  formatter={(value) => `${value}%`}
-                  parser={(value) => Number.parseInt(value!.replace('%', ''))}
-                  style={{ width: '100%' }}
-                />
+                <InputNumber addonAfter="%" min={0} max={100} style={{ width: '100%' }} />
               </Form.Item>
             </Col>
           ) : null}
-        </Row>
-
-        <Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
           <Col span={24} md={12}>
             <Form.Item
               label="Đơn vị tính"
@@ -144,6 +136,7 @@ const FormKhoanThu = (props: any) => {
           <Col span={24} md={12}>
             <Form.Item label="Xuất hóa đơn" name="xuatHoaDon">
               <Select
+                placeholder="Xuất hóa đơn"
                 options={Object.values(ELoaiXuatHoaDon).map((item) => ({
                   key: item,
                   value: item,
@@ -152,7 +145,7 @@ const FormKhoanThu = (props: any) => {
               />
             </Form.Item>
           </Col>
-          <Col span={24}>
+          <Col span={loaiTinhThue === EMaLoaiTinhThueKhoanThu.TINH_THUE ? 24 : 12}>
             <Form.Item name="thuocTinhLoc" label="Đối tượng áp dụng">
               <Select
                 mode="multiple"

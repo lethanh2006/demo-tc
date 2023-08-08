@@ -78,13 +78,12 @@ const FormItem = (props: any) => {
   useEffect(() => {
     if (!visibleForm) resetFieldsForm(form);
     else if (record?._id) form.setFieldsValue(record);
-    form.setFieldsValue({ khoanThu: khoanThuCoDinh ?? record?.product?._id });
+    form.setFieldsValue({ khoanThu: khoanThuCoDinh ?? record?.product });
   }, [record?._id, visibleForm]);
 
   useEffect(() => {
     setDonViTienTe(record?.currency ?? 'VNĐ');
-    if (record?.product?._id || khoanThuCoDinh)
-      onChangeKhoanThu(khoanThuCoDinh ?? record?.product._id);
+    if (record?.product || khoanThuCoDinh) onChangeKhoanThu(khoanThuCoDinh ?? record?.product);
     else setRecordKhoanThu(undefined);
   }, [record?._id, khoanThuCoDinh]);
 
@@ -96,11 +95,11 @@ const FormItem = (props: any) => {
     };
 
     if (edit) {
-      putModel(record?._id ?? '', payload, () => getModel({ productId: khoanThuCoDinh }))
+      putModel(record?._id ?? '', payload, () => getModel({ product: khoanThuCoDinh }))
         .then()
         .catch((er) => console.log(er));
     } else
-      postModel(payload, () => getModel({ productId: khoanThuCoDinh }))
+      postModel(payload, () => getModel({ product: khoanThuCoDinh }))
         .then(() => {
           if (!khoanThuCoDinh) setRecordKhoanThu(undefined);
         })
@@ -229,7 +228,7 @@ const FormItem = (props: any) => {
           </Col>
           <Col md={12}>
             <Form.Item
-              name="code"
+              name="ma"
               label="Mã mức thu"
               rules={[...rules.required, ...rules.text, ...rules.length(20)]}
             >
@@ -252,7 +251,7 @@ const FormItem = (props: any) => {
           </Col>
 
           <Col md={12}>
-            <Form.Item name="productId" label="Khoản thu" rules={[...rules.required]}>
+            <Form.Item name="product" label="Khoản thu" rules={[...rules.required]}>
               <SelectKhoanThu onChange={onChangeKhoanThu} disabled={!!khoanThuCoDinh} />
             </Form.Item>
           </Col>
