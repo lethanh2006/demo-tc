@@ -48,7 +48,7 @@ const UploadFile = (props: {
 
   const handleChange = (val: any) => {
     const fil = val.fileList;
-    const findLargeFile = fil?.find((file: any) => file.size / 1024 / 1024 > 5);
+    const findLargeFile = fil?.find((file: any) => file.size / 1024 / 1024 > 8);
     const findWrongTypeFile = fil?.find((file: any) => {
       const arrFileName = file.name.split('.');
       return (
@@ -58,7 +58,7 @@ const UploadFile = (props: {
     });
 
     if (findLargeFile) {
-      message.error('Tập tin không được quá 5Mb');
+      message.error('Tập tin không được quá 8Mb');
       return;
     }
     if (findWrongTypeFile && otherProps?.accept) {

@@ -8,8 +8,9 @@ declare module MucThu {
     unitAmount: number; // 0;
     name: string; //'string';
     code: string; //'string';
-    productId: string;
-    product: KhoanThu.Record; // {};
+    ma: string;
+    product: string;
+    khoanThu: KhoanThu.Record[]; // {};
     active: boolean; // true;
     loc: {
       [EMaDoiTuongApDung]: any;

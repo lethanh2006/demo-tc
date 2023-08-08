@@ -26,23 +26,23 @@ const TaiChinhNguonThu = () => {
 
   const columns: IColumn<NguonThu.Record>[] = [
     {
-      title: 'Mã',
+      title: 'Mã nguồn thu',
       dataIndex: 'ma',
       align: 'center',
-      width: 80,
+      width: 200,
       filterType: 'string',
     },
     {
       title: 'Tên nguồn thu',
       dataIndex: 'name',
-      width: 150,
+      // width: 150,
       filterType: 'string',
     },
     {
       title: 'Trạng thái',
       dataIndex: 'kichHoat',
       align: 'center',
-      width: 80,
+      width: 100,
       render: (val, record) => (
         <Switch
           checked={record?.kichHoat}
@@ -54,7 +54,7 @@ const TaiChinhNguonThu = () => {
     {
       title: 'Thao tác',
       align: 'center',
-      width: 90,
+      width: 120,
       fixed: 'right',
       render: (record: NguonThu.Record) => (
         <>

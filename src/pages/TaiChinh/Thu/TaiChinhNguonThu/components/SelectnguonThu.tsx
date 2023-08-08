@@ -50,7 +50,7 @@ const SelectNguonThu = (props: {
             footer={null}
             onCancel={() => setVisibleForm(false)}
           >
-            <FormNguonChi />
+            <FormNguonChi title="nguồn thu" />
           </Modal>
         </>
       ) : null}

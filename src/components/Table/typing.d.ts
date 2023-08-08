@@ -29,7 +29,7 @@ export interface IColumn<T> extends Omit<ICol<T>, 'dataIndex' | 'width' | 'child
    * Lưu ý: độ rộng phải fit tương đối với nội dung của column, ko để quá rộng, hẹp
    * Phải check cả ở mobile view
    */
-  width: number;
+  width?: number;
 }
 
 export type TDataOption = {

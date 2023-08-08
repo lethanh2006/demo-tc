@@ -12,7 +12,7 @@ declare module KhoanThu {
     unitLabel?: string;
     xuatHoaDon: ELoaiXuatHoaDon;
     nguonThu: string;
-    nguonThuChiTiet: NguonThu.Record;
+    nguonThuChiTiet: NguonThu.Record[];
     thuocTinhLoc: EMaDoiTuongApDung[];
     metaData: any;
     active: boolean;

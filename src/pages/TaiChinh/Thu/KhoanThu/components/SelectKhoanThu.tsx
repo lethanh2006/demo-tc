@@ -20,14 +20,21 @@ const SelectKhoanThu = (props: {
 
   useEffect(() => {
     if (!visibleForm)
-      getAllModel(false, undefined, condition, [
-        {
-          active: true,
-          field: 'nguonThuId',
-          values: filters?.nguonThus ?? [],
-          operator: EOperatorType.INCLUDE,
-        },
-      ]);
+      getAllModel(
+        false,
+        undefined,
+        condition,
+        filters
+          ? [
+              {
+                active: true,
+                field: 'nguonThu',
+                values: filters?.nguonThus ?? [],
+                operator: EOperatorType.INCLUDE,
+              },
+            ]
+          : [{ active: true }],
+      );
   }, [visibleForm, JSON.stringify(condition), JSON.stringify(filters)]);
 
   const onAddNew = () => {
@@ -64,7 +71,7 @@ const SelectKhoanThu = (props: {
             footer={null}
             onCancel={() => setVisibleForm(false)}
           >
-            <FormNguonChi />
+            <FormNguonChi title="khoản thu" />
           </Modal>
         </>
       ) : null}

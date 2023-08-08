@@ -62,6 +62,7 @@ const FormDotThu = (props: any) => {
       : undefined;
 
     const payload = {
+      ...record,
       ...val,
       fileBase64,
       kichHoat: true,

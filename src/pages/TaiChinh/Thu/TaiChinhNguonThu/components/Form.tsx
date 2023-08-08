@@ -52,7 +52,7 @@ const FormNguonThu = (props: any) => {
           <Col xs={24}>
             <Form.Item
               name="ma"
-              label="Mã"
+              label="Mã nguồn thu"
               rules={[...rules.required, ...rules.text, ...rules.length(20)]}
             >
               <Input placeholder="Mã nguồn thu" />

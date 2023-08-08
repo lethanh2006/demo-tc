@@ -90,48 +90,38 @@ const TaiChinhDotThu = () => {
       width: 60,
       fixed: 'right',
       render: (record: DotThu.Record) => (
-        <Popover
-          placement="left"
-          content={
-            <>
-              <Tooltip title="Thống kê">
-                <Button
-                  onClick={() => handleReport(record)}
-                  shape="circle"
-                  icon={<PieChartOutlined />}
-                />
-              </Tooltip>
-              <Divider type="vertical" />
-              <Tooltip title="Chỉnh sửa">
-                <Button
-                  type="primary"
-                  shape="circle"
-                  onClick={() => handleEdit(record)}
-                  disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-                  icon={<EditOutlined />}
-                />
-              </Tooltip>
-              <Divider type="vertical" />
-              <Tooltip title="Xóa">
-                <Popconfirm
-                  disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-                  onConfirm={() => deleteModel(record._id, getModel)}
-                  title="Bạn có chắc chắn muốn xóa đợt thu này?"
-                  placement="topLeft"
-                >
-                  <Button
-                    danger
-                    shape="circle"
-                    icon={<DeleteOutlined />}
-                    disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-                  />
-                </Popconfirm>
-              </Tooltip>
-            </>
-          }
-        >
-          <Button icon={<MenuOutlined />} type="link" />
-        </Popover>
+        <>
+          <Tooltip title="Thống kê">
+            <PieChartOutlined onClick={() => handleReport(record)} />
+          </Tooltip>
+          <Divider type="vertical" />
+          <Tooltip title="Chỉnh sửa">
+            <Button
+              type="link"
+              shape="circle"
+              onClick={() => handleEdit(record)}
+              disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+              icon={<EditOutlined />}
+            />
+          </Tooltip>
+          <Divider type="vertical" />
+          <Tooltip title="Xóa">
+            <Popconfirm
+              disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+              onConfirm={() => deleteModel(record._id, getModel)}
+              title="Bạn có chắc chắn muốn xóa đợt thu này?"
+              placement="topLeft"
+            >
+              <Button
+                type="link"
+                danger
+                shape="circle"
+                icon={<DeleteOutlined />}
+                disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+              />
+            </Popconfirm>
+          </Tooltip>
+        </>
       ),
     },
   ];

@@ -57,7 +57,6 @@ const ModalImportChiTietThu = (props: { visible: boolean; setVisible: any; dotTh
           </Form.Item>
 
           <Form.Item
-            extra={<div>Dung lượng file không quá 8Mb.</div>}
             name="urlFile"
             rules={[...rules.required, ...rules.fileRequired]}
             label="Danh sách thu"

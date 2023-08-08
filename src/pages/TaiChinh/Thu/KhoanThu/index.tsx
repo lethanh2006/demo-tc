@@ -20,73 +20,67 @@ const KhoanThuPage = () => {
       title: 'Mã',
       dataIndex: 'code',
       align: 'center',
-      width: 80,
+      width: 120,
       filterType: 'string',
     },
     {
       title: 'Tên khoản thu',
       dataIndex: 'name',
-      width: 150,
+      // width: 150,
+      align: 'center',
       filterType: 'string',
     },
     {
       title: 'Nguồn thu',
       dataIndex: 'nguonThu',
-      width: 150,
-      render: (val, rec) => rec.nguonThuChiTiet.name,
+      width: 200,
+      align: 'center',
+      render: (val, rec) => rec.nguonThuChiTiet?.[0].name,
       filterType: 'customselect',
       filterCustomSelect: <SelectNguonThu hasCreate={false} multiple />,
     },
     {
       title: 'Định kỳ',
       dataIndex: 'dinhKy',
-      width: 80,
+      width: 120,
+      align: 'center',
       filterType: 'select',
       filterData: Object.values(EDinhKy),
     },
     {
       title: 'Thao tác',
       align: 'center',
-      width: 60,
+      width: 150,
       fixed: 'right',
       render: (val, rec) => (
-        <Popover
-          placement="left"
-          content={
-            <>
-              <Tooltip title="Thêm mức thu">
-                <Button
-                  onClick={() => {
-                    setRecord(rec);
-                    setVisibleModal(true);
-                  }}
-                  shape="circle"
-                >
-                  <PlusCircleOutlined />
-                </Button>
-              </Tooltip>
-              <Divider type="vertical" />
-              <Tooltip title="Chỉnh sửa">
-                <Button onClick={() => handleEdit(rec)} type="primary" shape="circle">
-                  <EditOutlined />
-                </Button>
-              </Tooltip>
-              <Divider type="vertical" />
-              <Tooltip title="Xóa">
-                <Popconfirm
-                  onConfirm={() => deleteModel(rec._id, getModel)}
-                  title="Bạn có chắc chắn muốn khoản thu này?"
-                >
-                  <Button danger shape="circle">
-                    <DeleteOutlined />
-                  </Button>
-                </Popconfirm>
-              </Tooltip>
-            </>
-          }
-        >
-          <Button type="link" icon={<MenuOutlined />} />
-        </Popover>
+        <>
+          <Tooltip title="Thêm mức thu">
+            <PlusCircleOutlined
+              style={{ padding: '0px 4px' }}
+              onClick={() => {
+                setRecord(rec);
+                setVisibleModal(true);
+              }}
+            />
+          </Tooltip>
+          <Divider type="vertical" />
+          <Tooltip title="Chỉnh sửa">
+            <Button onClick={() => handleEdit(rec)} type="link" shape="circle">
+              <EditOutlined />
+            </Button>
+          </Tooltip>
+          <Divider type="vertical" />
+          <Tooltip title="Xóa">
+            <Popconfirm
+              onConfirm={() => deleteModel(rec._id, getModel)}
+              title="Bạn có chắc chắn muốn khoản thu này?"
+            >
+              <Button type="link" danger shape="circle">
+                <DeleteOutlined />
+              </Button>
+            </Popconfirm>
+          </Tooltip>
+        </>
       ),
     },
   ];
