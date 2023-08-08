@@ -23,7 +23,7 @@ const SelectMucThu = (props: {
       getAllModel(false, undefined, condition, [
         {
           active: true,
-          field: 'productId',
+          field: 'product',
           values: filters?.products ?? [],
           operator: EOperatorType.INCLUDE,
         },
@@ -47,7 +47,7 @@ const SelectMucThu = (props: {
           options={danhSach.map((item) => ({
             key: item._id,
             value: item._id,
-            label: `${item.name} - ${item.code ?? ''}`,
+            label: `${item.name} - ${item.ma ?? ''}`,
           }))}
           showSearch
           optionFilterProp="label"

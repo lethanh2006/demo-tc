@@ -37,22 +37,22 @@ const FormDotThu = (props: any) => {
 
   useEffect(() => {
     if (!visibleForm) resetFieldsForm(form);
-    else if (record?._id)
-      form.setFieldsValue({
-        ...record,
-        thoiGian:
-          record?.thoiGianBatDau && record?.thoiGianKetThuc
-            ? [moment(record?.thoiGianBatDau), moment(record?.thoiGianKetThuc)]
-            : [],
-        danhSachNguonThu: record?.danhSachNguonThu?.map((item: any) => item._id) ?? [],
-        danhSachKhoanThu: record?.danhSachKhoanThu?.map((item: any) => item._id) ?? [],
-        danhSachMucThu: record?.danhSachMucThu?.map((item: any) => item._id) ?? [],
-      });
+    else if (record?._id) debugger;
+    form.setFieldsValue({
+      ...record,
+      thoiGian:
+        record?.thoiGianBatDau && record?.thoiGianKetThuc
+          ? [moment(record?.thoiGianBatDau), moment(record?.thoiGianKetThuc)]
+          : [],
+      // danhSachNguonThu: record?.danhSachNguonThu?.map((item: any) => item._id) ?? [],
+      danhSachKhoanThu: record?.danhSachKhoanThu?.map((item) => item._id) ?? [],
+      danhSachMucThu: record?.danhSachMucThu?.map((item) => item._id) ?? [],
+    });
 
     if (record?.danhSachNguonThu)
-      onChangeNguonThu(record.danhSachNguonThu.map((item: any) => item._id));
-    if (record?.danhSachKhoanThu)
-      onChangeKhoanThu(record.danhSachKhoanThu.map((item: any) => item._id));
+      // onChangeNguonThu(record.danhSachNguonThu.map((item: any) => item._id));
+      setNguonThus(record.danhSachNguonThu);
+    if (record?.danhSachKhoanThu) setProducts(record.danhSachKhoanThu.map((item) => item._id));
   }, [record?._id, visibleForm]);
 
   const onFinish = async (values: DotThu.Record & { thoiGian: Moment[]; urlFile: any }) => {
