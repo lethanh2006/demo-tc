@@ -8,137 +8,143 @@ import { useState } from 'react';
 import { useModel } from 'umi';
 import Form from './components/Form';
 import ModalThongKeDotThu from './components/ModalThongKeDotThu';
+import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
+import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 
 const TaiChinhDotThu = () => {
-  const {
-    setEdit,
-    setVisibleForm,
-    setRecord,
-    getModel,
-    page,
-    limit,
-    deleteModel,
-    kichHoatDotThuModel,
-    tatKichHoatDotThuModel,
-  } = useModel('dotthu');
-  const [visibleModal, setVisibleModal] = useState<boolean>(false);
+	const {
+		setEdit,
+		setVisibleForm,
+		setRecord,
+		getModel,
+		page,
+		limit,
+		deleteModel,
+		kichHoatDotThuModel,
+		tatKichHoatDotThuModel,
+	} = useModel('dotthu');
+	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
-  const handleKichHoat = (record: DotThu.Record) => kichHoatDotThuModel(record?._id, getModel);
+	const handleKichHoat = (record: DotThu.Record) => kichHoatDotThuModel(record?._id, getModel);
 
-  const handleTatKichHoat = (record: DotThu.Record) =>
-    tatKichHoatDotThuModel(record?._id, getModel);
+	const handleTatKichHoat = (record: DotThu.Record) => tatKichHoatDotThuModel(record?._id, getModel);
 
-  const handleEdit = (record: DotThu.Record) => {
-    setRecord(record);
-    setVisibleForm(true);
-    setEdit(true);
-  };
+	const handleEdit = (record: DotThu.Record) => {
+		setRecord(record);
+		setVisibleForm(true);
+		setEdit(true);
+	};
 
-  const handleReport = (record: DotThu.Record) => {
-    setRecord(record);
-    setVisibleModal(true);
-  };
+	const handleReport = (record: DotThu.Record) => {
+		setRecord(record);
+		setVisibleModal(true);
+	};
 
-  const columns: IColumn<DotThu.Record>[] = [
-    {
-      title: 'Tên đợt thu',
-      dataIndex: 'tenDot',
-      width: 150,
-      filterType: 'string',
-    },
-    // {
-    //   title: 'Khoản thu',
-    //   dataIndex: 'danhSachKhoanThu',
-    //   align: 'center',
-    //   render: (val: KhoanThu.Record[]) => val?.map((item) => item.ten)?.join(', '),
-    //   width: 100,
-    // },
-    {
-      title: 'Thời gian',
-      width: 120,
-      align: 'center',
-      render: (val, rec) =>
-        [
-          moment(rec.thoiGianBatDau).format('DD/MM/YYYY'),
-          moment(rec.thoiGianKetThuc).format('DD/MM/YYYY'),
-        ].join(' - '),
-    },
-    {
-      title: 'Trạng thái',
-      dataIndex: 'kichHoat',
-      align: 'center',
-      width: 60,
-      render: (val, record) => (
-        <Switch
-          checked={record?.kichHoat}
-          size="small"
-          onChange={
-            !record?.kichHoat
-              ? () => {
-                  handleKichHoat(record);
-                }
-              : () => {
-                  handleTatKichHoat(record);
-                }
-          }
-        />
-      ),
-    },
-    {
-      title: 'Thao tác',
-      align: 'center',
-      width: 60,
-      fixed: 'right',
-      render: (record: DotThu.Record) => (
-        <>
-          <Tooltip title="Thống kê">
-            <PieChartOutlined onClick={() => handleReport(record)} />
-          </Tooltip>
-          <Divider type="vertical" />
-          <Tooltip title="Chỉnh sửa">
-            <Button
-              type="link"
-              shape="circle"
-              onClick={() => handleEdit(record)}
-              disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-              icon={<EditOutlined />}
-            />
-          </Tooltip>
-          <Divider type="vertical" />
-          <Tooltip title="Xóa">
-            <Popconfirm
-              disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-              onConfirm={() => deleteModel(record._id, getModel)}
-              title="Bạn có chắc chắn muốn xóa đợt thu này?"
-              placement="topLeft"
-            >
-              <Button
-                type="link"
-                danger
-                shape="circle"
-                icon={<DeleteOutlined />}
-                disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-              />
-            </Popconfirm>
-          </Tooltip>
-        </>
-      ),
-    },
-  ];
+	const columns: IColumn<DotThu.Record>[] = [
+		{
+			title: 'Tên đợt thu',
+			dataIndex: 'tenDot',
+			width: 150,
+			filterType: 'string',
+		},
+		{
+			title: 'Nguồn thu',
+			dataIndex: 'danhSachNguonThu',
+			align: 'center',
+			render: (val: NguonThu.Record[]) => val?.map((item) => item.name)?.join(', '),
+			width: 100,
+		},
+		{
+			title: 'Khoản thu',
+			dataIndex: 'danhSachKhoanThu',
+			align: 'center',
+			render: (val: KhoanThu.Record[]) => val?.map((item) => item.name)?.join(', '),
+			width: 100,
+		},
+		{
+			title: 'Mức thu',
+			dataIndex: 'danhSachMucThu',
+			align: 'center',
+			render: (val: MucThu.Record[]) => val?.map((item) => item.name)?.join(', '),
+			width: 100,
+		},
+		{
+			title: 'Thời gian',
+			width: 120,
+			align: 'center',
+			render: (val, rec) =>
+				[moment(rec.thoiGianBatDau).format('DD/MM/YYYY'), moment(rec.thoiGianKetThuc).format('DD/MM/YYYY')].join(' - '),
+		},
+		{
+			title: 'Trạng thái',
+			dataIndex: 'kichHoat',
+			align: 'center',
+			width: 60,
+			render: (val, record) => (
+				<Switch
+					checked={record?.kichHoat}
+					size='small'
+					onChange={
+						!record?.kichHoat
+							? () => {
+									handleKichHoat(record);
+							  }
+							: () => {
+									handleTatKichHoat(record);
+							  }
+					}
+				/>
+			),
+		},
+		{
+			title: 'Thao tác',
+			align: 'center',
+			width: 120,
+			fixed: 'right',
+			render: (record: DotThu.Record) => (
+				<>
+					<Tooltip title='Thống kê'>
+						<PieChartOutlined onClick={() => handleReport(record)} />
+					</Tooltip>
+					<Divider type='vertical' />
+					<Tooltip title='Chỉnh sửa'>
+						<Button
+							type='link'
+							shape='circle'
+							onClick={() => handleEdit(record)}
+							disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+							icon={<EditOutlined />}
+						/>
+					</Tooltip>
+					<Divider type='vertical' />
+					<Tooltip title='Xóa'>
+						<Popconfirm
+							disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+							onConfirm={() => deleteModel(record._id, getModel)}
+							title='Bạn có chắc chắn muốn xóa đợt thu này?'
+							placement='topLeft'
+						>
+							<Button
+								type='link'
+								danger
+								shape='circle'
+								icon={<DeleteOutlined />}
+								disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+							/>
+						</Popconfirm>
+					</Tooltip>
+				</>
+			),
+		},
+	];
 
-  return (
-    <>
-      <TableBase
-        columns={columns}
-        dependencies={[page, limit]}
-        modelName="dotthu"
-        title="Đợt thu"
-        Form={Form}
-      />
+	return (
+		<>
+			<TableBase columns={columns} dependencies={[page, limit]} modelName='dotthu' title='Đợt thu' Form={Form} />
 
-      <ModalThongKeDotThu visible={visibleModal} setVisible={setVisibleModal} />
-    </>
-  );
+			<ModalThongKeDotThu visible={visibleModal} setVisible={setVisibleModal} />
+		</>
+	);
 };
 
 export default TaiChinhDotThu;
