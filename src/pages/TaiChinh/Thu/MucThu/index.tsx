@@ -4,7 +4,7 @@ import { getTemplateImportMucThu } from '@/services/TaiChinh/Thu/MucThu/mucthu';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { inputFormat } from '@/utils/utils';
 import { CopyOutlined, DeleteOutlined, EditOutlined, ExportOutlined, ImportOutlined } from '@ant-design/icons';
-import { Button, Divider, Dropdown, Menu, Popconfirm, Space, Switch, Tooltip } from 'antd';
+import { Button, Dropdown, Menu, Popconfirm, Space, Switch, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -46,25 +46,25 @@ const MucThuPage = (props: { khoanThu?: string }) => {
 			title: 'Mã',
 			dataIndex: 'ma',
 			align: 'center',
-			width: 80,
+			width: 100,
 			filterType: 'string',
 		},
 		{
 			title: 'Tên mức thu',
 			dataIndex: 'name',
-			width: 150,
+			width: 200,
 			filterType: 'string',
 		},
 		{
 			title: 'Mức thu',
 			dataIndex: 'unitAmount',
-			width: 80,
+			width: 120,
 			render: (val, rec) => inputFormat(val) + ' ' + rec.currency,
 		},
 		{
 			title: 'Loại khoản thu',
 			dataIndex: 'khoanThu',
-			width: 100,
+			width: 150,
 			render: (val, rec) => rec.khoanThu[0].name,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectKhoanThu hasCreate={false} multiple />,
@@ -74,7 +74,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
 			title: 'Trạng thái',
 			dataIndex: 'active',
 			align: 'center',
-			width: 60,
+			width: 80,
 			render: (val, record) => (
 				<Switch
 					checked={record?.active}
@@ -86,20 +86,16 @@ const MucThuPage = (props: { khoanThu?: string }) => {
 		{
 			title: 'Thao tác',
 			align: 'center',
-			width: 80,
+			width: 120,
 			fixed: 'right',
 			render: (val, record) => (
 				<>
 					<Tooltip title='Sao chép'>
-						<CopyOutlined onClick={() => handleCopy(record)} />
+						<Button type='link' onClick={() => handleCopy(record)} icon={<CopyOutlined />} />
 					</Tooltip>
-					<Divider type='vertical' />
 					<Tooltip title='Chỉnh sửa'>
-						<Button onClick={() => handleEdit(record)} type='link' shape='circle' disabled={record?.active}>
-							<EditOutlined />
-						</Button>
+						<Button onClick={() => handleEdit(record)} type='link' disabled={record?.active} icon={<EditOutlined />} />
 					</Tooltip>
-					<Divider type='vertical' />
 					<Tooltip title='Xóa'>
 						<Popconfirm
 							disabled={record?.active}
@@ -107,9 +103,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
 							title='Bạn có chắc chắn muốn xóa mức thu này?'
 							placement='topLeft'
 						>
-							<Button type='link' danger shape='circle' disabled={record?.active}>
-								<DeleteOutlined />
-							</Button>
+							<Button type='link' danger disabled={record?.active} icon={<DeleteOutlined />} />
 						</Popconfirm>
 					</Tooltip>
 				</>
