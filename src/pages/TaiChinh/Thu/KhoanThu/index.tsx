@@ -1,7 +1,7 @@
 import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
-import { EDinhKy } from '@/services/TaiChinh/constant';
+import { EDinhKy, ELoaiXuatHoaDon, EMaLoaiTinhThueKhoanThu } from '@/services/TaiChinh/constant';
 import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { Button, Divider, Modal, Popconfirm, Tooltip } from 'antd';
 import { useState } from 'react';
@@ -39,12 +39,21 @@ const KhoanThuPage = () => {
 			filterCustomSelect: <SelectNguonThu hasCreate={false} multiple />,
 		},
 		{
-			title: 'Định kỳ',
-			dataIndex: 'dinhKy',
+			title: 'Loại dịch vụ',
+			dataIndex: 'loaiTinhThue',
 			width: 120,
 			align: 'center',
 			filterType: 'select',
-			filterData: Object.values(EDinhKy),
+			filterData: Object.values(EMaLoaiTinhThueKhoanThu),
+			render: (val, rec) => `${val} ${val === EMaLoaiTinhThueKhoanThu.TINH_THUE ? `(${rec.mucThue}%)` : ''}`,
+		},
+		{
+			title: 'Xuất hóa đơn',
+			dataIndex: 'xuatHoaDon',
+			width: 120,
+			align: 'center',
+			filterType: 'select',
+			filterData: Object.values(ELoaiXuatHoaDon),
 		},
 		{
 			title: 'Thao tác',

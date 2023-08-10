@@ -1,15 +1,16 @@
 import TableBase from '@/components/Table';
-import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import { type IColumn } from '@/components/Table/typing';
-import { DeleteOutlined, EditOutlined, MenuOutlined, PieChartOutlined } from '@ant-design/icons';
-import { Button, Divider, Popconfirm, Popover, Switch, Tooltip } from 'antd';
+import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
+import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
+import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
+import { DeleteOutlined, EditOutlined, PieChartOutlined } from '@ant-design/icons';
+import { Button, Divider, Popconfirm, Switch, Tooltip } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import Form from './components/Form';
 import ModalThongKeDotThu from './components/ModalThongKeDotThu';
-import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
-import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
+import { currencyFormat } from '@/utils/utils';
 
 const TaiChinhDotThu = () => {
 	const {
@@ -57,16 +58,20 @@ const TaiChinhDotThu = () => {
 		{
 			title: 'Khoản thu',
 			dataIndex: 'danhSachKhoanThu',
-			align: 'center',
-			render: (val: KhoanThu.Record[]) => val?.map((item) => item.name)?.join(', '),
-			width: 100,
+			render: (val: KhoanThu.Record[]) => val?.map((item) => <div key={item._id}>- {item.name}</div>),
+			// width: 100,
 		},
 		{
 			title: 'Mức thu',
 			dataIndex: 'danhSachMucThu',
-			align: 'center',
-			render: (val: MucThu.Record[]) => val?.map((item) => item.name)?.join(', '),
-			width: 100,
+			// align: 'center',
+			render: (val: MucThu.Record[]) =>
+				val?.map((item) => (
+					<div key={item._id}>
+						- {item.name} ({currencyFormat(item.unitAmount)} {item.currency})
+					</div>
+				)),
+			// width: 100,
 		},
 		{
 			title: 'Thời gian',
@@ -99,7 +104,7 @@ const TaiChinhDotThu = () => {
 		{
 			title: 'Thao tác',
 			align: 'center',
-			width: 120,
+			width: 140,
 			fixed: 'right',
 			render: (record: DotThu.Record) => (
 				<>
@@ -112,7 +117,7 @@ const TaiChinhDotThu = () => {
 							type='link'
 							shape='circle'
 							onClick={() => handleEdit(record)}
-							disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+							// disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
 							icon={<EditOutlined />}
 						/>
 					</Tooltip>
@@ -140,8 +145,14 @@ const TaiChinhDotThu = () => {
 
 	return (
 		<>
-			<TableBase columns={columns} dependencies={[page, limit]} modelName='dotthu' title='Đợt thu' Form={Form} />
-
+			<TableBase
+				otherProps={{ scroll: { x: 1500 } }}
+				columns={columns}
+				dependencies={[page, limit]}
+				modelName='dotthu'
+				title='Đợt thu'
+				Form={Form}
+			/>
 			<ModalThongKeDotThu visible={visibleModal} setVisible={setVisibleModal} />
 		</>
 	);

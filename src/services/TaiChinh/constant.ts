@@ -1,144 +1,153 @@
 export enum EDinhKy {
-  THANG = 'Tháng',
-  QUY = 'Quý',
-  NAM = 'Năm',
-  HOC_KY = 'Học kỳ',
-  NAM_HOC = 'Năm học',
+	THANG = 'Tháng',
+	QUY = 'Quý',
+	NAM = 'Năm',
+	HOC_KY = 'Học kỳ',
+	NAM_HOC = 'Năm học',
 }
 
 export const EMaDinhKy = {
-  [EDinhKy.THANG]: 'thang',
-  [EDinhKy.QUY]: 'quy',
-  [EDinhKy.NAM]: 'nam',
-  [EDinhKy.HOC_KY]: 'hocKy',
-  [EDinhKy.NAM_HOC]: 'namHoc',
+	[EDinhKy.THANG]: 'thang',
+	[EDinhKy.QUY]: 'quy',
+	[EDinhKy.NAM]: 'nam',
+	[EDinhKy.HOC_KY]: 'hocKy',
+	[EDinhKy.NAM_HOC]: 'namHoc',
 };
 
 export enum EMaDoiTuongApDung {
-  TRINH_DO_DAO_TAO = 'trinhDoDaoTao',
-  HINH_THUC_DAO_TAO = 'hinhThucDaoTao',
-  NIEN_KHOA = 'nienKhoa',
-  NGANH = 'nganh',
-  KHOA = 'khoa',
-  LOP_HANH_CHINH = 'lopHanhChinh',
-  LOP_TIN_CHI = 'lopTinChi',
-  NGUOI_DUNG_CU_THE = 'nguoiDungCuThe',
+	TRINH_DO_DAO_TAO = 'trinhDoDaoTao',
+	HINH_THUC_DAO_TAO = 'hinhThucDaoTao',
+	NIEN_KHOA = 'nienKhoa',
+	NGANH = 'nganh',
+	KHOA = 'khoa',
+	LOP_HANH_CHINH = 'lopHanhChinh',
+	LOP_TIN_CHI = 'lopTinChi',
+	NGUOI_DUNG_CU_THE = 'nguoiDungCuThe',
 }
 
 export const EDoiTuongApDung = {
-  [EMaDoiTuongApDung.TRINH_DO_DAO_TAO]: 'Trình độ đào tạo',
-  [EMaDoiTuongApDung.HINH_THUC_DAO_TAO]: 'Hệ đào tạo',
-  [EMaDoiTuongApDung.NIEN_KHOA]: 'Niên khóa',
-  [EMaDoiTuongApDung.NGANH]: 'Ngành',
-  [EMaDoiTuongApDung.KHOA]: 'Khoa',
-  [EMaDoiTuongApDung.LOP_HANH_CHINH]: 'Lớp hành chính',
-  [EMaDoiTuongApDung.LOP_TIN_CHI]: 'Lớp tín chỉ',
-  [EMaDoiTuongApDung.NGUOI_DUNG_CU_THE]: 'Người dùng cụ thể',
+	[EMaDoiTuongApDung.TRINH_DO_DAO_TAO]: 'Trình độ đào tạo',
+	[EMaDoiTuongApDung.HINH_THUC_DAO_TAO]: 'Hệ đào tạo',
+	[EMaDoiTuongApDung.NIEN_KHOA]: 'Niên khóa',
+	[EMaDoiTuongApDung.NGANH]: 'Ngành',
+	[EMaDoiTuongApDung.KHOA]: 'Khoa',
+	[EMaDoiTuongApDung.LOP_HANH_CHINH]: 'Lớp hành chính',
+	[EMaDoiTuongApDung.LOP_TIN_CHI]: 'Lớp tín chỉ',
+	[EMaDoiTuongApDung.NGUOI_DUNG_CU_THE]: 'Người dùng cụ thể',
 };
 
 export enum EMaDoiTuongApDungCanBo {
-  DON_VI_KHOA = 'donViKhoa',
-  VAI_TRO = 'vaiTro',
-  HOC_HAM = 'hocHam',
-  HOC_VI = 'hocVi',
-  NGUOI_DUNG_CU_THE = 'nguoiDungCuThe',
+	DON_VI_KHOA = 'donViKhoa',
+	VAI_TRO = 'vaiTro',
+	HOC_HAM = 'hocHam',
+	HOC_VI = 'hocVi',
+	NGUOI_DUNG_CU_THE = 'nguoiDungCuThe',
 }
 
 export const EDoiTuongApDungCanBo = {
-  [EMaDoiTuongApDungCanBo.DON_VI_KHOA]: 'Đơn vị / Khoa',
-  [EMaDoiTuongApDungCanBo.VAI_TRO]: 'Vai trò',
-  [EMaDoiTuongApDungCanBo.HOC_HAM]: 'Học hàm',
-  [EMaDoiTuongApDungCanBo.HOC_VI]: 'Học vị',
-  [EMaDoiTuongApDungCanBo.NGUOI_DUNG_CU_THE]: 'Người dùng cụ thể',
+	[EMaDoiTuongApDungCanBo.DON_VI_KHOA]: 'Đơn vị / Khoa',
+	[EMaDoiTuongApDungCanBo.VAI_TRO]: 'Vai trò',
+	[EMaDoiTuongApDungCanBo.HOC_HAM]: 'Học hàm',
+	[EMaDoiTuongApDungCanBo.HOC_VI]: 'Học vị',
+	[EMaDoiTuongApDungCanBo.NGUOI_DUNG_CU_THE]: 'Người dùng cụ thể',
 };
 
 export enum EPhamViKhoanChi {
-  SINH_VIEN = 'Sinh viên',
-  CAN_BO = 'Cán bộ, giảng viên',
+	SINH_VIEN = 'Sinh viên',
+	CAN_BO = 'Cán bộ, giảng viên',
 }
 
 export enum EMaTrangThaiThanhToan {
-  CHUA_THANH_TOAN_DU = 'open',
-  DA_THANH_TOAN_DU = 'paid',
-  THANH_TOAN_THUA = 'overpaid',
-  DONG = 'closed',
+	CHUA_THANH_TOAN = 'open',
+	CHUA_THANH_TOAN_DU = 'underpaid',
+	DA_THANH_TOAN_DU = 'paid',
+	THANH_TOAN_THUA = 'overpaid',
+	DONG = 'closed',
 }
 
 export const ETrangThaiThanhToan = {
-  [EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]: 'Chưa thanh toán đủ',
-  [EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]: 'Đã thanh toán đủ',
-  [EMaTrangThaiThanhToan.THANH_TOAN_THUA]: 'Thanh toán thừa',
-  [EMaTrangThaiThanhToan.DONG]: 'Đóng',
+	[EMaTrangThaiThanhToan.CHUA_THANH_TOAN]: 'Chưa thanh toán',
+	[EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]: 'Chưa thanh toán đủ',
+	[EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]: 'Đã thanh toán đủ',
+	[EMaTrangThaiThanhToan.THANH_TOAN_THUA]: 'Thanh toán thừa',
+	[EMaTrangThaiThanhToan.DONG]: 'Đóng',
 };
 
 export const EMauTrangThaiThanhToanTable = {
-  [EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]: 'gold',
-  [EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]: 'green',
-  [EMaTrangThaiThanhToan.THANH_TOAN_THUA]: 'orange',
-  [EMaTrangThaiThanhToan.DONG]: undefined,
+	[EMaTrangThaiThanhToan.CHUA_THANH_TOAN]: 'red',
+	[EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]: 'gold',
+	[EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]: 'green',
+	[EMaTrangThaiThanhToan.THANH_TOAN_THUA]: 'orange',
+	[EMaTrangThaiThanhToan.DONG]: undefined,
 };
 
 export const EMauTrangThaiThanhToan = {
-  [ETrangThaiThanhToan[EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]]: 'rgb(255, 215, 34)',
-  [ETrangThaiThanhToan[EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]]: 'rgb(0, 128, 16)',
-  [ETrangThaiThanhToan[EMaTrangThaiThanhToan.THANH_TOAN_THUA]]: 'rgb(255, 165, 22)',
-  [ETrangThaiThanhToan[EMaTrangThaiThanhToan.DONG]]: undefined,
+	[ETrangThaiThanhToan[EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]]: 'rgb(220, 53, 69)',
+	[ETrangThaiThanhToan[EMaTrangThaiThanhToan.CHUA_THANH_TOAN]]: 'rgb(255, 215, 34)',
+	[ETrangThaiThanhToan[EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]]: 'rgb(0, 128, 16)',
+	[ETrangThaiThanhToan[EMaTrangThaiThanhToan.THANH_TOAN_THUA]]: 'rgb(255, 165, 22)',
+	[ETrangThaiThanhToan[EMaTrangThaiThanhToan.DONG]]: undefined,
 };
 
 export const ELoaiGiaoDich = {
-  editPaid: 'asd',
-  pay: 'asd',
-  refund: 'asd',
+	editPaid: 'asd',
+	pay: 'asd',
+	refund: 'asd',
 };
 
-export const ELoaiThanhToan = {
-  bank: 'Tài khoản ngân hàng',
-  manual: 'Chuyên viên cập nhật',
+export enum ELoaiThanhToan {
+	bank = 'bank',
+	manual = 'manual',
+}
+
+export const MapKeyLoaiThanhToan = {
+	[ELoaiThanhToan.bank]: 'Thanh toán bằng mã định danh',
+	[ELoaiThanhToan.manual]: 'Chuyên viên cập nhật',
 };
 
 export const QuyMacDinh = {
-  quy01: 'Quỹ Phát triển hoạt động sự nghiệp',
-  quy02: 'Quỹ khen thưởng và phúc lợi',
-  quy03: 'Quỹ lương',
-  quy04: 'Quỹ khoa học và công nghệ',
-  quy05: 'Quỹ học bổng khuyến khích học tập',
-  quy06: 'Quỹ khen thưởng sinh viên',
+	quy01: 'Quỹ Phát triển hoạt động sự nghiệp',
+	quy02: 'Quỹ khen thưởng và phúc lợi',
+	quy03: 'Quỹ lương',
+	quy04: 'Quỹ khoa học và công nghệ',
+	quy05: 'Quỹ học bổng khuyến khích học tập',
+	quy06: 'Quỹ khen thưởng sinh viên',
 };
 
 export enum EKieuHienThi {
-  NAM = 'nam',
-  THANG = 'thang',
-  NGAY = 'ngay',
+	NAM = 'nam',
+	THANG = 'thang',
+	NGAY = 'ngay',
 }
 
 export const KieuHienThi = {
-  [EKieuHienThi.NAM]: 'Năm',
-  [EKieuHienThi.THANG]: 'Tháng',
-  [EKieuHienThi.NGAY]: 'Ngày',
+	[EKieuHienThi.NAM]: 'Năm',
+	[EKieuHienThi.THANG]: 'Tháng',
+	[EKieuHienThi.NGAY]: 'Ngày',
 };
 
 export enum EKieuDichVuThongKe {
-  NGUON = 'Nguồn thu',
-  KHOAN = 'Khoản thu',
-  MUC = 'Mức thu',
+	NGUON = 'Nguồn thu',
+	KHOAN = 'Khoản thu',
+	MUC = 'Mức thu',
 }
 
 export enum EMaLoaiTinhThueKhoanThu {
-  KHONG_TINH_THUE = 'Không tính thuế',
-  TINH_THUE = 'Tính thuế',
+	KHONG_TINH_THUE = 'Không tính thuế',
+	TINH_THUE = 'Tính thuế',
 }
 
 export const LoaiTinhThueKhoanThu = {
-  [EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE]: 'Dịch vụ không tính thuế',
-  [EMaLoaiTinhThueKhoanThu.TINH_THUE]: 'Dịch vụ có tính thuế',
+	[EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE]: 'Dịch vụ không tính thuế',
+	[EMaLoaiTinhThueKhoanThu.TINH_THUE]: 'Dịch vụ có tính thuế',
 };
 
 export enum ELoaiXuatHoaDon {
-  NHAP = 'Nháp',
-  TRUC_TIEP = 'Trực tiếp',
+	NHAP = 'Nháp',
+	TRUC_TIEP = 'Trực tiếp',
 }
 
 export const LoaiXuatHoaDon = {
-  [ELoaiXuatHoaDon.NHAP]: 'Xuất nháp',
-  [ELoaiXuatHoaDon.TRUC_TIEP]: 'Xuất trực tiếp',
+	[ELoaiXuatHoaDon.NHAP]: 'Xuất nháp',
+	[ELoaiXuatHoaDon.TRUC_TIEP]: 'Xuất trực tiếp',
 };

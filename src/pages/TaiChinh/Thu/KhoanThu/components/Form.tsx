@@ -25,10 +25,10 @@ const FormKhoanThu = (props: any) => {
 	useEffect(() => {
 		if (!visibleForm) {
 			resetFieldsForm(form);
-			form.setFieldsValue({
-				loaiTinhThue: EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE,
-				xuatHoaDon: ELoaiXuatHoaDon.TRUC_TIEP,
-			});
+			// form.setFieldsValue({
+			// 	loaiTinhThue: EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE,
+			// 	xuatHoaDon: ELoaiXuatHoaDon.TRUC_TIEP,
+			// });
 		} else if (record?._id) form.setFieldsValue({ ...record });
 		setLoaiTinhThue(record?.loaiTinhThue ?? EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE);
 	}, [record?._id, visibleForm]);
@@ -124,6 +124,7 @@ const FormKhoanThu = (props: any) => {
 					<Col span={24} md={12}>
 						<Form.Item label='Xuất hóa đơn' name='xuatHoaDon'>
 							<Select
+								allowClear={record?.xuatHoaDon ? false : true}
 								placeholder='Xuất hóa đơn'
 								options={Object.values(ELoaiXuatHoaDon).map((item) => ({
 									key: item,
