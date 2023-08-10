@@ -103,7 +103,7 @@ const TableDanhSachKhoanThu = (props: any) => {
 		<Row gutter={[12, 0]}>
 			{!!onChange ? (
 				<Col span={24}>
-					<Button size='small' type='primary' icon={<PlusOutlined />} onClick={() => setVisibleModal(true)}>
+					<Button size='small' type='link' icon={<PlusOutlined />} onClick={() => setVisibleModal(true)}>
 						Thêm mới
 					</Button>
 				</Col>
@@ -151,9 +151,10 @@ const TableDanhSachKhoanThu = (props: any) => {
 						<SelectNguonThu onChange={onChangeNguonThu} />
 					</Form.Item>
 
-					<Form.Item name={'productId'} label='Loại khoản thu' rules={[...rules.required]}>
+					<Form.Item name={'productId'} label='Khoản thu' rules={[...rules.required]}>
 						<SelectKhoanThu onChange={onChangeKhoanThu} condition={{ nguonThu: recNguonThu?._id }} />
 					</Form.Item>
+
 					<Form.Item name={'productName'} label='Nội dung' rules={[...rules.required]}>
 						<Input placeholder='Nhập nội dung' />
 					</Form.Item>

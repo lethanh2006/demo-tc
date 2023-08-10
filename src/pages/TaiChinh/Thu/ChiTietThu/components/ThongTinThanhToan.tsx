@@ -1,10 +1,10 @@
 import MyDatePicker from '@/components/MyDatePicker';
 import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
-import { ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import { EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { EditOutlined } from '@ant-design/icons';
-import { Button, Card, Col, Descriptions, Form, InputNumber, Row, Tabs } from 'antd';
+import { Button, Card, Col, Descriptions, Form, InputNumber, Row, Tabs, Tag } from 'antd';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
@@ -40,7 +40,12 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
 		<Card title='Thông tin thanh toán'>
 			<Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
 				<Col span={24}>
-					<b>Trạng thái:</b> {record?.status ? ETrangThaiThanhToan?.[record.status] : <i>Đang cập nhật</i>}
+					<b>Trạng thái:</b>{' '}
+					{record?.status ? (
+						<Tag color={EMauTrangThaiThanhToanTable?.[record.status]}>{ETrangThaiThanhToan?.[record.status] ?? ''}</Tag>
+					) : (
+						<i>Đang cập nhật</i>
+					)}
 				</Col>
 				<Col span={24}>
 					<b>Họ và tên người nộp:</b> {record?.customerInfo?.name ?? <i>Đang cập nhật</i>}
@@ -48,66 +53,68 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
 			</Row>
 
 			{/* <Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
-        <Col span={8}>
-          <b>Tài khoản thụ hưởng:</b>
-        </Col>
-        <Col span={8}>
-          <b>Tên tài khoản thụ hưởng:</b>
-        </Col>
-        <Col span={8}>
-          <b>Mã ngân hàng thụ hưởng:</b>
-        </Col>
-        <Col span={8}>
-          <b>Kênh thanh toán:</b>
-        </Col>
-        <Col span={8}>
-          <b>Phương tiện thanh toán:</b>
-        </Col>
-      </Row>
+				<Col span={8}>
+					<b>Tài khoản thụ hưởng:</b>
+				</Col>
+				<Col span={8}>
+					<b>Tên tài khoản thụ hưởng:</b>
+				</Col>
+				<Col span={8}>
+					<b>Mã ngân hàng thụ hưởng:</b>
+				</Col>
+				<Col span={8}>
+					<b>Kênh thanh toán:</b>
+				</Col>
+				<Col span={8}>
+					<b>Phương tiện thanh toán:</b>
+				</Col>
+			</Row>
 
-      <Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
-        <Col span={8}>
-          <b>Khoa/viện:</b>
-        </Col>
-        <Col span={8}>
-          <b>Khóa:</b>
-        </Col>
-        <Col span={8}>
-          <b>Tên lớp:</b>
-        </Col>
-        <Col span={8}>
-          <b>Năm học:</b>
-        </Col>
-        <Col span={8}>
-          <b>Học kỳ:</b>
-        </Col>
-      </Row>
+			<Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
+				<Col span={8}>
+					<b>Khoa/viện:</b>
+				</Col>
+				<Col span={8}>
+					<b>Khóa:</b>
+				</Col>
+				<Col span={8}>
+					<b>Tên lớp:</b>
+				</Col>
+				<Col span={8}>
+					<b>Năm học:</b>
+				</Col>
+				<Col span={8}>
+					<b>Học kỳ:</b>
+				</Col>
+			</Row>
 
-      <Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
-        <Col span={8}>
-          <b>Mã biên lai:</b>
-        </Col>
-        <Col span={8}>
-          <b>Biên lai thanh toán:</b>
-        </Col>
-        <Col span={8}>
-          <b>Phí giao dịch:</b>
-        </Col>
-      </Row> */}
+			<Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
+				<Col span={8}>
+					<b>Mã biên lai:</b>
+				</Col>
+				<Col span={8}>
+					<b>Biên lai thanh toán:</b>
+				</Col>
+				<Col span={8}>
+					<b>Phí giao dịch:</b>
+				</Col>
+			</Row> */}
 
 			<Form form={form} onFinish={onFinish} layout='vertical'>
 				<Descriptions column={1} bordered>
-					<Descriptions.Item label='Số tiền phải thu'>{inputFormat(record?.amountDue ?? 0)}</Descriptions.Item>
-					<Descriptions.Item label='Số tiền đã thu'>{inputFormat(record?.amountPaid ?? 0)}</Descriptions.Item>
+					<Descriptions.Item label='Số tiền phải thu'>{inputFormat(record?.amountDue ?? 0)} VNĐ</Descriptions.Item>
+					<Descriptions.Item label='Số tiền đã thu'>{inputFormat(record?.amountPaid ?? 0)} VNĐ</Descriptions.Item>
 					<Descriptions.Item label='Số tiền còn lại phải thu'>
-						{inputFormat(record?.amountRemaining ?? 0)}
+						{inputFormat(record?.amountRemaining ?? 0)} VNĐ
 					</Descriptions.Item>
-					<Descriptions.Item label='Số tiền hoàn trả'>{inputFormat(record?.amountRefund ?? 0)}</Descriptions.Item>
+					<Descriptions.Item label='Số tiền hoàn trả'>{inputFormat(record?.amountRefund ?? 0)} VNĐ</Descriptions.Item>
 					<Descriptions.Item label='Thanh toán'>
-						<Form.Item name='soTien' label='' rules={[...rules.required]}>
+						<Form.Item name='amountPaid' label='' rules={[...rules.required]}>
 							<InputNumber
+								addonAfter='VNĐ'
 								placeholder='Số tiền thanh toán'
 								min={0}
+								step={1000}
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}

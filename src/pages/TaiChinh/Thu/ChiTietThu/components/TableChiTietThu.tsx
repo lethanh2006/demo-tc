@@ -2,9 +2,9 @@ import TableBase from '@/components/Table';
 import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import { ExportOutlined, ImportOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Menu, Modal, Tooltip, Space } from 'antd';
+import { Button, Dropdown, Menu, Modal, Tooltip, Space, Select } from 'antd';
 import fileDownload from 'js-file-download';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import Form from './Form';
 import ModalImportChiTietThu from './ModalImportChiTietThu';
@@ -18,7 +18,7 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visibleImport, setVisibleImport] = useState(false);
 	const [visibleExport, setVisibleExport] = useState(false);
-	const { dotThu: dotThuCoDinh, phanTach } = props;
+	const { dotThu: dotThuCoDinh, phanTach }: any = props;
 
 	// const handleEdit = (rec: ChiTietThu.Record) => {
 	//   setRecord(rec);
@@ -27,12 +27,19 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
 	// };
 	// const data:string= phanTach ? 'tach-hoa-don/page' : 'page'
 
-	const getData = () => getModel({ dotThuId: dotThuCoDinh });
+	const { getAllModel, record: recordDotThu, setRecord: setRecordDotThu, danhSach }: any = useModel('dotthu');
+
+	const getData = () => getModel({ dotThu: dotThuCoDinh || recordDotThu?._id });
 
 	const handleDetail = (rec: ChiTietThu.Record) => {
 		setRecord(rec);
 		setVisibleModal(true);
 	};
+
+	useEffect(() => {
+		if (props.phanTach) getAllModel(true);
+		else if (!dotThuCoDinh) setRecordDotThu();
+	}, [props.phanTach]);
 
 	return (
 		<>
@@ -77,7 +84,7 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
 				]}
 				getData={getData}
 				buttons={{ create: !dotThuCoDinh && !phanTach }}
-				dependencies={[page, limit, condition, phanTach]}
+				dependencies={[page, limit, condition, phanTach, recordDotThu?._id, dotThuCoDinh]}
 				modelName='chitietthu'
 				Form={Form}
 				widthDrawer={800}
@@ -112,7 +119,14 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
 									Xuất đối soát
 								</Button>
 							</>
-						) : null}
+						) : (
+							<Select
+								value={recordDotThu?._id}
+								onChange={(val) => setRecordDotThu(danhSach.find((item: any) => item._id === val))}
+								style={{ width: 300 }}
+								options={danhSach.map((item: any) => ({ value: item._id, label: item.tenDot }))}
+							/>
+						)}
 					</Space>,
 				]}
 			/>

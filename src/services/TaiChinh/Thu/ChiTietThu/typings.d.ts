@@ -37,8 +37,9 @@ declare module ChiTietThu {
 		stt?: number;
 		nguonThu: NguonThu.Record; // 'string';
 		productId: string;
-		product: KhoanThu.Record; // 'string';
+		productCode?: string;
 		productName?: string;
+		product: KhoanThu.Record; // 'string';
 		priceId: string;
 		price?: MucThu.Record; // 'string';
 		quantity: number; // 0;
