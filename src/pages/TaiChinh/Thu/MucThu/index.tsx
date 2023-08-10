@@ -3,7 +3,7 @@ import { type IColumn } from '@/components/Table/typing';
 import { getTemplateImportMucThu } from '@/services/TaiChinh/Thu/MucThu/mucthu';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { inputFormat } from '@/utils/utils';
-import { CopyOutlined, DeleteOutlined, EditOutlined, ExportOutlined, ImportOutlined } from '@ant-design/icons';
+import { CopyOutlined, DeleteOutlined, EditOutlined, ImportOutlined } from '@ant-design/icons';
 import { Button, Dropdown, Menu, Popconfirm, Space, Switch, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
 import { useState } from 'react';
@@ -65,7 +65,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
 			title: 'Loại khoản thu',
 			dataIndex: 'khoanThu',
 			width: 150,
-			render: (val, rec) => rec.khoanThu[0].name,
+			render: (val, rec) => rec.khoanThu[0]?.name,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectKhoanThu hasCreate={false} multiple />,
 			hide: !!khoanThu,
@@ -144,7 +144,7 @@ const MucThuPage = (props: { khoanThu?: string }) => {
 					>
 						<Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
 					</Dropdown>
-					<Button icon={<ExportOutlined />}>Xuất dữ liệu</Button>
+					{/* <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button> */}
 				</Space>,
 			]}
 		>

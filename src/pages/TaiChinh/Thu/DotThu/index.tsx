@@ -56,7 +56,7 @@ const TaiChinhDotThu = () => {
 			width: 100,
 		},
 		{
-			title: 'Khoản thu',
+			title: 'Loại khoản thu',
 			dataIndex: 'danhSachKhoanThu',
 			render: (val: KhoanThu.Record[]) => val?.map((item) => <div key={item._id}>- {item.name}</div>),
 			// width: 100,
