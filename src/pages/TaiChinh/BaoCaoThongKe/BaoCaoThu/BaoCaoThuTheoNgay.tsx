@@ -7,7 +7,7 @@ import { Col, Empty, Radio, Row, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
-const BaoCaoThuTheoNgay = () => {
+const BaoCaoThuTheoNgay = (props: { height?: number }) => {
 	const { filterParams, kieuHienThi, setKieuHienThi } = useModel('thongketaichinh');
 	const [loading, setLoading] = useState(false);
 	const [record, setRecord] = useState<ThongKeTaiChinh.IRecord>();
@@ -69,14 +69,14 @@ const BaoCaoThuTheoNgay = () => {
 						<>
 							{kieuHienThi === EKieuHienThi.NGAY ? (
 								<LineChart
-									height={500}
+									height={props.height ?? 500}
 									yLabel={[record?.tenTrucY]}
 									xAxis={record?.duLieu?.map((item) => item.ten)}
 									yAxis={[record?.duLieu?.map((item) => item.giaTri)]}
 								/>
 							) : (
 								<ColumnChart
-									height={500}
+									height={props.height ?? 500}
 									yLabel={[record?.tenTrucY]}
 									xAxis={record?.duLieu?.map((item) => item.ten)}
 									yAxis={[record?.duLieu?.map((item) => item.giaTri)]}

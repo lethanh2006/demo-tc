@@ -35,7 +35,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 			visible={visible}
 			onCancel={() => setVisible(false)}
 			footer={null}
-			width={tabActive === '1' ? 800 : 1200}
+			width={tabActive === '1' ? 1200 : 1200}
 			bodyStyle={{ paddingTop: 0 }}
 		>
 			<Tabs activeKey={tabActive} onChange={(tab) => setTabActive(tab)}>
@@ -46,11 +46,11 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 			{tabActive === '1' ? (
 				<Row gutter={[12, 12]}>
 					<Col span={24}>
-						Tổng phải thu1: <b>{tienVietNam(dataTongHop?.tongPhaiThu ?? 0)}</b>
+						Tổng phải thu: <b>{tienVietNam(dataTongHop?.tongPhaiThu ?? 0)}</b>
 						<br />
 						Tổng đã thu: <b>{tienVietNam(dataTongHop?.tongDaThu ?? 0)}</b>
 					</Col>
-					<Col span={24}>
+					<Col span={24} md={12}>
 						{dataTongHop?.tongPhaiThu ? (
 							<DonutChart
 								height={300}
@@ -66,8 +66,8 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 					</Col>
 
 					{filterParams.dot ? (
-						<Col span={24}>
-							<BaoCaoThuTheoNgay />
+						<Col span={24} md={12}>
+							<BaoCaoThuTheoNgay height={300} />
 						</Col>
 					) : null}
 				</Row>

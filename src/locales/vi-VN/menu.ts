@@ -6,7 +6,7 @@ export default {
 	'menu.About': 'Giới thiệu Học viện',
 	'menu.News': 'Tin tức',
 
-	'menu.Thu': 'Thu',
+	'menu.Thu': 'Thông tin thu',
 	'menu.Thu.NguonThu': 'Nguồn thu',
 	'menu.Thu.KhoanThu': 'Loại khoản thu',
 	'menu.Thu.MucThu': 'Mức thu',
@@ -14,13 +14,13 @@ export default {
 	'menu.Thu.ChiTietThu': 'Khoản thu',
 	'menu.Thu.DoiSoat': 'Đối soát',
 
-	'menu.Chi': 'Chi',
+	'menu.Chi': 'Thông tin chi',
 	'menu.Chi.NguonChi': 'Nguồn chi',
 	'menu.Chi.KhoanChi': 'Khoản chi',
 	'menu.Chi.MucChi': 'Mức chi',
 	'menu.Chi.DotChi': 'Đợt chi',
 	'menu.Chi.ChiTietChi': 'Chi tiết chi',
 
-	'menu.Quy': 'Quỹ',
+	'menu.Quy': 'Thông tin quỹ',
 	'menu.BaoCaoThongKe': 'Báo cáo thống kê',
 };
