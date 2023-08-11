@@ -3,10 +3,11 @@ import { getTongHopThu } from '@/services/TaiChinh/ThongKe';
 import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
 import { EKieuHienThi } from '@/services/TaiChinh/constant';
 import { tienVietNam } from '@/utils/utils';
-import { Button, Col, Modal, Row, Tabs } from 'antd';
+import { Button, Col, Empty, Modal, Row, Tabs } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import TableChiTietThu from '../../ChiTietThu/components/TableChiTietThu';
+import DonutChart from '@/components/Chart/DonutChart';
 
 const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) => any }) => {
 	const { record: recordDotThu } = useModel('dotthu');
@@ -45,9 +46,23 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 			{tabActive === '1' ? (
 				<Row gutter={[12, 12]}>
 					<Col span={24}>
-						Tổng phải thu: <b>{tienVietNam(dataTongHop?.tongPhaiThu ?? 0)}</b>
+						Tổng phải thu1: <b>{tienVietNam(dataTongHop?.tongPhaiThu ?? 0)}</b>
 						<br />
 						Tổng đã thu: <b>{tienVietNam(dataTongHop?.tongDaThu ?? 0)}</b>
+					</Col>
+					<Col span={24}>
+						{dataTongHop?.tongPhaiThu ? (
+							<DonutChart
+								height={300}
+								xAxis={['Đã thu', 'Chưa thu']}
+								yAxis={[[dataTongHop?.tongDaThu, dataTongHop?.tongPhaiThu - dataTongHop?.tongDaThu ?? 0]]}
+								yLabel={['Số tiền']}
+								showTotal
+								// colors={record?.map((item) => EMauTrangThaiThanhToan?.[item.trangThai] ?? '#007EB9')}
+							/>
+						) : (
+							<Empty description='Không có dữ liệu thống kê' style={{ margin: '32px 0' }} />
+						)}
 					</Col>
 
 					{filterParams.dot ? (
