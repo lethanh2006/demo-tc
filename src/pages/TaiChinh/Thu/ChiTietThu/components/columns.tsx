@@ -27,8 +27,8 @@ const columns: IColumn<ChiTietThu.Record>[] = [
 		width: 200,
 		render: (val, rec) => (
 			<>
-				{rec?.items?.map((item) => (
-					<div key={item.productName}>- {item.productName}</div>
+				{rec?.items?.map((item: any) => (
+					<div key={item.productName}>- {item.priceId?.name ?? item.productName}</div>
 				))}
 			</>
 		),

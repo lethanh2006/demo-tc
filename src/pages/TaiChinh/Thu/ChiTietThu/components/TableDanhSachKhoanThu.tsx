@@ -66,7 +66,12 @@ const TableDanhSachKhoanThu = (props: any) => {
 	};
 
 	const columns: IColumn<ChiTietThu.IThongTinSanPham>[] = [
-		{ title: 'Nội dung', dataIndex: 'productName', width: 200 },
+		{
+			title: 'Nội dung',
+			dataIndex: 'productName',
+			width: 200,
+			render: (val, rec: any) => rec.priceId?.name ?? rec.productName,
+		},
 		// { title: 'Nguồn thu', dataIndex: ['nguonThu', 'name'], width: 100, align: 'center' },
 		// { title: 'Khoản thu', dataIndex: ['product', 'name'], width: 120, align: 'center' },
 		// { title: 'Mức thu', dataIndex: ['price', 'name'], width: 120, align: 'center' },
