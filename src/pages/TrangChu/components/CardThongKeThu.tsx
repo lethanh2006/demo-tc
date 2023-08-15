@@ -7,7 +7,7 @@ const CardThongKeThu = () => {
 	const [thongKe, setThongKe] = useState<{ _id: string; totalPaid: number }[]>([]);
 
 	useEffect(() => {
-		getThongKeKhoanThu().then((res) => setThongKe(res.data?.data));
+		getThongKeKhoanThu().then((res) => setThongKe(res.data?.data?.filter((item: any) => item._id)));
 	}, []);
 
 	return (
