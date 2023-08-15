@@ -7,13 +7,15 @@ const CardThongKeThu = () => {
 	const [thongKe, setThongKe] = useState<{ _id: string; totalPaid: number }[]>([]);
 
 	useEffect(() => {
-		getThongKeKhoanThu().then((res) => setThongKe(res.data?.data));
+		getThongKeKhoanThu().then((res) => {
+			setThongKe(res?.data?.data);
+		});
 	}, []);
 
 	return (
 		<Card title='Thống kê thu' bodyStyle={{ height: '100%' }}>
 			<DonutChart
-				xAxis={thongKe.map((item) => item._id)}
+				xAxis={thongKe.map((item) => item?._id ?? '')}
 				yAxis={[thongKe.map((item) => item.totalPaid)]}
 				yLabel={['Số tiền']}
 				height={300}

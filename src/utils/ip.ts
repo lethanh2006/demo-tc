@@ -4,7 +4,7 @@ import { AppModules, EModuleKey } from '@/services/ant-design-pro/constant';
 const ipRoot = 'https://ais.aisenote.com/dev/'; // ip dev
 
 const ip3 = ipRoot + 'tai-chinh-api'; // ip dev
-// const ip3 = 'http://192.168.1.71:3067';
+// const ip3 = 'http://192.168.1.77:3067';
 const ipSinhVien = ipRoot + 'slink'; // ip dev
 const ipCore = ipRoot + 'core';
 const ipNhanSu = ipRoot + 'tcns'; // ip dev
