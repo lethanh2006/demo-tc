@@ -1,0 +1,65 @@
+import { type IColumn } from '@/components/Table/typing';
+import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
+import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import { inputFormat } from '@/utils/utils';
+import { Tag } from 'antd';
+
+const columns: IColumn<ChiTietThu.Record>[] = [
+	{
+		title: 'Mã thanh toán',
+		dataIndex: 'code',
+		align: 'center',
+		filterType: 'string',
+		width: 100,
+	},
+	{
+		title: 'Họ và tên',
+		width: 150,
+		render: (val, rec) => rec.customerInfo?.name,
+	},
+	{
+		title: 'Đợt thu',
+		width: 150,
+		render: (val, rec) => rec.dotThu?.tenDot,
+	},
+	{
+		title: 'Khoản thu',
+		width: 200,
+		render: (val, rec) => (
+			<>
+				{rec?.items?.map((item: any) => (
+					<div key={item.productName}>- {item.priceId?.name ?? item.productName}</div>
+				))}
+			</>
+		),
+	},
+	{
+		title: 'Trạng thái',
+		dataIndex: 'status',
+		align: 'center',
+		width: 140,
+		render: (val: EMaTrangThaiThanhToan) => (
+			<Tag color={EMauTrangThaiThanhToanTable?.[val]}>{ETrangThaiThanhToan?.[val] ?? ''}</Tag>
+		),
+		filterType: 'select',
+		filterData: Object.values(EMaTrangThaiThanhToan).map((item) => ({ label: ETrangThaiThanhToan[item], value: item })),
+	},
+	{
+		title: 'Số tiền phải thu',
+		dataIndex: 'amountDue',
+		filterType: 'number',
+		sortable: true,
+		width: 120,
+		render: (val) => `${inputFormat(val ?? 0)} VNĐ`,
+	},
+	{
+		title: 'Số tiền đã thu',
+		dataIndex: 'amountPaid',
+		filterType: 'number',
+		sortable: true,
+		width: 120,
+		render: (val) => `${inputFormat(val ?? 0)} VNĐ`,
+	},
+];
+
+export default columns;

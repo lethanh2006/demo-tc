@@ -15,7 +15,16 @@ const columns: IColumn<ChiTietThu.Record>[] = [
 	{
 		title: 'Họ và tên',
 		width: 150,
+		dataIndex: 'customerInfo.name',
+		filterType: 'string',
 		render: (val, rec) => rec.customerInfo?.name,
+	},
+	{
+		title: 'CCCD',
+		width: 150,
+		dataIndex: 'customerInfo.cmtCccd',
+		filterType: 'string',
+		render: (val, rec) => rec.customerInfo?.cmtCccd,
 	},
 	{
 		title: 'Đợt thu',
@@ -24,7 +33,7 @@ const columns: IColumn<ChiTietThu.Record>[] = [
 	},
 	{
 		title: 'Khoản thu',
-		width: 200,
+		width: 300,
 		render: (val, rec) => (
 			<>
 				{rec?.items?.map((item: any) => (

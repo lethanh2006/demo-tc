@@ -13,7 +13,7 @@ const CardThongKeThu = () => {
 	return (
 		<Card title='Thống kê thu' bodyStyle={{ height: '100%' }}>
 			<DonutChart
-				xAxis={thongKe.map((item) => item._id)}
+				xAxis={thongKe.map((item) => item?._id ?? '')}
 				yAxis={[thongKe.map((item) => item.totalPaid)]}
 				yLabel={['Số tiền']}
 				height={300}

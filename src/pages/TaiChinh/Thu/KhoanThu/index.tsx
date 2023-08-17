@@ -1,18 +1,27 @@
 import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
+import { exportTemplateImportKhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/khoanthu';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
-import { EDinhKy } from '@/services/TaiChinh/constant';
-import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
-import { Button, Modal, Popconfirm, Tooltip } from 'antd';
-import { useState } from 'react';
+import { EDinhKy, ELoaiXuatHoaDon, EMaLoaiTinhThueKhoanThu } from '@/services/TaiChinh/constant';
+import { DeleteOutlined, EditOutlined, ImportOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { Button, Dropdown, Menu, Modal, Popconfirm, Tooltip } from 'antd';
+import fileDownload from 'js-file-download';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import MucThuPage from '../MucThu';
 import SelectNguonThu from '../TaiChinhNguonThu/components/SelectnguonThu';
 import Form from './components/Form';
+import ModalImportKhoanThu from './components/ModalImportKhoanThu';
 
 const KhoanThuPage = () => {
 	const { setRecord, getModel, record, page, limit, deleteModel, handleEdit } = useModel('khoanthu');
+	const { getAllModel } = useModel('nguonthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
+	const [visibleImport, setVisibleImport] = useState(false);
+
+	useEffect(() => {
+		getAllModel(false, undefined, { kichHoat: true });
+	}, []);
 
 	const columns: IColumn<KhoanThu.Record>[] = [
 		{
@@ -35,6 +44,23 @@ const KhoanThuPage = () => {
 			render: (val, rec) => rec.nguonThuChiTiet?.[0].name,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectNguonThu hasCreate={false} multiple />,
+		},
+		{
+			title: 'Loại dịch vụ',
+			dataIndex: 'loaiTinhThue',
+			width: 120,
+			align: 'center',
+			filterType: 'select',
+			filterData: Object.values(EMaLoaiTinhThueKhoanThu),
+			render: (val, rec) => `${val} ${val === EMaLoaiTinhThueKhoanThu.TINH_THUE ? `(${rec.mucThue}%)` : ''}`,
+		},
+		{
+			title: 'Xuất hóa đơn',
+			dataIndex: 'xuatHoaDon',
+			width: 120,
+			align: 'center',
+			filterType: 'select',
+			filterData: Object.values(ELoaiXuatHoaDon),
 		},
 		{
 			title: 'Định kỳ',
@@ -83,6 +109,30 @@ const KhoanThuPage = () => {
 				title='Loại khoản thu'
 				Form={Form}
 				widthDrawer={600}
+				otherButtons={[
+					<Dropdown
+						key={'IMPORT'}
+						overlay={
+							<Menu>
+								<Menu.Item
+									key='1'
+									onClick={() =>
+										exportTemplateImportKhoanThu().then((response) => {
+											fileDownload(response.data, 'Biểu mẫu import Loại khoản thu.xlsx');
+										})
+									}
+								>
+									Tải biểu mẫu
+								</Menu.Item>
+								<Menu.Item key='2' onClick={() => setVisibleImport(true)}>
+									Nhập dữ liệu
+								</Menu.Item>
+							</Menu>
+						}
+					>
+						<Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
+					</Dropdown>,
+				]}
 			/>
 
 			<Modal
@@ -94,6 +144,7 @@ const KhoanThuPage = () => {
 			>
 				{record?._id ? <MucThuPage khoanThu={record._id} /> : null}
 			</Modal>
+			<ModalImportKhoanThu visible={visibleImport} setVisible={setVisibleImport} />
 		</>
 	);
 };

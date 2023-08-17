@@ -22,6 +22,7 @@ declare module ChiTietThu {
 		productId: string;
 		product?: KhoanThu.Record;
 		metadata?: any;
+		identityCode: string;
 	}
 
 	export interface IThongTinKhachHang {
