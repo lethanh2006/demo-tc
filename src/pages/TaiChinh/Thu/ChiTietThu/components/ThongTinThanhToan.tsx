@@ -120,13 +120,18 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
 								đây
 							</a>
 							<br />
-							Mã thanh toán của thí sinh là: <b>{record?.identityCode}</b>{' '}
+							Mã thanh toán của thí sinh là: <b>{record?.identityCode}</b> <br />
+							Số tài khoản với thí sinh chuyển khoản 24/7: <b>963666{record?.identityCode}</b>
 						</p>
 						<p>
 							<b>
-								Lưu ý: Thí sinh nên sử dụng thanh toán theo mã QR để thực hiện thanh toán được chính xác. Trong trường
-								hợp sử dụng hình thức còn lại, thí sinh lưu ý nhập chính xác số tiền yêu cầu (không làm tròn) để hệ
-								thống ghi nhận giao dịch là hợp lệ
+								Lưu ý: <br />
+								1. Thí sinh nên sử dụng thanh toán theo mã QR để thực hiện thanh toán được chính xác. Trong trường hợp
+								sử dụng hình thức còn lại, thí sinh lưu ý nhập chính xác số tiền yêu cầu (không làm tròn) để hệ thống
+								ghi nhận giao dịch là hợp lệ
+								<br />
+								2. Mã QR được khởi tạo dành riêng cho cá nhân thí sinh và chỉ sử dụng để thanh toán một lần. Vui lòng
+								không sử dụng để thanh toán hộ người khác
 							</b>
 						</p>
 					</>
