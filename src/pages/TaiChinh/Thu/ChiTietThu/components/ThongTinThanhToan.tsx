@@ -145,7 +145,7 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
 							<img
 								width={'270'}
 								height='300'
-								src={`https://img.vietqr.io/image/970405-1200208033731-compact2.png?amount=${record?.amountRemaining}&addInfo=${record?.customerInfo?.name}&accountName=${record?.customerInfo?.name}`}
+								src={`https://img.vietqr.io/image/970405-v100098${record?.identityCode}-compact2.png?amount=${record?.amountRemaining}&addInfo=${record?.customerInfo?.name}&accountName=${record?.customerInfo?.name}`}
 							/>
 							<i style={{ maxWidth: 215 }}>Thí sinh quét mã QR bằng Ứng dụng ngân hàng để thanh toán</i>
 						</div>
