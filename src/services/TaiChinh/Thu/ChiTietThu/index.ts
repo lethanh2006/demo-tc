@@ -7,6 +7,7 @@ export async function putThanhToanThu(payload: any) {
 	return axios.put(`${ip3}/${url}/thanh-toan`, payload);
 }
 
+
 export async function deleteChiTietThu(ma: string | number) {
 	return axios.delete(`${ip3}/${url}/dong/ma/${ma}`);
 }
