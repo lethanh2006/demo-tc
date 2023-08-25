@@ -7,6 +7,12 @@ export async function putThanhToanThu(payload: any) {
 	return axios.put(`${ip3}/${url}/thanh-toan`, payload);
 }
 
+export async function exportBienLai(identityCode: string, transactionId: string) {
+	return axios.get(`${ip3}/${url}/${identityCode}/giao-dich/${transactionId}/bien-lai/xlsx`, {
+		responseType: 'arraybuffer',
+	});
+}
+
 export async function deleteChiTietThu(ma: string | number) {
 	return axios.delete(`${ip3}/${url}/dong/ma/${ma}`);
 }

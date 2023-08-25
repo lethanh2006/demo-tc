@@ -6,18 +6,24 @@ import { useState } from 'react';
 
 export default () => {
 	const objInit = useInitModel<ChiTietThu.Record>('chi-tiet-thu');
-	const { setLoading, setVisibleForm, formSubmiting, setFormSubmiting } = objInit;
+	const { setLoading, setVisibleForm, formSubmiting, setFormSubmiting,getModel } = objInit;
 	const [dataImport, setDataImport] = useState<ChiTietThu.IDataImport>();
+	const [visibleFormThanhToan, setVisibleFormThanhToan] = useState<boolean>(false);
 
 	const putThanhToanThuModel = async (
-		payload: { maChiTietThu: string; transactionDate: string; amountPaid: number },
+		payload: {
+			amountPaid: number;
+			maChiTietThu: string | undefined;
+			chiTietGiaoDich: { priceId: string; amountPaid: number }[];
+			transactionDate: string | undefined;
+		},
 		setVisible?: boolean,
 	) => {
 		try {
 			setLoading(true);
 			const res = await putThanhToanThu(payload);
 			message.success('Lưu thành công');
-
+      getModel()
 			if (setVisible !== false) setVisibleForm(false);
 			return res.data;
 		} catch (err) {
@@ -26,7 +32,6 @@ export default () => {
 			setLoading(false);
 		}
 	};
-
 	const deleteChiTietThuModel = async (ma: string) => {
 		try {
 			setLoading(true);
@@ -57,6 +62,7 @@ export default () => {
 		putThanhToanThuModel,
 		deleteChiTietThuModel,
 		importChiTietThuModel,
+    visibleFormThanhToan,setVisibleFormThanhToan,
 		dataImport,
 		setDataImport,
 		...objInit,

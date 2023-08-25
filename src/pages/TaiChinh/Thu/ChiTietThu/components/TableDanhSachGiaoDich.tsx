@@ -6,10 +6,12 @@ import type { ELoaiThanhToan } from '@/services/TaiChinh/constant';
 import { MapKeyLoaiThanhToan } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
-import { EditOutlined } from '@ant-design/icons';
+import { EditOutlined, PrinterOutlined } from '@ant-design/icons';
 import { Button, Col, Form, InputNumber, Modal, Row } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
+import { exportBienLai } from '@/services/TaiChinh/Thu/ChiTietThu';
+import fileDownload from "js-file-download";
 
 const TableDanhSachGiaoDich = (props: any) => {
 	const value: ChiTietThu.IThongTinGiaoDich[] = props.value;
@@ -22,7 +24,16 @@ const TableDanhSachGiaoDich = (props: any) => {
 		setVisibleModal(false);
 		form.resetFields();
 	};
-
+	const handleExportBienLai = async (identityCode: string, transactionId: string) => {
+		try {
+			const res = await exportBienLai(identityCode, transactionId);
+			if (res) {
+        fileDownload(res.data, 'Biên lai.xlsx');
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	};
 	const columns: IColumn<ChiTietThu.IThongTinGiaoDich>[] = [
 		{
 			title: 'Số tiền',
@@ -46,26 +57,29 @@ const TableDanhSachGiaoDich = (props: any) => {
 			align: 'center',
 			render: (val: ELoaiThanhToan) => MapKeyLoaiThanhToan?.[val] ?? '',
 		},
-		// {
-		//   title: 'Thao tác',
-		//   width: 60,
-		//   align: 'center',
-		//   render: (val, rec) => (
-		//     <Button
-		//       icon={<EditOutlined />}
-		//       onClick={() => {
-		//         form.setFieldsValue({ ...rec, transactionDate: moment(rec.transactionDate) });
-		//         setVisibleModal(true);
-		//       }}
-		//     />
-		//   ),
-		// },
+		{
+			title: 'Thao tác',
+			width: 60,
+			align: 'center',
+      hide:!props?.identityCode,
+			render: (val, rec) => (
+				<Button
+					icon={<PrinterOutlined />}
+					type={'link'}
+					onClick={() => {
+						// form.setFieldsValue({ ...rec, transactionDate: moment(rec.transactionDate) });
+						// setVisibleModal(true);
+						if (props?.identityCode) handleExportBienLai(props?.identityCode ?? '', rec?.transactionId ?? '');
+					}}
+				/>
+			),
+		},
 	];
 
 	return (
 		<Row gutter={[12, 12]}>
 			<Col span={24}>
-				<TableStaticData columns={columns} data={value} addStt size='small' />
+				<TableStaticData columns={columns?.filter((item)=>!item?.hide)} data={value} addStt size='small' />
 			</Col>
 
 			<Modal

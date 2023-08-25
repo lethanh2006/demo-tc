@@ -1,0 +1,493 @@
+import { EHinhThucThanhToanTien } from '@/utils/constants';
+import rules from '@/utils/rules';
+import { currencyFormat } from '@/utils/utils';
+import { CloseOutlined, EditOutlined } from '@ant-design/icons';
+import { Popconfirm } from 'antd';
+import { Button, DatePicker, Form, InputNumber, message, Radio, Table } from 'antd';
+import moment from 'moment';
+import { useEffect, useMemo, useState } from 'react';
+import { useModel } from 'umi';
+
+const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
+	// const {
+	//   invoice,
+	//   payInvoiceByIdentityCodeModel,
+	//   // refundInvoiceByIdentityCodeModel,
+	//   editInvoiceByIdentityCodeModel,
+	//   loading,
+	//   setVisibleFormThanhToan,
+	// } = useModel('thanhtoan');
+	const { record, putThanhToanThuModel, getByIdModel, loading, setVisibleFormThanhToan } = useModel('chitietthu');
+	const invoice = { ...record };
+	const [form] = Form.useForm();
+	const [chiTietGiaoDich, setChiTietGiaoDich] = useState<{ priceId: string; amountPaid: number }[]>([]);
+	const [totalPhaiNop, setTotalPhaiNop] = useState<number>(0);
+	const [isSave, setIsSave] = useState<boolean>(false);
+	const tongTien = useMemo(() => {
+		let result = 0;
+		invoice?.items?.map((item: { quantity: number; unitAmount: number }) => {
+			result += item?.quantity * item?.unitAmount;
+		});
+
+		return result;
+	}, [invoice?._id]);
+
+	const tongTienThanhToan = useMemo(() => {
+		let result = 0;
+		chiTietGiaoDich?.map((item) => {
+			result += item?.amountPaid ?? 0;
+		});
+
+		return result;
+	}, [invoice?._id, chiTietGiaoDich]);
+
+	const arrPaidHistoryFinal = useMemo(() => {
+		const indexOfLastEdit = invoice?.paidHistory?.map((paid: { type: any }) => paid.type)?.lastIndexOf('pay') ?? -1;
+		return indexOfLastEdit < 0
+			? invoice?.paidHistory ?? []
+			: invoice?.paidHistory.filter((item: any, index: number) => index >= indexOfLastEdit);
+	}, [invoice?._id]);
+
+	useEffect(() => {
+		// if (props.mode === 'edit') {
+		//   const chiTietGiaoDichTemp: any = invoice?.items?.map((recordHoaDon: { priceId: any }) => {
+		//     let initValue = 0;
+		//     arrPaidHistoryFinal?.map((paid: { chiTietGiaoDich: any[] }) => {
+		//       paid?.chiTietGiaoDich?.map((chiTiet: { priceId: any; amountPaid: number }) => {
+		//         if (chiTiet.priceId === recordHoaDon?.priceId) {
+		//           initValue += chiTiet?.amountPaid;
+		//         }
+		//       });
+		//     });
+		//     return {
+		//       priceId: recordHoaDon?.priceId,
+		//       amountPaid: initValue,
+		//     };
+		//   });
+		//   setChiTietGiaoDich(chiTietGiaoDichTemp);
+		// }
+		let totalSum2 = 0;
+		record?.items?.forEach((item) => {
+			if (item?.priceId) {
+				const initValue = item?.amountPaid ?? 0;
+				const soTienConLaiPhaiNop = item?.quantity * item?.unitAmount - initValue;
+				totalSum2 += soTienConLaiPhaiNop;
+			}
+		});
+		// if (!isSave) {
+			setTotalPhaiNop(totalSum2);
+      if (isSave){
+        let obj = record?.items?.map((val) => {
+          return {
+            priceId: val?.priceId,
+            amountPaid: val?.quantity * val?.unitAmount - (val?.amountPaid ?? 0),
+          };
+        });
+        console.log('casdcasdc',obj)
+        let obj2={};
+        obj?.forEach((value)=>{
+          obj2[value?.priceId]=value?.amountPaid
+        })
+        console.log('obj2',obj2)
+        console.log('data record', record);
+        form.setFieldsValue({...obj2})
+      }
+
+		// }
+
+	}, [props.mode, record]);
+
+	const data: any[] = [
+		...(invoice?.items?.map((item: any, index: any) => ({ ...item, index })) ?? []),
+		{
+			index: invoice?.items?.length,
+			productName: 'Tổng',
+			quantity: 1,
+			unitAmount: tongTien,
+			isTong: true,
+		},
+	];
+
+	const columns: any[] = [
+		// {
+		//   title: 'STT',
+		//   dataIndex: 'index',
+		//   width: 80,
+		//   align: 'center',
+		//   render: (val: any) => (val !== undefined ? val + 1 : ''),
+		// },
+		{
+			title: 'Danh mục',
+			dataIndex: 'productName',
+			align: 'center',
+			render: (val: string, recordHoaDon: any) => (
+				<div style={{ textAlign: 'left' }}>
+					{val}
+					{recordHoaDon?.priceId ? '' : '(Không khả dụng)'}
+				</div>
+			),
+		},
+		{
+			title: 'Số tiền phải nộp',
+			width: 150,
+			align: 'center',
+			render: (recordHoaDon: any) => {
+				return (
+					<div>
+						{recordHoaDon?.isTong
+							? currencyFormat(tongTien)
+							: currencyFormat(recordHoaDon?.quantity * recordHoaDon?.unitAmount)}{' '}
+						VND
+					</div>
+				);
+			},
+		},
+		{
+			title: 'Số tiền đã nộp',
+			width: 150,
+			align: 'center',
+			render: (recordHoaDon: any) => {
+				let initValue = recordHoaDon?.amountPaid;
+				// arrPaidHistoryFinal?.map((paid: { chiTietGiaoDich: any[] }) => {
+				// 	paid?.chiTietGiaoDich?.map((chiTiet) => {
+				// 		if (chiTiet.priceId === recordHoaDon?.priceId?._id||chiTiet.priceId === recordHoaDon?.priceId) {
+				// 			initValue += chiTiet?.amountPaid;
+				// 		}
+				// 	});
+				// });
+
+				return props.mode !== 'edit' || recordHoaDon?.isTong ? (
+					<div>{currencyFormat(recordHoaDon?.amountPaid)} VND</div>
+				) : (
+					<Form.Item
+						style={{ marginBottom: 0 }}
+						initialValue={initValue}
+						rules={[...rules.required]}
+						name={recordHoaDon?.priceId?._id ?? recordHoaDon?.priceId}
+					>
+						<InputNumber
+							onChange={(val) => {
+								if (!val) return;
+							}}
+							step={1000}
+							addonAfter='VND'
+							formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+							max={recordHoaDon?.quantity * recordHoaDon?.unitAmount}
+							style={{ width: 150 }}
+							placeholder={'Nhập số tiền'}
+							min={0}
+						/>
+					</Form.Item>
+				);
+			},
+		},
+		{
+			title: 'Số tiền còn lại phải nộp',
+			width: 180,
+			align: 'center',
+			render: (recordHoaDon: any) => {
+				let initValue = recordHoaDon?.amountPaid;
+				// arrPaidHistoryFinal?.map((paid: { chiTietGiaoDich: any[] }) => {
+				//   paid?.chiTietGiaoDich?.map((chiTiet) => {
+				//     if (chiTiet.priceId === recordHoaDon?.priceId?._id) {
+				//       initValue += chiTiet?.amountPaid;
+				//     }
+				//   });
+				// });
+				const soTienConLaiPhaiNop = recordHoaDon?.quantity * recordHoaDon?.unitAmount - initValue;
+				return <div>{currencyFormat(recordHoaDon?.isTong ? invoice?.amountRemaining : soTienConLaiPhaiNop)} VND</div>;
+			},
+		},
+		// {
+		//   title: 'Số tiền cần hoàn trả',
+		//   width: 150,
+		//   align: 'center',
+		//   render: (recordHoaDon: any) => {
+		//     let initValue = 0;
+		//     invoice?.paidHistory?.map((paid) => {
+		//       paid?.chiTietGiaoDich?.map((chiTiet) => {
+		//         if (chiTiet.priceId === recordHoaDon?.priceId) {
+		//           initValue += chiTiet?.amountPaid;
+		//         }
+		//       });
+		//     });
+		//     const soTienConLaiPhaiNop = recordHoaDon?.quantity * recordHoaDon?.unitAmount - initValue;
+		//     let soTienPhaiHoanTra = 0;
+		//     if (soTienConLaiPhaiNop < 0) {
+		//       soTienPhaiHoanTra = -soTienConLaiPhaiNop;
+		//     }
+		//     return (
+		//       <div>
+		//         {currencyFormat(recordHoaDon?.isTong ? invoice?.amountRefund ?? 0 : soTienPhaiHoanTra)}{' '}
+		//         VND
+		//       </div>
+		//     );
+		//   },
+		// },
+		{
+			title: 'Thanh toán',
+			width: 150,
+			align: 'center',
+			hide: props.mode === 'edit',
+			render: (recordHoaDon: any) => {
+				const initValue = recordHoaDon?.amountPaid;
+				const soTienConLaiPhaiNop = recordHoaDon?.quantity * recordHoaDon?.unitAmount - initValue;
+				// arrPaidHistoryFinal?.map((paid: { chiTietGiaoDich: any[] }) => {
+				//   paid?.chiTietGiaoDich?.map((chiTiet) => {
+				//     if (chiTiet.priceId === recordHoaDon?.priceId?._id) {
+				//       initValue += chiTiet?.amountPaid;
+				//     }
+				//   });
+				// });
+				console.log('soTienConLaiPhaiNop', soTienConLaiPhaiNop);
+				return recordHoaDon?.isTong ? (
+					<div>{currencyFormat(recordHoaDon?.isTong ? tongTienThanhToan : 0)} VND</div>
+				) : (
+					<Form.Item
+						style={{ marginBottom: 0 }}
+						initialValue={soTienConLaiPhaiNop}
+						rules={[...rules.required]}
+						name={recordHoaDon?.priceId?._id ?? recordHoaDon?.priceId}
+					>
+						<InputNumber
+              disabled={!recordHoaDon?.priceId}
+							onChange={(val) => {
+								if (!val) return;
+							}}
+							step={1000}
+							addonAfter='VND'
+							formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+							max={recordHoaDon?.quantity * recordHoaDon?.unitAmount - initValue}
+							style={{ width: 150 }}
+							placeholder={'Nhập số tiền'}
+							min={0}
+						/>
+					</Form.Item>
+				);
+			},
+		},
+	];
+	const sapXepSoTien = (type: number) => {
+		if (type === 1) {
+			const objects = record?.items?.map((val) => {
+				return {
+					priceId: val?.priceId,
+					// @ts-ignore
+					amountPaid: val?.quantity * val?.unitAmount - val?.amountPaid,
+				};
+			});
+
+			// objects.sort((a, b) => a.age - b.age);
+			objects.sort((a, b) => a.amountPaid - b.amountPaid);
+			console.log('object', objects);
+		} else {
+			const objects2 = record?.items?.map((val) => {
+				return {
+					priceId: val?.priceId,
+					// @ts-ignore
+					amountPaid: val?.quantity * val?.unitAmount - val?.amountPaid,
+				};
+			});
+
+			// objects.sort((a, b) => a.age - b.age);
+			objects2.sort((a, b) => b.amountPaid - a.amountPaid);
+			console.log('object2', objects2);
+		}
+	};
+	const handleSubmitForm2 = (val: any) => {
+		try {
+			console.log('vallll', val);
+			sapXepSoTien(val?.type ?? 1);
+			if (val?.type == 1) {
+			} else {
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	};
+	return (
+		<>
+			{/*<Form onFinish={handleSubmitForm2}>*/}
+			{/*	<Form.Item name='tong' label={'Nhập số tiền nộp'}>*/}
+			{/*		<InputNumber*/}
+			{/*			onChange={(val) => {*/}
+			{/*				if (!val) return;*/}
+			{/*			}}*/}
+			{/*			step={1000}*/}
+			{/*			addonAfter='VND'*/}
+			{/*			formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}*/}
+			{/*			style={{ width: 300 }}*/}
+			{/*			placeholder={'Nhập số tiền'}*/}
+			{/*			min={0}*/}
+			{/*		/>*/}
+			{/*	</Form.Item>*/}
+			{/*	<Form.Item name='type' label={'Chọn kiểu nộp'}>*/}
+			{/*		<Radio.Group>*/}
+			{/*			<Radio value={1}>Nộp các khoản theo từ lớn xuống thấp</Radio>*/}
+			{/*			<Radio value={2}>Nộp các khoản theo từ nhỏ đến lớn</Radio>*/}
+			{/*		</Radio.Group>*/}
+			{/*	</Form.Item>*/}
+			{/*	<Form.Item>*/}
+			{/*		<Button type='primary' htmlType={'submit'}>*/}
+			{/*			Nộp*/}
+			{/*		</Button>*/}
+			{/*	</Form.Item>*/}
+			{/*</Form>*/}
+			<Form
+				onFinish={(val) => {
+					console.log('vall', val);
+					const payload = {
+						amountPaid: tongTienThanhToan,
+						transactionDate: moment(val?.transactionDate)?.toISOString(),
+						// hinhThucThanhToan: val?.hinhThucThanhToan,
+						maChiTietThu: record?.identityCode,
+						chiTietGiaoDich,
+					};
+					let check = false;
+					chiTietGiaoDich?.forEach((val) => {
+						if (val?.amountPaid > 0) {
+							check = true;
+						}
+					});
+					if (props.mode === 'pay' && check) {
+						setIsSave(true);
+						putThanhToanThuModel(payload).then(() => {
+							getByIdModel(record?._id ?? '');
+						});
+					} else {
+						if (!check) {
+							message.warn('Hiện tại số tiền thanh toán đang bằng 0');
+						}
+					}
+				}}
+				onFieldsChange={(changedFields, allFields) => {
+					console.log('all', allFields);
+					console.log('changedFields', changedFields);
+					if (
+						changedFields?.[0]?.name?.[0] === 'transactionDate' ||
+						changedFields?.[0]?.name?.[0] === 'hinhThucThanhToan'
+					)
+						return;
+					setChiTietGiaoDich(
+						allFields
+							?.filter((item) => item?.name?.[0] !== 'transactionDate' && item?.name?.[0] !== 'hinhThucThanhToan')
+							.map((item) => ({
+								priceId: item.name[0],
+								amountPaid: item?.value ?? 0,
+							})),
+					);
+					let arr = allFields
+						?.filter((item) => item?.name?.[0] !== 'transactionDate' && item?.name?.[0] !== 'hinhThucThanhToan')
+						.map((item) => ({
+							priceId: item.name[0],
+							amountPaid: item?.value ?? 0,
+						}));
+					let totalSum = 0;
+					arr?.forEach((item) => {
+						totalSum += item?.amountPaid;
+					});
+					setTotalPhaiNop(totalSum);
+				}}
+				form={form}
+			>
+				<div style={{ fontWeight: 'bold', marginBottom: '8px' }}>Danh sách khoản phí</div>
+
+				<Table
+					pagination={false}
+					dataSource={record?.items}
+					columns={columns.filter((item) => item?.hide !== true)}
+					summary={(pageData) => {
+						let totalAmontDue = 0;
+						let totalAmountPaid = 0;
+						let totalAmountPaided = 0;
+						console.log('page dât', pageData);
+						pageData.forEach(({ amountDue, amountPaid, quantity, unitAmount }) => {
+							totalAmontDue += amountDue ?? 0;
+							totalAmountPaid += amountPaid ?? 0;
+							// @ts-ignore
+							totalAmountPaided += quantity * unitAmount - amountPaid;
+						});
+
+						return (
+							<>
+								<Table.Summary.Row>
+									<Table.Summary.Cell index={0}>
+										<b>Tổng</b>
+									</Table.Summary.Cell>
+									<Table.Summary.Cell align={'center'} index={1}>
+										<b> {currencyFormat(totalAmontDue)} VND</b>
+									</Table.Summary.Cell>
+									<Table.Summary.Cell align={'center'} index={2}>
+										<b>{currencyFormat(totalAmountPaid)} VND</b>
+									</Table.Summary.Cell>
+									<Table.Summary.Cell align={'center'} index={3}>
+										<b>{currencyFormat(totalAmountPaided)} VND</b>
+									</Table.Summary.Cell>
+									<Table.Summary.Cell align={'center'} index={4}>
+										<b> {currencyFormat(totalPhaiNop)} VND</b>
+									</Table.Summary.Cell>
+								</Table.Summary.Row>
+							</>
+						);
+					}}
+				/>
+				<br />
+				<Form.Item label='Thời gian thanh toán' initialValue={moment(invoice?.transactionDate)} name='transactionDate'>
+					<DatePicker
+						style={{ width: 180, minWidth: 180 }}
+						showTime
+						format='HH:mm DD/MM/YYYY'
+						placeholder='Chọn thời gian'
+						disabledDate={(cur) => moment(cur).isAfter(moment())}
+					/>
+				</Form.Item>
+				{/*<Form.Item*/}
+				{/*  rules={[...rules.required]}*/}
+				{/*  label="Hình thức thanh toán"*/}
+				{/*  initialValue={invoice?.paidHistory?.[invoice.paidHistory.length - 1]?.hinhThucThanhToan}*/}
+				{/*  name="hinhThucThanhToan"*/}
+				{/*>*/}
+				{/*  <Radio.Group*/}
+				{/*    options={Object.values(EHinhThucThanhToanTien).map((item) => ({*/}
+				{/*      value: item,*/}
+				{/*      label: item,*/}
+				{/*    }))}*/}
+				{/*  />*/}
+				{/*</Form.Item>*/}
+				<Form.Item style={{ textAlign: 'center', marginBottom: 0, marginTop: 8 }}>
+					<Popconfirm
+						placement='top'
+						title='Bạn có chắc chắn muốn lưu lại thông tin thanh toán?'
+						onConfirm={() => {
+							form.submit();
+						}}
+						okText='Đồng ý'
+						cancelText='Hủy'
+					>
+						<Button
+							loading={loading}
+							icon={<EditOutlined />}
+							type='primary'
+							htmlType='submit'
+							style={{ marginTop: 10, marginRight: 8 }}
+						>
+							Lưu
+						</Button>
+					</Popconfirm>
+
+					<Button
+						icon={<CloseOutlined />}
+						onClick={() => {
+							setVisibleFormThanhToan(false);
+						}}
+						style={{ marginTop: 10 }}
+					>
+						Đóng
+					</Button>
+				</Form.Item>
+			</Form>
+		</>
+	);
+};
+
+export default FormThanhToan;
