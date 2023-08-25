@@ -28,6 +28,7 @@ declare module ChiTietThu {
 	export interface IThongTinKhachHang {
 		customerId: string; // 'string';
 		name: string; // 'string';
+    cmtCccd: string; // 'string';
 		email: string; //'string';
 		address: string; // 'string';
 		soDienThoai?: string; // 'string';

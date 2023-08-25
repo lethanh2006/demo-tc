@@ -7,7 +7,7 @@ import ExpandText from '@/components/ExpandText';
 
 const columns: IColumn<ChiTietThu.Record>[] = [
 	{
-		title: 'Mã thanh toán',
+		title: 'Mã TT',
 		dataIndex: 'code',
 		align: 'center',
 		filterType: 'string',
@@ -16,14 +16,14 @@ const columns: IColumn<ChiTietThu.Record>[] = [
 	{
 		title: 'Họ và tên',
 		width: 150,
-		dataIndex: 'customerInfo.name',
+		dataIndex: ['customerInfo.name'],
 		filterType: 'string',
 		render: (val, rec) => rec.customerInfo?.name,
 	},
 	{
 		title: 'CCCD',
 		width: 150,
-		dataIndex: 'customerInfo.cmtCccd',
+		dataIndex: ['customerInfo.cmtCccd'],
 		filterType: 'string',
 		render: (val, rec) => rec.customerInfo?.cmtCccd,
 	},
@@ -47,7 +47,7 @@ const columns: IColumn<ChiTietThu.Record>[] = [
 		title: 'Trạng thái',
 		dataIndex: 'status',
 		align: 'center',
-		width: 140,
+		width: 150,
 		render: (val: EMaTrangThaiThanhToan) => (
 			<Tag color={EMauTrangThaiThanhToanTable?.[val]}>{ETrangThaiThanhToan?.[val] ?? ''}</Tag>
 		),
@@ -59,7 +59,7 @@ const columns: IColumn<ChiTietThu.Record>[] = [
 		dataIndex: 'amountDue',
 		filterType: 'number',
 		sortable: true,
-		width: 120,
+		width: 150,
 		render: (val) => `${inputFormat(val ?? 0)} VNĐ`,
 	},
 	{
@@ -67,7 +67,7 @@ const columns: IColumn<ChiTietThu.Record>[] = [
 		dataIndex: 'amountPaid',
 		filterType: 'number',
 		sortable: true,
-		width: 120,
+		width: 150,
 		render: (val) => `${inputFormat(val ?? 0)} VNĐ`,
 	},
 ];
