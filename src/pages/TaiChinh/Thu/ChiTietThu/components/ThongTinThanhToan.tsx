@@ -96,7 +96,7 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
 						icon={<AppstoreAddOutlined />}
 						type='link'
 					>
-						Thanh toán từng phần
+						Thanh toán
 					</Button>
 				</div>
 			</Form>
