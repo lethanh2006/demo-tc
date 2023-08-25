@@ -115,12 +115,12 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 		//   render: (val: any) => (val !== undefined ? val + 1 : ''),
 		// },
 		{
-			title: 'Danh mục',
+			title: 'Nội dung',
 			dataIndex: 'productName',
 			align: 'center',
 			render: (val: string, recordHoaDon: any) => (
 				<div style={{ textAlign: 'left' }}>
-					{val}
+					{recordHoaDon.priceId?.name ?? recordHoaDon.productName}
 					{recordHoaDon?.priceId ? '' : '(Không khả dụng)'}
 				</div>
 			),
