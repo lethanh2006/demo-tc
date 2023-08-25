@@ -110,7 +110,7 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
 			{activeTab === '1' ? (
 				<TableDanhSachKhoanChi value={record?.danhSachSanPham ?? []} />
 			) : (
-				<TableDanhSachGiaoDich value={record?.danhSachGiaoDich ?? []} onChange={onFinish} />
+				<TableDanhSachGiaoDich  value={record?.danhSachGiaoDich ?? []} onChange={onFinish} />
 			)}
 
 			<div style={{ display: 'flex', justifyContent: 'center', marginTop: 18 }}>
