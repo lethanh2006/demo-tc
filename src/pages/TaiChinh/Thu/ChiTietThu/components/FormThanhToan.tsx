@@ -22,6 +22,7 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 	const [form] = Form.useForm();
 	const [chiTietGiaoDich, setChiTietGiaoDich] = useState<{ priceId: string; amountPaid: number }[]>([]);
 	const [totalPhaiNop, setTotalPhaiNop] = useState<number>(0);
+	const [currentAmountNop, setCurrentAmountNop] = useState<number|undefined>(0);
 	const [isSave, setIsSave] = useState<boolean>(false);
 	const tongTien = useMemo(() => {
 		let result = 0;
@@ -357,7 +358,11 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 				<Form.Item name='tong' label={'Nhập số tiền nộp'}>
 					<InputNumber
 						onChange={(val) => {
-							if (!val) return;
+							if (!val){
+                setCurrentAmountNop(undefined)
+                return
+              }
+                else setCurrentAmountNop(val);
 						}}
 						step={1000}
 						addonAfter='VND'
@@ -369,8 +374,8 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 				</Form.Item>
 				<Form.Item name='type' label={'Chọn kiểu nộp'} initialValue={1}>
 					<Radio.Group>
-						<Radio value={1}>Nộp các khoản theo từ lớn xuống thấp</Radio>
-						<Radio value={2}>Nộp các khoản theo từ nhỏ đến lớn</Radio>
+						<Radio value={1}>Nộp các khoản theo từ nhỏ đến lớn</Radio>
+						<Radio value={2}>Nộp các khoản theo từ lớn xuống thấp</Radio>
 					</Radio.Group>
 				</Form.Item>
 				<Form.Item>
@@ -389,6 +394,13 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 						maChiTietThu: record?.identityCode,
 						chiTietGiaoDich,
 					};
+          //Kiểm tra xem số tiền nộp đầu vào khớp với số tiền nộp thanh toán hay chưa
+          if (currentAmountNop&&currentAmountNop!==totalPhaiNop){
+            message.warn('Vui lòng kiểm tra lại số tiền nộp đầu vào với tổng tiền thanh toán')
+            return;
+          }
+
+          //Kiểm tra xem tất cả các thanh toán nhập vào =0
 					let check = false;
 					chiTietGiaoDich?.forEach((val) => {
 						if (val?.amountPaid > 0) {
