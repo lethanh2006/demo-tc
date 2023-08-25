@@ -264,8 +264,51 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 			},
 		},
 	];
-	const sapXepSoTien = (type: number) => {
-		if (type === 1) {
+	const setFieldData = (data: any) => {
+		let obj = [...data];
+		console.log('casdcasdc', obj);
+		let obj2 = {};
+		obj?.forEach((value) => {
+			obj2[value?.priceId] = value?.amountPaid;
+		});
+		console.log('obj2', obj2);
+		console.log('data record', record);
+		form.setFieldsValue({ ...obj2 });
+		let totalSum2 = 0;
+		data?.forEach((item) => {
+			if (item?.priceId) {
+				totalSum2 += item?.amountPaid;
+			}
+		});
+		// if (!isSave) {
+		setTotalPhaiNop(totalSum2);
+	};
+	const caculateTien = (arrInput: any[], total: number): any => {
+		let totalRes = total;
+		const arrTemp = [];
+		for (let i = 0; i < arrInput?.length; i++) {
+			if (arrInput[i]?.amountPaid <= totalRes) {
+				totalRes -= arrInput[i]?.amountPaid;
+				arrTemp?.push({
+					priceId: arrInput[i]?.priceId?._id ?? arrInput[i]?.priceId,
+					amountPaid: arrInput[i]?.amountPaid,
+				});
+			} else if (totalRes === 0) {
+				arrTemp?.push({ priceId: arrInput[i]?.priceId?._id ?? arrInput[i]?.priceId, amountPaid: 0 });
+			} else {
+				console.log('i', i);
+				console.log('tota tem', totalRes);
+				console.log('objects[i]?.amountPaid', arrInput[i]?.amountPaid);
+				const a1 = totalRes;
+				totalRes = 0;
+				console.log('a1', a1);
+				arrTemp?.push({ priceId: arrInput[i]?.priceId?._id ?? arrInput[i]?.priceId, amountPaid: a1 });
+			}
+		}
+		return arrTemp;
+	};
+	const sapXepSoTien = (total: number, type: number) => {
+		if (type === 1 && record?.items && record?.items?.length > 0) {
 			const objects = record?.items?.map((val) => {
 				return {
 					priceId: val?.priceId,
@@ -276,8 +319,10 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 
 			// objects.sort((a, b) => a.age - b.age);
 			objects.sort((a, b) => a.amountPaid - b.amountPaid);
-			console.log('object', objects);
-		} else {
+			const arrTemp = caculateTien(objects, total);
+			setFieldData(arrTemp);
+		}
+		if (type === 2 && record?.items && record?.items?.length > 0) {
 			const objects2 = record?.items?.map((val) => {
 				return {
 					priceId: val?.priceId,
@@ -288,13 +333,15 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 
 			// objects.sort((a, b) => a.age - b.age);
 			objects2.sort((a, b) => b.amountPaid - a.amountPaid);
-			console.log('object2', objects2);
+			const arrTemp = caculateTien(objects2, total);
+			console.log('arrTemp 2', arrTemp);
+			setFieldData(arrTemp);
 		}
 	};
 	const handleSubmitForm2 = (val: any) => {
 		try {
 			console.log('vallll', val);
-			sapXepSoTien(val?.type ?? 1);
+			sapXepSoTien(val?.tong ?? 0, val?.type ?? 1);
 			if (val?.type == 1) {
 			} else {
 			}
@@ -304,32 +351,32 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 	};
 	return (
 		<>
-			{/*<Form onFinish={handleSubmitForm2}>*/}
-			{/*	<Form.Item name='tong' label={'Nhập số tiền nộp'}>*/}
-			{/*		<InputNumber*/}
-			{/*			onChange={(val) => {*/}
-			{/*				if (!val) return;*/}
-			{/*			}}*/}
-			{/*			step={1000}*/}
-			{/*			addonAfter='VND'*/}
-			{/*			formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}*/}
-			{/*			style={{ width: 300 }}*/}
-			{/*			placeholder={'Nhập số tiền'}*/}
-			{/*			min={0}*/}
-			{/*		/>*/}
-			{/*	</Form.Item>*/}
-			{/*	<Form.Item name='type' label={'Chọn kiểu nộp'}>*/}
-			{/*		<Radio.Group>*/}
-			{/*			<Radio value={1}>Nộp các khoản theo từ lớn xuống thấp</Radio>*/}
-			{/*			<Radio value={2}>Nộp các khoản theo từ nhỏ đến lớn</Radio>*/}
-			{/*		</Radio.Group>*/}
-			{/*	</Form.Item>*/}
-			{/*	<Form.Item>*/}
-			{/*		<Button type='primary' htmlType={'submit'}>*/}
-			{/*			Nộp*/}
-			{/*		</Button>*/}
-			{/*	</Form.Item>*/}
-			{/*</Form>*/}
+			<Form onFinish={handleSubmitForm2}>
+				<Form.Item name='tong' label={'Nhập số tiền nộp'}>
+					<InputNumber
+						onChange={(val) => {
+							if (!val) return;
+						}}
+						step={1000}
+						addonAfter='VND'
+						formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+						style={{ width: 300 }}
+						placeholder={'Nhập số tiền'}
+						min={0}
+					/>
+				</Form.Item>
+				<Form.Item name='type' label={'Chọn kiểu nộp'} initialValue={1}>
+					<Radio.Group>
+						<Radio value={1}>Nộp các khoản theo từ lớn xuống thấp</Radio>
+						<Radio value={2}>Nộp các khoản theo từ nhỏ đến lớn</Radio>
+					</Radio.Group>
+				</Form.Item>
+				<Form.Item>
+					<Button type='primary' htmlType={'submit'}>
+						Nộp
+					</Button>
+				</Form.Item>
+			</Form>
 			<Form
 				onFinish={(val) => {
 					console.log('vall', val);

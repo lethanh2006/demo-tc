@@ -3,6 +3,7 @@ import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { Tag } from 'antd';
+import ExpandText from '@/components/ExpandText';
 
 const columns: IColumn<ChiTietThu.Record>[] = [
 	{
@@ -35,11 +36,11 @@ const columns: IColumn<ChiTietThu.Record>[] = [
 		title: 'Khoản thu',
 		width: 300,
 		render: (val, rec) => (
-			<>
+			<ExpandText>
 				{rec?.items?.map((item: any) => (
 					<div key={item.productName}>- {item.priceId?.name ?? item.productName}</div>
 				))}
-			</>
+			</ExpandText>
 		),
 	},
 	{
