@@ -11,6 +11,7 @@ import { useModel } from 'umi';
 import Form from './components/Form';
 import ModalThongKeDotThu from './components/ModalThongKeDotThu';
 import { currencyFormat } from '@/utils/utils';
+import ExpandText from "@/components/ExpandText";
 
 const TaiChinhDotThu = () => {
 	const {
@@ -59,23 +60,24 @@ const TaiChinhDotThu = () => {
 			title: 'Loại khoản thu',
 			dataIndex: 'danhSachKhoanThu',
 			render: (val: KhoanThu.Record[]) => val?.map((item) => <div key={item._id}>- {item.name}</div>),
-			// width: 100,
+			width: 220,
 		},
 		{
 			title: 'Mức thu',
 			dataIndex: 'danhSachMucThu',
 			// align: 'center',
-			render: (val: MucThu.Record[]) =>
-				val?.map((item) => (
-					<div key={item._id}>
-						- {item.name} ({currencyFormat(item.unitAmount)} {item.currency})
-					</div>
-				)),
-			// width: 100,
+			render: (val: MucThu.Record[]) =>{
+        return(<ExpandText>
+          {	val?.map((item) => (
+            <div key={item._id}>
+              - {item.name} ({currencyFormat(item.unitAmount)} {item.currency})
+            </div>
+          ))}</ExpandText>)
+      },
 		},
 		{
 			title: 'Thời gian',
-			width: 120,
+			width: 220,
 			align: 'center',
 			render: (val, rec) =>
 				[moment(rec.thoiGianBatDau).format('DD/MM/YYYY'), moment(rec.thoiGianKetThuc).format('DD/MM/YYYY')].join(' - '),
@@ -84,7 +86,7 @@ const TaiChinhDotThu = () => {
 			title: 'Trạng thái',
 			dataIndex: 'kichHoat',
 			align: 'center',
-			width: 60,
+			width: 100,
 			render: (val, record) => (
 				<Switch
 					checked={record?.kichHoat}
