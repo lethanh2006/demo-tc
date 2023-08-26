@@ -1,9 +1,7 @@
-import { EHinhThucThanhToanTien } from '@/utils/constants';
 import rules from '@/utils/rules';
 import { currencyFormat } from '@/utils/utils';
 import { CloseOutlined, EditOutlined } from '@ant-design/icons';
-import { Popconfirm } from 'antd';
-import { Button, DatePicker, Form, InputNumber, message, Radio, Table } from 'antd';
+import { Button, DatePicker, Form, InputNumber, Popconfirm, Table, message } from 'antd';
 import moment from 'moment';
 import { useEffect, useMemo, useState } from 'react';
 import { useModel } from 'umi';
