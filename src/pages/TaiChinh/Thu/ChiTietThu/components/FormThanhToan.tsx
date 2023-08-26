@@ -1,7 +1,7 @@
 import rules from '@/utils/rules';
 import { currencyFormat } from '@/utils/utils';
 import { CloseOutlined, EditOutlined } from '@ant-design/icons';
-import { Button, DatePicker, Form, InputNumber, Popconfirm, Table, message } from 'antd';
+import { Button, DatePicker, Form, InputNumber, Popconfirm, Radio, Table, message } from 'antd';
 import moment from 'moment';
 import { useEffect, useMemo, useState } from 'react';
 import { useModel } from 'umi';
@@ -75,23 +75,22 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 		});
 		// if (!isSave) {
 		setTotalPhaiNop(totalSum2);
-    if (isSave){
-      let obj = record?.items?.map((val) => {
-        return {
-          priceId: val?.priceId,
-          amountPaid: val?.quantity * val?.unitAmount - (val?.amountPaid ?? 0),
-        };
-      });
-      console.log('casdcasdc', obj);
-      let obj2 = {};
-      obj?.forEach((value) => {
-        obj2[value?.priceId?._id??value?.priceId] = value?.amountPaid;
-      });
-      console.log('obj2', obj2);
-      console.log('data record', record);
-      form.setFieldsValue({ ...obj2 });
-    }
-
+		if (isSave) {
+			let obj = record?.items?.map((val) => {
+				return {
+					priceId: val?.priceId,
+					amountPaid: val?.quantity * val?.unitAmount - (val?.amountPaid ?? 0),
+				};
+			});
+			console.log('casdcasdc', obj);
+			let obj2 = {};
+			obj?.forEach((value) => {
+				obj2[value?.priceId?._id ?? value?.priceId] = value?.amountPaid;
+			});
+			console.log('obj2', obj2);
+			console.log('data record', record);
+			form.setFieldsValue({ ...obj2 });
+		}
 
 		// }
 	}, [props.mode, record]);
