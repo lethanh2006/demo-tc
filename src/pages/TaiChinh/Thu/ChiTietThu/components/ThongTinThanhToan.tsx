@@ -1,16 +1,17 @@
 import MyDatePicker from '@/components/MyDatePicker';
-import {type ChiTietThu} from '@/services/TaiChinh/Thu/ChiTietThu/typings';
-import {EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan} from '@/services/TaiChinh/constant';
+import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
+import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
-import {inputFormat} from '@/utils/utils';
-import {AppstoreAddOutlined} from '@ant-design/icons';
-import {Button, Card, Col, Descriptions, Form, Modal, Row, Tabs, Tag} from 'antd';
+import { inputFormat } from '@/utils/utils';
+import { AppstoreAddOutlined } from '@ant-design/icons';
+import { Button, Card, Col, Descriptions, Form, Modal, Row, Tabs, Tag } from 'antd';
 import moment from 'moment';
-import {useCallback, useEffect, useState} from 'react';
-import {useModel} from 'umi';
+import { useCallback, useEffect, useState } from 'react';
+import { useModel } from 'umi';
 import TableDanhSachGiaoDich from './TableDanhSachGiaoDich';
 import TableDanhSachKhoanThu from './TableDanhSachKhoanThu';
 import FormThanhToan from './FormThanhToan';
+import PrintWithUrl from '@/components/PrintWithUrl';
 
 const ThongTinThanhToan = (props: { setVisible: any }) => {
 	const { setVisible } = props;
@@ -89,7 +90,7 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
 					{/*	Cập nhật thông tin thanh toán*/}
 					{/*</Button>*/}
 					<Button
-            disabled={record?.status===EMaTrangThaiThanhToan.DA_THANH_TOAN_DU}
+						disabled={record?.status === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU}
 						onClick={() => {
 							setVisibleFormThanhToan(true);
 						}}
@@ -100,7 +101,6 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
 					</Button>
 				</div>
 			</Form>
-
 			<Tabs activeKey={activeTab} onChange={(tab) => setActiveTab(tab)}>
 				<Tabs.TabPane key={'1'} tab='Chi tiết' />
 				<Tabs.TabPane key={'2'} tab='Lịch sử thanh toán' />
@@ -108,7 +108,11 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
 			{activeTab === '1' ? (
 				<TableDanhSachKhoanThu value={record?.items ?? []} />
 			) : (
-				<TableDanhSachGiaoDich identityCode={record?.identityCode} value={record?.paidHistory ?? []} onChange={onFinish} />
+				<TableDanhSachGiaoDich
+					identityCode={record?.identityCode}
+					value={record?.paidHistory ?? []}
+					onChange={onFinish}
+				/>
 			)}
 
 			{!record?.metadata?.tenCoSoDaoTao?.toLocaleLowerCase()?.includes('hồ chí minh') ? (
