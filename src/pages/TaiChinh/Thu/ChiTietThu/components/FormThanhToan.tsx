@@ -369,10 +369,10 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 						min={0}
 					/>
 				</Form.Item>
-				<Form.Item name='type' label={'Chọn kiểu nộp'} initialValue={1}>
+				<Form.Item name='type' label={'Chọn kiểu nộp'} initialValue={2}>
 					<Radio.Group>
+            <Radio value={2}>Nộp các khoản theo từ lớn xuống thấp</Radio>
 						<Radio value={1}>Nộp các khoản theo từ nhỏ đến lớn</Radio>
-						<Radio value={2}>Nộp các khoản theo từ lớn xuống thấp</Radio>
 					</Radio.Group>
 				</Form.Item>
 				<Form.Item>
