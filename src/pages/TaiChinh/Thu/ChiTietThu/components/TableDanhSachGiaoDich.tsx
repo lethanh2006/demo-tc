@@ -15,6 +15,7 @@ import fileDownload from 'js-file-download';
 import PrintWithUrl from '@/components/PrintWithUrl';
 import ReactToPrint from 'react-to-print';
 import axios from '@/utils/axios';
+import {ip3} from "@/utils/ip";
 
 const TableDanhSachGiaoDich = (props: any) => {
 	const value: ChiTietThu.IThongTinGiaoDich[] = props.value;
@@ -161,7 +162,7 @@ const TableDanhSachGiaoDich = (props: any) => {
 					ref={printRef}
 					urlFile={
 						//'https://ais.aisenote.com/dev/slink/file/64df12ceca5ebd6ef70ebb0c/Bi%C3%83%C2%AAn%20b%C3%A1%C2%BA%C2%A3n%20h%C3%A1%C2%BBp%20Sinh%20ho%C3%A1%C2%BA%C2%A1t%20ST%C3%84V%20th%C3%83%C2%A1ng%208_2023.docx'
-						`https://ais.aisenote.com/dev/tai-chinh-api/chi-tiet-thu/public/${props?.identityCode}/giao-dich/${currentTransactionId}/bien-lai.pdf`
+						`${ip3}/chi-tiet-thu/public/${props?.identityCode}/giao-dich/${currentTransactionId}/bien-lai.pdf`
 					}
 					fileType={'pdf'}
 				/>
