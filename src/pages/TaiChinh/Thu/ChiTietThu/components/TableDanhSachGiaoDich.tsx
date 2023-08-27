@@ -6,29 +6,35 @@ import type { ELoaiThanhToan } from '@/services/TaiChinh/constant';
 import { MapKeyLoaiThanhToan } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
-import { EditOutlined, PrinterOutlined } from '@ant-design/icons';
+import { DownloadOutlined, EditOutlined, PrinterOutlined } from '@ant-design/icons';
 import { Button, Col, Form, InputNumber, Modal, Row } from 'antd';
 import moment from 'moment';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { exportBienLai } from '@/services/TaiChinh/Thu/ChiTietThu';
-import fileDownload from "js-file-download";
+import fileDownload from 'js-file-download';
+import PrintWithUrl from '@/components/PrintWithUrl';
+import ReactToPrint from 'react-to-print';
+import axios from '@/utils/axios';
 
 const TableDanhSachGiaoDich = (props: any) => {
 	const value: ChiTietThu.IThongTinGiaoDich[] = props.value;
 	const onChange: (val: ChiTietThu.IThongTinGiaoDich) => any = props.onChange;
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
+	const [visibleModalPrint, setVisibleModalPrint] = useState<boolean>(false);
+	const [currentTransactionId, setCurrentTransactionId] = useState<string>();
 	const [form] = Form.useForm();
-
+	const printRef = useRef<HTMLDivElement>(null);
 	const onFinish = (val: ChiTietThu.IThongTinGiaoDich) => {
 		onChange(val);
 		setVisibleModal(false);
 		form.resetFields();
 	};
 	const handleExportBienLai = async (identityCode: string, transactionId: string) => {
+		setCurrentTransactionId(transactionId);
 		try {
 			const res = await exportBienLai(identityCode, transactionId);
 			if (res) {
-        fileDownload(res.data, 'Biên lai.xlsx');
+				fileDownload(res.data, 'Biên lai.xlsx');
 			}
 		} catch (e) {
 			console.log(e);
@@ -61,7 +67,7 @@ const TableDanhSachGiaoDich = (props: any) => {
 			title: 'Thao tác',
 			width: 60,
 			align: 'center',
-      hide:!props?.identityCode,
+			hide: !props?.identityCode,
 			render: (val, rec) => (
 				<Button
 					icon={<PrinterOutlined />}
@@ -69,7 +75,9 @@ const TableDanhSachGiaoDich = (props: any) => {
 					onClick={() => {
 						// form.setFieldsValue({ ...rec, transactionDate: moment(rec.transactionDate) });
 						// setVisibleModal(true);
-						if (props?.identityCode) handleExportBienLai(props?.identityCode ?? '', rec?.transactionId ?? '');
+						setCurrentTransactionId(rec?.transactionId);
+						setVisibleModalPrint(true);
+						// if (props?.identityCode) handleExportBienLai(props?.identityCode ?? '', rec?.transactionId ?? '');
 					}}
 				/>
 			),
@@ -79,7 +87,7 @@ const TableDanhSachGiaoDich = (props: any) => {
 	return (
 		<Row gutter={[12, 12]}>
 			<Col span={24}>
-				<TableStaticData columns={columns?.filter((item)=>!item?.hide)} data={value} addStt size='small' />
+				<TableStaticData columns={columns?.filter((item) => !item?.hide)} data={value} addStt size='small' />
 			</Col>
 
 			<Modal
@@ -118,6 +126,46 @@ const TableDanhSachGiaoDich = (props: any) => {
 						<Button onClick={() => setVisibleModal(false)}>Hủy</Button>
 					</div>
 				</Form>
+			</Modal>
+			<Modal
+				destroyOnClose
+				visible={visibleModalPrint}
+				onCancel={() => setVisibleModalPrint(false)}
+				footer={null}
+				title='In biên bản'
+				width={'80%'}
+				bodyStyle={{ paddingTop: 12 }}
+			>
+				<Button
+					style={{ marginRight: 8 }}
+					icon={<DownloadOutlined />}
+					onClick={() => handleExportBienLai(props?.identityCode, currentTransactionId ?? '')}
+				>
+					Tải xuống
+				</Button>
+				<ReactToPrint
+					trigger={() => {
+						// NOTE: could just as easily return <SomeComponent />. Do NOT pass an `onClick` prop
+						// to the root node of the returned component as it will be overwritten.
+						return (
+							<Button icon={<PrinterOutlined />} type={'primary'}>
+								In biên bản
+							</Button>
+						);
+					}}
+					content={() => printRef?.current}
+				/>
+
+				{/*<div style={{display:'flex',justifyContent:'center',width:'100%',height:'100%'}}>*/}
+				<PrintWithUrl
+					ref={printRef}
+					urlFile={
+						//'https://ais.aisenote.com/dev/slink/file/64df12ceca5ebd6ef70ebb0c/Bi%C3%83%C2%AAn%20b%C3%A1%C2%BA%C2%A3n%20h%C3%A1%C2%BBp%20Sinh%20ho%C3%A1%C2%BA%C2%A1t%20ST%C3%84V%20th%C3%83%C2%A1ng%208_2023.docx'
+						`https://ais.aisenote.com/dev/tai-chinh-api/chi-tiet-thu/public/${props?.identityCode}/giao-dich/${currentTransactionId}/bien-lai.pdf`
+					}
+					fileType={'pdf'}
+				/>
+				{/*</div>*/}
 			</Modal>
 		</Row>
 	);
