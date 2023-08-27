@@ -1,7 +1,7 @@
 import rules from '@/utils/rules';
 import { currencyFormat } from '@/utils/utils';
 import { CloseOutlined, EditOutlined } from '@ant-design/icons';
-import { Button, DatePicker, Form, InputNumber, Popconfirm, Table, message } from 'antd';
+import { Button, DatePicker, Form, InputNumber, Popconfirm, Table, message, Radio } from 'antd';
 import moment from 'moment';
 import { useEffect, useMemo, useState } from 'react';
 import { useModel } from 'umi';
@@ -370,10 +370,10 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 						min={0}
 					/>
 				</Form.Item>
-				<Form.Item name='type' label={'Chọn kiểu nộp'} initialValue={1}>
+				<Form.Item name='type' label={'Chọn kiểu nộp'} initialValue={2}>
 					<Radio.Group>
+            <Radio value={2}>Nộp các khoản theo từ lớn xuống thấp</Radio>
 						<Radio value={1}>Nộp các khoản theo từ nhỏ đến lớn</Radio>
-						<Radio value={2}>Nộp các khoản theo từ lớn xuống thấp</Radio>
 					</Radio.Group>
 				</Form.Item>
 				<Form.Item>
