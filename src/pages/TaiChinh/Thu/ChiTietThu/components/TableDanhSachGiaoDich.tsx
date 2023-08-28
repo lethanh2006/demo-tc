@@ -133,7 +133,7 @@ const TableDanhSachGiaoDich = (props: any) => {
 				visible={visibleModalPrint}
 				onCancel={() => setVisibleModalPrint(false)}
 				footer={null}
-				title='In biên bản'
+				title='In biên lai'
 				width={'80%'}
 				bodyStyle={{ paddingTop: 12 }}
 			>
@@ -150,7 +150,7 @@ const TableDanhSachGiaoDich = (props: any) => {
 						// to the root node of the returned component as it will be overwritten.
 						return (
 							<Button icon={<PrinterOutlined />} type={'primary'}>
-								In biên bản
+								In biên lai
 							</Button>
 						);
 					}}
