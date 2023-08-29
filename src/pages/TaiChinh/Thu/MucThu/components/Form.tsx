@@ -64,6 +64,7 @@ const FormItem = (props: any) => {
 		if (!visibleForm) resetFieldsForm(form);
 		else if (record?._id) form.setFieldsValue(record);
 		form.setFieldsValue({ khoanThu: khoanThuCoDinh ?? record?.product });
+		form.setFieldsValue({ product: khoanThuCoDinh ?? recordKhoanThu?._id });
 		setUnitAmount(record?.unitAmount ?? 0);
 	}, [record?._id, visibleForm]);
 
@@ -232,7 +233,7 @@ const FormItem = (props: any) => {
 					</Col>
 
 					<Col md={12}>
-						<Form.Item name='product' label='Loại khoản thu' rules={[...rules.required]} initialValue={recordKhoanThu?._id}>
+						<Form.Item name='product' label='Loại khoản thu' rules={[...rules.required]} >
 							<SelectKhoanThu onChange={onChangeKhoanThu} disabled={!!khoanThuCoDinh} />
 						</Form.Item>
 					</Col>
