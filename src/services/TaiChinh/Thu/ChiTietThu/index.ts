@@ -43,3 +43,12 @@ export async function getExportDoiSoat(thoiGian: string[]) {
 		responseType: 'arraybuffer',
 	});
 }
+export async function exportBienLaiPreview(identityCode: string, data: any) {
+	return axios.post(
+		`${ip3}/${url}/public/${identityCode}/giao-dich/preview/bien-lai.pdf`,
+		{ chiTietGiaoDich: data },
+		{
+			responseType: 'arraybuffer',
+		},
+	);
+}

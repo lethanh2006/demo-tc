@@ -1,10 +1,16 @@
 import rules from '@/utils/rules';
 import { currencyFormat } from '@/utils/utils';
-import { CloseOutlined, EditOutlined } from '@ant-design/icons';
-import { Button, DatePicker, Form, InputNumber, Popconfirm, Radio, Table, message } from 'antd';
+import { CloseOutlined, DownloadOutlined, EditOutlined, PrinterOutlined } from '@ant-design/icons';
+import {Button, DatePicker, Form, InputNumber, Popconfirm, Radio, Table, message, Modal, Spin} from 'antd';
 import moment from 'moment';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useModel } from 'umi';
+import ReactToPrint from 'react-to-print';
+import PrintWithUrl from '@/components/PrintWithUrl';
+import { ip3 } from '@/utils/ip';
+import axios from 'axios';
+import PDFViewer from '@/components/PDFViewer';
+import { exportBienLaiPreview } from '@/services/TaiChinh/Thu/ChiTietThu';
 
 const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 	// const {
@@ -20,8 +26,12 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 	const [form] = Form.useForm();
 	const [chiTietGiaoDich, setChiTietGiaoDich] = useState<{ priceId: string; amountPaid: number }[]>([]);
 	const [totalPhaiNop, setTotalPhaiNop] = useState<number>(0);
+	const [visibleModalPrint, setVisibleModalPrint] = useState<boolean>(false);
 	const [currentAmountNop, setCurrentAmountNop] = useState<number | undefined>(0);
 	const [isSave, setIsSave] = useState<boolean>(false);
+	const [loadingPreview, setLoadingPreview] = useState<boolean>(false);
+	const [dataFilePreview, setDataFilePreview] = useState<any>();
+	const printRef = useRef<HTMLDivElement>(null);
 	const tongTien = useMemo(() => {
 		let result = 0;
 		invoice?.items?.map((item: { quantity: number; unitAmount: number }) => {
@@ -75,21 +85,30 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 		});
 		// if (!isSave) {
 		setTotalPhaiNop(totalSum2);
+
+		let obj = record?.items?.map((val) => {
+			return {
+				priceId: val?.priceId,
+				amountPaid: val?.quantity * val?.unitAmount - (val?.amountPaid ?? 0),
+			};
+		});
+		console.log('casdcasdc', obj);
+		let obj2 = {};
+		obj?.forEach((value) => {
+			obj2[value?.priceId?._id ?? value?.priceId] = value?.amountPaid;
+		});
+		console.log('obj2', obj2);
+		console.log('data record', record);
 		if (isSave) {
-			let obj = record?.items?.map((val) => {
+			form.setFieldsValue({ ...obj2 });
+		} else {
+			let obj3 = obj?.map((val) => {
 				return {
-					priceId: val?.priceId,
-					amountPaid: val?.quantity * val?.unitAmount - (val?.amountPaid ?? 0),
+					priceId: val?.priceId?._id ?? val?.priceId,
+					amountPaid: val?.amountPaid,
 				};
 			});
-			console.log('casdcasdc', obj);
-			let obj2 = {};
-			obj?.forEach((value) => {
-				obj2[value?.priceId?._id ?? value?.priceId] = value?.amountPaid;
-			});
-			console.log('obj2', obj2);
-			console.log('data record', record);
-			form.setFieldsValue({ ...obj2 });
+			setChiTietGiaoDich(obj3);
 		}
 
 		// }
@@ -297,16 +316,23 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 			} else if (totalRes === 0) {
 				arrTemp?.push({ priceId: arrInput[i]?.priceId?._id ?? arrInput[i]?.priceId, amountPaid: 0 });
 			} else {
-				console.log('i', i);
-				console.log('tota tem', totalRes);
-				console.log('objects[i]?.amountPaid', arrInput[i]?.amountPaid);
 				const a1 = totalRes;
 				totalRes = 0;
 				console.log('a1', a1);
 				arrTemp?.push({ priceId: arrInput[i]?.priceId?._id ?? arrInput[i]?.priceId, amountPaid: a1 });
 			}
 		}
+
 		return arrTemp;
+	};
+	const initValuePrice = (chiTiet?: any[]) => {
+		let obj = chiTiet?.map((val) => {
+			return {
+				priceId: val?.priceId?._id ?? val?.priceId,
+				amountPaid: val?.amountPaid,
+			};
+		});
+		setChiTietGiaoDich(obj);
 	};
 	const sapXepSoTien = (total: number, type: number) => {
 		if (type === 1 && record?.items && record?.items?.length > 0) {
@@ -317,11 +343,11 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 					amountPaid: val?.quantity * val?.unitAmount - val?.amountPaid,
 				};
 			});
-
 			// objects.sort((a, b) => a.age - b.age);
 			objects.sort((a, b) => a.amountPaid - b.amountPaid);
 			const arrTemp = caculateTien(objects, total);
 			setFieldData(arrTemp);
+      setChiTietGiaoDich(arrTemp)
 		}
 		if (type === 2 && record?.items && record?.items?.length > 0) {
 			const objects2 = record?.items?.map((val) => {
@@ -331,27 +357,39 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 					amountPaid: val?.quantity * val?.unitAmount - val?.amountPaid,
 				};
 			});
-
 			// objects.sort((a, b) => a.age - b.age);
 			objects2.sort((a, b) => b.amountPaid - a.amountPaid);
 			const arrTemp = caculateTien(objects2, total);
 			console.log('arrTemp 2', arrTemp);
 			setFieldData(arrTemp);
+      setChiTietGiaoDich(arrTemp)
 		}
 	};
 	const handleSubmitForm2 = (val: any) => {
 		try {
 			console.log('vallll', val);
 			sapXepSoTien(val?.tong ?? 0, val?.type ?? 1);
-			if (val?.type == 1) {
-			} else {
-			}
 		} catch (e) {
 			console.log(e);
 		}
 	};
+	const handlePreviewFile = async () => {
+		try {
+      setLoadingPreview(true)
+			const res = await exportBienLaiPreview(record?.identityCode ?? '', chiTietGiaoDich);
+			if (res) {
+				setDataFilePreview(res?.data);
+				setVisibleModalPrint(true);
+			}
+		} catch (e) {
+			console.log(e);
+		}
+    finally {
+      setLoadingPreview(false)
+    }
+	};
 	return (
-		<>
+		<Spin spinning={loadingPreview}>
 			<Form onFinish={handleSubmitForm2}>
 				<Form.Item name='tong' label={'Nhập số tiền nộp'}>
 					<InputNumber
@@ -366,18 +404,22 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 						formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
 						style={{ width: 300 }}
 						placeholder={'Nhập số tiền'}
+            max={totalPhaiNop}
 						min={0}
 					/>
 				</Form.Item>
 				<Form.Item name='type' label={'Chọn kiểu nộp'} initialValue={2}>
 					<Radio.Group>
-            <Radio value={2}>Nộp các khoản theo từ lớn xuống thấp</Radio>
+						<Radio value={2}>Nộp các khoản theo từ lớn xuống thấp</Radio>
 						<Radio value={1}>Nộp các khoản theo từ nhỏ đến lớn</Radio>
 					</Radio.Group>
 				</Form.Item>
 				<Form.Item>
-					<Button type='primary' htmlType={'submit'}>
+					<Button style={{ marginRight: 8 }} type='primary' htmlType={'submit'}>
 						Nộp
+					</Button>
+					<Button icon={<PrinterOutlined />} onClick={() => handlePreviewFile()}>
+						Xem trước hoá đơn
 					</Button>
 				</Form.Item>
 			</Form>
@@ -404,10 +446,12 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 							check = true;
 						}
 					});
+					console.log('payload', payload);
 					if (props.mode === 'pay' && check) {
 						setIsSave(true);
 						putThanhToanThuModel(payload).then(() => {
 							getByIdModel(record?._id ?? '');
+              setVisibleFormThanhToan(false)
 						});
 					} else {
 						if (!check) {
@@ -541,7 +585,40 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 					</Button>
 				</Form.Item>
 			</Form>
-		</>
+			<Modal
+				destroyOnClose
+				visible={visibleModalPrint}
+				onCancel={() => setVisibleModalPrint(false)}
+				footer={null}
+				title='In biên lai'
+				width={'80%'}
+				bodyStyle={{ paddingTop: 12 }}
+			>
+				{/*<Button*/}
+				{/*  style={{ marginRight: 8 }}*/}
+				{/*  icon={<DownloadOutlined />}*/}
+				{/*  onClick={() => handleExportBienLai(props?.identityCode, currentTransactionId ?? '')}*/}
+				{/*>*/}
+				{/*  Tải xuống*/}
+				{/*</Button>*/}
+				<ReactToPrint
+					trigger={() => {
+						// NOTE: could just as easily return <SomeComponent />. Do NOT pass an `onClick` prop
+						// to the root node of the returned component as it will be overwritten.
+						return (
+							<Button icon={<PrinterOutlined />} type={'primary'}>
+								In biên lai
+							</Button>
+						);
+					}}
+					content={() => printRef?.current}
+				/>
+				<PrintWithUrl isPdfViewer={true} fileType={'pdf'} file={dataFilePreview} ref={printRef} />
+				{/*<div style={{display:'flex',justifyContent:'center',width:'100%',height:'100%'}}>*/}
+
+				{/*</div>*/}
+			</Modal>
+		</Spin>
 	);
 };
 

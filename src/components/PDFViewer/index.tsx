@@ -17,7 +17,7 @@ const PDFViewer = (props: { data: any; pagination?: boolean; scale?: number }) =
     setPageNumber(1);
     setNumPages(data.numPages);
   };
-
+  console.log('data',props?.data)
   return (
     <div style={{ textAlign: 'center' }}>
       <div>
