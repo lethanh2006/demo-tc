@@ -232,7 +232,7 @@ const FormItem = (props: any) => {
 					</Col>
 
 					<Col md={12}>
-						<Form.Item name='product' label='Loại khoản thu' rules={[...rules.required]}>
+						<Form.Item name='product' label='Loại khoản thu' rules={[...rules.required]} initialValue={recordKhoanThu?._id}>
 							<SelectKhoanThu onChange={onChangeKhoanThu} disabled={!!khoanThuCoDinh} />
 						</Form.Item>
 					</Col>
