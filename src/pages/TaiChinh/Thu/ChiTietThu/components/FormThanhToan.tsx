@@ -419,7 +419,7 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 						Nộp
 					</Button>
 					<Button icon={<PrinterOutlined />} onClick={() => handlePreviewFile()}>
-						Xem trước hoá đơn
+						Xem trước biên lai
 					</Button>
 				</Form.Item>
 			</Form>
