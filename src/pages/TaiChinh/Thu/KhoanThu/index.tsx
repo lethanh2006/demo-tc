@@ -99,7 +99,11 @@ const KhoanThuPage = () => {
 			),
 		},
 	];
-
+useEffect(()=>{
+  return(()=>{
+   setRecord(undefined)
+  })
+},[])
 	return (
 		<>
 			<TableBase
