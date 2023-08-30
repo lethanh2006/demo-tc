@@ -35,7 +35,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 			visible={visible}
 			onCancel={() => setVisible(false)}
 			footer={null}
-			width={tabActive === '1' ? 1200 : 1200}
+			width={tabActive === '1' ? 1200 : 1400}
 			bodyStyle={{ paddingTop: 0 }}
 		>
 			<Tabs activeKey={tabActive} onChange={(tab) => setTabActive(tab)}>
