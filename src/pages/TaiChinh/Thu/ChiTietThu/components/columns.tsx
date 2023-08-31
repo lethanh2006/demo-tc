@@ -48,7 +48,7 @@ const columns: IColumn<ChiTietThu.Record>[] = [
 		width: 180,
 		dataIndex: ['customerInfo.address'],
 		filterType: 'string',
-		render: (val, rec) => <ExpandText>{val}</ExpandText>,
+		render: (val, rec) => <ExpandText>{rec.customerInfo?.address}</ExpandText>,
 	},
 	{
 		title: 'Trạng thái',
