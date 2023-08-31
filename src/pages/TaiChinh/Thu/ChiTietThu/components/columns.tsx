@@ -44,6 +44,13 @@ const columns: IColumn<ChiTietThu.Record>[] = [
 		),
 	},
 	{
+		title: 'Địa chỉ/Phòng nội trú',
+		width: 180,
+		dataIndex: ['customerInfo.address'],
+		filterType: 'string',
+		render: (val, rec) => <ExpandText>{val}</ExpandText>,
+	},
+	{
 		title: 'Trạng thái',
 		dataIndex: 'status',
 		align: 'center',
