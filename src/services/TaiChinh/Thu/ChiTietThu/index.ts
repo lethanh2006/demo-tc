@@ -52,3 +52,11 @@ export async function exportBienLaiPreview(identityCode: string, data: any) {
 		},
 	);
 }
+
+export const thongKeTheoHinhThucThanhToan = (payload?: { condition?: any; filters?: string[] }) => {
+	return axios.get(`${ip3}/${url}/thong-ke/hinh-thuc-thanh-toan`, { params: payload });
+};
+
+export const thongKeTheoKhoanThu = (payload?: { condition?: any; filters?: string[] }) => {
+	return axios.get(`${ip3}/${url}/thong-ke/khoan-thu`, { params: payload });
+};

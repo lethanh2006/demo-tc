@@ -30,7 +30,7 @@ const ColumnChart = (props: DataChartType) => {
 			},
 		},
 		title: {
-			text: title ?? yLabel[0],
+			text: title ?? yLabel?.[0],
 			align: 'left',
 			style: {
 				fontSize: '14px',
@@ -53,7 +53,7 @@ const ColumnChart = (props: DataChartType) => {
 					legend: { horizontalAlign: 'center', position: 'bottom' },
 					plotOptions: {
 						bar: {
-							columnWidth: '100%',
+							columnWidth: '50%',
 						},
 					},
 				},
@@ -69,6 +69,9 @@ const ColumnChart = (props: DataChartType) => {
 		},
 		xaxis: {
 			categories: xAxis || [],
+			labels: {
+				rotate: 0,
+			},
 		},
 		tooltip: {
 			y: {
@@ -77,11 +80,13 @@ const ColumnChart = (props: DataChartType) => {
 		},
 	};
 
-	const series = yLabel.map((y, index) => ({
-		name: y,
-		data: yAxis?.[index] || [],
-		color: colors?.[index] ?? '#007EB9',
-	}));
+	const series =
+		props.series ||
+		yLabel?.map((y, index) => ({
+			name: y,
+			data: yAxis?.[index] || [],
+			color: colors?.[index] ?? '#007EB9',
+		}));
 
 	return (
 		<Chart options={{ ...options, ...otherOptions }} series={series} type={type ?? 'bar'} height={height ?? 350} />

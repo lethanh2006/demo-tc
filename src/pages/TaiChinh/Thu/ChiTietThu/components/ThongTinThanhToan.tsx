@@ -8,10 +8,9 @@ import { Button, Card, Col, Descriptions, Form, Modal, Row, Tabs, Tag } from 'an
 import moment from 'moment';
 import { useCallback, useEffect, useState } from 'react';
 import { useModel } from 'umi';
+import FormThanhToan from './FormThanhToan';
 import TableDanhSachGiaoDich from './TableDanhSachGiaoDich';
 import TableDanhSachKhoanThu from './TableDanhSachKhoanThu';
-import FormThanhToan from './FormThanhToan';
-import PrintWithUrl from '@/components/PrintWithUrl';
 
 const ThongTinThanhToan = (props: { setVisible: any }) => {
 	const { setVisible } = props;

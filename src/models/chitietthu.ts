@@ -1,14 +1,28 @@
 import useInitModel from '@/hooks/useInitModel';
-import { deleteChiTietThu, importChiTietThu, putThanhToanThu } from '@/services/TaiChinh/Thu/ChiTietThu';
+import {
+	deleteChiTietThu,
+	importChiTietThu,
+	putThanhToanThu,
+	thongKeTheoHinhThucThanhToan,
+	thongKeTheoKhoanThu,
+} from '@/services/TaiChinh/Thu/ChiTietThu';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
+import type { ELoaiThanhToan } from '@/services/TaiChinh/constant';
 import { message } from 'antd';
 import { useState } from 'react';
 
 export default () => {
 	const objInit = useInitModel<ChiTietThu.Record>('chi-tiet-thu');
-	const { setLoading, setVisibleForm, formSubmiting, setFormSubmiting,getModel } = objInit;
+	const { setLoading, setVisibleForm, formSubmiting, setFormSubmiting, getModel } = objInit;
 	const [dataImport, setDataImport] = useState<ChiTietThu.IDataImport>();
 	const [visibleFormThanhToan, setVisibleFormThanhToan] = useState<boolean>(false);
+	const [dataThongKeTheoHinhThucThanhToan, setDataThongKeTheoHinhThucThanhToan] = useState<
+		{ _id: string; hinhThucThanhToan: ELoaiThanhToan; total: number }[]
+	>([]);
+
+	const [dataThongKeTheoKhoanThu, setDataThongKeTheoKhoanThu] = useState<
+		{ _id: string; totalPaid: number; totalDue: number }[]
+	>([]);
 
 	const putThanhToanThuModel = async (
 		payload: {
@@ -23,7 +37,7 @@ export default () => {
 			setLoading(true);
 			const res = await putThanhToanThu(payload);
 			message.success('Lưu thành công');
-      getModel()
+			getModel();
 			if (setVisible !== false) setVisibleForm(false);
 			return res.data;
 		} catch (err) {
@@ -58,11 +72,30 @@ export default () => {
 		}
 	};
 
+	const thongKeTheoHinhThucThanhToanModel = async (payload?: { condition?: any; filters?: string[] }) => {
+		setLoading(true);
+		const res = await thongKeTheoHinhThucThanhToan(payload);
+		setDataThongKeTheoHinhThucThanhToan(res?.data?.data ?? []);
+		setLoading(false);
+	};
+
+	const thongKeTheoKhoanThuModel = async (payload?: { condition?: any; filters?: string[] }) => {
+		setLoading(true);
+		const res = await thongKeTheoKhoanThu(payload);
+		setDataThongKeTheoKhoanThu(res?.data?.data ?? []);
+		setLoading(false);
+	};
+
 	return {
+		dataThongKeTheoHinhThucThanhToan,
+		dataThongKeTheoKhoanThu,
+		thongKeTheoHinhThucThanhToanModel,
+		thongKeTheoKhoanThuModel,
 		putThanhToanThuModel,
 		deleteChiTietThuModel,
 		importChiTietThuModel,
-    visibleFormThanhToan,setVisibleFormThanhToan,
+		visibleFormThanhToan,
+		setVisibleFormThanhToan,
 		dataImport,
 		setDataImport,
 		...objInit,

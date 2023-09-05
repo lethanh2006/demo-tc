@@ -92,6 +92,12 @@
 				// access: 'admin',
 				component: './TaiChinh/Thu/ChiTietThu',
 			},
+			{
+				name: 'LichSuThanhToan',
+				path: './lich-su-thanh-toan',
+				// access: 'admin',
+				component: './TaiChinh/Thu/GiaoDich',
+			},
 			// {
 			// 	name: 'DoiSoat',
 			// 	path: './doi-soat',

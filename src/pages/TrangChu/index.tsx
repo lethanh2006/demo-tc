@@ -8,7 +8,7 @@ const TrangChu = () => {
 	return (
 		<>
 			<Row gutter={[18, 18]}>
-				<Col span={24} md={12}>
+				<Col span={24}>
 					<CardThongKeThu />
 				</Col>
 				<Col span={24} md={12}>

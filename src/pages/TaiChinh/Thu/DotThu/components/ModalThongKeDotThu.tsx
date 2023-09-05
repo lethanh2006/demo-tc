@@ -1,3 +1,4 @@
+import DonutChart from '@/components/Chart/DonutChart';
 import BaoCaoThuTheoNgay from '@/pages/TaiChinh/BaoCaoThongKe/BaoCaoThu/BaoCaoThuTheoNgay';
 import { getTongHopThu } from '@/services/TaiChinh/ThongKe';
 import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
@@ -7,7 +8,9 @@ import { Button, Col, Empty, Modal, Row, Tabs } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import TableChiTietThu from '../../ChiTietThu/components/TableChiTietThu';
-import DonutChart from '@/components/Chart/DonutChart';
+import GiaoDichPage from '../../GiaoDich';
+import ThongKeThuTheoHinhThucThanhToan from '@/pages/TrangChu/components/ThongKeThuTheoHinhThucThanhToan';
+import ThongKeThuTheoKhoanThu from '@/pages/TrangChu/components/ThongKeThuTheoKhoanThu';
 
 const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) => any }) => {
 	const { record: recordDotThu } = useModel('dotthu');
@@ -41,16 +44,17 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 			<Tabs activeKey={tabActive} onChange={(tab) => setTabActive(tab)}>
 				<Tabs.TabPane key='1' tab='Tổng quan' />
 				<Tabs.TabPane key='2' tab='Chi tiết thu' />
+				<Tabs.TabPane key='3' tab='Lịch sử giao dịch' />
 			</Tabs>
 
-			{tabActive === '1' ? (
+			{tabActive === '1' && (
 				<Row gutter={[12, 12]}>
 					<Col span={24}>
 						Tổng phải thu: <b>{tienVietNam(dataTongHop?.tongPhaiThu ?? 0)}</b>
 						<br />
 						Tổng đã thu: <b>{tienVietNam(dataTongHop?.tongDaThu ?? 0)}</b>
 					</Col>
-					<Col span={24} md={12}>
+					<Col xs={24} sm={24} md={12}>
 						{dataTongHop?.tongPhaiThu ? (
 							<DonutChart
 								height={300}
@@ -64,16 +68,24 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 							<Empty description='Không có dữ liệu thống kê' style={{ margin: '32px 0' }} />
 						)}
 					</Col>
+					<Col xs={24} sm={24} md={12}>
+						<ThongKeThuTheoHinhThucThanhToan dotThu={recordDotThu?._id} />
+					</Col>
 
 					{filterParams.dot ? (
-						<Col span={24} md={12}>
+						<Col span={24}>
 							<BaoCaoThuTheoNgay height={300} />
 						</Col>
 					) : null}
+
+					<Col span={24}>
+						<ThongKeThuTheoKhoanThu dotThu={recordDotThu?._id} />
+					</Col>
 				</Row>
-			) : (
-				<TableChiTietThu dotThu={recordDotThu?._id} />
 			)}
+
+			{tabActive === '2' && <TableChiTietThu dotThu={recordDotThu?._id} />}
+			{tabActive === '3' && <GiaoDichPage dotThu={recordDotThu?._id} />}
 
 			<div style={{ textAlign: 'center', marginTop: 12 }}>
 				<Button onClick={() => setVisible(false)}>Đóng</Button>

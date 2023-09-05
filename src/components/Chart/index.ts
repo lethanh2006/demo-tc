@@ -7,11 +7,12 @@ export * from './DonutChart';
 export type DataChartType = {
 	title?: string;
 	xAxis: string[];
+	series?: any[];
 	/**
 	 * Dùng cho trường hợp nhiều column
 	 */
-	yAxis: number[][];
-	yLabel: string[];
+	yAxis?: number[][];
+	yLabel?: string[];
 	height?: number;
 	width?: number;
 	type?: 'bar' | 'area';
