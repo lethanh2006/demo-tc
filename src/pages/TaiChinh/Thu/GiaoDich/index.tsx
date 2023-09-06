@@ -19,18 +19,21 @@ const GiaoDichPage = (props: { dotThu?: string }) => {
 			dataIndex: 'identityCode',
 			width: 80,
 			align: 'center',
+      filterType: 'string',
 		},
 		{
 			title: 'Họ tên',
 			dataIndex: ['customerInfo', 'name'],
 			width: 120,
 			align: 'center',
+      filterType: 'string',
 		},
 		{
 			title: 'số CCCD',
 			dataIndex: ['customerInfo', 'cmtCccd'],
 			width: 120,
 			align: 'center',
+      filterType: 'string',
 		},
 		{
 			title: 'Địa chỉ',
