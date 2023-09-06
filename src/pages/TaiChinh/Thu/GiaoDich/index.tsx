@@ -15,6 +15,30 @@ const GiaoDichPage = (props: { dotThu?: string }) => {
 
 	const columns: IColumn<any>[] = [
 		{
+			title: 'Mã thanh toán',
+			dataIndex: 'identityCode',
+			width: 80,
+			align: 'center',
+		},
+		{
+			title: 'Họ tên',
+			dataIndex: ['customerInfo', 'name'],
+			width: 120,
+			align: 'center',
+		},
+		{
+			title: 'số CCCD',
+			dataIndex: ['customerInfo', 'cmtCccd'],
+			width: 120,
+			align: 'center',
+		},
+		{
+			title: 'Địa chỉ',
+			dataIndex: ['customerInfo', 'address'],
+			width: 220,
+			align: 'center',
+		},
+		{
 			title: 'Số tiền',
 			dataIndex: ['paidHistory', 'amountPaid'],
 			width: 80,
