@@ -15,8 +15,7 @@ const ThongKeThuTheoHinhThucThanhToan = (props: { dotThu?: string }) => {
 			xAxis={dataThongKeTheoHinhThucThanhToan.map((item) => MapKeyLoaiThanhToan[item.hinhThucThanhToan])}
 			yAxis={[dataThongKeTheoHinhThucThanhToan.map((item) => item?.total)]}
 			yLabel={['Số tiền']}
-			height={500}
-			width={500}
+			height={300}
 		/>
 	);
 };
