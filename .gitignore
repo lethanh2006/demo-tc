@@ -43,8 +43,5 @@ build
 
 .husky
 
-
 # Sentry Auth Token
 #.sentryclirc
-
-.vercel
