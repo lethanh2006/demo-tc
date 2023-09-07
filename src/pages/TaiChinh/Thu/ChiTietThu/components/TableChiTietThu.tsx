@@ -1,7 +1,7 @@
 import TableBase from '@/components/Table';
 import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
-import { ExportOutlined, ImportOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import {BankOutlined, ExportOutlined, ImportOutlined, UnorderedListOutlined} from '@ant-design/icons';
 import { Button, Dropdown, Menu, Modal, Tooltip, Space, Select } from 'antd';
 import fileDownload from 'js-file-download';
 import { useEffect, useState } from 'react';
@@ -11,6 +11,7 @@ import ModalImportChiTietThu from './ModalImportChiTietThu';
 import ThongTinThanhToan from './ThongTinThanhToan';
 import columns from './columns';
 import ModalExportDoiSoat from './ModalExportDoiSoat';
+import ModalTraCuuDoiSoatNganHang from "@/pages/TaiChinh/Thu/ChiTietThu/components/ModalTraCuuDoiSoatNganHag";
 // import { create } from 'lodash';
 
 const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
@@ -18,6 +19,7 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visibleImport, setVisibleImport] = useState(false);
 	const [visibleExport, setVisibleExport] = useState(false);
+	const [visibleTraCuu, setVisibleTraCuu] = useState(false);
 	const { dotThu: dotThuCoDinh, phanTach }: any = props;
 
 	// const handleEdit = (rec: ChiTietThu.Record) => {
@@ -118,6 +120,9 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
 								<Button icon={<ExportOutlined />} onClick={() => setVisibleExport(true)}>
 									Xuất đối soát
 								</Button>
+                <Button icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)}>
+                  Đối soát với ngân hàng
+                </Button>
 							</>
 						) : (
 							<Select
@@ -147,6 +152,8 @@ const TableChiTietThu = (props: { dotThu?: string; phanTach?: boolean }) => {
 			) : null}
 
 			<ModalExportDoiSoat visible={visibleExport} setVisible={setVisibleExport} />
+			<ModalTraCuuDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} />
+
 		</>
 	);
 };
