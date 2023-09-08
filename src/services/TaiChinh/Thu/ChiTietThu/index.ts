@@ -43,6 +43,14 @@ export async function getExportDoiSoat(thoiGian: string[]) {
 		responseType: 'arraybuffer',
 	});
 }
+export async function getTraCuuDoiSoat(file: any) {
+	const files = file?.file?.fileList?.[0]?.originFileObj;
+	const form = new FormData();
+	form.append('file', files);
+	return axios.post(`${ip3}/${url}/doi-soat-ngan-hang/tra-soat`, form, {
+		responseType: 'arraybuffer',
+	});
+}
 export async function exportBienLaiPreview(identityCode: string, data: any) {
 	return axios.post(
 		`${ip3}/${url}/public/${identityCode}/giao-dich/preview/bien-lai.pdf`,
