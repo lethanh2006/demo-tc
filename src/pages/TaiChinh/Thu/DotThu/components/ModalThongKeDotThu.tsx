@@ -45,7 +45,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 			<Tabs activeKey={tabActive} onChange={(tab) => setTabActive(tab)}>
 				<Tabs.TabPane key='1' tab='Tổng quan' />
 				<Tabs.TabPane key='2' tab='Chi tiết thu' />
-				<Tabs.TabPane key='3' tab='Lịch sử giao dịch' />
+				<Tabs.TabPane key='3' tab='Lịch sử thanh toán' />
 			</Tabs>
 
 			{tabActive === '1' && (
