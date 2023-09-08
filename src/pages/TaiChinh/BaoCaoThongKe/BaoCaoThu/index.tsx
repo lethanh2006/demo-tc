@@ -111,7 +111,7 @@ const BaoCaoThu = () => {
 							options={danhSachKhoanThu?.map((y) => ({
 								key: y._id,
 								value: y._id,
-								label: y.ma + ' - ' + y.ten,
+								label: y.code + ' - ' + y.name,
 							}))}
 							optionFilterProp='label'
 							style={{ width: 250 }}
