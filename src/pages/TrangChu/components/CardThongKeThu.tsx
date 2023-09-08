@@ -22,8 +22,7 @@ const CardThongKeThu = () => {
 						xAxis={thongKe.map((item) => item?._id ?? '')}
 						yAxis={[thongKe.map((item) => item.totalPaid)]}
 						yLabel={['Số tiền']}
-						height={500}
-						width={500}
+            height={300}
 					/>
 				</Col>
 				<Col xs={24} sm={24} md={12}>

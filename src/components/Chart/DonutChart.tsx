@@ -49,12 +49,19 @@ const DonutChart = (props: DataChartType) => {
 								return formatY ? formatY(val) : tienVietNam(val);
 							},
 						},
+            value: {
+              show: showTotal,
+              formatter: (w: any) => {
+                // console.log('w',w)
+                // const val = w.reduce((a: number, b: number) => a + b, 0);
+                return formatY ? formatY(w) : tienVietNam(w);
+              },
+            },
 					},
 				},
 			},
 		},
 	};
-
 	const series = yAxis?.[0] || [];
 
 	return <Chart options={options} series={series} type='donut' height={height ?? 350} width={width} />;

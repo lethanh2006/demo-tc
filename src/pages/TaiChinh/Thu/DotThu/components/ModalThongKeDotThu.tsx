@@ -15,6 +15,7 @@ import ThongKeThuTheoKhoanThu from '@/pages/TrangChu/components/ThongKeThuTheoKh
 const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) => any }) => {
 	const { record: recordDotThu } = useModel('dotthu');
 	const { setFilterParams, filterParams } = useModel('thongketaichinh');
+	const { dataThongKeTheoHinhThucThanhToan } = useModel('chitietthu');
 	const { visible, setVisible } = props;
 	const [dataTongHop, setDataTongHop] = useState<{ tongPhaiThu: number; tongDaThu: number }>();
 	const [tabActive, setTabActive] = useState('1');
@@ -44,7 +45,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 			<Tabs activeKey={tabActive} onChange={(tab) => setTabActive(tab)}>
 				<Tabs.TabPane key='1' tab='Tổng quan' />
 				<Tabs.TabPane key='2' tab='Chi tiết thu' />
-				<Tabs.TabPane key='3' tab='Lịch sử giao dịch' />
+				<Tabs.TabPane key='3' tab='Lịch sử thanh toán' />
 			</Tabs>
 
 			{tabActive === '1' && (
@@ -69,7 +70,11 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 						)}
 					</Col>
 					<Col xs={24} sm={24} md={12}>
-						<ThongKeThuTheoHinhThucThanhToan dotThu={recordDotThu?._id} />
+						{dataThongKeTheoHinhThucThanhToan.length ? (
+							<ThongKeThuTheoHinhThucThanhToan dotThu={recordDotThu?._id} />
+						) : (
+							<Empty description='Không có dữ liệu thống kê' style={{ margin: '32px 0' }} />
+						)}
 					</Col>
 
 					{filterParams.dot ? (
