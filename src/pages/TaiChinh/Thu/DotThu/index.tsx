@@ -3,15 +3,17 @@ import { type IColumn } from '@/components/Table/typing';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
-import { DeleteOutlined, EditOutlined, PieChartOutlined } from '@ant-design/icons';
-import { Button, Divider, Popconfirm, Switch, Tooltip } from 'antd';
+import { DeleteOutlined, EditOutlined, MenuOutlined, PieChartOutlined, PrinterOutlined } from '@ant-design/icons';
+import { Button, Divider, Popconfirm, Popover, Switch, Tooltip } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import Form from './components/Form';
 import ModalThongKeDotThu from './components/ModalThongKeDotThu';
-import { currencyFormat } from '@/utils/utils';
-import ExpandText from "@/components/ExpandText";
+import { currencyFormat, getFilenameHeader } from '@/utils/utils';
+import ExpandText from '@/components/ExpandText';
+import { exportDotThu } from '@/services/TaiChinh/Thu/DotThu/dotthu';
+import fileDownload from 'js-file-download';
 
 const TaiChinhDotThu = () => {
 	const {
@@ -35,6 +37,14 @@ const TaiChinhDotThu = () => {
 		setRecord(record);
 		setVisibleForm(true);
 		setEdit(true);
+	};
+	const handleExport = async (record: DotThu.Record) => {
+		try {
+			const res = await exportDotThu(record?._id);
+			if (res) {
+				fileDownload(res?.data, `TongHopThongTinThu_${moment().format('DDMMYYYY')}.xlsx`);
+			}
+		} catch (e) {}
 	};
 
 	const handleReport = (record: DotThu.Record) => {
@@ -66,14 +76,17 @@ const TaiChinhDotThu = () => {
 			title: 'Mức thu',
 			dataIndex: 'danhSachMucThu',
 			// align: 'center',
-			render: (val: MucThu.Record[]) =>{
-        return(<ExpandText>
-          {	val?.map((item) => (
-            <div key={item._id}>
-              - {item.name} ({currencyFormat(item.unitAmount)} {item.currency})
-            </div>
-          ))}</ExpandText>)
-      },
+			render: (val: MucThu.Record[]) => {
+				return (
+					<ExpandText>
+						{val?.map((item) => (
+							<div key={item._id}>
+								- {item.name} ({currencyFormat(item.unitAmount)} {item.currency})
+							</div>
+						))}
+					</ExpandText>
+				);
+			},
 		},
 		{
 			title: 'Thời gian',
@@ -106,41 +119,58 @@ const TaiChinhDotThu = () => {
 		{
 			title: 'Thao tác',
 			align: 'center',
-			width: 140,
+			width: 80,
 			fixed: 'right',
 			render: (record: DotThu.Record) => (
-				<>
-					<Tooltip title='Thống kê'>
-						<PieChartOutlined onClick={() => handleReport(record)} />
-					</Tooltip>
-					<Divider type='vertical' />
-					<Tooltip title='Chỉnh sửa'>
-						<Button
-							type='link'
-							shape='circle'
-							onClick={() => handleEdit(record)}
-							// disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-							icon={<EditOutlined />}
-						/>
-					</Tooltip>
-					<Divider type='vertical' />
-					<Tooltip title='Xóa'>
-						<Popconfirm
-							disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-							onConfirm={() => deleteModel(record._id, getModel)}
-							title='Bạn có chắc chắn muốn xóa đợt thu này?'
-							placement='topLeft'
-						>
-							<Button
-								type='link'
-								danger
-								shape='circle'
-								icon={<DeleteOutlined />}
-								disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-							/>
-						</Popconfirm>
-					</Tooltip>
-				</>
+				<Popover
+					content={
+						<>
+							<Tooltip title='Thống kê'>
+								<PieChartOutlined onClick={() => handleReport(record)} />
+							</Tooltip>
+							<Divider type='vertical' />
+							<Tooltip title='Chỉnh sửa'>
+								<Button
+									type='link'
+									shape='circle'
+									onClick={() => handleEdit(record)}
+									// disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+									icon={<EditOutlined />}
+								/>
+							</Tooltip>
+							<Divider type='vertical' />
+							<Tooltip title='Xóa'>
+								<Popconfirm
+									disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+									onConfirm={() => deleteModel(record._id, getModel)}
+									title='Bạn có chắc chắn muốn xóa đợt thu này?'
+									placement='topLeft'
+								>
+									<Button
+										type='link'
+										danger
+										shape='circle'
+										icon={<DeleteOutlined />}
+										disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+									/>
+								</Popconfirm>
+							</Tooltip>
+							<Divider type='vertical' />
+							<Tooltip title='In thông tin thu'>
+								<Button
+									type='link'
+									shape='circle'
+									onClick={() => handleExport(record)}
+									// disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+									icon={<PrinterOutlined />}
+								/>
+							</Tooltip>
+						</>
+					}
+					placement='left'
+				>
+					<Button type='link' icon={<MenuOutlined />}></Button>
+				</Popover>
 			),
 		},
 	];
