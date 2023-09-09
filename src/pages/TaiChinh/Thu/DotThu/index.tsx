@@ -14,6 +14,8 @@ import { currencyFormat, getFilenameHeader } from '@/utils/utils';
 import ExpandText from '@/components/ExpandText';
 import { exportDotThu } from '@/services/TaiChinh/Thu/DotThu/dotthu';
 import fileDownload from 'js-file-download';
+import SelectKhoanChi from "@/pages/TaiChinh/Chi/KhoanChi/components/SelectKhoanChi";
+import SelectnguonThu from "@/pages/TaiChinh/Thu/TaiChinhNguonThu/components/SelectnguonThu";
 
 const TaiChinhDotThu = () => {
 	const {
@@ -65,6 +67,8 @@ const TaiChinhDotThu = () => {
 			align: 'center',
 			render: (val: NguonThu.Record[]) => val?.map((item) => item.name)?.join(', '),
 			width: 100,
+      filterType:'customselect',
+      filterCustomSelect: <SelectnguonThu hasCreate={false} multiple />,
 		},
 		{
 			title: 'Loại khoản thu',
@@ -126,13 +130,17 @@ const TaiChinhDotThu = () => {
 					content={
 						<>
 							<Tooltip title='Thống kê'>
-								<PieChartOutlined onClick={() => handleReport(record)} />
+                <Button
+                  shape='circle'
+                  onClick={() => handleReport(record)}
+                  icon={<PieChartOutlined />}
+                />
 							</Tooltip>
 							<Divider type='vertical' />
 							<Tooltip title='Chỉnh sửa'>
 								<Button
-									type='link'
 									shape='circle'
+                  type={'primary'}
 									onClick={() => handleEdit(record)}
 									// disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
 									icon={<EditOutlined />}
@@ -147,7 +155,6 @@ const TaiChinhDotThu = () => {
 									placement='topLeft'
 								>
 									<Button
-										type='link'
 										danger
 										shape='circle'
 										icon={<DeleteOutlined />}
@@ -158,7 +165,7 @@ const TaiChinhDotThu = () => {
 							<Divider type='vertical' />
 							<Tooltip title='In thông tin thu'>
 								<Button
-									type='link'
+									// type='link'
 									shape='circle'
 									onClick={() => handleExport(record)}
 									// disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
@@ -169,7 +176,7 @@ const TaiChinhDotThu = () => {
 					}
 					placement='left'
 				>
-					<Button type='link' icon={<MenuOutlined />}></Button>
+					<Button type={'link'} icon={<MenuOutlined />}></Button>
 				</Popover>
 			),
 		},

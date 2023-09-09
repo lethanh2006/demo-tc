@@ -97,18 +97,22 @@ const TaiChinhDotChi = () => {
           content={
             <>
               <Tooltip title="Thống kê">
-                <Button onClick={() => handleReport(record)} type="link">
+                <Button onClick={() => handleReport(record)} shape={'circle'}>
                   <PieChartOutlined />
                 </Button>
               </Tooltip>
+              <Divider type={'vertical'}/>
               <Tooltip title="Chỉnh sửa">
                 <Button
+                  type={'primary'}
+                  shape={'circle'}
                   onClick={() => handleEdit(record)}
                   disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
                 >
                   <EditOutlined />
                 </Button>
               </Tooltip>
+              <Divider type={'vertical'}/>
               <Tooltip title="Xóa">
                 <Popconfirm
                   disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
@@ -117,6 +121,7 @@ const TaiChinhDotChi = () => {
                   placement="topLeft"
                 >
                   <Button
+                    shape={'circle'}
                     danger
                     disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
                   >

@@ -1,8 +1,8 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
-import { EKieuDichVuThongKe } from '@/services/TaiChinh/constant';
+import {EKieuDichVuThongKe} from '@/services/TaiChinh/constant';
 import { getThongKeThuDichVu } from '@/services/TaiChinh/ThongKe';
 import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
-import { Col, Empty, Radio, Row, Spin } from 'antd';
+import {Col, Empty, Row, Segmented, Spin} from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
@@ -38,16 +38,14 @@ const BaoCaoThuTheoDichVu = () => {
         <h3 style={{ margin: 0 }}>Thống kê số tiền đã thu theo dịch vụ</h3>
       </Col>
       <Col span={24} md={12} style={{ textAlign: 'right' }}>
-        <Radio.Group
+        <Segmented
           value={dichVu}
+          onChange={(val) => onChangeKieuHienThi(val as EKieuDichVuThongKe)}
           options={Object.entries(EKieuDichVuThongKe).map(([val, item]) => ({
             key: val,
             value: item,
             label: item,
           }))}
-          optionType="button"
-          buttonStyle="solid"
-          onChange={(val) => onChangeKieuHienThi(val.target.value)}
         />
       </Col>
 

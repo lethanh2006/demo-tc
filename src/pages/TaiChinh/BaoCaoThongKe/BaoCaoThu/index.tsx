@@ -12,13 +12,15 @@ import { useModel } from 'umi';
 import BaoCaoThuTheoDichVu from './BaoCaoThuTheoDichVu';
 import BaoCaoThuTheoNgay from './BaoCaoThuTheoNgay';
 import BaoCaoThuTheoTrangThai from './BaoCaoThuTheoTrangThai';
+import SelectnguonThu from '@/pages/TaiChinh/Thu/TaiChinhNguonThu/components/SelectnguonThu';
+import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/SelectKhoanThu';
+import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/SelectDotThu';
 
 const BaoCaoThu = () => {
 	const { setFilterParams, filterParams } = useModel('thongketaichinh');
-	const { danhSach: danhSachNguonThu, getNguonThuKichHoatModel } = useModel('nguonthu');
-	const { danhSach: danhSachKhoanThu, getAllModel: getAllKhoanThu } = useModel('khoanthu');
-	const { danhSach: danhSachDotThu, getAllModel: getAllDotThu } = useModel('dotthu');
 	const [dataTongHop, setDataTongHop] = useState<{ tongPhaiThu: number; tongDaThu: number }>();
+	const { getAllModel: getAllKhoanThu } = useModel('khoanthu');
+	const { getAllModel: getAllDotThu } = useModel('dotthu');
 	const [form] = Form.useForm<ThongKeTaiChinh.TFilterBaoCao>();
 	const currentYear = moment().year();
 
@@ -44,7 +46,6 @@ const BaoCaoThu = () => {
 	};
 
 	useEffect(() => {
-		getNguonThuKichHoatModel();
 		onFinish();
 	}, []);
 
@@ -75,6 +76,7 @@ const BaoCaoThu = () => {
 		if (khoanThu) {
 			form.setFieldsValue({ dot: undefined });
 		}
+    //@ts-ignore
 		getAllDotThu(false, undefined, { khoanThu });
 		onFinish();
 	};
@@ -93,46 +95,13 @@ const BaoCaoThu = () => {
 						/>
 					</Form.Item>
 					<Form.Item name='nguon' label=''>
-						<Select
-							options={danhSachNguonThu?.map((y) => ({
-								key: y._id,
-								value: y._id,
-								label: y.ma + ' - ' + y.name,
-							}))}
-							optionFilterProp='label'
-							style={{ width: 250 }}
-							placeholder='Chọn nguồn thu'
-							onChange={onChangeNguonThu}
-							allowClear
-						/>
+						<SelectnguonThu allowClear hasCreate={false} style={{ width: 250 }} onChange={onChangeNguonThu} />
 					</Form.Item>
 					<Form.Item name='khoan' label=''>
-						<Select
-							options={danhSachKhoanThu?.map((y) => ({
-								key: y._id,
-								value: y._id,
-								label: y.ma + ' - ' + y.ten,
-							}))}
-							optionFilterProp='label'
-							style={{ width: 250 }}
-							placeholder='Chọn khoản thu'
-							onChange={onChangeKhoanThu}
-							allowClear
-						/>
+						<SelectKhoanThu allowClear hasCreate={false} style={{ width: 250 }} onChange={onChangeKhoanThu} />
 					</Form.Item>
 					<Form.Item name='dot' label=''>
-						<Select
-							options={danhSachDotThu?.map((y) => ({
-								key: y._id,
-								value: y._id,
-								label: y.tenDot,
-							}))}
-							optionFilterProp='label'
-							style={{ width: 250 }}
-							placeholder='Chọn đợt thu'
-							onChange={onChangeNam}
-							allowClear
-						/>
+						<SelectDotThu allowClear hasCreate={false} style={{ width: 250 }} onChange={onChangeNam} />
 					</Form.Item>
 					<Form.Item name='thoiGian' label=''>
 						<DatePicker.RangePicker
@@ -143,7 +112,7 @@ const BaoCaoThu = () => {
 						/>
 					</Form.Item>
 
-					<Button type='link' icon={<ExportOutlined />} onClick={onExport}>
+					<Button  icon={<ExportOutlined />} onClick={onExport}>
 						Xuất thống kê
 					</Button>
 				</Row>

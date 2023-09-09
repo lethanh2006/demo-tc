@@ -1,6 +1,6 @@
 import { PlusOutlined } from '@ant-design/icons';
 import { Button, Modal, Select } from 'antd';
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormNguonChi from './Form';
 
@@ -8,9 +8,11 @@ const SelectNguonThu = (props: {
   value?: string;
   onChange?: any;
   hasCreate?: boolean;
+  allowClear?: boolean;
   multiple?: boolean;
+  style?: React.CSSProperties;
 }) => {
-  const { value, onChange, hasCreate, multiple } = props;
+  const { value, onChange, hasCreate, multiple,style,allowClear } = props;
   const { danhSach, setVisibleForm, visibleForm, setEdit, setRecord, getNguonThuKichHoatModel } =
     useModel('nguonthu');
 
@@ -29,7 +31,9 @@ const SelectNguonThu = (props: {
         <Select
           mode={multiple ? 'multiple' : undefined}
           value={value}
+          style={style}
           onChange={onChange}
+          allowClear={allowClear}
           options={danhSach.map((item) => ({
             key: item._id,
             value: item._id,
