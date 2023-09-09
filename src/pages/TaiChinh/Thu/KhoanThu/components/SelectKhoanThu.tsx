@@ -1,6 +1,6 @@
 import { PlusOutlined } from '@ant-design/icons';
 import { Button, Modal, Select } from 'antd';
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormNguonChi from './Form';
 import { EOperatorType } from '@/components/Table/constant';
@@ -10,11 +10,13 @@ const SelectKhoanThu = (props: {
 	onChange?: any;
 	hasCreate?: boolean;
 	multiple?: boolean;
+  allowClear?: boolean;
 	disabled?: boolean;
 	condition?: { nguonThu?: string };
 	filters?: { nguonThus?: string[] };
+  style?: React.CSSProperties;
 }) => {
-	const { value, onChange, hasCreate, multiple, disabled, condition, filters } = props;
+	const { value, onChange, hasCreate, multiple, disabled, condition, filters,style,allowClear } = props;
 	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('khoanthu');
 
 	useEffect(() => {
@@ -48,7 +50,9 @@ const SelectKhoanThu = (props: {
 				<Select
 					mode={multiple ? 'multiple' : undefined}
 					value={value}
+          style={style}
 					disabled={disabled}
+          allowClear={allowClear}
 					onChange={onChange}
 					options={danhSach.map((item) => ({
 						key: item._id,

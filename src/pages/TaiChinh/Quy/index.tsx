@@ -33,13 +33,14 @@ const QuyTaiChinhPage = () => {
     {
       title: 'Năm tài chính',
       dataIndex: 'namTaiChinh',
+      align:'center',
       width: 80,
     },
     {
       title: 'Số tiền',
       dataIndex: 'soTienQuy',
       width: 80,
-      render: (val) => inputFormat(val),
+      render: (val, recordVal) => `${inputFormat(recordVal?.soTienQuy)} VNĐ`,
     },
     {
       title: 'Thao tác',

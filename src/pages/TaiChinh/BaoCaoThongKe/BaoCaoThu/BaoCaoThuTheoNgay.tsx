@@ -3,7 +3,7 @@ import LineChart from '@/components/Chart/LineChart';
 import { EKieuHienThi, KieuHienThi } from '@/services/TaiChinh/constant';
 import { getThongKeThu } from '@/services/TaiChinh/ThongKe';
 import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
-import { Col, Empty, Radio, Row, Spin } from 'antd';
+import {Col, Empty, Row, Segmented, Spin} from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
@@ -48,8 +48,9 @@ const BaoCaoThuTheoNgay = (props: { height?: number }) => {
 				<h3 style={{ margin: 0 }}>Thống kê theo thời gian</h3>
 			</Col>
 			<Col span={24} md={12} style={{ textAlign: 'right' }}>
-				<Radio.Group
+				<Segmented
 					value={kieuHienThi}
+					onChange={(val) => onChangeKieuHienThi(val as EKieuHienThi)}
 					options={Object.entries(EKieuHienThi).map(([val, item]) => ({
 						key: val,
 						value: item,
@@ -57,9 +58,6 @@ const BaoCaoThuTheoNgay = (props: { height?: number }) => {
 						disabled:
 							item === EKieuHienThi.NGAY && !filterParams?.nam && !filterParams.dot && !filterParams.thoiGianBatDau,
 					}))}
-					optionType='button'
-					buttonStyle='solid'
-					onChange={(val) => onChangeKieuHienThi(val.target.value)}
 				/>
 			</Col>
 

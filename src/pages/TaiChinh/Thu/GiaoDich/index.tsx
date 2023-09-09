@@ -45,7 +45,7 @@ const GiaoDichPage = (props: { dotThu?: string }) => {
 		{
 			title: 'Số tiền',
 			dataIndex: 'paidHistory.amountPaid',
-			width: 80,
+			width: 150,
 			// sortable:true,
 			filterType: 'number',
 			render: (val, recordVal) => `${inputFormat(recordVal?.paidHistory?.amountPaid)} VNĐ`,
