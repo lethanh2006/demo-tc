@@ -38,6 +38,7 @@ screenshot
 .eslintcache
 
 build
+.husky
 
 # .vercel
 
@@ -45,3 +46,4 @@ build
 
 # Sentry Auth Token
 #.sentryclirc
+

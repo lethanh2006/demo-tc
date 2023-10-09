@@ -7,14 +7,14 @@ const Settings: LayoutSettings & {
 	siderWidth: number;
 } = {
 	navTheme: 'dark',
-	primaryColor: '#007EB9',
+	primaryColor: process.env.APP_CONFIG_PRIMARY_COLOR,
 	borderRadiusBase: '2px',
 	layout: 'mix',
 	contentWidth: 'Fluid',
 	fixedHeader: false,
 	fixSiderbar: true,
 	colorWeak: false,
-	title: 'Tài chính',
+	title: process.env.APP_CONFIG_TITLE_TAI_CHINH ?? '',
 	pwa: false,
 	logo: '/logo.png',
 	iconfontUrl: '',

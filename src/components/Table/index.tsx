@@ -1,4 +1,5 @@
-import { primaryColor } from '@/services/ant-design-pro/constant';
+import { primaryColor } from '@/services/base/constant';
+import { inputFormat } from '@/utils/utils';
 import {
 	CloseOutlined,
 	ExportOutlined,
@@ -10,12 +11,24 @@ import {
 	ReloadOutlined,
 	SearchOutlined,
 } from '@ant-design/icons';
-import { Card, ConfigProvider, Drawer, Empty, Input, Modal, Table } from 'antd';
-import type { PaginationProps } from 'antd/es/pagination';
-import Tooltip from 'antd/es/tooltip';
-import type { FilterValue } from 'antd/lib/table/interface';
+import {
+	Button,
+	Card,
+	ConfigProvider,
+	Drawer,
+	Empty,
+	Input,
+	Modal,
+	Popconfirm,
+	Space,
+	Table,
+	Tooltip,
+	type InputRef,
+	type PaginationProps,
+} from 'antd';
+import type { FilterValue, SortOrder } from 'antd/lib/table/interface';
 import _ from 'lodash';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { SortEnd, SortableContainerProps } from 'react-sortable-hoc';
 import { SortableContainer, SortableElement, SortableHandle } from 'react-sortable-hoc';
 import { useModel } from 'umi';
@@ -25,7 +38,7 @@ import ModalImport from './Import';
 import ModalCustomFilter from './ModalCustomFilter';
 import { EOperatorType } from './constant';
 import './style.less';
-import type { TDataOption, TFilter, TableBaseProps } from './typing';
+import type { IColumn, TDataOption, TFilter, TableBaseProps } from './typing';
 
 const TableBase = (props: TableBaseProps) => {
 	const {
@@ -52,26 +65,33 @@ const TableBase = (props: TableBaseProps) => {
 	} = props;
 	let { columns } = props;
 	const model = useModel(modelName);
-	const { visibleForm, setVisibleForm, setEdit, setRecord, setIsView } = model;
-
-	const page = model?.page;
-	const limit = model?.limit;
-	const total = model?.total;
-	const setPage = model?.setPage;
-	const setLimit = model?.setLimit;
-	const condition = model?.condition;
-	// const setCondition = model?.['setCondition'];
+	const {
+		visibleForm,
+		setVisibleForm,
+		setEdit,
+		setRecord,
+		setIsView,
+		selectedIds,
+		setSelectedIds,
+		page,
+		limit,
+		total,
+		setPage,
+		setLimit,
+		condition,
+		loading,
+		sort,
+		setSort,
+		setFilters,
+		deleteManyModel,
+	} = model;
 	const filters: TFilter<any>[] = model?.filters;
-	const setFilters = model?.setFilters;
-	const sort = model?.sort;
-	const setSort = model?.setSort;
-	const loading = model?.loading;
 	const getData = props.getData ?? model?.getModel;
-
 	const hasFilter = columns?.filter((item) => item.filterType)?.length;
 	const [visibleFilter, setVisibleFilter] = useState(false);
 	const [visibleImport, setVisibleImport] = useState(false);
 	const [visibleExport, setVisibleExport] = useState(false);
+	const searchInputRef = useRef<InputRef>(null);
 
 	useEffect(() => {
 		setPage(1);
@@ -86,6 +106,7 @@ const TableBase = (props: TableBaseProps) => {
 			if (noCleanUp !== true) {
 				// setCondition(undefined);
 				setFilters(undefined);
+				setSelectedIds(undefined);
 				// setSort(undefined);
 			}
 		};
@@ -109,12 +130,12 @@ const TableBase = (props: TableBaseProps) => {
 		return _.get(sort, type === 'string' ? dataIndex : dataIndex?.join('.'), []);
 	};
 
-	const getSortValue = (dataIndex: any) => {
+	const getSortValue = (dataIndex: any): SortOrder => {
 		const value = getCondValue(dataIndex);
-		return value === 1 ? 'ascend' : value === -1 ? 'descend' : false;
+		return value === 1 ? 'ascend' : value === -1 ? 'descend' : null;
 	};
 
-	const getSort = (dataIndex: any) => ({
+	const getSort = (dataIndex: any): Partial<IColumn<unknown>> => ({
 		sorter: true,
 		sortDirections: ['ascend', 'descend'],
 		sortOrder: getSortValue(dataIndex),
@@ -122,7 +143,7 @@ const TableBase = (props: TableBaseProps) => {
 	//#endregion
 
 	//#region Get Search Column Props
-	const handleSearch = (dataIndex: any, value: string) => {
+	const handleSearch = (dataIndex: any, value: string, confirm?: () => void) => {
 		if (!value) {
 			// Remove filter of this column
 			const tempFilters = filters?.filter((item) => item.field !== dataIndex);
@@ -145,21 +166,43 @@ const TableBase = (props: TableBaseProps) => {
 				});
 			setFilters(tempFilters);
 		}
+		if (confirm) confirm();
 	};
 
-	const getColumnSearchProps = (dataIndex: any, columnTitle: any) => {
+	const getColumnSearchProps = (dataIndex: any, columnTitle: any): Partial<IColumn<unknown>> => {
 		const filterColumn = getFilterColumn(dataIndex, EOperatorType.CONTAIN, true);
 		return {
-			filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }: any) => (
+			filterDropdown: ({ setSelectedKeys, selectedKeys, confirm }) => (
 				<div className='column-search-box' onKeyDown={(e) => e.stopPropagation()}>
 					<Input.Search
 						placeholder={`Tìm ${columnTitle}`}
 						allowClear
 						enterButton
 						value={selectedKeys[0]}
-						onChange={(e) => setSelectedKeys(e.target.value ? [e.target.value] : [])}
-						onSearch={(value) => handleSearch(dataIndex, value)}
+						onChange={(e) => {
+							if (e.type === 'click') {
+								setSelectedKeys([]);
+								confirm();
+							} else {
+								setSelectedKeys(e.target.value ? [e.target.value] : []);
+							}
+						}}
+						onSearch={(value) => handleSearch(dataIndex, value, confirm)}
+						ref={searchInputRef}
 					/>
+					{buttonOptions?.filter !== false && hasFilter ? (
+						<div>
+							Xem thêm{' '}
+							<a
+								onClick={() => {
+									setVisibleFilter(true);
+									confirm();
+								}}
+							>
+								Bộ lọc tùy chỉnh
+							</a>
+						</div>
+					) : null}
 				</div>
 			),
 			filteredValue: filterColumn?.values ?? [],
@@ -168,6 +211,7 @@ const TableBase = (props: TableBaseProps) => {
 				const filtered = values && values[0];
 				return <SearchOutlined className={filtered ? 'text-primary' : undefined} />;
 			},
+			onFilterDropdownVisibleChange: (vis) => vis && setTimeout(() => searchInputRef?.current?.select(), 100),
 		};
 	};
 	//#endregion
@@ -199,7 +243,7 @@ const TableBase = (props: TableBaseProps) => {
 		}
 	};
 
-	const getFilterColumnProps = (dataIndex: any, filterData?: any[]) => {
+	const getFilterColumnProps = (dataIndex: any, filterData?: any[]): Partial<IColumn<unknown>> => {
 		const filterColumn = getFilterColumn(dataIndex, EOperatorType.INCLUDE, true);
 		return {
 			filters: filterData?.map((item: string | TDataOption) =>
@@ -208,9 +252,52 @@ const TableBase = (props: TableBaseProps) => {
 					: { key: item.value, value: item.value, text: item.label },
 			),
 			filteredValue: filterColumn?.values ?? [],
+			filterSearch: true,
 		};
 	};
 	//#endregion
+
+	const getColumnSelectProps = (dataIndex: any, filterCustomSelect?: JSX.Element): Partial<IColumn<unknown>> => {
+		if (!filterCustomSelect) return {};
+		const filterColumn = getFilterColumn(dataIndex, EOperatorType.INCLUDE, true);
+		return {
+			filterDropdown: ({ setSelectedKeys, selectedKeys, confirm }) => (
+				<div className='column-search-box' onKeyDown={(e) => e.stopPropagation()}>
+					<Space size={0}>
+						<div style={{ width: 300 }}>
+							{React.cloneElement(filterCustomSelect, {
+								value: selectedKeys,
+								onChange: (value: any) => setSelectedKeys(Array.isArray(value) ? value : [value]),
+								style: { width: '100%' },
+							})}
+						</div>
+						<Button
+							type='primary'
+							icon={<FilterOutlined />}
+							onClick={() => {
+								handleFilter(dataIndex, selectedKeys as string[]);
+								confirm();
+							}}
+						/>
+					</Space>
+					{buttonOptions?.filter !== false && hasFilter ? (
+						<div>
+							Xem thêm{' '}
+							<a
+								onClick={() => {
+									setVisibleFilter(true);
+									confirm();
+								}}
+							>
+								Bộ lọc tùy chỉnh
+							</a>
+						</div>
+					) : null}
+				</div>
+			),
+			filteredValue: filterColumn?.values ?? [],
+		};
+	};
 
 	//#region Get Table Columns
 	columns = columns.map((item) => ({
@@ -220,6 +307,8 @@ const TableBase = (props: TableBaseProps) => {
 			? getColumnSearchProps(item.dataIndex, item.title)
 			: item.filterType === 'select'
 			? getFilterColumnProps(item.dataIndex, item.filterData)
+			: item.filterType === 'customselect'
+			? getColumnSelectProps(item.dataIndex, item.filterCustomSelect)
 			: undefined),
 		children: item.children?.map((child) => ({
 			...child,
@@ -228,6 +317,8 @@ const TableBase = (props: TableBaseProps) => {
 				? getColumnSearchProps(child.dataIndex, child.title)
 				: child.filterType === 'select'
 				? getFilterColumnProps(child.dataIndex, child.filterData)
+				: item.filterType === 'customselect'
+				? getColumnSelectProps(item.dataIndex, item.filterCustomSelect)
 				: undefined),
 		})),
 	}));
@@ -238,7 +329,7 @@ const TableBase = (props: TableBaseProps) => {
 			title: 'TT',
 			dataIndex: 'index',
 			align: 'center',
-			width: 40,
+			width: 50,
 		});
 
 	//#region Get Drag Sortable column
@@ -287,6 +378,7 @@ const TableBase = (props: TableBaseProps) => {
 			const col = columns.find((item) => item.dataIndex === field);
 			if (col?.filterType === 'select') handleFilter(field, values as any);
 			else if (col?.filterType === 'string') handleSearch(field, values?.[0] as any);
+			else if (col?.filterType === 'customselect') handleFilter(field, values as any);
 		});
 
 		const { order, field } = sorter;
@@ -297,6 +389,13 @@ const TableBase = (props: TableBaseProps) => {
 		const { current, pageSize } = pagination;
 		setPage(current);
 		setLimit(pageSize);
+	};
+
+	const handleDeleteMany = () => {
+		if (deleteManyModel && selectedIds?.length)
+			deleteManyModel(selectedIds, () => getData(params))
+				.then(() => setSelectedIds(undefined))
+				.catch((er: any) => console.log(er));
 	};
 
 	const mainContent = (
@@ -330,11 +429,19 @@ const TableBase = (props: TableBaseProps) => {
 					) : null}
 					{buttonOptions?.export ? (
 						<ButtonExtend icon={<ExportOutlined />} onClick={() => setVisibleExport(true)}>
-							Xuất dữ liệu
+							Xuất dữ liệu {selectedIds?.length > 0 ? `(${selectedIds.length})` : ''}
 						</ButtonExtend>
 					) : null}
 
 					{props.otherButtons}
+
+					{props.rowSelection && props.deleteMany && selectedIds?.length ? (
+						<Popconfirm title={`Xác nhận xóa ${selectedIds?.length} mục đã chọn?`} onConfirm={handleDeleteMany}>
+							<ButtonExtend type='link' danger>
+								Xóa {selectedIds?.length} mục
+							</ButtonExtend>
+						</Popconfirm>
+					) : null}
 				</div>
 
 				<div className='extra'>
@@ -363,7 +470,7 @@ const TableBase = (props: TableBaseProps) => {
 						<Tooltip title='Tổng số dữ liệu'>
 							<div className='total'>
 								Tổng số:
-								<span>{total || 0}</span>
+								<span>{inputFormat(total || 0)}</span>
 							</div>
 						</Tooltip>
 					) : null}
@@ -381,7 +488,11 @@ const TableBase = (props: TableBaseProps) => {
 						props?.rowSelection
 							? {
 									type: 'checkbox',
-									...props?.detailRow,
+									selectedRowKeys: selectedIds ?? [],
+									preserveSelectedRowKeys: true,
+									onChange: (selectedRowKeys) => setSelectedIds(selectedRowKeys),
+									columnWidth: 40,
+									...props.detailRow,
 							  }
 							: undefined
 					}
@@ -394,15 +505,31 @@ const TableBase = (props: TableBaseProps) => {
 						total,
 						showSizeChanger: true,
 						pageSizeOptions: ['5', '10', '25', '50', '100'],
-						showTotal: (tongSo: number) => {
-							return <div>Tổng số: {tongSo}</div>;
-						},
+						showTotal: (tongSo: number) => (
+							<Space>
+								{props?.rowSelection ? (
+									<>
+										<span>Đã chọn: {selectedIds?.length ?? 0}</span>
+										{selectedIds?.length > 0 ? (
+											<span>
+												(
+												<a href='#!' onClick={() => setSelectedIds(undefined)}>
+													Bỏ chọn tất cả
+												</a>
+												)
+											</span>
+										) : null}
+									</>
+								) : null}
+								<span>Tổng số: {tongSo}</span>
+							</Space>
+						),
 					}}
 					onChange={onChange}
 					dataSource={model?.[dataState || 'danhSach']?.map((item: any, index: number) => ({
 						...item,
 						index: index + 1 + (page - 1) * limit * (pageable === false ? 0 : 1),
-						key: index,
+						key: item?._id ?? index,
 						children:
 							!props.hideChildrenRows && item?.children && Array.isArray(item.children) && item.children.length
 								? item.children
@@ -483,16 +610,18 @@ const TableBase = (props: TableBaseProps) => {
 			{buttonOptions?.import ? (
 				<ModalImport
 					visible={visibleImport}
-					modelName={modelName}
+					modelName={props.modelImportName ?? modelName}
 					onCancel={() => setVisibleImport(false)}
 					onOk={() => getData(params)}
+					titleTemplate={title ? `Biểu mẫu ${title}.xlsx` : undefined}
+					extendData={params}
 				/>
 			) : null}
 
 			{buttonOptions?.export ? (
 				<ModalExport
 					visible={visibleExport}
-					modelName={modelName}
+					modelName={props.modelExportName ?? modelName}
 					onCancel={() => setVisibleExport(false)}
 					fileName={`Danh sách ${title ?? 'dữ liệu'}.xlsx`}
 					condition={params}

@@ -1,4 +1,5 @@
 @import '~antd/es/style/themes/default.less';
+@import '~antd/dist/antd.variable.min.css';
 @import '_variable.less';
 @import 'layout.less';
 
@@ -20,7 +21,7 @@ a {
 		left: 50%;
 		width: 0;
 		height: 1px;
-		background-color: @primary-color;
+		background-color: var(--primary-color);
 		transform: translateX(-50%);
 		opacity: 0;
 		transition: 0.3s;
@@ -64,7 +65,7 @@ a {
 }
 
 .login-footer .ant-layout-footer {
-	background-color: @primary-color;
+	background-color: var(--primary-color);
 }
 
 .form-footer {
@@ -124,11 +125,29 @@ a {
 }
 
 .ant-input:hover {
-	border-color: @primary-color;
+	border-color: var(--primary-color);
 }
 
 .ant-input:focus {
-	border-color: @primary-color;
+	border-color: var(--primary-color);
+}
+
+.btn-success {
+	border-color: var(--ant-success-color);
+
+	&.ant-btn-primary {
+		background-color: var(--ant-success-color);
+		&:hover {
+			background-color: var(--ant-success-color-hover);
+		}
+	}
+
+	&:hover {
+		border-color: var(--ant-success-color-hover);
+		&:not(.ant-btn-primary) {
+			color: var(--ant-success-color-hover);
+		}
+	}
 }
 
 .dynamic-delete-button {
@@ -153,7 +172,7 @@ canvas {
 }
 
 .filter-node {
-	color: @primary-color;
+	color: var(--primary-color);
 }
 
 // style select
@@ -317,7 +336,7 @@ canvas {
 		}
 
 		.ant-divider-inner-text {
-			padding: 0px;
+			padding: 0;
 		}
 	}
 }
@@ -344,29 +363,12 @@ canvas {
 	padding: 3px 5px !important;
 }
 
-.li-hinh-thuc {
-	margin-top: 10px !important;
-	padding: 6px 10px;
-	border: 1px solid transparent;
-	border-radius: 2px;
-	cursor: pointer;
-
-	&:hover {
-		background-color: rgba(160, 160, 160, 0.2);
-	}
-
-	&.active {
-		background-color: rgba(160, 160, 160, 0.2);
-		border: 1px solid @primary-color;
-	}
-}
-
 .bg-primary-selected {
 	background-color: @primary-1;
 }
 
 .text-primary {
-	color: @primary-color;
+	color: var(--primary-color);
 }
 
 .text-info {

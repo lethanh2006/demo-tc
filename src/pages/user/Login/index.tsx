@@ -1,5 +1,6 @@
 import Footer from '@/components/Footer';
-import { adminlogin, getInfo } from '@/services/ant-design-pro/api';
+import LoginWithKeycloak from '@/pages/user/Login/KeycloakLogin';
+import { adminlogin, getInfo } from '@/services/base/api';
 import { keycloakAuthority } from '@/utils/ip';
 import rules from '@/utils/rules';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
@@ -8,7 +9,6 @@ import React, { useState } from 'react';
 // import Recaptcha from 'react-recaptcha';
 import { history, useIntl, useModel } from 'umi';
 import styles from './index.less';
-import LoginWithKeycloak from './KeycloakLogin';
 
 const Login: React.FC = () => {
 	const [count, setCount] = useState<number>(Number(localStorage?.getItem('failed')) || 0);
