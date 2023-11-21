@@ -15,18 +15,19 @@ import ModalImportKhoanThu from './components/ModalImportKhoanThu';
 
 const KhoanThuPage = () => {
 	const { setRecord, getModel, record, page, limit, deleteModel, handleEdit } = useModel('khoanthu');
-	const { getAllModel } = useModel('nguonthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visibleImport, setVisibleImport] = useState(false);
 
 	useEffect(() => {
-		getAllModel(false, undefined, { kichHoat: true });
+		return () => {
+			setRecord(undefined);
+		};
 	}, []);
 
 	const columns: IColumn<KhoanThu.Record>[] = [
 		{
 			title: 'Mã',
-			dataIndex: 'code',
+			dataIndex: 'ma',
 			align: 'center',
 			width: 120,
 			filterType: 'string',
@@ -39,9 +40,9 @@ const KhoanThuPage = () => {
 		},
 		{
 			title: 'Nguồn thu',
-			dataIndex: 'nguonThu',
+			dataIndex: 'maNguonThu',
 			width: 200,
-			render: (val, rec) => rec.nguonThuChiTiet?.[0]?.name,
+			render: (val, rec) => rec.nguonThuChiTiet?.name,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectNguonThu hasCreate={false} multiple />,
 		},
@@ -49,7 +50,6 @@ const KhoanThuPage = () => {
 			title: 'Loại dịch vụ',
 			dataIndex: 'loaiTinhThue',
 			width: 120,
-			align: 'center',
 			filterType: 'select',
 			filterData: Object.values(EMaLoaiTinhThueKhoanThu),
 			render: (val, rec) => `${val} ${val === EMaLoaiTinhThueKhoanThu.TINH_THUE ? `(${rec.mucThue}%)` : ''}`,
@@ -58,15 +58,13 @@ const KhoanThuPage = () => {
 			title: 'Xuất hóa đơn',
 			dataIndex: 'xuatHoaDon',
 			width: 120,
-			align: 'center',
 			filterType: 'select',
 			filterData: Object.values(ELoaiXuatHoaDon),
 		},
 		{
 			title: 'Định kỳ',
 			dataIndex: 'dinhKy',
-			width: 150,
-			align: 'center',
+			width: 120,
 			filterType: 'select',
 			filterData: Object.values(EDinhKy),
 		},
@@ -99,11 +97,7 @@ const KhoanThuPage = () => {
 			),
 		},
 	];
-useEffect(()=>{
-  return(()=>{
-   setRecord(undefined)
-  })
-},[])
+
 	return (
 		<>
 			<TableBase
@@ -148,6 +142,7 @@ useEffect(()=>{
 			>
 				{record?._id ? <MucThuPage khoanThu={record._id} /> : null}
 			</Modal>
+
 			<ModalImportKhoanThu visible={visibleImport} setVisible={setVisibleImport} />
 		</>
 	);

@@ -1,22 +1,23 @@
+import { EOperatorType } from '@/components/Table/constant';
+import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import { PlusOutlined } from '@ant-design/icons';
 import { Button, Modal, Select } from 'antd';
 import React, { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormNguonChi from './Form';
-import { EOperatorType } from '@/components/Table/constant';
 
 const SelectKhoanThu = (props: {
 	value?: string;
 	onChange?: any;
 	hasCreate?: boolean;
 	multiple?: boolean;
-  allowClear?: boolean;
+	allowClear?: boolean;
 	disabled?: boolean;
-	condition?: { nguonThu?: string };
+	condition?: Partial<KhoanThu.Record>;
 	filters?: { nguonThus?: string[] };
-  style?: React.CSSProperties;
+	style?: React.CSSProperties;
 }) => {
-	const { value, onChange, hasCreate, multiple, disabled, condition, filters,style,allowClear } = props;
+	const { value, onChange, hasCreate, multiple, disabled, condition, filters, style, allowClear } = props;
 	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('khoanthu');
 
 	useEffect(() => {
@@ -29,7 +30,7 @@ const SelectKhoanThu = (props: {
 					? [
 							{
 								active: true,
-								field: 'nguonThu',
+								field: 'maNguonThu',
 								values: filters?.nguonThus ?? [],
 								operator: EOperatorType.INCLUDE,
 							},
@@ -50,14 +51,14 @@ const SelectKhoanThu = (props: {
 				<Select
 					mode={multiple ? 'multiple' : undefined}
 					value={value}
-          style={style}
+					style={style}
 					disabled={disabled}
-          allowClear={allowClear}
+					allowClear={allowClear}
 					onChange={onChange}
 					options={danhSach.map((item) => ({
 						key: item._id,
 						value: item._id,
-						label: `${item.name} - ${item.code}`,
+						label: `${item.name} - ${item.ma}`,
 					}))}
 					showSearch
 					optionFilterProp='label'

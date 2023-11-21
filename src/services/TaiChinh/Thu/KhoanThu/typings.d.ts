@@ -1,21 +1,22 @@
-import type { EDinhKy, ELoaiXuatHoaDon, EMaDoiTuongApDung } from '../../constant';
+import type { EDinhKy, ELoaiXuatHoaDon, EMaDoiTuongApDung, EMaLoaiTinhThueKhoanThu } from '../../constant';
 
 declare module KhoanThu {
 	export interface Record {
 		_id: string;
-		code: string;
+		ma: string;
 		name: string;
+		thuocTinhLoc: EMaDoiTuongApDung[];
+		maNguonThu: string;
+		nguonThuChiTiet?: NguonThu.Record;
 		dinhKy?: EDinhKy | null;
 		thuTheoDot: boolean;
+
 		loaiTinhThue: EMaLoaiTinhThueKhoanThu;
 		mucThue?: number;
 		unitLabel?: string;
 		xuatHoaDon: ELoaiXuatHoaDon;
-		nguonThu: string;
-		nguonThuChiTiet: NguonThu.Record[];
-		thuocTinhLoc: EMaDoiTuongApDung[];
-		metaData: any;
 		active: boolean;
+		metaData: any;
 	}
 
 	export interface IDataImport {

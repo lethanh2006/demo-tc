@@ -1,11 +1,11 @@
-import UploadDocs from '@/components/UploadFIles';
+import UploadFile from '@/components/Upload/UploadFile';
 import { getTraCuuDoiSoat } from '@/services/TaiChinh/Thu/ChiTietThu';
-import { getFilenameHeader, resetFieldsForm } from '@/utils/utils';
+import rules from '@/utils/rules';
+import { resetFieldsForm } from '@/utils/utils';
 import { Button, Form, Modal, Spin } from 'antd';
 import fileDownload from 'js-file-download';
-import { useEffect, useState } from 'react';
 import moment from 'moment';
-import rules from '@/utils/rules';
+import { useEffect, useState } from 'react';
 
 const ModalTraCuuDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boolean) => void }) => {
 	const { visible, setVisible } = props;
@@ -39,7 +39,7 @@ const ModalTraCuuDoiSoatNganHang = (props: { visible: boolean; setVisible: (val:
 			<Spin spinning={loading}>
 				<Form form={form} layout='vertical' onFinish={onFinish}>
 					<Form.Item name={'file'} rules={[...rules.fileRequired, ...rules.required]}>
-						<UploadDocs />
+						<UploadFile drag />
 					</Form.Item>
 
 					<div className='form-footer' style={{ marginTop: 18 }}>

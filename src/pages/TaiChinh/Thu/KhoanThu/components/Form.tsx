@@ -64,12 +64,12 @@ const FormKhoanThu = (props: any) => {
 						</Form.Item>
 					</Col>
 					<Col xs={12}>
-						<Form.Item name='code' label='Mã khoản thu' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
-							<Input placeholder='Mã khoản thu' />
+						<Form.Item name='ma' label='Mã khoản thu' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
+							<Input placeholder='Mã khoản thu' disabled={edit} />
 						</Form.Item>
 					</Col>
 					<Col xs={24} md={12}>
-						<Form.Item name='nguonThu' label='Nguồn thu' rules={[...rules.required]}>
+						<Form.Item name='maNguonThu' label='Nguồn thu' rules={[...rules.required]}>
 							<SelectNguonThu />
 						</Form.Item>
 					</Col>
