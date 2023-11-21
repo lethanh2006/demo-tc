@@ -28,7 +28,12 @@ export interface IColumn<T> extends Omit<ColumnType<T>, 'dataIndex' | 'width' | 
 	 * Lưu ý: độ rộng phải fit tương đối với nội dung của column, ko để quá rộng, hẹp
 	 * Phải check cả ở mobile view
 	 */
-	width?: number;
+	width: number;
+
+	/** CHỈ DÙNG TRONG TABLE STATIC
+	 * Hàm sort tùy chỉnh (có thể dùng để sắp xếp họ tên theo AB)
+	 */
+	customSort?: (value1: any, value2: any) => number;
 }
 
 export type TDataOption = {
