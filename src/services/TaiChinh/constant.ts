@@ -157,3 +157,9 @@ export enum EHinhThucThanhToanTien {
 	CHUYEN_KHOAN = 'Chuyển khoản',
 	QUET_QR = 'Quét QR',
 }
+
+export enum ECurrency {
+	VND = 'VND',
+	USD = 'USD',
+	EUR = 'EUR',
+}

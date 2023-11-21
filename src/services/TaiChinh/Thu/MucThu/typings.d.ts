@@ -1,17 +1,21 @@
-import type { EMaDoiTuongApDung } from '../../constant';
+import type { ECurrency, EMaDoiTuongApDung } from '../../constant';
 import type { KhoanThu } from '../KhoanThu/typings';
 
 declare module MucThu {
 	export interface Record {
 		_id: string;
-		currency: string; //'string';
+		currency: ECurrency;
 		unitAmount: number; // 0;
-		name: string; //'string';
-		code: string; //'string';
 		ma: string;
-		product: string;
-		khoanThu: KhoanThu.Record[]; // {};
+		name: string; //'string';
+		vietTat?: string;
+		maKhoanThu: string;
+		khoanThu: KhoanThu.Record;
 		active: boolean; // true;
+		moTa?: string;
+		metaData?: any;
+		mucThu?: number[];
+
 		loc: {
 			[EMaDoiTuongApDung]: any;
 		};
@@ -20,8 +24,6 @@ declare module MucThu {
 		nam?: number;
 		hocKy?: string;
 		namHoc?: string;
-		metadata?: any;
-		mucThu: number[];
 	}
 
 	export interface IDataImport {

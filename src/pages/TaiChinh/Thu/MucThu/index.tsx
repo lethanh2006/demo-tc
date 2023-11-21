@@ -12,7 +12,7 @@ import SelectKhoanThu from '../KhoanThu/components/SelectKhoanThu';
 import FormItem from './components/Form';
 import ModalImportMucThu from './components/ModalImportMucThu';
 
-const MucThuPage = (props: { khoanThu?: string }) => {
+const MucThuPage = (props: { maKhoanThu?: string }) => {
 	const {
 		setEdit,
 		setVisibleForm,
@@ -20,23 +20,23 @@ const MucThuPage = (props: { khoanThu?: string }) => {
 		getModel,
 		page,
 		limit,
-		condition,
 		deleteModel,
 		kichHoatMucThuModel,
 		tatKichHoatMucThuModel,
 		handleEdit,
 	} = useModel('mucthu');
 	const { record: recordKhoanThu } = useModel('khoanthu');
-	const { khoanThu } = props;
+	const { maKhoanThu } = props;
 	const [visibleImport, setVisibleImport] = useState(false);
-	const getData = () => getModel(khoanThu ? { product: khoanThu } : undefined);
+
+	const getData = () => getModel({ maKhoanThu });
 
 	const handleKichHoat = (record: MucThu.Record) => kichHoatMucThuModel(record?._id, getData);
 
 	const handleTatKichHoat = (record: MucThu.Record) => tatKichHoatMucThuModel(record?._id, getData);
 
 	const handleCopy = (record: MucThu.Record) => {
-		setRecord({ ...record, _id: '-' + record._id, name: '', code: '' });
+		setRecord({ ...record, _id: '-' + record._id, name: '', ma: '' });
 		setEdit(false);
 		setVisibleForm(true);
 	};
@@ -59,16 +59,18 @@ const MucThuPage = (props: { khoanThu?: string }) => {
 			title: 'Mức thu',
 			dataIndex: 'unitAmount',
 			width: 120,
+			sortable: true,
+			filterType: 'number',
 			render: (val, rec) => inputFormat(val) + ' ' + rec.currency,
 		},
 		{
 			title: 'Loại khoản thu',
-			dataIndex: 'khoanThu',
+			dataIndex: 'maKhoanThu',
 			width: 150,
-			render: (val, rec) => rec.khoanThu[0]?.name,
+			render: (val, rec) => rec.khoanThu?.name ?? val,
 			filterType: 'customselect',
-			filterCustomSelect: <SelectKhoanThu hasCreate={false} multiple />,
-			hide: !!khoanThu,
+			filterCustomSelect: <SelectKhoanThu hasCreate={false} multiple selectMa />,
+			hide: !!maKhoanThu,
 		},
 		{
 			title: 'Trạng thái',
@@ -115,12 +117,12 @@ const MucThuPage = (props: { khoanThu?: string }) => {
 		<TableBase
 			columns={columns}
 			getData={getData}
-			dependencies={[page, limit, condition, khoanThu]}
+			dependencies={[page, limit, maKhoanThu]}
 			modelName='mucthu'
-			title={`Mức thu ${khoanThu && recordKhoanThu ? 'cho khoản thu ' + recordKhoanThu.name : ''}`}
+			title={`Mức thu ${maKhoanThu && recordKhoanThu ? 'cho khoản thu ' + recordKhoanThu.name : ''}`}
 			Form={FormItem}
 			widthDrawer={800}
-			formProps={{ khoanThu }}
+			formProps={{ maKhoanThu }}
 			otherButtons={[
 				<Space key='1'>
 					<Dropdown

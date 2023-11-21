@@ -140,7 +140,7 @@ const KhoanThuPage = () => {
 				bodyStyle={{ padding: 0 }}
 				width={1000}
 			>
-				{record?._id ? <MucThuPage khoanThu={record._id} /> : null}
+				<MucThuPage maKhoanThu={record?.ma} />
 			</Modal>
 
 			<ModalImportKhoanThu visible={visibleImport} setVisible={setVisibleImport} />

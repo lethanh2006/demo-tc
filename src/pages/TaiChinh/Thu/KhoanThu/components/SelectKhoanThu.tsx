@@ -8,7 +8,7 @@ import FormNguonChi from './Form';
 
 const SelectKhoanThu = (props: {
 	value?: string;
-	onChange?: any;
+	onChange?: (val: string) => void;
 	hasCreate?: boolean;
 	multiple?: boolean;
 	allowClear?: boolean;
@@ -16,8 +16,9 @@ const SelectKhoanThu = (props: {
 	condition?: Partial<KhoanThu.Record>;
 	filters?: { nguonThus?: string[] };
 	style?: React.CSSProperties;
+	selectMa?: boolean;
 }) => {
-	const { value, onChange, hasCreate, multiple, disabled, condition, filters, style, allowClear } = props;
+	const { value, onChange, hasCreate, multiple, disabled, condition, filters, style, allowClear, selectMa } = props;
 	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('khoanthu');
 
 	useEffect(() => {
@@ -57,7 +58,7 @@ const SelectKhoanThu = (props: {
 					onChange={onChange}
 					options={danhSach.map((item) => ({
 						key: item._id,
-						value: item._id,
+						value: selectMa ? item.ma : item._id,
 						label: `${item.name} - ${item.ma}`,
 					}))}
 					showSearch
