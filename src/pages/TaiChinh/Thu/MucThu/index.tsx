@@ -96,7 +96,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 						<Button type='link' onClick={() => handleCopy(record)} icon={<CopyOutlined />} />
 					</Tooltip>
 					<Tooltip title='Chỉnh sửa'>
-						<Button onClick={() => handleEdit(record)} type='link' disabled={record?.active} icon={<EditOutlined />} />
+						<Button onClick={() => handleEdit(record)} type='link' icon={<EditOutlined />} />
 					</Tooltip>
 					<Tooltip title='Xóa'>
 						<Popconfirm
@@ -119,7 +119,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			getData={getData}
 			dependencies={[page, limit, maKhoanThu]}
 			modelName='mucthu'
-			title={`Mức thu ${maKhoanThu && recordKhoanThu ? 'cho khoản thu ' + recordKhoanThu.name : ''}`}
+			title={`Mức thu ${maKhoanThu && recordKhoanThu ? 'cho "' + recordKhoanThu.name + '"' : ''}`}
 			Form={FormItem}
 			widthDrawer={800}
 			formProps={{ maKhoanThu }}

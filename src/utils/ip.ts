@@ -7,6 +7,7 @@ const ip3 = ipRoot + 'tai-chinh-api-v2'; // ip dev
 // const ip3 = 'http://192.168.1.77:3067';
 
 // Ip khác
+const ipDaoTao = ipRoot + 'qldt';
 const ipCore = ipRoot + 'core';
 const ipNhanSu = ipRoot + 'tcns'; // ip dev
 
@@ -28,6 +29,7 @@ const oneSignalClient = APP_CONFIG_ONE_SIGNAL_ID;
 
 export {
 	ip3,
+	ipDaoTao,
 	ipNotif,
 	ipSlink,
 	currentRole,

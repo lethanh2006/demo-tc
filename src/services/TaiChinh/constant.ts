@@ -2,37 +2,43 @@ export enum EDinhKy {
 	THANG = 'Tháng',
 	QUY = 'Quý',
 	NAM = 'Năm',
-	HOC_KY = 'Học kỳ',
-	NAM_HOC = 'Năm học',
+	// HOC_KY = 'Học kỳ',
+	// NAM_HOC = 'Năm học',
 }
 
-export const EMaDinhKy = {
+export const EMaDinhKy: Partial<Record<EDinhKy, string>> = {
 	[EDinhKy.THANG]: 'thang',
 	[EDinhKy.QUY]: 'quy',
 	[EDinhKy.NAM]: 'nam',
-	[EDinhKy.HOC_KY]: 'hocKy',
-	[EDinhKy.NAM_HOC]: 'namHoc',
+	// [EDinhKy.HOC_KY]: 'hocKy',
+	// [EDinhKy.NAM_HOC]: 'namHoc',
 };
 
 export enum EMaDoiTuongApDung {
+	CO_SO_DAO_TAO = 'coSoDaoTao',
 	TRINH_DO_DAO_TAO = 'trinhDoDaoTao',
 	HINH_THUC_DAO_TAO = 'hinhThucDaoTao',
+	KHOA = 'khoa',
 	NIEN_KHOA = 'nienKhoa',
 	NGANH = 'nganh',
-	KHOA = 'khoa',
+	NAM_HOC = 'namHoc',
+	HOC_KY = 'hocKy',
 	LOP_HANH_CHINH = 'lopHanhChinh',
 	LOP_TIN_CHI = 'lopTinChi',
 	NGUOI_DUNG_CU_THE = 'nguoiDungCuThe',
 }
 
-export const EDoiTuongApDung = {
+export const EDoiTuongApDung: Record<EMaDoiTuongApDung, string> = {
+	[EMaDoiTuongApDung.CO_SO_DAO_TAO]: 'Cơ sở đào tạo',
 	[EMaDoiTuongApDung.TRINH_DO_DAO_TAO]: 'Trình độ đào tạo',
-	[EMaDoiTuongApDung.HINH_THUC_DAO_TAO]: 'Hệ đào tạo',
-	[EMaDoiTuongApDung.NIEN_KHOA]: 'Niên khóa',
-	[EMaDoiTuongApDung.NGANH]: 'Ngành',
+	[EMaDoiTuongApDung.HINH_THUC_DAO_TAO]: 'Hình thức đào tạo',
 	[EMaDoiTuongApDung.KHOA]: 'Khoa',
+	[EMaDoiTuongApDung.NIEN_KHOA]: 'Khóa sinh viên',
+	[EMaDoiTuongApDung.NGANH]: 'Ngành',
+	[EMaDoiTuongApDung.NAM_HOC]: 'Năm học',
+	[EMaDoiTuongApDung.HOC_KY]: 'Học kỳ',
 	[EMaDoiTuongApDung.LOP_HANH_CHINH]: 'Lớp hành chính',
-	[EMaDoiTuongApDung.LOP_TIN_CHI]: 'Lớp tín chỉ',
+	[EMaDoiTuongApDung.LOP_TIN_CHI]: 'Lớp học phần',
 	[EMaDoiTuongApDung.NGUOI_DUNG_CU_THE]: 'Người dùng cụ thể',
 };
 

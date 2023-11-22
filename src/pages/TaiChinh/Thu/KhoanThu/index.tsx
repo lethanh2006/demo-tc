@@ -44,7 +44,7 @@ const KhoanThuPage = () => {
 			width: 200,
 			render: (val, rec) => rec.nguonThuChiTiet?.name,
 			filterType: 'customselect',
-			filterCustomSelect: <SelectNguonThu hasCreate={false} multiple />,
+			filterCustomSelect: <SelectNguonThu hasCreate={false} multiple selectMa />,
 		},
 		{
 			title: 'Loại dịch vụ',
@@ -106,7 +106,7 @@ const KhoanThuPage = () => {
 				modelName='khoanthu'
 				title='Loại khoản thu'
 				Form={Form}
-				widthDrawer={600}
+				widthDrawer={800}
 				otherButtons={[
 					<Dropdown
 						key={'IMPORT'}

@@ -2,7 +2,7 @@ import type { ECurrency, EMaDoiTuongApDung } from '../../constant';
 import type { KhoanThu } from '../KhoanThu/typings';
 
 declare module MucThu {
-	export interface Record {
+	export interface Record extends Partial<Record<EMaDoiTuongApDung>, string>, Partial<Record<EMaDinhKy>, string> {
 		_id: string;
 		currency: ECurrency;
 		unitAmount: number; // 0;
@@ -16,14 +16,10 @@ declare module MucThu {
 		metaData?: any;
 		mucThu?: number[];
 
-		loc: {
-			[EMaDoiTuongApDung]: any;
-		};
-		thang?: number;
-		quy?: number;
-		nam?: number;
-		hocKy?: string;
-		namHoc?: string;
+		donViHanhChinh?: string;
+		vaiTro?: string;
+		hocHam?: string;
+		hocVi?: string;
 	}
 
 	export interface IDataImport {

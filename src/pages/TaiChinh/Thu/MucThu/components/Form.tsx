@@ -1,3 +1,11 @@
+import SelectHinhThuc from '@/pages/DaoTao/HinhThuc/Select';
+import SelectHocKy from '@/pages/DaoTao/HocKy/Select';
+import SelectKhoaSinhVien from '@/pages/DaoTao/KhoaSinhVien/Select';
+import SelectLopHanhChinhDebounce from '@/pages/DaoTao/LopHanhChinh/SelectDebounce';
+import SelectLopHocPhanDebounce from '@/pages/DaoTao/LopHocPhan/SelectDebounce';
+import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
+import SelectNganhCoSo from '@/pages/DaoTao/Nganh/Select';
+import SelectTrinhDo from '@/pages/DaoTao/TrinhDo/Select';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { ECurrency, EDinhKy, EDoiTuongApDung, EMaDinhKy, EMaDoiTuongApDung } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
@@ -9,66 +17,22 @@ import React, { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
 
-const FormItem = (props: any) => {
+const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: any }) => {
 	const [form] = Form.useForm();
-	const { maKhoanThu: khoanThuCoDinh } = props;
-	const title: string = props.title;
+	const { maKhoanThu: khoanThuCoDinh, title = '' } = props;
 	const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting, visibleForm } =
 		useModel('mucthu');
 	const { danhSach: danhSachKhoanThu, record: recordKhoanThu, setRecord: setRecordKhoanThu } = useModel('khoanthu');
-	const {
-		getAllNamHocModel,
-		getAllLopTinChiModel,
-		getAllLopHanhChinhModel,
-		getAllNganhModel,
-		getAllKhoaModel,
-		getAllHocKyModel,
-		getAllHinhThucDaoTaoModel,
-		getAllNienKhoaModel,
-	} = useModel('odoo');
-	const [danhSachNamHoc, setDanhSachNamHoc] = useState<OdooObject.INamHoc[]>([]);
-	const [danhSachHeDaoTao, setDanhSachHeDaoTao] = useState<OdooObject.IHinhThucDaoTao[]>([]);
-	const [danhSachNienKhoa, setDanhSachNienKhoa] = useState<OdooObject.IKhoaSinhVien[]>([]);
-	const [danhSachNganh, setDanhSachNganh] = useState<OdooObject.INganh[]>([]);
-	const [danhSachKhoa, setDanhSachKhoa] = useState<OdooObject.IKhoa[]>([]);
-	const [danhSachHocKy, setDanhSachHocKy] = useState<OdooObject.IHocKy[]>([]);
-	const [danhSachLopHanhChinh, setDanhSachLopHanhChinh] = useState<OdooObject.ILopHanhChinh[]>([]);
-	const [danhSachLopTinChi, setDanhSachLopTinChi] = useState<OdooObject.ILopTinChi[]>([]);
 	const [donViTienTe, setDonViTienTe] = useState<ECurrency>(ECurrency.VND);
 	const unitAmount = Form.useWatch('unitAmount', form);
 
 	const getData = () => getModel({ maKhoanThu: khoanThuCoDinh });
-
-	const onChangeKhoanThu = () => {
-		if (recordKhoanThu?.dinhKy === EDinhKy.NAM_HOC && !danhSachNamHoc.length)
-			getAllNamHocModel(['id', 'ten_nam_hoc']).then(setDanhSachNamHoc);
-		else if (recordKhoanThu?.dinhKy === EDinhKy.HOC_KY && !danhSachHocKy.length)
-			getAllHocKyModel(['id', 'ma_ky_nam_hoc']).then(setDanhSachHocKy);
-
-		const loc = recordKhoanThu?.thuocTinhLoc;
-		if (loc?.includes(EMaDoiTuongApDung.LOP_TIN_CHI) && !danhSachLopTinChi.length)
-			getAllLopTinChiModel(['id', 'ma_lop']).then(setDanhSachLopTinChi);
-		if (loc?.includes(EMaDoiTuongApDung.LOP_HANH_CHINH) && !danhSachLopHanhChinh.length)
-			getAllLopHanhChinhModel(['id', 'ten_lop_hanh_chinh']).then(setDanhSachLopHanhChinh);
-		if (loc?.includes(EMaDoiTuongApDung.NGANH) && !danhSachNganh.length)
-			getAllNganhModel(['id', 'name']).then(setDanhSachNganh);
-		if (loc?.includes(EMaDoiTuongApDung.KHOA) && !danhSachKhoa.length)
-			getAllKhoaModel(['id', 'ten_don_vi', 'ma_don_vi']).then(setDanhSachKhoa);
-		if (loc?.includes(EMaDoiTuongApDung.NIEN_KHOA) && !danhSachNienKhoa.length)
-			getAllNienKhoaModel(['id', 'ten_hien_thi']).then(setDanhSachNienKhoa);
-		if (loc?.includes(EMaDoiTuongApDung.HINH_THUC_DAO_TAO) && !danhSachHeDaoTao.length)
-			getAllHinhThucDaoTaoModel(['id', 'ten_hinh_thuc_dao_tao']).then(setDanhSachHeDaoTao);
-	};
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
 		else if (record?._id) form.setFieldsValue(record);
 		setDonViTienTe(record?.currency ?? ECurrency.VND);
 	}, [record?._id, visibleForm]);
-
-	useEffect(() => {
-		if (recordKhoanThu?._id) onChangeKhoanThu();
-	}, [recordKhoanThu?._id]);
 
 	const onFinish = async (values: MucThu.Record) => {
 		const payload = {
@@ -97,62 +61,31 @@ const FormItem = (props: any) => {
 		/>
 	);
 
-	const selectDoiTuongApDung = (maDoiTuongApDung: EMaDoiTuongApDung) => {
-		return (
-			<Col md={12} key={maDoiTuongApDung}>
-				<Form.Item
-					name={['loc', maDoiTuongApDung]}
-					label={EDoiTuongApDung[maDoiTuongApDung]}
-					rules={[...rules.required]}
-				>
-					<Select
-						placeholder={`Chọn ${EDoiTuongApDung[maDoiTuongApDung].toLowerCase()}`}
-						showSearch
-						optionFilterProp='label'
-						options={
-							maDoiTuongApDung === EMaDoiTuongApDung.LOP_TIN_CHI
-								? danhSachLopTinChi.map((item) => ({
-										key: item.id,
-										value: item.id.toString(),
-										label: item.ma_lop,
-								  }))
-								: maDoiTuongApDung === EMaDoiTuongApDung.LOP_HANH_CHINH
-								? danhSachLopHanhChinh.map((item) => ({
-										key: item.id,
-										value: item.id.toString(),
-										label: item.ten_lop_hanh_chinh,
-								  }))
-								: maDoiTuongApDung === EMaDoiTuongApDung.NGANH
-								? danhSachNganh.map((item) => ({
-										key: item.id,
-										value: item.id.toString(),
-										label: item.name?.[1],
-								  }))
-								: maDoiTuongApDung === EMaDoiTuongApDung.KHOA
-								? danhSachKhoa.map((item) => ({
-										key: item.id,
-										value: item.id.toString(),
-										label: item.ma_don_vi + ' - ' + item.ten_don_vi,
-								  }))
-								: maDoiTuongApDung === EMaDoiTuongApDung.HINH_THUC_DAO_TAO
-								? danhSachHeDaoTao.map((item) => ({
-										key: item.id,
-										value: item.id.toString(),
-										label: item.ten_hinh_thuc_dao_tao,
-								  }))
-								: maDoiTuongApDung === EMaDoiTuongApDung.NIEN_KHOA
-								? danhSachNienKhoa.map((item) => ({
-										key: item.id,
-										value: item.id.toString(),
-										label: item.ten_hien_thi,
-								  }))
-								: undefined
-						}
-					/>
-				</Form.Item>
-			</Col>
-		);
-	};
+	const selectDoiTuongApDung = (maDoiTuongApDung: EMaDoiTuongApDung) => (
+		<Col md={12} key={maDoiTuongApDung}>
+			<Form.Item name={maDoiTuongApDung} label={EDoiTuongApDung[maDoiTuongApDung]} rules={[...rules.required]}>
+				{maDoiTuongApDung === EMaDoiTuongApDung.HINH_THUC_DAO_TAO ? (
+					<SelectHinhThuc />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.TRINH_DO_DAO_TAO ? (
+					<SelectTrinhDo />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.NIEN_KHOA ? (
+					<SelectKhoaSinhVien />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.NGANH ? (
+					<SelectNganhCoSo />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.NAM_HOC ? (
+					<SelectNamHoc />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.HOC_KY ? (
+					<SelectHocKy />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.LOP_HANH_CHINH ? (
+					<SelectLopHanhChinhDebounce />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.LOP_TIN_CHI ? (
+					<SelectLopHocPhanDebounce />
+				) : (
+					maDoiTuongApDung
+				)}
+			</Form.Item>
+		</Col>
+	);
 
 	const selectDinhKy = (dinhKy: EDinhKy) => (
 		<Form.Item name={EMaDinhKy[dinhKy]} label={dinhKy} rules={[...rules.required]}>
@@ -170,22 +103,10 @@ const FormItem = (props: any) => {
 								value: item,
 								label: item.toString(),
 						  }))
-						: dinhKy === EDinhKy.THANG
-						? _.range(1, 13).map((item) => ({
+						: _.range(1, 13).map((item) => ({
 								key: item,
 								value: item,
 								label: item.toString(),
-						  }))
-						: dinhKy === EDinhKy.NAM_HOC
-						? danhSachNamHoc.map((item) => ({
-								key: item.id,
-								value: item.id,
-								label: item.ten_nam_hoc,
-						  }))
-						: danhSachHocKy.map((item) => ({
-								key: item.id,
-								value: item.id,
-								label: item.ma_ky_nam_hoc,
 						  }))
 				}
 				placeholder={`Chọn ${dinhKy?.toLowerCase()}`}
@@ -259,7 +180,7 @@ const FormItem = (props: any) => {
 						<Col span={24}>
 							<div className='fw500'>Đối tượng áp dụng</div>
 						</Col>
-						{Object.entries(EMaDoiTuongApDung).map(([val, item]) =>
+						{Object.values(EMaDoiTuongApDung).map((item) =>
 							recordKhoanThu?.thuocTinhLoc?.includes(item) ? selectDoiTuongApDung(item) : null,
 						)}
 					</Row>
@@ -305,7 +226,7 @@ const FormItem = (props: any) => {
 				</Row>
 
 				<div className='form-footer'>
-					<Button loading={formSubmiting} htmlType='submit' type='primary'>
+					<Button loading={formSubmiting} htmlType='submit' type='primary' disabled={record?.active}>
 						{!edit ? 'Thêm mới ' : 'Lưu lại'}
 					</Button>
 					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
