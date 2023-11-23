@@ -13,7 +13,7 @@ const SelectDotThu = (props: {
 	style?: React.CSSProperties;
 }) => {
 	const { value, onChange, hasCreate, multiple, style, allowClear } = props;
-	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('dotthu');
+	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('thu.dotthu');
 
 	useEffect(() => {
 		if (!visibleForm) getAllModel();

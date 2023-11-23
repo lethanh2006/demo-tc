@@ -13,9 +13,9 @@ import ThongKeThuTheoHinhThucThanhToan from '@/pages/TrangChu/components/ThongKe
 import ThongKeThuTheoKhoanThu from '@/pages/TrangChu/components/ThongKeThuTheoKhoanThu';
 
 const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) => any }) => {
-	const { record: recordDotThu } = useModel('dotthu');
+	const { record: recordDotThu } = useModel('thu.dotthu');
 	const { setFilterParams, filterParams } = useModel('thongketaichinh');
-	const { dataThongKeTheoHinhThucThanhToan } = useModel('chitietthu');
+	const { dataThongKeTheoHinhThucThanhToan } = useModel('thu.chitietthu');
 	const { visible, setVisible } = props;
 	const [dataTongHop, setDataTongHop] = useState<{ tongPhaiThu: number; tongDaThu: number }>();
 	const [tabActive, setTabActive] = useState('1');

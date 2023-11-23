@@ -2,8 +2,8 @@ import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
 import type { KhoanChi } from '@/services/TaiChinh/Chi/KhoanChi/typings';
 import { EDinhKy } from '@/services/TaiChinh/constant';
-import {DeleteOutlined, EditOutlined, MenuOutlined, PlusCircleOutlined, PlusOutlined} from '@ant-design/icons';
-import {Button, Divider, Modal, Popconfirm, Popover, Tooltip} from 'antd';
+import { DeleteOutlined, EditOutlined, MenuOutlined, PlusCircleOutlined, PlusOutlined } from '@ant-design/icons';
+import { Button, Divider, Modal, Popconfirm, Popover, Tooltip } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import MucChiPage from '../MucChi';
@@ -11,7 +11,7 @@ import SelectNguonChi from '../TaiChinhNguonChi/components/SelectnguonChi';
 import Form from './components/Form';
 
 const KhoanChiPage = () => {
-	const { setEdit, setVisibleForm, setRecord, getModel, record, page, limit, deleteModel } = useModel('khoanchi');
+	const { setEdit, setVisibleForm, setRecord, getModel, record, page, limit, deleteModel } = useModel('chi.khoanchi');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
 	const handleEdit = (rec: KhoanChi.Record) => {
@@ -69,17 +69,17 @@ const KhoanChiPage = () => {
 									icon={<PlusOutlined />}
 								/>
 							</Tooltip>
-              <Divider type={'vertical'}/>
+							<Divider type={'vertical'} />
 							<Tooltip title='Chỉnh sửa'>
-								<Button type={'primary'} shape={'circle'} icon={<EditOutlined />} onClick={() => handleEdit(rec)}  />
+								<Button type={'primary'} shape={'circle'} icon={<EditOutlined />} onClick={() => handleEdit(rec)} />
 							</Tooltip>
-              <Divider type={'vertical'}/>
+							<Divider type={'vertical'} />
 							<Tooltip title='Xóa'>
 								<Popconfirm
 									onConfirm={() => deleteModel(rec._id, getModel)}
 									title='Bạn có chắc chắn muốn khoản chi này?'
 								>
-									<Button shape={'circle'} icon={<DeleteOutlined />} danger  />
+									<Button shape={'circle'} icon={<DeleteOutlined />} danger />
 								</Popconfirm>
 							</Tooltip>
 						</>
@@ -96,7 +96,7 @@ const KhoanChiPage = () => {
 			<TableBase
 				columns={columns}
 				dependencies={[page, limit]}
-				modelName='khoanchi'
+				modelName='chi.khoanchi'
 				title='Khoản chi'
 				Form={Form}
 				widthDrawer={600}

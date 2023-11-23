@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useModel } from 'umi';
 
 const ThongKeThuTheoHinhThucThanhToan = (props: { dotThu?: string }) => {
-	const { thongKeTheoHinhThucThanhToanModel, dataThongKeTheoHinhThucThanhToan } = useModel('chitietthu');
+	const { thongKeTheoHinhThucThanhToanModel, dataThongKeTheoHinhThucThanhToan } = useModel('thu.chitietthu');
 	useEffect(() => {
 		thongKeTheoHinhThucThanhToanModel({ condition: { dotThu: props.dotThu } });
 	}, [props.dotThu]);

@@ -18,7 +18,7 @@ import SelectNguonThu from '../../TaiChinhNguonThu/components/SelectnguonThu';
 
 const FormDotThu = (props: any) => {
 	const [form] = Form.useForm();
-	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm } = useModel('dotthu');
+	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm } = useModel('thu.dotthu');
 	const [visibleResult, setVisibleResult] = useState(false);
 	const [dataImport, setDataImport] = useState<ChiTietThu.IDataImport>();
 	const title: string = props.title;

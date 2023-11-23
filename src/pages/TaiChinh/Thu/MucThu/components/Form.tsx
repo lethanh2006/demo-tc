@@ -22,8 +22,8 @@ const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: a
 	const [form] = Form.useForm();
 	const { maKhoanThu: khoanThuCoDinh, title = '' } = props;
 	const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting, visibleForm } =
-		useModel('mucthu');
-	const { danhSach: danhSachKhoanThu, record: recordKhoanThu, setRecord: setRecordKhoanThu } = useModel('khoanthu');
+		useModel('thu.mucthu');
+	const { danhSach: danhSachKhoanThu, record: recordKhoanThu, setRecord: setRecordKhoanThu } = useModel('thu.khoanthu');
 	const [donViTienTe, setDonViTienTe] = useState<ECurrency>(ECurrency.VND);
 	const unitAmount = Form.useWatch('unitAmount', form);
 

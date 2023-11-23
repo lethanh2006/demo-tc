@@ -19,7 +19,7 @@ const SelectKhoanThu = (props: {
 	selectMa?: boolean;
 }) => {
 	const { value, onChange, hasCreate, multiple, disabled, condition, filters, style, allowClear, selectMa } = props;
-	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('khoanthu');
+	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('thu.khoanthu');
 
 	useEffect(() => {
 		if (!visibleForm)

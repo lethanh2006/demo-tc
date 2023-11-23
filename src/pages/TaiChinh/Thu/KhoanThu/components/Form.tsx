@@ -17,7 +17,7 @@ import SelectNguonThu from '../../TaiChinhNguonThu/components/SelectnguonThu';
 
 const FormKhoanThu = (props: any) => {
 	const [form] = Form.useForm();
-	const { postModel, putModel, record, edit, setVisibleForm, formSubmiting, visibleForm } = useModel('khoanthu');
+	const { postModel, putModel, record, edit, setVisibleForm, formSubmiting, visibleForm } = useModel('thu.khoanthu');
 	const [thuTheoDot, setThuTheoDot] = useState<boolean>(record?.thuTheoDot ? record?.thuTheoDot : false);
 	const loaiTinhThue: EMaLoaiTinhThueKhoanThu =
 		Form.useWatch('loaiTinhThue', form) ?? EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE;

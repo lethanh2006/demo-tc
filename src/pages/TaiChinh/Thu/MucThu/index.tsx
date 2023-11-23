@@ -24,8 +24,8 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 		kichHoatMucThuModel,
 		tatKichHoatMucThuModel,
 		handleEdit,
-	} = useModel('mucthu');
-	const { record: recordKhoanThu } = useModel('khoanthu');
+	} = useModel('thu.mucthu');
+	const { record: recordKhoanThu } = useModel('thu.khoanthu');
 	const { maKhoanThu } = props;
 	const [visibleImport, setVisibleImport] = useState(false);
 
@@ -118,7 +118,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			columns={columns}
 			getData={getData}
 			dependencies={[page, limit, maKhoanThu]}
-			modelName='mucthu'
+			modelName='thu.mucthu'
 			title={`Mức thu ${maKhoanThu && recordKhoanThu ? 'cho "' + recordKhoanThu.name + '"' : ''}`}
 			Form={FormItem}
 			widthDrawer={800}

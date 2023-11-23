@@ -15,9 +15,9 @@ import SelectNguonThu from '../../TaiChinhNguonThu/components/SelectnguonThu';
 const TableDanhSachKhoanThu = (props: any) => {
 	const value: ChiTietThu.IThongTinSanPham[] = props.value ?? [];
 	const onChange: (data: ChiTietThu.IThongTinSanPham[]) => any | undefined = props.onChange;
-	const { danhSach: danhSachNguonThu, record: recNguonThu, setRecord: setNguonThu } = useModel('nguonthu');
-	const { danhSach: danhSachKhoanThu, record: recordKhoanThu, setRecord: setKhoanThu } = useModel('khoanthu');
-	const { danhSach: danhSachMucThu, record: recordMucThu, setRecord: setMucThu } = useModel('mucthu');
+	const { danhSach: danhSachNguonThu, record: recNguonThu, setRecord: setNguonThu } = useModel('thu.nguonthu');
+	const { danhSach: danhSachKhoanThu, record: recordKhoanThu, setRecord: setKhoanThu } = useModel('thu.khoanthu');
+	const { danhSach: danhSachMucThu, record: recordMucThu, setRecord: setMucThu } = useModel('thu.mucthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [form] = Form.useForm<ChiTietThu.IThongTinSanPham>();
 

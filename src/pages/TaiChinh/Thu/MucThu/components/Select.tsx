@@ -17,7 +17,7 @@ const SelectMucThu = (props: {
 	selectMa?: boolean;
 }) => {
 	const { value, onChange, hasCreate, multiple, disabled, condition, filters, selectMa } = props;
-	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('mucthu');
+	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('thu.mucthu');
 
 	useEffect(() => {
 		if (!visibleForm)

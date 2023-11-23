@@ -1,7 +1,7 @@
 import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
-import { Button, Divider, Popconfirm, Switch, Tooltip } from 'antd';
+import { Button, Popconfirm, Switch, Tooltip } from 'antd';
 import { useModel } from 'umi';
 import Form from './components/Form';
 
@@ -13,11 +13,10 @@ const TaiChinhNguonChi = () => {
 		getModel,
 		page,
 		limit,
-		condition,
 		deleteModel,
 		kichHoatNguonChiModel,
 		tatKichHoatNguonChiModel,
-	} = useModel('nguonchi');
+	} = useModel('chi.nguonchi');
 
 	const handleKichHoat = (record: NguonChi.Record) => {
 		kichHoatNguonChiModel(record?._id, getModel);
@@ -103,7 +102,7 @@ const TaiChinhNguonChi = () => {
 		<TableBase
 			columns={columns}
 			dependencies={[page, limit]}
-			modelName='nguonchi'
+			modelName='chi.nguonchi'
 			title='Nguồn chi'
 			Form={formTable}
 			widthDrawer={600}

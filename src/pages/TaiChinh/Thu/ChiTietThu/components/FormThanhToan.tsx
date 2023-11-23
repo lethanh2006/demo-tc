@@ -22,7 +22,7 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 	//   loading,
 	//   setVisibleFormThanhToan,
 	// } = useModel('thanhtoan');
-	const { record, putThanhToanThuModel, getByIdModel, loading, setVisibleFormThanhToan } = useModel('chitietthu');
+	const { record, putThanhToanThuModel, getByIdModel, loading, setVisibleFormThanhToan } = useModel('thu.chitietthu');
 	const invoice = { ...record };
 	const [form] = Form.useForm();
 	const [chiTietGiaoDich, setChiTietGiaoDich] = useState<{ priceId: string; amountPaid: number }[]>([]);
@@ -43,7 +43,7 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 	}, [invoice?._id]);
 
 	const tongTienThanhToan = useMemo(() => {
-    console.log('chiTietGiaoDich',chiTietGiaoDich)
+		console.log('chiTietGiaoDich', chiTietGiaoDich);
 		let result = 0;
 		chiTietGiaoDich?.map((item) => {
 			result += item?.amountPaid ?? 0;
@@ -287,8 +287,8 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 		},
 	];
 	const setFieldData = (data: any) => {
-    let obj = [...data];
-    let obj2 = {};
+		let obj = [...data];
+		let obj2 = {};
 		obj?.forEach((value) => {
 			obj2[value?.priceId] = value?.amountPaid;
 		});
@@ -423,13 +423,13 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 			</Form>
 			<Form
 				onFinish={(val) => {
-          console.log('tongTienThanhToan',tongTienThanhToan)
+					console.log('tongTienThanhToan', tongTienThanhToan);
 					const payload = {
 						amountPaid: tongTienThanhToan,
 						transactionDate: moment(val?.transactionDate)?.toISOString(),
 						// hinhThucThanhToan: val?.hinhThucThanhToan,
 						maChiTietThu: record?.identityCode,
-            updateNganHang:val?.updateNganHang,
+						updateNganHang: val?.updateNganHang,
 						chiTietGiaoDich,
 					};
 					//Kiểm tra xem số tiền nộp đầu vào khớp với số tiền nộp thanh toán hay chưa
@@ -466,14 +466,24 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 						return;
 					setChiTietGiaoDich(
 						allFields
-							?.filter((item) => item?.name?.[0] !== 'transactionDate' && item?.name?.[0] !== 'hinhThucThanhToan' && item?.name?.[0] !== 'updateNganHang')
+							?.filter(
+								(item) =>
+									item?.name?.[0] !== 'transactionDate' &&
+									item?.name?.[0] !== 'hinhThucThanhToan' &&
+									item?.name?.[0] !== 'updateNganHang',
+							)
 							.map((item) => ({
 								priceId: item.name[0],
 								amountPaid: item?.value ?? 0,
 							})),
 					);
 					const arr = allFields
-						?.filter((item) => item?.name?.[0] !== 'transactionDate' && item?.name?.[0] !== 'hinhThucThanhToan'&& item?.name?.[0] !== 'updateNganHang')
+						?.filter(
+							(item) =>
+								item?.name?.[0] !== 'transactionDate' &&
+								item?.name?.[0] !== 'hinhThucThanhToan' &&
+								item?.name?.[0] !== 'updateNganHang',
+						)
 						.map((item) => ({
 							priceId: item.name[0],
 							amountPaid: item?.value ?? 0,
@@ -511,16 +521,16 @@ const FormThanhToan = (props: { mode: 'pay' | 'edit' | 'refund' }) => {
 										<b>Tổng</b>
 									</Table.Summary.Cell>
 									<Table.Summary.Cell align={'center'} index={1}>
-										<b> {currencyFormat(totalAmontDue??0)} VND</b>
+										<b> {currencyFormat(totalAmontDue ?? 0)} VND</b>
 									</Table.Summary.Cell>
 									<Table.Summary.Cell align={'center'} index={2}>
-										<b>{currencyFormat(totalAmountPaid??0)} VND</b>
+										<b>{currencyFormat(totalAmountPaid ?? 0)} VND</b>
 									</Table.Summary.Cell>
 									<Table.Summary.Cell align={'center'} index={3}>
-										<b>{currencyFormat(totalAmountPaided??0)} VND</b>
+										<b>{currencyFormat(totalAmountPaided ?? 0)} VND</b>
 									</Table.Summary.Cell>
 									<Table.Summary.Cell align={'center'} index={4}>
-										<b> {currencyFormat(totalPhaiNop??0)} VND</b>
+										<b> {currencyFormat(totalPhaiNop ?? 0)} VND</b>
 									</Table.Summary.Cell>
 								</Table.Summary.Row>
 							</>

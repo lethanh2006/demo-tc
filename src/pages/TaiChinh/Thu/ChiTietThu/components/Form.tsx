@@ -9,7 +9,7 @@ import { resetFieldsForm } from '@/utils/utils';
 const FormChiTietThu = (props: any) => {
 	const [form] = Form.useForm();
 	const { postModel, putModel, getModel, record, edit, setVisibleForm, formSubmiting, visibleForm } =
-		useModel('chitietthu');
+		useModel('thu.chitietthu');
 	const title: string = props.title;
 
 	useEffect(() => {

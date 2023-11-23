@@ -12,7 +12,7 @@ import MyDatePicker from '@/components/MyDatePicker';
 
 const ThongTinThanhToan = (props: { setVisible: any }) => {
 	const { setVisible } = props;
-	const { record, putChiTietChiModel, getByIdModel, getModel } = useModel('chitietchi');
+	const { record, putChiTietChiModel, getByIdModel, getModel } = useModel('chi.chitietchi');
 	const [activeTab, setActiveTab] = useState('1');
 	const [form] = Form.useForm<ChiTietThu.IThongTinGiaoDich>();
 
@@ -110,7 +110,7 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
 			{activeTab === '1' ? (
 				<TableDanhSachKhoanChi value={record?.danhSachSanPham ?? []} />
 			) : (
-				<TableDanhSachGiaoDich  value={record?.danhSachGiaoDich ?? []} onChange={onFinish} />
+				<TableDanhSachGiaoDich value={record?.danhSachGiaoDich ?? []} onChange={onFinish} />
 			)}
 
 			<div style={{ display: 'flex', justifyContent: 'center', marginTop: 18 }}>

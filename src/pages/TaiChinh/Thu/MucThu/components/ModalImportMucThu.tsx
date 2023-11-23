@@ -10,7 +10,7 @@ import UploadFile from '@/components/Upload/UploadFile';
 
 const ModalImportMucThu = (props: { visible: boolean; setVisible: any }) => {
 	const { visible, setVisible } = props;
-	const { importMucThuModel, getModel, formSubmiting, dataImport } = useModel('mucthu');
+	const { importMucThuModel, getModel, formSubmiting, dataImport } = useModel('thu.mucthu');
 	const [form] = Form.useForm();
 	const [visibleResult, setVisibleResult] = useState(false);
 	const [tabActive, setTabActive] = useState('1');

@@ -14,7 +14,7 @@ import Form from './components/Form';
 import ModalImportKhoanThu from './components/ModalImportKhoanThu';
 
 const KhoanThuPage = () => {
-	const { setRecord, getModel, record, page, limit, deleteModel, handleEdit } = useModel('khoanthu');
+	const { setRecord, getModel, record, page, limit, deleteModel, handleEdit } = useModel('thu.khoanthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visibleImport, setVisibleImport] = useState(false);
 
@@ -103,7 +103,7 @@ const KhoanThuPage = () => {
 			<TableBase
 				columns={columns}
 				dependencies={[page, limit]}
-				modelName='khoanthu'
+				modelName='thu.khoanthu'
 				title='Loại khoản thu'
 				Form={Form}
 				widthDrawer={800}

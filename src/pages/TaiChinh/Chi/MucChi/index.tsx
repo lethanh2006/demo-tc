@@ -20,8 +20,8 @@ const MucChiPage = (props: { khoanChi?: string }) => {
 		deleteModel,
 		kichHoatMucChiModel,
 		tatKichHoatMucChiModel,
-	} = useModel('mucchi');
-	const { record: recordKhoanChi } = useModel('khoanchi');
+	} = useModel('chi.mucchi');
+	const { record: recordKhoanChi } = useModel('chi.khoanchi');
 	const { khoanChi } = props;
 
 	const getData = () => getModel({ khoanChi });
@@ -109,7 +109,7 @@ const MucChiPage = (props: { khoanChi?: string }) => {
 							title='Bạn có chắc chắn muốn xóa mức chi này?'
 							placement='topLeft'
 						>
-							<Button icon={<DeleteOutlined />} danger type='link' disabled={record?.kichHoat}/>
+							<Button icon={<DeleteOutlined />} danger type='link' disabled={record?.kichHoat} />
 						</Popconfirm>
 					</Tooltip>
 				</>
@@ -122,7 +122,7 @@ const MucChiPage = (props: { khoanChi?: string }) => {
 			columns={columns}
 			getData={getData}
 			dependencies={[page, limit, condition, khoanChi]}
-			modelName='mucchi'
+			modelName='chi.mucchi'
 			title={`Mức chi ${khoanChi && recordKhoanChi ? 'cho khoản chi ' + recordKhoanChi.ten : ''}`}
 			Form={FormItem}
 			widthDrawer={800}

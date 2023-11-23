@@ -14,7 +14,8 @@ const SelectNguonThu = (props: {
 	selectMa?: boolean;
 }) => {
 	const { value, onChange, hasCreate, multiple, style, allowClear, selectMa } = props;
-	const { danhSach, setVisibleForm, visibleForm, setEdit, setRecord, getNguonThuKichHoatModel } = useModel('nguonthu');
+	const { danhSach, setVisibleForm, visibleForm, setEdit, setRecord, getNguonThuKichHoatModel } =
+		useModel('thu.nguonthu');
 
 	useEffect(() => {
 		if (!visibleForm) getNguonThuKichHoatModel();

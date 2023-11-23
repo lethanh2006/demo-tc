@@ -15,7 +15,7 @@ import TableDanhSachKhoanThu from './TableDanhSachKhoanThu';
 const ThongTinThanhToan = (props: { setVisible: any }) => {
 	const { setVisible } = props;
 	const { record, putThanhToanThuModel, getByIdModel, getModel, visibleFormThanhToan, setVisibleFormThanhToan } =
-		useModel('chitietthu');
+		useModel('thu.chitietthu');
 	const [activeTab, setActiveTab] = useState('1');
 	const [form] = Form.useForm();
 	const handleCancelFormThanhToan = useCallback(() => {

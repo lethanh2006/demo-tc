@@ -18,7 +18,7 @@ import ModalThongKeDotThu from './components/ModalThongKeDotThu';
 
 const TaiChinhDotThu = () => {
 	const { setRecord, getModel, page, limit, deleteModel, kichHoatDotThuModel, tatKichHoatDotThuModel, handleEdit } =
-		useModel('dotthu');
+		useModel('thu.dotthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
 	const handleKichHoat = (record: DotThu.Record) => kichHoatDotThuModel(record?._id, getModel);
@@ -154,7 +154,7 @@ const TaiChinhDotThu = () => {
 			<TableBase
 				columns={columns}
 				dependencies={[page, limit]}
-				modelName='dotthu'
+				modelName='thu.dotthu'
 				title='Đợt thu'
 				Form={Form}
 				widthDrawer={600}

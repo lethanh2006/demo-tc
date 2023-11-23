@@ -7,7 +7,7 @@ import Form from './components/Form';
 
 const TaiChinhNguonThu = () => {
 	const { getModel, page, limit, handleEdit, deleteModel, kichHoatNguonThuModel, tatKichHoatNguonThuModel } =
-		useModel('nguonthu');
+		useModel('thu.nguonthu');
 
 	const handleKichHoat = (record: NguonThu.Record) => {
 		kichHoatNguonThuModel(record?._id, getModel);
@@ -75,7 +75,7 @@ const TaiChinhNguonThu = () => {
 	];
 
 	return (
-		<TableBase columns={columns} dependencies={[page, limit]} modelName='nguonthu' title='Nguồn thu' Form={Form} />
+		<TableBase columns={columns} dependencies={[page, limit]} modelName='thu.nguonthu' title='Nguồn thu' Form={Form} />
 	);
 };
 
