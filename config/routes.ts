@@ -67,7 +67,7 @@
 				name: 'ChiTietThu',
 				path: './chi-tiet-thu',
 				// access: 'admin',
-				component: './TaiChinh/Thu/ChiTietThu',
+				component: './TaiChinh/Thu/HoaDon',
 			},
 			{
 				name: 'LichSuThanhToan',

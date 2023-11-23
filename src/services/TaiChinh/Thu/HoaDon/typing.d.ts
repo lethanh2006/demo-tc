@@ -7,7 +7,7 @@ declare module HoaDon {
 	export interface IRecord extends IKhacHang {
 		_id: string;
 		identityCode: string;
-		ma: string;
+		ma?: string;
 
 		callBackUrl?: string;
 		status: EMaTrangThaiThanhToan;
@@ -38,6 +38,7 @@ declare module HoaDon {
 		_id: string;
 		billIdentityCode: string;
 		bill?: IRecord;
+		maNguonThu: string;
 		nguonThu?: NguonThu.Record;
 
 		// Khoản thu
@@ -46,9 +47,11 @@ declare module HoaDon {
 		productCode: string;
 		product?: KhoanThu.Record;
 
+		// Mức thu
 		layTuMucThu: boolean;
 		priceId: string;
 		price?: MucThu.Record;
+
 		unitAmount: number;
 		unitLabel: string;
 		quantity: number;
