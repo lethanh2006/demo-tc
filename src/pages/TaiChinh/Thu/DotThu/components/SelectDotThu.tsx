@@ -2,17 +2,17 @@ import { PlusOutlined } from '@ant-design/icons';
 import { Button, Modal, Select } from 'antd';
 import React, { useEffect } from 'react';
 import { useModel } from 'umi';
-import FormDotThu from "./Form";
+import FormDotThu from './Form';
 
 const SelectDotThu = (props: {
 	value?: string;
 	onChange?: any;
 	hasCreate?: boolean;
-  allowClear?: boolean;
+	allowClear?: boolean;
 	multiple?: boolean;
 	style?: React.CSSProperties;
 }) => {
-	const { value, onChange, hasCreate, multiple ,style,allowClear} = props;
+	const { value, onChange, hasCreate, multiple, style, allowClear } = props;
 	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('dotthu');
 
 	useEffect(() => {
@@ -24,20 +24,21 @@ const SelectDotThu = (props: {
 		setEdit(false);
 		setVisibleForm(true);
 	};
+
 	return (
 		<div style={{ display: 'flex', gap: 8 }}>
 			<div className={hasCreate !== false ? 'width-select-custom' : 'fullWidth'}>
 				<Select
 					mode={multiple ? 'multiple' : undefined}
 					value={value}
-          allowClear={allowClear}
+					allowClear={allowClear}
 					onChange={onChange}
 					options={danhSach.map((item) => ({
 						key: item._id,
 						value: item._id,
 						label: `${item.tenDot}`,
 					}))}
-          style={style}
+					style={style}
 					showSearch
 					optionFilterProp='label'
 					placeholder='Chọn đợt thu'

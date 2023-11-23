@@ -1,75 +1,78 @@
+import { EOperatorType } from '@/components/Table/constant';
+import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { PlusOutlined } from '@ant-design/icons';
 import { Button, Modal, Select } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormNguonChi from './Form';
-import { EOperatorType } from '@/components/Table/constant';
 
 const SelectMucThu = (props: {
-  value?: string;
-  onChange?: any;
-  hasCreate?: boolean;
-  multiple?: boolean;
-  disabled?: boolean;
-  condition?: { productId?: string };
-  filters?: { products?: string[] };
+	value?: string;
+	onChange?: any;
+	hasCreate?: boolean;
+	multiple?: boolean;
+	disabled?: boolean;
+	condition?: Partial<MucThu.Record>;
+	filters?: { khoanThus?: string[] };
+	selectMa?: boolean;
 }) => {
-  const { value, onChange, hasCreate, multiple, disabled, condition, filters } = props;
-  const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } =
-    useModel('mucthu');
+	const { value, onChange, hasCreate, multiple, disabled, condition, filters, selectMa } = props;
+	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('mucthu');
 
-  useEffect(() => {
-    if (!visibleForm)
-      getAllModel(false, undefined, condition, [
-        {
-          active: true,
-          field: 'product',
-          values: filters?.products ?? [],
-          operator: EOperatorType.INCLUDE,
-        },
-      ]);
-  }, [visibleForm, JSON.stringify(condition), JSON.stringify(filters)]);
+	useEffect(() => {
+		if (!visibleForm)
+			getAllModel(
+				false,
+				undefined,
+				{ ...condition, active: true },
+				filters
+					? [
+							{
+								active: true,
+								field: 'maKhoanThu',
+								values: filters?.khoanThus ?? [],
+								operator: EOperatorType.INCLUDE,
+							},
+					  ]
+					: undefined,
+			);
+	}, [visibleForm, JSON.stringify(condition), JSON.stringify(filters)]);
 
-  const onAddNew = () => {
-    setRecord(undefined);
-    setEdit(false);
-    setVisibleForm(true);
-  };
+	const onAddNew = () => {
+		setRecord(undefined);
+		setEdit(false);
+		setVisibleForm(true);
+	};
 
-  return (
-    <div style={{ display: 'flex', gap: 8 }}>
-      <div className={hasCreate !== false ? 'width-select-custom' : 'fullWidth'}>
-        <Select
-          mode={multiple ? 'multiple' : undefined}
-          value={value}
-          disabled={disabled}
-          onChange={onChange}
-          options={danhSach.map((item) => ({
-            key: item._id,
-            value: item._id,
-            label: `${item.name} - ${item.ma ?? ''}`,
-          }))}
-          showSearch
-          optionFilterProp="label"
-          placeholder="Chọn mức thu"
-        />
-      </div>
+	return (
+		<div style={{ display: 'flex', gap: 8 }}>
+			<div className={hasCreate !== false ? 'width-select-custom' : 'fullWidth'}>
+				<Select
+					mode={multiple ? 'multiple' : undefined}
+					value={value}
+					disabled={disabled}
+					onChange={onChange}
+					options={danhSach.map((item) => ({
+						key: item._id,
+						value: selectMa ? item.ma : item._id,
+						label: `${item.name} - ${item.ma ?? ''}`,
+					}))}
+					showSearch
+					optionFilterProp='label'
+					placeholder='Chọn mức thu'
+				/>
+			</div>
 
-      {hasCreate !== false ? (
-        <>
-          <Button icon={<PlusOutlined />} onClick={onAddNew} />
-          <Modal
-            visible={visibleForm}
-            bodyStyle={{ padding: 0 }}
-            footer={null}
-            onCancel={() => setVisibleForm(false)}
-          >
-            <FormNguonChi title="mức thu" />
-          </Modal>
-        </>
-      ) : null}
-    </div>
-  );
+			{hasCreate !== false ? (
+				<>
+					<Button icon={<PlusOutlined />} onClick={onAddNew} />
+					<Modal visible={visibleForm} bodyStyle={{ padding: 0 }} footer={null} onCancel={() => setVisibleForm(false)}>
+						<FormNguonChi title='mức thu' />
+					</Modal>
+				</>
+			) : null}
+		</div>
+	);
 };
 
 export default SelectMucThu;

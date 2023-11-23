@@ -21,19 +21,9 @@ const FormDotThu = (props: any) => {
 	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm } = useModel('dotthu');
 	const [visibleResult, setVisibleResult] = useState(false);
 	const [dataImport, setDataImport] = useState<ChiTietThu.IDataImport>();
-	const [nguonThus, setNguonThus] = useState<string[]>();
-	const [products, setProducts] = useState<string[]>();
 	const title: string = props.title;
-
-	const onChangeNguonThu = (nguonThu: string[]) => {
-		setNguonThus(nguonThu);
-		form.setFieldsValue({ danhSachKhoanThu: [], danhSachMucThu: [] });
-	};
-
-	const onChangeKhoanThu = (khoanThu: string[]) => {
-		setProducts(khoanThu);
-		form.setFieldsValue({ danhSachMucThu: [] });
-	};
+	const danhSachMaNguonThu = Form.useWatch('danhSachMaNguonThu', form);
+	const danhSachMaKhoanThu = Form.useWatch('danhSachMaKhoanThu', form);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -44,15 +34,10 @@ const FormDotThu = (props: any) => {
 					record?.thoiGianBatDau && record?.thoiGianKetThuc
 						? [moment(record?.thoiGianBatDau), moment(record?.thoiGianKetThuc)]
 						: [],
-				danhSachNguonThu: record?.danhSachNguonThu?.map((item) => item._id) ?? [],
-				danhSachKhoanThu: record?.danhSachKhoanThu?.map((item) => item._id) ?? [],
-				danhSachMucThu: record?.danhSachMucThu?.map((item) => item._id) ?? [],
+				danhSachMaNguonThu: record?.danhSachNguonThu?.map((item) => item.ma) ?? [],
+				danhSachMaKhoanThu: record?.danhSachKhoanThu?.map((item) => item.ma) ?? [],
+				danhSachMaMucThu: record?.danhSachMucThu?.map((item) => item.ma) ?? [],
 			});
-
-		if (record?.danhSachNguonThu)
-			// onChangeNguonThu(record.danhSachNguonThu.map((item: any) => item._id));
-			setNguonThus(record.danhSachNguonThu.map((item) => item._id));
-		if (record?.danhSachKhoanThu) setProducts(record.danhSachKhoanThu.map((item) => item._id));
 	}, [record?._id, visibleForm]);
 
 	const onFinish = async (values: DotThu.Record & { thoiGian: string[]; urlFile: any }) => {
@@ -102,33 +87,40 @@ const FormDotThu = (props: any) => {
 							<MyDateRangePicker />
 						</Form.Item>
 					</Col>
-					{/* <Col span={24}>
-            <Form.Item name="dotThu" label="Thời gian" >
-            <Select
-            </Form.Item>
-          </Col> */}
 
 					<Col span={24}>
-						<Form.Item name={'danhSachNguonThu'} label='Nguồn thu'>
-							<SelectNguonThu multiple onChange={onChangeNguonThu} />
+						<Form.Item name='danhSachMaNguonThu' label='Nguồn thu'>
+							<SelectNguonThu
+								multiple
+								selectMa
+								onChange={() => {
+									form.setFieldsValue({ danhSachMaKhoanThu: [], danhSachMaMucThu: [] });
+								}}
+							/>
 						</Form.Item>
 					</Col>
 
 					<Col span={24}>
-						<Form.Item name={'danhSachKhoanThu'} label='Khoản thu'>
-							<SelectKhoanThu multiple onChange={onChangeKhoanThu} filters={{ nguonThus }} />
+						<Form.Item name='danhSachMaKhoanThu' label='Khoản thu'>
+							<SelectKhoanThu
+								multiple
+								selectMa
+								onChange={() => {
+									form.setFieldsValue({ danhSachMaMucThu: [] });
+								}}
+								filters={{ nguonThus: danhSachMaNguonThu }}
+							/>
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item name={'danhSachMucThu'} label='Mức thu'>
-							<SelectMucThu multiple filters={{ products }} />
+						<Form.Item name='danhSachMaMucThu' label='Mức thu'>
+							<SelectMucThu multiple selectMa filters={{ khoanThus: danhSachMaKhoanThu }} />
 						</Form.Item>
 					</Col>
 
 					{!edit ? (
 						<Col span={24}>
 							<Form.Item
-								extra={<div>Dung lượng file không quá 8Mb.</div>}
 								name='urlFile'
 								label={
 									<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>

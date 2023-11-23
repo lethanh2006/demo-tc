@@ -21,7 +21,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 	const [tabActive, setTabActive] = useState('1');
 
 	useEffect(() => {
-		if (recordDotThu?._id) {
+		if (visible && recordDotThu?._id) {
 			const param: ThongKeTaiChinh.TFilterBaoCao = {
 				dot: recordDotThu._id,
 				kieuHienThi: EKieuHienThi.NAM,
@@ -31,7 +31,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 			});
 			setFilterParams(param);
 		}
-	}, [recordDotThu?._id]);
+	}, [recordDotThu?._id, visible]);
 
 	return (
 		<Modal
