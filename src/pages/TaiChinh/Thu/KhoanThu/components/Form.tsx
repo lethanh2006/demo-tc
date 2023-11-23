@@ -106,7 +106,6 @@ const FormKhoanThu = (props: any) => {
 					<Col xs={12}>
 						<Form.Item name='loaiTinhThue' label='Loại dịch vụ'>
 							<Select
-								allowClear
 								placeholder='Loại dịch vụ'
 								options={Object.values(EMaLoaiTinhThueKhoanThu).map((value) => ({
 									key: value,

@@ -16,6 +16,7 @@ import _ from 'lodash';
 import React, { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 
 const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: any }) => {
 	const [form] = Form.useForm();
@@ -80,6 +81,8 @@ const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: a
 					<SelectLopHanhChinhDebounce />
 				) : maDoiTuongApDung === EMaDoiTuongApDung.LOP_TIN_CHI ? (
 					<SelectLopHocPhanDebounce />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.KHOA ? (
+					<SelectDonVi />
 				) : (
 					maDoiTuongApDung
 				)}

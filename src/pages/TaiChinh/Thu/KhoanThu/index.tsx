@@ -47,6 +47,13 @@ const KhoanThuPage = () => {
 			filterCustomSelect: <SelectNguonThu hasCreate={false} multiple selectMa />,
 		},
 		{
+			title: 'Định kỳ',
+			dataIndex: 'dinhKy',
+			width: 120,
+			filterType: 'select',
+			filterData: Object.values(EDinhKy),
+		},
+		{
 			title: 'Loại dịch vụ',
 			dataIndex: 'loaiTinhThue',
 			width: 120,
@@ -60,13 +67,6 @@ const KhoanThuPage = () => {
 			width: 120,
 			filterType: 'select',
 			filterData: Object.values(ELoaiXuatHoaDon),
-		},
-		{
-			title: 'Định kỳ',
-			dataIndex: 'dinhKy',
-			width: 120,
-			filterType: 'select',
-			filterData: Object.values(EDinhKy),
 		},
 		{
 			title: 'Thao tác',

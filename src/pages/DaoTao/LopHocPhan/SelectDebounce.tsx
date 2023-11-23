@@ -58,7 +58,7 @@ const SelectLopHocPhanDebounce = (props: {
 				}))}
 				showSearch
 				optionFilterProp='label'
-				placeholder='Chọn lớp học phần'
+				placeholder='Chọn lớp học phần (tìm theo tên lớp)'
 			/>
 		</div>
 	);
