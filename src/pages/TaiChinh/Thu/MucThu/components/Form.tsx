@@ -5,7 +5,9 @@ import SelectLopHanhChinhDebounce from '@/pages/DaoTao/LopHanhChinh/SelectDeboun
 import SelectLopHocPhanDebounce from '@/pages/DaoTao/LopHocPhan/SelectDebounce';
 import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
 import SelectNganhCoSo from '@/pages/DaoTao/Nganh/Select';
+import SelectSinhVienDebounce from '@/pages/DaoTao/SinhVien/Select';
 import SelectTrinhDo from '@/pages/DaoTao/TrinhDo/Select';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { ECurrency, EDinhKy, EDoiTuongApDung, EMaDinhKy, EMaDoiTuongApDung } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
@@ -16,7 +18,6 @@ import _ from 'lodash';
 import React, { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
-import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 
 const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: any }) => {
 	const [form] = Form.useForm();
@@ -84,7 +85,7 @@ const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: a
 				) : maDoiTuongApDung === EMaDoiTuongApDung.KHOA ? (
 					<SelectDonVi />
 				) : (
-					maDoiTuongApDung
+					<SelectSinhVienDebounce />
 				)}
 			</Form.Item>
 		</Col>

@@ -25,7 +25,7 @@ export enum EMaDoiTuongApDung {
 	HOC_KY = 'hocKy',
 	LOP_HANH_CHINH = 'lopHanhChinh',
 	LOP_TIN_CHI = 'lopTinChi',
-	// NGUOI_DUNG_CU_THE = 'nguoiDungCuThe',
+	NGUOI_DUNG_CU_THE = 'nguoiDungCuThe',
 }
 
 export const EDoiTuongApDung: Record<EMaDoiTuongApDung, string> = {
@@ -39,7 +39,7 @@ export const EDoiTuongApDung: Record<EMaDoiTuongApDung, string> = {
 	[EMaDoiTuongApDung.HOC_KY]: 'Học kỳ',
 	[EMaDoiTuongApDung.LOP_HANH_CHINH]: 'Lớp hành chính',
 	[EMaDoiTuongApDung.LOP_TIN_CHI]: 'Lớp học phần',
-	// [EMaDoiTuongApDung.NGUOI_DUNG_CU_THE]: 'Người dùng cụ thể',
+	[EMaDoiTuongApDung.NGUOI_DUNG_CU_THE]: 'Người dùng cụ thể',
 };
 
 export enum EMaDoiTuongApDungCanBo {

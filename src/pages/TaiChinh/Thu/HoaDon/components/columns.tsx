@@ -8,20 +8,20 @@ import { Tag } from 'antd';
 const columns: IColumn<HoaDon.IRecord>[] = [
 	{
 		title: 'Mã TT',
-		dataIndex: 'ma',
+		dataIndex: 'identityCode',
 		align: 'center',
 		filterType: 'string',
-		width: 100,
+		width: 120,
 	},
 	{
-		title: 'Họ và tên',
+		title: 'Họ tên',
 		width: 180,
 		dataIndex: 'userFullname',
 		filterType: 'string',
 	},
 	{
-		title: 'CCCD',
-		width: 150,
+		title: 'Mã sinh viên',
+		width: 120,
 		dataIndex: 'userCode',
 		filterType: 'string',
 	},
@@ -42,9 +42,9 @@ const columns: IColumn<HoaDon.IRecord>[] = [
 		),
 	},
 	{
-		title: 'Địa chỉ',
-		width: 180,
-		dataIndex: 'userAddress',
+		title: 'Email',
+		width: 150,
+		dataIndex: 'userEmail',
 		filterType: 'string',
 	},
 	{
@@ -63,7 +63,7 @@ const columns: IColumn<HoaDon.IRecord>[] = [
 		filterType: 'number',
 		sortable: true,
 		width: 150,
-		render: (val) => `${inputFormat(val ?? 0)} VNĐ`,
+		// render: (val) => `${inputFormat(val ?? 0)} VNĐ`,
 	},
 	{
 		title: 'Số tiền đã thu',
@@ -71,7 +71,7 @@ const columns: IColumn<HoaDon.IRecord>[] = [
 		filterType: 'number',
 		sortable: true,
 		width: 150,
-		render: (val) => `${inputFormat(val ?? 0)} VNĐ`,
+		// render: (val) => `${inputFormat(val ?? 0)} VNĐ`,
 	},
 ];
 
