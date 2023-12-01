@@ -12,8 +12,8 @@ const ThongKeThuTheoHinhThucThanhToan = (props: { dotThu?: string }) => {
 	return (
 		<DonutChart
 			showTotal
-			xAxis={dataThongKeTheoHinhThucThanhToan.map((item) => MapKeyLoaiThanhToan[item.hinhThucThanhToan])}
-			yAxis={[dataThongKeTheoHinhThucThanhToan.map((item) => item?.total)]}
+			xAxis={dataThongKeTheoHinhThucThanhToan.map((item) => MapKeyLoaiThanhToan[item.paymentType])}
+			yAxis={[dataThongKeTheoHinhThucThanhToan.map((item) => item?.count)]}
 			yLabel={['Số tiền']}
 			height={300}
 		/>

@@ -12,10 +12,9 @@ import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { ECurrency, EDinhKy, EDoiTuongApDung, EMaDinhKy, EMaDoiTuongApDung } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
-import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button, Card, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import _ from 'lodash';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
 
@@ -26,7 +25,7 @@ const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: a
 		useModel('thu.mucthu');
 	const { danhSach: danhSachKhoanThu, record: recordKhoanThu, setRecord: setRecordKhoanThu } = useModel('thu.khoanthu');
 	const [donViTienTe, setDonViTienTe] = useState<ECurrency>(ECurrency.VND);
-	const unitAmount = Form.useWatch('unitAmount', form);
+	// const unitAmount = Form.useWatch('unitAmount', form);
 
 	const getData = () => getModel({ maKhoanThu: khoanThuCoDinh });
 
@@ -40,7 +39,7 @@ const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: a
 		const payload = {
 			...values,
 			maKhoanThu: khoanThuCoDinh ?? values.maKhoanThu,
-			kichHoat: true,
+			active: true,
 			currency: donViTienTe,
 		};
 
@@ -190,7 +189,7 @@ const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: a
 					</Row>
 				) : null}
 
-				<Row gutter={[8, 0]}>
+				{/* <Row gutter={[8, 0]}>
 					<Col span={24}>
 						<div className='fw500'>Danh sách mức thu khác</div>
 					</Col>
@@ -227,7 +226,7 @@ const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: a
 							</>
 						)}
 					</Form.List>
-				</Row>
+				</Row> */}
 
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary' disabled={record?.active}>

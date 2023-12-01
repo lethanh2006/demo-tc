@@ -1,7 +1,5 @@
 import type { EMaTrangThaiThanhToan } from '../../constant';
 import type { DotThu } from '../DotThu/typings';
-import type { KhoanThu } from '../KhoanThu/typings';
-import type { MucThu } from '../MucThu/typings';
 
 declare module HoaDon {
 	export interface IRecord extends IKhacHang {
@@ -37,21 +35,15 @@ declare module HoaDon {
 	export interface IBillItem {
 		_id: string;
 		billIdentityCode: string;
-		bill?: IRecord;
 		maNguonThu: string;
-		nguonThu?: NguonThu.Record;
 
-		// Khoản thu
-		productId: string;
-		productName: string;
-		productCode: string;
-		product?: KhoanThu.Record;
+		//Khoản thu
+		maKhoanThu: string;
+		tenKhoanThu: string;
+		idKhoanThu: string;
 
-		// Mức thu
-		layTuMucThu: boolean;
-		priceId: string;
-		price?: MucThu.Record;
-
+		//Mức thu
+		maMucThu: string;
 		unitAmount: number;
 		unitLabel: string;
 		quantity: number;

@@ -1,4 +1,3 @@
-import ExpandText from '@/components/ExpandText';
 import { type IColumn } from '@/components/Table/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
@@ -33,13 +32,7 @@ const columns: IColumn<HoaDon.IRecord>[] = [
 	{
 		title: 'Khoản thu',
 		width: 300,
-		render: (val, rec) => (
-			<ExpandText>
-				{rec?.billItems?.map((item) => (
-					<div key={item.productName}>- {item.price?.name ?? item.productName}</div>
-				))}
-			</ExpandText>
-		),
+		render: (val, rec) => rec?.billItems?.map((item) => <div key={item._id}>- {item?.tenKhoanThu}</div>),
 	},
 	{
 		title: 'Email',
@@ -59,19 +52,23 @@ const columns: IColumn<HoaDon.IRecord>[] = [
 	},
 	{
 		title: 'Số tiền phải thu',
-		// dataIndex: 'amountDue',
-		filterType: 'number',
-		sortable: true,
 		width: 150,
-		// render: (val) => `${inputFormat(val ?? 0)} VNĐ`,
+		render: (val, rec) => {
+			const totalAmountDue = rec?.billItems
+				?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
+				?.reduce((acc, item) => acc + (item.amountDue || 0), 0);
+			return `${inputFormat(totalAmountDue ?? 0)} VNĐ`;
+		},
 	},
 	{
 		title: 'Số tiền đã thu',
-		// dataIndex: 'amountPaid',
-		filterType: 'number',
-		sortable: true,
 		width: 150,
-		// render: (val) => `${inputFormat(val ?? 0)} VNĐ`,
+		render: (val, rec) => {
+			const totalAmountDue = rec?.billItems
+				?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
+				?.reduce((acc, item) => acc + (item.amountPaid || 0), 0);
+			return `${inputFormat(totalAmountDue ?? 0)} VNĐ`;
+		},
 	},
 ];
 

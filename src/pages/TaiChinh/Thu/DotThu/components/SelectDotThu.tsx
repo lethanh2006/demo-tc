@@ -11,8 +11,9 @@ const SelectDotThu = (props: {
 	allowClear?: boolean;
 	multiple?: boolean;
 	style?: React.CSSProperties;
+	disabled?: boolean;
 }) => {
-	const { value, onChange, hasCreate, multiple, style, allowClear } = props;
+	const { value, onChange, hasCreate, multiple, style, allowClear, disabled } = props;
 	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('thu.dotthu');
 
 	useEffect(() => {
@@ -29,6 +30,7 @@ const SelectDotThu = (props: {
 		<div style={{ display: 'flex', gap: 8 }}>
 			<div className={hasCreate !== false ? 'width-select-custom' : 'fullWidth'}>
 				<Select
+					disabled={disabled}
 					mode={multiple ? 'multiple' : undefined}
 					value={value}
 					allowClear={allowClear}
@@ -47,7 +49,7 @@ const SelectDotThu = (props: {
 
 			{hasCreate !== false ? (
 				<>
-					<Button icon={<PlusOutlined />} onClick={onAddNew} />
+					<Button disabled={disabled} icon={<PlusOutlined />} onClick={onAddNew} />
 					<Modal visible={visibleForm} bodyStyle={{ padding: 0 }} footer={null} onCancel={() => setVisibleForm(false)}>
 						<FormDotThu />
 					</Modal>
