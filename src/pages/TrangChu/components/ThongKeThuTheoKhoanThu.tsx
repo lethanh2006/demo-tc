@@ -28,12 +28,6 @@ const ThongKeThuTheoKhoanThu = (props: { dotThu?: string }) => {
 									strokeHeight: 5,
 									strokeColor: '#0ed10a',
 								},
-								{
-									name: 'Còn lại',
-									value: item.totalAmountRemaining,
-									strokeHeight: 5,
-									strokeColor: '#775DD0',
-								},
 							],
 						})),
 				},

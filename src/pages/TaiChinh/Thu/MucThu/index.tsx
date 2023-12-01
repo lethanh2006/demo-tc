@@ -1,15 +1,17 @@
 import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
+import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
 import { getTemplateImportMucThu } from '@/services/TaiChinh/Thu/MucThu/mucthu';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { inputFormat } from '@/utils/utils';
-import { CopyOutlined, DeleteOutlined, EditOutlined, ImportOutlined } from '@ant-design/icons';
+import { CopyOutlined, DeleteOutlined, EditOutlined, ImportOutlined, SyncOutlined } from '@ant-design/icons';
 import { Button, Dropdown, Menu, Popconfirm, Space, Switch, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanThu from '../KhoanThu/components/SelectKhoanThu';
-import FormItem from './components/Form';
+import ModalDongBoMucThu from './DongBoMucThu/ModalDongBo';
+import CardFormItem from './components/CardForm';
 import ModalImportMucThu from './components/ModalImportMucThu';
 
 const MucThuPage = (props: { maKhoanThu?: string }) => {
@@ -26,10 +28,12 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 		handleEdit,
 	} = useModel('thu.mucthu');
 	const { record: recordKhoanThu } = useModel('thu.khoanthu');
+	const { record: recNamHoc, danhSach: danhSachNamHoc, setRecord: setNamHoc } = useModel('daotao.namhoc');
 	const { maKhoanThu } = props;
-	const [visibleImport, setVisibleImport] = useState(false);
+	const [visibleImport, setVisibleImport] = useState<boolean>(false);
+	const [viewDongBo, setViewDongBo] = useState<boolean>(false);
 
-	const getData = () => getModel({ maKhoanThu });
+	const getData = () => getModel({ namHoc: recNamHoc?.ma, maKhoanThu });
 
 	const handleKichHoat = (record: MucThu.Record) => kichHoatMucThuModel(record?._id, getData);
 
@@ -56,14 +60,6 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			filterType: 'string',
 		},
 		{
-			title: 'Mức thu',
-			dataIndex: 'unitAmount',
-			width: 120,
-			sortable: true,
-			filterType: 'number',
-			render: (val, rec) => inputFormat(val) + ' ' + rec.currency,
-		},
-		{
 			title: 'Loại khoản thu',
 			dataIndex: 'maKhoanThu',
 			width: 150,
@@ -71,6 +67,14 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			filterType: 'customselect',
 			filterCustomSelect: <SelectKhoanThu hasCreate={false} multiple selectMa />,
 			hide: !!maKhoanThu,
+		},
+		{
+			title: 'Mức thu',
+			dataIndex: 'unitAmount',
+			width: 120,
+			sortable: true,
+			filterType: 'number',
+			render: (val, rec) => inputFormat(val) + ' ' + rec.currency,
 		},
 		{
 			title: 'Trạng thái',
@@ -117,40 +121,57 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 		<TableBase
 			columns={columns}
 			getData={getData}
-			dependencies={[page, limit, maKhoanThu]}
+			dependencies={[page, limit, recNamHoc?._id, maKhoanThu]}
 			modelName='thu.mucthu'
 			title={`Mức thu ${maKhoanThu && recordKhoanThu ? 'cho "' + recordKhoanThu.name + '"' : ''}`}
-			Form={FormItem}
+			Form={CardFormItem}
 			widthDrawer={800}
 			formProps={{ maKhoanThu }}
 			otherButtons={[
-				<Space key='1'>
-					<Dropdown
-						overlay={
-							<Menu>
-								<Menu.Item
-									key='1'
-									onClick={() =>
-										getTemplateImportMucThu().then((response) => {
-											fileDownload(response.data, 'Biểu mẫu import Mức thu.xlsx');
-										})
-									}
-								>
-									Tải biểu mẫu
-								</Menu.Item>
-								<Menu.Item key='2' onClick={() => setVisibleImport(true)}>
-									Nhập dữ liệu
-								</Menu.Item>
-							</Menu>
-						}
-					>
-						<Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
-					</Dropdown>
-					{/* <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button> */}
-				</Space>,
+				<>
+					<Button icon={<SyncOutlined />} onClick={() => setViewDongBo(true)}>
+						Đồng bộ từ năm cũ
+					</Button>
+					<Space key='1'>
+						<Dropdown
+							overlay={
+								<Menu>
+									<Menu.Item
+										key='1'
+										onClick={() =>
+											getTemplateImportMucThu().then((response) => {
+												fileDownload(response.data, 'Biểu mẫu import Mức thu.xlsx');
+											})
+										}
+									>
+										Tải biểu mẫu
+									</Menu.Item>
+									<Menu.Item key='2' onClick={() => setVisibleImport(true)}>
+										Nhập dữ liệu
+									</Menu.Item>
+								</Menu>
+							}
+						>
+							<Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
+						</Dropdown>
+						{/* <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button> */}
+					</Space>
+				</>,
 			]}
 		>
+			<div style={{ width: 250, marginBottom: 12 }}>
+				<SelectNamHoc
+					value={recNamHoc?.ma}
+					onChange={(val) => {
+						setNamHoc(danhSachNamHoc.find((item) => item.ma === val));
+					}}
+					selectMa
+					isSetRecord
+				/>
+			</div>
+
 			<ModalImportMucThu visible={visibleImport} setVisible={setVisibleImport} />
+			<ModalDongBoMucThu visible={viewDongBo} setVisible={setViewDongBo} getData={getData} />
 		</TableBase>
 	);
 };

@@ -19,8 +19,6 @@ const FormItemHoaDonChiTiet = (props: {
 	const { value = record?.billItems ?? [], onChange, isThanhToan } = props;
 	const { visibleForm, setVisibleForm, getAllModel, danhSach, deleteModel, postModel, selectedIds, setSelectedIds } =
 		useModel('thu.hoadonchitiet');
-
-	console.log('🚀 ~ file: FormItem.tsx:21 ~ selectedIds:', selectedIds);
 	const getData = () => getAllModel(undefined, undefined, { billIdentityCode: record?._id });
 
 	useEffect(() => {

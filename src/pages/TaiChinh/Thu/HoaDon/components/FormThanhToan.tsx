@@ -4,7 +4,7 @@ import { currencyFormat } from '@/utils/utils';
 import { CloseOutlined, EditOutlined, PrinterOutlined } from '@ant-design/icons';
 import { Button, Col, DatePicker, Form, InputNumber, Popconfirm, Radio, Row, Table } from 'antd';
 import moment from 'moment';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useModel } from 'umi';
 
 const FormThanhToan = (props: {
@@ -21,7 +21,6 @@ const FormThanhToan = (props: {
 	const [currentAmountNop, setCurrentAmountNop] = useState<number | undefined>(0);
 
 	const tongTienThanhToan = useMemo(() => {
-		console.log('chiTietGiaoDich', chiTietGiaoDich);
 		let result = 0;
 		chiTietGiaoDich?.map((item) => {
 			result += item?.amountPaid ?? 0;
@@ -30,18 +29,18 @@ const FormThanhToan = (props: {
 		return result;
 	}, [record?._id, chiTietGiaoDich]);
 
-	// useEffect(() => {
-	// 	let totalSum2 = 0;
-	// 	record?.?.forEach((item) => {
-	// 		if (item?.priceId) {
-	// 			const initValue = item?.amountPaid ?? 0;
-	// 			const soTienConLaiPhaiNop = item?.quantity * item?.unitAmount - initValue;
-	// 			totalSum2 += soTienConLaiPhaiNop;
-	// 		}
-	// 	});
+	useEffect(() => {
+		let totalSum2 = 0;
+		danhSach
+			.filter((item) => selectedIds?.includes(item._id))
+			?.forEach((item) => {
+				const initValue = item?.amountPaid ?? 0;
+				const soTienConLaiPhaiNop = item?.quantity * item?.unitAmount - initValue;
+				totalSum2 += soTienConLaiPhaiNop;
+			});
 
-	// 	setTotalPhaiNop(totalSum2)
-	// }, [props.mode, record]);
+		setTotalPhaiNop(totalSum2);
+	}, [props.mode, record]);
 
 	const columns: any[] = [
 		{
