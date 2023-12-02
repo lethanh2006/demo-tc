@@ -46,6 +46,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 									tooltip='Thông tin thanh toán'
 									onClick={() => handleDetail(rec)}
 									type='link'
+									className='text-success'
 									icon={<UnorderedListOutlined />}
 								/>
 								<ButtonExtend tooltip='Chỉnh sửa' onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} />

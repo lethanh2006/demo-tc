@@ -99,27 +99,6 @@ const TaiChinhDotThu = () => {
 			fixed: 'right',
 			render: (record: DotThu.Record) => (
 				<>
-					<ButtonExtend
-						tooltip='Chỉnh sửa'
-						type='link'
-						onClick={() => handleEdit(record)}
-						// disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-						icon={<EditOutlined />}
-					/>
-					<Popconfirm
-						disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-						onConfirm={() => deleteModel(record._id, getModel)}
-						title='Bạn có chắc chắn muốn xóa đợt thu này?'
-						placement='topLeft'
-					>
-						<ButtonExtend
-							tooltip='Xóa'
-							danger
-							type='link'
-							icon={<DeleteOutlined />}
-							disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-						/>
-					</Popconfirm>
 					<Popover
 						content={
 							<>
@@ -140,10 +119,31 @@ const TaiChinhDotThu = () => {
 								/>
 							</>
 						}
-						placement='topLeft'
+						placement='top'
 					>
 						<Button type='link' icon={<MenuOutlined />} />
 					</Popover>
+					<ButtonExtend
+						tooltip='Chỉnh sửa'
+						type='link'
+						onClick={() => handleEdit(record)}
+						// disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+						icon={<EditOutlined />}
+					/>
+					<Popconfirm
+						disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+						onConfirm={() => deleteModel(record._id, getModel)}
+						title='Bạn có chắc chắn muốn xóa đợt thu này?'
+						placement='topRight'
+					>
+						<ButtonExtend
+							tooltip='Xóa'
+							danger
+							type='link'
+							icon={<DeleteOutlined />}
+							disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+						/>
+					</Popconfirm>
 				</>
 			),
 		},
