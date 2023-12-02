@@ -53,7 +53,7 @@ const FormChiTietThu = (props: any) => {
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col xs={12}>
-						<Form.Item name='idDotThu' label='Đợt thu'>
+						<Form.Item name='idDotThu' label='Đợt thu' rules={[...rules.required]}>
 							<SelectDotThu disabled={edit} />
 						</Form.Item>
 					</Col>

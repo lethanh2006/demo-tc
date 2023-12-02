@@ -2,33 +2,36 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
-import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
-import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
-import { Button, Form, InputNumber, Modal, Popconfirm, Tooltip } from 'antd';
-import { useEffect, useState } from 'react';
+import { DeleteOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { InputNumber, Modal, Popconfirm } from 'antd';
+import { useState } from 'react';
 import { useModel } from 'umi';
 import FormItem from '../components/Form';
 
 const FormItemDongBoMucThu = (props: { value?: MucThu.Record[]; onChange?: (data: MucThu.Record[]) => void }) => {
-	const { danhSach, loading } = useModel('thu.mucthu');
-	const { value = danhSach ?? [], onChange } = props;
+	const { loading } = useModel('thu.mucthu');
+	const { value, onChange } = props;
 	const [viewMucThuDongDo, setViewMucThuDongDo] = useState<boolean>(false);
-	const [dataValue, setDataValue] = useState(value);
-
-	useEffect(() => {
-		setDataValue(danhSach ?? []);
-	});
 
 	const onDelete = (index: number) => {
-		const data = [...value];
+		const data = [...(value ?? [])];
 		data.splice(index, 1);
 		if (onChange) onChange(data);
 	};
+
 	const onAdd = (rec: MucThu.Record) => {
-		const data = [...value, rec];
+		const data = [...(value ?? []), rec];
 		if (onChange) onChange(data);
 		setViewMucThuDongDo(false);
+	};
+
+	const onChangeAmount = (index: number, amount: number) => {
+		const data = [...(value ?? [])];
+		if (data.length && index >= 0 && index < data.length && onChange) {
+			data[index].unitAmount = amount;
+			onChange(data);
+		}
 	};
 
 	const columns: IColumn<MucThu.Record & { index: number }>[] = [
@@ -52,23 +55,18 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.Record[]; onChange?: (data
 		{
 			title: 'Mức thu',
 			dataIndex: 'unitAmount',
-			width: 180,
+			width: 150,
 			render: (val, rec) => (
-				<Form.Item
-					initialValue={rec.unitAmount}
-					name={['unitAmount', rec.index - 1]}
-					rules={[...rules.required]}
-					noStyle
-				>
-					<InputNumber
-						placeholder='Nhập mức thu'
-						min={0}
-						style={{ width: '100%' }}
-						formatter={inputFormat}
-						parser={inputParse}
-						addonAfter='VND'
-					/>
-				</Form.Item>
+				<InputNumber
+					placeholder='Nhập mức thu'
+					min={0}
+					style={{ width: '100%' }}
+					formatter={inputFormat}
+					parser={inputParse}
+					addonAfter='VND'
+					value={value?.[rec.index - 1].unitAmount}
+					onChange={(amount) => onChangeAmount(rec.index - 1, amount ?? 0)}
+				/>
 			),
 		},
 		{
@@ -77,38 +75,29 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.Record[]; onChange?: (data
 			width: 60,
 			fixed: 'right',
 			render: (val, rec) => (
-				<>
-					<Tooltip title='Xóa'>
-						<Popconfirm
-							onConfirm={() => onDelete(rec.index - 1)}
-							title='Bạn có chắc chắn muốn xóa mức thu này?'
-							placement='topLeft'
-						>
-							<Button type='link' danger icon={<DeleteOutlined />} />
-						</Popconfirm>
-					</Tooltip>
-				</>
+				<Popconfirm
+					onConfirm={() => onDelete(rec.index - 1)}
+					title='Bạn có chắc chắn muốn xóa mức thu này?'
+					placement='topLeft'
+				>
+					<ButtonExtend tooltip='Xóa' type='link' danger icon={<DeleteOutlined />} />
+				</Popconfirm>
 			),
 		},
 	];
 
 	return (
 		<>
-			<div className='fw500' style={{ marginBottom: 12 }}>
-				Danh sách khoản thu
+			<div className='fw500' style={{ marginBottom: 8 }}>
+				Danh sách mức thu
 			</div>
-			<ButtonExtend size='small' type='primary' icon={<PlusOutlined />} onClick={() => setViewMucThuDongDo(true)}>
-				Thêm mới
-			</ButtonExtend>
-			<TableStaticData
-				loading={loading}
-				columns={columns}
-				data={dataValue ?? []}
-				addStt
-				size='small'
-				otherProps={{ page: true }}
-				hasTotal
-			/>
+
+			<TableStaticData loading={loading} columns={columns} data={value ?? []} addStt size='small' hasTotal>
+				<ButtonExtend icon={<PlusCircleOutlined />} onClick={() => setViewMucThuDongDo(true)}>
+					Thêm mới
+				</ButtonExtend>
+			</TableStaticData>
+
 			<Modal
 				visible={viewMucThuDongDo}
 				onCancel={() => setViewMucThuDongDo(false)}
@@ -117,7 +106,7 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.Record[]; onChange?: (data
 				width={600}
 				maskClosable={false}
 			>
-				<FormItem onOk={onAdd} isDongBo setViewMucThuDongDo={setViewMucThuDongDo} />
+				<FormItem onOk={onAdd} isDongBo visible={viewMucThuDongDo} setVisible={setViewMucThuDongDo} />
 			</Modal>
 		</>
 	);

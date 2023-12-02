@@ -1,5 +1,4 @@
 import { Select } from 'antd';
-import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 /**
@@ -11,21 +10,10 @@ const SelectNamHocMucThu = (props: {
 	multiple?: boolean;
 	allowClear?: boolean;
 	style?: React.CSSProperties;
-	isSetRecord?: boolean;
-	hasDefault?: boolean;
 	selectMa?: boolean;
 }) => {
-	const { value, onChange, multiple, allowClear, style, isSetRecord, hasDefault, selectMa } = props;
-	const { record, getAllModel, visibleForm } = useModel('daotao.namhoc');
-	const [danhSach, setDanhSach] = useState<NamHoc.IRecord[]>();
-
-	useEffect(() => {
-		if (!visibleForm)
-			getAllModel(isSetRecord, { ma: -1 }).then((res) => {
-				if (record?._id) setDanhSach(res.filter((item) => item._id !== record?._id));
-				if (hasDefault && onChange) onChange(selectMa ? res?.[0]?.ma : res?.[0]?._id);
-			});
-	}, [visibleForm, record?._id]);
+	const { value, onChange, multiple, allowClear, style, selectMa } = props;
+	const { record, danhSach } = useModel('daotao.namhoc');
 
 	return (
 		<Select
@@ -33,11 +21,13 @@ const SelectNamHocMucThu = (props: {
 			allowClear={allowClear}
 			value={value}
 			onChange={onChange}
-			options={danhSach?.map((item) => ({
-				key: item._id,
-				value: selectMa ? item.ma : item._id,
-				label: item.ten,
-			}))}
+			options={danhSach
+				.filter((item) => item._id !== record?._id)
+				?.map((item) => ({
+					key: item._id,
+					value: selectMa ? item.ma : item._id,
+					label: item.ten,
+				}))}
 			showSearch
 			optionFilterProp='label'
 			placeholder='Chọn năm học'

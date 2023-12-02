@@ -171,6 +171,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			</div>
 
 			<ModalImportMucThu visible={visibleImport} setVisible={setVisibleImport} />
+
 			<ModalDongBoMucThu visible={viewDongBo} setVisible={setViewDongBo} getData={getData} />
 		</TableBase>
 	);

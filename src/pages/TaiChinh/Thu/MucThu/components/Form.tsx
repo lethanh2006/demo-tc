@@ -22,15 +22,26 @@ const FormItem = (props: {
 	maKhoanThu?: string;
 	onOk?: (val: MucThu.Record) => void;
 	isDongBo?: boolean;
-	setViewMucThuDongDo?: any;
+	visible?: boolean;
+	setVisible?: (val: boolean) => void;
 }) => {
 	const [form] = Form.useForm();
-	const { maKhoanThu: khoanThuCoDinh, isDongBo, onOk, setViewMucThuDongDo } = props;
-	const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting, visibleForm } =
-		useModel('thu.mucthu');
+	const { maKhoanThu: khoanThuCoDinh, isDongBo, onOk } = props;
+	const {
+		record,
+		setVisibleForm: setVisibleModel,
+		edit,
+		postModel,
+		putModel,
+		getModel,
+		formSubmiting,
+		visibleForm: visibleModel,
+	} = useModel('thu.mucthu');
 	const { danhSach: danhSachKhoanThu, record: recordKhoanThu, setRecord: setRecordKhoanThu } = useModel('thu.khoanthu');
 	const { record: recNamHoc } = useModel('daotao.namhoc');
 	const [donViTienTe, setDonViTienTe] = useState<ECurrency>(ECurrency.VND);
+	const visibleForm = props.visible ?? visibleModel;
+	const setVisibleForm = props.setVisible ?? setVisibleModel;
 	// const unitAmount = Form.useWatch('unitAmount', form);
 
 	const getData = () => getModel({ namHoc: recNamHoc?.ma, maKhoanThu: khoanThuCoDinh });
@@ -42,23 +53,16 @@ const FormItem = (props: {
 	}, [record?._id, visibleForm]);
 
 	const onFinish = async (values: MucThu.Record) => {
-		const payload = {
+		const payload: MucThu.Record = {
 			...values,
-			namHoc: recNamHoc?.ma,
+			namHoc: recNamHoc?.ma ?? '',
 			maKhoanThu: khoanThuCoDinh ?? values.maKhoanThu,
 			active: true,
 			currency: donViTienTe,
 		};
 
 		if (isDongBo) {
-			if (onOk)
-				onOk({
-					...values,
-					namHoc: recNamHoc?.ma ?? '',
-					maKhoanThu: khoanThuCoDinh ?? values.maKhoanThu,
-					active: true,
-					currency: donViTienTe,
-				});
+			if (onOk) onOk(payload);
 		} else {
 			if (edit) {
 				putModel(record?.ma ?? '', payload, getData)
@@ -253,7 +257,7 @@ const FormItem = (props: {
 				<Button loading={formSubmiting} htmlType='submit' type='primary' disabled={record?.active}>
 					{!edit ? 'Thêm mới ' : 'Lưu lại'}
 				</Button>
-				<Button onClick={() => (!isDongBo ? setVisibleForm(false) : setViewMucThuDongDo(false))}>Hủy</Button>
+				<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
 			</div>
 		</Form>
 	);
