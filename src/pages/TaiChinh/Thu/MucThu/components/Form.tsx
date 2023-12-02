@@ -12,23 +12,39 @@ import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { ECurrency, EDinhKy, EDoiTuongApDung, EMaDinhKy, EMaDoiTuongApDung } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
-import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
-import { Button, Card, Col, Form, Input, InputNumber, Row, Select } from 'antd';
+import { Button, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import _ from 'lodash';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
 
-const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: any }) => {
+const FormItem = (props: {
+	maKhoanThu?: string;
+	onOk?: (val: MucThu.Record) => void;
+	isDongBo?: boolean;
+	visible?: boolean;
+	setVisible?: (val: boolean) => void;
+}) => {
 	const [form] = Form.useForm();
-	const { maKhoanThu: khoanThuCoDinh, title = '' } = props;
-	const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting, visibleForm } =
-		useModel('thu.mucthu');
+	const { maKhoanThu: khoanThuCoDinh, isDongBo, onOk } = props;
+	const {
+		record,
+		setVisibleForm: setVisibleModel,
+		edit,
+		postModel,
+		putModel,
+		getModel,
+		formSubmiting,
+		visibleForm: visibleModel,
+	} = useModel('thu.mucthu');
 	const { danhSach: danhSachKhoanThu, record: recordKhoanThu, setRecord: setRecordKhoanThu } = useModel('thu.khoanthu');
+	const { record: recNamHoc } = useModel('daotao.namhoc');
 	const [donViTienTe, setDonViTienTe] = useState<ECurrency>(ECurrency.VND);
-	const unitAmount = Form.useWatch('unitAmount', form);
+	const visibleForm = props.visible ?? visibleModel;
+	const setVisibleForm = props.setVisible ?? setVisibleModel;
+	// const unitAmount = Form.useWatch('unitAmount', form);
 
-	const getData = () => getModel({ maKhoanThu: khoanThuCoDinh });
+	const getData = () => getModel({ namHoc: recNamHoc?.ma, maKhoanThu: khoanThuCoDinh });
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -37,21 +53,26 @@ const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: a
 	}, [record?._id, visibleForm]);
 
 	const onFinish = async (values: MucThu.Record) => {
-		const payload = {
+		const payload: MucThu.Record = {
 			...values,
+			namHoc: recNamHoc?.ma ?? '',
 			maKhoanThu: khoanThuCoDinh ?? values.maKhoanThu,
-			kichHoat: true,
+			active: true,
 			currency: donViTienTe,
 		};
 
-		if (edit) {
-			putModel(record?._id ?? '', payload, getData)
-				.then()
-				.catch((er) => console.log(er));
-		} else
-			postModel(payload, getData)
-				.then()
-				.catch((er) => console.log(er));
+		if (isDongBo) {
+			if (onOk) onOk(payload);
+		} else {
+			if (edit) {
+				putModel(record?.ma ?? '', payload, getData)
+					.then()
+					.catch((er) => console.log(er));
+			} else
+				postModel(payload, getData)
+					.then()
+					.catch((er) => console.log(er));
+		}
 	};
 
 	const selectAfter = (
@@ -121,76 +142,79 @@ const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: a
 	);
 
 	return (
-		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
-			<Form onFinish={onFinish} form={form} layout='vertical'>
-				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
-					<Col md={12}>
-						<Form.Item name='name' label='Tên mức thu' rules={[...rules.required, ...rules.text, ...rules.length(250)]}>
-							<Input placeholder='Nhập tên mức thu' />
-						</Form.Item>
-					</Col>
-					<Col md={12}>
-						<Form.Item name='ma' label='Mã mức thu' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
-							<Input placeholder='Nhập mã mức thu' disabled={edit} />
-						</Form.Item>
-					</Col>
-
-					<Col md={12}>
-						<Form.Item name='unitAmount' label='Mức thu' rules={[...rules.required]}>
-							<InputNumber
-								placeholder='Nhập mức thu'
-								min={0}
-								max={1000000000000}
-								addonAfter={selectAfter}
-								style={{ width: '100%' }}
-								formatter={inputFormat}
-								parser={inputParse}
+		<Form onFinish={onFinish} form={form} layout='vertical'>
+			<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+				<Col md={24}>
+					<Form.Item hidden={isDongBo} label='Năm học' rules={[...rules.required]}>
+						<Input value={recNamHoc?.ten} disabled />
+					</Form.Item>
+				</Col>
+				<Col md={12}>
+					<Form.Item name='name' label='Tên mức thu' rules={[...rules.required, ...rules.text, ...rules.length(250)]}>
+						<Input placeholder='Nhập tên mức thu' />
+					</Form.Item>
+				</Col>
+				<Col md={12}>
+					<Form.Item name='ma' label='Mã mức thu' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
+						<Input placeholder='Nhập mã mức thu' disabled={edit} />
+					</Form.Item>
+				</Col>
+				<Col md={12}>
+					{!!khoanThuCoDinh ? (
+						<Form.Item label='Loại khoản thu'>
+							<Input
+								value={
+									recordKhoanThu?._id ? `${recordKhoanThu?.name ?? ''} - ${recordKhoanThu.ma ?? ''}` : khoanThuCoDinh
+								}
+								disabled
 							/>
 						</Form.Item>
-					</Col>
+					) : (
+						<Form.Item name='maKhoanThu' label='Loại khoản thu' rules={[...rules.required]}>
+							<SelectKhoanThu
+								onChange={(val) => setRecordKhoanThu(danhSachKhoanThu.find((item) => item.ma === val))}
+								selectMa
+							/>
+						</Form.Item>
+					)}
+				</Col>
 
-					<Col md={12}>
-						{!!khoanThuCoDinh ? (
-							<Form.Item label='Loại khoản thu'>
-								<Input
-									value={
-										recordKhoanThu?._id ? `${recordKhoanThu?.name ?? ''} - ${recordKhoanThu.ma ?? ''}` : khoanThuCoDinh
-									}
-									disabled
-								/>
-							</Form.Item>
-						) : (
-							<Form.Item name='maKhoanThu' label='Loại khoản thu' rules={[...rules.required]}>
-								<SelectKhoanThu
-									onChange={(val) => setRecordKhoanThu(danhSachKhoanThu.find((item) => item.ma === val))}
-									selectMa
-								/>
-							</Form.Item>
-						)}
+				<Col md={12}>
+					<Form.Item name='unitAmount' label='Mức thu' rules={[...rules.required]}>
+						<InputNumber
+							placeholder='Nhập mức thu'
+							min={0}
+							max={1000000000000}
+							addonAfter={selectAfter}
+							style={{ width: '100%' }}
+							formatter={inputFormat}
+							parser={inputParse}
+						/>
+					</Form.Item>
+				</Col>
+			</Row>
+
+			{recordKhoanThu?.dinhKy ? (
+				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+					<Col span={24}>
+						<div className='fw500'>Định kỳ</div>
 					</Col>
+					<Col md={12}>{selectDinhKy(recordKhoanThu.dinhKy)}</Col>
 				</Row>
+			) : null}
 
-				{recordKhoanThu?.dinhKy ? (
-					<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
-						<Col span={24}>
-							<div className='fw500'>Định kỳ</div>
-						</Col>
-						<Col md={12}>{selectDinhKy(recordKhoanThu.dinhKy)}</Col>
-					</Row>
-				) : null}
+			{recordKhoanThu?.thuocTinhLoc && recordKhoanThu.thuocTinhLoc?.length ? (
+				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+					<Col span={24}>
+						<div className='fw500'>Đối tượng áp dụng</div>
+					</Col>
+					{Object.values(EMaDoiTuongApDung).map((item) =>
+						recordKhoanThu?.thuocTinhLoc?.includes(item) ? selectDoiTuongApDung(item) : null,
+					)}
+				</Row>
+			) : null}
 
-				{recordKhoanThu?.thuocTinhLoc && recordKhoanThu.thuocTinhLoc?.length ? (
-					<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
-						<Col span={24}>
-							<div className='fw500'>Đối tượng áp dụng</div>
-						</Col>
-						{Object.values(EMaDoiTuongApDung).map((item) =>
-							recordKhoanThu?.thuocTinhLoc?.includes(item) ? selectDoiTuongApDung(item) : null,
-						)}
-					</Row>
-				) : null}
-
-				<Row gutter={[8, 0]}>
+			{/* <Row gutter={[8, 0]}>
 					<Col span={24}>
 						<div className='fw500'>Danh sách mức thu khác</div>
 					</Col>
@@ -227,16 +251,15 @@ const FormItem = (props: { maKhoanThu?: string; title?: string; [key: string]: a
 							</>
 						)}
 					</Form.List>
-				</Row>
+				</Row> */}
 
-				<div className='form-footer'>
-					<Button loading={formSubmiting} htmlType='submit' type='primary' disabled={record?.active}>
-						{!edit ? 'Thêm mới ' : 'Lưu lại'}
-					</Button>
-					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
-				</div>
-			</Form>
-		</Card>
+			<div className='form-footer'>
+				<Button loading={formSubmiting} htmlType='submit' type='primary' disabled={record?.active}>
+					{!edit ? 'Thêm mới ' : 'Lưu lại'}
+				</Button>
+				<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+			</div>
+		</Form>
 	);
 };
 

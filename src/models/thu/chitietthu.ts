@@ -17,11 +17,11 @@ export default () => {
 	const [dataImport, setDataImport] = useState<ChiTietThu.IDataImport>();
 	const [visibleFormThanhToan, setVisibleFormThanhToan] = useState<boolean>(false);
 	const [dataThongKeTheoHinhThucThanhToan, setDataThongKeTheoHinhThucThanhToan] = useState<
-		{ _id: string; hinhThucThanhToan: ELoaiThanhToan; total: number }[]
+		{ _id: string; paymentType: ELoaiThanhToan; count: number }[]
 	>([]);
 
 	const [dataThongKeTheoKhoanThu, setDataThongKeTheoKhoanThu] = useState<
-		{ _id: string; totalPaid: number; totalDue: number }[]
+		{ maKhoanThu: string; totalAmountPaid: number; totalAmountDue: number; totalAmountRemaining: number }[]
 	>([]);
 
 	const putThanhToanThuModel = async (

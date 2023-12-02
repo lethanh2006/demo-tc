@@ -1,7 +1,7 @@
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
-import { Button, Form, Input, InputNumber } from 'antd';
+import { Button, Form, InputNumber } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
@@ -13,9 +13,8 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 	const [form] = Form.useForm();
 	const { danhSach: danhSachNguonThu, record: recNguonThu, setRecord: setNguonThu } = useModel('thu.nguonthu');
 	const { danhSach: danhSachKhoanThu, record: recordKhoanThu, setRecord: setKhoanThu } = useModel('thu.khoanthu');
-	const { danhSach: danhSachMucThu, record: recordMucThu, setRecord: setMucThu } = useModel('thu.mucthu');
+	const { danhSach: danhSachMucThu, setRecord: setMucThu } = useModel('thu.mucthu');
 	const { visibleForm, setVisibleForm } = useModel('thu.hoadonchitiet');
-	const priceId = Form.useWatch('priceId', form);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -23,16 +22,19 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 
 	const onChangeNguonThu = (val: string) => {
 		setNguonThu(danhSachNguonThu?.find((i) => i.ma === val));
-		form.setFieldsValue({ productId: undefined, priceId: undefined, unitAmount: undefined });
+		form.setFieldsValue({ productId: undefined, maMucthu: undefined, unitAmount: undefined });
 	};
 
 	const onChangeKhoanThu = (val: string) => {
-		setKhoanThu(danhSachKhoanThu?.find((i) => i._id === val));
-		form.setFieldsValue({ priceId: undefined, unitAmount: undefined });
+		setKhoanThu(danhSachKhoanThu?.find((i) => i.ma === val));
+		form.setFieldsValue({
+			maMucthu: undefined,
+			unitAmount: undefined,
+		});
 	};
 
 	const onChangeMucThu = (val: string) => {
-		const mt = danhSachMucThu?.find((i) => i._id === val);
+		const mt = danhSachMucThu?.find((i) => i.ma === val);
 		setMucThu(mt);
 		form.setFieldsValue({ unitAmount: mt?.unitAmount });
 	};
@@ -41,11 +43,7 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 		if (onOk)
 			onOk({
 				...val,
-				nguonThu: recNguonThu,
-				product: recordKhoanThu,
-				price: recordMucThu,
-				unitAmount: val.unitAmount ?? 0,
-				layTuMucThu: !!priceId,
+				tenKhoanThu: recordKhoanThu?.name ?? '',
 			});
 	};
 
@@ -55,17 +53,13 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 				<SelectNguonThu selectMa onChange={onChangeNguonThu} />
 			</Form.Item>
 
-			<Form.Item name='productId' label='Khoản thu' rules={[...rules.required]}>
-				<SelectKhoanThu onChange={onChangeKhoanThu} filters={{ nguonThus: [recNguonThu?.ma ?? ''] }} />
+			<Form.Item name='maKhoanThu' label='Khoản thu' rules={[...rules.required]}>
+				<SelectKhoanThu onChange={onChangeKhoanThu} filters={{ nguonThus: [recNguonThu?.ma ?? ''] }} selectMa />
 			</Form.Item>
 
-			<Form.Item name='productName' label='Nội dung' rules={[...rules.required, ...rules.text, ...rules.length(500)]}>
-				<Input placeholder='Nhập nội dung' />
-			</Form.Item>
-
-			{danhSachMucThu?.length ? (
-				<Form.Item name='priceId' label='Mức thu' rules={[...rules.required]}>
-					<SelectMucThu onChange={onChangeMucThu} filters={{ khoanThus: [recordKhoanThu?.ma ?? ''] }} />
+			{recordKhoanThu ? (
+				<Form.Item name='maMucThu' label='Mức thu'>
+					<SelectMucThu onChange={onChangeMucThu} filters={{ khoanThus: [recordKhoanThu?.ma ?? ''] }} selectMa />
 				</Form.Item>
 			) : null}
 
@@ -77,7 +71,7 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 					style={{ width: '100%' }}
 					formatter={inputFormat}
 					parser={inputParse}
-					disabled={!!recordMucThu}
+					disabled
 				/>
 			</Form.Item>
 

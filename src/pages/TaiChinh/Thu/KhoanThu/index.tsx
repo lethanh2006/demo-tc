@@ -42,7 +42,7 @@ const KhoanThuPage = () => {
 			title: 'Nguồn thu',
 			dataIndex: 'maNguonThu',
 			width: 200,
-			render: (val, rec) => rec.nguonThuChiTiet?.name,
+			render: (val, rec) => rec.nguonThuChiTiet?.name ?? val,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectNguonThu hasCreate={false} multiple selectMa />,
 		},

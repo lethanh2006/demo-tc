@@ -1,3 +1,4 @@
+import MyDatePicker from '@/components/MyDatePicker';
 import SelectSinhVienDebounce from '@/pages/DaoTao/SinhVien/Select';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import rules from '@/utils/rules';
@@ -5,6 +6,7 @@ import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, Row } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
+import SelectDotThu from '../../DotThu/components/SelectDotThu';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 
 const FormChiTietThu = (props: any) => {
@@ -24,12 +26,6 @@ const FormChiTietThu = (props: any) => {
 			...record,
 			...values,
 		};
-
-		payload.billItems?.forEach((item: HoaDon.IBillItem, index: number) => {
-			payload.billItems[index].nguonThu = item?.nguonThu?._id;
-			payload.billItems[index].khoanThu = item?.productId;
-			payload.billItems[index].mucThu = item?.priceId;
-		});
 
 		if (edit) {
 			putModel(record?._id ?? '', payload)
@@ -56,15 +52,20 @@ const FormChiTietThu = (props: any) => {
 		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+					<Col xs={12}>
+						<Form.Item name='idDotThu' label='Đợt thu' rules={[...rules.required]}>
+							<SelectDotThu disabled={edit} />
+						</Form.Item>
+					</Col>
 					<Form.Item name='userFullname' hidden />
 					<Col xs={12}>
 						<Form.Item name='userSsoId' label='Sinh viên' rules={[...rules.required]}>
-							<SelectSinhVienDebounce onChange={onChangeSinhVien} />
+							<SelectSinhVienDebounce onChange={onChangeSinhVien} disabled={edit} />
 						</Form.Item>
 					</Col>
 					<Col xs={12}>
 						<Form.Item name='userCode' label='Mã' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
-							<Input placeholder='Nhập mã' />
+							<Input placeholder='Nhập mã' disabled={edit} />
 						</Form.Item>
 					</Col>
 					<Col xs={12}>
@@ -77,12 +78,18 @@ const FormChiTietThu = (props: any) => {
 							<Input placeholder='Số điện thoại' />
 						</Form.Item>
 					</Col>
+					<Col xs={12}>
+						<Form.Item name='ngayHetHanThanhToan' label='Ngày hết hạn thanh toán'>
+							<MyDatePicker />
+						</Form.Item>
+					</Col>
 
 					<Col xs={24}>
-						<Form.Item name='billItems' label='Chi tiết' rules={[...rules.required]}>
+						<Form.Item name='items' label='Chi tiết' rules={!record?._id ? [...rules.required] : undefined}>
 							<FormItemHoaDonChiTiet />
 						</Form.Item>
 					</Col>
+
 					<Col xs={24}>
 						<Form.Item name='moTa' label='Mô tả'>
 							<Input.TextArea rows={3} />

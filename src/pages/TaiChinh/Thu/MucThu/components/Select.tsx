@@ -4,7 +4,7 @@ import { PlusOutlined } from '@ant-design/icons';
 import { Button, Modal, Select } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
-import FormNguonChi from './Form';
+import CardFormItem from './CardForm';
 
 const SelectMucThu = (props: {
 	value?: string;
@@ -67,7 +67,7 @@ const SelectMucThu = (props: {
 				<>
 					<Button icon={<PlusOutlined />} onClick={onAddNew} />
 					<Modal visible={visibleForm} bodyStyle={{ padding: 0 }} footer={null} onCancel={() => setVisibleForm(false)}>
-						<FormNguonChi title='mức thu' />
+						<CardFormItem title='mức thu' />
 					</Modal>
 				</>
 			) : null}

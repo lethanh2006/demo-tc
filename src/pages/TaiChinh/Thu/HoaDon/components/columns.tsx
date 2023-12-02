@@ -14,20 +14,22 @@ const columns: IColumn<HoaDon.IRecord>[] = [
 		width: 120,
 	},
 	{
+		title: 'Mã sinh viên',
+		width: 120,
+		dataIndex: 'userCode',
+		align: 'center',
+		filterType: 'string',
+	},
+	{
 		title: 'Họ tên',
 		width: 180,
 		dataIndex: 'userFullname',
 		filterType: 'string',
 	},
 	{
-		title: 'Mã sinh viên',
-		width: 120,
-		dataIndex: 'userCode',
-		filterType: 'string',
-	},
-	{
 		title: 'Đợt thu',
-		width: 150,
+		dataIndex: 'idDotThu',
+		width: 180,
 		render: (val, rec) => rec.dotThu?.tenDot,
 	},
 	{
@@ -36,17 +38,17 @@ const columns: IColumn<HoaDon.IRecord>[] = [
 		render: (val, rec) => (
 			<ExpandText>
 				{rec?.billItems?.map((item) => (
-					<div key={item.productName}>- {item.price?.name ?? item.productName}</div>
+					<div key={item._id}>- {item?.tenKhoanThu}</div>
 				))}
 			</ExpandText>
 		),
 	},
-	{
-		title: 'Email',
-		width: 150,
-		dataIndex: 'userEmail',
-		filterType: 'string',
-	},
+	// {
+	// 	title: 'Email',
+	// 	width: 150,
+	// 	dataIndex: 'userEmail',
+	// 	filterType: 'string',
+	// },
 	{
 		title: 'Trạng thái',
 		dataIndex: 'status',
@@ -59,19 +61,25 @@ const columns: IColumn<HoaDon.IRecord>[] = [
 	},
 	{
 		title: 'Số tiền phải thu',
-		// dataIndex: 'amountDue',
-		filterType: 'number',
-		sortable: true,
 		width: 150,
-		// render: (val) => `${inputFormat(val ?? 0)} VNĐ`,
+		align: 'right',
+		render: (val, rec) => {
+			const totalAmountDue = rec?.billItems
+				?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
+				?.reduce((acc, item) => acc + (item.amountDue || 0), 0);
+			return `${inputFormat(totalAmountDue ?? 0)} VNĐ`;
+		},
 	},
 	{
 		title: 'Số tiền đã thu',
-		// dataIndex: 'amountPaid',
-		filterType: 'number',
-		sortable: true,
 		width: 150,
-		// render: (val) => `${inputFormat(val ?? 0)} VNĐ`,
+		align: 'right',
+		render: (val, rec) => {
+			const totalAmountDue = rec?.billItems
+				?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
+				?.reduce((acc, item) => acc + (item.amountPaid || 0), 0);
+			return `${inputFormat(totalAmountDue ?? 0)} VNĐ`;
+		},
 	},
 ];
 

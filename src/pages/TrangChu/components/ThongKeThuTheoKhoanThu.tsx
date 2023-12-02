@@ -12,21 +12,21 @@ const ThongKeThuTheoKhoanThu = (props: { dotThu?: string }) => {
 		<ColumnChart
 			height={500}
 			yLabel={['Số tiền']}
-			xAxis={dataThongKeTheoKhoanThu?.filter((item) => item._id)?.map((item) => item._id)}
+			xAxis={dataThongKeTheoKhoanThu?.filter((item) => item.maKhoanThu)?.map((item) => item.maKhoanThu)}
 			series={[
 				{
-					name: 'Đã thu',
+					name: 'Phải thu',
 					data: dataThongKeTheoKhoanThu
-						.filter((item) => item._id)
+						.filter((item) => item.maKhoanThu)
 						.map((item) => ({
-							x: item._id,
-							y: item.totalPaid,
+							x: item.maKhoanThu,
+							y: item.totalAmountDue,
 							goals: [
 								{
-									name: 'Phải thu',
-									value: item.totalDue,
+									name: 'Đã thu',
+									value: item.totalAmountPaid,
 									strokeHeight: 5,
-									strokeColor: '#775DD0',
+									strokeColor: '#0ed10a',
 								},
 							],
 						})),

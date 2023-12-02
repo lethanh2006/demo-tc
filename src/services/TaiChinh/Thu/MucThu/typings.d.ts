@@ -13,6 +13,7 @@ declare module MucThu {
 		khoanThu: KhoanThu.Record;
 		active: boolean; // true;
 		moTa?: string;
+		namHoc: string;
 		metaData?: any;
 		mucThu?: number[];
 
