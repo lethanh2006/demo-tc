@@ -19,7 +19,7 @@ const FormItemHoaDonChiTiet = (props: {
 	const { value = record?.billItems ?? [], onChange, isThanhToan } = props;
 	const { visibleForm, setVisibleForm, getAllModel, danhSach, deleteModel, postModel, selectedIds, setSelectedIds } =
 		useModel('thu.hoadonchitiet');
-	const getData = () => getAllModel(undefined, undefined, { billIdentityCode: record?._id });
+	const getData = () => getAllModel(undefined, undefined, { billIdentityCode: record?.identityCode });
 
 	useEffect(() => {
 		getData();
@@ -38,20 +38,22 @@ const FormItemHoaDonChiTiet = (props: {
 	};
 
 	const onAdd = (rec: HoaDon.IBillItem) => {
+		const dataHoaDon = {
+			...rec,
+			billIdentityCode: record?.identityCode,
+			amountDue: rec.quantity * rec.unitAmount,
+			amountRemaining: rec.quantity * rec.unitAmount,
+			amountPaid: 0,
+			amountRefund: 0,
+			status: EMaTrangThaiThanhToan.CHUA_THANH_TOAN,
+			heSo: 1,
+		};
 		if (record?._id) {
-			postModel({
-				...rec,
-				billIdentityCode: record?.identityCode,
-				amountDue: rec.quantity * rec.unitAmount,
-				amountRemaining: rec.quantity * rec.unitAmount,
-				amountPaid: 0,
-				amountRefund: 0,
-				status: EMaTrangThaiThanhToan.CHUA_THANH_TOAN,
-			})
+			postModel(dataHoaDon)
 				.then(() => (getData(), getModel()))
 				.catch((err) => console.log(err));
 		} else {
-			const data = [...value, rec];
+			const data = [...value, dataHoaDon];
 			if (onChange) onChange(data);
 			setVisibleForm(false);
 		}
