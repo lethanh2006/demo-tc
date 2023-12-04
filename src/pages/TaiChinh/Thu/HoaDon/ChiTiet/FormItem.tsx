@@ -67,14 +67,14 @@ const FormItemHoaDonChiTiet = (props: {
 			title: 'Đơn giá',
 			dataIndex: 'unitAmount',
 			width: 80,
-			align: 'center',
+			align: 'right',
 			render: (val) => val && inputFormat(val),
 		},
 		{ title: 'Số lượng', dataIndex: 'quantity', width: 60, align: 'center' },
 		{
 			title: 'Thành tiền',
 			width: 80,
-			align: 'center',
+			align: 'right',
 			render: (val, rec) => inputFormat(rec.quantity * rec.unitAmount),
 		},
 		{
@@ -116,7 +116,7 @@ const FormItemHoaDonChiTiet = (props: {
 										<Table.Summary.Cell index={0} colSpan={isThanhToan ? 5 : 4} align='center'>
 											<b>Tổng cộng</b>
 										</Table.Summary.Cell>
-										<Table.Summary.Cell index={1} align='center'>
+										<Table.Summary.Cell index={1} align='right'>
 											<b>{inputFormat(sum)}</b>
 										</Table.Summary.Cell>
 										{!!onChange ? <Table.Summary.Cell index={2} /> : null}

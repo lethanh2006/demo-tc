@@ -1,42 +1,41 @@
+import ButtonExtend from '@/components/Table/ButtonExtend';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { AppstoreAddOutlined } from '@ant-design/icons';
-import { Button, Card, Col, Descriptions, Form, Modal, Row, Tabs, Tag } from 'antd';
-import moment from 'moment';
+import { Button, Card, Col, Descriptions, Modal, Row, Tabs, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 import FormThanhToan from './FormThanhToan';
 
-const ThongTinThanhToan = (props: { setVisible: any }) => {
+const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void }) => {
 	const { setVisible } = props;
 	const { record } = useModel('thu.hoadon');
-	const { selectedIds } = useModel('thu.hoadonchitiet');
-	const [form] = Form.useForm();
-	const [visibleFormThanhToan, setVisibleFormThanhToan] = useState<boolean>(false);
+	const { selectedIds, setSelectedIds, visibleForm, setVisibleForm } = useModel('thu.hoadonchitiet');
 	const [activeTab, setActiveTab] = useState('1');
+	// TODO: Tách componen: thông tin thanh toán, hướng dẫn thanh toán
 
 	useEffect(() => {
-		form.setFieldsValue({ transactionDate: moment() });
-	}, [record?._id]);
+		if (!visibleForm) setSelectedIds([]);
+	}, [visibleForm, record?._id]);
 
 	return (
 		<Card title='Thông tin thanh toán'>
 			<Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
 				<Col span={24}>
-					<b>Trạng thái:</b>{' '}
-					{record?.status ? (
-						<Tag color={EMauTrangThaiThanhToanTable?.[record.status]}>{ETrangThaiThanhToan?.[record.status] ?? ''}</Tag>
-					) : (
-						<i>Đang cập nhật</i>
-					)}
-				</Col>
-				<Col span={24}>
-					<b>Họ và tên người nộp:</b> {record?.userFullname ?? <i>Đang cập nhật</i>}
-				</Col>
-
-				<Col span={24}>
-					<Descriptions column={1} bordered>
+					<Descriptions column={{ xs: 1, sm: 1, md: 2, lg: 2, xl: 2, xxl: 2 }} bordered>
+						<Descriptions.Item label='Trạng thái'>
+							{record?.status ? (
+								<Tag color={EMauTrangThaiThanhToanTable?.[record.status]}>
+									{ETrangThaiThanhToan?.[record.status] ?? ''}
+								</Tag>
+							) : (
+								<i>Đang cập nhật</i>
+							)}
+						</Descriptions.Item>
+						<Descriptions.Item label='Họ tên người nộp'>
+							{record?.userFullname ?? <i>Đang cập nhật</i>}
+						</Descriptions.Item>
 						<Descriptions.Item label='Số tiền phải thu'>
 							{inputFormat(
 								record?.billItems
@@ -71,26 +70,32 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
 						</Descriptions.Item>
 					</Descriptions>
 				</Col>
+
 				<Col span={24}>
 					<Tabs activeKey={activeTab} onChange={(tab) => setActiveTab(tab)}>
 						<Tabs.TabPane key={'1'} tab='Chi tiết' />
 						<Tabs.TabPane key={'2'} tab='Lịch sử thanh toán' />
 					</Tabs>
-					{selectedIds?.length ? (
-						<Button
-							disabled={record?.status === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU}
-							onClick={() => {
-								setVisibleFormThanhToan(true);
-							}}
-							icon={<AppstoreAddOutlined />}
-							type='link'
-						>
-							Thanh toán
-						</Button>
-					) : null}
-					{activeTab === '1' ? <FormItemHoaDonChiTiet isThanhToan /> : <>Lịch sửa thanh toán</>}
+
+					{activeTab === '1' ? (
+						<>
+							<ButtonExtend
+								disabled={record?.status === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU || !selectedIds?.length}
+								onClick={() => setVisibleForm(true)}
+								icon={<AppstoreAddOutlined />}
+								type='primary'
+							>
+								Thanh toán
+							</ButtonExtend>
+
+							<FormItemHoaDonChiTiet isThanhToan />
+						</>
+					) : (
+						<>Lịch sửa thanh toán</>
+					)}
 				</Col>
 			</Row>
+
 			{!record?.metadata?.tenCoSoDaoTao?.toLocaleLowerCase()?.includes('hồ chí minh') ? (
 				<Row gutter={[12, 12]}>
 					<Col span={24}>THÍ SINH CÓ THỂ SỬ DỤNG PHƯƠNG THỨC THANH TOÁN QUA MÃ ĐỊNH DANH HOẶC MÃ QR</Col>
@@ -210,18 +215,19 @@ const ThongTinThanhToan = (props: { setVisible: any }) => {
 				</>
 			)}
 
-			<div style={{ display: 'flex', justifyContent: 'center', marginTop: 18 }}>
+			<div style={{ marginTop: 18 }} className='form-footer'>
 				<Button onClick={() => setVisible(false)}>Đóng</Button>
 			</div>
 
 			<Modal
 				title='Thông tin thanh toán'
-				visible={visibleFormThanhToan}
-				onCancel={() => setVisibleFormThanhToan(false)}
+				visible={visibleForm}
+				onCancel={() => setVisibleForm(false)}
 				footer={null}
 				width={1000}
+				maskClosable={false}
 			>
-				<FormThanhToan setVisibleFormThanhToan={setVisibleFormThanhToan} />
+				<FormThanhToan />
 			</Modal>
 		</Card>
 	);
