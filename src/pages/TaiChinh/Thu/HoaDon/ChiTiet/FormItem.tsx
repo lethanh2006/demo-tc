@@ -19,7 +19,8 @@ const FormItemHoaDonChiTiet = (props: {
 	const { value = record?.billItems ?? [], onChange, isThanhToan } = props;
 	const { visibleForm, setVisibleForm, getAllModel, danhSach, deleteModel, postModel, selectedIds, setSelectedIds } =
 		useModel('thu.hoadonchitiet');
-	const getData = () => getAllModel(undefined, undefined, { billIdentityCode: record?._id });
+
+	const getData = () => record?._id && getAllModel(undefined, undefined, { billIdentityCode: record?._id });
 
 	useEffect(() => {
 		getData();
@@ -68,14 +69,14 @@ const FormItemHoaDonChiTiet = (props: {
 			dataIndex: 'unitAmount',
 			width: 80,
 			align: 'right',
-			render: (val) => val && inputFormat(val),
+			render: (val) => `${inputFormat(val)} VND`,
 		},
 		{ title: 'Số lượng', dataIndex: 'quantity', width: 60, align: 'center' },
 		{
 			title: 'Thành tiền',
 			width: 80,
 			align: 'right',
-			render: (val, rec) => inputFormat(rec.quantity * rec.unitAmount),
+			render: (val, rec) => `${inputFormat(rec.quantity * rec.unitAmount)} VND`,
 		},
 		{
 			title: 'Thao tác',
