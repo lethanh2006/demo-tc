@@ -16,11 +16,10 @@ import columns from './components/columns';
 // import ModalTraCuuDoiSoatNganHang from '@/pages/TaiChinh/Thu/ChiTietThu/components/ModalTraCuuDoiSoatNganHag';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
-	const { getModel, page, limit, handleEdit, deleteModel, setRecord, record } = useModel('thu.hoadon');
+	const { getModel, page, limit, handleEdit, deleteModel, setRecord } = useModel('thu.hoadon');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visibleImport, setVisibleImport] = useState(false);
 	const [visibleExport, setVisibleExport] = useState(false);
-	const [visibleTraCuu, setVisibleTraCuu] = useState(false);
 	const { idDotThu: dotThuCoDinh } = props;
 
 	const getData = () => getModel({ idDotThu: dotThuCoDinh });
@@ -102,9 +101,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				footer={null}
 				bodyStyle={{ padding: 0 }}
 				width={1000}
-				destroyOnClose
 			>
-				{record?._id ? <ThongTinThanhToan setVisible={setVisibleModal} /> : null}
+				<ThongTinThanhToan setVisible={setVisibleModal} />
 			</Modal>
 		</>
 	);
