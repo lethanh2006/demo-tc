@@ -6,14 +6,14 @@ import { ELoaiThanhToan } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { DownOutlined, EditOutlined, PrinterOutlined, UpOutlined } from '@ant-design/icons';
-import { Button, Col, Form, InputNumber, Popconfirm, Radio, Row, Space, Table, Segmented } from 'antd';
+import { Button, Col, Form, InputNumber, Popconfirm, Radio, Row, Segmented, Space, Table } from 'antd';
 import _ from 'lodash';
 import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
 const FormThanhToan = () => {
-	const { loading, danhSach, selectedIds, visibleForm, setVisibleForm } = useModel('thu.hoadonchitiet');
+	const { loading, danhSach, selectedIds, visibleThanhToan, setVisibleThanhToan } = useModel('thu.hoadonchitiet');
 	const [form] = Form.useForm();
 	const payList: Record<string, number> = Form.useWatch('payList', form);
 	const amountPay: number = Form.useWatch('amountPay', form) ?? 0;
@@ -23,14 +23,14 @@ const FormThanhToan = () => {
 	// TODO: In biên lai, Thanh toán
 
 	useEffect(() => {
-		if (!visibleForm) resetFieldsForm(form);
-	}, [visibleForm]);
+		if (!visibleThanhToan) resetFieldsForm(form);
+	}, [visibleThanhToan]);
 
 	/** Tự động điền số tiền nộp vào các Bill Items */
-	const onNop = () => {
+	const onNop = (amount: number = amountPay) => {
 		const data = [...dataHienThi].sort((a, b) => (a.quantity * a.unitAmount - b.quantity * b.unitAmount) * typePay);
 		const pay: any = {};
-		let remain = amountPay;
+		let remain = amount;
 		data.forEach((item) => {
 			if (remain > 0) {
 				const payItem = item.quantity * item.unitAmount - item.amountPaid;
@@ -45,7 +45,7 @@ const FormThanhToan = () => {
 	const onDien = () => {
 		const remain = _.sumBy(dataHienThi, (item) => item.quantity * item.unitAmount - item.amountPaid);
 		form.setFieldsValue({ amountPay: remain });
-		onNop();
+		onNop(remain);
 	};
 
 	const columns: IColumn<HoaDon.IBillItem>[] = [
@@ -140,7 +140,7 @@ const FormThanhToan = () => {
 				</Row>
 
 				<Space style={{ marginBottom: 12, marginTop: 12 }}>
-					<Button icon={<DownOutlined />} onClick={onNop}>
+					<Button icon={<DownOutlined />} onClick={() => onNop()}>
 						Nộp
 					</Button>
 					<Button icon={<UpOutlined />} onClick={onDien}>
@@ -228,7 +228,7 @@ const FormThanhToan = () => {
 						</Button>
 					</Popconfirm>
 
-					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+					<Button onClick={() => setVisibleThanhToan(false)}>Hủy</Button>
 				</div>
 			</Form>
 
