@@ -11,13 +11,13 @@ import FormThanhToan from './FormThanhToan';
 const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void }) => {
 	const { setVisible } = props;
 	const { record } = useModel('thu.hoadon');
-	const { selectedIds, setSelectedIds, visibleForm, setVisibleForm } = useModel('thu.hoadonchitiet');
+	const { selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan } = useModel('thu.hoadonchitiet');
 	const [activeTab, setActiveTab] = useState('1');
 	// TODO: Tách componen: thông tin thanh toán, hướng dẫn thanh toán
 
 	useEffect(() => {
-		if (!visibleForm) setSelectedIds([]);
-	}, [visibleForm, record?._id]);
+		setSelectedIds([]);
+	}, [record?._id]);
 
 	return (
 		<Card title='Thông tin thanh toán'>
@@ -81,7 +81,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void }) => {
 						<>
 							<ButtonExtend
 								disabled={record?.status === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU || !selectedIds?.length}
-								onClick={() => setVisibleForm(true)}
+								onClick={() => setVisibleThanhToan(true)}
 								icon={<AppstoreAddOutlined />}
 								type='primary'
 							>
@@ -221,8 +221,8 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void }) => {
 
 			<Modal
 				title='Thông tin thanh toán'
-				visible={visibleForm}
-				onCancel={() => setVisibleForm(false)}
+				visible={visibleThanhToan}
+				onCancel={() => setVisibleThanhToan(false)}
 				footer={null}
 				width={1000}
 				maskClosable={false}
