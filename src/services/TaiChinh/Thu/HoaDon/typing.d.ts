@@ -34,13 +34,12 @@ declare module HoaDon {
 
 	export interface IBillItem {
 		_id: string;
-		billIdentityCode: string;
+		billIdentityCode?: string;
 		maNguonThu: string;
 
 		//Khoản thu
 		maKhoanThu: string;
 		tenKhoanThu: string;
-		idKhoanThu: string;
 
 		//Mức thu
 		maMucThu: string;
@@ -51,6 +50,7 @@ declare module HoaDon {
 		amountPaid: number;
 		amountRemaining: number;
 		amountRefund: number;
+		heSo: number;
 		status: EMaTrangThaiThanhToan;
 	}
 }

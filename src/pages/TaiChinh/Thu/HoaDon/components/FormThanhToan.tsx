@@ -2,25 +2,33 @@ import MyDatePicker from '@/components/MyDatePicker';
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
-import { ELoaiThanhToan } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { DownOutlined, EditOutlined, PrinterOutlined, UpOutlined } from '@ant-design/icons';
-import { Button, Col, Form, InputNumber, Popconfirm, Radio, Row, Segmented, Space, Table } from 'antd';
+import { Button, Col, Form, InputNumber, Popconfirm, Radio, Row, Space, Table } from 'antd';
 import _ from 'lodash';
 import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
-const FormThanhToan = () => {
+const FormThanhToan = (props: { getData: () => void }) => {
+	const { getData } = props;
 	const { loading, danhSach, selectedIds, visibleThanhToan, setVisibleThanhToan } = useModel('thu.hoadonchitiet');
+	const { getSoDuViSinhVienModel, soDuVi, chuyenVienThanhToanModel } = useModel('thu.giaodich');
+	const { record: recHoaDon } = useModel('thu.hoadon');
 	const [form] = Form.useForm();
 	const payList: Record<string, number> = Form.useWatch('payList', form);
 	const amountPay: number = Form.useWatch('amountPay', form) ?? 0;
+	const totalPhaiNop = _.sum(Object.values(payList ?? {}));
+	const totalSauThanhToan = (soDuVi ?? 0) + amountPay - totalPhaiNop;
 	const typePay: number = Form.useWatch('typePay', form) ?? -1;
 	const dataHienThi = danhSach.filter((item) => selectedIds?.includes(item._id)) ?? [];
 
 	// TODO: In biên lai, Thanh toán
+
+	useEffect(() => {
+		if (recHoaDon?._id) getSoDuViSinhVienModel(recHoaDon?.userSsoId);
+	}, [recHoaDon?._id]);
 
 	useEffect(() => {
 		if (!visibleThanhToan) resetFieldsForm(form);
@@ -43,12 +51,37 @@ const FormThanhToan = () => {
 
 	/** Tự động tính số tiền cần thanh toán => Fill vào số tiền */
 	const onDien = () => {
-		const remain = _.sumBy(dataHienThi, (item) => item.quantity * item.unitAmount - item.amountPaid);
+		const remain = _.sumBy(dataHienThi, (item) => item.quantity * item.unitAmount - item.amountPaid - (soDuVi ?? 0));
 		form.setFieldsValue({ amountPay: remain });
 		onNop(remain);
 	};
 
-	const columns: IColumn<HoaDon.IBillItem>[] = [
+	const onChangePayList = (billItemId: string, amount: number) => {
+		const totalPhaiNop1 = _.sumBy(
+			Object.entries(payList).filter((item) => item[0] !== billItemId),
+			(item) => item[1],
+		);
+		form.setFieldsValue({ amountPay: totalPhaiNop1 + amount - (soDuVi ?? 0) });
+	};
+
+	const onFinish = (values: any) => {
+		const billItems = Object.entries(values?.payList).map(([billItemId, amount]) => ({ billItemId, amount }));
+		const data = {
+			...values,
+			billIdentityCode: recHoaDon?.identityCode,
+			billItems,
+		};
+
+		chuyenVienThanhToanModel(data)
+			.then(() => {
+				getSoDuViSinhVienModel(recHoaDon?.userSsoId);
+				setVisibleThanhToan(false);
+				getData();
+			})
+			.catch((err) => console.log(err));
+	};
+
+	const columns: IColumn<HoaDon.IBillItem & { index: number }>[] = [
 		{
 			title: 'Nội dung',
 			dataIndex: 'tenKhoanThu',
@@ -81,6 +114,7 @@ const FormThanhToan = () => {
 			render: (val, rec) => (
 				<Form.Item noStyle rules={[...rules.required]} name={['payList', rec?._id]}>
 					<InputNumber
+						onChange={(value) => onChangePayList(rec._id, value ?? 0)}
 						step={1000}
 						min={0}
 						max={rec.quantity * rec.unitAmount - rec.amountPaid}
@@ -97,27 +131,29 @@ const FormThanhToan = () => {
 
 	return (
 		<>
-			<Form layout='vertical' form={form}>
+			<Form layout='vertical' form={form} onFinish={onFinish}>
 				<Row gutter={[12, 0]}>
-					<Col span={24} md={8}>
-						<Form.Item label='Số tiền dư trong ví'>
-							<InputNumber
-								value={5000000}
-								disabled
-								addonAfter='VND'
-								formatter={inputFormat}
-								style={{ width: '100%' }}
-							/>
-						</Form.Item>
+					<Col span={24}>
+						<Col md={8}>
+							<Form.Item label='Số tiền dư trong ví'>
+								<InputNumber
+									value={soDuVi}
+									disabled
+									addonAfter='VND'
+									formatter={inputFormat}
+									style={{ width: '100%' }}
+								/>
+							</Form.Item>
+						</Col>
 					</Col>
-					<Col span={24} md={16}>
+					{/* <Col span={24} md={16}>
 						<Form.Item name='useWallet' label='Bạn có muốn sử dụng số tiền trong ví' rules={[...rules.required]}>
 							<Segmented options={['Có', 'Không']} />
 						</Form.Item>
-					</Col>
+					</Col> */}
 
 					<Col span={24} md={8}>
-						<Form.Item name='amountPay' label='Nhập số tiền nộp'>
+						<Form.Item name='amountPay' label='Số tiền sinh viên nộp thêm'>
 							<InputNumber
 								step={1000}
 								addonAfter='VND'
@@ -162,26 +198,36 @@ const FormThanhToan = () => {
 									const totalDue = _.sumBy(pageData, (item) => item.quantity * item.unitAmount);
 									const totalPaid = _.sumBy(pageData, (item) => item.amountPaid);
 									const totalRemain = totalDue - totalPaid;
-									const totalPhaiNop = _.sum(Object.values(payList ?? {}));
 
 									return (
-										<Table.Summary.Row>
-											<Table.Summary.Cell index={0} colSpan={2}>
-												<b>Tổng</b>
-											</Table.Summary.Cell>
-											<Table.Summary.Cell align={'right'} index={1}>
-												<b> {inputFormat(totalDue ?? 0)} VND</b>
-											</Table.Summary.Cell>
-											<Table.Summary.Cell align={'right'} index={2}>
-												<b>{inputFormat(totalPaid ?? 0)} VND</b>
-											</Table.Summary.Cell>
-											<Table.Summary.Cell align={'right'} index={3}>
-												<b>{inputFormat(totalRemain ?? 0)} VND</b>
-											</Table.Summary.Cell>
-											<Table.Summary.Cell align={'right'} index={4}>
-												<b>{inputFormat(totalPhaiNop ?? 0)} VND</b>
-											</Table.Summary.Cell>
-										</Table.Summary.Row>
+										<>
+											<Table.Summary.Row>
+												<Table.Summary.Cell index={0} colSpan={2}>
+													<b>Tổng</b>
+												</Table.Summary.Cell>
+												<Table.Summary.Cell align={'right'} index={1}>
+													<b> {inputFormat(totalDue ?? 0)} VND</b>
+												</Table.Summary.Cell>
+												<Table.Summary.Cell align={'right'} index={2}>
+													<b>{inputFormat(totalPaid ?? 0)} VND</b>
+												</Table.Summary.Cell>
+												<Table.Summary.Cell align={'right'} index={3}>
+													<b>{inputFormat(totalRemain ?? 0)} VND</b>
+												</Table.Summary.Cell>
+												<Table.Summary.Cell align={'right'} index={4}>
+													<b>{inputFormat(totalPhaiNop ?? 0)} VND</b>
+												</Table.Summary.Cell>
+											</Table.Summary.Row>
+
+											<Table.Summary.Row>
+												<Table.Summary.Cell index={0} colSpan={2}>
+													<b>Số tiền dư nợ sau khi thanh toán</b>
+												</Table.Summary.Cell>
+												<Table.Summary.Cell align={'right'} index={1}>
+													<b> {inputFormat(totalSauThanhToan ?? 0)} VND</b>
+												</Table.Summary.Cell>
+											</Table.Summary.Row>
+										</>
 									);
 								},
 							}}
@@ -190,10 +236,10 @@ const FormThanhToan = () => {
 
 					<Col span={24} md={8}>
 						<Form.Item
-							label='Thời gian thanh toán'
-							initialValue={moment()}
-							name='transactionDate'
+							name='thoiGianThanhToan'
 							rules={[...rules.required]}
+							label='Thời gian thanh toán'
+							initialValue={moment().toISOString()}
 						>
 							<MyDatePicker
 								showTime
@@ -203,7 +249,7 @@ const FormThanhToan = () => {
 							/>
 						</Form.Item>
 					</Col>
-					<Col span={24} md={16}>
+					{/* <Col span={24} md={16}>
 						<Form.Item
 							label='Loại thanh toán'
 							initialValue={ELoaiThanhToan.manual}
@@ -215,15 +261,19 @@ const FormThanhToan = () => {
 								<Radio value={ELoaiThanhToan.bank}>Gạch thanh toán ngân hàng</Radio>
 							</Radio.Group>
 						</Form.Item>
-					</Col>
+					</Col> */}
 				</Row>
 
 				<div className='form-footer'>
 					<Button icon={<PrinterOutlined />} onClick={() => {}}>
 						Xem trước biên lai
 					</Button>
-					<Popconfirm title='Bạn có chắc chắn muốn lưu lại thông tin thanh toán?' onConfirm={() => form.submit()}>
-						<Button loading={loading} icon={<EditOutlined />} type='primary'>
+					<Popconfirm
+						disabled={totalSauThanhToan < 0}
+						title='Bạn có chắc chắn muốn lưu lại thông tin thanh toán?'
+						onConfirm={() => form.submit()}
+					>
+						<Button disabled={totalSauThanhToan < 0} loading={loading} icon={<EditOutlined />} type='primary'>
 							Lưu lại
 						</Button>
 					</Popconfirm>

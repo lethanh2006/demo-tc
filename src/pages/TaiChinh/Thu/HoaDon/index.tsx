@@ -102,7 +102,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				bodyStyle={{ padding: 0 }}
 				width={1000}
 			>
-				<ThongTinThanhToan setVisible={setVisibleModal} />
+				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
 			</Modal>
 		</>
 	);

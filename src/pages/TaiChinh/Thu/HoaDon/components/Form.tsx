@@ -85,7 +85,7 @@ const FormChiTietThu = (props: any) => {
 					</Col>
 
 					<Col xs={24}>
-						<Form.Item name='items' label='Chi tiết' rules={!record?._id ? [...rules.required] : undefined}>
+						<Form.Item name='billItems' label='Chi tiết' rules={!record?._id ? [...rules.required] : undefined}>
 							<FormItemHoaDonChiTiet />
 						</Form.Item>
 					</Col>
