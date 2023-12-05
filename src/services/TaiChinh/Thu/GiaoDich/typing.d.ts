@@ -34,4 +34,16 @@ declare module GiaoDich {
 		userPhone: string;
 		userMetadata?: Record;
 	}
+
+	export interface TChuyenVienThanhToan {
+		billIdentityCode: string;
+		billItems: [
+			{
+				billItemId: string;
+				amount: number;
+			},
+		];
+		wallet: boolean;
+		thoiGianThanhToan: Date;
+	}
 }
