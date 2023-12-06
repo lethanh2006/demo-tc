@@ -121,6 +121,14 @@
 			},
 		],
 	},
+
+	{
+		name: 'UuDaiThanhToan',
+		path: './uu-dai-thanh-toan',
+		component: './DanhMuc/UuDaiThanhToan',
+		icon: 'ContainerOutlined',
+	},
+
 	{
 		name: 'Quy',
 		path: './quy',

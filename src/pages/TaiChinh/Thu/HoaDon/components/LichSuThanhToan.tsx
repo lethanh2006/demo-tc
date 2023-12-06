@@ -9,7 +9,7 @@ import { useModel } from 'umi';
 
 const LichSuThanhToan = () => {
 	const { record } = useModel('thu.hoadon');
-	const { getAllModel, danhSach } = useModel('giaodich');
+	const { getAllModel, danhSach } = useModel('thu.giaodich');
 
 	const getData = () => record?._id && getAllModel(undefined, undefined, { identityCode: record?.identityCode });
 
