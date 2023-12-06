@@ -2,6 +2,7 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import { transactionPaymentType, type ETransactionPaymentType } from '@/services/TaiChinh/constant';
+import { inputFormat } from '@/utils/utils';
 import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -21,6 +22,7 @@ const LichSuThanhToan = () => {
 			title: 'Số tiền',
 			dataIndex: 'amount',
 			width: 100,
+			render: (val) => `${inputFormat(val)} VND`,
 		},
 		{
 			title: 'Thời gian',
