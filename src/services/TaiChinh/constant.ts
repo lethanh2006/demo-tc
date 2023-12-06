@@ -183,7 +183,7 @@ export enum ETransactionPaymentType {
 	MOMO_WALLET = 'momo-wallet',
 }
 
-export const MapKeyTransactionPaymentType = {
+export const transactionPaymentType = {
 	[ETransactionPaymentType.BANK]: 'Chuyển khoản ngân hàng',
 	[ETransactionPaymentType.MANUAL]: 'Chuyên viên cập nhật',
 	[ETransactionPaymentType.MOMO_WALLET]: 'Ví Momo',
