@@ -33,7 +33,7 @@ const FormUuDaiThanhToan = (props: any) => {
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24} md={12}>
 						<Form.Item name='ma' label='Mã ưu đãi' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
-							<Input placeholder='Nhập mã ưu đãi' />
+							<Input placeholder='Nhập mã ưu đãi' disabled={edit} />
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
@@ -60,15 +60,30 @@ const FormUuDaiThanhToan = (props: any) => {
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
-						<Form.Item name='mucPhiApDung' label='Mức phí áp dụng' rules={[...rules.required]}>
+						<Form.Item
+							name='mucPhiApDung'
+							label='Ngưỡng hưởng ưu đãi'
+							rules={[...rules.required]}
+							tooltip='Nếu sinh viên đóng trước mức phí này thì sẽ được hưởng ưu đãi'
+						>
 							<InputNumber
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
-								placeholder='Nhập mức phí áp dụng'
+								placeholder='Nhập ngưỡng hưởng ưu đãi'
 								addonAfter='VND'
 								min={0}
 							/>
+						</Form.Item>
+					</Col>
+					<Col span={24} md={12}>
+						<Form.Item
+							name='soLuong'
+							label='Số lượng'
+							rules={[...rules.required]}
+							tooltip='Số lượng ưu đãi sinh viên có được khi đóng trước mức phí'
+						>
+							<InputNumber step={1} min={1} style={{ width: '100%' }} placeholder='Nhập số lượng' />
 						</Form.Item>
 					</Col>
 

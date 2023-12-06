@@ -13,7 +13,7 @@ export default {
 	'menu.Thu.DotThu': 'Đợt thu',
 	'menu.Thu.ChiTietThu': 'Khoản thu',
 	'menu.Thu.DoiSoat': 'Đối soát',
-	'menu.Thu.LichSuThanhToan': 'Lịch sử thanh toán',
+	'menu.Thu.LichSuThanhToan': 'Lịch sử giao dịch',
 
 	'menu.Chi': 'Thông tin chi',
 	'menu.Chi.NguonChi': 'Nguồn chi',

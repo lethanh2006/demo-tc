@@ -5,7 +5,14 @@ import { type IColumn } from '@/components/Table/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { BankOutlined, DeleteOutlined, EditOutlined, ExportOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import {
+	BankOutlined,
+	DeleteOutlined,
+	EditOutlined,
+	ExportOutlined,
+	RetweetOutlined,
+	UnorderedListOutlined,
+} from '@ant-design/icons';
 import { Button, Dropdown, Menu, Modal, Popconfirm, Tag } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -141,29 +148,21 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				Form={Form}
 				widthDrawer={1000}
 				otherButtons={[
-					<>
-						<Dropdown
-							key='import'
-							overlay={
-								<Menu>
-									<Menu.Item key='1' icon={<ExportOutlined />} onClick={() => setVisibleExport(true)}>
-										Xuất đối soát
-									</Menu.Item>
-									<Menu.Item key='2' icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)}>
-										Đối soát với ngân hàng
-									</Menu.Item>
-								</Menu>
-							}
-						>
-							<Button>Đối soát</Button>
-						</Dropdown>
-						{/* <Button key='export' icon={<ExportOutlined />} onClick={() => setVisibleExport(true)}>
-							Xuất đối soát
-						</Button>
-						<Button icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)}>
-							Đối soát với ngân hàng
-						</Button> */}
-					</>,
+					<Dropdown
+						key='import'
+						overlay={
+							<Menu>
+								<Menu.Item key='1' icon={<ExportOutlined />} onClick={() => setVisibleExport(true)}>
+									Xuất đối soát
+								</Menu.Item>
+								<Menu.Item key='2' icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)}>
+									Đối soát với ngân hàng
+								</Menu.Item>
+							</Menu>
+						}
+					>
+						<Button icon={<RetweetOutlined />}>Đối soát</Button>
+					</Dropdown>,
 				]}
 			/>
 

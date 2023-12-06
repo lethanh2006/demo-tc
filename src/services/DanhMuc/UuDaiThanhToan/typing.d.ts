@@ -12,5 +12,6 @@ declare module UuDaiThanhToan {
 		maKhoanThuApDung: string;
 		khoanThuApDung?: KhoanThu.Record;
 		mucPhiApDung: number;
+		soLuong: number;
 	}
 }

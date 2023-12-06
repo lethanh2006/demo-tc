@@ -105,15 +105,15 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 				getData={getData}
 				dependencies={[page, limit, kieuThanhToan]}
 				modelName='thu.giaodich'
-				title='Lịch sử thanh toán'
+				title='Lịch sử giao dịch'
 				otherButtons={[
 					<Select
 						value={kieuThanhToan}
 						onChange={(val) => setKieuThanhToan(val)}
 						options={[
 							{ value: 1, label: 'Tất cả giao dịch' },
-							{ value: 2, label: 'Sinh viên nộp tiền' },
-							{ value: 3, label: 'Thanh toán dịch vụ' },
+							{ value: 2, label: 'Nộp tiền' },
+							{ value: 3, label: 'Thanh toán' },
 							{ value: 4, label: 'Hoàn trả' },
 						]}
 						placeholder='Chọn giao dịch'
