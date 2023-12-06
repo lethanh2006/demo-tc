@@ -95,12 +95,6 @@ export const EMauTrangThaiThanhToan = {
 	[ETrangThaiThanhToan[EMaTrangThaiThanhToan.DONG]]: undefined,
 };
 
-export const ELoaiGiaoDich = {
-	editPaid: 'asd',
-	pay: 'asd',
-	refund: 'asd',
-};
-
 export enum ELoaiThanhToan {
 	bank = 'bank',
 	manual = 'manual',
@@ -157,12 +151,6 @@ export const LoaiXuatHoaDon = {
 	[ELoaiXuatHoaDon.NHAP]: 'Xuất nháp',
 	[ELoaiXuatHoaDon.TRUC_TIEP]: 'Xuất trực tiếp',
 };
-
-export enum EHinhThucThanhToanTien {
-	TIEN_MAT = 'Tiền mặt',
-	CHUYEN_KHOAN = 'Chuyển khoản',
-	QUET_QR = 'Quét QR',
-}
 
 export enum ECurrency {
 	VND = 'VND',

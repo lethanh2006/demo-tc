@@ -8,9 +8,8 @@ import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 
-const GiaoDichPage = (props: { idDotThu?: string }) => {
-	const { idDotThu } = props;
-	const { getModel, page, limit } = useModel('giaodich');
+const GiaoDichPage = () => {
+	const { getModel, page, limit } = useModel('thu.giaodich');
 	const [kieuThanhToan, setKieuThanhToan] = useState<number>(1);
 
 	const getData = () => {
@@ -117,8 +116,8 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 				buttons={{ create: false }}
 				columns={columns}
 				getData={getData}
-				dependencies={[page, limit, kieuThanhToan, idDotThu]}
-				modelName='giaodich'
+				dependencies={[page, limit, kieuThanhToan]}
+				modelName='thu.giaodich'
 				title='Lịch sử thanh toán'
 				otherButtons={[
 					<Select

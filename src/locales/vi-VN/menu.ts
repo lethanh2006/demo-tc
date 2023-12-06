@@ -22,6 +22,8 @@ export default {
 	'menu.Chi.DotChi': 'Đợt chi',
 	'menu.Chi.ChiTietChi': 'Chi tiết chi',
 
+	'menu.UuDaiThanhToan': 'Ưu đãi thanh toán',
+
 	'menu.Quy': 'Thông tin quỹ',
 	'menu.BaoCaoThongKe': 'Báo cáo thống kê',
 };
