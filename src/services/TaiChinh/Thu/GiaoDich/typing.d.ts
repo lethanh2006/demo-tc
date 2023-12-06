@@ -3,6 +3,7 @@ import type { ETransactionPaymentType, ETransactionSourceType, ETransactionStatu
 declare module GiaoDich {
 	export interface IRecord extends IKhacHang, IChuyenVien {
 		_id: string;
+		idDotThu: string;
 		paymentType: ETransactionPaymentType;
 		status: ETransactionStatus;
 		identityCode: string;
