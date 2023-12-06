@@ -14,7 +14,8 @@ import { useModel } from 'umi';
 
 const FormThanhToan = (props: { getData: () => void }) => {
 	const { getData } = props;
-	const { loading, danhSach, selectedIds, visibleThanhToan, setVisibleThanhToan } = useModel('thu.hoadonchitiet');
+	const { loading, danhSach, selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan, getAllModel } =
+		useModel('thu.hoadonchitiet');
 	const { getSoDuViSinhVienModel, soDuVi, chuyenVienThanhToanModel } = useModel('thu.giaodich');
 	const { record: recHoaDon } = useModel('thu.hoadon');
 	const [form] = Form.useForm();
@@ -24,6 +25,9 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	const totalSauThanhToan = (soDuVi ?? 0) + amountPay - totalPhaiNop;
 	const typePay: number = Form.useWatch('typePay', form) ?? -1;
 	const dataHienThi = danhSach.filter((item) => selectedIds?.includes(item._id)) ?? [];
+
+	const getBillItems = () =>
+		recHoaDon?._id && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
 
 	// TODO: In biên lai, Thanh toán
 
@@ -72,9 +76,10 @@ const FormThanhToan = (props: { getData: () => void }) => {
 
 		chuyenVienThanhToanModel(data)
 			.then(() => {
-				getSoDuViSinhVienModel(recHoaDon?.userSsoId);
-				setVisibleThanhToan(false);
+				setSelectedIds([]);
 				getData();
+				getBillItems();
+				setVisibleThanhToan(false);
 			})
 			.catch((err) => console.log(err));
 	};
