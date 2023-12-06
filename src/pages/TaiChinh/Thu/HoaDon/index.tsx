@@ -13,6 +13,7 @@ import { useState } from 'react';
 import { useModel } from 'umi';
 import Form from './components/Form';
 import ThongTinThanhToan from './components/ThongTinThanhToan';
+import SelectDotThu from '../DotThu/components/SelectDotThu';
 // import ModalImportChiTietThu from './ModalImportChiTietThu';
 // import ThongTinThanhToan from './ThongTinThanhToan';
 // import ModalExportDoiSoat from './ModalExportDoiSoat';
@@ -59,6 +60,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			width: 180,
 			render: (val, rec) => rec.dotThu?.tenDot,
 			hide: !!dotThuCoDinh,
+			filterType: 'customselect',
+			filterCustomSelect: <SelectDotThu multiple hasCreate={false} />,
 		},
 		{
 			title: 'Khoản thu',

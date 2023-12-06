@@ -8,9 +8,10 @@ import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 
-const GiaoDichPage = () => {
+const GiaoDichPage = (props: { idDotThu?: string }) => {
 	const { getModel, page, limit } = useModel('thu.giaodich');
 	const [kieuThanhToan, setKieuThanhToan] = useState<number>(1);
+	const { idDotThu } = props;
 
 	const getData = () => {
 		let condition: any = undefined;
@@ -26,7 +27,7 @@ const GiaoDichPage = () => {
 				break;
 		}
 
-		return getModel(condition);
+		return getModel({ ...condition, idDotThu });
 	};
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
@@ -98,6 +99,7 @@ const GiaoDichPage = () => {
 	return (
 		<>
 			<TableBase
+				hideCard={!!props.idDotThu}
 				buttons={{ create: false }}
 				columns={columns}
 				getData={getData}

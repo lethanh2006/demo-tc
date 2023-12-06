@@ -1,5 +1,5 @@
 import DonutChart from '@/components/Chart/DonutChart';
-import { MapKeyLoaiThanhToan } from '@/services/TaiChinh/constant';
+import { transactionPaymentLabel } from '@/services/TaiChinh/constant';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
@@ -12,7 +12,7 @@ const ThongKeThuTheoHinhThucThanhToan = (props: { dotThu?: string }) => {
 	return (
 		<DonutChart
 			showTotal
-			xAxis={dataThongKeTheoHinhThucThanhToan.map((item) => MapKeyLoaiThanhToan[item.paymentType])}
+			xAxis={dataThongKeTheoHinhThucThanhToan.map((item) => transactionPaymentLabel[item.paymentType])}
 			yAxis={[dataThongKeTheoHinhThucThanhToan.map((item) => item?.count)]}
 			yLabel={['Số tiền']}
 			height={300}
