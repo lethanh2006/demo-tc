@@ -65,7 +65,7 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 
 			<Form.Item name='unitAmount' label='Số tiền phải thu' rules={[...rules.required]}>
 				<InputNumber
-					placeholder='Số tiền phải thu'
+					placeholder='Nhập số tiền phải thu'
 					min={0}
 					// addonAfter={selectAfter}
 					style={{ width: '100%' }}
@@ -76,11 +76,11 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 			</Form.Item>
 
 			<Form.Item name='heSo' label='Hệ số' rules={[...rules.required]}>
-				<InputNumber placeholder='Hệ số' min={1} style={{ width: '100%' }} />
+				<InputNumber placeholder='Nhập hệ số' min={0} style={{ width: '100%' }} />
 			</Form.Item>
 
 			<Form.Item name='quantity' label='Số lượng' rules={[...rules.required]}>
-				<InputNumber placeholder='Số lượng' min={1} style={{ width: '100%' }} />
+				<InputNumber placeholder='Nhập số lượng' min={1} style={{ width: '100%' }} />
 			</Form.Item>
 
 			<div className='form-footer'>
