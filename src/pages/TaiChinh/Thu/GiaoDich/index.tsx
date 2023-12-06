@@ -12,7 +12,9 @@ const GiaoDichPage = () => {
 	const { getModel, page, limit, condition, setCondition } = useModel('giaodich');
 	const [kieuThanhToan, setKieuThanhToan] = useState<number>(1);
 
-	const getData = () => {
+	const getData = () => getModel(condition);
+
+	useEffect(() => {
 		switch (kieuThanhToan) {
 			case 1:
 				setCondition(undefined);
@@ -26,15 +28,10 @@ const GiaoDichPage = () => {
 			case 4:
 				setCondition({ fromAccount: ETransactionSourceType.UNIVERSITY, toAccount: ETransactionSourceType.WALLET });
 				break;
+
 			default:
-				return null;
+				return undefined;
 		}
-
-		return getModel(condition);
-	};
-
-	useEffect(() => {
-		getData();
 	}, [kieuThanhToan]);
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
