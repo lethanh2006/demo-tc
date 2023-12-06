@@ -23,13 +23,17 @@ import ModalTraCuuDoiSoatNganHang from './components/ModalTraCuuDoiSoatNganHag';
 import ThongTinThanhToan from './components/ThongTinThanhToan';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
-	const { getModel, page, limit, handleEdit, deleteModel, setRecord } = useModel('thu.hoadon');
+	const { getModel, page, limit, handleEdit, deleteModel, record, setRecord } = useModel('thu.hoadon');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visibleExport, setVisibleExport] = useState(false);
 	const [visibleTraCuu, setVisibleTraCuu] = useState(false);
 	const { idDotThu: dotThuCoDinh } = props;
 
-	const getData = () => getModel({ idDotThu: dotThuCoDinh });
+	const getData = () =>
+		getModel({ idDotThu: dotThuCoDinh }).then((res) => {
+			// Sau khi thanh toán => Get lại danh sách và set lại record hóa đơn hiện tại
+			if (record?._id) setRecord(res.find((item) => item._id === record._id));
+		});
 
 	const handleDetail = (rec: HoaDon.IRecord) => {
 		setRecord(rec);

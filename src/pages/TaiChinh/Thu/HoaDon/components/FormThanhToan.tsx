@@ -29,10 +29,10 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	const getBillItems = () =>
 		recHoaDon?._id && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
 
-	// TODO: In biên lai, Thanh toán
+	// TODO: In biên lai
 
 	useEffect(() => {
-		if (!visibleThanhToan) resetFieldsForm(form);
+		if (!visibleThanhToan) resetFieldsForm(form, { typePay: -1, thoiGianThanhToan: moment().toISOString() });
 		else if (recHoaDon?.userSsoId) getSoDuViSinhVienModel(recHoaDon?.userSsoId);
 	}, [recHoaDon?.userSsoId, visibleThanhToan]);
 
@@ -170,7 +170,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 						</Form.Item>
 					</Col>
 					<Col span={24} md={16}>
-						<Form.Item name='typePay' label={'Chọn kiểu nộp'} initialValue={-1}>
+						<Form.Item name='typePay' label={'Chọn kiểu nộp'}>
 							<Radio.Group>
 								<Radio value={-1}>Nộp các khoản từ lớn đến nhỏ</Radio>
 								<Radio value={1}>Nộp các khoản từ nhỏ đến lớn</Radio>
@@ -239,12 +239,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 					</Col>
 
 					<Col span={24} md={8}>
-						<Form.Item
-							name='thoiGianThanhToan'
-							rules={[...rules.required]}
-							label='Thời gian thanh toán'
-							initialValue={moment().toISOString()}
-						>
+						<Form.Item name='thoiGianThanhToan' rules={[...rules.required]} label='Thời gian thanh toán'>
 							<MyDatePicker
 								showTime
 								format='HH:mm DD/MM/YYYY'
