@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { useModel } from 'umi';
 
 const GiaoDichPage = () => {
-	const { getModel, page, limit } = useModel('giaodich');
+	const { getModel, page, limit } = useModel('thu.giaodich');
 	const [kieuThanhToan, setKieuThanhToan] = useState<number>(1);
 
 	const getData = () => {
@@ -102,7 +102,7 @@ const GiaoDichPage = () => {
 				columns={columns}
 				getData={getData}
 				dependencies={[page, limit, kieuThanhToan]}
-				modelName='giaodich'
+				modelName='thu.giaodich'
 				title='Lịch sử thanh toán'
 				otherButtons={[
 					<Select

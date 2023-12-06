@@ -1,0 +1,93 @@
+import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/SelectKhoanThu';
+import { ELoaiUuDaiThanhToan, loaiUuDaiThanhToan } from '@/services/DanhMuc/constant';
+import rules from '@/utils/rules';
+import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
+import { Button, Card, Col, Form, Input, InputNumber, Row, Select } from 'antd';
+import { useEffect } from 'react';
+import { useModel } from 'umi';
+
+const FormUuDaiThanhToan = (props: any) => {
+	const [form] = Form.useForm();
+	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm } = useModel('danhmuc.uudai');
+	const { title } = props;
+
+	useEffect(() => {
+		if (!visibleForm) resetFieldsForm(form);
+		else if (record?._id) form.setFieldsValue(record);
+	}, [record?._id, visibleForm]);
+
+	const onFinish = async (values: any) => {
+		if (edit) {
+			putModel(record?._id ?? '', values)
+				.then()
+				.catch((er) => console.log(er));
+		} else
+			postModel(values)
+				.then()
+				.catch((er) => console.log(er));
+	};
+
+	return (
+		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
+			<Form onFinish={onFinish} form={form} layout='vertical'>
+				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+					<Col span={24} md={12}>
+						<Form.Item name='ma' label='Mã ưu đãi' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
+							<Input placeholder='Nhập mã ưu đãi' />
+						</Form.Item>
+					</Col>
+					<Col span={24} md={12}>
+						<Form.Item name='ten' label='Tên ưu đãi' rules={[...rules.required, ...rules.text, ...rules.length(250)]}>
+							<Input placeholder='Nhập tên ưu đãi' />
+						</Form.Item>
+					</Col>
+
+					<Col span={24} md={12}>
+						<Form.Item name='loai' label='Loại ưu đãi' rules={[...rules.required]}>
+							<Select
+								options={Object.values(ELoaiUuDaiThanhToan).map((item) => ({
+									key: item,
+									value: item,
+									label: loaiUuDaiThanhToan[item],
+								}))}
+								placeholder='Nhập loại ưu đãi'
+							/>
+						</Form.Item>
+					</Col>
+					<Col span={24} md={12}>
+						<Form.Item name='maKhoanThuApDung' label='Loại khoản thu áp dụng' rules={[...rules.required]}>
+							<SelectKhoanThu selectMa />
+						</Form.Item>
+					</Col>
+					<Col span={24} md={12}>
+						<Form.Item name='mucPhiApDung' label='Mức phí áp dụng' rules={[...rules.required]}>
+							<InputNumber
+								style={{ width: '100%' }}
+								formatter={inputFormat}
+								parser={inputParse}
+								placeholder='Nhập mức phí áp dụng'
+								addonAfter='VND'
+								min={0}
+							/>
+						</Form.Item>
+					</Col>
+
+					<Col span={24}>
+						<Form.Item name='moTa' label='Mô tả' rules={[...rules.text, ...rules.length(5000)]}>
+							<Input.TextArea />
+						</Form.Item>
+					</Col>
+				</Row>
+
+				<div className='form-footer'>
+					<Button loading={formSubmiting} htmlType='submit' type='primary'>
+						{!edit ? 'Thêm mới' : 'Lưu lại'}
+					</Button>
+					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+				</div>
+			</Form>
+		</Card>
+	);
+};
+
+export default FormUuDaiThanhToan;
