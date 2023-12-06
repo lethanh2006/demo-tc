@@ -2,28 +2,24 @@ import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
-import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { DeleteOutlined, EditOutlined, ExportOutlined, ImportOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import { BankOutlined, DeleteOutlined, EditOutlined, ExportOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { Button, Dropdown, Menu, Modal, Popconfirm, Tag } from 'antd';
-import fileDownload from 'js-file-download';
 import { useState } from 'react';
 import { useModel } from 'umi';
-import Form from './components/Form';
-import ThongTinThanhToan from './components/ThongTinThanhToan';
 import SelectDotThu from '../DotThu/components/SelectDotThu';
-// import ModalImportChiTietThu from './ModalImportChiTietThu';
-// import ThongTinThanhToan from './ThongTinThanhToan';
-// import ModalExportDoiSoat from './ModalExportDoiSoat';
-// import ModalTraCuuDoiSoatNganHang from '@/pages/TaiChinh/Thu/ChiTietThu/components/ModalTraCuuDoiSoatNganHag';
+import Form from './components/Form';
+import ModalExportDoiSoat from './components/ModalExportDoiSoat';
+import ModalTraCuuDoiSoatNganHang from './components/ModalTraCuuDoiSoatNganHag';
+import ThongTinThanhToan from './components/ThongTinThanhToan';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { getModel, page, limit, handleEdit, deleteModel, setRecord } = useModel('thu.hoadon');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
-	const [visibleImport, setVisibleImport] = useState(false);
 	const [visibleExport, setVisibleExport] = useState(false);
+	const [visibleTraCuu, setVisibleTraCuu] = useState(false);
 	const { idDotThu: dotThuCoDinh } = props;
 
 	const getData = () => getModel({ idDotThu: dotThuCoDinh });
@@ -137,7 +133,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			<TableBase
 				columns={columns}
 				getData={getData}
-				buttons={{ create: !dotThuCoDinh }}
+				buttons={{ create: !dotThuCoDinh, import: true, export: true }}
 				hideCard={!!dotThuCoDinh}
 				dependencies={[page, limit, dotThuCoDinh]}
 				modelName='thu.hoadon'
@@ -145,31 +141,29 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				Form={Form}
 				widthDrawer={1000}
 				otherButtons={[
-					<Dropdown
-						key='import'
-						overlay={
-							<Menu>
-								<Menu.Item
-									key='1'
-									onClick={() =>
-										getTemplateImport().then((response) => {
-											fileDownload(response.data, 'Biểu mẫu import Chi tiết thu.xlsx');
-										})
-									}
-								>
-									Tải biểu mẫu
-								</Menu.Item>
-								<Menu.Item key='2' onClick={() => setVisibleImport(true)}>
-									Nhập dữ liệu
-								</Menu.Item>
-							</Menu>
-						}
-					>
-						<Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
-					</Dropdown>,
-					<Button key='export' icon={<ExportOutlined />} onClick={() => setVisibleExport(true)}>
-						Xuất đối soát
-					</Button>,
+					<>
+						<Dropdown
+							key='import'
+							overlay={
+								<Menu>
+									<Menu.Item key='1' icon={<ExportOutlined />} onClick={() => setVisibleExport(true)}>
+										Xuất đối soát
+									</Menu.Item>
+									<Menu.Item key='2' icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)}>
+										Đối soát với ngân hàng
+									</Menu.Item>
+								</Menu>
+							}
+						>
+							<Button>Đối soát</Button>
+						</Dropdown>
+						{/* <Button key='export' icon={<ExportOutlined />} onClick={() => setVisibleExport(true)}>
+							Xuất đối soát
+						</Button>
+						<Button icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)}>
+							Đối soát với ngân hàng
+						</Button> */}
+					</>,
 				]}
 			/>
 
@@ -182,6 +176,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			>
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
 			</Modal>
+			<ModalExportDoiSoat visible={visibleExport} setVisible={setVisibleExport} />
+			<ModalTraCuuDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} />
 		</>
 	);
 };
