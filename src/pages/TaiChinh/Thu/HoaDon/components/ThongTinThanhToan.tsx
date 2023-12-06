@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 import FormThanhToan from './FormThanhToan';
+import LichSuThanhToan from './LichSuThanhToan';
 
 const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData: () => void }) => {
 	const { setVisible, getData } = props;
@@ -91,7 +92,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 							<FormItemHoaDonChiTiet isThanhToan />
 						</>
 					) : (
-						<>Lịch sửa thanh toán</>
+						<LichSuThanhToan />
 					)}
 				</Col>
 			</Row>
