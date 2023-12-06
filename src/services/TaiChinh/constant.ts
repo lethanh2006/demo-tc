@@ -183,11 +183,23 @@ export enum ETransactionPaymentType {
 	MOMO_WALLET = 'momo-wallet',
 }
 
+export const MapKeyTransactionPaymentType = {
+	[ETransactionPaymentType.BANK]: 'Thanh toán bằng mã định danh',
+	[ETransactionPaymentType.MANUAL]: 'Chuyên viên cập nhật',
+	[ETransactionPaymentType.MOMO_WALLET]: 'Ví Momo',
+};
+
 export enum ETransactionSourceType {
 	EXTERNAL = 'external',
 	WALLET = 'wallet',
 	UNIVERSITY = 'university',
 }
+
+export const MapKeyTransactionSourceType = {
+	[ETransactionSourceType.EXTERNAL]: 'Sinh viên nộp tiền',
+	[ETransactionSourceType.WALLET]: 'Hoàn trả',
+	[ETransactionSourceType.UNIVERSITY]: 'Thanh toán dịch vụ',
+};
 
 export enum ETransactionStatus {
 	PENDING = 'pending',
