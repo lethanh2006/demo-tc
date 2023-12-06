@@ -183,7 +183,7 @@ export enum ETransactionPaymentType {
 	MOMO_WALLET = 'momo-wallet',
 }
 
-export const transactionPaymentType = {
+export const transactionPaymentLabel: Record<ETransactionPaymentType, string> = {
 	[ETransactionPaymentType.BANK]: 'Chuyển khoản ngân hàng',
 	[ETransactionPaymentType.MANUAL]: 'Chuyên viên cập nhật',
 	[ETransactionPaymentType.MOMO_WALLET]: 'Ví Momo',
@@ -192,7 +192,7 @@ export const transactionPaymentType = {
 export enum ETransactionSourceType {
 	EXTERNAL = 'external',
 	WALLET = 'wallet',
-	UNIVERSITY = 'university',
+	SYSTEM = 'system',
 }
 
 export enum ETransactionStatus {

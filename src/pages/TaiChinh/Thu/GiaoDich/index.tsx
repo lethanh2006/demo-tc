@@ -1,65 +1,61 @@
 import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
-import { ETransactionPaymentType, ETransactionSourceType, transactionPaymentType } from '@/services/TaiChinh/constant';
-import { inputFormat } from '@/utils/utils';
+import { ETransactionPaymentType, ETransactionSourceType, transactionPaymentLabel } from '@/services/TaiChinh/constant';
+import { formatPhoneNumber, inputFormat } from '@/utils/utils';
 import { Select } from 'antd';
 import moment from 'moment';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useModel } from 'umi';
 
 const GiaoDichPage = () => {
-	const { getModel, page, limit, condition, setCondition } = useModel('giaodich');
+	const { getModel, page, limit } = useModel('giaodich');
 	const [kieuThanhToan, setKieuThanhToan] = useState<number>(1);
 
-	const getData = () => getModel(condition);
-
-	useEffect(() => {
+	const getData = () => {
+		let condition: any = undefined;
 		switch (kieuThanhToan) {
-			case 1:
-				setCondition(undefined);
-				break;
 			case 2:
-				setCondition({ fromAccount: ETransactionSourceType.EXTERNAL, toAccount: ETransactionSourceType.WALLET });
+				condition = { fromAccount: ETransactionSourceType.EXTERNAL, toAccount: ETransactionSourceType.WALLET };
 				break;
 			case 3:
-				setCondition({ fromAccount: ETransactionSourceType.WALLET, toAccount: ETransactionSourceType.UNIVERSITY });
+				condition = { fromAccount: ETransactionSourceType.WALLET, toAccount: ETransactionSourceType.SYSTEM };
 				break;
 			case 4:
-				setCondition({ fromAccount: ETransactionSourceType.UNIVERSITY, toAccount: ETransactionSourceType.WALLET });
+				condition = { fromAccount: ETransactionSourceType.SYSTEM, toAccount: ETransactionSourceType.WALLET };
 				break;
-
-			default:
-				return undefined;
 		}
-	}, [kieuThanhToan]);
+
+		return getModel(condition);
+	};
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
 		{
 			title: 'Mã TT',
 			dataIndex: 'identityCode',
-			width: 80,
+			width: 120,
 			align: 'center',
 			filterType: 'string',
 		},
 		{
 			title: 'Mã SV',
 			dataIndex: 'userCode',
-			width: 80,
+			width: 120,
 			align: 'center',
 			filterType: 'string',
 		},
 		{
 			title: 'Họ và tên',
 			dataIndex: 'userFullname',
-			width: 120,
+			width: 170,
 			filterType: 'string',
 		},
 		{
 			title: 'SĐT',
 			dataIndex: 'userPhone',
-			width: 100,
+			width: 120,
 			filterType: 'string',
+			render: (val) => val && formatPhoneNumber(val),
 		},
 		// {
 		// 	title: 'Email',
@@ -70,11 +66,13 @@ const GiaoDichPage = () => {
 		{
 			title: 'Số tiền',
 			dataIndex: 'amount',
-			width: 100,
+			width: 120,
 			filterType: 'number',
+			align: 'right',
 			sortable: true,
 			render: (val) => `${inputFormat(val)} VND`,
 		},
+		{ title: 'Người thực hiện', dataIndex: 'payerFullname', width: 150, filterType: 'string' },
 		{
 			title: 'Thời gian',
 			dataIndex: 'transactionDate',
@@ -82,19 +80,18 @@ const GiaoDichPage = () => {
 			align: 'center',
 			filterType: 'datetime',
 			sortable: true,
-			render: (val, rec) => (val ? moment(val).format('HH:mm DD/MM/YYYY') : 'Không có dữ liệu'),
+			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
 		},
-		{ title: 'Người thực hiện', dataIndex: 'payerFullname', width: 120 },
 		{
 			title: 'Hình thức',
 			dataIndex: 'paymentType',
 			width: 120,
 			filterType: 'select',
 			filterData: Object.values(ETransactionPaymentType)?.map((val) => ({
-				label: transactionPaymentType?.[val],
+				label: transactionPaymentLabel[val],
 				value: val,
 			})),
-			render: (val: ETransactionPaymentType, rec) => transactionPaymentType?.[val as ETransactionPaymentType] ?? '',
+			render: (val: ETransactionPaymentType) => transactionPaymentLabel[val] ?? '',
 		},
 	];
 
@@ -104,24 +101,25 @@ const GiaoDichPage = () => {
 				buttons={{ create: false }}
 				columns={columns}
 				getData={getData}
-				dependencies={[page, limit, condition]}
+				dependencies={[page, limit, kieuThanhToan]}
 				modelName='giaodich'
 				title='Lịch sử thanh toán'
-			>
-				<Select
-					value={kieuThanhToan}
-					onChange={(val) => setKieuThanhToan(val)}
-					options={[
-						{ value: 1, label: 'Tất cả giao dịch' },
-						{ value: 2, label: 'Sinh viên nộp tiền' },
-						{ value: 3, label: 'Thanh toán dịch vụ' },
-						{ value: 4, label: 'Hoàn trả' },
-					]}
-					optionFilterProp='label'
-					placeholder='Chọn giao dịch'
-					style={{ width: 250 }}
-				/>
-			</TableBase>
+				otherButtons={[
+					<Select
+						value={kieuThanhToan}
+						onChange={(val) => setKieuThanhToan(val)}
+						options={[
+							{ value: 1, label: 'Tất cả giao dịch' },
+							{ value: 2, label: 'Sinh viên nộp tiền' },
+							{ value: 3, label: 'Thanh toán dịch vụ' },
+							{ value: 4, label: 'Hoàn trả' },
+						]}
+						placeholder='Chọn giao dịch'
+						style={{ width: 250 }}
+						key='select'
+					/>,
+				]}
+			/>
 		</>
 	);
 };
