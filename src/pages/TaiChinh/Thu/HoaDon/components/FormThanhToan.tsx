@@ -19,7 +19,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	const [form] = Form.useForm();
 	const payList: Record<string, number> = Form.useWatch('payList', form);
 	const amountPay: number = Form.useWatch('amountPay', form) ?? 0;
-	const totalPhaiNop = _.sum(Object.values(payList ?? {}));
+	const totalPhaiNop = _.sum(Object.values(payList ?? {})) ?? 0;
 	const totalSauThanhToan = (soDuVi ?? 0) + amountPay - totalPhaiNop;
 	const typePay: number = Form.useWatch('typePay', form) ?? -1;
 	const dataHienThi = danhSach.filter((item) => selectedIds?.includes(item._id)) ?? [];
@@ -135,7 +135,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 				<Row gutter={[12, 0]}>
 					<Col span={24}>
 						<Col md={8}>
-							<Form.Item label='Số tiền dư trong ví'>
+							<Form.Item label='Số tiền dư trong ví sinh viên'>
 								<InputNumber
 									value={soDuVi}
 									disabled
@@ -270,7 +270,19 @@ const FormThanhToan = (props: { getData: () => void }) => {
 					</Button>
 					<Popconfirm
 						disabled={totalSauThanhToan < 0}
-						title='Bạn có chắc chắn muốn lưu lại thông tin thanh toán?'
+						title={
+							<>
+								Số dư ví trước giao dịch: <b>{inputFormat(soDuVi)} VND</b>
+								<br />
+								Số tiền nộp thêm: <b className='text-success'>{inputFormat(amountPay)} VND</b>
+								<br />
+								Số tiền thanh toán: <b className='text-error'>{inputFormat(totalPhaiNop)} VND</b>
+								<br />
+								Số dư còn lại: <b>{inputFormat(totalSauThanhToan)} VND</b>
+								<br />
+								Xác nhận thanh toán?
+							</>
+						}
 						onConfirm={() => form.submit()}
 					>
 						<Button disabled={totalSauThanhToan < 0} loading={loading} icon={<EditOutlined />} type='primary'>
