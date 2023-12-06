@@ -88,22 +88,18 @@ const GiaoDichPage = () => {
 				modelName='giaodich'
 				title='Lịch sử thanh toán'
 			>
-				<div style={{ display: 'flex', gap: 8 }}>
-					<div className='width-select-custom'>
-						<Select
-							value={transactionSourceType}
-							onChange={(val) => setTransactionSourceType(val)}
-							options={Object.values(ETransactionSourceType)?.map((val) => ({
-								label: MapKeyTransactionSourceType?.[val],
-								value: val,
-							}))}
-							optionFilterProp='label'
-							placeholder='Chọn giao dịch'
-							style={{ width: 250 }}
-							allowClear
-						/>
-					</div>
-				</div>
+				<Select
+					value={transactionSourceType}
+					onChange={(val) => setTransactionSourceType(val)}
+					options={Object.values(ETransactionSourceType)?.map((val) => ({
+						label: MapKeyTransactionSourceType?.[val],
+						value: val,
+					}))}
+					optionFilterProp='label'
+					placeholder='Chọn giao dịch'
+					style={{ width: 250 }}
+					allowClear
+				/>
 			</TableBase>
 		</>
 	);
