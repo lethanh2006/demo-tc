@@ -44,6 +44,7 @@ const SelectDotThu = (props: {
 					showSearch
 					optionFilterProp='label'
 					placeholder='Chọn đợt thu'
+					showArrow
 				/>
 			</div>
 

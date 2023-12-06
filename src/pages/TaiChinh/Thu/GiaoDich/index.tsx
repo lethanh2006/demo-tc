@@ -8,7 +8,7 @@ import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 
-const GiaoDichPage = () => {
+const GiaoDichPage = (props: { dotThu?: string }) => {
 	const { getModel, page, limit } = useModel('giaodich');
 	const [kieuThanhToan, setKieuThanhToan] = useState<number>(1);
 
@@ -98,6 +98,7 @@ const GiaoDichPage = () => {
 	return (
 		<>
 			<TableBase
+				hideCard={!!props.dotThu}
 				buttons={{ create: false }}
 				columns={columns}
 				getData={getData}
