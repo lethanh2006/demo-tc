@@ -186,7 +186,7 @@ export enum ETransactionPaymentType {
 export enum ETransactionSourceType {
 	EXTERNAL = 'external',
 	WALLET = 'wallet',
-	UNIVERSITY = 'university',
+	SYSTEM = 'system',
 }
 
 export enum ETransactionStatus {

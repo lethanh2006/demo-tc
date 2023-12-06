@@ -53,7 +53,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 
 	/** Tự động tính số tiền cần thanh toán => Fill vào số tiền */
 	const onDien = () => {
-		const remain = _.sumBy(dataHienThi, (item) => item.amountDue - item.amountPaid - (soDuVi ?? 0));
+		const remain = _.sumBy(dataHienThi, (item) => item.amountDue - item.amountPaid) - (soDuVi ?? 0);
 		form.setFieldsValue({ amountPay: remain });
 		onNop(remain);
 	};
