@@ -52,45 +52,49 @@ const FormChiTietThu = (props: any) => {
 		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
-					<Col xs={12}>
+					<Col span={12}>
 						<Form.Item name='idDotThu' label='Đợt thu' rules={[...rules.required]}>
 							<SelectDotThu disabled={edit} />
 						</Form.Item>
 					</Col>
 					<Form.Item name='userFullname' hidden />
-					<Col xs={12}>
+					<Col span={12}>
 						<Form.Item name='userSsoId' label='Sinh viên' rules={[...rules.required]}>
 							<SelectSinhVienDebounce onChange={onChangeSinhVien} disabled={edit} />
 						</Form.Item>
 					</Col>
-					<Col xs={12}>
-						<Form.Item name='userCode' label='Mã' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
-							<Input placeholder='Nhập mã' disabled={edit} />
+					<Col span={24} md={12}>
+						<Form.Item
+							name='userCode'
+							label='Mã sinh viên'
+							rules={[...rules.required, ...rules.text, ...rules.length(20)]}
+						>
+							<Input placeholder='Nhập mã sinh viên' disabled={edit} />
 						</Form.Item>
 					</Col>
-					<Col xs={12}>
+					<Col span={24} md={12}>
 						<Form.Item name='userEmail' label='Địa chỉ email' rules={[...rules.email]}>
 							<Input placeholder='Địa chỉ email' />
 						</Form.Item>
 					</Col>
-					<Col xs={12}>
+					<Col span={24} md={12}>
 						<Form.Item name='userPhone' label='Số điện thoại' rules={[...rules.soDienThoai]}>
 							<Input placeholder='Số điện thoại' />
 						</Form.Item>
 					</Col>
-					<Col xs={12}>
+					<Col span={24} md={12}>
 						<Form.Item name='ngayHetHanThanhToan' label='Ngày hết hạn thanh toán'>
 							<MyDatePicker />
 						</Form.Item>
 					</Col>
 
-					<Col xs={24}>
+					<Col span={24}>
 						<Form.Item name='billItems' label='Chi tiết' rules={!record?._id ? [...rules.required] : undefined}>
 							<FormItemHoaDonChiTiet />
 						</Form.Item>
 					</Col>
 
-					<Col xs={24}>
+					<Col span={24}>
 						<Form.Item name='moTa' label='Mô tả'>
 							<Input.TextArea rows={3} />
 						</Form.Item>
