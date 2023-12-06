@@ -1,27 +1,19 @@
-import type { TransactionPaymentType, TransactionSourceType, TransactionStatus } from '../../constant';
+import type { ETransactionPaymentType, ETransactionSourceType, ETransactionStatus } from '../../constant';
 
 declare module GiaoDich {
-	export interface IRecord extends IKhacHang {
+	export interface IRecord extends IKhacHang, IThongTinNganHang {
 		_id: string;
-		paymentType: TransactionPaymentType;
-		status: TransactionStatus;
+		paymentType: ETransactionPaymentType;
+		status: ETransactionStatus;
 		identityCode: string;
-		fromAccount: TransactionSourceType;
-		toAccount: TransactionSourceType;
+		fromAccount: ETransactionSourceType;
+		toAccount: ETransactionSourceType;
 		transactionId: string;
 		transactionDate: string;
 		requestId: string;
 		requestData: Record;
 		responseData: Record;
 		amount: number;
-		payerSsoId: string;
-		payerFullname: string;
-		payerCode: string;
-		payerAddress: string;
-		payerEmail: string;
-		payerDOB: string;
-		payerPhone: string;
-		payerMetadata: Record;
 	}
 
 	interface IKhacHang {
@@ -35,15 +27,26 @@ declare module GiaoDich {
 		userMetadata?: Record;
 	}
 
+	interface IThongTinNganHang {
+		payerSsoId: string;
+		payerFullname: string;
+		payerCode: string;
+		payerAddress: string;
+		payerEmail: string;
+		payerDOB: string;
+		payerPhone: string;
+		payerMetadata: Record;
+	}
+
 	export interface TChuyenVienThanhToan {
 		billIdentityCode: string;
-		billItems: [
-			{
-				billItemId: string;
-				amount: number;
-			},
-		];
+		billItems: IChuyenVienBillItems[];
 		wallet: boolean;
 		thoiGianThanhToan: Date;
+	}
+
+	export interface IChuyenVienBillItems {
+		billItemId: string;
+		amount: number;
 	}
 }
