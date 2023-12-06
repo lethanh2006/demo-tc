@@ -21,6 +21,7 @@ const LichSuThanhToan = () => {
 			title: 'Số tiền',
 			dataIndex: 'amount',
 			width: 100,
+			render: (val) => `${inputFormat(val)} VND`,
 		},
 		{
 			title: 'Thời gian',
