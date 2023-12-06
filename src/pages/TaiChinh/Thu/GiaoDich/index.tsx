@@ -1,25 +1,41 @@
 import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
-import {
-	ETransactionPaymentType,
-	ETransactionSourceType,
-	MapKeyTransactionPaymentType,
-	MapKeyTransactionSourceType,
-} from '@/services/TaiChinh/constant';
+import { ETransactionPaymentType, ETransactionSourceType, transactionPaymentType } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { Select } from 'antd';
 import moment from 'moment';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 const GiaoDichPage = () => {
-	const { getModel, page, limit, condition } = useModel('giaodich');
-	const [transactionSourceType, setTransactionSourceType] = useState<ETransactionSourceType>();
+	const { getModel, page, limit, condition, setCondition } = useModel('giaodich');
+	const [kieuThanhToan, setKieuThanhToan] = useState<number>(1);
 
 	const getData = () => {
-		getModel({ fromAccount: transactionSourceType });
+		switch (kieuThanhToan) {
+			case 1:
+				setCondition(undefined);
+				break;
+			case 2:
+				setCondition({ fromAccount: ETransactionSourceType.EXTERNAL, toAccount: ETransactionSourceType.WALLET });
+				break;
+			case 3:
+				setCondition({ fromAccount: ETransactionSourceType.WALLET, toAccount: ETransactionSourceType.UNIVERSITY });
+				break;
+			case 4:
+				setCondition({ fromAccount: ETransactionSourceType.UNIVERSITY, toAccount: ETransactionSourceType.WALLET });
+				break;
+			default:
+				return null;
+		}
+
+		return getModel(condition);
 	};
+
+	useEffect(() => {
+		getData();
+	}, [kieuThanhToan]);
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
 		{
@@ -27,6 +43,14 @@ const GiaoDichPage = () => {
 			dataIndex: 'identityCode',
 			width: 80,
 			align: 'center',
+			filterType: 'string',
+		},
+		{
+			title: 'Mã SV',
+			dataIndex: 'userCode',
+			width: 80,
+			align: 'center',
+			filterType: 'string',
 		},
 		{
 			title: 'Họ và tên',
@@ -40,12 +64,12 @@ const GiaoDichPage = () => {
 			width: 100,
 			filterType: 'string',
 		},
-		{
-			title: 'Email',
-			dataIndex: 'userEmail',
-			width: 100,
-			filterType: 'string',
-		},
+		// {
+		// 	title: 'Email',
+		// 	dataIndex: 'userEmail',
+		// 	width: 100,
+		// 	filterType: 'string',
+		// },
 		{
 			title: 'Số tiền',
 			dataIndex: 'amount',
@@ -70,11 +94,10 @@ const GiaoDichPage = () => {
 			width: 120,
 			filterType: 'select',
 			filterData: Object.values(ETransactionPaymentType)?.map((val) => ({
-				label: MapKeyTransactionPaymentType?.[val],
+				label: transactionPaymentType?.[val],
 				value: val,
 			})),
-			render: (val: ETransactionPaymentType, rec) =>
-				MapKeyTransactionPaymentType?.[val as ETransactionPaymentType] ?? '',
+			render: (val: ETransactionPaymentType, rec) => transactionPaymentType?.[val as ETransactionPaymentType] ?? '',
 		},
 	];
 
@@ -84,21 +107,22 @@ const GiaoDichPage = () => {
 				buttons={{ create: false }}
 				columns={columns}
 				getData={getData}
-				dependencies={[page, limit, condition, transactionSourceType]}
+				dependencies={[page, limit, condition]}
 				modelName='giaodich'
 				title='Lịch sử thanh toán'
 			>
 				<Select
-					value={transactionSourceType}
-					onChange={(val) => setTransactionSourceType(val)}
-					options={Object.values(ETransactionSourceType)?.map((val) => ({
-						label: MapKeyTransactionSourceType?.[val],
-						value: val,
-					}))}
+					value={kieuThanhToan}
+					onChange={(val) => setKieuThanhToan(val)}
+					options={[
+						{ value: 1, label: 'Tất cả giao dịch' },
+						{ value: 2, label: 'Sinh viên nộp tiền' },
+						{ value: 3, label: 'Thanh toán dịch vụ' },
+						{ value: 4, label: 'Hoàn trả' },
+					]}
 					optionFilterProp='label'
 					placeholder='Chọn giao dịch'
 					style={{ width: 250 }}
-					allowClear
 				/>
 			</TableBase>
 		</>

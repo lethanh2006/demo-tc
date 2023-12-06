@@ -1,7 +1,7 @@
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
-import { MapKeyTransactionPaymentType, type ETransactionPaymentType } from '@/services/TaiChinh/constant';
+import { transactionPaymentType, type ETransactionPaymentType } from '@/services/TaiChinh/constant';
 import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -33,8 +33,7 @@ const LichSuThanhToan = () => {
 			title: 'Hình thức',
 			dataIndex: 'paymentType',
 			width: 120,
-			render: (val: ETransactionPaymentType, rec) =>
-				MapKeyTransactionPaymentType?.[val as ETransactionPaymentType] ?? '',
+			render: (val: ETransactionPaymentType, rec) => transactionPaymentType?.[val as ETransactionPaymentType] ?? '',
 		},
 	];
 
