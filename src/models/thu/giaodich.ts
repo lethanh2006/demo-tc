@@ -22,9 +22,7 @@ export default () => {
 		}
 	};
 
-	const chuyenVienThanhToanModel = async (
-		payLoad: Partial<GiaoDich.TChuyenVienThanhToan>,
-	): Promise<GiaoDich.TChuyenVienThanhToan> => {
+	const chuyenVienThanhToanModel = async (payLoad: Partial<GiaoDich.TChuyenVienThanhToan>): Promise<unknown> => {
 		if (formSubmiting) return Promise.reject('form submiting');
 		setFormSubmiting(true);
 
@@ -38,6 +36,7 @@ export default () => {
 			setFormSubmiting(false);
 		}
 	};
+
 	return {
 		...objInit,
 		getSoDuViSinhVienModel,

@@ -1,7 +1,7 @@
 import type { ETransactionPaymentType, ETransactionSourceType, ETransactionStatus } from '../../constant';
 
 declare module GiaoDich {
-	export interface IRecord extends IKhacHang, IThongTinNganHang {
+	export interface IRecord extends IKhacHang, IChuyenVien {
 		_id: string;
 		paymentType: ETransactionPaymentType;
 		status: ETransactionStatus;
@@ -27,7 +27,7 @@ declare module GiaoDich {
 		userMetadata?: Record;
 	}
 
-	interface IThongTinNganHang {
+	interface IChuyenVien {
 		payerSsoId: string;
 		payerFullname: string;
 		payerCode: string;
@@ -38,15 +38,15 @@ declare module GiaoDich {
 		payerMetadata: Record;
 	}
 
-	export interface TChuyenVienThanhToan {
+	export type TChuyenVienThanhToan = {
 		billIdentityCode: string;
-		billItems: IChuyenVienBillItems[];
-		wallet: boolean;
+		billItems: TPayItem[];
+		amountPay?: number;
 		thoiGianThanhToan: Date;
-	}
+	};
 
-	export interface IChuyenVienBillItems {
+	export type TPayItem = {
 		billItemId: string;
 		amount: number;
-	}
+	};
 }

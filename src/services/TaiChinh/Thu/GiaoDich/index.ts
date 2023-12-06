@@ -10,5 +10,5 @@ export const getSoDuViSinhVien = (ssoId: string) => {
 };
 
 export const chuyenVienThanhToan = (payLoad: any) => {
-	return axios.get(`${ip3}/transaction/chuyen-vien/pay`, payLoad);
+	return axios.put(`${ip3}/transaction/pay/manual`, payLoad);
 };

@@ -18,6 +18,7 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
+		else form.setFieldsValue({ heSo: 1, quantity: 1 });
 	}, [visibleForm]);
 
 	const onChangeNguonThu = (val: string) => {

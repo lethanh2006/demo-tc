@@ -2,10 +2,10 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
-import { EMaTrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
-import { Col, Modal, Popconfirm, Row, Table } from 'antd';
+import { Col, Modal, Popconfirm, Row, Table, Tag } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormHoaDonChiTiet from './Form';
@@ -81,6 +81,15 @@ const FormItemHoaDonChiTiet = (props: {
 			render: (val, rec) => `${inputFormat(rec.quantity * rec.unitAmount * rec.heSo)} VND`,
 		},
 		{
+			title: 'Trạng thái',
+			dataIndex: 'status',
+			align: 'center',
+			width: 120,
+			render: (val: EMaTrangThaiThanhToan) =>
+				val && <Tag color={EMauTrangThaiThanhToanTable?.[val]}>{ETrangThaiThanhToan?.[val] ?? ''}</Tag>,
+			hide: !isThanhToan,
+		},
+		{
 			title: 'Thao tác',
 			width: 60,
 			align: 'center',
@@ -116,13 +125,13 @@ const FormItemHoaDonChiTiet = (props: {
 							return (
 								<Table.Summary fixed>
 									<Table.Summary.Row>
-										<Table.Summary.Cell index={0} colSpan={isThanhToan ? 5 : 4} align='center'>
+										<Table.Summary.Cell index={0} colSpan={isThanhToan ? 6 : 5} align='center'>
 											<b>Tổng cộng</b>
 										</Table.Summary.Cell>
 										<Table.Summary.Cell index={1} align='right'>
-											<b>{inputFormat(sum)}</b>
+											<b>{inputFormat(sum)} VND</b>
 										</Table.Summary.Cell>
-										{!!onChange ? <Table.Summary.Cell index={2} /> : null}
+										<Table.Summary.Cell index={2} />
 									</Table.Summary.Row>
 								</Table.Summary>
 							);
@@ -134,6 +143,12 @@ const FormItemHoaDonChiTiet = (props: {
 									selectedRowKeys: selectedIds ?? [],
 									preserveSelectedRowKeys: true,
 									onChange: (selectedRowKeys: string[]) => setSelectedIds(selectedRowKeys),
+									getCheckboxProps: (rec: HoaDon.IBillItem) => ({
+										disabled: ![
+											EMaTrangThaiThanhToan.CHUA_THANH_TOAN,
+											EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU,
+										].includes(rec.status),
+									}),
 									columnWidth: 40,
 							  }
 							: null,

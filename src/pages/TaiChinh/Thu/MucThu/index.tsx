@@ -72,6 +72,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			title: 'Mức thu',
 			dataIndex: 'unitAmount',
 			width: 120,
+			align: 'right',
 			sortable: true,
 			filterType: 'number',
 			render: (val, rec) => inputFormat(val) + ' ' + rec.currency,
@@ -128,35 +129,35 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			widthDrawer={800}
 			formProps={{ maKhoanThu }}
 			otherButtons={[
-				<>
-					<Button icon={<SyncOutlined />} onClick={() => setViewDongBo(true)}>
-						Đồng bộ từ năm cũ
-					</Button>
-					<Space key='1'>
-						<Dropdown
-							overlay={
-								<Menu>
-									<Menu.Item
-										key='1'
-										onClick={() =>
-											getTemplateImportMucThu().then((response) => {
-												fileDownload(response.data, 'Biểu mẫu import Mức thu.xlsx');
-											})
-										}
-									>
-										Tải biểu mẫu
-									</Menu.Item>
-									<Menu.Item key='2' onClick={() => setVisibleImport(true)}>
-										Nhập dữ liệu
-									</Menu.Item>
-								</Menu>
-							}
-						>
-							<Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
-						</Dropdown>
-						{/* <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button> */}
-					</Space>
-				</>,
+				<Space key='1'>
+					{!maKhoanThu ? (
+						<Button icon={<SyncOutlined />} onClick={() => setViewDongBo(true)}>
+							Đồng bộ từ năm cũ
+						</Button>
+					) : null}
+					<Dropdown
+						overlay={
+							<Menu>
+								<Menu.Item
+									key='1'
+									onClick={() =>
+										getTemplateImportMucThu().then((response) => {
+											fileDownload(response.data, 'Biểu mẫu import Mức thu.xlsx');
+										})
+									}
+								>
+									Tải biểu mẫu
+								</Menu.Item>
+								<Menu.Item key='2' onClick={() => setVisibleImport(true)}>
+									Nhập dữ liệu
+								</Menu.Item>
+							</Menu>
+						}
+					>
+						<Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
+					</Dropdown>
+					{/* <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button> */}
+				</Space>,
 			]}
 		>
 			<div style={{ width: 250, marginBottom: 12 }}>
