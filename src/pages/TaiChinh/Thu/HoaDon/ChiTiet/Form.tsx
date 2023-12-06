@@ -36,7 +36,7 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 	const onChangeMucThu = (val: string) => {
 		const mt = danhSachMucThu?.find((i) => i.ma === val);
 		setMucThu(mt);
-		form.setFieldsValue({ unitAmount: mt?.unitAmount });
+		form.setFieldsValue({ unitAmount: mt?.unitAmount, heSo: 1 });
 	};
 
 	const onFinish = (val: HoaDon.IBillItem) => {
@@ -73,6 +73,10 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 					parser={inputParse}
 					disabled
 				/>
+			</Form.Item>
+
+			<Form.Item name='heSo' label='Hệ số' rules={[...rules.required]}>
+				<InputNumber placeholder='Hệ số' min={1} style={{ width: '100%' }} />
 			</Form.Item>
 
 			<Form.Item name='quantity' label='Số lượng' rules={[...rules.required]}>

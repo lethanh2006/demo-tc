@@ -65,7 +65,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				modelName='thu.hoadon'
 				title='Khoản thu'
 				Form={Form}
-				widthDrawer={800}
+				widthDrawer={900}
 				otherButtons={[
 					<Dropdown
 						key='import'

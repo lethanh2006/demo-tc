@@ -171,25 +171,25 @@ export enum ECurrency {
 }
 
 //Giao dịch
-export enum TransactionType {
+export enum ETransactionType {
 	DEPOSIT = 'deposit',
 	WITHDRAW = 'withdraw',
 	INTERNAL = 'internal',
 }
 
-export enum TransactionPaymentType {
+export enum ETransactionPaymentType {
 	BANK = 'bank',
 	MANUAL = 'manual',
 	MOMO_WALLET = 'momo-wallet',
 }
 
-export enum TransactionSourceType {
+export enum ETransactionSourceType {
 	EXTERNAL = 'external',
 	WALLET = 'wallet',
 	UNIVERSITY = 'university',
 }
 
-export enum TransactionStatus {
+export enum ETransactionStatus {
 	PENDING = 'pending',
 	SUCCESS = 'success',
 	FAIL = 'fail',

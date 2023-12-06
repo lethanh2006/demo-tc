@@ -47,7 +47,6 @@ const FormItemHoaDonChiTiet = (props: {
 			amountPaid: 0,
 			amountRefund: 0,
 			status: EMaTrangThaiThanhToan.CHUA_THANH_TOAN,
-			heSo: 1,
 		};
 		if (record?._id) {
 			postModel(dataHoaDon)
@@ -64,21 +63,22 @@ const FormItemHoaDonChiTiet = (props: {
 		{
 			title: 'Nội dung',
 			dataIndex: 'tenKhoanThu',
-			width: 200,
+			width: 180,
 		},
 		{
 			title: 'Đơn giá',
 			dataIndex: 'unitAmount',
-			width: 80,
+			width: 100,
 			align: 'right',
 			render: (val) => `${inputFormat(val)} VND`,
 		},
-		{ title: 'Số lượng', dataIndex: 'quantity', width: 60, align: 'center' },
+		{ title: 'Hệ số', dataIndex: 'heSo', width: 50, align: 'center' },
+		{ title: 'Số lượng', dataIndex: 'quantity', width: 50, align: 'center' },
 		{
 			title: 'Thành tiền',
-			width: 80,
+			width: 100,
 			align: 'right',
-			render: (val, rec) => `${inputFormat(rec.quantity * rec.unitAmount)} VND`,
+			render: (val, rec) => `${inputFormat(rec.quantity * rec.unitAmount * rec.heSo)} VND`,
 		},
 		{
 			title: 'Thao tác',
