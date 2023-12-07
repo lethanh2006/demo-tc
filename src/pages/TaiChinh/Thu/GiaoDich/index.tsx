@@ -75,6 +75,22 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 		},
 		{ title: 'Người thực hiện', dataIndex: 'payerFullname', width: 150, filterType: 'string' },
 		{
+			title: 'Loại giao dịch',
+			width: 120,
+			render: (val, rec) => {
+				switch ((rec.fromAccount, rec.toAccount)) {
+					case (ETransactionSourceType.EXTERNAL, ETransactionSourceType.WALLET):
+						return <>Nộp tiền</>;
+					case (ETransactionSourceType.WALLET, ETransactionSourceType.SYSTEM):
+						return <>Thanh toán</>;
+					case (ETransactionSourceType.SYSTEM, ETransactionSourceType.WALLET):
+						return <>Hoàn trả</>;
+					default:
+						return null;
+				}
+			},
+		},
+		{
 			title: 'Thời gian',
 			dataIndex: 'transactionDate',
 			width: 120,
