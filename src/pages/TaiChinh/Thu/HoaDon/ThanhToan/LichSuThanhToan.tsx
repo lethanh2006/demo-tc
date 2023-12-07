@@ -2,9 +2,12 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import {
-	transactionPaymentLabel,
-	type ETransactionPaymentType,
 	ETransactionSourceType,
+	colorTransactionStatus,
+	transactionPaymentLabel,
+	transactionStatus,
+	type ETransactionPaymentType,
+	type ETransactionStatus,
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { Tag } from 'antd';
@@ -61,6 +64,15 @@ const LichSuThanhToan = () => {
 			dataIndex: 'paymentType',
 			width: 120,
 			render: (val: ETransactionPaymentType, rec) => transactionPaymentLabel?.[val as ETransactionPaymentType] ?? '',
+		},
+		{
+			title: 'Trạng thái',
+			dataIndex: 'status',
+			width: 140,
+			align: 'center',
+			render: (val: ETransactionStatus) => (
+				<Tag color={colorTransactionStatus[val]}>{transactionStatus[val] ?? ''}</Tag>
+			),
 		},
 	];
 

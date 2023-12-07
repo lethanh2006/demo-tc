@@ -1,7 +1,14 @@
 import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
-import { ETransactionPaymentType, ETransactionSourceType, transactionPaymentLabel } from '@/services/TaiChinh/constant';
+import {
+	ETransactionPaymentType,
+	ETransactionSourceType,
+	ETransactionStatus,
+	colorTransactionStatus,
+	transactionPaymentLabel,
+	transactionStatus,
+} from '@/services/TaiChinh/constant';
 import { formatPhoneNumber, inputFormat } from '@/utils/utils';
 import { Select, Tag } from 'antd';
 import moment from 'moment';
@@ -111,6 +118,20 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 			})),
 			render: (val: ETransactionPaymentType) => transactionPaymentLabel[val] ?? '',
 		},
+		{
+			title: 'Trạng thái',
+			dataIndex: 'status',
+			width: 140,
+			align: 'center',
+			filterType: 'select',
+			filterData: Object.values(ETransactionStatus)?.map((val) => ({
+				label: transactionStatus[val],
+				value: val,
+			})),
+			render: (val: ETransactionStatus) => (
+				<Tag color={colorTransactionStatus[val]}>{transactionStatus[val] ?? ''}</Tag>
+			),
+		},
 	];
 
 	return (
@@ -134,7 +155,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 							{ value: 4, label: 'Hoàn trả' },
 						]}
 						placeholder='Chọn giao dịch'
-						style={{ width: 250 }}
+						style={{ width: 200 }}
 						key='select'
 					/>,
 				]}

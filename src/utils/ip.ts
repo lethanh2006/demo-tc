@@ -3,8 +3,8 @@ import { AppModules, EModuleKey } from '@/services/base/constant';
 const ipRoot = APP_CONFIG_IP_ROOT; // ip dev
 
 // Ip Chính => Mặc định dùng trong các useInitModel
-// const ip3 = ipRoot + 'tai-chinh-api-v2'; // ip dev
-const ip3 = 'http://192.168.1.81:3000';
+const ip3 = ipRoot + 'tai-chinh-api-v2'; // ip dev
+// const ip3 = 'http://192.168.1.81:3000';
 
 // Ip khác
 const ipDaoTao = ipRoot + 'qldt';

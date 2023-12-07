@@ -26,7 +26,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	const totalPhaiNop = _.sum(Object.values(payList ?? {})) ?? 0;
 	const totalUuDai = _.sumBy(
 		dataHienThi.filter((item) => item.maKhoanThu === recUuDai?.uuDai?.maKhoanThuApDung),
-		(item) => ((payList?.[item._id] ?? 0) * (recUuDai?.uuDai?.phanTramUuDai ?? 0)) / 100,
+		(item) => Math.round(((payList?.[item._id] ?? 0) * (recUuDai?.uuDai?.phanTramUuDai ?? 0)) / 100),
 	);
 	const totalSauThanhToan = (soDuVi ?? 0) + amount - totalPhaiNop + totalUuDai;
 	const typePay: number = Form.useWatch('typePay', form) ?? -1;
