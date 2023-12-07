@@ -7,6 +7,7 @@ import {
 	ETransactionSourceType,
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
+import { Tag } from 'antd';
 import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -24,15 +25,16 @@ const LichSuThanhToan = () => {
 	const columns: IColumn<GiaoDich.IRecord>[] = [
 		{
 			title: 'Loại giao dịch',
-			width: 120,
+			align: 'center',
+			width: 100,
 			render: (val, rec) => {
 				switch ((rec.fromAccount, rec.toAccount)) {
 					case (ETransactionSourceType.EXTERNAL, ETransactionSourceType.WALLET):
-						return <>Nộp tiền</>;
+						return <Tag color='green'>Nộp tiền</Tag>;
 					case (ETransactionSourceType.WALLET, ETransactionSourceType.SYSTEM):
-						return <>Thanh toán</>;
+						return <Tag color='orange'>Thanh toán</Tag>;
 					case (ETransactionSourceType.SYSTEM, ETransactionSourceType.WALLET):
-						return <>Hoàn trả</>;
+						return <Tag color='purple'>Hoàn trả</Tag>;
 					default:
 						return null;
 				}

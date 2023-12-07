@@ -6,7 +6,7 @@ import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { DownOutlined, EditOutlined, PrinterOutlined, UpOutlined } from '@ant-design/icons';
-import { Button, Col, Form, InputNumber, Popconfirm, Radio, Row, Space, Table } from 'antd';
+import { Alert, Button, Col, Form, InputNumber, Popconfirm, Radio, Row, Space, Table, message } from 'antd';
 import _ from 'lodash';
 import moment from 'moment';
 import { useEffect } from 'react';
@@ -14,27 +14,35 @@ import { useModel } from 'umi';
 
 const FormThanhToan = (props: { getData: () => void }) => {
 	const { getData } = props;
-	const { loading, danhSach, selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan, getAllModel } =
+	const { formSubmiting, danhSach, selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan, getAllModel } =
 		useModel('thu.hoadonchitiet');
 	const { getSoDuViSinhVienModel, soDuVi, chuyenVienThanhToanModel } = useModel('thu.giaodich');
 	const { record: recHoaDon } = useModel('thu.hoadon');
+	const { record: recUuDai, getUuDaiByBillModel } = useModel('danhmuc.uudaiuser');
 	const [form] = Form.useForm();
+	const dataHienThi = danhSach.filter((item) => selectedIds?.includes(item._id)) ?? [];
 	const payList: Record<string, number> = Form.useWatch('payList', form);
 	const amount: number = Form.useWatch('amount', form) ?? 0;
 	const totalPhaiNop = _.sum(Object.values(payList ?? {})) ?? 0;
-	const totalSauThanhToan = (soDuVi ?? 0) + amount - totalPhaiNop;
+	const totalUuDai = _.sumBy(
+		dataHienThi.filter((item) => item.maKhoanThu === recUuDai?.uuDai?.maKhoanThuApDung),
+		(item) => ((payList?.[item._id] ?? 0) * (recUuDai?.uuDai?.phanTramUuDai ?? 0)) / 100,
+	);
+	const totalSauThanhToan = (soDuVi ?? 0) + amount - totalPhaiNop + totalUuDai;
 	const typePay: number = Form.useWatch('typePay', form) ?? -1;
-	const dataHienThi = danhSach.filter((item) => selectedIds?.includes(item._id)) ?? [];
 
 	const getBillItems = () =>
-		recHoaDon?._id && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
+		recHoaDon?.identityCode && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
 
 	// TODO: In biên lai
 
 	useEffect(() => {
 		if (!visibleThanhToan) resetFieldsForm(form);
 		else {
-			if (recHoaDon?.userSsoId) getSoDuViSinhVienModel(recHoaDon?.userSsoId);
+			if (recHoaDon?.userSsoId && recHoaDon.identityCode) {
+				getSoDuViSinhVienModel(recHoaDon?.userSsoId);
+				getUuDaiByBillModel(recHoaDon.identityCode);
+			}
 			form.setFieldsValue({ typePay: -1, transactionDate: moment().toISOString() });
 		}
 	}, [recHoaDon?.userSsoId, visibleThanhToan]);
@@ -43,12 +51,24 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	const onNop = (amountPay: number = amount) => {
 		const data = [...dataHienThi].sort((a, b) => (a.amountDue - b.amountDue) * typePay);
 		const pay: any = {};
-		let remain = amountPay;
+		let remain = amountPay + soDuVi;
 		data.forEach((item) => {
 			if (remain > 0) {
-				const payItem = item.amountDue - item.amountPaid;
-				pay[item._id] = remain >= payItem ? payItem : remain;
-				remain -= payItem;
+				let payItem = item.amountDue - item.amountPaid;
+				if (recUuDai?.uuDai?.maKhoanThuApDung === item.maKhoanThu) {
+					const uuDaiItem = Math.round((payItem * recUuDai.uuDai.phanTramUuDai) / 100);
+					if (remain >= payItem - uuDaiItem) {
+						pay[item._id] = remain >= payItem - uuDaiItem ? payItem : remain;
+						remain -= payItem - uuDaiItem;
+					} else {
+						payItem = Math.round(remain / (1 + recUuDai.uuDai.phanTramUuDai / 100));
+						pay[item._id] = payItem;
+						remain = 0;
+					}
+				} else {
+					pay[item._id] = remain >= payItem ? payItem : remain;
+					remain -= payItem;
+				}
 			} else pay[item._id] = 0;
 		});
 		form.setFieldsValue({ payList: pay });
@@ -56,20 +76,32 @@ const FormThanhToan = (props: { getData: () => void }) => {
 
 	/** Tự động tính số tiền cần thanh toán => Fill vào số tiền */
 	const onDien = () => {
-		const remain = _.sumBy(dataHienThi, (item) => item.amountDue - item.amountPaid) - (soDuVi ?? 0);
-		form.setFieldsValue({ amount: remain });
+		const totalPhaiNop1 = _.sumBy(dataHienThi, (item) => item.amountDue - item.amountPaid);
+		const totalUuDai1 = _.sumBy(
+			dataHienThi.filter((j) => j.maKhoanThu === recUuDai?.uuDai?.maKhoanThuApDung),
+			(j) => ((j.amountDue - j.amountPaid) * (recUuDai?.uuDai?.phanTramUuDai ?? 0)) / 100,
+		);
+		const remain = totalPhaiNop1 - totalUuDai1 - (soDuVi ?? 0);
+		form.setFieldsValue({ amount: remain < 0 ? 0 : remain });
 		onNop(remain);
 	};
 
 	const onChangePayList = (item: GiaoDich.TPayItem) => {
-		const totalPhaiNop1 = _.sumBy(
-			Object.entries(payList).filter((i) => i[0] !== item.billItemId),
-			(i) => i[1],
+		const newPayList = { ...payList, ...{ [item.billItemId]: item.amount } };
+		const totalPhaiNop1 = _.sum(Object.values(newPayList));
+		const totalUuDai1 = _.sumBy(
+			dataHienThi.filter((j) => j.maKhoanThu === recUuDai?.uuDai?.maKhoanThuApDung),
+			(j) => (newPayList?.[j._id] * (recUuDai?.uuDai?.phanTramUuDai ?? 0)) / 100,
 		);
-		form.setFieldsValue({ amount: totalPhaiNop1 + item.amount - (soDuVi ?? 0) });
+		const remain = totalPhaiNop1 - totalUuDai1 - (soDuVi ?? 0);
+		form.setFieldsValue({ amount: remain < 0 ? 0 : remain });
 	};
 
 	const onFinish = (values: any) => {
+		if (!totalPhaiNop) {
+			message.warn('Chưa thanh toán cho khoản thu nào');
+			return;
+		}
 		const transactionBillItems = Object.entries(values?.payList).map(([billItemId, amount1]) => ({
 			billItemId,
 			amount: amount1,
@@ -78,6 +110,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 			...values,
 			billIdentityCode: recHoaDon?.identityCode,
 			transactionBillItems,
+			...(recUuDai?._id ? { userUuDaiTransactionList: [{ idUserUuDai: recUuDai?._id }] } : undefined),
 		};
 
 		chuyenVienThanhToanModel(data)
@@ -97,21 +130,21 @@ const FormThanhToan = (props: { getData: () => void }) => {
 			width: 200,
 		},
 		{
-			title: 'Số tiền phải nộp',
+			title: 'Phải nộp',
 			dataIndex: 'amountDue',
 			width: 120,
 			align: 'right',
-			render: (val, rec) => `${inputFormat(val)} VND`,
+			render: (val) => `${inputFormat(val)} VND`,
 		},
 		{
-			title: 'Số tiền đã nộp',
+			title: 'Đã nộp',
 			dataIndex: 'amountPaid',
 			width: 120,
 			align: 'right',
-			render: (val, rec) => `${inputFormat(val)} VND`,
+			render: (val) => `${inputFormat(val)} VND`,
 		},
 		{
-			title: 'Số tiền còn lại',
+			title: 'Còn lại',
 			dataIndex: 'amountRemaining',
 			width: 120,
 			align: 'right',
@@ -122,7 +155,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 			width: 180,
 			align: 'right',
 			render: (val, rec) => (
-				<Form.Item noStyle rules={[...rules.required]} name={['payList', rec?._id]}>
+				<Form.Item noStyle name={['payList', rec?._id]}>
 					<InputNumber
 						onChange={(value) => onChangePayList({ billItemId: rec._id, amount: value ?? 0 })}
 						step={1000}
@@ -137,31 +170,44 @@ const FormThanhToan = (props: { getData: () => void }) => {
 				</Form.Item>
 			),
 		},
+		{
+			title: 'Ưu đãi',
+			width: 120,
+			align: 'right',
+			render: (val, rec) =>
+				rec.maKhoanThu === recUuDai?.uuDai?.maKhoanThuApDung
+					? `${inputFormat(Math.round((recUuDai.uuDai.phanTramUuDai * (payList?.[rec._id] ?? 0)) / 100))} VND`
+					: '',
+		},
 	];
 
 	return (
 		<>
 			<Form layout='vertical' form={form} onFinish={onFinish}>
-				<Row gutter={[12, 0]}>
-					<Col span={24}>
-						<Col md={8}>
-							<Form.Item label='Số tiền dư trong ví sinh viên'>
-								<InputNumber
-									value={soDuVi}
-									disabled
-									addonAfter='VND'
-									formatter={inputFormat}
-									style={{ width: '100%' }}
-								/>
-							</Form.Item>
+				<Row gutter={[12, 12]}>
+					{recUuDai?.uuDai?._id ? (
+						<Col span={24}>
+							<Alert
+								description={
+									<>
+										Sinh viên có ưu đãi cho các khoản thu{' '}
+										<b>{recUuDai?.uuDai?.khoanThuApDung?.name ?? recUuDai?.uuDai?.maKhoanThuApDung}</b>, giá trị ưu đãi:{' '}
+										<b>{recUuDai?.uuDai?.phanTramUuDai}%</b>
+									</>
+								}
+								banner
+								type='success'
+							/>
 						</Col>
-					</Col>
-					{/* <Col span={24} md={16}>
-						<Form.Item name='useWallet' label='Bạn có muốn sử dụng số tiền trong ví' rules={[...rules.required]}>
-							<Segmented options={['Có', 'Không']} />
+					) : null}
+					<Col span={24} md={8}>
+						<Form.Item label='Số tiền dư trong ví sinh viên'>
+							<InputNumber value={soDuVi} disabled addonAfter='VND' formatter={inputFormat} style={{ width: '100%' }} />
 						</Form.Item>
-					</Col> */}
+					</Col>
+				</Row>
 
+				<Row gutter={[12, 0]}>
 					<Col span={24} md={8}>
 						<Form.Item name='amount' label='Số tiền sinh viên nộp thêm'>
 							<InputNumber
@@ -183,16 +229,17 @@ const FormThanhToan = (props: { getData: () => void }) => {
 							</Radio.Group>
 						</Form.Item>
 					</Col>
+					<Col span={24}>
+						<Space style={{ marginBottom: 12, marginTop: 12 }}>
+							<Button icon={<DownOutlined />} onClick={() => onNop()}>
+								Nộp
+							</Button>
+							<Button icon={<UpOutlined />} onClick={onDien}>
+								Điền
+							</Button>
+						</Space>
+					</Col>
 				</Row>
-
-				<Space style={{ marginBottom: 12, marginTop: 12 }}>
-					<Button icon={<DownOutlined />} onClick={() => onNop()}>
-						Nộp
-					</Button>
-					<Button icon={<UpOutlined />} onClick={onDien}>
-						Điền
-					</Button>
-				</Space>
 
 				<Row gutter={[12, 12]}>
 					<Col span={24}>
@@ -226,6 +273,9 @@ const FormThanhToan = (props: { getData: () => void }) => {
 												</Table.Summary.Cell>
 												<Table.Summary.Cell align={'right'} index={4}>
 													<b>{inputFormat(totalPhaiNop ?? 0)} VND</b>
+												</Table.Summary.Cell>
+												<Table.Summary.Cell align={'right'} index={5}>
+													<b>{inputFormat(Math.round(totalUuDai))} VND</b>
 												</Table.Summary.Cell>
 											</Table.Summary.Row>
 
@@ -290,7 +340,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 						}
 						onConfirm={() => form.submit()}
 					>
-						<Button disabled={totalSauThanhToan < 0} loading={loading} icon={<EditOutlined />} type='primary'>
+						<Button disabled={totalSauThanhToan < 0} loading={formSubmiting} icon={<EditOutlined />} type='primary'>
 							Lưu lại
 						</Button>
 					</Popconfirm>

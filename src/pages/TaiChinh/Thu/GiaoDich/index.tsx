@@ -3,7 +3,7 @@ import { type IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import { ETransactionPaymentType, ETransactionSourceType, transactionPaymentLabel } from '@/services/TaiChinh/constant';
 import { formatPhoneNumber, inputFormat } from '@/utils/utils';
-import { Select } from 'antd';
+import { Select, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -60,15 +60,16 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 		},
 		{
 			title: 'Loại giao dịch',
-			width: 120,
+			align: 'center',
+			width: 100,
 			render: (val, rec) => {
 				switch ((rec.fromAccount, rec.toAccount)) {
 					case (ETransactionSourceType.EXTERNAL, ETransactionSourceType.WALLET):
-						return <>Nộp tiền</>;
+						return <Tag color='green'>Nộp tiền</Tag>;
 					case (ETransactionSourceType.WALLET, ETransactionSourceType.SYSTEM):
-						return <>Thanh toán</>;
+						return <Tag color='orange'>Thanh toán</Tag>;
 					case (ETransactionSourceType.SYSTEM, ETransactionSourceType.WALLET):
-						return <>Hoàn trả</>;
+						return <Tag color='purple'>Hoàn trả</Tag>;
 					default:
 						return null;
 				}
