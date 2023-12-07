@@ -59,15 +59,6 @@ const FormKhoanThu = (props: any) => {
 		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]}>
-					<Col xs={12}>
-						<Form.Item
-							name='ma'
-							label='Mã loại khoản thu'
-							rules={[...rules.required, ...rules.text, ...rules.length(20)]}
-						>
-							<Input placeholder='Mã loại khoản thu' disabled={edit} />
-						</Form.Item>
-					</Col>
 					<Col xs={24} md={12}>
 						<Form.Item name='maNguonThu' label='Nguồn thu' rules={[...rules.required]}>
 							<SelectNguonThu
@@ -76,20 +67,29 @@ const FormKhoanThu = (props: any) => {
 							/>
 						</Form.Item>
 					</Col>
+					<Col xs={24} md={12}>
+						<Form.Item
+							name='ma'
+							label='Mã loại khoản thu'
+							rules={[...rules.required, ...rules.text, ...rules.length(20)]}
+						>
+							<Input placeholder='Nhập mã loại khoản thu' disabled={edit} />
+						</Form.Item>
+					</Col>
 					<Col xs={24}>
 						<Form.Item
 							name='name'
 							label='Tên loại khoản thu'
 							rules={[...rules.required, ...rules.text, ...rules.length(250)]}
 						>
-							<Input placeholder='Tên loại khoản thu' />
+							<Input placeholder='Nhập tên loại khoản thu' />
 						</Form.Item>
 					</Col>
 
 					<Col span={24} md={12}>
 						<Form.Item name='dinhKy' label='Định kỳ'>
 							<Select
-								placeholder='Định kỳ'
+								placeholder='Chọn loại định kỳ'
 								allowClear
 								options={Object.values(EDinhKy)?.map((item) => ({
 									key: item,
@@ -110,7 +110,7 @@ const FormKhoanThu = (props: any) => {
 					<Col xs={12}>
 						<Form.Item name='loaiTinhThue' label='Loại dịch vụ'>
 							<Select
-								placeholder='Loại dịch vụ'
+								placeholder='Chọn loại dịch vụ'
 								options={Object.values(EMaLoaiTinhThueKhoanThu).map((value) => ({
 									key: value,
 									value,
@@ -122,7 +122,7 @@ const FormKhoanThu = (props: any) => {
 					{loaiTinhThue === EMaLoaiTinhThueKhoanThu.TINH_THUE ? (
 						<Col xs={12}>
 							<Form.Item name='mucThue' label='Mức thuế GTGT' rules={[...rules.required]}>
-								<InputNumber placeholder='Mức thuế' addonAfter='%' min={0} max={100} style={{ width: '100%' }} />
+								<InputNumber placeholder='Nhập mức thuế' addonAfter='%' min={0} max={100} style={{ width: '100%' }} />
 							</Form.Item>
 						</Col>
 					) : null}
@@ -131,14 +131,14 @@ const FormKhoanThu = (props: any) => {
 				<Row gutter={[12, 0]}>
 					<Col span={24} md={12}>
 						<Form.Item label='Đơn vị tính' name='unitLabel' rules={[...rules.text, ...rules.length(20)]}>
-							<Input placeholder='Đơn vị tính' />
+							<Input placeholder='Nhập đơn vị tính' />
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
 						<Form.Item label='Xuất hóa đơn' name='xuatHoaDon'>
 							<Select
 								allowClear={record?.xuatHoaDon ? false : true}
-								placeholder='Xuất hóa đơn'
+								placeholder='Chọn loại xuất hóa đơn'
 								options={Object.values(ELoaiXuatHoaDon).map((item) => ({
 									key: item,
 									value: item,
@@ -151,7 +151,7 @@ const FormKhoanThu = (props: any) => {
 						<Form.Item name='thuocTinhLoc' label='Đối tượng áp dụng'>
 							<Select
 								mode='multiple'
-								placeholder='Đối tượng áp dụng'
+								placeholder='Chọn đối tượng áp dụng'
 								options={Object.values(EMaDoiTuongApDung)?.map((item) => ({
 									key: item,
 									value: item,

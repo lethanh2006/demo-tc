@@ -17,10 +17,10 @@ import { Button, Dropdown, Menu, Modal, Popconfirm, Tag } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotThu from '../DotThu/components/SelectDotThu';
+import ThongTinThanhToan from './ThanhToan/ThongTinThanhToan';
 import Form from './components/Form';
 import ModalExportDoiSoat from './components/ModalExportDoiSoat';
 import ModalTraCuuDoiSoatNganHang from './components/ModalTraCuuDoiSoatNganHag';
-import ThongTinThanhToan from './components/ThongTinThanhToan';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { getModel, page, limit, handleEdit, deleteModel, record, setRecord } = useModel('thu.hoadon');

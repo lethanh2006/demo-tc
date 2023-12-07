@@ -14,7 +14,6 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 	const { record } = useModel('thu.hoadon');
 	const { selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan } = useModel('thu.hoadonchitiet');
 	const [activeTab, setActiveTab] = useState('1');
-	// TODO: Tách componen: thông tin thanh toán, hướng dẫn thanh toán
 
 	useEffect(() => {
 		setSelectedIds([]);

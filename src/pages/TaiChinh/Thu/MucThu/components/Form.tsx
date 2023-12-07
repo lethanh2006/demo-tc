@@ -150,15 +150,16 @@ const FormItem = (props: {
 					</Form.Item>
 				</Col>
 				<Col md={12}>
-					<Form.Item name='name' label='Tên mức thu' rules={[...rules.required, ...rules.text, ...rules.length(250)]}>
-						<Input placeholder='Nhập tên mức thu' />
-					</Form.Item>
-				</Col>
-				<Col md={12}>
 					<Form.Item name='ma' label='Mã mức thu' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
 						<Input placeholder='Nhập mã mức thu' disabled={edit} />
 					</Form.Item>
 				</Col>
+				<Col md={12}>
+					<Form.Item name='name' label='Tên mức thu' rules={[...rules.required, ...rules.text, ...rules.length(250)]}>
+						<Input placeholder='Nhập tên mức thu' />
+					</Form.Item>
+				</Col>
+
 				<Col md={12}>
 					{!!khoanThuCoDinh ? (
 						<Form.Item label='Loại khoản thu'>
@@ -254,7 +255,7 @@ const FormItem = (props: {
 				</Row> */}
 
 			<div className='form-footer'>
-				<Button loading={formSubmiting} htmlType='submit' type='primary' disabled={record?.active}>
+				<Button loading={formSubmiting} htmlType='submit' type='primary'>
 					{!edit ? 'Thêm mới ' : 'Lưu lại'}
 				</Button>
 				<Button onClick={() => setVisibleForm(false)}>Hủy</Button>

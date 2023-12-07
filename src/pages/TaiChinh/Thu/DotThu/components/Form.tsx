@@ -79,7 +79,7 @@ const FormDotThu = (props: any) => {
 							label='Tên đợt thu'
 							rules={[...rules.required, ...rules.text, ...rules.length(250)]}
 						>
-							<Input placeholder='Tên đợt thu' />
+							<Input placeholder='Nhập tên đợt thu' />
 						</Form.Item>
 					</Col>
 					<Col span={24}>

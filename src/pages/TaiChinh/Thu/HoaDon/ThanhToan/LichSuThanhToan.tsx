@@ -1,7 +1,11 @@
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
-import { transactionPaymentLabel, type ETransactionPaymentType } from '@/services/TaiChinh/constant';
+import {
+	transactionPaymentLabel,
+	type ETransactionPaymentType,
+	ETransactionSourceType,
+} from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import moment from 'moment';
 import { useEffect } from 'react';
@@ -9,7 +13,7 @@ import { useModel } from 'umi';
 
 const LichSuThanhToan = () => {
 	const { record } = useModel('thu.hoadon');
-	const { getAllModel, danhSach } = useModel('thu.giaodich');
+	const { getAllModel, danhSach, loading } = useModel('thu.giaodich');
 
 	const getData = () => record?._id && getAllModel(undefined, undefined, { identityCode: record?.identityCode });
 
@@ -27,6 +31,22 @@ const LichSuThanhToan = () => {
 		},
 		{ title: 'Người thực hiện', dataIndex: 'payerFullname', width: 150, filterType: 'string' },
 		{
+			title: 'Loại giao dịch',
+			width: 120,
+			render: (val, rec) => {
+				switch ((rec.fromAccount, rec.toAccount)) {
+					case (ETransactionSourceType.EXTERNAL, ETransactionSourceType.WALLET):
+						return <>Nộp tiền</>;
+					case (ETransactionSourceType.WALLET, ETransactionSourceType.SYSTEM):
+						return <>Thanh toán</>;
+					case (ETransactionSourceType.SYSTEM, ETransactionSourceType.WALLET):
+						return <>Hoàn trả</>;
+					default:
+						return null;
+				}
+			},
+		},
+		{
 			title: 'Thời gian',
 			align: 'center',
 			dataIndex: 'transactionDate',
@@ -42,7 +62,7 @@ const LichSuThanhToan = () => {
 		},
 	];
 
-	return <TableStaticData columns={columns} data={danhSach} addStt size='small' />;
+	return <TableStaticData columns={columns} data={danhSach} addStt size='small' loading={loading} />;
 };
 
 export default LichSuThanhToan;

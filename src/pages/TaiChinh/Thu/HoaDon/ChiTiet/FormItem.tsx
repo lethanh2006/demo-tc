@@ -17,8 +17,17 @@ const FormItemHoaDonChiTiet = (props: {
 }) => {
 	const { record, getModel } = useModel('thu.hoadon');
 	const { value = record?.billItems ?? [], onChange, isThanhToan } = props;
-	const { visibleForm, setVisibleForm, getAllModel, danhSach, deleteModel, postModel, selectedIds, setSelectedIds } =
-		useModel('thu.hoadonchitiet');
+	const {
+		visibleForm,
+		setVisibleForm,
+		getAllModel,
+		danhSach,
+		deleteModel,
+		postModel,
+		selectedIds,
+		setSelectedIds,
+		loading,
+	} = useModel('thu.hoadonchitiet');
 
 	const getData = () => record?._id && getAllModel(undefined, undefined, { billIdentityCode: record?.identityCode });
 
@@ -117,6 +126,7 @@ const FormItemHoaDonChiTiet = (props: {
 					columns={columns}
 					data={record?._id ? danhSach : value}
 					addStt
+					loading={loading}
 					size='small'
 					otherProps={{
 						summary: (data: HoaDon.IBillItem[]) => {
