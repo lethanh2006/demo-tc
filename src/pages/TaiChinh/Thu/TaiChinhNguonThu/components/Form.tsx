@@ -40,17 +40,17 @@ const FormNguonThu = (props: any) => {
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col xs={24}>
+						<Form.Item name='ma' label='Mã nguồn thu' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
+							<Input placeholder='Mã nguồn thu' disabled={edit} />
+						</Form.Item>
+					</Col>
+					<Col xs={24}>
 						<Form.Item
 							name='name'
 							label='Tên nguồn thu'
 							rules={[...rules.required, ...rules.text, ...rules.length(250)]}
 						>
 							<Input placeholder='Tên nguồn thu' />
-						</Form.Item>
-					</Col>
-					<Col xs={24}>
-						<Form.Item name='ma' label='Mã nguồn thu' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
-							<Input placeholder='Mã nguồn thu' />
 						</Form.Item>
 					</Col>
 				</Row>

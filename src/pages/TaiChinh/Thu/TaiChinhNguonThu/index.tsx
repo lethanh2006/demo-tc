@@ -4,10 +4,12 @@ import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Popconfirm, Switch, Tooltip } from 'antd';
 import { useModel } from 'umi';
 import Form from './components/Form';
+import { EMaNguonThuMacDinh } from '@/services/TaiChinh/Thu/constant';
 
 const TaiChinhNguonThu = () => {
 	const { getModel, page, limit, handleEdit, deleteModel, kichHoatNguonThuModel, tatKichHoatNguonThuModel } =
 		useModel('thu.nguonthu');
+	const nguonThuMacDinh = Object.values(EMaNguonThuMacDinh);
 
 	const handleKichHoat = (record: NguonThu.Record) => {
 		kichHoatNguonThuModel(record?._id, getModel);
@@ -40,6 +42,7 @@ const TaiChinhNguonThu = () => {
 				<Switch
 					checked={record?.kichHoat}
 					size='small'
+					disabled={nguonThuMacDinh.includes(record.ma as EMaNguonThuMacDinh)}
 					onChange={() => (!record?.kichHoat ? handleKichHoat(record) : handleTatKichHoat(record))}
 				/>
 			),
@@ -52,21 +55,21 @@ const TaiChinhNguonThu = () => {
 			render: (record: NguonThu.Record) => (
 				<>
 					<Tooltip title='Chỉnh sửa'>
-						<Button
-							onClick={() => handleEdit(record)}
-							type='link'
-							disabled={record?.kichHoat}
-							icon={<EditOutlined />}
-						/>
+						<Button onClick={() => handleEdit(record)} type='link' icon={<EditOutlined />} />
 					</Tooltip>
 					<Tooltip title='Xóa'>
 						<Popconfirm
-							disabled={record?.kichHoat}
+							disabled={record?.kichHoat || nguonThuMacDinh.includes(record.ma as EMaNguonThuMacDinh)}
 							onConfirm={() => deleteModel(record._id, getModel)}
 							title='Bạn có chắc chắn muốn xóa nguồn thu này?'
 							placement='topLeft'
 						>
-							<Button danger type='link' disabled={record?.kichHoat} icon={<DeleteOutlined />} />
+							<Button
+								danger
+								type='link'
+								disabled={record?.kichHoat || nguonThuMacDinh.includes(record.ma as EMaNguonThuMacDinh)}
+								icon={<DeleteOutlined />}
+							/>
 						</Popconfirm>
 					</Tooltip>
 				</>

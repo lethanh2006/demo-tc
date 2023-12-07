@@ -12,8 +12,9 @@ const SelectNguonThu = (props: {
 	multiple?: boolean;
 	style?: React.CSSProperties;
 	selectMa?: boolean;
+	disabled?: boolean;
 }) => {
-	const { value, onChange, hasCreate, multiple, style, allowClear, selectMa } = props;
+	const { value, onChange, hasCreate, multiple, style, allowClear, selectMa, disabled } = props;
 	const { danhSach, setVisibleForm, visibleForm, setEdit, setRecord, getNguonThuKichHoatModel } =
 		useModel('thu.nguonthu');
 
@@ -29,8 +30,9 @@ const SelectNguonThu = (props: {
 
 	return (
 		<div style={{ display: 'flex', gap: 8 }}>
-			<div className={hasCreate !== false ? 'width-select-custom' : 'fullWidth'}>
+			<div className={hasCreate !== false && !disabled ? 'width-select-custom' : 'fullWidth'}>
 				<Select
+					disabled={disabled}
 					mode={multiple ? 'multiple' : undefined}
 					value={value}
 					style={style}
@@ -47,7 +49,7 @@ const SelectNguonThu = (props: {
 				/>
 			</div>
 
-			{hasCreate !== false ? (
+			{hasCreate !== false && !disabled ? (
 				<>
 					<Button icon={<PlusOutlined />} onClick={onAddNew} />
 					<Modal visible={visibleForm} bodyStyle={{ padding: 0 }} footer={null} onCancel={() => setVisibleForm(false)}>

@@ -14,6 +14,7 @@ import { Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select } fr
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectNguonThu from '../../TaiChinhNguonThu/components/SelectnguonThu';
+import { EMaKhoanThuMacDinh } from '@/services/TaiChinh/Thu/constant';
 
 const FormKhoanThu = (props: any) => {
 	const [form] = Form.useForm();
@@ -58,15 +59,6 @@ const FormKhoanThu = (props: any) => {
 		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]}>
-					<Col xs={24}>
-						<Form.Item
-							name='name'
-							label='Tên loại khoản thu'
-							rules={[...rules.required, ...rules.text, ...rules.length(250)]}
-						>
-							<Input placeholder='Tên loại khoản thu' />
-						</Form.Item>
-					</Col>
 					<Col xs={12}>
 						<Form.Item
 							name='ma'
@@ -78,7 +70,19 @@ const FormKhoanThu = (props: any) => {
 					</Col>
 					<Col xs={24} md={12}>
 						<Form.Item name='maNguonThu' label='Nguồn thu' rules={[...rules.required]}>
-							<SelectNguonThu selectMa />
+							<SelectNguonThu
+								selectMa
+								disabled={Object.values(EMaKhoanThuMacDinh).includes(record?.ma as EMaKhoanThuMacDinh)}
+							/>
+						</Form.Item>
+					</Col>
+					<Col xs={24}>
+						<Form.Item
+							name='name'
+							label='Tên loại khoản thu'
+							rules={[...rules.required, ...rules.text, ...rules.length(250)]}
+						>
+							<Input placeholder='Tên loại khoản thu' />
 						</Form.Item>
 					</Col>
 

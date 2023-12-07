@@ -12,11 +12,13 @@ import MucThuPage from '../MucThu';
 import SelectNguonThu from '../TaiChinhNguonThu/components/SelectnguonThu';
 import Form from './components/Form';
 import ModalImportKhoanThu from './components/ModalImportKhoanThu';
+import { EMaKhoanThuMacDinh } from '@/services/TaiChinh/Thu/constant';
 
 const KhoanThuPage = () => {
 	const { setRecord, getModel, record, page, limit, deleteModel, handleEdit } = useModel('thu.khoanthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visibleImport, setVisibleImport] = useState(false);
+	const khoanThuMacDinh = Object.values(EMaKhoanThuMacDinh);
 
 	useEffect(() => {
 		return () => {
@@ -89,8 +91,17 @@ const KhoanThuPage = () => {
 						<Button onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} />
 					</Tooltip>
 					<Tooltip title='Xóa'>
-						<Popconfirm onConfirm={() => deleteModel(rec._id, getModel)} title='Bạn có chắc chắn muốn khoản thu này?'>
-							<Button type='link' danger icon={<DeleteOutlined />} />
+						<Popconfirm
+							disabled={khoanThuMacDinh.includes(rec.ma as EMaKhoanThuMacDinh)}
+							onConfirm={() => deleteModel(rec._id, getModel)}
+							title='Bạn có chắc chắn muốn khoản thu này?'
+						>
+							<Button
+								disabled={khoanThuMacDinh.includes(rec.ma as EMaKhoanThuMacDinh)}
+								type='link'
+								danger
+								icon={<DeleteOutlined />}
+							/>
 						</Popconfirm>
 					</Tooltip>
 				</>
