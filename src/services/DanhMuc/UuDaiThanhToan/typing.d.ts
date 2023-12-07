@@ -13,5 +13,10 @@ declare module UuDaiThanhToan {
 		khoanThuApDung?: KhoanThu.Record;
 		mucPhiApDung: number;
 		soLuong: number;
+
+		thoiGianBatDau: Date;
+		thoiGianKetThuc: Date;
+		active: boolean;
+		phanTramUuDai: number;
 	}
 }

@@ -1,18 +1,22 @@
+import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
+import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/SelectKhoanThu';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDaiThanhToan/typing';
+import { ELoaiUuDaiThanhToan, loaiUuDaiThanhToan } from '@/services/DanhMuc/constant';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
-import { Popconfirm } from 'antd';
+import { Popconfirm, Switch } from 'antd';
+import moment from 'moment';
 import { useModel } from 'umi';
 import Form from './components/Form';
-import ExpandText from '@/components/ExpandText';
-import { ELoaiUuDaiThanhToan, loaiUuDaiThanhToan } from '@/services/DanhMuc/constant';
-import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/SelectKhoanThu';
-import { inputFormat } from '@/utils/utils';
 
 const UuDaiThanhToanPage = () => {
-	const { page, limit, deleteModel, handleEdit } = useModel('danhmuc.uudai');
+	const { page, limit, deleteModel, handleEdit, putModel } = useModel('danhmuc.uudai');
+
+	const onChangeActive = (rec: UuDaiThanhToan.IRecord, active: boolean) => {
+		if (rec._id) putModel(rec._id, { active });
+	};
 
 	const columns: IColumn<UuDaiThanhToan.IRecord>[] = [
 		{
@@ -51,14 +55,48 @@ const UuDaiThanhToanPage = () => {
 			filterCustomSelect: <SelectKhoanThu multiple selectMa />,
 			render: (val, rec) => rec.khoanThuApDung?.name ?? val,
 		},
+		// {
+		// 	title: 'Mức phí áp dụng',
+		// 	dataIndex: 'mucPhiApDung',
+		// 	width: 120,
+		// 	align: 'right',
+		// 	filterType: 'number',
+		// 	sortable: true,
+		// 	render: (val, rec) => val && `${inputFormat(val)} VND`,
+		// },
 		{
-			title: 'Mức phí áp dụng',
-			dataIndex: 'mucPhiApDung',
-			width: 120,
-			align: 'right',
+			title: 'Thời gian bắt đầu',
+			dataIndex: 'thoiGianBatDau',
+			align: 'center',
+			width: 100,
+			filterType: 'date',
+			sortable: true,
+			render: (val, rec) => val && moment(val).format('DD/MM/YYYY'),
+		},
+		{
+			title: 'Thời gian kết thúc',
+			dataIndex: 'thoiGianKetThuc',
+			align: 'center',
+			width: 100,
+			filterType: 'date',
+			sortable: true,
+			render: (val, rec) => val && moment(val).format('DD/MM/YYYY'),
+		},
+		{
+			title: 'Giá trị ưu đãi',
+			dataIndex: 'phanTramUuDai',
+			align: 'center',
+			width: 80,
 			filterType: 'number',
 			sortable: true,
-			render: (val, rec) => val && `${inputFormat(val)} VND`,
+			render: (val) => val && `${val}%`,
+		},
+		{
+			title: 'Trạng thái',
+			dataIndex: 'active',
+			align: 'center',
+			width: 80,
+			render: (val, rec) => <Switch checked={!!val} size='small' onChange={(active) => onChangeActive(rec, active)} />,
 		},
 		{
 			title: 'Thao tác',
@@ -79,6 +117,7 @@ const UuDaiThanhToanPage = () => {
 			),
 		},
 	];
+
 	return (
 		<>
 			<TableBase
