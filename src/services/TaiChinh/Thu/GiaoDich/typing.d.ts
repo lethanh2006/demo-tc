@@ -1,4 +1,5 @@
 import type { ETransactionPaymentType, ETransactionSourceType, ETransactionStatus } from '../../constant';
+import type { HoaDon } from '../HoaDon/typing';
 
 declare module GiaoDich {
 	export interface IRecord extends IKhacHang, IChuyenVien {
@@ -39,15 +40,23 @@ declare module GiaoDich {
 		payerMetadata: Record;
 	}
 
+	export interface IGiaoDichItem {
+		_id: string;
+		transactionIdentityCode: string;
+		transaction?: IRecord;
+
+		billItemId: string;
+		billItem?: HoaDon.IBillItem;
+
+		amount: number;
+	}
+
 	export type TChuyenVienThanhToan = {
 		billIdentityCode: string;
-		billItems: TPayItem[];
-		amountPay?: number;
+		transactionBillItems: TPayItem[];
+		amount?: number;
 		thoiGianThanhToan: Date;
 	};
 
-	export type TPayItem = {
-		billItemId: string;
-		amount: number;
-	};
+	export type TPayItem = Pick<IGiaoDichItem, 'billItemId' | 'amount'>;
 }

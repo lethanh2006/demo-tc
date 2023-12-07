@@ -23,14 +23,6 @@ const LichSuThanhToan = () => {
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
 		{
-			title: 'Số tiền',
-			dataIndex: 'amount',
-			align: 'right',
-			width: 120,
-			render: (val) => `${inputFormat(val)} VND`,
-		},
-		{ title: 'Người thực hiện', dataIndex: 'payerFullname', width: 150, filterType: 'string' },
-		{
 			title: 'Loại giao dịch',
 			width: 120,
 			render: (val, rec) => {
@@ -46,6 +38,14 @@ const LichSuThanhToan = () => {
 				}
 			},
 		},
+		{
+			title: 'Số tiền',
+			dataIndex: 'amount',
+			align: 'right',
+			width: 120,
+			render: (val) => `${inputFormat(val)} VND`,
+		},
+		{ title: 'Người thực hiện', dataIndex: 'payerFullname', width: 150, filterType: 'string' },
 		{
 			title: 'Thời gian',
 			align: 'center',

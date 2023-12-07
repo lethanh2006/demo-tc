@@ -58,22 +58,6 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 			filterType: 'string',
 			render: (val) => val && formatPhoneNumber(val),
 		},
-		// {
-		// 	title: 'Email',
-		// 	dataIndex: 'userEmail',
-		// 	width: 100,
-		// 	filterType: 'string',
-		// },
-		{
-			title: 'Số tiền',
-			dataIndex: 'amount',
-			width: 120,
-			filterType: 'number',
-			align: 'right',
-			sortable: true,
-			render: (val) => `${inputFormat(val)} VND`,
-		},
-		{ title: 'Người thực hiện', dataIndex: 'payerFullname', width: 150, filterType: 'string' },
 		{
 			title: 'Loại giao dịch',
 			width: 120,
@@ -90,6 +74,22 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 				}
 			},
 		},
+		// {
+		// 	title: 'Email',
+		// 	dataIndex: 'userEmail',
+		// 	width: 100,
+		// 	filterType: 'string',
+		// },
+		{
+			title: 'Số tiền',
+			dataIndex: 'amount',
+			width: 120,
+			filterType: 'number',
+			align: 'right',
+			sortable: true,
+			render: (val) => `${inputFormat(val)} VND`,
+		},
+		{ title: 'Người thực hiện', dataIndex: 'payerFullname', width: 150, filterType: 'string' },
 		{
 			title: 'Thời gian',
 			dataIndex: 'transactionDate',

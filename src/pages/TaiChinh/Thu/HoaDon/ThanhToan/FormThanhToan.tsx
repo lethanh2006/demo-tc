@@ -20,9 +20,9 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	const { record: recHoaDon } = useModel('thu.hoadon');
 	const [form] = Form.useForm();
 	const payList: Record<string, number> = Form.useWatch('payList', form);
-	const amountPay: number = Form.useWatch('amountPay', form) ?? 0;
+	const amount: number = Form.useWatch('amount', form) ?? 0;
 	const totalPhaiNop = _.sum(Object.values(payList ?? {})) ?? 0;
-	const totalSauThanhToan = (soDuVi ?? 0) + amountPay - totalPhaiNop;
+	const totalSauThanhToan = (soDuVi ?? 0) + amount - totalPhaiNop;
 	const typePay: number = Form.useWatch('typePay', form) ?? -1;
 	const dataHienThi = danhSach.filter((item) => selectedIds?.includes(item._id)) ?? [];
 
@@ -32,15 +32,18 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	// TODO: In biên lai
 
 	useEffect(() => {
-		if (!visibleThanhToan) resetFieldsForm(form, { typePay: -1, thoiGianThanhToan: moment().toISOString() });
-		else if (recHoaDon?.userSsoId) getSoDuViSinhVienModel(recHoaDon?.userSsoId);
+		if (!visibleThanhToan) resetFieldsForm(form);
+		else {
+			if (recHoaDon?.userSsoId) getSoDuViSinhVienModel(recHoaDon?.userSsoId);
+			form.setFieldsValue({ typePay: -1, transactionDate: moment().toISOString() });
+		}
 	}, [recHoaDon?.userSsoId, visibleThanhToan]);
 
 	/** Tự động điền số tiền nộp vào các Bill Items */
-	const onNop = (amount: number = amountPay) => {
+	const onNop = (amountPay: number = amount) => {
 		const data = [...dataHienThi].sort((a, b) => (a.amountDue - b.amountDue) * typePay);
 		const pay: any = {};
-		let remain = amount;
+		let remain = amountPay;
 		data.forEach((item) => {
 			if (remain > 0) {
 				const payItem = item.amountDue - item.amountPaid;
@@ -54,7 +57,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	/** Tự động tính số tiền cần thanh toán => Fill vào số tiền */
 	const onDien = () => {
 		const remain = _.sumBy(dataHienThi, (item) => item.amountDue - item.amountPaid) - (soDuVi ?? 0);
-		form.setFieldsValue({ amountPay: remain });
+		form.setFieldsValue({ amount: remain });
 		onNop(remain);
 	};
 
@@ -63,15 +66,18 @@ const FormThanhToan = (props: { getData: () => void }) => {
 			Object.entries(payList).filter((i) => i[0] !== item.billItemId),
 			(i) => i[1],
 		);
-		form.setFieldsValue({ amountPay: totalPhaiNop1 + item.amount - (soDuVi ?? 0) });
+		form.setFieldsValue({ amount: totalPhaiNop1 + item.amount - (soDuVi ?? 0) });
 	};
 
 	const onFinish = (values: any) => {
-		const billItems = Object.entries(values?.payList).map(([billItemId, amount]) => ({ billItemId, amount }));
-		const data = {
+		const transactionBillItems = Object.entries(values?.payList).map(([billItemId, amount1]) => ({
+			billItemId,
+			amount: amount1,
+		}));
+		const data: GiaoDich.TChuyenVienThanhToan = {
 			...values,
 			billIdentityCode: recHoaDon?.identityCode,
-			billItems,
+			transactionBillItems,
 		};
 
 		chuyenVienThanhToanModel(data)
@@ -157,7 +163,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 					</Col> */}
 
 					<Col span={24} md={8}>
-						<Form.Item name='amountPay' label='Số tiền sinh viên nộp thêm'>
+						<Form.Item name='amount' label='Số tiền sinh viên nộp thêm'>
 							<InputNumber
 								step={1000}
 								addonAfter='VND'
@@ -239,7 +245,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 					</Col>
 
 					<Col span={24} md={8}>
-						<Form.Item name='thoiGianThanhToan' rules={[...rules.required]} label='Thời gian thanh toán'>
+						<Form.Item name='transactionDate' rules={[...rules.required]} label='Thời gian thanh toán'>
 							<MyDatePicker
 								showTime
 								format='HH:mm DD/MM/YYYY'
@@ -273,7 +279,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 							<>
 								Số dư ví trước giao dịch: <b>{inputFormat(soDuVi)} VND</b>
 								<br />
-								Số tiền nộp thêm: <b className='text-success'>{inputFormat(amountPay)} VND</b>
+								Số tiền nộp thêm: <b className='text-success'>{inputFormat(amount)} VND</b>
 								<br />
 								Số tiền thanh toán: <b className='text-error'>{inputFormat(totalPhaiNop)} VND</b>
 								<br />
