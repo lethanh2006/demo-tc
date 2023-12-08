@@ -72,7 +72,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 		},
 		{
 			title: 'Khoản thu',
-			width: 300,
+			width: 250,
 			render: (val, rec) => (
 				<ExpandText>
 					{rec?.billItems?.map((item) => (
@@ -96,18 +96,18 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 		},
 		{
 			title: 'Số tiền phải thu',
-			width: 150,
+			width: 120,
 			align: 'right',
 			render: (val, rec) => {
 				const totalAmountDue = rec?.billItems
 					?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
-					?.reduce((acc, item) => acc + (item.amountDue || 0), 0);
+					?.reduce((acc, item) => acc + ((item.amountDue ?? 0) - (item.amountDiscount ?? 0)), 0);
 				return `${inputFormat(totalAmountDue ?? 0)} VND`;
 			},
 		},
 		{
 			title: 'Số tiền đã thu',
-			width: 150,
+			width: 120,
 			align: 'right',
 			render: (val, rec) => {
 				const totalAmountDue = rec?.billItems
@@ -179,7 +179,9 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			>
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
 			</Modal>
+
 			<ModalExportDoiSoat visible={visibleExport} setVisible={setVisibleExport} />
+
 			<ModalTraCuuDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} />
 		</>
 	);

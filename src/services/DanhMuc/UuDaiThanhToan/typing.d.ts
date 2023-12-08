@@ -12,12 +12,11 @@ declare module UuDaiThanhToan {
 		maKhoanThuApDung: string;
 		khoanThuApDung?: KhoanThu.Record;
 		mucPhiApDung: number;
-		soLuong: number;
+		phanTramUuDai: number;
 
 		thoiGianBatDau: Date;
 		thoiGianKetThuc: Date;
 		active: boolean;
-		phanTramUuDai: number;
 	}
 
 	export interface IUuDaiUser {
@@ -27,8 +26,5 @@ declare module UuDaiThanhToan {
 
 		userSsoId: string;
 		sinhVien?: SinhVien.IRecord;
-
-		idDotThu?: string;
-		dotThu?: DotThu.Record;
 	}
 }

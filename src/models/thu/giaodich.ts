@@ -9,7 +9,7 @@ export default () => {
 	const [soDuVi, setSoDuVi] = useState<number>(0);
 	const { setLoading, setFormSubmiting, formSubmiting } = objInit;
 
-	const getSoDuViSinhVienModel = async (ssoId: any) => {
+	const getSoDuViSinhVienModel = async (ssoId: string): Promise<number> => {
 		setLoading(true);
 		try {
 			const res = await getSoDuViSinhVien(ssoId);

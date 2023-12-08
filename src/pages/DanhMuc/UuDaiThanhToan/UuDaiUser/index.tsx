@@ -46,12 +46,6 @@ const UuDaiUserPage = () => {
 			width: 80,
 			render: (val) => val && `${val}%`,
 		},
-		{
-			title: 'Sử dụng',
-			dataIndex: 'idDotThu',
-			width: 180,
-			render: (val, rec) => (val ? rec.dotThu?.tenDot ?? 'Đã sử dụng' : <i>Chưa sử dụng</i>),
-		},
 	];
 
 	return (

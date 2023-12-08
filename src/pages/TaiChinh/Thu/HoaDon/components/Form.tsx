@@ -28,7 +28,7 @@ const FormChiTietThu = (props: any) => {
 		};
 
 		if (edit) {
-			delete values.billItems;
+			delete payload.billItems;
 			putModel(record?._id ?? '', payload)
 				.then()
 				.catch((er) => console.log(er));

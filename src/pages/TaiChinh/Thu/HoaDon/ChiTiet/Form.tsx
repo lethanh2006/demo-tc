@@ -1,7 +1,7 @@
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
-import { Button, Form, InputNumber } from 'antd';
+import { Button, Col, Form, InputNumber, Row } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
@@ -50,39 +50,50 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 
 	return (
 		<Form form={form} layout='vertical' onFinish={onFinish}>
-			<Form.Item name='maNguonThu' label='Nguồn thu' rules={[...rules.required]}>
-				<SelectNguonThu selectMa onChange={onChangeNguonThu} />
-			</Form.Item>
+			<Row gutter={[12, 0]}>
+				<Col span={24}>
+					<Form.Item name='maNguonThu' label='Nguồn thu' rules={[...rules.required]}>
+						<SelectNguonThu selectMa onChange={onChangeNguonThu} />
+					</Form.Item>
+				</Col>
+				<Col span={24}>
+					<Form.Item name='maKhoanThu' label='Khoản thu' rules={[...rules.required]}>
+						<SelectKhoanThu onChange={onChangeKhoanThu} filters={{ nguonThus: [recNguonThu?.ma ?? ''] }} selectMa />
+					</Form.Item>
+				</Col>
+				{recordKhoanThu ? (
+					<Col span={24}>
+						<Form.Item name='maMucThu' label='Mức thu'>
+							<SelectMucThu onChange={onChangeMucThu} filters={{ khoanThus: [recordKhoanThu?.ma ?? ''] }} selectMa />
+						</Form.Item>
+					</Col>
+				) : null}
 
-			<Form.Item name='maKhoanThu' label='Khoản thu' rules={[...rules.required]}>
-				<SelectKhoanThu onChange={onChangeKhoanThu} filters={{ nguonThus: [recNguonThu?.ma ?? ''] }} selectMa />
-			</Form.Item>
+				<Col span={24}>
+					<Form.Item name='unitAmount' label='Số tiền phải thu' rules={[...rules.required]}>
+						<InputNumber
+							placeholder='Nhập số tiền phải thu'
+							min={0}
+							// addonAfter={selectAfter}
+							style={{ width: '100%' }}
+							formatter={inputFormat}
+							parser={inputParse}
+							disabled
+						/>
+					</Form.Item>
+				</Col>
 
-			{recordKhoanThu ? (
-				<Form.Item name='maMucThu' label='Mức thu'>
-					<SelectMucThu onChange={onChangeMucThu} filters={{ khoanThus: [recordKhoanThu?.ma ?? ''] }} selectMa />
-				</Form.Item>
-			) : null}
-
-			<Form.Item name='unitAmount' label='Số tiền phải thu' rules={[...rules.required]}>
-				<InputNumber
-					placeholder='Nhập số tiền phải thu'
-					min={0}
-					// addonAfter={selectAfter}
-					style={{ width: '100%' }}
-					formatter={inputFormat}
-					parser={inputParse}
-					disabled
-				/>
-			</Form.Item>
-
-			<Form.Item name='heSo' label='Hệ số' rules={[...rules.required]}>
-				<InputNumber placeholder='Nhập hệ số' min={0} style={{ width: '100%' }} />
-			</Form.Item>
-
-			<Form.Item name='quantity' label='Số lượng' rules={[...rules.required]}>
-				<InputNumber placeholder='Nhập số lượng' min={1} style={{ width: '100%' }} />
-			</Form.Item>
+				<Col span={12}>
+					<Form.Item name='heSo' label='Hệ số' rules={[...rules.required]}>
+						<InputNumber placeholder='Nhập hệ số' min={0} style={{ width: '100%' }} />
+					</Form.Item>
+				</Col>
+				<Col span={12}>
+					<Form.Item name='quantity' label='Số lượng' rules={[...rules.required]}>
+						<InputNumber placeholder='Nhập số lượng' min={1} style={{ width: '100%' }} />
+					</Form.Item>
+				</Col>
+			</Row>
 
 			<div className='form-footer'>
 				<Button htmlType='submit' type='primary'>

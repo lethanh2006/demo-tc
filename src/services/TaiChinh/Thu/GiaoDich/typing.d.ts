@@ -60,7 +60,7 @@ declare module GiaoDich {
 		transactionBillItems: TPayItem[];
 		amount?: number;
 		transactionDate: Date;
-		userUuDaiTransactionList?: { idUserUuDai: string }[];
+		// userUuDaiTransactionList?: { idUserUuDai: string }[];
 	};
 
 	export type TPayItem = Pick<IGiaoDichItem, 'billItemId' | 'amount'>;

@@ -66,34 +66,6 @@ const FormUuDaiThanhToan = (props: any) => {
 					</Col>
 
 					<Col span={24} md={12}>
-						<Form.Item
-							name='mucPhiApDung'
-							label='Ngưỡng hưởng ưu đãi'
-							rules={[...rules.required]}
-							tooltip='Nếu sinh viên đóng trước mức phí này thì sẽ được hưởng ưu đãi'
-						>
-							<InputNumber
-								style={{ width: '100%' }}
-								formatter={inputFormat}
-								parser={inputParse}
-								placeholder='Nhập ngưỡng hưởng ưu đãi'
-								addonAfter='VND'
-								min={0}
-							/>
-						</Form.Item>
-					</Col>
-					<Col span={24} md={12}>
-						<Form.Item
-							name='soLuong'
-							label='Số lượng'
-							rules={[...rules.required]}
-							tooltip='Số lượng ưu đãi sinh viên có được khi đóng trước mức phí'
-						>
-							<InputNumber step={1} min={1} style={{ width: '100%' }} placeholder='Nhập số lượng' />
-						</Form.Item>
-					</Col>
-
-					<Col span={24} md={12}>
 						<Form.Item name='thoiGianBatDau' label='Thời gian bắt đầu áp dụng' rules={[...rules.required]}>
 							<MyDatePicker />
 						</Form.Item>
@@ -109,8 +81,26 @@ const FormUuDaiThanhToan = (props: any) => {
 					</Col>
 
 					<Col span={24}>
-						<Form.Item name='moTa' label='Mô tả' rules={[...rules.text, ...rules.length(5000)]}>
+						<Form.Item name='moTa' label='Mô tả' rules={[...rules.text, ...rules.length(500)]}>
 							<Input.TextArea />
+						</Form.Item>
+					</Col>
+
+					<Col span={24} md={12}>
+						<Form.Item
+							name='mucPhiApDung'
+							label='Ngưỡng hưởng ưu đãi'
+							rules={[...rules.required]}
+							tooltip='Nếu sinh viên nộp trước mức phí này thì sẽ được hưởng ưu đãi'
+						>
+							<InputNumber
+								style={{ width: '100%' }}
+								formatter={inputFormat}
+								parser={inputParse}
+								placeholder='Nhập ngưỡng hưởng ưu đãi'
+								addonAfter='VND'
+								min={0}
+							/>
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>

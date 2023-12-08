@@ -105,8 +105,12 @@ const FormItemHoaDonChiTiet = (props: {
 			align: 'center',
 			hide: !onChange,
 			render: (val, rec) => (
-				<Popconfirm title='Xác nhận xóa mục chi tiết này?' onConfirm={() => onDelete(rec.index - 1, rec)}>
-					<ButtonExtend tooltip='Xóa' icon={<DeleteOutlined />} danger type='link' />
+				<Popconfirm
+					title='Xác nhận xóa mục chi tiết này?'
+					onConfirm={() => onDelete(rec.index - 1, rec)}
+					disabled={!!rec.amountPaid}
+				>
+					<ButtonExtend tooltip='Xóa' icon={<DeleteOutlined />} danger type='link' disabled={!!rec.amountPaid} />
 				</Popconfirm>
 			),
 		},

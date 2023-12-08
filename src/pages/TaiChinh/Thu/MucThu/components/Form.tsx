@@ -88,17 +88,17 @@ const FormItem = (props: {
 		<Col md={12} key={maDoiTuongApDung}>
 			<Form.Item name={maDoiTuongApDung} label={EDoiTuongApDung[maDoiTuongApDung]} rules={[...rules.required]}>
 				{maDoiTuongApDung === EMaDoiTuongApDung.HINH_THUC_DAO_TAO ? (
-					<SelectHinhThuc />
+					<SelectHinhThuc selectMa />
 				) : maDoiTuongApDung === EMaDoiTuongApDung.TRINH_DO_DAO_TAO ? (
-					<SelectTrinhDo />
+					<SelectTrinhDo selectMa />
 				) : maDoiTuongApDung === EMaDoiTuongApDung.NIEN_KHOA ? (
-					<SelectKhoaSinhVien />
+					<SelectKhoaSinhVien selectMa />
 				) : maDoiTuongApDung === EMaDoiTuongApDung.NGANH ? (
-					<SelectNganhCoSo />
+					<SelectNganhCoSo selectMa />
 				) : maDoiTuongApDung === EMaDoiTuongApDung.NAM_HOC ? (
-					<SelectNamHoc />
+					<SelectNamHoc selectMa />
 				) : maDoiTuongApDung === EMaDoiTuongApDung.HOC_KY ? (
-					<SelectHocKy />
+					<SelectHocKy selectMa />
 				) : maDoiTuongApDung === EMaDoiTuongApDung.LOP_HANH_CHINH ? (
 					<SelectLopHanhChinhDebounce />
 				) : maDoiTuongApDung === EMaDoiTuongApDung.LOP_TIN_CHI ? (
