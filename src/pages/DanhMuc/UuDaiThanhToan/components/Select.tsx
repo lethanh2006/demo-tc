@@ -38,7 +38,7 @@ const SelectNgoaiNgu = (props: {
 			options={danhSach.map((item) => ({
 				key: item._id,
 				value: selectMa ? item.ma : item._id,
-				label: item?.ten,
+				label: `${item?.ten} - ${item.ma} (${item.phanTramUuDai}%)`,
 			}))}
 			showSearch
 			optionFilterProp='label'

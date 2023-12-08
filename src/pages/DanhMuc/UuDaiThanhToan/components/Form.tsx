@@ -1,9 +1,8 @@
 import MyDatePicker from '@/components/MyDatePicker';
 import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/SelectKhoanThu';
-import { ELoaiUuDaiThanhToan, loaiUuDaiThanhToan } from '@/services/DanhMuc/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
-import { Button, Card, Col, Form, Input, InputNumber, Row, Select, Switch } from 'antd';
+import { Button, Card, Col, Form, Input, InputNumber, Row, Switch } from 'antd';
 import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -46,22 +45,26 @@ const FormUuDaiThanhToan = (props: any) => {
 					</Col>
 
 					<Col span={24} md={12}>
-						<Form.Item name='loai' label='Loại ưu đãi' rules={[...rules.required]}>
-							<Select
-								options={Object.values(ELoaiUuDaiThanhToan).map((item) => ({
-									key: item,
-									value: item,
-									label: loaiUuDaiThanhToan[item],
-								}))}
-								placeholder='Nhập loại ưu đãi'
-							/>
-						</Form.Item>
-					</Col>
-					<Col span={24} md={12}>
 						<Form.Item name='maKhoanThuApDung' label='Loại khoản thu áp dụng' rules={[...rules.required]}>
 							<SelectKhoanThu selectMa />
 						</Form.Item>
 					</Col>
+					<Col span={24} md={12}>
+						<Form.Item
+							name='phanTramUuDai'
+							label='Giá trị ưu đãi'
+							rules={[...rules.required, ...rules.number(100, 0, true)]}
+						>
+							<InputNumber
+								style={{ width: '100%' }}
+								min={0}
+								max={100}
+								addonAfter='%'
+								placeholder='Nhập giá trị ưu đãi (tỉ lệ phần trăm)'
+							/>
+						</Form.Item>
+					</Col>
+
 					<Col span={24} md={12}>
 						<Form.Item
 							name='mucPhiApDung'
@@ -104,30 +107,15 @@ const FormUuDaiThanhToan = (props: any) => {
 							<MyDatePicker disabledDate={(cur) => moment(cur).isBefore(thoiGianBatDau)} />
 						</Form.Item>
 					</Col>
-					<Col span={24} md={12}>
-						<Form.Item
-							name='phanTramUuDai'
-							label='Giá trị ưu đãi'
-							rules={[...rules.required, ...rules.number(100, 0, true)]}
-						>
-							<InputNumber
-								style={{ width: '100%' }}
-								min={0}
-								max={100}
-								addonAfter='%'
-								placeholder='Nhập giá trị ưu đãi (tỉ lệ phần trăm)'
-							/>
+
+					<Col span={24}>
+						<Form.Item name='moTa' label='Mô tả' rules={[...rules.text, ...rules.length(5000)]}>
+							<Input.TextArea />
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
 						<Form.Item name='active' label='Trạng thái hoạt động' valuePropName='checked'>
 							<Switch />
-						</Form.Item>
-					</Col>
-
-					<Col span={24}>
-						<Form.Item name='moTa' label='Mô tả' rules={[...rules.text, ...rules.length(5000)]}>
-							<Input.TextArea />
 						</Form.Item>
 					</Col>
 				</Row>

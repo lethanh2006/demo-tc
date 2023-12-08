@@ -1,7 +1,6 @@
+import type { SinhVien } from '@/services/DaoTao/SinhVien/typing';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
-import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
-import type { ELoaiUuDaiThanhToan } from '../constant';
 
 declare module UuDaiThanhToan {
 	export interface IRecord {
@@ -9,7 +8,6 @@ declare module UuDaiThanhToan {
 		ma: string;
 		ten: string;
 		moTa?: string;
-		loai: ELoaiUuDaiThanhToan;
 
 		maKhoanThuApDung: string;
 		khoanThuApDung?: KhoanThu.Record;
@@ -28,11 +26,9 @@ declare module UuDaiThanhToan {
 		uuDai?: IRecord;
 
 		userSsoId: string;
+		sinhVien?: SinhVien.IRecord;
 
 		idDotThu?: string;
 		dotThu?: DotThu.Record;
-
-		idTransaction?: string;
-		transaction?: GiaoDich.IRecord;
 	}
 }

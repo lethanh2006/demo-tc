@@ -23,6 +23,8 @@ export default {
 	'menu.Chi.ChiTietChi': 'Chi tiết chi',
 
 	'menu.UuDaiThanhToan': 'Ưu đãi thanh toán',
+	'menu.UuDaiThanhToan.DanhSachUuDai': 'Danh sách ưu đãi',
+	'menu.UuDaiThanhToan.UuDaiUser': 'Sinh viên hưởng ưu đãi',
 
 	'menu.Quy': 'Thông tin quỹ',
 	'menu.BaoCaoThongKe': 'Báo cáo thống kê',

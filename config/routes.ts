@@ -125,8 +125,19 @@
 	{
 		name: 'UuDaiThanhToan',
 		path: './uu-dai-thanh-toan',
-		component: './DanhMuc/UuDaiThanhToan',
 		icon: 'ContainerOutlined',
+		routes: [
+			{
+				name: 'DanhSachUuDai',
+				path: 'danh-sach-uu-dai',
+				component: './DanhMuc/UuDaiThanhToan',
+			},
+			{
+				name: 'UuDaiUser',
+				path: 'sinh-vien-uu-dai',
+				component: './DanhMuc/UuDaiThanhToan/UuDaiUser',
+			},
+		],
 	},
 
 	{

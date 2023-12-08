@@ -4,7 +4,6 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
 import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/SelectKhoanThu';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDaiThanhToan/typing';
-import { ELoaiUuDaiThanhToan, loaiUuDaiThanhToan } from '@/services/DanhMuc/constant';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Popconfirm, Switch } from 'antd';
 import moment from 'moment';
@@ -34,26 +33,21 @@ const UuDaiThanhToanPage = () => {
 			sortable: true,
 		},
 		{
-			title: 'Mô tả',
-			dataIndex: 'moTa',
-			width: 250,
-			render: (val) => val && <ExpandText>{val}</ExpandText>,
-		},
-		{
-			title: 'Loại ưu đãi',
-			dataIndex: 'loai',
-			width: 150,
-			filterType: 'select',
-			filterData: Object.values(ELoaiUuDaiThanhToan).map((item) => ({ value: item, label: loaiUuDaiThanhToan[item] })),
-			render: (val: ELoaiUuDaiThanhToan) => loaiUuDaiThanhToan?.[val],
-		},
-		{
 			title: 'Loại khoản thu áp dụng',
 			dataIndex: 'maKhoanThuApDung',
 			width: 150,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectKhoanThu multiple selectMa />,
 			render: (val, rec) => rec.khoanThuApDung?.name ?? val,
+		},
+		{
+			title: 'Giá trị ưu đãi',
+			dataIndex: 'phanTramUuDai',
+			align: 'center',
+			width: 80,
+			filterType: 'number',
+			sortable: true,
+			render: (val) => val && `${val}%`,
 		},
 		// {
 		// 	title: 'Mức phí áp dụng',
@@ -83,13 +77,10 @@ const UuDaiThanhToanPage = () => {
 			render: (val, rec) => val && moment(val).format('DD/MM/YYYY'),
 		},
 		{
-			title: 'Giá trị ưu đãi',
-			dataIndex: 'phanTramUuDai',
-			align: 'center',
-			width: 80,
-			filterType: 'number',
-			sortable: true,
-			render: (val) => val && `${val}%`,
+			title: 'Mô tả',
+			dataIndex: 'moTa',
+			width: 250,
+			render: (val) => val && <ExpandText>{val}</ExpandText>,
 		},
 		{
 			title: 'Trạng thái',
