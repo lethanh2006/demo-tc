@@ -15,8 +15,8 @@ const FormItemHoaDonChiTiet = (props: {
 	onChange?: (data: HoaDon.IBillItem[]) => void;
 	isThanhToan?: boolean;
 }) => {
-	const { record, getModel } = useModel('thu.hoadon');
-	const { value = record?.billItems ?? [], onChange, isThanhToan } = props;
+	const { record: recHoaDon, getModel } = useModel('thu.hoadon');
+	const { value = recHoaDon?.billItems ?? [], onChange, isThanhToan } = props;
 	const {
 		visibleForm,
 		setVisibleForm,
@@ -29,14 +29,15 @@ const FormItemHoaDonChiTiet = (props: {
 		loading,
 	} = useModel('thu.hoadonchitiet');
 
-	const getData = () => record?._id && getAllModel(undefined, undefined, { billIdentityCode: record?.identityCode });
+	const getData = () =>
+		recHoaDon?._id && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
 
 	useEffect(() => {
 		getData();
-	}, [record?._id]);
+	}, [recHoaDon?._id]);
 
 	const onDelete = (index: number, rec: HoaDon.IBillItem) => {
-		if (record?._id) {
+		if (recHoaDon?._id) {
 			deleteModel(rec._id)
 				.then(() => (getData(), getModel()))
 				.catch((err) => console.log(err));
@@ -50,14 +51,14 @@ const FormItemHoaDonChiTiet = (props: {
 	const onAdd = (rec: HoaDon.IBillItem) => {
 		const dataHoaDon = {
 			...rec,
-			billIdentityCode: record?.identityCode,
+			billIdentityCode: recHoaDon?.identityCode,
 			amountDue: rec.quantity * rec.unitAmount,
 			amountRemaining: rec.quantity * rec.unitAmount,
 			amountPaid: 0,
 			amountRefund: 0,
 			status: EMaTrangThaiThanhToan.CHUA_THANH_TOAN,
 		};
-		if (record?._id) {
+		if (recHoaDon?._id) {
 			postModel(dataHoaDon)
 				.then(() => (getData(), getModel()))
 				.catch((err) => console.log(err));
@@ -124,7 +125,7 @@ const FormItemHoaDonChiTiet = (props: {
 			<Col span={24}>
 				<TableStaticData
 					columns={columns}
-					data={record?._id ? danhSach : value}
+					data={recHoaDon?._id ? danhSach : value}
 					addStt
 					loading={loading}
 					size='small'
