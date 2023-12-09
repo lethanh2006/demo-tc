@@ -25,6 +25,8 @@ declare module UuDaiThanhToan {
 		uuDai?: IRecord;
 
 		userSsoId: string;
-		sinhVien?: SinhVien.IRecord;
+		userCode: string;
+		userFullname: string;
+		createdAt?: string;
 	}
 }

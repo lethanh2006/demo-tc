@@ -10,18 +10,19 @@ const UuDaiUserPage = () => {
 	const columns: IColumn<UuDaiThanhToan.IUuDaiUser>[] = [
 		{
 			title: 'Mã SV',
+			dataIndex: 'userCode',
 			width: 120,
 			align: 'center',
-			render: (val, rec) => rec.sinhVien?.ma,
 		},
 		{
 			title: 'Họ tên',
+			dataIndex: 'userFullname',
 			width: 180,
-			render: (val, rec) => rec.sinhVien?.ten,
 		},
 		{
 			title: 'Ưu đãi',
 			dataIndex: ['uuDai', 'ten'],
+			filterType: 'string',
 			width: 150,
 		},
 		{
@@ -45,6 +46,13 @@ const UuDaiUserPage = () => {
 			align: 'center',
 			width: 80,
 			render: (val) => val && `${val}%`,
+		},
+		{
+			title: 'Ngày nhận',
+			dataIndex: 'createdAt',
+			align: 'center',
+			width: 120,
+			render: (val) => val && moment(val).format('DD/MM/YYYY'),
 		},
 	];
 

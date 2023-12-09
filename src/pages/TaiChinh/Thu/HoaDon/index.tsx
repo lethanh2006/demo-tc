@@ -71,7 +71,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			filterCustomSelect: <SelectDotThu multiple hasCreate={false} />,
 		},
 		{
-			title: 'Khoản thu',
+			title: 'Loại khoản thu',
 			width: 250,
 			render: (val, rec) => (
 				<ExpandText>
