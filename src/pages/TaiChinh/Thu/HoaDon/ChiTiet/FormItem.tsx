@@ -6,6 +6,7 @@ import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { Col, Modal, Popconfirm, Row, Table, Tag } from 'antd';
+import _ from 'lodash';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormHoaDonChiTiet from './Form';
@@ -52,8 +53,8 @@ const FormItemHoaDonChiTiet = (props: {
 		const dataHoaDon = {
 			...rec,
 			billIdentityCode: recHoaDon?.identityCode,
-			amountDue: rec.quantity * rec.unitAmount,
-			amountRemaining: rec.quantity * rec.unitAmount,
+			amountDue: rec.quantity * rec.unitAmount * rec.heSo,
+			amountRemaining: rec.quantity * rec.unitAmount * rec.heSo,
 			amountPaid: 0,
 			amountRefund: 0,
 			status: EMaTrangThaiThanhToan.CHUA_THANH_TOAN,
@@ -72,23 +73,32 @@ const FormItemHoaDonChiTiet = (props: {
 	const columns: IColumn<HoaDon.IBillItem & { index: number }>[] = [
 		{
 			title: 'Nội dung',
-			dataIndex: 'tenKhoanThu',
+			dataIndex: 'ten',
 			width: 180,
 		},
 		{
 			title: 'Đơn giá',
 			dataIndex: 'unitAmount',
-			width: 100,
+			width: 120,
 			align: 'right',
-			render: (val) => `${inputFormat(val)} VND`,
+			render: (val, rec) => `${inputFormat(val)} VND${rec.unitLabel ? `/${rec.unitLabel}` : ''}`,
 		},
 		{ title: 'Hệ số', dataIndex: 'heSo', width: 50, align: 'center' },
 		{ title: 'Số lượng', dataIndex: 'quantity', width: 50, align: 'center' },
 		{
 			title: 'Thành tiền',
+			dataIndex: 'amountDue',
 			width: 100,
 			align: 'right',
-			render: (val, rec) => `${inputFormat(rec.quantity * rec.unitAmount * rec.heSo)} VND`,
+			render: (val) => `${inputFormat(val)} VND`,
+		},
+		{
+			title: 'Ưu đãi',
+			dataIndex: 'amountDiscount',
+			align: 'right',
+			width: 100,
+			render: (val) => `${inputFormat(val)} VND`,
+			hide: !isThanhToan,
 		},
 		{
 			title: 'Trạng thái',
@@ -135,8 +145,8 @@ const FormItemHoaDonChiTiet = (props: {
 					size='small'
 					otherProps={{
 						summary: (data: HoaDon.IBillItem[]) => {
-							let sum = 0;
-							data.forEach(({ unitAmount, quantity }) => (sum += unitAmount * quantity));
+							const sumDue = _.sumBy(data, (item) => item.amountDue);
+							const sumDiscount = _.sumBy(data, (item) => item.amountDiscount);
 							return (
 								<Table.Summary fixed>
 									<Table.Summary.Row>
@@ -144,9 +154,14 @@ const FormItemHoaDonChiTiet = (props: {
 											<b>Tổng cộng</b>
 										</Table.Summary.Cell>
 										<Table.Summary.Cell index={1} align='right'>
-											<b>{inputFormat(sum)} VND</b>
+											<b>{inputFormat(sumDue)} VND</b>
 										</Table.Summary.Cell>
-										<Table.Summary.Cell index={2} />
+										{isThanhToan ? (
+											<Table.Summary.Cell index={2} align='right'>
+												<b>{inputFormat(sumDiscount)} VND</b>
+											</Table.Summary.Cell>
+										) : null}
+										<Table.Summary.Cell index={3} />
 									</Table.Summary.Row>
 								</Table.Summary>
 							);

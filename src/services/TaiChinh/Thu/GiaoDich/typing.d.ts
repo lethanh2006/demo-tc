@@ -5,6 +5,7 @@ import type { HoaDon } from '../HoaDon/typing';
 declare module GiaoDich {
 	export interface IRecord extends IKhachHang, IChuyenVien {
 		_id: string;
+		billIdentityCode: string;
 		idDotThu: string;
 		dotThu?: DotThu.Record;
 		paymentType: ETransactionPaymentType;

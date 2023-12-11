@@ -21,16 +21,16 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	const [form] = Form.useForm();
 	const dataHienThi = danhSach.filter((item) => selectedIds?.includes(item._id)) ?? [];
 	const payList: Record<string, number> = Form.useWatch('payList', form);
-	const amount: number = Form.useWatch('amount', form) ?? 0;
+	const topupAmount: number = Form.useWatch('topupAmount', form) ?? 0;
 	const totalPay = _.sum(Object.values(payList ?? {})) ?? 0;
-	const totalSauThanhToan = (soDuVi ?? 0) + amount - totalPay;
+	const totalSauThanhToan = (soDuVi ?? 0) + topupAmount - totalPay;
 	const typePay: number = Form.useWatch('typePay', form) ?? -1;
 
 	const getBillItems = () =>
 		recHoaDon?.identityCode && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
 
 	/** Tự động điền số tiền nộp vào các Bill Items */
-	const onNop = (amountPay: number = amount, wallet: number = soDuVi) => {
+	const onNop = (amountPay: number = topupAmount, wallet: number = soDuVi) => {
 		const data = [...dataHienThi].sort((a, b) => (a.amountRemaining - b.amountRemaining) * typePay);
 		const pay: any = {};
 		let remain = amountPay + wallet;
@@ -48,7 +48,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	const onDien = () => {
 		const totalPhaiNop1 = _.sumBy(dataHienThi, (item) => item.amountRemaining);
 		const remain = totalPhaiNop1 - (soDuVi ?? 0);
-		form.setFieldsValue({ amount: remain < 0 ? 0 : remain });
+		form.setFieldsValue({ topupAmount: remain < 0 ? 0 : remain });
 		onNop(remain);
 	};
 
@@ -56,7 +56,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 		if (!visibleThanhToan) resetFieldsForm(form);
 		else {
 			if (recHoaDon?.userSsoId) getSoDuViSinhVienModel(recHoaDon?.userSsoId).then((wallet) => onNop(0, wallet));
-			form.setFieldsValue({ typePay: -1, transactionDate: moment().toISOString(), amount: 0 });
+			form.setFieldsValue({ typePay: -1, transactionDate: moment().toISOString(), topupAmount: 0 });
 		}
 	}, [recHoaDon?.userSsoId, visibleThanhToan]);
 
@@ -64,7 +64,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 		const newPayList = { ...payList, ...{ [item.billItemId]: item.amount } };
 		const totalPhaiNop1 = _.sum(Object.values(newPayList));
 		const remain = totalPhaiNop1 - (soDuVi ?? 0);
-		form.setFieldsValue({ amount: remain < 0 ? 0 : remain });
+		form.setFieldsValue({ topupAmount: remain < 0 ? 0 : remain });
 	};
 
 	const onFinish = (values: any) => {
@@ -161,7 +161,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 
 				<Row gutter={[12, 0]}>
 					<Col span={24} md={8}>
-						<Form.Item name='amount' label='Số tiền sinh viên nộp thêm'>
+						<Form.Item name='topupAmount' label='Số tiền sinh viên nộp thêm'>
 							<InputNumber
 								step={1000}
 								addonAfter='VND'
@@ -282,7 +282,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 							<>
 								Số dư ví trước giao dịch: <b>{inputFormat(soDuVi)} VND</b>
 								<br />
-								Số tiền nộp thêm: <b className='text-success'>{inputFormat(amount)} VND</b>
+								Số tiền nộp thêm: <b className='text-success'>{inputFormat(topupAmount)} VND</b>
 								<br />
 								Số tiền thanh toán: <b className='text-error'>{inputFormat(totalPay)} VND</b>
 								<br />
