@@ -10,7 +10,7 @@ import {
 	transactionStatus,
 } from '@/services/TaiChinh/constant';
 import { formatPhoneNumber, inputFormat } from '@/utils/utils';
-import { Select, Tag } from 'antd';
+import { Segmented, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -81,13 +81,8 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 						return null;
 				}
 			},
+			hide: kieuThanhToan !== 1,
 		},
-		// {
-		// 	title: 'Email',
-		// 	dataIndex: 'userEmail',
-		// 	width: 100,
-		// 	filterType: 'string',
-		// },
 		{
 			title: 'Số tiền',
 			dataIndex: 'amount',
@@ -96,16 +91,6 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 			align: 'right',
 			sortable: true,
 			render: (val) => `${inputFormat(val)} VND`,
-		},
-		{ title: 'Người thực hiện', dataIndex: 'payerFullname', width: 150, filterType: 'string' },
-		{
-			title: 'Thời gian',
-			dataIndex: 'transactionDate',
-			width: 120,
-			align: 'center',
-			filterType: 'datetime',
-			sortable: true,
-			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
 			title: 'Hình thức',
@@ -132,30 +117,47 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 				<Tag color={colorTransactionStatus[val]}>{transactionStatus[val] ?? ''}</Tag>
 			),
 		},
+		{ title: 'Người thực hiện', dataIndex: 'payerFullname', width: 150, filterType: 'string' },
+		{
+			title: 'Thời gian thực hiện',
+			dataIndex: 'createdAt',
+			width: 120,
+			align: 'center',
+			filterType: 'datetime',
+			sortable: true,
+			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
+		},
+		{
+			title: 'Thời gian hoàn thành',
+			dataIndex: 'transactionDate',
+			width: 120,
+			align: 'center',
+			filterType: 'datetime',
+			sortable: true,
+			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
+		},
 	];
 
 	return (
 		<>
 			<TableBase
 				hideCard={!!props.idDotThu}
-				buttons={{ create: false }}
+				buttons={{ create: false, export: true }}
 				columns={columns}
 				getData={getData}
-				dependencies={[page, limit, kieuThanhToan]}
+				dependencies={[page, limit, kieuThanhToan, idDotThu]}
 				modelName='thu.giaodich'
 				title='Lịch sử giao dịch'
 				otherButtons={[
-					<Select
+					<Segmented
 						value={kieuThanhToan}
-						onChange={(val) => setKieuThanhToan(val)}
+						onChange={(val) => setKieuThanhToan(+val)}
 						options={[
 							{ value: 1, label: 'Tất cả giao dịch' },
 							{ value: 2, label: 'Nộp tiền' },
 							{ value: 3, label: 'Thanh toán' },
 							{ value: 4, label: 'Hoàn trả' },
 						]}
-						placeholder='Chọn giao dịch'
-						style={{ width: 200 }}
 						key='select'
 					/>,
 				]}

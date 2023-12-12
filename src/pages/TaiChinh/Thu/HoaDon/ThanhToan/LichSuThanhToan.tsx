@@ -19,7 +19,7 @@ const LichSuThanhToan = () => {
 	const { record } = useModel('thu.hoadon');
 	const { getAllModel, danhSach, loading } = useModel('thu.giaodich');
 
-	const getData = () => record?._id && getAllModel(undefined, undefined, { identityCode: record?.identityCode });
+	const getData = () => record?._id && getAllModel(undefined, undefined, { billIdentityCode: record?.identityCode });
 
 	useEffect(() => {
 		getData();
@@ -50,19 +50,10 @@ const LichSuThanhToan = () => {
 			width: 120,
 			render: (val) => `${inputFormat(val)} VND`,
 		},
-		{ title: 'Người thực hiện', dataIndex: 'payerFullname', width: 150, filterType: 'string' },
-		{
-			title: 'Thời gian',
-			align: 'center',
-			dataIndex: 'transactionDate',
-			width: 120,
-			sortable: true,
-			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
-		},
 		{
 			title: 'Hình thức',
 			dataIndex: 'paymentType',
-			width: 120,
+			width: 140,
 			render: (val: ETransactionPaymentType, rec) => transactionPaymentLabel?.[val as ETransactionPaymentType] ?? '',
 		},
 		{
@@ -73,6 +64,15 @@ const LichSuThanhToan = () => {
 			render: (val: ETransactionStatus) => (
 				<Tag color={colorTransactionStatus[val]}>{transactionStatus[val] ?? ''}</Tag>
 			),
+		},
+		{ title: 'Người thực hiện', dataIndex: 'payerFullname', width: 150, filterType: 'string' },
+		{
+			title: 'Thời gian thực hiện',
+			align: 'center',
+			dataIndex: 'createdAt',
+			width: 120,
+			sortable: true,
+			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
 		},
 	];
 
