@@ -257,25 +257,9 @@ const FormThanhToan = (props: { getData: () => void }) => {
 							/>
 						</Form.Item>
 					</Col>
-					{/* <Col span={24} md={16}>
-						<Form.Item
-							label='Loại thanh toán'
-							initialValue={ELoaiThanhToan.manual}
-							name='updateNganHang'
-							rules={[...rules.required]}
-						>
-							<Radio.Group>
-								<Radio value={ELoaiThanhToan.manual}>Chuyên viên duyệt thanh toán</Radio>
-								<Radio value={ELoaiThanhToan.bank}>Gạch thanh toán ngân hàng</Radio>
-							</Radio.Group>
-						</Form.Item>
-					</Col> */}
 				</Row>
 
 				<div className='form-footer'>
-					{/* <Button icon={<PrinterOutlined />} onClick={() => {}}>
-						Xem trước biên lai
-					</Button> */}
 					<Popconfirm
 						disabled={totalSauThanhToan < 0}
 						title={
@@ -301,28 +285,6 @@ const FormThanhToan = (props: { getData: () => void }) => {
 					<Button onClick={() => setVisibleThanhToan(false)}>Hủy</Button>
 				</div>
 			</Form>
-
-			{/* <Modal
-				destroyOnClose
-				visible={visibleModalPrint}
-				onCancel={() => setVisibleModalPrint(false)}
-				footer={null}
-				title='In biên lai'
-				width={'80%'}
-				bodyStyle={{ paddingTop: 12 }}
-			>
-				<ReactToPrint
-					trigger={() => {
-						return (
-							<Button icon={<PrinterOutlined />} type={'primary'}>
-								In biên lai
-							</Button>
-						);
-					}}
-					content={() => printRef?.current}
-				/>
-				<PrintWithUrl isPdfViewer={true} fileType={'pdf'} file={dataFilePreview} ref={printRef} />
-			</Modal> */}
 		</>
 	);
 };
