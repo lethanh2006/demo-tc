@@ -5,7 +5,7 @@ import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
-import { DownOutlined, EditOutlined, UpOutlined } from '@ant-design/icons';
+import { DownOutlined, UpOutlined } from '@ant-design/icons';
 import { Button, Col, Form, InputNumber, Popconfirm, Radio, Row, Space, Table, message } from 'antd';
 import _ from 'lodash';
 import moment from 'moment';
@@ -95,7 +95,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	const columns: IColumn<HoaDon.IBillItem & { index: number }>[] = [
 		{
 			title: 'Nội dung',
-			dataIndex: 'tenKhoanThu',
+			dataIndex: 'ten',
 			width: 200,
 		},
 		{
@@ -293,7 +293,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 						}
 						onConfirm={() => form.submit()}
 					>
-						<Button disabled={totalSauThanhToan < 0} loading={formSubmiting} icon={<EditOutlined />} type='primary'>
+						<Button disabled={totalSauThanhToan < 0} loading={formSubmiting} type='primary'>
 							Lưu lại
 						</Button>
 					</Popconfirm>

@@ -117,7 +117,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 				<Tag color={colorTransactionStatus[val]}>{transactionStatus[val] ?? ''}</Tag>
 			),
 		},
-		{ title: 'Người thực hiện', dataIndex: 'payerFullname', width: 150, filterType: 'string' },
+		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 150, filterType: 'string' },
 		{
 			title: 'Thời gian thực hiện',
 			dataIndex: 'createdAt',
