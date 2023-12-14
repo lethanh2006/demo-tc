@@ -148,7 +148,7 @@ const MucThuHocPhiPage = () => {
 				<Space style={{ marginBottom: 12 }}>
 					<FilterKhoaNganh notDefault>
 						<SelectNamHoc
-							isSetRecord
+							isSetRecord={!recNamHoc?._id}
 							style={{ width: 200 }}
 							value={recNamHoc?._id}
 							onChange={(val) => setNamHoc(danhSachNamHoc.find((item) => item._id === val))}

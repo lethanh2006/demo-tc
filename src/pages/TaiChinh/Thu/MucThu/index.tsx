@@ -160,14 +160,12 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 				</Space>,
 			]}
 		>
-			<div style={{ width: 250, marginBottom: 12 }}>
+			<div style={{ marginBottom: 12 }}>
 				<SelectNamHoc
-					value={recNamHoc?.ma}
-					onChange={(val) => {
-						setNamHoc(danhSachNamHoc.find((item) => item.ma === val));
-					}}
-					selectMa
-					isSetRecord
+					value={recNamHoc?._id}
+					onChange={(val) => setNamHoc(danhSachNamHoc.find((item) => item._id === val))}
+					isSetRecord={!recNamHoc?._id}
+					style={{ width: 200 }}
 				/>
 			</div>
 

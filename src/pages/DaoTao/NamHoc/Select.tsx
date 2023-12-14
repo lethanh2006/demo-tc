@@ -17,14 +17,13 @@ const SelectNamHoc = (props: {
 	disabled?: boolean;
 }) => {
 	const { value, onChange, multiple, allowClear, style, isSetRecord, disabled, hasDefault, selectMa } = props;
-	const { danhSach, getAllModel, visibleForm } = useModel('daotao.namhoc');
+	const { danhSach, getAllModel } = useModel('daotao.namhoc');
 
 	useEffect(() => {
-		if (!visibleForm)
-			getAllModel(isSetRecord, { ma: -1 }).then((res) => {
-				if (hasDefault && onChange) onChange(selectMa ? res?.[0]?.ma : res?.[0]?._id);
-			});
-	}, [visibleForm]);
+		getAllModel(isSetRecord, { ma: -1 }).then((res) => {
+			if (hasDefault && onChange) onChange(selectMa ? res?.[0]?.ma : res?.[0]?._id);
+		});
+	}, []);
 
 	return (
 		<Select
