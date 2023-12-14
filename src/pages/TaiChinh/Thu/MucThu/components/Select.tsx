@@ -5,6 +5,7 @@ import { Button, Modal, Select } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import CardFormItem from './CardForm';
+import { inputFormat } from '@/utils/utils';
 
 const SelectMucThu = (props: {
 	value?: string;
@@ -55,7 +56,7 @@ const SelectMucThu = (props: {
 					options={danhSach.map((item) => ({
 						key: item._id,
 						value: selectMa ? item.ma : item._id,
-						label: `${item.name} - ${item.ma ?? ''}`,
+						label: `${item.name} - ${item.ma ?? ''} (${inputFormat(item.unitAmount ?? 0)} ${item.currency ?? ''})`,
 					}))}
 					showSearch
 					optionFilterProp='label'
