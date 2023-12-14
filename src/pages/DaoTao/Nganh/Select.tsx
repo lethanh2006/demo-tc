@@ -9,7 +9,7 @@ import { useModel } from 'umi';
  */
 const SelectNganhCoSo = (props: {
 	value?: string;
-	onChange?: (val: string) => void;
+	onChange?: (val: string | string[] | null) => void;
 	multiple?: boolean;
 	allowClear?: boolean;
 	hasDefault?: boolean;
@@ -20,6 +20,8 @@ const SelectNganhCoSo = (props: {
 	disabled?: boolean;
 	loadData?: boolean;
 	isSetRecord?: boolean;
+	placeholder?: string;
+	except?: string[];
 }) => {
 	const {
 		value,
@@ -34,8 +36,10 @@ const SelectNganhCoSo = (props: {
 		disabled,
 		loadData,
 		isSetRecord,
+		placeholder,
+		except,
 	} = props;
-	const { danhSach, getAllModel } = useModel('daotao.nganhdaotao');
+	const { danhSach, getAllModel, loading } = useModel('daotao.nganhdaotao');
 	const { getAllModel: getKhoaNganh } = useModel('daotao.khoanganh');
 
 	const getData = async () => {
@@ -76,17 +80,20 @@ const SelectNganhCoSo = (props: {
 			mode={multiple ? 'multiple' : undefined}
 			value={value}
 			onChange={onChange}
-			options={danhSach.map((item) => ({
-				key: item.ma ?? item._id,
-				value: selectMa ? item.ma : item._id,
-				label: `${item.dmNganh?.ten ?? item.ten ?? ''} (${item.ma ?? ''})`,
-			}))}
+			options={danhSach
+				.filter((item) => !except || !except.includes(item.ma))
+				.map((item) => ({
+					key: item.ma ?? item._id,
+					value: selectMa ? item.ma : item._id,
+					label: `${item.dmNganh?.ten ?? item.ten ?? ''} (${item.ma ?? ''})`,
+				}))}
 			showSearch
 			optionFilterProp='label'
-			placeholder='Chọn ngành đào tạo'
+			placeholder={placeholder ?? 'Chọn ngành đào tạo'}
 			allowClear={allowClear ?? false}
 			style={{ width: '100%', ...style }}
 			showArrow
+			loading={loading}
 		/>
 	);
 };

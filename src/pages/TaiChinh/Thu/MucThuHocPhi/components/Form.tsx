@@ -1,0 +1,112 @@
+import SelectKhoaNganh from '@/pages/DaoTao/KhoaNganh/Select';
+import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
+import { titleMucThuTaiChinh } from '@/services/TaiChinh/Thu/MucThuHocPhi/constant';
+import type { MucThuHocPhi } from '@/services/TaiChinh/Thu/MucThuHocPhi/typing';
+import { EMaKhoanThuMacDinh } from '@/services/TaiChinh/Thu/constant';
+import rules from '@/utils/rules';
+import { resetFieldsForm } from '@/utils/utils';
+import { Button, Card, Col, Form, InputNumber, Row } from 'antd';
+import { useEffect } from 'react';
+import { useModel } from 'umi';
+import SelectMucThu from '../../MucThu/components/Select';
+import FormItemKhoaNganh from './FormItemKhoaNganh';
+
+const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: string]: any }) => {
+	const [form] = Form.useForm();
+	const { record, setVisibleForm, edit, putModel, putManyModel, formSubmiting, visibleForm } =
+		useModel('thu.mucthuhocphi');
+	const { record: recNamHoc } = useModel('daotao.namhoc');
+	const { danhSach: danhSachMucThu } = useModel('thu.mucthu');
+	const { title } = props;
+	const maMucThuCoBan = Form.useWatch('maMucThuCoBan', form);
+
+	const getData = () => props.getData && props.getData();
+
+	useEffect(() => {
+		if (!visibleForm) resetFieldsForm(form);
+		else if (record?._id) form.setFieldsValue(record);
+		else {
+			const value: any = { maNamHoc: recNamHoc?.ma };
+			Object.keys(titleMucThuTaiChinh).map((key) => (value[key] = 1));
+			form.setFieldsValue(value);
+		}
+	}, [record?._id, visibleForm]);
+
+	const onFinish = async (values: MucThuHocPhi.IRecord) => {
+		const mucThuCoBan = danhSachMucThu.find((item) => item.ma === maMucThuCoBan);
+		const payload = { ...values, currency: mucThuCoBan?.currency, unitAmount: mucThuCoBan?.unitAmount };
+
+		if (edit) {
+			putModel(record?._id ?? '', payload, getData)
+				.then()
+				.catch((er) => console.log(er));
+		} else {
+			putManyModel(payload, getData)
+				.then()
+				.catch((er) => console.log(er));
+		}
+	};
+
+	return (
+		<Card title={`Cập nhật ${title?.toLowerCase()}`}>
+			<Form onFinish={onFinish} form={form} layout='vertical'>
+				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+					<Col span={24} md={12}>
+						<Form.Item name='maNamHoc' label='Năm học' rules={[...rules.required]}>
+							<SelectNamHoc selectMa disabled />
+						</Form.Item>
+					</Col>
+
+					{edit ? (
+						<Col span={24} md={12}>
+							<Form.Item name='maKhoaNganh' label='Khóa ngành' rules={[...rules.required]}>
+								<SelectKhoaNganh disabled />
+							</Form.Item>
+						</Col>
+					) : (
+						<Col span={24}>
+							<Form.Item
+								name='danhSachKhoaNganh'
+								label={<div className='fw500'>Danh sách khóa ngành áp dụng</div>}
+								rules={[...rules.required]}
+							>
+								<FormItemKhoaNganh />
+							</Form.Item>
+						</Col>
+					)}
+
+					<Col span={24}>
+						<Form.Item
+							name='maMucThuCoBan'
+							label={<div className='fw500'>Mức thu cơ bản</div>}
+							rules={[...rules.required]}
+						>
+							<SelectMucThu selectMa condition={{ maKhoanThu: EMaKhoanThuMacDinh.HOC_PHI }} />
+						</Form.Item>
+					</Col>
+					<Col span={24}>
+						<div className='fw500' style={{ marginTop: 8 }}>
+							Chi tiết các hệ số thu
+						</div>
+					</Col>
+					{Object.entries(titleMucThuTaiChinh).map(([field, name]) => (
+						<Col span={12} md={8} key={field}>
+							<Form.Item name={field} label={`${name}`} rules={[...rules.number(10, 0, true), ...rules.required]}>
+								<InputNumber placeholder='Nhập hệ số thu' min={0} max={10} style={{ width: '100%' }} />
+							</Form.Item>
+						</Col>
+					))}
+				</Row>
+
+				<div className='form-footer'>
+					<Button loading={formSubmiting} htmlType='submit' type='primary'>
+						Cập nhật
+					</Button>
+					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+				</div>
+			</Form>
+		</Card>
+	);
+};
+
+export default FormMucThuHocPhi;

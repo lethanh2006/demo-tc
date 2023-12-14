@@ -7,7 +7,7 @@ import { useModel } from 'umi';
  */
 const SelectKhoaSinhVien = (props: {
 	value?: string;
-	onChange?: (val: string) => void;
+	onChange?: (val: string | string[] | null) => void;
 	multiple?: boolean;
 	condition?: Partial<KhoaSinhVien.IRecord>;
 	allowClear?: boolean;
@@ -16,9 +16,22 @@ const SelectKhoaSinhVien = (props: {
 	isSetRecord?: boolean;
 	selectMa?: boolean;
 	loadData?: boolean;
+	placeholder?: string;
 }) => {
-	const { value, onChange, multiple, condition, allowClear, disabled, style, isSetRecord, selectMa, loadData } = props;
-	const { danhSach, getAllModel, visibleForm } = useModel('daotao.khoasinhvien');
+	const {
+		value,
+		onChange,
+		multiple,
+		condition,
+		allowClear,
+		disabled,
+		style,
+		isSetRecord,
+		selectMa,
+		loadData,
+		placeholder,
+	} = props;
+	const { danhSach, getAllModel, visibleForm, loading } = useModel('daotao.khoasinhvien');
 
 	useEffect(() => {
 		if (!visibleForm && loadData !== false) getAllModel(isSetRecord, { namHocBatDau: -1 }, condition);
@@ -37,10 +50,11 @@ const SelectKhoaSinhVien = (props: {
 			}))}
 			showSearch
 			optionFilterProp='label'
-			placeholder='Chọn khóa sinh viên'
+			placeholder={placeholder ?? 'Chọn khóa sinh viên'}
 			allowClear={allowClear ?? false}
 			style={{ width: '100%', ...style }}
 			showArrow
+			loading={loading}
 		/>
 	);
 };

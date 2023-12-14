@@ -14,8 +14,9 @@ const SelectNamHoc = (props: {
 	isSetRecord?: boolean;
 	hasDefault?: boolean;
 	selectMa?: boolean;
+	disabled?: boolean;
 }) => {
-	const { value, onChange, multiple, allowClear, style, isSetRecord, hasDefault, selectMa } = props;
+	const { value, onChange, multiple, allowClear, style, isSetRecord, disabled, hasDefault, selectMa } = props;
 	const { danhSach, getAllModel, visibleForm } = useModel('daotao.namhoc');
 
 	useEffect(() => {
@@ -29,6 +30,7 @@ const SelectNamHoc = (props: {
 		<Select
 			mode={multiple ? 'multiple' : undefined}
 			allowClear={allowClear}
+			disabled={disabled}
 			value={value}
 			onChange={onChange}
 			options={danhSach.map((item) => ({

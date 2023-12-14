@@ -10,6 +10,7 @@ export default {
 	'menu.Thu.NguonThu': 'Nguồn thu',
 	'menu.Thu.KhoanThu': 'Loại khoản thu',
 	'menu.Thu.MucThu': 'Mức thu',
+	'menu.Thu.MucThuHocPhi': 'Mức thu học phí',
 	'menu.Thu.DotThu': 'Đợt thu',
 	'menu.Thu.ChiTietThu': 'Khoản thu',
 	'menu.Thu.DoiSoat': 'Đối soát',

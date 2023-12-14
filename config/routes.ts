@@ -58,6 +58,12 @@
 				component: './TaiChinh/Thu/MucThu',
 			},
 			{
+				name: 'MucThuHocPhi',
+				path: './muc-thu-hoc-phi',
+				// access: 'admin',
+				component: './TaiChinh/Thu/MucThuHocPhi',
+			},
+			{
 				name: 'DotThu',
 				path: './dot-thu',
 				// access: 'admin',

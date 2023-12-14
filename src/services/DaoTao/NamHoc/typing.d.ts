@@ -20,5 +20,8 @@ declare module NamHoc {
 		ngayKtLayYKien: Date;
 		daChotKeHoachNamHoc: boolean;
 		url: string | null;
+
+		//mức thu học phí
+		trangThaiDuyetMucHocPhi?: ETrangThaiDuyetMucHocPhi;
 	}
 }
