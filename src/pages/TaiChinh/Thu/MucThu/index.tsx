@@ -56,13 +56,13 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 		{
 			title: 'Tên mức thu',
 			dataIndex: 'name',
-			width: 200,
+			width: 250,
 			filterType: 'string',
 		},
 		{
 			title: 'Loại khoản thu',
 			dataIndex: 'maKhoanThu',
-			width: 150,
+			width: 120,
 			render: (val, rec) => rec.khoanThu?.name ?? val,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectKhoanThu hasCreate={false} multiple selectMa />,
