@@ -1,41 +1,26 @@
 import TableBase from '@/components/Table';
-import type { MucChi } from '@/services/TaiChinh/Chi/MucChi/typings';
 import { type IColumn } from '@/components/Table/typing';
+import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
+import type { MucChi } from '@/services/TaiChinh/Chi/MucChi/typings';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
-import { Button, Divider, Popconfirm, Switch, Tooltip } from 'antd';
+import { Button, Popconfirm, Switch, Tooltip } from 'antd';
 import { useModel } from 'umi';
-import FormItem from './components/Form';
 import SelectKhoanChi from '../KhoanChi/components/SelectKhoanChi';
+import FormItem from './components/Form';
 
-const MucChiPage = (props: { khoanChi?: string }) => {
-	const {
-		setEdit,
-		setVisibleForm,
-		setRecord,
-		getModel,
-		page,
-		limit,
-		condition,
-		deleteModel,
-		kichHoatMucChiModel,
-		tatKichHoatMucChiModel,
-	} = useModel('chi.mucchi');
+const MucChiPage = (props: { maKhoanChi?: string }) => {
+	const { handleEdit, getModel, page, limit, deleteModel, kichHoatMucChiModel, tatKichHoatMucChiModel } =
+		useModel('chi.mucchi');
+	const { maKhoanChi } = props;
 	const { record: recordKhoanChi } = useModel('chi.khoanchi');
-	const { khoanChi } = props;
+	const { record: recNamHoc, danhSach: danhSachNamHoc, setRecord: setNamHoc } = useModel('daotao.namhoc');
 
-	const getData = () => getModel({ khoanChi });
+	const getData = () => getModel({ namHoc: recNamHoc?.ma, maKhoanChi });
 
 	const handleKichHoat = (record: MucChi.Record) => kichHoatMucChiModel(record?._id, getData);
 
 	const handleTatKichHoat = (record: MucChi.Record) => tatKichHoatMucChiModel(record?._id, getData);
-
-	const handleEdit = (record: MucChi.Record) => {
-		setRecord(record);
-		setVisibleForm(true);
-		console.log(record);
-		// setEdit(true);
-	};
 
 	const columns: IColumn<MucChi.Record>[] = [
 		{
@@ -60,11 +45,11 @@ const MucChiPage = (props: { khoanChi?: string }) => {
 
 		{
 			title: 'Khoản chi',
-			dataIndex: 'khoanChiId',
+			dataIndex: 'maKhoanChi',
 			width: 150,
 			render: (val, rec) => rec.khoanChi?.ten,
 			filterType: 'customselect',
-			filterCustomSelect: <SelectKhoanChi hasCreate={false} multiple />,
+			filterCustomSelect: <SelectKhoanChi hasCreate={false} multiple selectMa />,
 		},
 		{
 			title: 'Trạng thái',
@@ -121,13 +106,22 @@ const MucChiPage = (props: { khoanChi?: string }) => {
 		<TableBase
 			columns={columns}
 			getData={getData}
-			dependencies={[page, limit, condition, khoanChi]}
+			dependencies={[page, limit, recNamHoc?._id, maKhoanChi]}
 			modelName='chi.mucchi'
-			title={`Mức chi ${khoanChi && recordKhoanChi ? 'cho khoản chi ' + recordKhoanChi.ten : ''}`}
+			title={`Mức chi ${maKhoanChi && recordKhoanChi ? 'cho khoản chi ' + recordKhoanChi.ten : ''}`}
 			Form={FormItem}
 			widthDrawer={800}
-			formProps={{ khoanChi }}
-		/>
+			formProps={{ maKhoanChi, getData }}
+		>
+			<div style={{ marginBottom: 12 }}>
+				<SelectNamHoc
+					value={recNamHoc?._id}
+					onChange={(val) => setNamHoc(danhSachNamHoc.find((item) => item._id === val))}
+					isSetRecord={!recNamHoc?._id}
+					style={{ width: 200 }}
+				/>
+			</div>
+		</TableBase>
 	);
 };
 

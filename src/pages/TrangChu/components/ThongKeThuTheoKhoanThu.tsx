@@ -19,7 +19,7 @@ const ThongKeThuTheoKhoanThu = (props: { dotThu?: string }) => {
 					data: dataThongKeTheoKhoanThu
 						.filter((item) => item.maKhoanThu)
 						.map((item) => ({
-							x: item.maKhoanThu,
+							x: item?.khoanThu?.name ?? item.maKhoanThu,
 							y: item.totalAmountDue,
 							goals: [
 								{

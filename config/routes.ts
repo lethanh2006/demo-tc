@@ -113,18 +113,18 @@
 				// access: 'admin',
 				component: './TaiChinh/Chi/MucChi',
 			},
-			{
-				name: 'DotChi',
-				path: './dot-chi',
-				// access: 'admin',
-				component: './TaiChinh/Chi/DotChi',
-			},
-			{
-				name: 'ChiTietChi',
-				path: './chi-tiet-chi',
-				// access: 'admin',
-				component: './TaiChinh/Chi/ChiTietChi',
-			},
+			// {
+			// 	name: 'DotChi',
+			// 	path: './dot-chi',
+			// 	// access: 'admin',
+			// 	component: './TaiChinh/Chi/DotChi',
+			// },
+			// {
+			// 	name: 'ChiTietChi',
+			// 	path: './chi-tiet-chi',
+			// 	// access: 'admin',
+			// 	component: './TaiChinh/Chi/ChiTietChi',
+			// },
 		],
 	},
 
@@ -146,20 +146,20 @@
 		],
 	},
 
-	{
-		name: 'Quy',
-		path: './quy',
-		// access: 'admin',
-		icon: 'BankOutlined',
-		component: './TaiChinh/Quy',
-	},
-	{
-		name: 'BaoCaoThongKe',
-		path: './bao-cao-thong-ke',
-		// access: 'admin',
-		icon: 'FileWordOutlined',
-		component: './TaiChinh/BaoCaoThongKe',
-	},
+	// {
+	// 	name: 'Quy',
+	// 	path: './quy',
+	// 	// access: 'admin',
+	// 	icon: 'BankOutlined',
+	// 	component: './TaiChinh/Quy',
+	// },
+	// {
+	// 	name: 'BaoCaoThongKe',
+	// 	path: './bao-cao-thong-ke',
+	// 	// access: 'admin',
+	// 	icon: 'FileWordOutlined',
+	// 	component: './TaiChinh/BaoCaoThongKe',
+	// },
 
 	{
 		path: '/notification',

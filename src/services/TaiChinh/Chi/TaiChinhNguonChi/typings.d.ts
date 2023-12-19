@@ -1,9 +1,9 @@
 declare module NguonChi {
-  export interface Record {
-    ma: string;
-    name: string;
-    description: string;
-    kichHoat: boolean;
-    _id: string;
-  }
+	export interface IRecord {
+		_id: string;
+		ma: string;
+		ten: string;
+		kichHoat: boolean;
+		moTa: string;
+	}
 }

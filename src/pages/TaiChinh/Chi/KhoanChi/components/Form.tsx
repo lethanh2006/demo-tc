@@ -8,43 +8,31 @@ import {
 	EPhamViKhoanChi,
 } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
+import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Checkbox, Col, Form, Input, Row, Select } from 'antd';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
+import SelectNguonChi from '../../TaiChinhNguonChi/components/SelectnguonChi';
 
 const FormKhoanChi = () => {
 	const [form] = Form.useForm();
-	const { postModel, putModel, getModel, record, edit, setVisibleForm, formSubmiting } = useModel('chi.khoanchi');
-	const [chiTheoDot, setChiTheoDot] = useState<boolean>(record?.chiTheoDot ?? false);
-	const [phamVi, setPhamVi] = useState<EPhamViKhoanChi>(record?.phamVi ?? EPhamViKhoanChi.SINH_VIEN);
-	const { danhSach: danhSachNguonChi, getModel: getModelNguonChi } = useModel('chi.nguonchi');
+	const { postModel, putModel, record, edit, setVisibleForm, formSubmiting, visibleForm } = useModel('chi.khoanchi');
+	const phamVi: EPhamViKhoanChi = Form.useWatch('phamVi', form);
 
 	useEffect(() => {
-		getModelNguonChi();
-	}, []);
+		if (!visibleForm) {
+			resetFieldsForm(form);
+		} else if (record?._id) form.setFieldsValue(record);
+	}, [record?._id, visibleForm]);
 
-	useEffect(() => {
-		if (record?._id) form.setFieldsValue({ ...record, nguonChi: record?.nguonChi?._id });
-		else {
-			form.resetFields();
-			form.setFieldsValue({ phamVi: EPhamViKhoanChi.SINH_VIEN });
-		}
-	}, [record?._id]);
-
-	const onFinish = async (values: KhoanChi.Record) => {
-		const payload = {
-			...record,
-			...values,
-			chiTheoDot,
-		};
-
+	const onFinish = async (values: KhoanChi.IRecord) => {
 		if (edit) {
-			putModel(record?._id ?? '', payload, getModel)
+			putModel(record?._id ?? '', values)
 				.then()
 				.catch((er) => console.log(er));
 		} else
-			postModel(payload, getModel)
-				.then(() => form.resetFields())
+			postModel({ ...values, kichHoat: true })
+				.then()
 				.catch((er) => console.log(er));
 	};
 
@@ -67,22 +55,18 @@ const FormKhoanChi = () => {
 						</Form.Item>
 					</Col>
 					<Col xs={12}>
-						<Form.Item name='chiTheoDot' label=' '>
-							<Checkbox onChange={(e) => setChiTheoDot(e.target.checked)} checked={chiTheoDot}>
-								Chi theo đợt
-							</Checkbox>
+						<Form.Item name='chiTheoDot' valuePropName='checked' label=' '>
+							<Checkbox>Chi theo đợt</Checkbox>
 						</Form.Item>
 					</Col>
 					<Col xs={24}>
-						<Form.Item name='nguonChi' label='Nguồn chi' rules={[...rules.required]}>
-							<Select
-								placeholder='Chọn nguồn chi'
-								options={danhSachNguonChi?.map((item) => ({
-									key: item?._id,
-									value: item?._id,
-									label: item?.name,
-								}))}
-							/>
+						<Form.Item name='donViKhoanChi' label='Đơn vị khoản chi' rules={[...rules.text]}>
+							<Input placeholder='Nhập đơn vị khoản chi' />
+						</Form.Item>
+					</Col>
+					<Col xs={24}>
+						<Form.Item name='maNguonChi' label='Nguồn chi' rules={[...rules.required]}>
+							<SelectNguonChi selectMa />
 						</Form.Item>
 					</Col>
 					<Col span={12}>
@@ -90,16 +74,21 @@ const FormKhoanChi = () => {
 							<Select
 								placeholder='Định kỳ'
 								allowClear
-								options={Object.keys(EDinhKy)?.map((item) => ({
+								options={Object.values(EDinhKy)?.map((item) => ({
 									key: item,
-									value: EDinhKy[item],
-									label: `Theo ${EDinhKy[item].toLowerCase()}`,
+									value: item,
+									label: `Theo ${item.toLowerCase()}`,
 								}))}
 							/>
 						</Form.Item>
 					</Col>
 					<Col span={12}>
-						<Form.Item name='phamVi' label='Phạm vi' rules={[...rules.required]}>
+						<Form.Item
+							initialValue={EPhamViKhoanChi.SINH_VIEN}
+							name='phamVi'
+							label='Phạm vi'
+							rules={[...rules.required]}
+						>
 							<Select
 								placeholder='Phạm vi'
 								options={Object.values(EPhamViKhoanChi)?.map((item) => ({
@@ -107,32 +96,34 @@ const FormKhoanChi = () => {
 									value: item,
 									label: item,
 								}))}
-								onChange={(val) => {
-									setPhamVi(val as EPhamViKhoanChi);
-									form.setFieldsValue({ thuocTinhLoc: [] });
-								}}
 							/>
 						</Form.Item>
 					</Col>
 					<Col xs={24}>
 						<Form.Item name='thuocTinhLoc' label='Đối tượng áp dụng' rules={[...rules.required]}>
-							<Select
-								mode='multiple'
-								placeholder='Đối tượng áp dụng'
-								options={
-									phamVi === EPhamViKhoanChi.SINH_VIEN
-										? Object.values(EMaDoiTuongApDung)?.map((item) => ({
-												key: item,
-												value: item,
-												label: EDoiTuongApDung[item],
-										  }))
-										: Object.values(EMaDoiTuongApDungCanBo)?.map((item) => ({
-												key: item,
-												value: item,
-												label: EDoiTuongApDungCanBo[item],
-										  }))
-								}
-							/>
+							{phamVi === EPhamViKhoanChi.SINH_VIEN ? (
+								<Select
+									mode='multiple'
+									placeholder='Đối tượng áp dụng'
+									options={Object.values(EMaDoiTuongApDung)
+										?.filter((item) => item !== EMaDoiTuongApDung.HOC_KY)
+										?.map((item) => ({
+											key: item,
+											value: item,
+											label: EDoiTuongApDung[item],
+										}))}
+								/>
+							) : (
+								<Select
+									mode='multiple'
+									placeholder='Đối tượng áp dụng'
+									options={Object.values(EMaDoiTuongApDungCanBo)?.map((item) => ({
+										key: item,
+										value: item,
+										label: EDoiTuongApDungCanBo[item],
+									}))}
+								/>
+							)}
 						</Form.Item>
 					</Col>
 				</Row>

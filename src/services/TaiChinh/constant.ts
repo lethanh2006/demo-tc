@@ -17,6 +17,7 @@ export const EMaDinhKy: Partial<Record<EDinhKy, string>> = {
 export enum EMaDoiTuongApDung {
 	// CO_SO_DAO_TAO = 'coSoDaoTao',
 	TRINH_DO_DAO_TAO = 'trinhDoDaoTao',
+	// KHOA_HOC = 'khoaHoc',
 	HINH_THUC_DAO_TAO = 'hinhThucDaoTao',
 	KHOA = 'khoa',
 	NIEN_KHOA = 'nienKhoa',
@@ -30,7 +31,7 @@ export enum EMaDoiTuongApDung {
 
 export const EDoiTuongApDung: Record<EMaDoiTuongApDung, string> = {
 	// [EMaDoiTuongApDung.CO_SO_DAO_TAO]: 'Cơ sở đào tạo',
-	[EMaDoiTuongApDung.TRINH_DO_DAO_TAO]: 'Trình độ đào tạo',
+	[EMaDoiTuongApDung.TRINH_DO_DAO_TAO]: 'Khóa học',
 	[EMaDoiTuongApDung.HINH_THUC_DAO_TAO]: 'Hình thức đào tạo',
 	[EMaDoiTuongApDung.KHOA]: 'Khoa',
 	[EMaDoiTuongApDung.NIEN_KHOA]: 'Khóa sinh viên',
@@ -41,17 +42,16 @@ export const EDoiTuongApDung: Record<EMaDoiTuongApDung, string> = {
 	[EMaDoiTuongApDung.LOP_TIN_CHI]: 'Lớp học phần',
 	[EMaDoiTuongApDung.NGUOI_DUNG_CU_THE]: 'Người dùng cụ thể',
 };
-
 export enum EMaDoiTuongApDungCanBo {
-	DON_VI_KHOA = 'donViKhoa',
+	DON_VI_HANH_CHINH = 'donViHanhChinh',
 	VAI_TRO = 'vaiTro',
 	HOC_HAM = 'hocHam',
 	HOC_VI = 'hocVi',
 	NGUOI_DUNG_CU_THE = 'nguoiDungCuThe',
 }
 
-export const EDoiTuongApDungCanBo = {
-	[EMaDoiTuongApDungCanBo.DON_VI_KHOA]: 'Đơn vị / Khoa',
+export const EDoiTuongApDungCanBo: Record<EMaDoiTuongApDungCanBo, string> = {
+	[EMaDoiTuongApDungCanBo.DON_VI_HANH_CHINH]: 'Đơn vị / Khoa',
 	[EMaDoiTuongApDungCanBo.VAI_TRO]: 'Vai trò',
 	[EMaDoiTuongApDungCanBo.HOC_HAM]: 'Học hàm',
 	[EMaDoiTuongApDungCanBo.HOC_VI]: 'Học vị',
@@ -60,7 +60,7 @@ export const EDoiTuongApDungCanBo = {
 
 export enum EPhamViKhoanChi {
 	SINH_VIEN = 'Sinh viên',
-	CAN_BO = 'Cán bộ, giảng viên',
+	CAN_BO = 'Cán bộ nhân viên',
 }
 
 export enum EMaTrangThaiThanhToan {

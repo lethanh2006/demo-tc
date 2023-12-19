@@ -1,9 +1,10 @@
 import TableBase from '@/components/Table';
+import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
 import type { KhoanChi } from '@/services/TaiChinh/Chi/KhoanChi/typings';
 import { EDinhKy } from '@/services/TaiChinh/constant';
-import { DeleteOutlined, EditOutlined, MenuOutlined, PlusCircleOutlined, PlusOutlined } from '@ant-design/icons';
-import { Button, Divider, Modal, Popconfirm, Popover, Tooltip } from 'antd';
+import { DeleteOutlined, EditOutlined, MenuOutlined, PlusOutlined } from '@ant-design/icons';
+import { Button, Divider, Modal, Popconfirm, Popover } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import MucChiPage from '../MucChi';
@@ -14,13 +15,13 @@ const KhoanChiPage = () => {
 	const { setEdit, setVisibleForm, setRecord, getModel, record, page, limit, deleteModel } = useModel('chi.khoanchi');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
-	const handleEdit = (rec: KhoanChi.Record) => {
+	const handleEdit = (rec: KhoanChi.IRecord) => {
 		setRecord(rec);
 		setVisibleForm(true);
 		setEdit(true);
 	};
 
-	const columns: IColumn<KhoanChi.Record>[] = [
+	const columns: IColumn<KhoanChi.IRecord>[] = [
 		{
 			title: 'Mã',
 			dataIndex: 'ma',
@@ -36,9 +37,9 @@ const KhoanChiPage = () => {
 		},
 		{
 			title: 'Nguồn chi',
-			dataIndex: 'nguonChiId',
+			dataIndex: 'maNguonChi',
 			width: 150,
-			render: (val, rec) => rec.nguonChi?.name,
+			render: (val, rec) => rec.nguonChi?.ten,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectNguonChi hasCreate={false} multiple />,
 		},
@@ -59,29 +60,29 @@ const KhoanChiPage = () => {
 					placement='left'
 					content={
 						<>
-							<Tooltip title='Thêm mức chi'>
-								<Button
-									onClick={() => {
-										setRecord(rec);
-										setVisibleModal(true);
-									}}
-									shape={'circle'}
-									icon={<PlusOutlined />}
-								/>
-							</Tooltip>
-							<Divider type={'vertical'} />
-							<Tooltip title='Chỉnh sửa'>
-								<Button type={'primary'} shape={'circle'} icon={<EditOutlined />} onClick={() => handleEdit(rec)} />
-							</Tooltip>
-							<Divider type={'vertical'} />
-							<Tooltip title='Xóa'>
-								<Popconfirm
-									onConfirm={() => deleteModel(rec._id, getModel)}
-									title='Bạn có chắc chắn muốn khoản chi này?'
-								>
-									<Button shape={'circle'} icon={<DeleteOutlined />} danger />
-								</Popconfirm>
-							</Tooltip>
+							<ButtonExtend
+								tooltip='Thêm mức chi'
+								onClick={() => {
+									setRecord(rec);
+									setVisibleModal(true);
+								}}
+								shape={'circle'}
+								icon={<PlusOutlined />}
+							/>
+							<Divider type='vertical' />
+
+							<ButtonExtend
+								tooltip='Chỉnh sửa'
+								type={'primary'}
+								shape={'circle'}
+								icon={<EditOutlined />}
+								onClick={() => handleEdit(rec)}
+							/>
+							<Divider type='vertical' />
+
+							<Popconfirm onConfirm={() => deleteModel(rec._id, getModel)} title='Bạn có chắc chắn muốn khoản chi này?'>
+								<ButtonExtend tooltip='Xóa' shape={'circle'} icon={<DeleteOutlined />} danger />
+							</Popconfirm>
 						</>
 					}
 				>
@@ -109,7 +110,7 @@ const KhoanChiPage = () => {
 				bodyStyle={{ padding: 0 }}
 				width={1000}
 			>
-				{record?._id ? <MucChiPage khoanChi={record._id} /> : null}
+				<MucChiPage maKhoanChi={record?.ma} />
 			</Modal>
 		</>
 	);

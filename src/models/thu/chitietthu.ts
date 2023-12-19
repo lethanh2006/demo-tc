@@ -7,7 +7,8 @@ import {
 	thongKeTheoKhoanThu,
 } from '@/services/TaiChinh/Thu/ChiTietThu';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
-import type { ELoaiThanhToan } from '@/services/TaiChinh/constant';
+import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
+import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { message } from 'antd';
 import { useState } from 'react';
 
@@ -17,12 +18,9 @@ export default () => {
 	const [dataImport, setDataImport] = useState<ChiTietThu.IDataImport>();
 	const [visibleFormThanhToan, setVisibleFormThanhToan] = useState<boolean>(false);
 	const [dataThongKeTheoHinhThucThanhToan, setDataThongKeTheoHinhThucThanhToan] = useState<
-		{ _id: string; paymentType: ELoaiThanhToan; count: number }[]
+		GiaoDich.IThongKeHinhThucThanhToan[]
 	>([]);
-
-	const [dataThongKeTheoKhoanThu, setDataThongKeTheoKhoanThu] = useState<
-		{ maKhoanThu: string; totalAmountPaid: number; totalAmountDue: number; totalAmountRemaining: number }[]
-	>([]);
+	const [dataThongKeTheoKhoanThu, setDataThongKeTheoKhoanThu] = useState<HoaDon.TThongKeThu[]>([]);
 
 	const putThanhToanThuModel = async (
 		payload: {

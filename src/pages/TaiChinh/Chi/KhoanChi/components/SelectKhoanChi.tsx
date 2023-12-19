@@ -4,8 +4,16 @@ import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormNguonChi from './Form';
 
-const SelectKhoanChi = (props: { value?: string; onChange?: any; hasCreate?: boolean; multiple?: boolean }) => {
-	const { value, onChange, hasCreate, multiple } = props;
+const SelectKhoanChi = (props: {
+	value?: string;
+	onChange?: any;
+	hasCreate?: boolean;
+	multiple?: boolean;
+	selectMa?: boolean;
+	style?: React.CSSProperties;
+	disabled?: boolean;
+}) => {
+	const { value, onChange, hasCreate, multiple, selectMa, style, disabled } = props;
 	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('chi.khoanchi');
 
 	useEffect(() => {
@@ -26,12 +34,15 @@ const SelectKhoanChi = (props: { value?: string; onChange?: any; hasCreate?: boo
 					onChange={onChange}
 					options={danhSach.map((item) => ({
 						key: item._id,
-						value: item._id,
+						value: selectMa ? item.ma : item._id,
 						label: `${item.ten} - ${item.ma}`,
 					}))}
+					disabled={disabled}
 					showSearch
 					optionFilterProp='label'
 					placeholder='Chọn khoản chi'
+					style={{ width: '100%', ...style }}
+					showArrow
 				/>
 			</div>
 
