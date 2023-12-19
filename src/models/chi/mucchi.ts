@@ -4,28 +4,28 @@ import type { MucChi } from '@/services/TaiChinh/Chi/MucChi/typings';
 import { message } from 'antd';
 
 export default () => {
-  const objInit = useInitModel<MucChi.Record>('muc-Chi');
-  const { setLoading } = objInit;
+	const objInit = useInitModel<MucChi.Record>('muc-Chi');
+	const { setLoading } = objInit;
 
-  const kichHoatMucChiModel = async (idMucChi: string, getData: any) => {
-    if (!idMucChi) return;
-    setLoading(true);
-    await kichHoatMucChi(idMucChi);
-    message.success('Kích hoạt thành công');
-    getData();
-  };
+	const kichHoatMucChiModel = async (idMucChi: string, getData: any) => {
+		if (!idMucChi) return;
+		setLoading(true);
+		await kichHoatMucChi(idMucChi);
+		message.success('Kích hoạt thành công');
+		getData();
+	};
 
-  const tatKichHoatMucChiModel = async (idMucChi: string, getData: any) => {
-    if (!idMucChi) return;
-    setLoading(true);
-    await tatKichHoatMucChi(idMucChi);
-    message.success('Đã hủy kích hoạt');
-    getData();
-  };
+	const tatKichHoatMucChiModel = async (idMucChi: string, getData: any) => {
+		if (!idMucChi) return;
+		setLoading(true);
+		await tatKichHoatMucChi(idMucChi);
+		message.success('Đã hủy kích hoạt');
+		getData();
+	};
 
-  return {
-    kichHoatMucChiModel,
-    tatKichHoatMucChiModel,
-    ...objInit,
-  };
+	return {
+		kichHoatMucChiModel,
+		tatKichHoatMucChiModel,
+		...objInit,
+	};
 };

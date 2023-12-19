@@ -67,4 +67,9 @@ declare module GiaoDich {
 	};
 
 	export type TPayItem = Pick<IGiaoDichItem, 'billItemId' | 'amount'>;
+
+	export interface IThongKeHinhThucThanhToan {
+		paymentType: ETransactionPaymentType;
+		tongThu: number;
+	}
 }

@@ -4,8 +4,15 @@ import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormNguonChi from './Form';
 
-const SelectNguonChi = (props: { value?: string; onChange?: any; hasCreate?: boolean; multiple?: boolean }) => {
-	const { value, onChange, hasCreate, multiple } = props;
+const SelectNguonChi = (props: {
+	value?: string;
+	onChange?: any;
+	hasCreate?: boolean;
+	multiple?: boolean;
+	selectMa?: boolean;
+	style?: React.CSSProperties;
+}) => {
+	const { value, onChange, hasCreate, multiple, selectMa, style } = props;
 	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('chi.nguonchi');
 
 	useEffect(() => {
@@ -26,12 +33,14 @@ const SelectNguonChi = (props: { value?: string; onChange?: any; hasCreate?: boo
 					onChange={onChange}
 					options={danhSach.map((item) => ({
 						key: item._id,
-						value: item._id,
-						label: `${item.name} - ${item.ma}`,
+						value: selectMa ? item.ma : item._id,
+						label: `${item.ten} - ${item.ma}`,
 					}))}
 					showSearch
 					optionFilterProp='label'
 					placeholder='Chọn nguồn chi'
+					style={{ width: '100%', ...style }}
+					showArrow
 				/>
 			</div>
 
@@ -39,7 +48,7 @@ const SelectNguonChi = (props: { value?: string; onChange?: any; hasCreate?: boo
 				<>
 					<Button icon={<PlusOutlined />} onClick={onAddNew} />
 					<Modal visible={visibleForm} bodyStyle={{ padding: 0 }} footer={null} onCancel={() => setVisibleForm(false)}>
-						<FormNguonChi />
+						<FormNguonChi title='Nguồn chi' />
 					</Modal>
 				</>
 			) : null}

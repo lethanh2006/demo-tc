@@ -1,25 +1,28 @@
+import DonutChart from '@/components/Chart/DonutChart';
 import { Card, Col, Row } from 'antd';
+import { useEffect } from 'react';
+import { useModel } from 'umi';
 import ThongKeThuTheoHinhThucThanhToan from './ThongKeThuTheoHinhThucThanhToan';
 import ThongKeThuTheoKhoanThu from './ThongKeThuTheoKhoanThu';
 
 const CardThongKeThu = () => {
-	// const [thongKe, setThongKe] = useState<{ _id: string; totalPaid: number }[]>([]);
-	// useEffect(() => {
-	// 	getThongKeKhoanThu().then((res) => setThongKe(res.data?.data?.filter((item: any) => item._id)));
-	// }, []);
+	const { thongKeTheoKhoanThuModel, dataThongKeTheoKhoanThu } = useModel('thu.chitietthu');
+	useEffect(() => {
+		thongKeTheoKhoanThuModel();
+	}, []);
 
 	return (
 		<Card title='Thống kê thu' bodyStyle={{ height: '100%' }}>
 			<Row>
-				{/* <Col xs={24} sm={24} md={12}>
+				<Col xs={24} sm={24} md={12}>
 					<DonutChart
 						showTotal
-						xAxis={thongKe.map((item) => item?._id ?? '')}
-						yAxis={[thongKe.map((item) => item.totalPaid)]}
+						xAxis={dataThongKeTheoKhoanThu.map((item) => item?.khoanThu?.name ?? item.maKhoanThu)}
+						yAxis={[dataThongKeTheoKhoanThu.map((item) => item.totalAmountDue)]}
 						yLabel={['Số tiền']}
-            height={300}
+						height={300}
 					/>
-				</Col> */}
+				</Col>
 				<Col xs={24} sm={24} md={12}>
 					<ThongKeThuTheoHinhThucThanhToan />
 				</Col>

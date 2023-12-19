@@ -1,6 +1,7 @@
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDaiThanhToan/typing';
 import type { EMaTrangThaiThanhToan } from '../../constant';
 import type { DotThu } from '../DotThu/typings';
+import type { KhoanThu } from '../KhoanThu/typings';
 
 declare module HoaDon {
 	export interface IRecord extends IKhachHang {
@@ -57,5 +58,14 @@ declare module HoaDon {
 
 		listUserUuDai?: Partial<UuDaiThanhToan.IUuDaiUser>[];
 		status: EMaTrangThaiThanhToan;
+	}
+
+	export interface TThongKeThu {
+		maKhoanThu: string;
+		khoanThu: KhoanThu.Record;
+		totalAmountDue: number;
+		totalAmountPaid: number;
+		totalAmountRemaining: number;
+		totalDiscount: number;
 	}
 }

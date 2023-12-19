@@ -1,41 +1,37 @@
 import rules from '@/utils/rules';
+import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, Row } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
-const FormNguonChi = () => {
+const FormNguonChi = (props: any) => {
+	const { title } = props;
 	const [form] = Form.useForm();
-	const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting } = useModel('chi.nguonchi');
+	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm } = useModel('chi.nguonchi');
 
 	useEffect(() => {
-		if (record?._id) form.setFieldsValue(record);
-		else form.resetFields();
-	}, [record?._id]);
+		if (!visibleForm) resetFieldsForm(form);
+		else if (record?._id) form.setFieldsValue(record);
+	}, [record?._id, visibleForm]);
 
-	const onFinish = async (values: NguonChi.Record) => {
-		const payload = {
-			...record,
-			...values,
-			kichHoat: true,
-		};
-
+	const onFinish = async (values: NguonChi.IRecord) => {
 		if (edit) {
-			putModel(record?._id ?? '', payload, getModel)
-				.then(() => form.resetFields())
+			putModel(record?._id ?? '', values)
+				.then()
 				.catch((er) => console.log(er));
 		} else
-			postModel(payload, getModel)
-				.then(() => form.resetFields())
+			postModel({ ...values, kichHoat: true })
+				.then()
 				.catch((er) => console.log(er));
 	};
 
 	return (
-		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
+		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col xs={24}>
 						<Form.Item
-							name='name'
+							name='ten'
 							label='Tên nguồn chi'
 							rules={[...rules.required, ...rules.text, ...rules.length(250)]}
 						>
@@ -43,8 +39,14 @@ const FormNguonChi = () => {
 						</Form.Item>
 					</Col>
 					<Col xs={24}>
-						<Form.Item name='ma' label='Mã' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
+						<Form.Item name='ma' label='Mã nguồn chi' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
 							<Input placeholder='Mã nguồn chi' />
+						</Form.Item>
+					</Col>
+
+					<Col xs={24}>
+						<Form.Item name='moTa' label='Mô tả' rules={[...rules.text, ...rules.length(1000)]}>
+							<Input.TextArea placeholder='Nhập mô tả' />
 						</Form.Item>
 					</Col>
 				</Row>

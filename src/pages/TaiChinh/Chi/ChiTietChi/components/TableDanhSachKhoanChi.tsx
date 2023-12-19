@@ -40,8 +40,8 @@ const TableDanhSachKhoanChi = (props: any) => {
 		onChange([
 			...value,
 			{
-				nguonChi: recordNguonChi ?? ({} as NguonChi.Record),
-				khoanChi: recordKhoanChi ?? ({} as KhoanChi.Record),
+				nguonChi: recordNguonChi ?? ({} as NguonChi.IRecord),
+				khoanChi: recordKhoanChi ?? ({} as KhoanChi.IRecord),
 				mucChi: recordMucChi,
 				giaTien: val.giaTien ?? 0,
 				soLuong: val.soLuong,
@@ -159,7 +159,7 @@ const TableDanhSachKhoanChi = (props: any) => {
 							options={danhSachNguonChi?.map((item) => ({
 								key: item._id,
 								value: item._id,
-								label: item.ma + ' - ' + item.name,
+								label: item.ma + ' - ' + item.ten,
 							}))}
 							onChange={onChangeNguonChi}
 							placeholder='Chọn nguồn chi'

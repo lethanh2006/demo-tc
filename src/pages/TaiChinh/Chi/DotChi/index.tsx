@@ -1,14 +1,14 @@
 import TableBase from '@/components/Table';
-import type { DotChi } from '@/services/TaiChinh/Chi/DotChi/typings';
 import { type IColumn } from '@/components/Table/typing';
+import type { DotChi } from '@/services/TaiChinh/Chi/DotChi/typings';
 import { DeleteOutlined, EditOutlined, MenuOutlined, PieChartOutlined } from '@ant-design/icons';
 import { Button, Divider, Popconfirm, Popover, Switch, Tooltip } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
+import SelectKhoanChi from '../KhoanChi/components/SelectKhoanChi';
 import Form from './components/Form';
 import ModalThongKeDotChi from './components/ModalThongKeDotChi';
-import SelectKhoanChi from '../KhoanChi/components/SelectKhoanChi';
 
 const TaiChinhDotChi = () => {
 	const {
@@ -139,7 +139,7 @@ const TaiChinhDotChi = () => {
 			<TableBase
 				columns={columns}
 				dependencies={[page, limit]}
-				modelName='dotchi'
+				modelName='chi.dotchi'
 				title='Đợt chi'
 				Form={Form}
 				widthDrawer={600}
