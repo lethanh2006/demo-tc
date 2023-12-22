@@ -43,7 +43,7 @@ const TaiChinhDotThu = () => {
 		{
 			title: 'Tên đợt thu',
 			dataIndex: 'tenDot',
-			width: 150,
+			width: 180,
 			filterType: 'string',
 		},
 		{
@@ -56,12 +56,12 @@ const TaiChinhDotThu = () => {
 			title: 'Loại khoản thu',
 			dataIndex: 'danhSachKhoanThu',
 			render: (val: KhoanThu.Record[]) => val?.map((item) => <div key={item._id}>- {item.name}</div>),
-			width: 200,
+			width: 180,
 		},
 		{
 			title: 'Mức thu',
 			dataIndex: 'danhSachMucThu',
-			width: 300,
+			width: 250,
 			render: (val: MucThu.Record[]) => (
 				<ExpandText>
 					{val?.map((item) => (
@@ -77,7 +77,13 @@ const TaiChinhDotThu = () => {
 			width: 140,
 			align: 'center',
 			render: (val, rec) =>
-				[moment(rec.thoiGianBatDau).format('DD/MM/YYYY'), moment(rec.thoiGianKetThuc).format('DD/MM/YYYY')].join(' - '),
+				rec.thoiGianBatDau ? (
+					[moment(rec.thoiGianBatDau).format('DD/MM/YYYY'), moment(rec.thoiGianKetThuc).format('DD/MM/YYYY')].join(
+						' - ',
+					)
+				) : (
+					<i style={{ color: 'red' }}>Chưa có thời gian</i>
+				),
 		},
 		{
 			title: 'Trạng thái',
