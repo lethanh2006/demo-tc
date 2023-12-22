@@ -56,22 +56,6 @@ const FormItemKhoaNganh = (props: { value?: string[] | null; onChange?: (val: st
 	return (
 		<Row gutter={[12, 0]}>
 			<Col span={24} md={12}>
-				<SelectKhoaSinhVien
-					onChange={(val) =>
-						setMaKhoaList(
-							Array.isArray(val)
-								? danhSachKhoa.filter((item) => val.includes(item.ma)).map((item) => item.ma)
-								: undefined,
-						)
-					}
-					allowClear
-					selectMa
-					multiple
-					placeholder='Lọc theo khóa sinh viên'
-				/>
-			</Col>
-
-			<Col span={24} md={12}>
 				<SelectNganhCoSo
 					onChange={(val) =>
 						setMaNganhList(
@@ -84,6 +68,22 @@ const FormItemKhoaNganh = (props: { value?: string[] | null; onChange?: (val: st
 					selectMa
 					multiple
 					placeholder='Lọc theo ngành đào tạo'
+				/>
+			</Col>
+
+			<Col span={24} md={12}>
+				<SelectKhoaSinhVien
+					onChange={(val) =>
+						setMaKhoaList(
+							Array.isArray(val)
+								? danhSachKhoa.filter((item) => val.includes(item.ma)).map((item) => item.ma)
+								: undefined,
+						)
+					}
+					allowClear
+					selectMa
+					multiple
+					placeholder='Lọc theo khóa sinh viên'
 				/>
 			</Col>
 
