@@ -62,7 +62,7 @@ const MucThuHocPhiPage = () => {
 			title: 'Khóa ngành',
 			dataIndex: 'maKhoaNganh',
 			width: 220,
-			render: (val, rec) => rec.khoaNganh?.ten,
+			render: (val, rec) => rec.khoaNganh?.ten ?? val,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectKhoaNganh multiple />,
 		},
