@@ -1,5 +1,5 @@
 import useInitModel from '@/hooks/useInitModel';
-import { kichHoatNguonThu, tatKichHoatNguonThu } from '@/services/TaiChinh/Thu/TaiChinhNguonThu';
+import { kichHoatNguonThu, tatKichHoatNguonThu } from '@/services/TaiChinh/Thu/NguonThu';
 import { message } from 'antd';
 
 export default () => {

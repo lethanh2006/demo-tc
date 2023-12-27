@@ -14,7 +14,7 @@ import { useModel } from 'umi';
 import ModalKetQuaImportChiTietThu from '../../ChiTietThu/components/ModalKetQuaImportChiTietThu';
 import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
 import SelectMucThu from '../../MucThu/components/Select';
-import SelectNguonThu from '../../TaiChinhNguonThu/components/SelectnguonThu';
+import SelectNguonThu from '../../NguonThu/components/SelectnguonThu';
 
 const FormDotThu = (props: any) => {
 	const [form] = Form.useForm();

@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
 import SelectMucThu from '../../MucThu/components/Select';
-import SelectNguonThu from '../../TaiChinhNguonThu/components/SelectnguonThu';
+import SelectNguonThu from '../../NguonThu/components/SelectnguonThu';
 
 const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => {
 	const { onOk } = props;

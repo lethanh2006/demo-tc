@@ -4,8 +4,8 @@ import { type IColumn } from '@/components/Table/typing';
 import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
 import SelectKhoaNganh from '@/pages/DaoTao/KhoaNganh/Select';
 import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
-import { ETrangThaiDuyetMucHocPhi, titleMucThuTaiChinh } from '@/services/TaiChinh/Thu/MucThuHocPhi/constant';
-import type { MucThuHocPhi } from '@/services/TaiChinh/Thu/MucThuHocPhi/typing';
+import { ETrangThaiDuyetMucHocPhi, titleMucThuTaiChinh } from '@/services/DaoTao/MucThuHocPhi/constant';
+import type { MucThuHocPhi } from '@/services/DaoTao/MucThuHocPhi/typing';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, RetweetOutlined } from '@ant-design/icons';
 import { Popconfirm, Space } from 'antd';
@@ -26,7 +26,7 @@ const MucThuHocPhiPage = () => {
 		setRecord,
 		setEdit,
 		setVisibleForm,
-	} = useModel('thu.mucthuhocphi');
+	} = useModel('daotao.mucthuhocphi');
 	const { record: recKhoa } = useModel('daotao.khoasinhvien');
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
 	const {
@@ -112,7 +112,7 @@ const MucThuHocPhiPage = () => {
 				columns={columns}
 				params={{ maKhoaSinhVien: recKhoa?.ma, maNganh: recNganh?.ma, maNamHoc: recNamHoc?.ma }}
 				dependencies={[page, limit, recNamHoc?.ma, recKhoa?.ma, recNganh?.ma]}
-				modelName='thu.mucthuhocphi'
+				modelName='daotao.mucthuhocphi'
 				title='Mức thu học phí'
 				Form={FormMucThuHocPhi}
 				widthDrawer={1000}

@@ -124,7 +124,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			getData={getData}
 			dependencies={[page, limit, recNamHoc?._id, maKhoanThu]}
 			modelName='thu.mucthu'
-			title={`Mức thu ${maKhoanThu && recordKhoanThu ? 'cho "' + recordKhoanThu.name + '"' : ''}`}
+			title={`Danh sách mức thu ${maKhoanThu && recordKhoanThu ? 'cho "' + recordKhoanThu.name + '"' : ''}`}
 			Form={CardFormItem}
 			widthDrawer={800}
 			formProps={{ maKhoanThu }}

@@ -9,7 +9,7 @@ import fileDownload from 'js-file-download';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import MucThuPage from '../MucThu';
-import SelectNguonThu from '../TaiChinhNguonThu/components/SelectnguonThu';
+import SelectNguonThu from '../NguonThu/components/SelectnguonThu';
 import Form from './components/Form';
 import ModalImportKhoanThu from './components/ModalImportKhoanThu';
 import { EMaKhoanThuMacDinh } from '@/services/TaiChinh/Thu/constant';

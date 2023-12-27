@@ -1,20 +1,20 @@
 import SelectKhoaNganh from '@/pages/DaoTao/KhoaNganh/Select';
 import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
-import { titleMucThuTaiChinh } from '@/services/TaiChinh/Thu/MucThuHocPhi/constant';
-import type { MucThuHocPhi } from '@/services/TaiChinh/Thu/MucThuHocPhi/typing';
+import { titleMucThuTaiChinh } from '@/services/DaoTao/MucThuHocPhi/constant';
+import type { MucThuHocPhi } from '@/services/DaoTao/MucThuHocPhi/typing';
 import { EMaKhoanThuMacDinh } from '@/services/TaiChinh/Thu/constant';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, InputNumber, Row } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
-import SelectMucThu from '../../MucThu/components/Select';
+import SelectMucThu from '../../../TaiChinh/Thu/MucThu/components/Select';
 import FormItemKhoaNganh from './FormItemKhoaNganh';
 
 const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: string]: any }) => {
 	const [form] = Form.useForm();
 	const { record, setVisibleForm, edit, putModel, putManyModel, formSubmiting, visibleForm } =
-		useModel('thu.mucthuhocphi');
+		useModel('daotao.mucthuhocphi');
 	const { record: recNamHoc } = useModel('daotao.namhoc');
 	const { danhSach: danhSachMucThu } = useModel('thu.mucthu');
 	const { title } = props;

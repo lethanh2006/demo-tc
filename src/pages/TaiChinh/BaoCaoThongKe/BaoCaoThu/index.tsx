@@ -12,7 +12,7 @@ import { useModel } from 'umi';
 import BaoCaoThuTheoDichVu from './BaoCaoThuTheoDichVu';
 import BaoCaoThuTheoNgay from './BaoCaoThuTheoNgay';
 import BaoCaoThuTheoTrangThai from './BaoCaoThuTheoTrangThai';
-import SelectnguonThu from '@/pages/TaiChinh/Thu/TaiChinhNguonThu/components/SelectnguonThu';
+import SelectnguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/SelectnguonThu';
 import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/SelectKhoanThu';
 import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/SelectDotThu';
 

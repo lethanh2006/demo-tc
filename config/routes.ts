@@ -43,7 +43,7 @@
 				name: 'NguonThu',
 				path: './nguon-thu',
 				// access: 'admin',
-				component: './TaiChinh/Thu/TaiChinhNguonThu',
+				component: './TaiChinh/Thu/NguonThu',
 			},
 			{
 				name: 'KhoanThu',
@@ -54,14 +54,26 @@
 			{
 				name: 'MucThu',
 				path: './muc-thu',
-				// access: 'admin',
-				component: './TaiChinh/Thu/MucThu',
-			},
-			{
-				name: 'MucThuHocPhi',
-				path: './muc-thu-hoc-phi',
-				// access: 'admin',
-				component: './TaiChinh/Thu/MucThuHocPhi',
+				routes: [
+					{
+						name: 'MucThuChung',
+						path: './chung',
+						// access: 'admin',
+						component: './TaiChinh/Thu/MucThu',
+					},
+					{
+						name: 'MucThuHocPhi',
+						path: './hoc-phi',
+						// access: 'admin',
+						component: './DaoTao/MucThuHocPhi',
+					},
+					{
+						name: 'MucThuKyTucXa',
+						path: './ky-tuc-xa',
+						// access: 'admin',
+						component: './Slink/MucThu',
+					},
+				],
 			},
 			{
 				name: 'DotThu',

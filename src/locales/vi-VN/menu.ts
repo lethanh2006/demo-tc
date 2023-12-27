@@ -9,8 +9,12 @@ export default {
 	'menu.Thu': 'Thông tin thu',
 	'menu.Thu.NguonThu': 'Nguồn thu',
 	'menu.Thu.KhoanThu': 'Loại khoản thu',
+
 	'menu.Thu.MucThu': 'Mức thu',
-	'menu.Thu.MucThuHocPhi': 'Mức thu học phí',
+	'menu.Thu.MucThu.MucThuChung': 'DS mức thu',
+	'menu.Thu.MucThu.MucThuHocPhi': 'Mức thu học phí',
+	'menu.Thu.MucThu.MucThuKyTucXa': 'Mức thu ký túc xá',
+
 	'menu.Thu.DotThu': 'Đợt thu',
 	'menu.Thu.ChiTietThu': 'Khoản thu',
 	'menu.Thu.DoiSoat': 'Đối soát',

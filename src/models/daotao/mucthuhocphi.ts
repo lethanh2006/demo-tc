@@ -1,6 +1,6 @@
 import useInitModel from '@/hooks/useInitModel';
-import { khoiTaoMucThuHocPhi, putManyMucThuHocPhi } from '@/services/TaiChinh/Thu/MucThuHocPhi';
-import type { MucThuHocPhi } from '@/services/TaiChinh/Thu/MucThuHocPhi/typing';
+import { khoiTaoMucThuHocPhi, putManyMucThuHocPhi } from '@/services/DaoTao/MucThuHocPhi';
+import type { MucThuHocPhi } from '@/services/DaoTao/MucThuHocPhi/typing';
 import { ipDaoTao } from '@/utils/ip';
 import { chuanHoaObject } from '@/utils/utils';
 import { message } from 'antd';

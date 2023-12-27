@@ -3,7 +3,7 @@ import { Button, Modal } from 'antd';
 import { useModel } from 'umi';
 
 const ConfirmKhoiTao = (props: { visibleForm: boolean; setVisibleForm: (val: boolean) => void; onOk: () => void }) => {
-	const { formSubmiting, khoiTaoMucThuHocPhiModel } = useModel('thu.mucthuhocphi');
+	const { formSubmiting, khoiTaoMucThuHocPhiModel } = useModel('daotao.mucthuhocphi');
 	const { record: recNamHoc, getAllModel: getModelNamHoc, setRecord: setNamHoc } = useModel('daotao.namhoc');
 	const { visibleForm, setVisibleForm, onOk } = props;
 
