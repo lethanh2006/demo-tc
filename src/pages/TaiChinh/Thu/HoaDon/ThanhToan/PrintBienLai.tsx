@@ -160,7 +160,7 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 			</div>
 
 			{/* Bản giảng viên */}
-			<div style={{ marginTop: 80 }} className='to-print'>
+			<div style={{ marginTop: 100 }} className='to-print'>
 				<div className='to-print'>
 					<div style={{ display: 'flex', justifyContent: 'space-between' }}>
 						<div style={{ textAlign: 'center' }}>
