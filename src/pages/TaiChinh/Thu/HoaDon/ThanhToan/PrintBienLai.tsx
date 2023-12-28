@@ -8,7 +8,7 @@ import _ from 'lodash';
 import moment from 'moment';
 import React from 'react';
 import { useModel } from 'umi';
-import './style.less';
+import '../../../../../../src/components/PrintTemplate/style.less';
 
 const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 	const { record } = useModel('thu.hoadon');
@@ -82,85 +82,9 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 		},
 	];
 
-	return (
-		<div className='print-section' ref={ref}>
-			<div className='to-print'>
-				<div style={{ display: 'flex', justifyContent: 'space-between' }}>
-					<div style={{ textAlign: 'center' }}>
-						<div>
-							<b>{unitName.toUpperCase()}</b>
-						</div>
-						<b>Bộ phận: Tài chính kế toán</b>
-					</div>
-
-					<div style={{ width: '20%' }}>
-						<p style={{ fontSize: 10 }}>
-							Mẫu C45-BB (Ban hành theo thông tư 107/2017/TT-BTC ngày 10/10/2017 của Bộ Tài chính)
-						</p>
-					</div>
-				</div>
-
-				<div className='title'>BIÊN LAI THU TIỀN</div>
-				<div className='sub-title'>{moment(props.transactionDate).format('HH:mm DD/MM/YYYY')}</div>
-			</div>
-
-			<div className='to-print'>
-				<div style={{ display: 'flex', justifyContent: 'space-between' }}>
-					<div>
-						<div style={{ textAlign: 'left' }}>
-							<span>
-								Mã sinh viên: <b>{record?.userCode ?? ''}</b>
-							</span>
-							<br />
-							<span>
-								Học và tên người nộp tiền: <b>{record?.userFullname ?? ''}</b>
-							</span>
-							<br />
-							<span> Địa chỉ: {record?.userAddress ?? ''}</span>
-						</div>
-					</div>
-					<div style={{ width: '30%' }}>
-						<div style={{ textAlign: 'left' }}>
-							<span>Quyển số:</span>
-							<br />
-							<span>Số: {record?.identityCode ?? ''}</span>
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<div className='to-print'>
-				<i className='fw500'>Các khoản đóng góp:</i>
-				<TableStaticData
-					data={props.dataHienThi}
-					addStt
-					columns={columns}
-					size='small'
-					otherProps={{ scroll: false, pagination: false }}
-				/>
-				<div style={{ marginTop: 10 }}>
-					<b>Tổng tiền: {inputFormat(tongTien)} VND</b>
-					<br />
-					<b>Bằng chữ: {numberToWords(tongTien)} đồng</b>
-				</div>
-			</div>
-
-			<div className='to-print' style={{ marginTop: 8 }}>
-				<Row gutter={[5, 5]} style={{ textAlign: 'center' }}>
-					<Col span={12}>
-						<b>Người nộp tiền</b> <br />
-						<i>(Ký, họ tên)</i>
-					</Col>
-					<Col span={12}>
-						<b>Người thu tiền</b>
-						<br />
-						<i>(Ký, họ tên)</i>
-					</Col>
-				</Row>
-			</div>
-
-			{/* Bản giảng viên */}
-			<div style={{ marginTop: 100 }} className='to-print'>
+	const renderContent = () => {
+		return (
+			<>
 				<div className='to-print'>
 					<div style={{ display: 'flex', justifyContent: 'space-between' }}>
 						<div style={{ textAlign: 'center' }}>
@@ -218,24 +142,32 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 					<div style={{ marginTop: 10 }}>
 						<b>Tổng tiền: {inputFormat(tongTien)} VND</b>
 						<br />
-						<b>Bằng chữ: {numberToWords(tongTien)} đồng</b>
+						<b>Bằng chữ: {numberToWords(tongTien)} Đồng</b>
 					</div>
 				</div>
 
 				<div className='to-print' style={{ marginTop: 8 }}>
 					<Row gutter={[5, 5]} style={{ textAlign: 'center' }}>
 						<Col span={12}>
-							<b>Người nộp tiền</b>
-							<br />
+							<b>Người nộp tiền</b> <br />
 							<i>(Ký, họ tên)</i>
 						</Col>
 						<Col span={12}>
-							<b>Người thu tiền</b>
-							<br />
+							<b>Người thu tiền</b> <br />
 							<i>(Ký, họ tên)</i>
 						</Col>
 					</Row>
 				</div>
+			</>
+		);
+	};
+
+	return (
+		<div className='print-section' ref={ref}>
+			{renderContent()}
+
+			<div style={{ marginTop: 100 }} className='to-print'>
+				{renderContent()}
 			</div>
 		</div>
 	);
