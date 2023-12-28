@@ -24,13 +24,15 @@ import ModalTraCuuDoiSoatNganHang from './components/ModalTraCuuDoiSoatNganHag';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { getModel, page, limit, handleEdit, deleteModel, record, setRecord } = useModel('thu.hoadon');
+	const { record: recDotThu, setRecord: setRecDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
+	console.log('🚀 ~ file: index.tsx:28 ~ HoaDonThuPage ~ recDotThu:', recDotThu);
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visibleExport, setVisibleExport] = useState(false);
 	const [visibleTraCuu, setVisibleTraCuu] = useState(false);
 	const { idDotThu: dotThuCoDinh } = props;
 
 	const getData = () =>
-		getModel({ idDotThu: dotThuCoDinh }).then((res) => {
+		getModel({ idDotThu: recDotThu?._id ?? dotThuCoDinh }).then((res) => {
 			// Sau khi thanh toán => Get lại danh sách và set lại record hóa đơn hiện tại
 			if (record?._id) setRecord(res.find((item) => item._id === record._id));
 		});
@@ -144,9 +146,10 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			<TableBase
 				columns={columns}
 				getData={getData}
+				params={{ idDotThu: recDotThu?._id ?? dotThuCoDinh }}
 				buttons={{ create: !dotThuCoDinh, import: true }}
 				hideCard={!!dotThuCoDinh}
-				dependencies={[page, limit, dotThuCoDinh]}
+				dependencies={[page, limit, dotThuCoDinh, recDotThu?._id]}
 				modelName='thu.hoadon'
 				title='Khoản thu'
 				Form={Form}
@@ -168,7 +171,22 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						<Button icon={<RetweetOutlined />}>Đối soát</Button>
 					</Dropdown>,
 				]}
-			/>
+			>
+				{!dotThuCoDinh ? (
+					<div style={{ marginBottom: 12 }}>
+						<SelectDotThu
+							hasCreate={false}
+							value={recDotThu?._id}
+							onChange={(val: any) => {
+								setRecDotThu(danhSachDotThu.find((item) => item._id === val));
+							}}
+							style={{ width: 250 }}
+							allowClear
+							isSetRecord
+						/>
+					</div>
+				) : null}
+			</TableBase>
 
 			<Modal
 				visible={visibleModal}
