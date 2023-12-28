@@ -1,4 +1,5 @@
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
+import { EMaKhoanThuMacDinh } from '@/services/TaiChinh/Thu/constant';
 import {
 	EDinhKy,
 	EDoiTuongApDung,
@@ -11,15 +12,13 @@ import {
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select } from 'antd';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
 import SelectNguonThu from '../../NguonThu/components/SelectnguonThu';
-import { EMaKhoanThuMacDinh } from '@/services/TaiChinh/Thu/constant';
 
 const FormKhoanThu = (props: any) => {
 	const [form] = Form.useForm();
 	const { postModel, putModel, record, edit, setVisibleForm, formSubmiting, visibleForm } = useModel('thu.khoanthu');
-	const [thuTheoDot, setThuTheoDot] = useState<boolean>(record?.thuTheoDot ? record?.thuTheoDot : false);
 	const loaiTinhThue: EMaLoaiTinhThueKhoanThu =
 		Form.useWatch('loaiTinhThue', form) ?? EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE;
 	const title: string = props.title;
@@ -41,7 +40,6 @@ const FormKhoanThu = (props: any) => {
 	const onFinish = async (values: KhoanThu.Record) => {
 		const payload = {
 			...values,
-			thuTheoDot,
 			dinhKy: values.dinhKy ?? null,
 		};
 
@@ -100,10 +98,8 @@ const FormKhoanThu = (props: any) => {
 						</Form.Item>
 					</Col>
 					<Col xs={12}>
-						<Form.Item name='thuTheoDot' label=' '>
-							<Checkbox onChange={(e) => setThuTheoDot(e.target.checked)} checked={thuTheoDot}>
-								Thu theo đợt
-							</Checkbox>
+						<Form.Item name='thuTheoDot' label=' ' valuePropName='checked'>
+							<Checkbox>Thu theo đợt</Checkbox>
 						</Form.Item>
 					</Col>
 

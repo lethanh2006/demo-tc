@@ -17,6 +17,7 @@ const FormMucThuSlink = (props: { getData?: () => void; title?: string; [key: st
 	const { danhSach: danhSachMucThu } = useModel('thu.mucthu');
 	const { danhSach: danhSachToaNha } = useModel('slink.toakytucxa');
 	const { title } = props;
+	const maNamHoc = Form.useWatch('maNamHoc', form);
 	const maMucThu = Form.useWatch('maMucThu', form);
 	const maToaNha = Form.useWatch('maDoiTuong', form);
 
@@ -65,7 +66,7 @@ const FormMucThuSlink = (props: { getData?: () => void; title?: string; [key: st
 					</Col>
 					<Col span={24} md={12}>
 						<Form.Item name='maMucThu' label='Mức thu' rules={[...rules.required]}>
-							<SelectMucThu selectMa />
+							<SelectMucThu selectMa condition={{ namHoc: maNamHoc }} />
 						</Form.Item>
 					</Col>
 
