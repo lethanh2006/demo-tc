@@ -1,17 +1,19 @@
 import MyDatePicker from '@/components/MyDatePicker';
+import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
-import { DownOutlined, UpOutlined } from '@ant-design/icons';
+import { DownOutlined, PrinterOutlined, UpOutlined } from '@ant-design/icons';
 import { Button, Col, Form, InputNumber, Popconfirm, Radio, Row, Space, Table, message } from 'antd';
 import _ from 'lodash';
 import moment from 'moment';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+import ReactToPrint from 'react-to-print';
 import { useModel } from 'umi';
-
+import PrintBienLai from './PrintBienLai';
 const FormThanhToan = (props: { getData: () => void }) => {
 	const { getData } = props;
 	const { formSubmiting, danhSach, selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan, getAllModel } =
@@ -22,9 +24,18 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	const dataHienThi = danhSach.filter((item) => selectedIds?.includes(item._id)) ?? [];
 	const payList: Record<string, number> = Form.useWatch('payList', form);
 	const topupAmount: number = Form.useWatch('topupAmount', form) ?? 0;
+	const transactionDate: Date = Form.useWatch('transactionDate', form);
 	const totalPay = _.sum(Object.values(payList ?? {})) ?? 0;
 	const totalSauThanhToan = (soDuVi ?? 0) + topupAmount - totalPay;
 	const typePay: number = Form.useWatch('typePay', form) ?? -1;
+	const componentRef = useRef(null);
+
+	const reactToPrintContent = useCallback(() => componentRef.current, [componentRef.current]);
+
+	const reactToPrintTrigger = useCallback(
+		() => <ButtonExtend icon={<PrinterOutlined />}>In biên lai</ButtonExtend>,
+		[],
+	);
 
 	const getBillItems = () =>
 		recHoaDon?.identityCode && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
@@ -260,6 +271,12 @@ const FormThanhToan = (props: { getData: () => void }) => {
 				</Row>
 
 				<div className='form-footer'>
+					<ReactToPrint
+						content={reactToPrintContent}
+						documentTitle='Biên lai thanh toán'
+						trigger={reactToPrintTrigger}
+						removeAfterPrint
+					/>
 					<Popconfirm
 						disabled={totalSauThanhToan < 0}
 						title={
@@ -285,6 +302,8 @@ const FormThanhToan = (props: { getData: () => void }) => {
 					<Button onClick={() => setVisibleThanhToan(false)}>Hủy</Button>
 				</div>
 			</Form>
+
+			<PrintBienLai ref={componentRef} dataHienThi={dataHienThi} transactionDate={transactionDate} />
 		</>
 	);
 };

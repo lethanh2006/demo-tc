@@ -144,7 +144,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			<TableBase
 				columns={columns}
 				getData={getData}
-				buttons={{ create: !dotThuCoDinh, import: true, export: true }}
+				buttons={{ create: !dotThuCoDinh, import: true }}
 				hideCard={!!dotThuCoDinh}
 				dependencies={[page, limit, dotThuCoDinh]}
 				modelName='thu.hoadon'
