@@ -12,8 +12,8 @@ const ipCore = ipRoot + 'core';
 const ipNhanSu = ipRoot + 'tcns'; // ip dev
 
 const ipNotif = ipRoot + 'notification'; // ip dev
-// const ipSlink = ipRoot + 'slink'; // ip dev
-const ipSlink = 'http://192.168.1.54:3005'; // ip dev
+const ipSlink = ipRoot + 'slink'; // ip dev
+// const ipSlink = 'http://192.168.1.54:3005'; // ip dev
 
 const currentRole = EModuleKey.TC;
 const oneSignalRole = EModuleKey.CONG_CAN_BO;
