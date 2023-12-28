@@ -41,6 +41,7 @@ const FormMucThuSlink = (props: { getData?: () => void; title?: string; [key: st
 		values.currency = mucThu?.currency ?? ECurrency.VND;
 		values.unitAmount = mucThu?.unitAmount ?? 0;
 		values.tenMucThu = mucThu?.name;
+		values.unitLabel = mucThu?.khoanThu?.unitLabel;
 
 		if (edit) {
 			putModel(record?._id ?? '', values, getData)

@@ -14,6 +14,9 @@ declare module MucThuSlink {
 		tenMucThu?: string;
 		currency: ECurrency;
 		unitAmount: number; // 0;
+		//   maKhoanThu: string;
+		// tenKhoanThu: string;
+		unitLabel?: string;
 
 		cauHinh?: Partial<TCauHinhMucThuSlink>;
 	}
