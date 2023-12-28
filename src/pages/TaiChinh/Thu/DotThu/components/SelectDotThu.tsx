@@ -12,12 +12,13 @@ const SelectDotThu = (props: {
 	multiple?: boolean;
 	style?: React.CSSProperties;
 	disabled?: boolean;
+	isSetRecord?: boolean;
 }) => {
-	const { value, onChange, hasCreate, multiple, style, allowClear, disabled } = props;
+	const { value, onChange, hasCreate, multiple, style, allowClear, disabled, isSetRecord } = props;
 	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('thu.dotthu');
 
 	useEffect(() => {
-		if (!visibleForm) getAllModel();
+		if (!visibleForm) getAllModel(!!isSetRecord);
 	}, [visibleForm]);
 
 	const onAddNew = () => {
