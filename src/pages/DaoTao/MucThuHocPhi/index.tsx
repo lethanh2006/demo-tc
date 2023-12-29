@@ -113,7 +113,7 @@ const MucThuHocPhiPage = () => {
 				params={{ maKhoaSinhVien: recKhoa?.ma, maNganh: recNganh?.ma, maNamHoc: recNamHoc?.ma }}
 				dependencies={[page, limit, recNamHoc?.ma, recKhoa?.ma, recNganh?.ma]}
 				modelName='daotao.mucthuhocphi'
-				title='Mức thu học phí'
+				title='Chính sách học phí'
 				Form={FormMucThuHocPhi}
 				widthDrawer={1000}
 				deleteMany

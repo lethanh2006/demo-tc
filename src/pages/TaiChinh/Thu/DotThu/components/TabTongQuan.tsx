@@ -1,7 +1,7 @@
 import React from 'react';
 import { Row, Col } from 'antd';
 import DonutChart from '@/components/Chart/DonutChart';
-import ThongKeThuTheoHinhThucThanhToan from '@/pages/TrangChu/components/ThongKeThuTheoHinhThucThanhToan';
+import ChartHinhThuc from '@/pages/TrangChu/components/ChartHinhThuc';
 
 const TabTongQuanDotThu = () => {
 	return (

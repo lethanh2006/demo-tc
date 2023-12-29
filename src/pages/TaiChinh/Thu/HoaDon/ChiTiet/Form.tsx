@@ -62,7 +62,7 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 					</Form.Item>
 				</Col>
 				<Col span={24}>
-					<Form.Item name='maKhoanThu' label='Khoản thu' rules={[...rules.required]}>
+					<Form.Item name='maKhoanThu' label='Loại khoản thu' rules={[...rules.required]}>
 						<SelectKhoanThu onChange={onChangeKhoanThu} filters={{ nguonThus: [recNguonThu?.ma ?? ''] }} selectMa />
 					</Form.Item>
 				</Col>

@@ -69,7 +69,7 @@ const MucThuHocPhiPage = () => {
 				params={{ maNamHoc: recNamHoc?.ma, loai: ELoaiMucPhiSlink.KTX }}
 				dependencies={[page, limit, recNamHoc?.ma]}
 				modelName='slink.mucthu'
-				title='Mức thu ký túc xá'
+				title='Chính sách ký túc xá'
 				Form={Form}
 				widthDrawer={800}
 				deleteMany

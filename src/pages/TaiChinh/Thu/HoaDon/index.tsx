@@ -151,7 +151,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				hideCard={!!dotThuCoDinh}
 				dependencies={[page, limit, dotThuCoDinh, recDotThu?._id]}
 				modelName='thu.hoadon'
-				title='Khoản thu'
+				title='Phiếu thu'
 				Form={Form}
 				widthDrawer={1000}
 				otherButtons={[

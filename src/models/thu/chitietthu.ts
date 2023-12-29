@@ -1,14 +1,6 @@
 import useInitModel from '@/hooks/useInitModel';
-import {
-	deleteChiTietThu,
-	importChiTietThu,
-	putThanhToanThu,
-	thongKeTheoHinhThucThanhToan,
-	thongKeTheoKhoanThu,
-} from '@/services/TaiChinh/Thu/ChiTietThu';
+import { deleteChiTietThu, importChiTietThu, putThanhToanThu } from '@/services/TaiChinh/Thu/ChiTietThu';
 import type { ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
-import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
-import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { message } from 'antd';
 import { useState } from 'react';
 
@@ -17,10 +9,6 @@ export default () => {
 	const { setLoading, setVisibleForm, formSubmiting, setFormSubmiting, getModel } = objInit;
 	const [dataImport, setDataImport] = useState<ChiTietThu.IDataImport>();
 	const [visibleFormThanhToan, setVisibleFormThanhToan] = useState<boolean>(false);
-	const [dataThongKeTheoHinhThucThanhToan, setDataThongKeTheoHinhThucThanhToan] = useState<
-		GiaoDich.IThongKeHinhThucThanhToan[]
-	>([]);
-	const [dataThongKeTheoKhoanThu, setDataThongKeTheoKhoanThu] = useState<HoaDon.TThongKeThu[]>([]);
 
 	const putThanhToanThuModel = async (
 		payload: {
@@ -70,25 +58,7 @@ export default () => {
 		}
 	};
 
-	const thongKeTheoHinhThucThanhToanModel = async (payload?: { condition?: any; filters?: string[] }) => {
-		setLoading(true);
-		const res = await thongKeTheoHinhThucThanhToan(payload);
-		setDataThongKeTheoHinhThucThanhToan(res?.data?.data ?? []);
-		setLoading(false);
-	};
-
-	const thongKeTheoKhoanThuModel = async (payload?: { condition?: any; filters?: string[] }) => {
-		setLoading(true);
-		const res = await thongKeTheoKhoanThu(payload);
-		setDataThongKeTheoKhoanThu(res?.data?.data ?? []);
-		setLoading(false);
-	};
-
 	return {
-		dataThongKeTheoHinhThucThanhToan,
-		dataThongKeTheoKhoanThu,
-		thongKeTheoHinhThucThanhToanModel,
-		thongKeTheoKhoanThuModel,
 		putThanhToanThuModel,
 		deleteChiTietThuModel,
 		importChiTietThuModel,

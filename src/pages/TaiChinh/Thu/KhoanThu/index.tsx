@@ -94,7 +94,7 @@ const KhoanThuPage = () => {
 						<Popconfirm
 							disabled={khoanThuMacDinh.includes(rec.ma as EMaKhoanThuMacDinh)}
 							onConfirm={() => deleteModel(rec._id, getModel)}
-							title='Bạn có chắc chắn muốn khoản thu này?'
+							title='Bạn có chắc chắn muốn xóa loại khoản thu này?'
 						>
 							<Button
 								disabled={khoanThuMacDinh.includes(rec.ma as EMaKhoanThuMacDinh)}

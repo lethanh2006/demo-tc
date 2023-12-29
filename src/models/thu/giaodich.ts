@@ -1,5 +1,5 @@
 import useInitModel from '@/hooks/useInitModel';
-import { chuyenVienThanhToan, getSoDuViSinhVien } from '@/services/TaiChinh/Thu/GiaoDich';
+import { chuyenVienThanhToan, getSoDuViSinhVien, thongKeTheoHinhThucThanhToan } from '@/services/TaiChinh/Thu/GiaoDich';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import { message } from 'antd';
 import { useState } from 'react';
@@ -7,6 +7,7 @@ import { useState } from 'react';
 export default () => {
 	const objInit = useInitModel<GiaoDich.IRecord>('transaction');
 	const [soDuVi, setSoDuVi] = useState<number>(0);
+	const [dataThongKe, setDataThongKe] = useState<GiaoDich.IThongKeHinhThucThanhToan[]>([]);
 	const { setLoading, setFormSubmiting, formSubmiting } = objInit;
 
 	const getSoDuViSinhVienModel = async (ssoId: string): Promise<number> => {
@@ -37,10 +38,23 @@ export default () => {
 		}
 	};
 
+	const thongKeGiaoDichdModel = async (payload?: { condition?: any; filters?: string[] }) => {
+		setLoading(true);
+		try {
+			const res = await thongKeTheoHinhThucThanhToan(payload);
+			setDataThongKe(res?.data?.data ?? []);
+		} catch {
+		} finally {
+			setLoading(false);
+		}
+	};
+
 	return {
 		...objInit,
 		getSoDuViSinhVienModel,
 		soDuVi,
 		chuyenVienThanhToanModel,
+		dataThongKe,
+		thongKeGiaoDichdModel,
 	};
 };

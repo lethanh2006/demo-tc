@@ -101,7 +101,7 @@ const FormDotThu = (props: any) => {
 					</Col>
 
 					<Col span={24}>
-						<Form.Item name='danhSachMaKhoanThu' label='Khoản thu'>
+						<Form.Item name='danhSachMaKhoanThu' label='Loại khoản thu'>
 							<SelectKhoanThu
 								multiple
 								selectMa
