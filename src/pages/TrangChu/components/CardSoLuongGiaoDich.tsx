@@ -14,14 +14,14 @@ const CardSoLuongGiaoDich = () => {
 
 	const [kieuHienThi, setKieuHienThi] = useState<EKieuHienThi>(EKieuHienThi.NGAY);
 
-	const [dateRange, setDateRange] = useState<any[]>([]);
+	const [dateRange, setDateRange] = useState<Moment[] | string[]>([]);
 
 	useEffect(() => {
 		thongKeSoLuongGiaoDichModel(kieuHienThi, {
 			condition: {
 				idDotThu: recDotThu?._id,
-				startDate: dateRange[0],
-				endDate: dateRange[1],
+				startDate: dateRange?.[0],
+				endDate: dateRange?.[1],
 			},
 		});
 	}, [kieuHienThi, recDotThu?._id, dateRange]);
@@ -76,16 +76,16 @@ const CardSoLuongGiaoDich = () => {
 			<>
 				{kieuHienThi === EKieuHienThi.NGAY ? (
 					<LineChart
-						yAxis={[dataTongTienGiaoDich.map((item) => item.totalAmount)]}
+						yAxis={[dataTongTienGiaoDich?.map((item) => item.totalAmount)]}
 						yLabel={['Tổng tiền']}
-						xAxis={dataTongTienGiaoDich.map((item) => item.title)}
+						xAxis={dataTongTienGiaoDich?.map((item) => item.title)}
 						formatY={(val) => val.toString()}
 					/>
 				) : (
 					<ColumnChart
 						yLabel={['Tổng tiền']}
-						xAxis={dataTongTienGiaoDich.map((item) => item.title)}
-						yAxis={[dataTongTienGiaoDich.map((item) => item.totalAmount)]}
+						xAxis={dataTongTienGiaoDich?.map((item) => item.title)}
+						yAxis={[dataTongTienGiaoDich?.map((item) => item.totalAmount)]}
 					/>
 				)}
 			</>
