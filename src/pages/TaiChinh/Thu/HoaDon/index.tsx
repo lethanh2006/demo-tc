@@ -5,33 +5,22 @@ import { type IColumn } from '@/components/Table/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import {
-	BankOutlined,
-	DeleteOutlined,
-	EditOutlined,
-	ExportOutlined,
-	RetweetOutlined,
-	UnorderedListOutlined,
-} from '@ant-design/icons';
-import { Button, Dropdown, Menu, Modal, Popconfirm, Tag } from 'antd';
+import { DeleteOutlined, EditOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import { Modal, Popconfirm, Tag } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotThu from '../DotThu/components/SelectDotThu';
 import ThongTinThanhToan from './ThanhToan/ThongTinThanhToan';
 import Form from './components/Form';
-import ModalExportDoiSoat from './components/ModalExportDoiSoat';
-import ModalTraCuuDoiSoatNganHang from './components/ModalTraCuuDoiSoatNganHag';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { getModel, page, limit, handleEdit, deleteModel, record, setRecord } = useModel('thu.hoadon');
 	const { record: recDotThu, setRecord: setRecDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
-	const [visibleExport, setVisibleExport] = useState(false);
-	const [visibleTraCuu, setVisibleTraCuu] = useState(false);
 	const { idDotThu: dotThuCoDinh } = props;
 
 	const getData = () =>
-		getModel({ idDotThu: recDotThu?._id ?? dotThuCoDinh }).then((res) => {
+		getModel({ idDotThu: dotThuCoDinh ?? recDotThu?._id }).then((res) => {
 			// Sau khi thanh toán => Get lại danh sách và set lại record hóa đơn hiện tại
 			if (record?._id) setRecord(res.find((item) => item._id === record._id));
 		});
@@ -67,7 +56,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			dataIndex: 'idDotThu',
 			width: 180,
 			render: (val, rec) => rec.dotThu?.tenDot,
-			hide: !!dotThuCoDinh,
+			hide: !!dotThuCoDinh || !!recDotThu?._id,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectDotThu multiple hasCreate={false} />,
 		},
@@ -145,7 +134,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			<TableBase
 				columns={columns}
 				getData={getData}
-				params={{ idDotThu: recDotThu?._id ?? dotThuCoDinh }}
+				params={{ idDotThu: dotThuCoDinh ?? recDotThu?._id }}
 				buttons={{ create: !dotThuCoDinh, import: true, export: true }}
 				hideCard={!!dotThuCoDinh}
 				dependencies={[page, limit, dotThuCoDinh, recDotThu?._id]}
@@ -153,23 +142,6 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				title='Phiếu thu'
 				Form={Form}
 				widthDrawer={1000}
-				otherButtons={[
-					<Dropdown
-						key='import'
-						overlay={
-							<Menu>
-								<Menu.Item key='1' icon={<ExportOutlined />} onClick={() => setVisibleExport(true)}>
-									Xuất đối soát
-								</Menu.Item>
-								<Menu.Item key='2' icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)}>
-									Đối soát với ngân hàng
-								</Menu.Item>
-							</Menu>
-						}
-					>
-						<Button icon={<RetweetOutlined />}>Đối soát</Button>
-					</Dropdown>,
-				]}
 			>
 				{!dotThuCoDinh ? (
 					<div style={{ marginBottom: 12 }}>
@@ -179,7 +151,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 							onChange={(val: any) => {
 								setRecDotThu(danhSachDotThu.find((item) => item._id === val));
 							}}
-							style={{ width: 250 }}
+							style={{ width: 300 }}
 							allowClear
 							isSetRecord
 						/>
@@ -196,10 +168,6 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			>
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
 			</Modal>
-
-			<ModalExportDoiSoat visible={visibleExport} setVisible={setVisibleExport} />
-
-			<ModalTraCuuDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} />
 		</>
 	);
 };

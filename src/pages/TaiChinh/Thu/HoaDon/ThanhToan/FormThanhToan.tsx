@@ -303,7 +303,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 				</div>
 			</Form>
 
-			<PrintBienLai ref={componentRef} dataHienThi={dataHienThi} transactionDate={transactionDate} />
+			<PrintBienLai ref={componentRef} dataHienThi={dataHienThi} transactionDate={transactionDate} payList={payList} />
 		</>
 	);
 };

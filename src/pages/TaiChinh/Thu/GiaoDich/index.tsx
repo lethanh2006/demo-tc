@@ -10,14 +10,19 @@ import {
 	transactionStatus,
 } from '@/services/TaiChinh/constant';
 import { formatPhoneNumber, inputFormat } from '@/utils/utils';
-import { Segmented, Tag } from 'antd';
+import { BankOutlined, ExportOutlined, RetweetOutlined } from '@ant-design/icons';
+import { Button, Dropdown, Menu, Segmented, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
+import ModalExportDoiSoat from './components/ModalExportDoiSoat';
+import ModalTraCuuDoiSoatNganHang from './components/ModalTraCuuDoiSoatNganHag';
 
 const GiaoDichPage = (props: { idDotThu?: string }) => {
 	const { getModel, page, limit } = useModel('thu.giaodich');
 	const [kieuThanhToan, setKieuThanhToan] = useState<number>(1);
+	const [visibleExport, setVisibleExport] = useState(false);
+	const [visibleTraCuu, setVisibleTraCuu] = useState(false);
 	const { idDotThu } = props;
 
 	const getData = () => {
@@ -149,6 +154,21 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 				modelName='thu.giaodich'
 				title='Lịch sử giao dịch'
 				otherButtons={[
+					<Dropdown
+						key='import'
+						overlay={
+							<Menu>
+								<Menu.Item key='1' icon={<ExportOutlined />} onClick={() => setVisibleExport(true)}>
+									Xuất đối soát
+								</Menu.Item>
+								<Menu.Item key='2' icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)}>
+									Đối soát với ngân hàng
+								</Menu.Item>
+							</Menu>
+						}
+					>
+						<Button icon={<RetweetOutlined />}>Đối soát</Button>
+					</Dropdown>,
 					<Segmented
 						value={kieuThanhToan}
 						onChange={(val) => setKieuThanhToan(+val)}
@@ -162,6 +182,10 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 					/>,
 				]}
 			/>
+
+			<ModalExportDoiSoat visible={visibleExport} setVisible={setVisibleExport} />
+
+			<ModalTraCuuDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} />
 		</>
 	);
 };
