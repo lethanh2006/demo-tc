@@ -115,7 +115,7 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 								</span>
 								<br />
 								<span>
-									Học và tên người nộp tiền: <b>{record?.userFullname?.toUpperCase() ?? ''}</b>
+									Họ và tên người nộp tiền: <b>{record?.userFullname ?? ''}</b>
 								</span>
 								<br />
 								<span>Địa chỉ: {record?.userAddress ?? ''}</span>

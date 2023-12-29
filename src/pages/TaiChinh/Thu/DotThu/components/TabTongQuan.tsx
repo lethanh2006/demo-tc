@@ -1,49 +1,48 @@
-import React from 'react';
-import { Row, Col } from 'antd';
 import DonutChart from '@/components/Chart/DonutChart';
 import ChartHinhThuc from '@/pages/TrangChu/components/ChartHinhThuc';
+import { tienVietNam } from '@/utils/utils';
+import { Col, Empty, Row } from 'antd';
+import { useEffect } from 'react';
+import { useModel } from 'umi';
 
 const TabTongQuanDotThu = () => {
+	const { record: recDotThu } = useModel('thu.dotthu');
+	const { thongKeDotThuModel, datathongKeDotThu } = useModel('thu.hoadon');
+
+	useEffect(() => {
+		if (recDotThu?._id) thongKeDotThuModel(recDotThu?._id ?? '');
+	}, [recDotThu?._id]);
+
 	return (
-		<></>
-		// <Row gutter={[12, 12]}>
-		// 	<Col span={24}>
-		// 		Tổng phải thu: <b>{tienVietNam(dataTongHop?.tongPhaiThu ?? 0)}</b>
-		// 		<br />
-		// 		Tổng đã thu: <b>{tienVietNam(dataTongHop?.tongDaThu ?? 0)}</b>
-		// 	</Col>
-		// 	<Col xs={24} sm={24} md={12}>
-		// 		{dataTongHop?.tongPhaiThu ? (
-		// 			<DonutChart
-		// 				height={300}
-		// 				xAxis={['Đã thu', 'Chưa thu']}
-		// 				yAxis={[[dataTongHop?.tongDaThu, dataTongHop?.tongPhaiThu - dataTongHop?.tongDaThu ?? 0]]}
-		// 				yLabel={['Số tiền']}
-		// 				showTotal
-		// 				// colors={record?.map((item) => EMauTrangThaiThanhToan?.[item.trangThai] ?? '#007EB9')}
-		// 			/>
-		// 		) : (
-		// 			<Empty description='Không có dữ liệu thống kê' style={{ margin: '32px 0' }} />
-		// 		)}
-		// 	</Col>
-		// 	<Col xs={24} sm={24} md={12}>
-		// 		{dataThongKeTheoHinhThucThanhToan.length ? (
-		// 			<ThongKeThuTheoHinhThucThanhToan dotThu={recordDotThu?._id} />
-		// 		) : (
-		// 			<Empty description='Không có dữ liệu thống kê' style={{ margin: '32px 0' }} />
-		// 		)}
-		// 	</Col>
+		<Row gutter={[12, 12]}>
+			<Col span={24}>
+				Tổng phải thu:
+				<b>{tienVietNam(datathongKeDotThu?.totalAmountDue ?? 0)}</b>
+				<br />
+				Tổng đã thu:
+				<b>{tienVietNam(datathongKeDotThu?.totalAmountPaid ?? 0)}</b>
+			</Col>
+			<Col xs={24} sm={24} md={12}>
+				{datathongKeDotThu?.totalAmountDue ? (
+					<DonutChart
+						height={250}
+						xAxis={['Đã thu', 'Chưa thu']}
+						yAxis={[[datathongKeDotThu?.totalAmountPaid, datathongKeDotThu?.totalAmountRemaining ?? 0]]}
+						yLabel={['Số tiền']}
+						showTotal
+					/>
+				) : (
+					<Empty description='Không có dữ liệu thống kê' style={{ margin: '32px 0' }} />
+				)}
+			</Col>
+			{/* <Col xs={24}>
+				<ChartLoaiKhoanThu idDotThu={recDotThu?._id} />
+			</Col> */}
 
-		// 	{filterParams.dot ? (
-		// 		<Col span={24}>
-		// 			<BaoCaoThuTheoNgay height={300} />
-		// 		</Col>
-		// 	) : null}
-
-		// 	<Col span={24}>
-		// 		<ThongKeThuTheoKhoanThu dotThu={recordDotThu?._id} />
-		// 	</Col>
-		// </Row>
+			<Col span={24}>
+				<ChartHinhThuc isDotThu />
+			</Col>
+		</Row>
 	);
 };
 

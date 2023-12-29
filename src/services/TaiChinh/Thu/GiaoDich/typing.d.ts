@@ -72,4 +72,9 @@ declare module GiaoDich {
 		paymentType: ETransactionPaymentType;
 		tongThu: number;
 	}
+
+	export interface IThongKeGiaoDich {
+		title: string;
+		totalAmount: number;
+	}
 }

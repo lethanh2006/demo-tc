@@ -9,23 +9,7 @@ import moment from 'moment';
 const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) => any }) => {
 	const { visible, setVisible } = props;
 	const { record: recordDotThu } = useModel('thu.dotthu');
-	// const { setFilterParams, filterParams } = useModel('thongketaichinh');
-	// const { dataThongKeTheoHinhThucThanhToan } = useModel('thu.chitietthu');
-	// const [dataTongHop, setDataTongHop] = useState<{ tongPhaiThu: number; tongDaThu: number }>();
 	const [tabActive, setTabActive] = useState('1');
-
-	// useEffect(() => {
-	// 	if (visible && recordDotThu?._id) {
-	// 		const param: ThongKeTaiChinh.TFilterBaoCao = {
-	// 			dot: recordDotThu._id,
-	// 			kieuHienThi: EKieuHienThi.NAM,
-	// 		};
-	// 		getTongHopThu(param).then((response) => {
-	// 			setDataTongHop(response.data?.data);
-	// 		});
-	// 		setFilterParams(param);
-	// 	}
-	// }, [recordDotThu?._id, visible]);
 
 	return (
 		<Modal title='Thống kê đợt thu' visible={visible} onCancel={() => setVisible(false)} footer={null} width={1000}>

@@ -1,5 +1,10 @@
 import useInitModel from '@/hooks/useInitModel';
-import { chuyenVienThanhToan, getSoDuViSinhVien, thongKeTheoHinhThucThanhToan } from '@/services/TaiChinh/Thu/GiaoDich';
+import {
+	chuyenVienThanhToan,
+	getSoDuViSinhVien,
+	thongKeSoLuongGiaoDich,
+	thongKeTheoHinhThucThanhToan,
+} from '@/services/TaiChinh/Thu/GiaoDich';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import { message } from 'antd';
 import { useState } from 'react';
@@ -8,6 +13,7 @@ export default () => {
 	const objInit = useInitModel<GiaoDich.IRecord>('transaction');
 	const [soDuVi, setSoDuVi] = useState<number>(0);
 	const [dataThongKe, setDataThongKe] = useState<GiaoDich.IThongKeHinhThucThanhToan[]>([]);
+	const [dataTongTienGiaoDich, setDataTongTienGiaoDich] = useState<GiaoDich.IThongKeGiaoDich[]>([]);
 	const { setLoading, setFormSubmiting, formSubmiting } = objInit;
 
 	const getSoDuViSinhVienModel = async (ssoId: string): Promise<number> => {
@@ -49,6 +55,20 @@ export default () => {
 		}
 	};
 
+	const thongKeSoLuongGiaoDichModel = async (
+		type: 'ngay' | 'thang' | 'nam',
+		payload?: { condition?: { idDotThu?: string; startDate?: any; endDate?: any } },
+	) => {
+		// setLoading(true);
+		try {
+			const res = await thongKeSoLuongGiaoDich(type, payload);
+			setDataTongTienGiaoDich(res?.data?.data ?? []);
+		} catch {
+		} finally {
+			setLoading(false);
+		}
+	};
+
 	return {
 		...objInit,
 		getSoDuViSinhVienModel,
@@ -56,5 +76,7 @@ export default () => {
 		chuyenVienThanhToanModel,
 		dataThongKe,
 		thongKeGiaoDichdModel,
+		thongKeSoLuongGiaoDichModel,
+		dataTongTienGiaoDich,
 	};
 };

@@ -78,7 +78,14 @@ const TaiChinhNguonThu = () => {
 	];
 
 	return (
-		<TableBase columns={columns} dependencies={[page, limit]} modelName='thu.nguonthu' title='Nguồn thu' Form={Form} />
+		<TableBase
+			columns={columns}
+			dependencies={[page, limit]}
+			buttons={{ export: true, import: true }}
+			modelName='thu.nguonthu'
+			title='Nguồn thu'
+			Form={Form}
+		/>
 	);
 };
 
