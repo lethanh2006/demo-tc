@@ -9,10 +9,12 @@ import moment from 'moment';
 import React from 'react';
 import { useModel } from 'umi';
 import '../../../../../../src/components/PrintTemplate/style.less';
+import './style.less';
 
 const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 	const { record } = useModel('thu.hoadon');
 	const tongTien = _.sumBy(props.dataHienThi, (item: HoaDon.IBillItem) => item?.amountDue) ?? 0;
+	const payList: Record<string, number> = props.payList;
 
 	const numberToWords = (number: number): string => {
 		const units: string[] = ['', 'Nghìn', 'Triệu', 'Tỷ'];
@@ -75,10 +77,9 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 		},
 		{
 			title: 'Số tiền',
-			dataIndex: 'amountRemaining',
 			width: 80,
-			align: 'center',
-			render: (val) => `${inputFormat(val)} VND`,
+			align: 'right',
+			render: (val, rec) => `${inputFormat(payList?.[rec._id])} VND`,
 		},
 	];
 
@@ -95,7 +96,7 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 						</div>
 
 						<div style={{ width: '20%' }}>
-							<p style={{ fontSize: 10 }}>
+							<p style={{ fontSize: 9 }}>
 								Mẫu C45-BB (Ban hành theo thông tư 107/2017/TT-BTC ngày 10/10/2017 của Bộ Tài chính)
 							</p>
 						</div>
@@ -114,7 +115,7 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 								</span>
 								<br />
 								<span>
-									Học và tên người nộp tiền: <b>{record?.userFullname ?? ''}</b>
+									Học và tên người nộp tiền: <b>{record?.userFullname?.toUpperCase() ?? ''}</b>
 								</span>
 								<br />
 								<span>Địa chỉ: {record?.userAddress ?? ''}</span>
@@ -139,7 +140,7 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 						size='small'
 						otherProps={{ scroll: false, pagination: false }}
 					/>
-					<div style={{ marginTop: 10 }}>
+					<div style={{ marginTop: 8 }}>
 						<b>Tổng tiền: {inputFormat(tongTien)} VND.</b>
 						<br />
 						<b>Bằng chữ: {numberToWords(tongTien)} Đồng./.</b>
@@ -166,7 +167,7 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 		<div className='print-section' ref={ref}>
 			{renderContent()}
 
-			<div style={{ marginTop: 100 }} className='to-print'>
+			<div style={{ marginTop: 90 }} className='to-print'>
 				{renderContent()}
 			</div>
 		</div>

@@ -8,6 +8,7 @@ import { useModel } from 'umi';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 import FormThanhToan from './FormThanhToan';
 import LichSuThanhToan from './LichSuThanhToan';
+import moment from 'moment';
 
 const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData: () => void }) => {
 	const { setVisible, getData } = props;
@@ -24,6 +25,16 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 			<Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
 				<Col span={24}>
 					<Descriptions column={{ xs: 1, sm: 1, md: 2, lg: 2, xl: 2, xxl: 2 }} bordered>
+						<Descriptions.Item label='Đợt thu'>{record?.dotThu?.tenDot ?? <i>Đang cập nhật</i>}</Descriptions.Item>
+						<Descriptions.Item label='Thời gian thu'>
+							{record?.dotThu?.thoiGianBatDau ? (
+								`${moment(record.dotThu.thoiGianBatDau).format('DD/MM/YYYY')} - ${moment(
+									record.dotThu.thoiGianKetThuc,
+								).format('DD/MM/YYYY')}`
+							) : (
+								<i>Đang cập nhật</i>
+							)}
+						</Descriptions.Item>
 						<Descriptions.Item label='Trạng thái'>
 							{record?.status ? (
 								<Tag color={EMauTrangThaiThanhToanTable?.[record.status]}>
