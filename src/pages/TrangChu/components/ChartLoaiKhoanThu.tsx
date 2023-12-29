@@ -1,15 +1,22 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
 import DonutChart from '@/components/Chart/DonutChart';
-import { Card, Carousel } from 'antd';
-import { useEffect } from 'react';
+import { Card, Row } from 'antd';
+import { useEffect, useState } from 'react';
+import { useMediaQuery } from 'react-responsive';
+import SplitPane from 'react-split-pane';
+import Pane from 'react-split-pane/lib/Pane';
 import { useModel } from 'umi';
 
-const ChartLoaiKhoanThu = () => {
+const ChartLoaiKhoanThu = (props: { idDotThu?: string }) => {
 	const { dataThongKe, thongKeDashboardModel, loading } = useModel('thu.hoadonchitiet');
+	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
+	const [paneSize, setPaneSize] = useState('35%');
+
+	const handlePaneSizeChange = (size: any) => setPaneSize(size[0]);
 
 	useEffect(() => {
-		thongKeDashboardModel();
-	}, []);
+		thongKeDashboardModel({ condition: { idDotThu: props.idDotThu } });
+	}, [props.idDotThu]);
 
 	return (
 		<Card
@@ -17,10 +24,11 @@ const ChartLoaiKhoanThu = () => {
 			loading={loading}
 			title='Thống kê thu theo loại khoản thu'
 			style={{ height: '100%' }}
+			bordered={props.idDotThu ? false : true}
 		>
-			<Carousel autoplay pauseOnDotsHover>
-				<div>
-					<div style={{ marginBottom: 8 }}>
+			<Row gutter={[16, 16]}>
+				<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
+					<Pane initialSize={paneSize} minSize='20%'>
 						<div className='fw500' style={{ marginBottom: 8 }}>
 							Tổng quan
 						</div>
@@ -30,12 +38,10 @@ const ChartLoaiKhoanThu = () => {
 							yAxis={[dataThongKe.map((item) => item.totalAmountDue)]}
 							yLabel={['Số tiền']}
 							height={300}
+							otherOptions={{ legend: { position: 'bottom' } }}
 						/>
-					</div>
-				</div>
-
-				<div>
-					<div style={{ marginBottom: 8 }}>
+					</Pane>
+					<Pane minSize='40%'>
 						<div className='fw500' style={{ marginBottom: 8 }}>
 							Thống kê chi tiết
 						</div>
@@ -63,9 +69,9 @@ const ChartLoaiKhoanThu = () => {
 								},
 							]}
 						/>
-					</div>
-				</div>
-			</Carousel>
+					</Pane>
+				</SplitPane>
+			</Row>
 		</Card>
 	);
 };

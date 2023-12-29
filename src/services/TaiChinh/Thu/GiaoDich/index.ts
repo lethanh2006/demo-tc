@@ -12,3 +12,7 @@ export const getSoDuViSinhVien = (ssoId: string) => {
 export const chuyenVienThanhToan = (payLoad: any) => {
 	return axios.post(`${ip3}/transaction/pay/manual`, payLoad);
 };
+
+export const thongKeSoLuongGiaoDich = (type: 'ngay' | 'thang' | 'nam', payload: any) => {
+	return axios.get(`${ip3}/transaction/thong-ke?mode=${type}`, { params: payload });
+};
