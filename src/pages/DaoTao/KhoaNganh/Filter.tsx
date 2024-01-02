@@ -10,7 +10,9 @@ const FilterKhoaNganh = (props: { width?: number; children?: React.ReactNode; no
 	const width = props.width ?? 250;
 
 	return (
-		<Space wrap style={{ marginBottom: 8 }}>
+		<Space wrap style={{ marginBottom: 12 }}>
+			{props.children}
+
 			<SelectNganhCoSo
 				value={recNganh?.ma}
 				onChange={(val) => setNganh(danhSachNganh.find((item) => item.ma === val))}
@@ -29,8 +31,6 @@ const FilterKhoaNganh = (props: { width?: number; children?: React.ReactNode; no
 				selectMa
 				isSetRecord={!props.notDefault}
 			/>
-
-			{props.children}
 		</Space>
 	);
 };
