@@ -1,7 +1,7 @@
 import DonutChart from '@/components/Chart/DonutChart';
 import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/SelectDotThu';
 import { transactionPaymentLabel } from '@/services/TaiChinh/constant';
-import { Card, Row } from 'antd';
+import { Card, Empty, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
@@ -27,8 +27,9 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 			className='card-thong-ke'
 			title='Thống kê giao dịch thu'
 			style={{ height: '100%' }}
-			loading={loading}
 			bordered={!isDotThu}
+			bodyStyle={isDotThu ? { padding: '8px 0 0 0' } : undefined}
+			headStyle={isDotThu ? { padding: 0 } : undefined}
 		>
 			{!isDotThu ? (
 				<div style={{ marginBottom: 12 }}>
@@ -42,7 +43,7 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 				</div>
 			) : null}
 
-			<Row gutter={[16, 16]}>
+			<Spin spinning={loading}>
 				<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
 					<Pane initialSize={paneSize} minSize='40%'>
 						<div className='fw500' style={{ marginBottom: 8 }}>
@@ -50,21 +51,26 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 						</div>
 						<CardSoLuongGiaoDich />
 					</Pane>
+
 					<Pane minSize='20%'>
 						<div className='fw500' style={{ marginBottom: 8 }}>
-							Thống kê hình thức thanh toán
+							Theo hình thức thanh toán
 						</div>
-						<DonutChart
-							showTotal
-							xAxis={dataThongKe.map((item) => transactionPaymentLabel[item.paymentType])}
-							yAxis={[dataThongKe.map((item) => item?.tongThu)]}
-							yLabel={['Số tiền']}
-							height={300}
-							otherOptions={{ legend: { position: 'bottom' } }}
-						/>
+						{dataThongKe.length ? (
+							<DonutChart
+								showTotal
+								xAxis={dataThongKe.map((item) => transactionPaymentLabel[item.paymentType])}
+								yAxis={[dataThongKe.map((item) => item?.tongThu)]}
+								yLabel={['Số tiền']}
+								height={300}
+								otherOptions={{ legend: { position: 'bottom' } }}
+							/>
+						) : (
+							<Empty description='Không có dữ liệu' style={{ marginBottom: 32, marginTop: 32 }} />
+						)}
 					</Pane>
 				</SplitPane>
-			</Row>
+			</Spin>
 		</Card>
 	);
 };

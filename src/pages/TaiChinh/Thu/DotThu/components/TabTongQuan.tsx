@@ -16,11 +16,9 @@ const TabTongQuanDotThu = () => {
 	return (
 		<Row gutter={[12, 12]}>
 			<Col span={24}>
-				Tổng phải thu:
-				<b>{tienVietNam(datathongKeDotThu?.totalAmountDue ?? 0)}</b>
+				Tổng phải thu: <b>{tienVietNam(datathongKeDotThu?.totalAmountDue ?? 0)}</b>
 				<br />
-				Tổng đã thu:
-				<b>{tienVietNam(datathongKeDotThu?.totalAmountPaid ?? 0)}</b>
+				Tổng đã thu: <b>{tienVietNam(datathongKeDotThu?.totalAmountPaid ?? 0)}</b>
 			</Col>
 			<Col xs={24} sm={24} md={12}>
 				{datathongKeDotThu?.totalAmountDue ? (
