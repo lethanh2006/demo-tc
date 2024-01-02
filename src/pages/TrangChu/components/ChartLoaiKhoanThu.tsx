@@ -23,7 +23,7 @@ const ChartLoaiKhoanThu = (props: { idDotThu?: string }) => {
 			className='card-thong-ke'
 			loading={loading}
 			title='Thống kê thu theo loại khoản thu'
-			style={{ height: '100%' }}
+			style={{ height: 'auto' }}
 			bordered={props.idDotThu ? false : true}
 		>
 			<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
