@@ -1,6 +1,6 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
 import DonutChart from '@/components/Chart/DonutChart';
-import { Card, Row } from 'antd';
+import { Card } from 'antd';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
@@ -26,68 +26,66 @@ const ChartLoaiKhoanThu = (props: { idDotThu?: string }) => {
 			style={{ height: '100%' }}
 			bordered={props.idDotThu ? false : true}
 		>
-			<Row gutter={[16, 16]}>
-				<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
-					<Pane initialSize={paneSize} minSize='20%'>
-						<div className='fw500' style={{ marginBottom: 8 }}>
-							Tổng quan
-						</div>
-						<DonutChart
-							showTotal
-							xAxis={dataThongKe.map((item) => item?.khoanThu?.name ?? item.maKhoanThu)}
-							yAxis={[dataThongKe.map((item) => item.totalAmountDue)]}
-							yLabel={['Số tiền']}
-							height={300}
-							otherOptions={{ legend: { position: 'bottom' } }}
-						/>
-					</Pane>
+			<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
+				<Pane initialSize={paneSize} minSize='20%'>
+					<div className='fw500' style={{ marginBottom: 8 }}>
+						Tổng quan
+					</div>
+					<DonutChart
+						showTotal
+						xAxis={dataThongKe.map((item) => item?.khoanThu?.name ?? item.maKhoanThu)}
+						yAxis={[dataThongKe.map((item) => item.totalAmountDue)]}
+						yLabel={['Số tiền']}
+						height={320}
+						otherOptions={{ legend: { position: 'bottom' } }}
+					/>
+				</Pane>
 
-					<Pane minSize='40%'>
-						<div className='fw500' style={{ marginBottom: 8 }}>
-							Thống kê chi tiết
-						</div>
-						<ColumnChart
-							height={300}
-							yLabel={['Số tiền']}
-							xAxis={dataThongKe?.filter((item) => item.maKhoanThu)?.map((item) => item.maKhoanThu)}
-							series={[
+				<Pane minSize='40%'>
+					<div className='fw500' style={{ marginBottom: 8 }}>
+						Thống kê chi tiết
+					</div>
+					<ColumnChart
+						height={320}
+						yLabel={['Số tiền']}
+						xAxis={dataThongKe?.filter((item) => item.maKhoanThu)?.map((item) => item.maKhoanThu)}
+						series={[
+							{
+								name: 'Phải thu',
+								data: dataThongKe
+									.filter((item) => item.maKhoanThu)
+									.map((item) => ({
+										x: item?.khoanThu?.name ?? item.maKhoanThu,
+										y: item.totalAmountDue,
+										goals: [
+											{
+												name: 'Đã thu',
+												value: item.totalAmountPaid,
+												strokeHeight: 5,
+												strokeColor: '#0ed10a',
+											},
+										],
+									})),
+							},
+						]}
+						otherOptions={{
+							plotOptions: { bar: { columnWidth: '20%' } },
+							responsive: [
 								{
-									name: 'Phải thu',
-									data: dataThongKe
-										.filter((item) => item.maKhoanThu)
-										.map((item) => ({
-											x: item?.khoanThu?.name ?? item.maKhoanThu,
-											y: item.totalAmountDue,
-											goals: [
-												{
-													name: 'Đã thu',
-													value: item.totalAmountPaid,
-													strokeHeight: 5,
-													strokeColor: '#0ed10a',
-												},
-											],
-										})),
-								},
-							]}
-							otherOptions={{
-								plotOptions: { bar: { columnWidth: '20%' } },
-								responsive: [
-									{
-										breakpoint: 1600,
-										options: {
-											plotOptions: {
-												bar: {
-													columnWidth: '40%',
-												},
+									breakpoint: 1600,
+									options: {
+										plotOptions: {
+											bar: {
+												columnWidth: '40%',
 											},
 										},
 									},
-								],
-							}}
-						/>
-					</Pane>
-				</SplitPane>
-			</Row>
+								},
+							],
+						}}
+					/>
+				</Pane>
+			</SplitPane>
 		</Card>
 	);
 };
