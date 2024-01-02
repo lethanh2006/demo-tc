@@ -1,12 +1,10 @@
 import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
 import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
-import { getTemplateImportMucThu } from '@/services/TaiChinh/Thu/MucThu/mucthu';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { inputFormat } from '@/utils/utils';
-import { CopyOutlined, DeleteOutlined, EditOutlined, ImportOutlined, SyncOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Menu, Popconfirm, Space, Switch, Tooltip } from 'antd';
-import fileDownload from 'js-file-download';
+import { CopyOutlined, DeleteOutlined, EditOutlined, SyncOutlined } from '@ant-design/icons';
+import { Button, Popconfirm, Space, Switch, Tooltip } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanThu from '../KhoanThu/components/SelectKhoanThu';
@@ -128,6 +126,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			Form={CardFormItem}
 			widthDrawer={800}
 			formProps={{ maKhoanThu }}
+			buttons={{ import: true, export: true }}
 			otherButtons={[
 				<Space key='1'>
 					{!maKhoanThu ? (
@@ -135,28 +134,6 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 							Đồng bộ từ năm cũ
 						</Button>
 					) : null}
-					<Dropdown
-						overlay={
-							<Menu>
-								<Menu.Item
-									key='1'
-									onClick={() =>
-										getTemplateImportMucThu().then((response) => {
-											fileDownload(response.data, 'Biểu mẫu import Mức thu.xlsx');
-										})
-									}
-								>
-									Tải biểu mẫu
-								</Menu.Item>
-								<Menu.Item key='2' onClick={() => setVisibleImport(true)}>
-									Nhập dữ liệu
-								</Menu.Item>
-							</Menu>
-						}
-					>
-						<Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
-					</Dropdown>
-					{/* <Button icon={<ExportOutlined />}>Xuất dữ liệu</Button> */}
 				</Space>,
 			]}
 		>

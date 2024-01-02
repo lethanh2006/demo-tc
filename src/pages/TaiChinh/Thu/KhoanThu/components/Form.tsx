@@ -1,7 +1,6 @@
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import { EMaKhoanThuMacDinh } from '@/services/TaiChinh/Thu/constant';
 import {
-	EDinhKy,
 	EDoiTuongApDung,
 	ELoaiXuatHoaDon,
 	EMaDoiTuongApDung,
@@ -84,7 +83,7 @@ const FormKhoanThu = (props: any) => {
 						</Form.Item>
 					</Col>
 
-					<Col span={24} md={12}>
+					{/* <Col span={24} md={12}>
 						<Form.Item name='dinhKy' label='Định kỳ'>
 							<Select
 								placeholder='Chọn loại định kỳ'
@@ -96,9 +95,9 @@ const FormKhoanThu = (props: any) => {
 								}))}
 							/>
 						</Form.Item>
-					</Col>
-					<Col xs={12}>
-						<Form.Item name='thuTheoDot' label=' ' valuePropName='checked'>
+					</Col> */}
+					<Col span={24}>
+						<Form.Item name='thuTheoDot' label='' valuePropName='checked'>
 							<Checkbox>Thu theo đợt</Checkbox>
 						</Form.Item>
 					</Col>
