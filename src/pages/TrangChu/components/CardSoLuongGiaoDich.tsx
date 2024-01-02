@@ -43,7 +43,7 @@ const CardSoLuongGiaoDich = () => {
 			<Space style={{ marginBottom: 12 }}>
 				<Segmented
 					value={kieuHienThi}
-					onChange={(val) => (setKieuHienThi(val as EKieuHienThi), setDateRange([]))}
+					onChange={(val) => setKieuHienThi(val as EKieuHienThi)}
 					options={Object.entries(EKieuHienThi).map(([val, item]) => ({
 						key: val,
 						value: item,
@@ -75,8 +75,8 @@ const CardSoLuongGiaoDich = () => {
 				<ColumnChart
 					yLabel={['Số tiền']}
 					formatY={(val) => tienVietNam(val ?? 0)}
-					xAxis={dataTongTienGiaoDich?.map((item) => item.title)}
-					yAxis={[dataTongTienGiaoDich?.map((item) => item.totalAmount)]}
+					xAxis={dataTongTienGiaoDich?.map((item) => item.title ?? '')}
+					yAxis={[dataTongTienGiaoDich?.map((item) => item.totalAmount ?? 0)]}
 					showTotal
 					type={dataTongTienGiaoDich.length && dataTongTienGiaoDich.length >= 12 ? 'area' : 'bar'}
 					otherOptions={{
