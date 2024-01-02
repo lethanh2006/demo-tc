@@ -41,6 +41,7 @@ const ChartLoaiKhoanThu = (props: { idDotThu?: string }) => {
 							otherOptions={{ legend: { position: 'bottom' } }}
 						/>
 					</Pane>
+
 					<Pane minSize='40%'>
 						<div className='fw500' style={{ marginBottom: 8 }}>
 							Thống kê chi tiết
@@ -68,6 +69,21 @@ const ChartLoaiKhoanThu = (props: { idDotThu?: string }) => {
 										})),
 								},
 							]}
+							otherOptions={{
+								plotOptions: { bar: { columnWidth: '20%' } },
+								responsive: [
+									{
+										breakpoint: 1600,
+										options: {
+											plotOptions: {
+												bar: {
+													columnWidth: '40%',
+												},
+											},
+										},
+									},
+								],
+							}}
 						/>
 					</Pane>
 				</SplitPane>

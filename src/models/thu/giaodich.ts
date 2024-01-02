@@ -59,7 +59,7 @@ export default () => {
 		type: 'ngay' | 'thang' | 'nam',
 		payload?: { condition?: { idDotThu?: string; startDate?: any; endDate?: any } },
 	) => {
-		// setLoading(true);
+		setLoading(true);
 		try {
 			const res = await thongKeSoLuongGiaoDich(type, payload);
 			setDataTongTienGiaoDich(res?.data?.data ?? []);
