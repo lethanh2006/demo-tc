@@ -20,7 +20,7 @@ import ModalTraCuuDoiSoatNganHang from './components/ModalTraCuuDoiSoatNganHag';
 
 const GiaoDichPage = (props: { idDotThu?: string }) => {
 	const { getModel, page, limit } = useModel('thu.giaodich');
-	const [kieuThanhToan, setKieuThanhToan] = useState<number>(1);
+	const [kieuThanhToan, setKieuThanhToan] = useState<number>(2);
 	const [visibleExport, setVisibleExport] = useState(false);
 	const [visibleTraCuu, setVisibleTraCuu] = useState(false);
 	const { idDotThu } = props;
