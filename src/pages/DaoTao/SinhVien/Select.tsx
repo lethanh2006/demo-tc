@@ -22,9 +22,7 @@ const SelectSinhVienDebounce = (props: {
 		const gotData = danhSach.some((item) =>
 			Array.isArray(value)
 				? value.includes(selectMa ? item.ma : item.ssoId)
-				: value === selectMa
-				? item.ma
-				: item.ssoId,
+				: value === (selectMa ? item.ma : item.ssoId),
 		);
 
 		if (keyword) searchSinhVienModel(keyword);
