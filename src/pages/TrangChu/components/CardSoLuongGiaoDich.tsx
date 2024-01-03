@@ -17,6 +17,7 @@ const CardSoLuongGiaoDich = () => {
 		moment().endOf('M').toISOString(),
 	]);
 	const [yearSelect, setYearSelect] = useState(moment().year());
+	const dataHienThi = dataTongTienGiaoDich.sort((a, b) => (a.title > b.title ? 1 : -1));
 
 	useEffect(() => {
 		thongKeSoLuongGiaoDichModel(kieuHienThi, {
@@ -71,14 +72,14 @@ const CardSoLuongGiaoDich = () => {
 				) : null}
 			</Space>
 
-			{dataTongTienGiaoDich.length ? (
+			{dataHienThi.length ? (
 				<ColumnChart
 					yLabel={['Số tiền']}
 					formatY={(val) => tienVietNam(val ?? 0)}
-					xAxis={dataTongTienGiaoDich?.map((item) => item.title ?? '')}
-					yAxis={[dataTongTienGiaoDich?.map((item) => item.totalAmount ?? 0)]}
+					xAxis={dataHienThi?.map((item) => item.title ?? '')}
+					yAxis={[dataHienThi?.map((item) => item.totalAmount ?? 0)]}
 					showTotal
-					type={dataTongTienGiaoDich.length && dataTongTienGiaoDich.length >= 12 ? 'area' : 'bar'}
+					type={dataHienThi.length && dataHienThi.length >= 12 ? 'area' : 'bar'}
 					otherOptions={{
 						plotOptions: { bar: { columnWidth: '20%' } },
 						responsive: [
