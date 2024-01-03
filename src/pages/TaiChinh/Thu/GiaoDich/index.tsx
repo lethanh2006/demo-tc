@@ -46,14 +46,14 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 		{
 			title: 'Mã TT',
 			dataIndex: 'identityCode',
-			width: 120,
+			width: 100,
 			align: 'center',
 			filterType: 'string',
 		},
 		{
 			title: 'Mã SV',
 			dataIndex: 'userCode',
-			width: 120,
+			width: 100,
 			align: 'center',
 			filterType: 'string',
 		},
@@ -69,6 +69,12 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 			width: 120,
 			filterType: 'string',
 			render: (val) => val && formatPhoneNumber(val),
+		},
+		{
+			title: 'Nội dung',
+			dataIndex: 'name',
+			width: 150,
+			filterType: 'string',
 		},
 		{
 			title: 'Loại giao dịch',
