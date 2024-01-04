@@ -1,5 +1,8 @@
+import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import TableBase from '@/components/Table';
-import { type IColumn } from '@/components/Table/typing';
+import ModalExport from '@/components/Table/Export';
+import { EOperatorType } from '@/components/Table/constant';
+import type { IColumn, TFilter } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import {
 	ETransactionPaymentType,
@@ -10,19 +13,16 @@ import {
 	transactionStatus,
 } from '@/services/TaiChinh/constant';
 import { formatPhoneNumber, inputFormat } from '@/utils/utils';
-import { BankOutlined, ExportOutlined, RetweetOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Menu, Segmented, Tag } from 'antd';
+import { ExportOutlined } from '@ant-design/icons';
+import { Button, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
-import ModalExportDoiSoat from './components/ModalExportDoiSoat';
-import ModalTraCuuDoiSoatNganHang from './components/ModalTraCuuDoiSoatNganHag';
 
 const GiaoDichPage = (props: { idDotThu?: string }) => {
-	const { getModel, page, limit } = useModel('thu.giaodich');
+	const { getModel, page, limit, filters, setFilters } = useModel('thu.giaodich');
 	const [kieuThanhToan, setKieuThanhToan] = useState<number>(1);
 	const [visibleExport, setVisibleExport] = useState(false);
-	const [visibleTraCuu, setVisibleTraCuu] = useState(false);
 	const { idDotThu } = props;
 
 	const getData = () => {
@@ -39,7 +39,24 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 				break;
 		}
 
-		return getModel({ ...condition, idDotThu });
+		return getModel({ ...condition, idDotThu }, filters);
+	};
+
+	const onChangeDate = (val: any) => {
+		const filter: TFilter<GiaoDich.IRecord>[] = [];
+		filter.push({
+			active: true,
+			field: 'transactionDate',
+			values: [val[0]],
+			operator: EOperatorType.GREAT_EQUAL,
+		});
+		filter.push({
+			active: true,
+			field: 'transactionDate',
+			values: [val[1]],
+			operator: EOperatorType.LESS_EQUAL,
+		});
+		setFilters(filter);
 	};
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
@@ -147,45 +164,52 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 		<>
 			<TableBase
 				hideCard={!!props.idDotThu}
-				buttons={{ create: false, export: true }}
+				buttons={{ create: false }}
 				columns={columns}
 				getData={getData}
 				dependencies={[page, limit, kieuThanhToan, idDotThu]}
 				modelName='thu.giaodich'
 				title='Lịch sử giao dịch'
 				otherButtons={[
-					<Dropdown
-						key='import'
-						overlay={
-							<Menu>
-								<Menu.Item key='1' icon={<ExportOutlined />} onClick={() => setVisibleExport(true)}>
-									Xuất đối soát
-								</Menu.Item>
-								<Menu.Item key='2' icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)}>
-									Đối soát với ngân hàng
-								</Menu.Item>
-							</Menu>
-						}
-					>
-						<Button icon={<RetweetOutlined />}>Đối soát</Button>
-					</Dropdown>,
-					<Segmented
-						value={kieuThanhToan}
-						onChange={(val) => setKieuThanhToan(+val)}
-						options={[
-							{ value: 1, label: 'Tất cả giao dịch' },
-							{ value: 2, label: 'Nộp tiền' },
-							{ value: 3, label: 'Thanh toán' },
-							{ value: 4, label: 'Hoàn trả' },
-						]}
-						key='select'
-					/>,
+					<Button icon={<ExportOutlined />} onClick={() => setVisibleExport(true)} key='import'>
+						Xuất dữ liệu
+					</Button>,
 				]}
+			>
+				<div style={{ marginBottom: 12 }}>
+					<Space wrap>
+						Thời gian giao dịch thành công: <MyDateRangePicker onChange={(val: any) => onChangeDate(val)} />
+						<Segmented
+							value={kieuThanhToan}
+							onChange={(val) => setKieuThanhToan(+val)}
+							options={[
+								{ value: 1, label: 'Tất cả giao dịch' },
+								{ value: 2, label: 'Nộp tiền' },
+								{ value: 3, label: 'Thanh toán' },
+								{ value: 4, label: 'Hoàn trả' },
+							]}
+							key='select'
+						/>
+					</Space>
+				</div>
+			</TableBase>
+
+			<ModalExport
+				visible={visibleExport}
+				modelName='thu.giaodich'
+				onCancel={() => setVisibleExport(false)}
+				fileName='Danh sách giao dịch'
+				filters={[filters]}
+				condition={
+					kieuThanhToan === 2
+						? { fromAccount: ETransactionSourceType.EXTERNAL, toAccount: ETransactionSourceType.WALLET }
+						: kieuThanhToan === 3
+						? { fromAccount: ETransactionSourceType.WALLET, toAccount: ETransactionSourceType.SYSTEM }
+						: kieuThanhToan === 4
+						? { fromAccount: ETransactionSourceType.SYSTEM, toAccount: ETransactionSourceType.WALLET }
+						: undefined
+				}
 			/>
-
-			<ModalExportDoiSoat visible={visibleExport} setVisible={setVisibleExport} />
-
-			<ModalTraCuuDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} />
 		</>
 	);
 };
