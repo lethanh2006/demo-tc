@@ -32,7 +32,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 			: kieuThanhToan === 4
 			? { fromAccount: ETransactionSourceType.SYSTEM, toAccount: ETransactionSourceType.WALLET }
 			: undefined;
-	const filterDate = filters.find(
+	const filterDate = filters?.find(
 		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
 	)?.values;
 
