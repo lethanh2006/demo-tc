@@ -81,7 +81,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 		{
 			title: 'Nội dung',
 			dataIndex: 'name',
-			width: 150,
+			width: 180,
 			filterType: 'string',
 		},
 		{
@@ -136,7 +136,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 				<Tag color={colorTransactionStatus[val]}>{transactionStatus[val] ?? ''}</Tag>
 			),
 		},
-		{ title: 'Chuyên viên thực hiện', dataIndex: 'manualUserFullname', width: 150, filterType: 'string' },
+		{ title: 'Chuyên viên', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
 		{
 			title: 'Thời gian thực hiện',
 			dataIndex: 'createdAt',
@@ -180,10 +180,10 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 						value={kieuThanhToan}
 						onChange={(val) => setKieuThanhToan(+val)}
 						options={[
-							{ value: 1, label: 'Tất cả giao dịch' },
 							{ value: 2, label: 'Nộp tiền' },
 							{ value: 3, label: 'Thanh toán' },
 							{ value: 4, label: 'Hoàn trả' },
+							{ value: 1, label: 'Tất cả giao dịch' },
 						]}
 					/>
 				</Space>

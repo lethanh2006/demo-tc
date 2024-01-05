@@ -170,7 +170,7 @@ export enum ETransactionPaymentType {
 
 export const transactionPaymentLabel: Record<ETransactionPaymentType, string> = {
 	[ETransactionPaymentType.BANK]: 'Chuyển khoản ngân hàng',
-	[ETransactionPaymentType.MANUAL]: 'Thủ công',
+	[ETransactionPaymentType.MANUAL]: 'Chuyên viên cập nhật',
 	[ETransactionPaymentType.MOMO_WALLET]: 'Ví Momo',
 	[ETransactionPaymentType.INTERNAL]: 'Hệ thống',
 };
