@@ -189,7 +189,7 @@ export enum ETransactionStatus {
 }
 
 export const transactionStatus: Record<ETransactionStatus, string> = {
-	[ETransactionStatus.PENDING]: 'Đang xử lý',
+	[ETransactionStatus.PENDING]: 'Đang thực hiện',
 	[ETransactionStatus.SUCCESS]: 'Thành công',
 	[ETransactionStatus.FAIL]: 'Không thành công',
 	[ETransactionStatus.CANCEL]: 'Đã hủy',

@@ -31,6 +31,9 @@ declare module HoaDon {
 		userEmail: string;
 		userDOB: string;
 		userPhone: string;
+		userLopHanhChinh: string;
+		userMaKhoaSinhVien: string;
+		userMaNganh: string;
 		userMetadata?: Record;
 	}
 

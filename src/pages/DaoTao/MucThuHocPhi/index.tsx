@@ -8,7 +8,7 @@ import { ETrangThaiDuyetMucHocPhi, titleMucThuTaiChinh } from '@/services/DaoTao
 import type { MucThuHocPhi } from '@/services/DaoTao/MucThuHocPhi/typing';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, RetweetOutlined } from '@ant-design/icons';
-import { Popconfirm, Space } from 'antd';
+import { Popconfirm } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import ConfirmKhoiTao from './components/ConfirmKhoiTao';
@@ -145,16 +145,14 @@ const MucThuHocPhiPage = () => {
 					</>,
 				]}
 			>
-				<Space style={{ marginBottom: 12 }}>
-					<FilterKhoaNganh notDefault>
-						<SelectNamHoc
-							isSetRecord={!recNamHoc?._id}
-							style={{ width: 200 }}
-							value={recNamHoc?._id}
-							onChange={(val) => setNamHoc(danhSachNamHoc.find((item) => item._id === val))}
-						/>
-					</FilterKhoaNganh>
-				</Space>
+				<FilterKhoaNganh notDefault>
+					<SelectNamHoc
+						isSetRecord={!recNamHoc?._id}
+						style={{ width: 200 }}
+						value={recNamHoc?._id}
+						onChange={(val) => setNamHoc(danhSachNamHoc.find((item) => item._id === val))}
+					/>
+				</FilterKhoaNganh>
 			</TableBase>
 
 			<ConfirmKhoiTao visibleForm={viewKhoiTao} setVisibleForm={setViewKhoiTao} onOk={() => getData()} />

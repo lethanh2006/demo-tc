@@ -1,7 +1,7 @@
 import { EOperatorType } from '@/components/Table/constant';
-import { Select, Spin, Empty } from 'antd';
+import { Empty, Select, Spin } from 'antd';
 import _ from 'lodash';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 const SelectSinhVienDebounce = (props: {
@@ -10,31 +10,43 @@ const SelectSinhVienDebounce = (props: {
 	multiple?: boolean;
 	disabled?: boolean;
 	style?: React.CSSProperties;
+	selectMa?: boolean;
 }) => {
-	const { value, onChange, multiple, disabled, style } = props;
-	const { danhSach, getModel, setFilters, filters, loading } = useModel('daotao.sinhvien');
+	const { value, onChange, multiple, disabled, style, selectMa } = props;
+	const { danhSach, getModel, loading, searchSinhVienModel } = useModel('daotao.sinhvien');
+	const [keyword, setKeyword] = useState<string>();
 
 	useEffect(() => {
-		getModel(
-			undefined,
-			(!filters || !filters.length) && value && value.length
-				? [
-						{
-							active: true,
-							field: 'ssoId',
-							values: Array.isArray(value) ? value : [value],
-							operator: EOperatorType.INCLUDE,
-						},
-				  ]
-				: undefined,
-			undefined,
-			1,
-			20,
+		// Nếu trong danh sách đã có 1 giá trị trong `value` rồi thì ko get lại data nữa
+		// Nhưng `có thể` bug khi lần đầu render
+		const gotData = danhSach.some((item) =>
+			Array.isArray(value)
+				? value.includes(selectMa ? item.ma : item.ssoId)
+				: value === (selectMa ? item.ma : item.ssoId),
 		);
-	}, [JSON.stringify(filters), value]);
+
+		if (keyword) searchSinhVienModel(keyword);
+		else
+			getModel(
+				undefined,
+				value && !gotData
+					? [
+							{
+								active: true,
+								field: selectMa ? 'ma' : 'ssoId',
+								values: Array.isArray(value) ? value : [value],
+								operator: EOperatorType.INCLUDE,
+							},
+					  ]
+					: undefined,
+				undefined,
+				1,
+				20,
+			);
+	}, [keyword, value]);
 
 	const searchDebounceSinhVien = _.debounce((val) => {
-		setFilters([{ active: true, field: 'ten', values: [val], operator: EOperatorType.CONTAIN }]);
+		setKeyword(val);
 	}, 800);
 
 	return (
@@ -53,12 +65,12 @@ const SelectSinhVienDebounce = (props: {
 			}
 			options={danhSach.map((item) => ({
 				key: item?.ssoId,
-				value: item?.ssoId,
+				value: selectMa ? item.ma : item?.ssoId,
 				label: `${item.ten} - ${item.ma}`,
 			}))}
 			showSearch
 			optionFilterProp='label'
-			placeholder='Chọn sinh viên (tìm kiếm theo họ tên sinh viên)'
+			placeholder='Chọn sinh viên (tìm theo họ tên hoặc mã sinh viên)'
 			style={{ width: '100%', ...style }}
 			showArrow
 		/>

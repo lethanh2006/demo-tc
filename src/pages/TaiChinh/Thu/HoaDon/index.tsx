@@ -2,6 +2,7 @@ import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
+import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
@@ -16,11 +17,17 @@ import Form from './components/Form';
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { getModel, page, limit, handleEdit, deleteModel, record, setRecord } = useModel('thu.hoadon');
 	const { record: recDotThu, setRecord: setRecDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
+	const { record: recKhoa } = useModel('daotao.khoasinhvien');
+	const { record: recNganh } = useModel('daotao.nganhdaotao');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const { idDotThu: dotThuCoDinh } = props;
 
 	const getData = () =>
-		getModel({ idDotThu: dotThuCoDinh ?? recDotThu?._id }).then((res) => {
+		getModel({
+			idDotThu: dotThuCoDinh ?? recDotThu?._id,
+			userMaKhoaSinhVien: recKhoa?.ma,
+			userMaNganh: recNganh?.ma,
+		}).then((res) => {
 			// Sau khi thanh toán => Get lại danh sách và set lại record hóa đơn hiện tại
 			if (record?._id) setRecord(res.find((item) => item._id === record._id));
 		});
@@ -134,17 +141,21 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			<TableBase
 				columns={columns}
 				getData={getData}
-				params={{ idDotThu: dotThuCoDinh ?? recDotThu?._id }}
+				params={{
+					idDotThu: dotThuCoDinh ?? recDotThu?._id,
+					userMaKhoaSinhVien: recKhoa?.ma,
+					userMaNganh: recNganh?.ma,
+				}}
 				buttons={{ create: !dotThuCoDinh, import: true, export: true }}
 				hideCard={!!dotThuCoDinh}
-				dependencies={[page, limit, dotThuCoDinh, recDotThu?._id]}
+				dependencies={[page, limit, dotThuCoDinh, recDotThu?._id, recKhoa?.ma, recNganh?.ma]}
 				modelName='thu.hoadon'
 				title='Phiếu thu'
 				Form={Form}
 				widthDrawer={1000}
 			>
-				{!dotThuCoDinh ? (
-					<div style={{ marginBottom: 12 }}>
+				<FilterKhoaNganh notDefault>
+					{!dotThuCoDinh ? (
 						<SelectDotThu
 							hasCreate={false}
 							value={recDotThu?._id}
@@ -155,8 +166,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 							allowClear
 							isSetRecord
 						/>
-					</div>
-				) : null}
+					) : null}
+				</FilterKhoaNganh>
 			</TableBase>
 
 			<Modal
