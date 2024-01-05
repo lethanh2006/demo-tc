@@ -21,42 +21,33 @@ import { useModel } from 'umi';
 
 const GiaoDichPage = (props: { idDotThu?: string }) => {
 	const { getModel, page, limit, filters, setFilters } = useModel('thu.giaodich');
-	const [kieuThanhToan, setKieuThanhToan] = useState<number>(1);
+	const [kieuThanhToan, setKieuThanhToan] = useState<number>(2);
 	const [visibleExport, setVisibleExport] = useState(false);
 	const { idDotThu } = props;
+	const cond =
+		kieuThanhToan === 2
+			? { fromAccount: ETransactionSourceType.EXTERNAL, toAccount: ETransactionSourceType.WALLET }
+			: kieuThanhToan === 3
+			? { fromAccount: ETransactionSourceType.WALLET, toAccount: ETransactionSourceType.SYSTEM }
+			: kieuThanhToan === 4
+			? { fromAccount: ETransactionSourceType.SYSTEM, toAccount: ETransactionSourceType.WALLET }
+			: undefined;
+	const filterDate = filters.find(
+		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
+	)?.values;
 
-	const getData = () => {
-		let condition: any = undefined;
-		switch (kieuThanhToan) {
-			case 2:
-				condition = { fromAccount: ETransactionSourceType.EXTERNAL, toAccount: ETransactionSourceType.WALLET };
-				break;
-			case 3:
-				condition = { fromAccount: ETransactionSourceType.WALLET, toAccount: ETransactionSourceType.SYSTEM };
-				break;
-			case 4:
-				condition = { fromAccount: ETransactionSourceType.SYSTEM, toAccount: ETransactionSourceType.WALLET };
-				break;
-		}
-
-		return getModel({ ...condition, idDotThu }, filters);
-	};
+	const getData = () => getModel({ ...cond, idDotThu });
 
 	const onChangeDate = (val: any) => {
-		const filter: TFilter<GiaoDich.IRecord>[] = [];
-		filter.push({
-			active: true,
-			field: 'transactionDate',
-			values: [val[0]],
-			operator: EOperatorType.GREAT_EQUAL,
-		});
-		filter.push({
-			active: true,
-			field: 'transactionDate',
-			values: [val[1]],
-			operator: EOperatorType.LESS_EQUAL,
-		});
-		setFilters(filter);
+		const temp: TFilter<GiaoDich.IRecord>[] = [...(filters ?? [])].filter((item) => item.field !== 'transactionDate');
+		if (Array.isArray(val) && val.length === 2)
+			temp.push({
+				active: true,
+				field: 'transactionDate',
+				values: val,
+				operator: EOperatorType.BETWEEN,
+			});
+		setFilters(temp);
 	};
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
@@ -176,22 +167,20 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 					</Button>,
 				]}
 			>
-				<div style={{ marginBottom: 12 }}>
-					<Space wrap>
-						Thời gian giao dịch thành công: <MyDateRangePicker onChange={(val: any) => onChangeDate(val)} />
-						<Segmented
-							value={kieuThanhToan}
-							onChange={(val) => setKieuThanhToan(+val)}
-							options={[
-								{ value: 1, label: 'Tất cả giao dịch' },
-								{ value: 2, label: 'Nộp tiền' },
-								{ value: 3, label: 'Thanh toán' },
-								{ value: 4, label: 'Hoàn trả' },
-							]}
-							key='select'
-						/>
-					</Space>
-				</div>
+				<Space wrap style={{ marginBottom: 12 }}>
+					<span>Thời gian giao dịch thành công</span>
+					<MyDateRangePicker value={filterDate as any} onChange={(val: any) => onChangeDate(val)} allowClear />
+					<Segmented
+						value={kieuThanhToan}
+						onChange={(val) => setKieuThanhToan(+val)}
+						options={[
+							{ value: 1, label: 'Tất cả giao dịch' },
+							{ value: 2, label: 'Nộp tiền' },
+							{ value: 3, label: 'Thanh toán' },
+							{ value: 4, label: 'Hoàn trả' },
+						]}
+					/>
+				</Space>
 			</TableBase>
 
 			<ModalExport
@@ -199,16 +188,8 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 				modelName='thu.giaodich'
 				onCancel={() => setVisibleExport(false)}
 				fileName='Danh sách giao dịch'
-				filters={[filters]}
-				condition={
-					kieuThanhToan === 2
-						? { fromAccount: ETransactionSourceType.EXTERNAL, toAccount: ETransactionSourceType.WALLET }
-						: kieuThanhToan === 3
-						? { fromAccount: ETransactionSourceType.WALLET, toAccount: ETransactionSourceType.SYSTEM }
-						: kieuThanhToan === 4
-						? { fromAccount: ETransactionSourceType.SYSTEM, toAccount: ETransactionSourceType.WALLET }
-						: undefined
-				}
+				filters={filters}
+				condition={cond}
 			/>
 		</>
 	);
