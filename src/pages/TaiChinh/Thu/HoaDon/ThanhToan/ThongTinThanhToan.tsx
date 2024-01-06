@@ -102,7 +102,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 							<FormItemHoaDonChiTiet isThanhToan />
 						</>
 					) : (
-						<LichSuThanhToan />
+						<LichSuThanhToan getData={getData} />
 					)}
 				</Col>
 			</Row>

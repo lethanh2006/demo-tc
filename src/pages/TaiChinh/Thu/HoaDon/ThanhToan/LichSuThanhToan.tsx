@@ -17,9 +17,10 @@ import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
-const LichSuThanhToan = () => {
+const LichSuThanhToan = (props: { getData?: () => void }) => {
 	const { record } = useModel('thu.hoadon');
 	const { getAllModel, danhSach, loading, deleteModel } = useModel('thu.giaodich');
+	const { getData: getGiaoDich } = props;
 
 	const getData = () => record?._id && getAllModel(undefined, undefined, { billIdentityCode: record?.identityCode });
 
@@ -29,7 +30,7 @@ const LichSuThanhToan = () => {
 
 	const onDelete = (rec: GiaoDich.IRecord) => () => {
 		if (rec._id && rec.paymentType === ETransactionPaymentType.MANUAL)
-			Modal.warning({
+			Modal.confirm({
 				title: 'Xóa giao dịch',
 				content: (
 					<>
@@ -39,7 +40,11 @@ const LichSuThanhToan = () => {
 				),
 				okButtonProps: { danger: true },
 				okText: 'Xác nhận',
-				onOk: () => deleteModel(rec._id, getData),
+				onOk: () =>
+					deleteModel(rec._id, () => {
+						getData();
+						if (getGiaoDich) getGiaoDich();
+					}),
 				width: 600,
 			});
 	};
