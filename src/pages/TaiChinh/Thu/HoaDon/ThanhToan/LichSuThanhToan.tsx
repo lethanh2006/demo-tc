@@ -118,7 +118,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 		},
 	];
 
-	return <TableStaticData columns={columns} data={danhSach} addStt size='small' loading={loading} />;
+	return <TableStaticData columns={columns} data={danhSach} addStt size='small' loading={loading} hasTotal />;
 };
 
 export default LichSuThanhToan;

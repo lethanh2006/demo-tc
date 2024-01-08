@@ -91,7 +91,11 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 					{activeTab === '1' ? (
 						<>
 							<ButtonExtend
-								disabled={record?.status === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU || !selectedIds?.length}
+								disabled={
+									record?.status === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU ||
+									record?.status === EMaTrangThaiThanhToan.DONG ||
+									!selectedIds?.length
+								}
 								onClick={() => setVisibleThanhToan(true)}
 								icon={<AppstoreAddOutlined />}
 								type='primary'

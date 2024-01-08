@@ -69,7 +69,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 		},
 		{
 			title: 'Loại khoản thu',
-			width: 250,
+			width: 280,
 			render: (val, rec) => (
 				<ExpandText>
 					{rec?.billItems?.map((item) => (
@@ -127,9 +127,25 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						className='text-success'
 						icon={<UnorderedListOutlined />}
 					/>
-					<ButtonExtend tooltip='Chỉnh sửa' onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} />
-					<Popconfirm onConfirm={() => deleteModel(rec._id, getData)} title='Bạn có chắc chắn muốn khoản thu này?'>
-						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+					<ButtonExtend
+						tooltip='Chỉnh sửa'
+						onClick={() => handleEdit(rec)}
+						type='link'
+						icon={<EditOutlined />}
+						disabled={[EMaTrangThaiThanhToan.DONG, EMaTrangThaiThanhToan.DA_THANH_TOAN_DU].includes(rec.status)}
+					/>
+					<Popconfirm
+						onConfirm={() => deleteModel(rec._id, getData)}
+						title='Bạn có chắc chắn muốn khoản thu này?'
+						disabled={rec.status === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU}
+					>
+						<ButtonExtend
+							tooltip='Xóa'
+							danger
+							type='link'
+							icon={<DeleteOutlined />}
+							disabled={rec.status === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU}
+						/>
 					</Popconfirm>
 				</>
 			),
