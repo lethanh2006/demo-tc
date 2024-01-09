@@ -7,8 +7,8 @@ declare module MucThuHocPhi {
 	export interface IRecord {
 		_id: string;
 		// ten: string;
-		maKhoaNganh: string;
-		khoaNganh?: KhoaNganh.IRecord;
+		// maKhoaNganh: string;
+		// khoaNganh?: KhoaNganh.IRecord;
 		maNamHoc: string;
 		namHoc?: NamHoc.IRecord;
 
@@ -30,5 +30,8 @@ declare module MucThuHocPhi {
 		heSoHocCaiThien: number;
 		// heSoChuaTheoTienTrinh: number;
 		// heSoNgoaiChuongTrinh: number;
+
+		danhSachNganh?: string[];
+		danhSachKhoa?: string[];
 	}
 }

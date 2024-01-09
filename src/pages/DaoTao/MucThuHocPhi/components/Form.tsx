@@ -1,4 +1,3 @@
-import SelectKhoaNganh from '@/pages/DaoTao/KhoaNganh/Select';
 import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
 import { titleMucThuTaiChinh } from '@/services/DaoTao/MucThuHocPhi/constant';
 import type { MucThuHocPhi } from '@/services/DaoTao/MucThuHocPhi/typing';
@@ -9,7 +8,8 @@ import { Button, Card, Col, Form, InputNumber, Row } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import SelectMucThu from '../../../TaiChinh/Thu/MucThu/components/Select';
-import FormItemKhoaNganh from './FormItemKhoaNganh';
+import SelectKhoaSinhVien from '../../KhoaSinhVien/Select';
+import SelectNganhCoSo from '../../Nganh/Select';
 
 const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: string]: any }) => {
 	const [form] = Form.useForm();
@@ -24,7 +24,8 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
-		else if (record?._id) form.setFieldsValue(record);
+		else if (record?._id)
+			form.setFieldsValue({ ...record, danhSachKhoa: [record.maKhoaSinhVien], danhSachNganh: [record.maNganh] });
 		else {
 			const value: any = { maNamHoc: recNamHoc?.ma };
 			Object.keys(titleMucThuTaiChinh).map((key) => (value[key] = 1));
@@ -57,23 +58,17 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 						</Form.Item>
 					</Col>
 
-					{edit ? (
-						<Col span={24} md={12}>
-							<Form.Item name='maKhoaNganh' label='Khóa ngành' rules={[...rules.required]}>
-								<SelectKhoaNganh disabled />
-							</Form.Item>
-						</Col>
-					) : (
-						<Col span={24}>
-							<Form.Item
-								name='danhSachKhoaNganh'
-								label={<div className='fw500'>Danh sách khóa ngành áp dụng</div>}
-								rules={[...rules.required]}
-							>
-								<FormItemKhoaNganh />
-							</Form.Item>
-						</Col>
-					)}
+					<Col span={24}>
+						<Form.Item name='danhSachNganh' label='Ngành đào tạo' rules={[...rules.required]}>
+							<SelectNganhCoSo allowClear selectMa multiple disabled={edit} />
+						</Form.Item>
+					</Col>
+
+					<Col span={24}>
+						<Form.Item name='danhSachKhoa' label='Khóa sinh viên' extra='Để trống là mặc định theo ngành'>
+							<SelectKhoaSinhVien allowClear selectMa multiple disabled={edit} />
+						</Form.Item>
+					</Col>
 
 					<Col span={24}>
 						<Form.Item

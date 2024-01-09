@@ -2,7 +2,6 @@ import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
 import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
-import SelectKhoaNganh from '@/pages/DaoTao/KhoaNganh/Select';
 import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
 import { ETrangThaiDuyetMucHocPhi, titleMucThuTaiChinh } from '@/services/DaoTao/MucThuHocPhi/constant';
 import type { MucThuHocPhi } from '@/services/DaoTao/MucThuHocPhi/typing';
@@ -11,6 +10,8 @@ import { DeleteOutlined, EditOutlined, RetweetOutlined } from '@ant-design/icons
 import { Popconfirm } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
+import SelectKhoaSinhVien from '../KhoaSinhVien/Select';
+import SelectNganhCoSo from '../Nganh/Select';
 import ConfirmKhoiTao from './components/ConfirmKhoiTao';
 import FormMucThuHocPhi from './components/Form';
 
@@ -59,12 +60,20 @@ const MucThuHocPhiPage = () => {
 
 	const columns: IColumn<MucThuHocPhi.IRecord>[] = [
 		{
-			title: 'Khóa ngành',
-			dataIndex: 'maKhoaNganh',
-			width: 220,
-			render: (val, rec) => rec.khoaNganh?.ten ?? val,
+			title: 'Ngành đào tạo',
+			dataIndex: 'maNganh',
+			width: 200,
+			render: (val, rec) => `${val} - ${rec.nganh?.ten ?? ''}`,
 			filterType: 'customselect',
-			filterCustomSelect: <SelectKhoaNganh multiple />,
+			filterCustomSelect: <SelectNganhCoSo multiple />,
+		},
+		{
+			title: 'Khóa sinh viên',
+			dataIndex: 'maKhoaSinhVien',
+			width: 150,
+			render: (val, rec) => rec.khoaSinhVien?.ten ?? val ?? <i>Khóa khác</i>,
+			filterType: 'customselect',
+			filterCustomSelect: <SelectKhoaSinhVien multiple />,
 		},
 		{
 			title: 'Mức thu cơ bản',
@@ -100,7 +109,7 @@ const MucThuHocPhiPage = () => {
 		width: 100,
 		sortable: true,
 	}));
-	columns.splice(2, 0, {
+	columns.splice(3, 0, {
 		title: 'Hệ số thu',
 		width: cols.length * 100,
 		children: cols,
@@ -115,7 +124,7 @@ const MucThuHocPhiPage = () => {
 				modelName='daotao.mucthuhocphi'
 				title='Chính sách học phí'
 				Form={FormMucThuHocPhi}
-				widthDrawer={1000}
+				widthDrawer={800}
 				deleteMany
 				rowSelection
 				formProps={{ getData }}
