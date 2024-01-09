@@ -1,11 +1,14 @@
 import TableBase from '@/components/Table';
+import ButtonExtend from '@/components/Table/ButtonExtend';
 import type { IColumn } from '@/components/Table/typing';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDaiThanhToan/typing';
+import { DeleteOutlined } from '@ant-design/icons';
+import { Popconfirm } from 'antd';
 import moment from 'moment';
 import { useModel } from 'umi';
 
 const UuDaiUserPage = () => {
-	const { page, limit } = useModel('danhmuc.uudaiuser');
+	const { page, limit, deleteModel } = useModel('danhmuc.uudaiuser');
 
 	const columns: IColumn<UuDaiThanhToan.IUuDaiUser>[] = [
 		{
@@ -54,11 +57,29 @@ const UuDaiUserPage = () => {
 			width: 120,
 			render: (val) => val && moment(val).format('DD/MM/YYYY'),
 		},
+		{
+			title: 'Thao tác',
+			align: 'center',
+			width: 60,
+			fixed: 'right',
+			render: (val, rec) => (
+				<>
+					{/* <ButtonExtend tooltip='Chỉnh sửa' onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} /> */}
+					<Popconfirm
+						onConfirm={() => deleteModel(rec._id)}
+						title='Bạn có chắc chắn muốn xóa ngôn ngữ này?'
+						placement='topRight'
+					>
+						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+					</Popconfirm>
+				</>
+			),
+		},
 	];
 
 	return (
 		<TableBase
-			buttons={{ create: false }}
+			buttons={{ import: true, create: false }}
 			columns={columns}
 			dependencies={[page, limit]}
 			modelName='danhmuc.uudaiuser'
