@@ -25,7 +25,7 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
 		else if (record?._id)
-			form.setFieldsValue({ ...record, danhSachKhoa: [record.maKhoaSinhVien], danhSachNganh: [record.maNganh] });
+			form.setFieldsValue({ ...record, danhSachMaKhoa: [record.maKhoaSinhVien], danhSachMaNganh: [record.maNganh] });
 		else {
 			const value: any = { maNamHoc: recNamHoc?.ma };
 			Object.keys(titleMucThuTaiChinh).map((key) => (value[key] = 1));
@@ -59,13 +59,13 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 					</Col>
 
 					<Col span={24}>
-						<Form.Item name='danhSachNganh' label='Ngành đào tạo' rules={[...rules.required]}>
+						<Form.Item name='danhSachMaNganh' label='Ngành đào tạo' rules={[...rules.required]}>
 							<SelectNganhCoSo allowClear selectMa multiple disabled={edit} />
 						</Form.Item>
 					</Col>
 
 					<Col span={24}>
-						<Form.Item name='danhSachKhoa' label='Khóa sinh viên' extra='Để trống là mặc định theo ngành'>
+						<Form.Item name='danhSachMaKhoa' label='Khóa sinh viên' extra='Để trống là mặc định theo ngành'>
 							<SelectKhoaSinhVien allowClear selectMa multiple disabled={edit} />
 						</Form.Item>
 					</Col>
