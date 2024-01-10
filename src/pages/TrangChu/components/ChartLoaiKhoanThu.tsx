@@ -1,7 +1,7 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
 import DonutChart from '@/components/Chart/DonutChart';
 import { tienVietNamRutGon } from '@/utils/utils';
-import { Card } from 'antd';
+import { Card, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
@@ -21,15 +21,17 @@ const ChartLoaiKhoanThu = (props: { idDotThu?: string; hideDetail?: boolean }) =
 
 	if (props.hideDetail)
 		return (
-			<DonutChart
-				showTotal
-				xAxis={dataThongKe.map((item) => item?.khoanThu?.name ?? item.maKhoanThu)}
-				yAxis={[dataThongKe.map((item) => item.totalAmountDue)]}
-				yLabel={['Số tiền']}
-				height={320}
-				otherOptions={{ legend: { position: 'bottom' } }}
-				formatY={tienVietNamRutGon}
-			/>
+			<Spin spinning={loading}>
+				<DonutChart
+					showTotal
+					xAxis={dataThongKe.map((item) => item?.khoanThu?.name ?? item.maKhoanThu)}
+					yAxis={[dataThongKe.map((item) => item.totalAmountDue)]}
+					yLabel={['Số tiền']}
+					height={320}
+					otherOptions={{ legend: { position: 'bottom' } }}
+					formatY={tienVietNamRutGon}
+				/>
+			</Spin>
 		);
 	return (
 		<Card
