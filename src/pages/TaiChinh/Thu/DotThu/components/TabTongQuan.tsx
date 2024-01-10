@@ -1,6 +1,7 @@
 import DonutChart from '@/components/Chart/DonutChart';
 import ChartHinhThuc from '@/pages/TrangChu/components/ChartHinhThuc';
-import { tienVietNam } from '@/utils/utils';
+import ChartLoaiKhoanThu from '@/pages/TrangChu/components/ChartLoaiKhoanThu';
+import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
 import { Col, Empty, Row } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -20,22 +21,25 @@ const TabTongQuanDotThu = () => {
 				<br />
 				Tổng đã thu: <b>{tienVietNam(datathongKeDotThu?.totalAmountPaid ?? 0)}</b>
 			</Col>
-			<Col xs={24} sm={24} md={12}>
+			<Col span={24} md={12}>
 				{datathongKeDotThu?.totalAmountDue ? (
 					<DonutChart
-						height={250}
+						height={320}
 						xAxis={['Đã thu', 'Chưa thu']}
+						colors={['var(--ant-success-color)', 'var(--ant-error-color)']}
 						yAxis={[[datathongKeDotThu?.totalAmountPaid, datathongKeDotThu?.totalAmountRemaining ?? 0]]}
 						yLabel={['Số tiền']}
 						showTotal
+						otherOptions={{ legend: { position: 'bottom' } }}
+						formatY={tienVietNamRutGon}
 					/>
 				) : (
 					<Empty description='Không có dữ liệu thống kê' style={{ margin: '32px 0' }} />
 				)}
 			</Col>
-			{/* <Col xs={24}>
-				<ChartLoaiKhoanThu idDotThu={recDotThu?._id} />
-			</Col> */}
+			<Col span={24} md={12}>
+				<ChartLoaiKhoanThu idDotThu={recDotThu?._id} hideDetail />
+			</Col>
 
 			<Col span={24}>
 				<ChartHinhThuc isDotThu />

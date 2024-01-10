@@ -1,5 +1,6 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
 import DonutChart from '@/components/Chart/DonutChart';
+import { tienVietNamRutGon } from '@/utils/utils';
 import { Card } from 'antd';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
@@ -7,7 +8,7 @@ import SplitPane from 'react-split-pane';
 import Pane from 'react-split-pane/lib/Pane';
 import { useModel } from 'umi';
 
-const ChartLoaiKhoanThu = (props: { idDotThu?: string }) => {
+const ChartLoaiKhoanThu = (props: { idDotThu?: string; hideDetail?: boolean }) => {
 	const { dataThongKe, thongKeDashboardModel, loading } = useModel('thu.hoadonchitiet');
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
 	const [paneSize, setPaneSize] = useState('35%');
@@ -18,6 +19,18 @@ const ChartLoaiKhoanThu = (props: { idDotThu?: string }) => {
 		thongKeDashboardModel({ condition: { idDotThu: props.idDotThu } });
 	}, [props.idDotThu]);
 
+	if (props.hideDetail)
+		return (
+			<DonutChart
+				showTotal
+				xAxis={dataThongKe.map((item) => item?.khoanThu?.name ?? item.maKhoanThu)}
+				yAxis={[dataThongKe.map((item) => item.totalAmountDue)]}
+				yLabel={['Số tiền']}
+				height={320}
+				otherOptions={{ legend: { position: 'bottom' } }}
+				formatY={tienVietNamRutGon}
+			/>
+		);
 	return (
 		<Card
 			className='card-thong-ke'
@@ -38,6 +51,7 @@ const ChartLoaiKhoanThu = (props: { idDotThu?: string }) => {
 						yLabel={['Số tiền']}
 						height={320}
 						otherOptions={{ legend: { position: 'bottom' } }}
+						formatY={tienVietNamRutGon}
 					/>
 				</Pane>
 

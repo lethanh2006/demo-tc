@@ -1,6 +1,7 @@
 import DonutChart from '@/components/Chart/DonutChart';
 import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/SelectDotThu';
 import { transactionPaymentLabel } from '@/services/TaiChinh/constant';
+import { tienVietNamRutGon } from '@/utils/utils';
 import { Card, Empty, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
@@ -64,6 +65,7 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 								yLabel={['Số tiền']}
 								height={300}
 								otherOptions={{ legend: { position: 'bottom' } }}
+								formatY={tienVietNamRutGon}
 							/>
 						) : (
 							<Empty description='Không có dữ liệu' style={{ marginBottom: 32, marginTop: 32 }} />

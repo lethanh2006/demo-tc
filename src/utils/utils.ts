@@ -109,7 +109,7 @@ export function trim(str: string) {
 }
 
 export function currencyFormat(num?: number) {
-	if (!num||typeof num !=="number") return '0';
+	if (!num || typeof num !== 'number') return '0';
 	return num?.toFixed(0)?.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.') ?? '0';
 }
 
@@ -279,6 +279,13 @@ export const disabledRangeTime = (current: Moment, type: 'start' | 'end', hour: 
 
 export const tienVietNam = (number: number) => {
 	return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(number);
+};
+
+/** Tiền Việt Nam theo tỉ, triệu, đồng */
+export const tienVietNamRutGon = (amount: number) => {
+	if (amount >= 1e9) return `${Math.round((amount / 1e9) * 100) / 100} tỉ VND`;
+	if (amount >= 1e6) return `${Math.round((amount / 1e6) * 100) / 100} triệu VND`;
+	else return tienVietNam(amount);
 };
 
 export const b64toBlob = (b64Data?: string, contentType = '', sliceSize = 512) => {
