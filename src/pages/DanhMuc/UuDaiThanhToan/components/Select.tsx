@@ -5,7 +5,7 @@ import { useModel } from 'umi';
 /**
  * Secect Căn cứ pháp lý để cho vào FormItem
  */
-const SelectNgoaiNgu = (props: {
+const SelectUuDai = (props: {
 	value?: string;
 	onChange?: (id: string) => void;
 	multiple?: boolean;
@@ -49,4 +49,4 @@ const SelectNgoaiNgu = (props: {
 	);
 };
 
-export default SelectNgoaiNgu;
+export default SelectUuDai;

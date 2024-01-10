@@ -6,6 +6,7 @@ import { DeleteOutlined } from '@ant-design/icons';
 import { Popconfirm } from 'antd';
 import moment from 'moment';
 import { useModel } from 'umi';
+import SelectUuDai from '../components/Select';
 
 const UuDaiUserPage = () => {
 	const { page, limit, deleteModel } = useModel('danhmuc.uudaiuser');
@@ -16,17 +17,21 @@ const UuDaiUserPage = () => {
 			dataIndex: 'userCode',
 			width: 120,
 			align: 'center',
+			filterType: 'string',
 		},
 		{
 			title: 'Họ tên',
 			dataIndex: 'userFullname',
 			width: 180,
+			filterType: 'string',
 		},
 		{
 			title: 'Ưu đãi',
 			dataIndex: ['uuDai', 'ten'],
-			filterType: 'string',
-			width: 150,
+			width: 180,
+			filterType: 'customselect',
+			filterCustomSelect: <SelectUuDai multiple />,
+			render: (val, rec) => `${rec.maUuDai} - ${val ?? ''}`,
 		},
 		{
 			title: 'Thời gian áp dụng',
@@ -55,6 +60,8 @@ const UuDaiUserPage = () => {
 			dataIndex: 'createdAt',
 			align: 'center',
 			width: 120,
+			filterType: 'date',
+			sortable: true,
 			render: (val) => val && moment(val).format('DD/MM/YYYY'),
 		},
 		{
@@ -67,7 +74,7 @@ const UuDaiUserPage = () => {
 					{/* <ButtonExtend tooltip='Chỉnh sửa' onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} /> */}
 					<Popconfirm
 						onConfirm={() => deleteModel(rec._id)}
-						title='Bạn có chắc chắn muốn xóa ngôn ngữ này?'
+						title='Bạn có chắc chắn muốn xóa sinh viên ưu đãi này?'
 						placement='topRight'
 					>
 						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
