@@ -27,6 +27,12 @@ declare module UuDaiThanhToan {
 		userSsoId: string;
 		userCode: string;
 		userFullname: string;
+
+		daSuDung: boolean;
+		idDotThu?: string;
+		idTransaction?: string;
+		thoiGianSuDung?: string;
+
 		createdAt?: string;
 	}
 }

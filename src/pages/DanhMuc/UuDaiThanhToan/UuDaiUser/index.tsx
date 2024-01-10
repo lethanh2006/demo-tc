@@ -34,15 +34,6 @@ const UuDaiUserPage = () => {
 			render: (val, rec) => `${rec.maUuDai} - ${val ?? ''}`,
 		},
 		{
-			title: 'Thời gian áp dụng',
-			align: 'center',
-			width: 120,
-			render: (val, rec) =>
-				`${rec.uuDai?.thoiGianBatDau ? moment(rec.uuDai?.thoiGianBatDau).format('DD/MM/YYYY') : ''} - ${
-					rec.uuDai?.thoiGianKetThuc ? moment(rec.uuDai?.thoiGianKetThuc).format('DD/MM/YYYY') : ''
-				}`,
-		},
-		{
 			title: 'Loại khoản thu áp dụng',
 			dataIndex: ['uuDai', 'maKhoanThuApDung'],
 			width: 140,
@@ -59,10 +50,19 @@ const UuDaiUserPage = () => {
 			title: 'Ngày nhận',
 			dataIndex: 'createdAt',
 			align: 'center',
-			width: 120,
+			width: 100,
 			filterType: 'date',
 			sortable: true,
 			render: (val) => val && moment(val).format('DD/MM/YYYY'),
+		},
+		{
+			title: 'Thời gian sử dụng',
+			dataIndex: 'thoiGianSuDung',
+			align: 'center',
+			width: 120,
+			filterType: 'datetime',
+			sortable: true,
+			render: (val) => (val ? moment(val).format('HH:mm DD/MM/YYYY') : <i>Chưa sử dụng</i>),
 		},
 		{
 			title: 'Thao tác',
@@ -76,8 +76,15 @@ const UuDaiUserPage = () => {
 						onConfirm={() => deleteModel(rec._id)}
 						title='Bạn có chắc chắn muốn xóa sinh viên ưu đãi này?'
 						placement='topRight'
+						disabled={rec.daSuDung || !!rec.thoiGianSuDung}
 					>
-						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+						<ButtonExtend
+							tooltip='Xóa'
+							danger
+							type='link'
+							icon={<DeleteOutlined />}
+							disabled={rec.daSuDung || !!rec.thoiGianSuDung}
+						/>
 					</Popconfirm>
 				</>
 			),
