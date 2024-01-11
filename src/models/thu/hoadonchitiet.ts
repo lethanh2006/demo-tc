@@ -9,10 +9,10 @@ export default () => {
 	const [visibleThanhToan, setVisibleThanhToan] = useState<boolean>(false);
 	const [dataThongKe, setDataThongKe] = useState<HoaDon.TThongKeThu[]>([]);
 
-	const thongKeDashboardModel = async (payload?: { condition?: any; filters?: string[] }) => {
+	const thongKeDashboardModel = async (condition?: HoaDon.TCondition) => {
 		setLoading(true);
 		try {
-			const res = await thongKeTheoKhoanThu(payload);
+			const res = await thongKeTheoKhoanThu(condition);
 			setDataThongKe(res?.data?.data ?? []);
 		} catch {
 		} finally {

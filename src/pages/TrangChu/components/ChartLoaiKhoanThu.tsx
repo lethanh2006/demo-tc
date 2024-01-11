@@ -1,5 +1,6 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
 import DonutChart from '@/components/Chart/DonutChart';
+import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { tienVietNamRutGon } from '@/utils/utils';
 import { Card, Empty, Spin } from 'antd';
 import { useEffect, useState } from 'react';
@@ -8,23 +9,21 @@ import SplitPane from 'react-split-pane';
 import Pane from 'react-split-pane/lib/Pane';
 import { useModel } from 'umi';
 
-const ChartLoaiKhoanThu = (props: {
-	idDotThu?: string;
-	maKhoaSinhVien?: string;
-	maNganh?: string;
-	hideDetail?: boolean;
-}) => {
+const ChartLoaiKhoanThu = (
+	props: HoaDon.TCondition & {
+		hideDetail?: boolean;
+	},
+) => {
 	const { dataThongKe, thongKeDashboardModel, loading } = useModel('thu.hoadonchitiet');
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
 	const [paneSize, setPaneSize] = useState('35%');
+	const { idDotThu, userMaKhoaSinhVien, userMaNganh } = props;
 
 	const handlePaneSizeChange = (size: any) => setPaneSize(size[0]);
 
 	useEffect(() => {
-		thongKeDashboardModel({
-			condition: { idDotThu: props.idDotThu, maKhoaSinhVien: props.maKhoaSinhVien, maNganh: props.maNganh },
-		});
-	}, [props.idDotThu, props.maKhoaSinhVien, props.maNganh]);
+		thongKeDashboardModel({ idDotThu, userMaKhoaSinhVien, userMaNganh });
+	}, [idDotThu, userMaKhoaSinhVien, userMaNganh]);
 
 	if (props.hideDetail)
 		return dataThongKe.length ? (
