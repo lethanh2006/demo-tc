@@ -1,7 +1,7 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
 import DonutChart from '@/components/Chart/DonutChart';
 import { tienVietNamRutGon } from '@/utils/utils';
-import { Card, Spin } from 'antd';
+import { Card, Empty, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
@@ -20,7 +20,7 @@ const ChartLoaiKhoanThu = (props: { idDotThu?: string; hideDetail?: boolean }) =
 	}, [props.idDotThu]);
 
 	if (props.hideDetail)
-		return (
+		return dataThongKe.length ? (
 			<Spin spinning={loading}>
 				<DonutChart
 					showTotal
@@ -32,6 +32,8 @@ const ChartLoaiKhoanThu = (props: { idDotThu?: string; hideDetail?: boolean }) =
 					formatY={tienVietNamRutGon}
 				/>
 			</Spin>
+		) : (
+			<Empty description='Không có dữ liệu thống kê' style={{ margin: '32px 0' }} />
 		);
 	return (
 		<Card
