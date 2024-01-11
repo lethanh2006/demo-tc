@@ -17,6 +17,7 @@ declare module UuDaiThanhToan {
 		thoiGianBatDau: Date;
 		thoiGianKetThuc: Date;
 		active: boolean;
+		tuDong: boolean;
 	}
 
 	export interface IUuDaiUser {

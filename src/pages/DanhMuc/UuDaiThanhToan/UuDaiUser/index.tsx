@@ -15,20 +15,20 @@ const UuDaiUserPage = () => {
 		{
 			title: 'Mã SV',
 			dataIndex: 'userCode',
-			width: 120,
+			width: 100,
 			align: 'center',
 			filterType: 'string',
 		},
 		{
 			title: 'Họ tên',
 			dataIndex: 'userFullname',
-			width: 180,
+			width: 160,
 			filterType: 'string',
 		},
 		{
 			title: 'Ưu đãi',
 			dataIndex: ['uuDai', 'ten'],
-			width: 180,
+			width: 200,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectUuDai multiple />,
 			render: (val, rec) => `${rec.maUuDai} - ${val ?? ''}`,
@@ -45,6 +45,15 @@ const UuDaiUserPage = () => {
 			align: 'center',
 			width: 80,
 			render: (val) => val && `${val}%`,
+		},
+		{
+			title: 'Thời gian áp dụng',
+			align: 'center',
+			width: 120,
+			render: (val, rec) =>
+				`${rec.uuDai?.thoiGianBatDau ? moment(rec.uuDai?.thoiGianBatDau).format('DD/MM/YYYY') : ''} - ${
+					rec.uuDai?.thoiGianKetThuc ? moment(rec.uuDai?.thoiGianKetThuc).format('DD/MM/YYYY') : ''
+				}`,
 		},
 		{
 			title: 'Ngày nhận',

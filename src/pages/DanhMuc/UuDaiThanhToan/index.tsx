@@ -6,9 +6,9 @@ import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/SelectKhoan
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDaiThanhToan/typing';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Popconfirm, Switch } from 'antd';
-import moment from 'moment';
 import { useModel } from 'umi';
 import Form from './components/Form';
+import moment from 'moment';
 
 const UuDaiThanhToanPage = () => {
 	const { page, limit, deleteModel, handleEdit, putModel } = useModel('danhmuc.uudai');

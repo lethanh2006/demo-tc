@@ -1,8 +1,8 @@
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { AppstoreAddOutlined } from '@ant-design/icons';
-import { Button, Card, Col, Descriptions, Modal, Row, Tabs, Tag } from 'antd';
+import { AppstoreAddOutlined, ContainerOutlined } from '@ant-design/icons';
+import { Button, Card, Col, Descriptions, Modal, Row, Space, Tabs, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
@@ -90,18 +90,24 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 
 					{activeTab === '1' ? (
 						<>
-							<ButtonExtend
-								disabled={
-									record?.status === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU ||
-									record?.status === EMaTrangThaiThanhToan.DONG ||
-									!selectedIds?.length
-								}
-								onClick={() => setVisibleThanhToan(true)}
-								icon={<AppstoreAddOutlined />}
-								type='primary'
-							>
-								Thanh toán
-							</ButtonExtend>
+							<Space>
+								<ButtonExtend
+									disabled={
+										record?.status === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU ||
+										record?.status === EMaTrangThaiThanhToan.DONG ||
+										!selectedIds?.length
+									}
+									onClick={() => setVisibleThanhToan(true)}
+									icon={<AppstoreAddOutlined />}
+									type='primary'
+									className='btn-success'
+								>
+									Thanh toán
+								</ButtonExtend>
+								<ButtonExtend onClick={() => setVisibleThanhToan(true)} icon={<ContainerOutlined />}>
+									Danh sách ưu đãi
+								</ButtonExtend>
+							</Space>
 
 							<FormItemHoaDonChiTiet isThanhToan />
 						</>
