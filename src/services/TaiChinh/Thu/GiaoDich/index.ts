@@ -16,3 +16,12 @@ export const chuyenVienThanhToan = (payLoad: any) => {
 export const thongKeSoLuongGiaoDich = (type: 'ngay' | 'thang' | 'nam', payload: any) => {
 	return axios.get(`${ip3}/transaction/thong-ke?mode=${type}`, { params: payload });
 };
+
+export async function doiSoatNganHang(file: any) {
+	const files = file?.file?.fileList?.[0]?.originFileObj;
+	const form = new FormData();
+	form.append('file', files);
+	return axios.post(`${ip3}/transaction/doi-soat/du-lieu-ngan-hang`, form, {
+		responseType: 'arraybuffer',
+	});
+}
