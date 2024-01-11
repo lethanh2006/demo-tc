@@ -17,9 +17,7 @@ const TabTongQuanDotThu = () => {
 
 	useEffect(() => {
 		if (recDotThu?._id)
-			thongKeDotThuModel(recDotThu?._id ?? '', {
-				condition: { userMaKhoaSinhVien: recKhoa?.ma, userMaNganh: recNganh?.ma },
-			});
+			thongKeDotThuModel(recDotThu?._id ?? '', { userMaKhoaSinhVien: recKhoa?.ma, userMaNganh: recNganh?.ma });
 	}, [recDotThu?._id, recKhoa?.ma, recNganh?.ma]);
 
 	return (
@@ -54,7 +52,12 @@ const TabTongQuanDotThu = () => {
 				</Spin>
 			</Col>
 			<Col span={24} md={12}>
-				<ChartLoaiKhoanThu idDotThu={recDotThu?._id} maKhoaSinhVien={recKhoa?.ma} maNganh={recNganh?.ma} hideDetail />
+				<ChartLoaiKhoanThu
+					idDotThu={recDotThu?._id}
+					userMaKhoaSinhVien={recKhoa?.ma}
+					userMaNganh={recNganh?.ma}
+					hideDetail
+				/>
 			</Col>
 
 			<Col span={24}>

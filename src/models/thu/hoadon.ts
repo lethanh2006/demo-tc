@@ -8,10 +8,13 @@ export default () => {
 	const { setLoading, formSubmiting, setFormSubmiting } = objInit;
 	const [datathongKeDotThu, setDataThongKeDotThu] = useState<HoaDon.TThongKeThu>();
 
-	const thongKeDotThuModel = async (idDotThu: string, payload?: { condition?: any; filters?: string[] }) => {
+	const thongKeDotThuModel = async (
+		idDotThu: string,
+		condition?: Partial<Pick<HoaDon.IRecord, 'userMaKhoaSinhVien' | 'userMaNganh'>>,
+	) => {
 		setLoading(true);
 		try {
-			const res = await thongKeDotThu(idDotThu, payload);
+			const res = await thongKeDotThu(idDotThu, condition);
 			setDataThongKeDotThu(res?.data?.data ?? []);
 		} catch {
 		} finally {
