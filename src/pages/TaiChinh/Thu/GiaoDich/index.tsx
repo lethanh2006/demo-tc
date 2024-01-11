@@ -13,14 +13,16 @@ import {
 	transactionStatus,
 } from '@/services/TaiChinh/constant';
 import { formatPhoneNumber, inputFormat } from '@/utils/utils';
-import { ExportOutlined } from '@ant-design/icons';
+import { BankOutlined, ExportOutlined } from '@ant-design/icons';
 import { Button, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
+import ModalDoiSoatNganHang from './components/ModalDoiSoatNganHang';
 
 const GiaoDichPage = (props: { idDotThu?: string }) => {
 	const { getModel, page, limit, filters, setFilters } = useModel('thu.giaodich');
+	const [visibleTraCuu, setVisibleTraCuu] = useState<boolean>(false);
 	const [kieuThanhToan, setKieuThanhToan] = useState<number>(2);
 	const [visibleExport, setVisibleExport] = useState(false);
 	const { idDotThu } = props;
@@ -171,6 +173,9 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 					<Button icon={<ExportOutlined />} onClick={() => setVisibleExport(true)} key='import'>
 						Xuất dữ liệu
 					</Button>,
+					<Button icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)} key='doi-soat'>
+						Đối soát ngân hàng
+					</Button>,
 				]}
 			>
 				<Space wrap style={{ marginBottom: 12 }}>
@@ -197,6 +202,8 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 				filters={filters}
 				condition={cond}
 			/>
+
+			<ModalDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} />
 		</>
 	);
 };
