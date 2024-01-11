@@ -12,6 +12,7 @@ const FormUuDaiThanhToan = (props: any) => {
 	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm } = useModel('danhmuc.uudai');
 	const { title } = props;
 	const thoiGianBatDau = Form.useWatch('thoiGianBatDau', form);
+	const tuDong = Form.useWatch('tuDong', form);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -87,27 +88,34 @@ const FormUuDaiThanhToan = (props: any) => {
 					</Col>
 
 					<Col span={24} md={12}>
-						<Form.Item
-							name='mucPhiApDung'
-							label='Ngưỡng hưởng ưu đãi'
-							rules={[...rules.required]}
-							tooltip='Nếu sinh viên nộp trước mức phí này thì sẽ được hưởng ưu đãi'
-						>
-							<InputNumber
-								style={{ width: '100%' }}
-								formatter={inputFormat}
-								parser={inputParse}
-								placeholder='Nhập ngưỡng hưởng ưu đãi'
-								addonAfter='VND'
-								min={0}
-							/>
-						</Form.Item>
-					</Col>
-					<Col span={24} md={12}>
 						<Form.Item name='active' label='Trạng thái hoạt động' valuePropName='checked'>
 							<Switch />
 						</Form.Item>
 					</Col>
+					<Col span={24} md={12}>
+						<Form.Item name='tuDong' label='Tự động thêm ưu đãi khi sinh viên nộp tiền' valuePropName='checked'>
+							<Switch />
+						</Form.Item>
+					</Col>
+					{!!tuDong ? (
+						<Col span={24} md={12}>
+							<Form.Item
+								name='mucPhiApDung'
+								label='Ngưỡng hưởng ưu đãi'
+								rules={[...rules.required]}
+								tooltip='Nếu sinh viên nộp trước mức phí này thì sẽ được hưởng ưu đãi'
+							>
+								<InputNumber
+									style={{ width: '100%' }}
+									formatter={inputFormat}
+									parser={inputParse}
+									placeholder='Nhập ngưỡng hưởng ưu đãi'
+									addonAfter='VND'
+									min={0}
+								/>
+							</Form.Item>
+						</Col>
+					) : null}
 				</Row>
 
 				<div className='form-footer'>
