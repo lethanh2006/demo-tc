@@ -1,7 +1,10 @@
 import DonutChart from '@/components/Chart/DonutChart';
+import ButtonExtend from '@/components/Table/ButtonExtend';
+import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
 import ChartHinhThuc from '@/pages/TrangChu/components/ChartHinhThuc';
 import ChartLoaiKhoanThu from '@/pages/TrangChu/components/ChartLoaiKhoanThu';
 import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
+import { ExportOutlined } from '@ant-design/icons';
 import { Col, Empty, Row, Spin } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -9,13 +12,24 @@ import { useModel } from 'umi';
 const TabTongQuanDotThu = () => {
 	const { record: recDotThu } = useModel('thu.dotthu');
 	const { thongKeDotThuModel, datathongKeDotThu, loading } = useModel('thu.hoadon');
+	const { record: recKhoa } = useModel('daotao.khoasinhvien');
+	const { record: recNganh } = useModel('daotao.nganhdaotao');
 
 	useEffect(() => {
-		if (recDotThu?._id) thongKeDotThuModel(recDotThu?._id ?? '');
-	}, [recDotThu?._id]);
+		if (recDotThu?._id)
+			thongKeDotThuModel(recDotThu?._id ?? '', {
+				condition: { userMaKhoaSinhVien: recKhoa?.ma, userMaNganh: recNganh?.ma },
+			});
+	}, [recDotThu?._id, recKhoa?.ma, recNganh?.ma]);
 
 	return (
 		<Row gutter={[12, 12]}>
+			<Col span={24}>
+				<FilterKhoaNganh notDefault />
+				<ButtonExtend style={{ marginLeft: 12 }} icon={<ExportOutlined />}>
+					Xuất dữ liệu
+				</ButtonExtend>
+			</Col>
 			<Col span={24}>
 				Tổng phải thu: <b>{tienVietNam(datathongKeDotThu?.totalAmountDue ?? 0)}</b>
 				<br />
@@ -40,7 +54,7 @@ const TabTongQuanDotThu = () => {
 				</Spin>
 			</Col>
 			<Col span={24} md={12}>
-				<ChartLoaiKhoanThu idDotThu={recDotThu?._id} hideDetail />
+				<ChartLoaiKhoanThu idDotThu={recDotThu?._id} maKhoaSinhVien={recKhoa?.ma} maNganh={recNganh?.ma} hideDetail />
 			</Col>
 
 			<Col span={24}>
