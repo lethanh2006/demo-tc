@@ -16,11 +16,11 @@ const TabTongQuanDotThu = () => {
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
 
 	useEffect(() => {
-		if (recDotThu?._id || recKhoa?._id || recNganh?._id)
+		if (recDotThu?._id)
 			thongKeDotThuModel(recDotThu?._id ?? '', {
 				condition: { userMaKhoaSinhVien: recKhoa?.ma, userMaNganh: recNganh?.ma },
 			});
-	}, [recDotThu?._id, recKhoa?._id, recNganh?._id]);
+	}, [recDotThu?._id, recKhoa?.ma, recNganh?.ma]);
 
 	return (
 		<Row gutter={[12, 12]}>
