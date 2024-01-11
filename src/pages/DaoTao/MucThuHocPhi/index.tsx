@@ -131,7 +131,7 @@ const MucThuHocPhiPage = () => {
 				buttons={{ import: true, export: true, create: false }}
 				otherButtons={[
 					<>
-						<ButtonExtend
+						{/* <ButtonExtend
 							onClick={handleKhoiTao}
 							icon={<RetweetOutlined />}
 							loading={formSubmiting}
@@ -139,7 +139,7 @@ const MucThuHocPhiPage = () => {
 							tooltip='Khởi tạo mức thu'
 						>
 							Khởi tạo
-						</ButtonExtend>
+						</ButtonExtend> */}
 
 						<ButtonExtend
 							onClick={handleUpate}
