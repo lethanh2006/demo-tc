@@ -89,7 +89,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 				<Tag color={colorTransactionStatus[val]}>{transactionStatus[val] ?? ''}</Tag>
 			),
 		},
-		{ title: 'Chuyên viên', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
+		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
 		{
 			title: 'Thời gian thực hiện',
 			align: 'center',

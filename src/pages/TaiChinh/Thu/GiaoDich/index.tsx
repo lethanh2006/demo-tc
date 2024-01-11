@@ -44,7 +44,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 			temp.push({
 				active: true,
 				field: 'transactionDate',
-				values: val,
+				values: [moment(val[0]).startOf('d').toISOString(), moment(val[0]).endOf('d').toISOString()],
 				operator: EOperatorType.BETWEEN,
 			});
 		setFilters(temp);
@@ -136,7 +136,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 				<Tag color={colorTransactionStatus[val]}>{transactionStatus[val] ?? ''}</Tag>
 			),
 		},
-		{ title: 'Chuyên viên', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
+		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
 		{
 			title: 'Thời gian thực hiện',
 			dataIndex: 'createdAt',
