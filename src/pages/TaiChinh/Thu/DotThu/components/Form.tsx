@@ -84,7 +84,7 @@ const FormDotThu = (props: any) => {
 					</Col>
 					<Col span={24}>
 						<Form.Item name='thoiGian' label='Thời gian' rules={[...rules.required]}>
-							<MyDateRangePicker />
+							<MyDateRangePicker showTime={{ showHour: true, showMinute: true }} format='HH:mm DD/MM/YYYY' />
 						</Form.Item>
 					</Col>
 

@@ -78,9 +78,10 @@ const TaiChinhDotThu = () => {
 			align: 'center',
 			render: (val, rec) =>
 				rec.thoiGianBatDau ? (
-					[moment(rec.thoiGianBatDau).format('DD/MM/YYYY'), moment(rec.thoiGianKetThuc).format('DD/MM/YYYY')].join(
-						' - ',
-					)
+					[
+						moment(rec.thoiGianBatDau).format('HH:mm DD/MM/YYYY'),
+						moment(rec.thoiGianKetThuc).format('HH:mm DD/MM/YYYY'),
+					].join(' - ')
 				) : (
 					<i style={{ color: 'red' }}>Chưa có thời gian</i>
 				),
