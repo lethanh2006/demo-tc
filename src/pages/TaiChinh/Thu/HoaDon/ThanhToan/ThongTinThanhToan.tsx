@@ -9,12 +9,14 @@ import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 import FormThanhToan from './FormThanhToan';
 import LichSuThanhToan from './LichSuThanhToan';
 import moment from 'moment';
+import UuDaiHoaDonModal from '../UuDai';
 
 const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData: () => void }) => {
 	const { setVisible, getData } = props;
 	const { record } = useModel('thu.hoadon');
 	const { selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan } = useModel('thu.hoadonchitiet');
 	const [activeTab, setActiveTab] = useState('1');
+	const [visibleUuDai, setVisibleUuDai] = useState<boolean>(false);
 
 	useEffect(() => {
 		setSelectedIds([]);
@@ -104,7 +106,11 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 								>
 									Thanh toán
 								</ButtonExtend>
-								<ButtonExtend onClick={() => setVisibleThanhToan(true)} icon={<ContainerOutlined />}>
+								<ButtonExtend
+									disabled={record?.status === EMaTrangThaiThanhToan.DONG}
+									onClick={() => setVisibleUuDai(true)}
+									icon={<ContainerOutlined />}
+								>
 									Danh sách ưu đãi
 								</ButtonExtend>
 							</Space>
@@ -131,6 +137,8 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 			>
 				<FormThanhToan getData={getData} />
 			</Modal>
+
+			<UuDaiHoaDonModal visible={visibleUuDai} onCancel={() => setVisibleUuDai(false)} getData={getData} />
 		</Card>
 	);
 };

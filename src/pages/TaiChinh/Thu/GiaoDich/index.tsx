@@ -68,9 +68,9 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 			filterType: 'string',
 		},
 		{
-			title: 'Họ và tên',
+			title: 'Họ tên',
 			dataIndex: 'userFullname',
-			width: 170,
+			width: 160,
 			filterType: 'string',
 		},
 		{
@@ -87,7 +87,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 			filterType: 'string',
 		},
 		{
-			title: 'Loại giao dịch',
+			title: 'Phân loại',
 			align: 'center',
 			width: 100,
 			render: (val, rec) => {
@@ -140,7 +140,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 		},
 		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
 		{
-			title: 'Thời gian thực hiện',
+			title: 'Thực hiện',
 			dataIndex: 'createdAt',
 			width: 120,
 			align: 'center',
@@ -149,7 +149,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
-			title: 'Thời gian hoàn thành',
+			title: 'Hoàn thành',
 			dataIndex: 'transactionDate',
 			width: 120,
 			align: 'center',

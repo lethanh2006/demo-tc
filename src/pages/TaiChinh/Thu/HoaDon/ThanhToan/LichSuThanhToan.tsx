@@ -51,7 +51,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
 		{
-			title: 'Loại giao dịch',
+			title: 'Phân loại',
 			align: 'center',
 			width: 100,
 			render: (val, rec) => {
@@ -91,7 +91,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 		},
 		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
 		{
-			title: 'Thời gian thực hiện',
+			title: 'Thời gian',
 			align: 'center',
 			dataIndex: 'createdAt',
 			width: 120,
