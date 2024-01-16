@@ -6,11 +6,13 @@ import type { IColumn, TFilter } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import {
 	ETransactionPaymentType,
-	ETransactionSourceType,
 	ETransactionStatus,
+	ETransactionType,
 	colorTransactionStatus,
+	colorTransactionType,
 	transactionPaymentLabel,
 	transactionStatus,
+	transactionType,
 } from '@/services/TaiChinh/constant';
 import { formatPhoneNumber, inputFormat } from '@/utils/utils';
 import { BankOutlined, ExportOutlined } from '@ant-design/icons';
@@ -23,22 +25,14 @@ import ModalDoiSoatNganHang from './components/ModalDoiSoatNganHang';
 const GiaoDichPage = (props: { idDotThu?: string }) => {
 	const { getModel, page, limit, filters, setFilters } = useModel('thu.giaodich');
 	const [visibleTraCuu, setVisibleTraCuu] = useState<boolean>(false);
-	const [kieuThanhToan, setKieuThanhToan] = useState<number>(2);
+	const [kieuThanhToan, setKieuThanhToan] = useState<ETransactionType | undefined>(ETransactionType.DEPOSIT);
 	const [visibleExport, setVisibleExport] = useState(false);
 	const { idDotThu } = props;
-	const cond =
-		kieuThanhToan === 2
-			? { fromAccount: ETransactionSourceType.EXTERNAL, toAccount: ETransactionSourceType.WALLET }
-			: kieuThanhToan === 3
-			? { fromAccount: ETransactionSourceType.WALLET, toAccount: ETransactionSourceType.SYSTEM }
-			: kieuThanhToan === 4
-			? { fromAccount: ETransactionSourceType.SYSTEM, toAccount: ETransactionSourceType.WALLET }
-			: undefined;
 	const filterDate = filters?.find(
 		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
 	)?.values;
 
-	const getData = () => getModel({ ...cond, idDotThu });
+	const getData = () => getModel({ type: kieuThanhToan, idDotThu });
 
 	const onChangeDate = (val: any) => {
 		const temp: TFilter<GiaoDich.IRecord>[] = [...(filters ?? [])].filter((item) => item.field !== 'transactionDate');
@@ -88,21 +82,11 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 		},
 		{
 			title: 'Phân loại',
+			dataIndex: 'type',
 			align: 'center',
 			width: 100,
-			render: (val, rec) => {
-				switch ((rec.fromAccount, rec.toAccount)) {
-					case (ETransactionSourceType.EXTERNAL, ETransactionSourceType.WALLET):
-						return <Tag color='green'>Nộp tiền</Tag>;
-					case (ETransactionSourceType.WALLET, ETransactionSourceType.SYSTEM):
-						return <Tag color='orange'>Thanh toán</Tag>;
-					case (ETransactionSourceType.SYSTEM, ETransactionSourceType.WALLET):
-						return <Tag color='purple'>Hoàn trả</Tag>;
-					default:
-						return null;
-				}
-			},
-			hide: kieuThanhToan !== 1,
+			render: (val: ETransactionType) => val && <Tag color={colorTransactionType[val]}>{transactionType[val]}</Tag>,
+			hide: !!kieuThanhToan,
 		},
 		{
 			title: 'Số tiền',
@@ -182,13 +166,14 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 					<span>Thời gian giao dịch thành công</span>
 					<MyDateRangePicker value={filterDate as any} onChange={(val: any) => onChangeDate(val)} allowClear />
 					<Segmented
-						value={kieuThanhToan}
-						onChange={(val) => setKieuThanhToan(+val)}
+						value={kieuThanhToan || '1'}
+						onChange={(val) => setKieuThanhToan(val === '1' ? undefined : (val as ETransactionType))}
 						options={[
-							{ value: 2, label: 'Nộp tiền' },
-							{ value: 3, label: 'Thanh toán' },
-							{ value: 4, label: 'Hoàn trả' },
-							{ value: 1, label: 'Tất cả giao dịch' },
+							...[ETransactionType.DEPOSIT, ETransactionType.INTERNAL, ETransactionType.REFUND].map((item) => ({
+								value: item,
+								label: transactionType[item],
+							})),
+							{ value: '1', label: 'Tất cả giao dịch' },
 						]}
 					/>
 				</Space>
@@ -200,7 +185,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 				onCancel={() => setVisibleExport(false)}
 				fileName='Danh sách giao dịch'
 				filters={filters}
-				condition={cond}
+				condition={{ type: kieuThanhToan, idDotThu }}
 			/>
 
 			<ModalDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} />

@@ -4,11 +4,13 @@ import { type IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import {
 	ETransactionPaymentType,
-	ETransactionSourceType,
 	colorTransactionStatus,
+	colorTransactionType,
 	transactionPaymentLabel,
 	transactionStatus,
+	transactionType,
 	type ETransactionStatus,
+	type ETransactionType,
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined } from '@ant-design/icons';
@@ -52,20 +54,10 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 	const columns: IColumn<GiaoDich.IRecord>[] = [
 		{
 			title: 'Phân loại',
+			dataIndex: 'type',
 			align: 'center',
 			width: 100,
-			render: (val, rec) => {
-				switch ((rec.fromAccount, rec.toAccount)) {
-					case (ETransactionSourceType.EXTERNAL, ETransactionSourceType.WALLET):
-						return <Tag color='green'>Nộp tiền</Tag>;
-					case (ETransactionSourceType.WALLET, ETransactionSourceType.SYSTEM):
-						return <Tag color='orange'>Thanh toán</Tag>;
-					case (ETransactionSourceType.SYSTEM, ETransactionSourceType.WALLET):
-						return <Tag color='purple'>Hoàn trả</Tag>;
-					default:
-						return null;
-				}
-			},
+			render: (val: ETransactionType) => val && <Tag color={colorTransactionType[val]}>{transactionType[val]}</Tag>,
 		},
 		{
 			title: 'Số tiền',

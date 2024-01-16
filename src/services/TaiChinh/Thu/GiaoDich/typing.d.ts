@@ -1,4 +1,9 @@
-import type { ETransactionPaymentType, ETransactionSourceType, ETransactionStatus } from '../../constant';
+import type {
+	ETransactionPaymentType,
+	ETransactionSourceType,
+	ETransactionStatus,
+	ETransactionType,
+} from '../../constant';
 import type { DotThu } from '../DotThu/typings';
 import type { HoaDon } from '../HoaDon/typing';
 
@@ -16,6 +21,7 @@ declare module GiaoDich {
 		fromAccount: ETransactionSourceType;
 		toAccount: ETransactionSourceType;
 		amount: number;
+		type: ETransactionType;
 
 		transactionId: string;
 		transactionDate: string;
