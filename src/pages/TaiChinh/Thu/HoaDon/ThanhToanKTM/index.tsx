@@ -1,0 +1,82 @@
+import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
+import { ETransactionPaymentType } from '@/services/TaiChinh/constant';
+import { Button, Modal, Popconfirm, type FormInstance } from 'antd';
+import { useState } from 'react';
+import { useModel } from 'umi';
+import HuongDanThanhToan from './HuongDanThanhToan';
+import ModalThanhToanNganHang from './ModalThanhToanNganHang';
+
+const ThanhToanKTMModal = (props: {
+	visible: boolean;
+	onCancel: () => void;
+	onOk: () => void;
+	form: FormInstance<unknown>;
+	thanhToan?: number;
+	tongUuDai?: number;
+	amount: number;
+}) => {
+	const { visible, onCancel, onOk, amount, form } = props;
+	const { record: recHoaDon } = useModel('thu.hoadon');
+	const { formSubmiting, paymentType, chuyenVienThanhToanModel, setRecord, thanhToanMomoModel } =
+		useModel('thu.giaodich');
+	const [visibleHuongDan, setVisibleHuongDan] = useState<boolean>(false);
+
+	const onPay = (values: any) => {
+		const transactionBillItems = Object.entries(values?.payList).map(([billItemId, amount1]) => ({
+			billItemId,
+			amount: +(amount1 as any),
+		}));
+
+		const data: GiaoDich.TChuyenVienThanhToan = {
+			billIdentityCode: recHoaDon?.identityCode ?? '',
+			paymentType,
+			transactionBillItems,
+			topupAmount: amount,
+		};
+
+		chuyenVienThanhToanModel(data)
+			.then((rec) => {
+				if (rec?.giaoDichTopup?.paymentType === ETransactionPaymentType.BANK) {
+					setRecord(rec.giaoDichTopup);
+					setVisibleHuongDan(true);
+				} else if (
+					rec.giaoDichTopup?.paymentType === ETransactionPaymentType.MOMO_WALLET &&
+					rec.giaoDichTopup?.identityCode
+				)
+					thanhToanMomoModel(rec.giaoDichTopup.identityCode);
+			})
+			.catch((err) => console.log(err));
+	};
+
+	return (
+		<>
+			<Modal visible={visible} onCancel={() => onCancel()} title='Thanh toán không tiền mặt' width={800} footer={null}>
+				<HuongDanThanhToan {...props} />
+
+				<div className='form-footer' style={{ marginTop: 18 }}>
+					<Popconfirm
+						disabled={!amount}
+						title='Xác nhận thanh toán?'
+						onConfirm={() => form.validateFields().then((values) => onPay(values))}
+					>
+						<Button disabled={!amount} loading={formSubmiting} type='primary'>
+							Thanh toán
+						</Button>
+					</Popconfirm>
+
+					<Button onClick={() => onCancel()}>Hủy</Button>
+				</div>
+			</Modal>
+
+			<ModalThanhToanNganHang
+				visible={visibleHuongDan}
+				onOk={() => {
+					onOk();
+					setVisibleHuongDan(false);
+				}}
+			/>
+		</>
+	);
+};
+
+export default ThanhToanKTMModal;

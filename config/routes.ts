@@ -82,8 +82,8 @@
 				component: './TaiChinh/Thu/DotThu',
 			},
 			{
-				name: 'ChiTietThu',
-				path: './chi-tiet-thu',
+				name: 'PhieuThu',
+				path: './phieu-thu',
 				// access: 'admin',
 				component: './TaiChinh/Thu/HoaDon',
 			},

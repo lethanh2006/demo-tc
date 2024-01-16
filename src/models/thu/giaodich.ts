@@ -1,11 +1,14 @@
 import useInitModel from '@/hooks/useInitModel';
 import {
 	chuyenVienThanhToan,
+	getConfigMomo,
 	getSoDuViSinhVien,
+	postThongTinMomo,
 	thongKeSoLuongGiaoDich,
 	thongKeTheoHinhThucThanhToan,
 } from '@/services/TaiChinh/Thu/GiaoDich';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
+import { ETransactionPaymentType } from '@/services/TaiChinh/constant';
 import { message } from 'antd';
 import { useState } from 'react';
 
@@ -14,6 +17,8 @@ export default () => {
 	const [soDuVi, setSoDuVi] = useState<number>(0);
 	const [dataThongKe, setDataThongKe] = useState<GiaoDich.IThongKeHinhThucThanhToan[]>([]);
 	const [dataTongTienGiaoDich, setDataTongTienGiaoDich] = useState<GiaoDich.IThongKeGiaoDich[]>([]);
+	const [paymentType, setPaymentType] = useState<ETransactionPaymentType>(ETransactionPaymentType.BANK);
+	const [momoConfig, setMomoConfig] = useState<GiaoDich.TMomoConfig>();
 	const { setLoading, setFormSubmiting, formSubmiting } = objInit;
 
 	const getSoDuViSinhVienModel = async (ssoId: string): Promise<number> => {
@@ -29,7 +34,9 @@ export default () => {
 		}
 	};
 
-	const chuyenVienThanhToanModel = async (payLoad: Partial<GiaoDich.TChuyenVienThanhToan>): Promise<unknown> => {
+	const chuyenVienThanhToanModel = async (
+		payLoad: Partial<GiaoDich.TChuyenVienThanhToan>,
+	): Promise<GiaoDich.TThanhToanResponse> => {
 		if (formSubmiting) return Promise.reject('form submiting');
 		setFormSubmiting(true);
 
@@ -69,6 +76,39 @@ export default () => {
 		}
 	};
 
+	const getMomoConfigModel = async (): Promise<GiaoDich.TMomoConfig> => {
+		setLoading(true);
+		try {
+			const res = await getConfigMomo();
+			setMomoConfig(res.data?.data);
+
+			return res.data?.data;
+		} catch (er) {
+			return Promise.reject(er);
+		} finally {
+			setLoading(false);
+		}
+	};
+
+	const thanhToanMomoModel = async (transactionIdentityCode: string): Promise<GiaoDich.TMomoResponse> => {
+		if (!transactionIdentityCode) return Promise.reject('Invalid transaction identity code');
+		setLoading(true);
+		try {
+			const res = await postThongTinMomo({
+				identityCode: transactionIdentityCode,
+				redirectUrl: window.location.origin + window.location.pathname,
+			});
+			const info: GiaoDich.TMomoResponse = res.data?.data;
+			if (info.payUrl) window.location.href = info.payUrl;
+
+			return info;
+		} catch (er) {
+			return Promise.reject(er);
+		} finally {
+			setLoading(false);
+		}
+	};
+
 	return {
 		...objInit,
 		getSoDuViSinhVienModel,
@@ -78,5 +118,11 @@ export default () => {
 		thongKeGiaoDichdModel,
 		thongKeSoLuongGiaoDichModel,
 		dataTongTienGiaoDich,
+		paymentType,
+		setPaymentType,
+		momoConfig,
+		setMomoConfig,
+		getMomoConfigModel,
+		thanhToanMomoModel,
 	};
 };

@@ -4,16 +4,19 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
+import { ETransactionPaymentType } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { DownOutlined, SaveOutlined, UpOutlined } from '@ant-design/icons';
 import { Button, Col, Form, InputNumber, Popconfirm, Radio, Row, Space, Table, message } from 'antd';
 import _ from 'lodash';
 import moment from 'moment';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import ReactToPrint from 'react-to-print';
 import { useModel } from 'umi';
+import ThanhToanKTMModal from '../ThanhToanKTM';
 import PrintBienLai from './PrintBienLai';
+
 const FormThanhToan = (props: { getData: () => void }) => {
 	const { getData } = props;
 	const { formSubmiting, danhSach, selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan, getAllModel } =
@@ -29,6 +32,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	const totalSauThanhToan = (soDuVi ?? 0) + topupAmount - totalPay;
 	const typePay: number = Form.useWatch('typePay', form) ?? -1;
 	const componentRef = useRef(null);
+	const [visibleKTM, setVisibleKTM] = useState<boolean>(false);
 
 	const reactToPrintContent = useCallback(() => componentRef.current, [componentRef.current]);
 
@@ -87,6 +91,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 		const data: GiaoDich.TChuyenVienThanhToan = {
 			...values,
 			billIdentityCode: recHoaDon?.identityCode,
+			paymentType: ETransactionPaymentType.MANUAL,
 			transactionBillItems,
 		};
 
@@ -275,7 +280,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 						removeAfterPrint
 					/>
 					<Popconfirm
-						disabled={totalSauThanhToan < 0}
+						disabled={totalSauThanhToan < 0 || !totalPay}
 						title={
 							<>
 								Số dư ví trước giao dịch: <b>{inputFormat(soDuVi)} VND</b>
@@ -291,16 +296,44 @@ const FormThanhToan = (props: { getData: () => void }) => {
 						}
 						onConfirm={() => form.submit()}
 					>
-						<Button disabled={totalSauThanhToan < 0} loading={formSubmiting} type='primary' icon={<SaveOutlined />}>
+						<Button
+							disabled={totalSauThanhToan < 0 || !totalPay}
+							loading={formSubmiting}
+							type='primary'
+							icon={<SaveOutlined />}
+						>
 							Lưu lại
 						</Button>
 					</Popconfirm>
+
+					{/* <Button
+						disabled={totalSauThanhToan < 0 || !totalPay}
+						className='btn-success'
+						onClick={() => setVisibleKTM(true)}
+					>
+						Thanh toán không tiền mặt
+					</Button> */}
 
 					<Button onClick={() => setVisibleThanhToan(false)}>Hủy</Button>
 				</div>
 			</Form>
 
 			<PrintBienLai ref={componentRef} dataHienThi={dataHienThi} transactionDate={transactionDate} payList={payList} />
+
+			<ThanhToanKTMModal
+				visible={visibleKTM}
+				onCancel={() => setVisibleKTM(false)}
+				form={form}
+				onOk={() => {
+					setSelectedIds([]);
+					getData();
+					getBillItems();
+					setVisibleKTM(false);
+					setVisibleThanhToan(false);
+				}}
+				amount={topupAmount}
+				thanhToan={totalPay}
+			/>
 		</>
 	);
 };

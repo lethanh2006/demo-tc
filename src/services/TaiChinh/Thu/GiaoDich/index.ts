@@ -10,7 +10,7 @@ export const getSoDuViSinhVien = (ssoId: string) => {
 };
 
 export const chuyenVienThanhToan = (payLoad: any) => {
-	return axios.post(`${ip3}/transaction/pay/manual`, payLoad);
+	return axios.post(`${ip3}/transaction/admin`, payLoad);
 };
 
 export const thongKeSoLuongGiaoDich = (type: 'ngay' | 'thang' | 'nam', payload: any) => {
@@ -24,4 +24,14 @@ export async function doiSoatNganHang(file: any) {
 	return axios.post(`${ip3}/transaction/doi-soat/du-lieu-ngan-hang`, form, {
 		responseType: 'arraybuffer',
 	});
+}
+
+// THANH TOÁN MOMO
+
+export async function getConfigMomo() {
+	return axios.get(`${ip3}/momo/config`);
+}
+
+export async function postThongTinMomo(payload: { identityCode: string; redirectUrl: string }) {
+	return axios.post(`${ip3}/momo/payment-url`, { ...payload, requestType: 'captureWallet' });
 }

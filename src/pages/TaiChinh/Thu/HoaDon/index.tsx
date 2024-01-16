@@ -7,8 +7,8 @@ import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Modal, Popconfirm, Tag } from 'antd';
-import { useState } from 'react';
+import { Modal, Popconfirm, Tag, notification } from 'antd';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotThu from '../DotThu/components/SelectDotThu';
 import ThongTinThanhToan from './ThanhToan/ThongTinThanhToan';
@@ -21,6 +21,14 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const { idDotThu: dotThuCoDinh } = props;
+
+	// Callback from MOMO
+	useEffect(() => {
+		if (window.location.href.includes('orderType=momo_wallet'))
+			if (window.location.href.includes('resultCode=0'))
+				notification.success({ message: 'Thành công', description: 'Thanh toán công nợ thành công' });
+			else notification.warn({ message: 'Thất bại', description: 'Thanh toán thất bại' });
+	}, []);
 
 	const getData = () =>
 		getModel({

@@ -62,12 +62,17 @@ declare module GiaoDich {
 	export type TChuyenVienThanhToan = {
 		billIdentityCode: string;
 		transactionBillItems: TPayItem[];
-		amount?: number;
-		transactionDate: Date;
-		// userUuDaiTransactionList?: { idUserUuDai: string }[];
+		paymentType: ETransactionPaymentType;
+		topupAmount?: number;
+		transactionDate?: Date;
 	};
 
 	export type TPayItem = Pick<IGiaoDichItem, 'billItemId' | 'amount'>;
+
+	export type TThanhToanResponse = {
+		giaoDichThanhToan: IRecord;
+		giaoDichTopup: IRecord;
+	};
 
 	export interface IThongKeHinhThucThanhToan {
 		paymentType: ETransactionPaymentType;
@@ -78,4 +83,17 @@ declare module GiaoDich {
 		title: string;
 		totalAmount: number;
 	}
+
+	export type TMomoConfig = {
+		userFeeMax: number;
+		userFeePercent: number;
+	};
+
+	export type TMomoResponse = TMomoConfig & {
+		payUrl: string;
+		deeplink: string;
+		qrCodeUrl: string;
+		deeplinkMiniApp: string;
+		userFee: number;
+	};
 }
