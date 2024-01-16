@@ -15,18 +15,19 @@ const SelectUuDai = (props: {
 	hasDefault?: boolean;
 	selectMa?: boolean;
 	style?: React.CSSProperties;
+	isSetRecord?: boolean;
 }) => {
-	const { value, onChange, multiple, allowClear, placeholder, disabled, hasDefault, selectMa, style } = props;
-	const { danhSach, getAllModel, visibleForm } = useModel('danhmuc.uudai');
+	const { value, onChange, multiple, allowClear, placeholder, disabled, hasDefault, selectMa, style, isSetRecord } =
+		props;
+	const { danhSach, getAllModel } = useModel('danhmuc.uudai');
 
 	useEffect(() => {
-		if (!visibleForm)
-			getAllModel().then((data) => {
-				// Nếu chưa chọn giá trị và (sau khi thêm mới hoặc data chỉ có 1 phần tử)
-				// Thì chọn phần tử đầu tiên
-				if (hasDefault && data.length === 1 && !!onChange) onChange(selectMa ? data[0].ma : data[0]._id);
-			});
-	}, [visibleForm]);
+		getAllModel(isSetRecord).then((data) => {
+			// Nếu chưa chọn giá trị và (sau khi thêm mới hoặc data chỉ có 1 phần tử)
+			// Thì chọn phần tử đầu tiên
+			if (hasDefault && data.length === 1 && !!onChange) onChange(selectMa ? data[0].ma : data[0]._id);
+		});
+	}, []);
 
 	return (
 		<Select

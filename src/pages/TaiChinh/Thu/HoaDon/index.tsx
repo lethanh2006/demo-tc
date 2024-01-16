@@ -47,22 +47,22 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 
 	const columns: IColumn<HoaDon.IRecord>[] = [
 		{
-			title: 'Mã TT',
+			title: 'Mã HĐ',
 			dataIndex: 'identityCode',
 			align: 'center',
 			filterType: 'string',
 			width: 120,
 		},
 		{
-			title: 'Mã sinh viên',
-			width: 120,
+			title: 'Mã SV',
+			width: 100,
 			dataIndex: 'userCode',
 			align: 'center',
 			filterType: 'string',
 		},
 		{
 			title: 'Họ tên',
-			width: 180,
+			width: 160,
 			dataIndex: 'userFullname',
 			filterType: 'string',
 		},

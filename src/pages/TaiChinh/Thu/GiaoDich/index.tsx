@@ -54,7 +54,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
 		{
-			title: 'Mã TT',
+			title: 'Mã GD',
 			dataIndex: 'identityCode',
 			width: 100,
 			align: 'center',

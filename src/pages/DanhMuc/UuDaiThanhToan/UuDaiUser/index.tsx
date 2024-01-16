@@ -3,13 +3,14 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import type { IColumn } from '@/components/Table/typing';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDaiThanhToan/typing';
 import { DeleteOutlined } from '@ant-design/icons';
-import { Popconfirm } from 'antd';
+import { Popconfirm, Space } from 'antd';
 import moment from 'moment';
 import { useModel } from 'umi';
 import SelectUuDai from '../components/Select';
 
 const UuDaiUserPage = () => {
 	const { page, limit, deleteModel } = useModel('danhmuc.uudaiuser');
+	const { record: recUuDai, danhSach: danhSachUuDai, setRecord: setUuDai } = useModel('danhmuc.uudai');
 
 	const columns: IColumn<UuDaiThanhToan.IUuDaiUser>[] = [
 		{
@@ -32,6 +33,7 @@ const UuDaiUserPage = () => {
 			filterType: 'customselect',
 			filterCustomSelect: <SelectUuDai multiple />,
 			render: (val, rec) => `${rec.maUuDai} - ${val ?? ''}`,
+			hide: !!recUuDai?.ma,
 		},
 		{
 			title: 'Loại khoản thu áp dụng',
@@ -104,10 +106,21 @@ const UuDaiUserPage = () => {
 		<TableBase
 			buttons={{ import: true, create: false }}
 			columns={columns}
-			dependencies={[page, limit]}
+			dependencies={[page, limit, recUuDai?.ma]}
+			params={{ maUuDai: recUuDai?.ma }}
 			modelName='danhmuc.uudaiuser'
 			title='Sinh viên hưởng ưu đãi'
-		/>
+		>
+			<Space style={{ marginBottom: 12 }}>
+				<SelectUuDai
+					value={recUuDai?._id}
+					onChange={(val) => setUuDai(danhSachUuDai.find((item) => item._id === val))}
+					style={{ width: 300 }}
+					isSetRecord
+					allowClear
+				/>
+			</Space>
+		</TableBase>
 	);
 };
 
