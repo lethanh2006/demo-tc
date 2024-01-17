@@ -9,6 +9,12 @@ export const thongKeDotThu = (idDotThu: string, condition?: any) => {
 	return axios.get(`${ip3}/bill/dot-thu/${idDotThu}/thong-ke`, { params: { condition } });
 };
 
-export const applyDiscountManual = (payload?: { maUuDaiList: string[]; identityCode: string }) => {
+// ƯU ĐÃI HÓA ĐƠN
+
+export const getUuDaiAvailable = (hoaDonId: string) => {
+	return axios.get(`${ip3}/bill/${hoaDonId}/discount/available/all`);
+};
+
+export const applyDiscountManual = (payload?: any) => {
 	return axios.post(`${ip3}/bill/discount/apply`, payload);
 };

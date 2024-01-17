@@ -3,13 +3,13 @@ import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan
 import { inputFormat } from '@/utils/utils';
 import { AppstoreAddOutlined, ContainerOutlined } from '@ant-design/icons';
 import { Button, Card, Col, Descriptions, Modal, Row, Space, Tabs, Tag } from 'antd';
+import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
+import UuDaiHoaDonModal from '../UuDai';
 import FormThanhToan from './FormThanhToan';
 import LichSuThanhToan from './LichSuThanhToan';
-import moment from 'moment';
-import UuDaiHoaDonModal from '../UuDai';
 
 const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData: () => void }) => {
 	const { setVisible, getData } = props;
@@ -111,7 +111,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 									onClick={() => setVisibleUuDai(true)}
 									icon={<ContainerOutlined />}
 								>
-									Danh sách ưu đãi
+									Áp dụng ưu đãi
 								</ButtonExtend>
 							</Space>
 

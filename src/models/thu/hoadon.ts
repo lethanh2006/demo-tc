@@ -22,7 +22,7 @@ export default () => {
 		}
 	};
 
-	const applyDiscountModel = async (payload?: { maUuDaiList: string[]; identityCode: string }): Promise<unknown> => {
+	const applyDiscountModel = async (payload?: HoaDon.TPostUuDaiHoaDon): Promise<unknown> => {
 		if (formSubmiting) return Promise.reject('Form submiting');
 		setFormSubmiting(true);
 
