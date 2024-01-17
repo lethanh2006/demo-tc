@@ -60,7 +60,7 @@ const ChartLoaiKhoanThu = (
 						yAxis={[dataThongKe.map((item) => item.totalAmountDue)]}
 						yLabel={['Số tiền']}
 						height={320}
-						otherOptions={{ legend: { position: 'bottom' } }}
+						otherOptions={{ legend: { position: 'bottom', show: dataThongKe.length <= 5 } }}
 						formatY={tienVietNamRutGon}
 					/>
 				</Pane>
