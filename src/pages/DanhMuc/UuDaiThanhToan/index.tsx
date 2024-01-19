@@ -79,7 +79,7 @@ const UuDaiThanhToanPage = () => {
 		{
 			title: 'Mô tả',
 			dataIndex: 'moTa',
-			width: 250,
+			width: 220,
 			render: (val) => val && <ExpandText>{val}</ExpandText>,
 		},
 		{
@@ -96,13 +96,20 @@ const UuDaiThanhToanPage = () => {
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
-					<ButtonExtend tooltip='Chỉnh sửa' onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} />
+					<ButtonExtend
+						disabled={rec.active}
+						tooltip='Chỉnh sửa'
+						onClick={() => handleEdit(rec)}
+						type='link'
+						icon={<EditOutlined />}
+					/>
 					<Popconfirm
+						disabled={rec.active}
 						onConfirm={() => deleteModel(rec._id)}
 						title='Bạn có chắc chắn muốn xóa ưu đãi này?'
 						placement='topRight'
 					>
-						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+						<ButtonExtend disabled={rec.active} tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
 					</Popconfirm>
 				</>
 			),

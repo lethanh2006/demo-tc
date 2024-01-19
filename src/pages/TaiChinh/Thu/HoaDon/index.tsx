@@ -6,7 +6,7 @@ import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { DeleteOutlined, EditOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import { CloseOutlined, EditOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { Modal, Popconfirm, Tag, notification } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
@@ -144,15 +144,26 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 					/>
 					<Popconfirm
 						onConfirm={() => deleteModel(rec._id, getData)}
-						title='Bạn có chắc chắn muốn khoản thu này?'
-						disabled={rec.status === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU}
+						overlayStyle={{ maxWidth: 400 }}
+						placement='topRight'
+						title={
+							<>
+								Bạn có chắc chắn muốn đóng phiếu thu này?
+								<br />
+								Lưu ý: Nếu phiếu thu đã thanh toán (đủ hoặc một phần), thì số tiền thanh toán sẽ được <b>
+									Hoàn trả
+								</b>{' '}
+								lại
+							</>
+						}
+						disabled={rec.status === EMaTrangThaiThanhToan.DONG}
 					>
 						<ButtonExtend
-							tooltip='Xóa'
+							tooltip='Đóng'
 							danger
 							type='link'
-							icon={<DeleteOutlined />}
-							disabled={rec.status === EMaTrangThaiThanhToan.DA_THANH_TOAN_DU}
+							icon={<CloseOutlined />}
+							disabled={rec.status === EMaTrangThaiThanhToan.DONG}
 						/>
 					</Popconfirm>
 				</>

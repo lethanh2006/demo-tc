@@ -54,7 +54,7 @@ const FormUuDaiThanhToan = (props: any) => {
 						<Form.Item
 							name='phanTramUuDai'
 							label='Giá trị ưu đãi'
-							rules={[...rules.required, ...rules.number(100, 0, true)]}
+							rules={[...rules.required, ...rules.float(100, 0, 1)]}
 						>
 							<InputNumber
 								style={{ width: '100%' }}

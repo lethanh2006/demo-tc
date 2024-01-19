@@ -306,13 +306,13 @@ const FormThanhToan = (props: { getData: () => void }) => {
 						</Button>
 					</Popconfirm>
 
-					{/* <Button
+					<Button
 						disabled={totalSauThanhToan < 0 || !totalPay}
 						className='btn-success'
 						onClick={() => setVisibleKTM(true)}
 					>
 						Thanh toán không tiền mặt
-					</Button> */}
+					</Button>
 
 					<Button onClick={() => setVisibleThanhToan(false)}>Hủy</Button>
 				</div>

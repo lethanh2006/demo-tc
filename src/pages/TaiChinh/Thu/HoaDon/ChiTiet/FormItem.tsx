@@ -4,7 +4,7 @@ import { type IColumn } from '@/components/Table/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
+import { CloseOutlined, PlusOutlined } from '@ant-design/icons';
 import { Col, Modal, Popconfirm, Row, Table, Tag } from 'antd';
 import _ from 'lodash';
 import { useEffect } from 'react';
@@ -16,8 +16,7 @@ const FormItemHoaDonChiTiet = (props: {
 	onChange?: (data: HoaDon.IBillItem[]) => void;
 	isThanhToan?: boolean;
 }) => {
-	const { record: recHoaDon, getModel } = useModel('thu.hoadon');
-	const { value = recHoaDon?.billItems ?? [], onChange, isThanhToan } = props;
+	const { record: recHoaDon, getModel: getBills } = useModel('thu.hoadon');
 	const {
 		visibleForm,
 		setVisibleForm,
@@ -29,18 +28,22 @@ const FormItemHoaDonChiTiet = (props: {
 		setSelectedIds,
 		loading,
 	} = useModel('thu.hoadonchitiet');
+	const { value = [], onChange, isThanhToan } = props;
 
-	const getData = () =>
-		recHoaDon?._id && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
+	const getBillItems = () =>
+		recHoaDon?.identityCode && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
 
 	useEffect(() => {
-		getData();
+		getBillItems();
 	}, [recHoaDon?._id]);
 
 	const onDelete = (index: number, rec: HoaDon.IBillItem) => {
 		if (recHoaDon?._id) {
-			deleteModel(rec._id)
-				.then(() => (getData(), getModel()))
+			deleteModel(rec._id, () => {
+				getBillItems();
+				getBills();
+			})
+				.then()
 				.catch((err) => console.log(err));
 		} else {
 			const data = [...value];
@@ -59,9 +62,12 @@ const FormItemHoaDonChiTiet = (props: {
 			amountRefund: 0,
 			status: EMaTrangThaiThanhToan.CHUA_THANH_TOAN,
 		};
-		if (recHoaDon?._id) {
-			postModel(dataHoaDon)
-				.then(() => (getData(), getModel()))
+		if (recHoaDon?.identityCode) {
+			postModel(dataHoaDon, () => {
+				getBillItems();
+				getBills();
+			})
+				.then()
 				.catch((err) => console.log(err));
 		} else {
 			const data = [...value, dataHoaDon];
@@ -101,13 +107,20 @@ const FormItemHoaDonChiTiet = (props: {
 			hide: !isThanhToan,
 		},
 		{
+			title: 'Đã nộp',
+			dataIndex: 'amountPaid',
+			align: 'right',
+			width: 100,
+			render: (val) => `${inputFormat(val)} VND`,
+		},
+		{
 			title: 'Trạng thái',
 			dataIndex: 'status',
 			align: 'center',
 			width: 120,
 			render: (val: EMaTrangThaiThanhToan) =>
 				val && <Tag color={EMauTrangThaiThanhToanTable?.[val]}>{ETrangThaiThanhToan?.[val] ?? ''}</Tag>,
-			hide: !isThanhToan,
+			// hide: !isThanhToan,
 		},
 		{
 			title: 'Thao tác',
@@ -116,11 +129,17 @@ const FormItemHoaDonChiTiet = (props: {
 			hide: !onChange,
 			render: (val, rec) => (
 				<Popconfirm
-					title='Xác nhận xóa mục chi tiết này?'
+					title='Xác nhận đóng mục chi tiết này?'
 					onConfirm={() => onDelete(rec.index - 1, rec)}
-					disabled={!!rec.amountPaid}
+					disabled={rec.status === EMaTrangThaiThanhToan.DONG}
 				>
-					<ButtonExtend tooltip='Xóa' icon={<DeleteOutlined />} danger type='link' disabled={!!rec.amountPaid} />
+					<ButtonExtend
+						tooltip='Đóng'
+						icon={<CloseOutlined />}
+						danger
+						type='link'
+						disabled={rec.status === EMaTrangThaiThanhToan.DONG}
+					/>
 				</Popconfirm>
 			),
 		},
@@ -147,6 +166,7 @@ const FormItemHoaDonChiTiet = (props: {
 						summary: (data: HoaDon.IBillItem[]) => {
 							const sumDue = _.sumBy(data, (item) => item.amountDue);
 							const sumDiscount = _.sumBy(data, (item) => item.amountDiscount);
+							const sumPaid = _.sumBy(data, (item) => item.amountPaid);
 							return (
 								<Table.Summary fixed>
 									<Table.Summary.Row>
@@ -161,7 +181,10 @@ const FormItemHoaDonChiTiet = (props: {
 												<b>{inputFormat(sumDiscount)} VND</b>
 											</Table.Summary.Cell>
 										) : null}
-										<Table.Summary.Cell index={3} />
+										<Table.Summary.Cell index={3} align='right'>
+											<b>{inputFormat(sumPaid)} VND</b>
+										</Table.Summary.Cell>
+										<Table.Summary.Cell index={4} colSpan={isThanhToan ? 1 : 2} />
 									</Table.Summary.Row>
 								</Table.Summary>
 							);
