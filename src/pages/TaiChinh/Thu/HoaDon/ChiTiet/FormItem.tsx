@@ -15,8 +15,9 @@ const FormItemHoaDonChiTiet = (props: {
 	value?: HoaDon.IBillItem[];
 	onChange?: (data: HoaDon.IBillItem[]) => void;
 	isThanhToan?: boolean;
+	getData?: () => void;
 }) => {
-	const { record: recHoaDon, getModel: getBills } = useModel('thu.hoadon');
+	const { record: recHoaDon } = useModel('thu.hoadon');
 	const {
 		visibleForm,
 		setVisibleForm,
@@ -28,10 +29,15 @@ const FormItemHoaDonChiTiet = (props: {
 		setSelectedIds,
 		loading,
 	} = useModel('thu.hoadonchitiet');
-	const { value = [], onChange, isThanhToan } = props;
+	const { value = [], onChange, isThanhToan, getData: getBills } = props;
 
 	const getBillItems = () =>
 		recHoaDon?.identityCode && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
+
+	const getData = () => {
+		getBillItems();
+		if (getBills) getBills();
+	};
 
 	useEffect(() => {
 		getBillItems();
@@ -39,10 +45,7 @@ const FormItemHoaDonChiTiet = (props: {
 
 	const onDelete = (index: number, rec: HoaDon.IBillItem) => {
 		if (recHoaDon?._id) {
-			deleteModel(rec._id, () => {
-				getBillItems();
-				getBills();
-			})
+			deleteModel(rec._id, getData)
 				.then()
 				.catch((err) => console.log(err));
 		} else {
@@ -63,10 +66,7 @@ const FormItemHoaDonChiTiet = (props: {
 			status: EMaTrangThaiThanhToan.CHUA_THANH_TOAN,
 		};
 		if (recHoaDon?.identityCode) {
-			postModel(dataHoaDon, () => {
-				getBillItems();
-				getBills();
-			})
+			postModel(dataHoaDon, getData)
 				.then()
 				.catch((err) => console.log(err));
 		} else {
@@ -94,24 +94,36 @@ const FormItemHoaDonChiTiet = (props: {
 		{
 			title: 'Thành tiền',
 			dataIndex: 'amountDue',
-			width: 100,
+			width: 110,
 			align: 'right',
-			render: (val) => `${inputFormat(val)} VND`,
+			render: (val, rec) => (
+				<span className={rec.status === EMaTrangThaiThanhToan.DONG ? 'text-line' : undefined}>
+					{inputFormat(val)} VND
+				</span>
+			),
 		},
 		{
 			title: 'Ưu đãi',
 			dataIndex: 'amountDiscount',
 			align: 'right',
-			width: 100,
-			render: (val) => `${inputFormat(val)} VND`,
+			width: 110,
+			render: (val, rec) => (
+				<span className={rec.status === EMaTrangThaiThanhToan.DONG ? 'text-line' : undefined}>
+					{inputFormat(val)} VND
+				</span>
+			),
 			hide: !isThanhToan,
 		},
 		{
 			title: 'Đã nộp',
 			dataIndex: 'amountPaid',
 			align: 'right',
-			width: 100,
-			render: (val) => `${inputFormat(val)} VND`,
+			width: 110,
+			render: (val, rec) => (
+				<span className={rec.status === EMaTrangThaiThanhToan.DONG ? 'text-line' : undefined}>
+					{inputFormat(val)} VND
+				</span>
+			),
 		},
 		{
 			title: 'Trạng thái',
@@ -164,9 +176,10 @@ const FormItemHoaDonChiTiet = (props: {
 					size='small'
 					otherProps={{
 						summary: (data: HoaDon.IBillItem[]) => {
-							const sumDue = _.sumBy(data, (item) => item.amountDue);
-							const sumDiscount = _.sumBy(data, (item) => item.amountDiscount);
-							const sumPaid = _.sumBy(data, (item) => item.amountPaid);
+							const dataFiltered = data.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG);
+							const sumDue = _.sumBy(dataFiltered, (item) => item.amountDue);
+							const sumDiscount = _.sumBy(dataFiltered, (item) => item.amountDiscount);
+							const sumPaid = _.sumBy(dataFiltered, (item) => item.amountPaid);
 							return (
 								<Table.Summary fixed>
 									<Table.Summary.Row>

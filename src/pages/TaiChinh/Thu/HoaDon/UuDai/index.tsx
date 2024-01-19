@@ -2,8 +2,9 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDaiThanhToan/typing';
+import { EMaTrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { PlusCircleOutlined } from '@ant-design/icons';
-import { Button, Modal, Space } from 'antd';
+import { Button, Modal } from 'antd';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
@@ -76,6 +77,7 @@ const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getDa
 		// 			</Popconfirm>
 		// 		</>
 		// 	),
+		// 	hide: recHoaDon?.status === EMaTrangThaiThanhToan.DONG,
 		// },
 	];
 
@@ -83,11 +85,11 @@ const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getDa
 		<>
 			<Modal visible={visible} onCancel={() => onCancel()} width={1000} title='Danh sách ưu đãi áp dụng' footer={null}>
 				<TableStaticData columns={columns} data={danhSachUuDaiHoaDon} size='small' addStt>
-					<Space>
+					{recHoaDon?.status !== EMaTrangThaiThanhToan.DONG ? (
 						<ButtonExtend icon={<PlusCircleOutlined />} type='primary' onClick={() => setVisibleForm(true)}>
 							Thêm mới
 						</ButtonExtend>
-					</Space>
+					) : null}
 				</TableStaticData>
 
 				<div className='form-footer'>

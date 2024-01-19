@@ -187,7 +187,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				modelName='thu.hoadon'
 				title='Phiếu thu'
 				Form={Form}
-				widthDrawer={1000}
+				formProps={{ getData }}
+				widthDrawer={1100}
 			>
 				<FilterKhoaNganh notDefault>
 					{!dotThuCoDinh ? (
@@ -210,7 +211,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
 				bodyStyle={{ padding: 0 }}
-				width={1000}
+				width={1100}
 			>
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
 			</Modal>

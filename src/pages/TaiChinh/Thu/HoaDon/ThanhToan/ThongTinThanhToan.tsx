@@ -23,7 +23,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 	}, [record?._id]);
 
 	return (
-		<Card title='Thông tin thanh toán'>
+		<Card title={`Thanh toán phiếu thu ${record?.identityCode ?? ''}`}>
 			<Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
 				<Col span={24}>
 					<Descriptions column={{ xs: 1, sm: 1, md: 2, lg: 2, xl: 2, xxl: 2 }} bordered>
@@ -106,11 +106,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 								>
 									Thanh toán
 								</ButtonExtend>
-								<ButtonExtend
-									disabled={record?.status === EMaTrangThaiThanhToan.DONG}
-									onClick={() => setVisibleUuDai(true)}
-									icon={<ContainerOutlined />}
-								>
+								<ButtonExtend onClick={() => setVisibleUuDai(true)} icon={<ContainerOutlined />}>
 									Áp dụng ưu đãi
 								</ButtonExtend>
 							</Space>

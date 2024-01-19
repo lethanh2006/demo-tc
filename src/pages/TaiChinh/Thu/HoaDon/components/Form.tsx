@@ -9,12 +9,11 @@ import { useModel } from 'umi';
 import SelectDotThu from '../../DotThu/components/SelectDotThu';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 
-const FormChiTietThu = (props: any) => {
+const FormChiTietThu = (props: { getData?: () => void; title?: string; [key: string]: any }) => {
 	const [form] = Form.useForm();
-	const { postModel, putModel, getModel, record, edit, setVisibleForm, formSubmiting, visibleForm } =
-		useModel('thu.hoadon');
+	const { postModel, putModel, record, edit, setVisibleForm, formSubmiting, visibleForm } = useModel('thu.hoadon');
 	const { danhSach: danhSachSinhVien, setRecord: setSinhVien } = useModel('daotao.sinhvien');
-	const title: string = props.title;
+	const { title = '', getData } = props;
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -29,11 +28,11 @@ const FormChiTietThu = (props: any) => {
 
 		if (edit) {
 			delete payload.billItems;
-			putModel(record?._id ?? '', payload)
+			putModel(record?._id ?? '', payload, getData)
 				.then()
 				.catch((er) => console.log(er));
 		} else
-			postModel(payload, getModel)
+			postModel(payload, getData)
 				.then()
 				.catch((er) => console.log(er));
 	};
@@ -50,7 +49,7 @@ const FormChiTietThu = (props: any) => {
 	};
 
 	return (
-		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
+		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()} ${record?.identityCode ?? ''}`}>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={12}>
@@ -91,7 +90,7 @@ const FormChiTietThu = (props: any) => {
 
 					<Col span={24}>
 						<Form.Item name='billItems' label='Chi tiết' rules={!record?._id ? [...rules.required] : undefined}>
-							<FormItemHoaDonChiTiet />
+							<FormItemHoaDonChiTiet getData={getData} />
 						</Form.Item>
 					</Col>
 
