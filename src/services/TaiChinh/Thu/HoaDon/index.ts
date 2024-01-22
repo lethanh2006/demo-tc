@@ -18,3 +18,10 @@ export const getUuDaiAvailable = (hoaDonId: string) => {
 export const applyDiscountManual = (payload?: any) => {
 	return axios.post(`${ip3}/bill/discount/apply`, payload);
 };
+
+export const exportThongKeDotThu = (condition?: any) => {
+	return axios.get(`${ip3}/bill/thong-ke-khoa-nganh/export`, {
+		params: { condition },
+		responseType: 'arraybuffer',
+	});
+};

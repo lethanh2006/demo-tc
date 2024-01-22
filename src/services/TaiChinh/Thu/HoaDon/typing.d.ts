@@ -69,7 +69,7 @@ declare module HoaDon {
 		totalAmountDue: number;
 		totalAmountPaid: number;
 		totalAmountRemaining: number;
-		totalDiscount: number;
+		totalAmountDiscount: number;
 	}
 
 	export type TCondition = Partial<Pick<HoaDon.IRecord, 'idDotThu' | 'userMaKhoaSinhVien' | 'userMaNganh'>>;
