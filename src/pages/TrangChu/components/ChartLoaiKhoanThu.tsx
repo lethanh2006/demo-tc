@@ -24,14 +24,13 @@ const ChartLoaiKhoanThu = (
 	useEffect(() => {
 		thongKeDashboardModel({ idDotThu, userMaKhoaSinhVien, userMaNganh });
 	}, [idDotThu, userMaKhoaSinhVien, userMaNganh]);
-
 	if (props.hideDetail)
 		return dataThongKe.length ? (
 			<Spin spinning={loading}>
 				<DonutChart
 					showTotal
 					xAxis={dataThongKe.map((item) => item?.khoanThu?.name ?? item.maKhoanThu)}
-					yAxis={[dataThongKe.map((item) => item.totalAmountDue)]}
+					yAxis={[dataThongKe.map((item) => (item.totalAmountDue ?? 0) - (item.totalAmountDiscount ?? 0))]}
 					yLabel={['Số tiền']}
 					height={320}
 					otherOptions={{ legend: { position: 'bottom' } }}

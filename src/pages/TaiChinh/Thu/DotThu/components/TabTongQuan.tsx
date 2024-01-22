@@ -11,7 +11,7 @@ import { useModel } from 'umi';
 
 const TabTongQuanDotThu = () => {
 	const { record: recDotThu } = useModel('thu.dotthu');
-	const { thongKeDotThuModel, datathongKeDotThu, loading } = useModel('thu.hoadon');
+	const { thongKeDotThuModel, datathongKeDotThu, loading, exportThongKeDotThuModel } = useModel('thu.hoadon');
 	const { record: recKhoa } = useModel('daotao.khoasinhvien');
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
 
@@ -20,16 +20,31 @@ const TabTongQuanDotThu = () => {
 			thongKeDotThuModel(recDotThu?._id ?? '', { userMaKhoaSinhVien: recKhoa?.ma, userMaNganh: recNganh?.ma });
 	}, [recDotThu?._id, recKhoa?.ma, recNganh?.ma]);
 
+	const onExportThongKeDotThu = () => {
+		if (recDotThu?._id)
+			exportThongKeDotThuModel({
+				idDotThu: recDotThu?._id,
+				userMaKhoaSinhVien: recKhoa?.ma,
+				userMaNganh: recNganh?.ma,
+			}).catch((er) => console.log(er));
+	};
+
 	return (
 		<Row gutter={[12, 12]}>
 			<Col span={24}>
 				<FilterKhoaNganh notDefault />
-				<ButtonExtend style={{ marginLeft: 12 }} icon={<ExportOutlined />}>
+				<ButtonExtend
+					loading={loading}
+					onClick={() => onExportThongKeDotThu()}
+					style={{ marginLeft: 12 }}
+					icon={<ExportOutlined />}
+				>
 					Xuất dữ liệu
 				</ButtonExtend>
 			</Col>
 			<Col span={24}>
-				Tổng phải thu: <b>{tienVietNam(datathongKeDotThu?.totalAmountDue ?? 0)}</b>
+				Tổng phải thu:{' '}
+				<b>{tienVietNam((datathongKeDotThu?.totalAmountDue ?? 0) - (datathongKeDotThu?.totalAmountDiscount ?? 0))}</b>
 				<br />
 				Tổng đã thu: <b>{tienVietNam(datathongKeDotThu?.totalAmountPaid ?? 0)}</b>
 			</Col>
@@ -40,7 +55,7 @@ const TabTongQuanDotThu = () => {
 							height={320}
 							xAxis={['Đã thu', 'Chưa thu']}
 							colors={['var(--ant-success-color)', 'var(--ant-error-color)']}
-							yAxis={[[datathongKeDotThu?.totalAmountPaid, datathongKeDotThu?.totalAmountRemaining ?? 0]]}
+							yAxis={[[datathongKeDotThu?.totalAmountPaid ?? 0, datathongKeDotThu?.totalAmountRemaining ?? 0]]}
 							yLabel={['Số tiền']}
 							showTotal
 							otherOptions={{ legend: { position: 'bottom' } }}
