@@ -42,7 +42,7 @@ export default () => {
 
 		try {
 			const res = await exportThongKeDotThu(condition);
-			fileDownload(res.data, `Thống kê doanh thu đợt thu - ${record?.dotThu?.tenDot}.xlsx`);
+			fileDownload(res.data, `Thống kê đợt thu - ${record?.dotThu?.tenDot}.xlsx`);
 		} catch (err) {
 			return Promise.reject(err);
 		} finally {
