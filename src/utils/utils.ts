@@ -282,9 +282,9 @@ export const tienVietNam = (number: number) => {
 };
 
 /** Tiền Việt Nam theo tỉ, triệu, đồng */
-export const tienVietNamRutGon = (amount: number) => {
-	if (amount >= 1e9) return `${Math.round((amount / 1e9) * 100) / 100} tỉ VND`;
-	if (amount >= 1e6) return `${Math.round((amount / 1e6) * 100) / 100} triệu VND`;
+export const tienVietNamRutGon = (amount: number, suffix = ' VND') => {
+	if (amount >= 1e9) return `${Math.round((amount / 1e9) * 100) / 100} tỉ${suffix}`;
+	if (amount >= 1e6) return `${Math.round((amount / 1e6) * 100) / 100} triệu${suffix}`;
 	else return tienVietNam(amount);
 };
 

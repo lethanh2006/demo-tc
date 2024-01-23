@@ -1,7 +1,7 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import { EKieuHienThi, KieuHienThi } from '@/services/TaiChinh/constant';
-import { tienVietNam } from '@/utils/utils';
+import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
 import { Empty, Segmented, Select, Space } from 'antd';
 import _ from 'lodash';
 import moment from 'moment';
@@ -81,6 +81,9 @@ const CardSoLuongGiaoDich = () => {
 					showTotal
 					type={dataHienThi.length && dataHienThi.length >= 12 ? 'area' : 'bar'}
 					otherOptions={{
+						yaxis: {
+							labels: { formatter: (val) => tienVietNamRutGon(val, '') },
+						},
 						plotOptions: { bar: { columnWidth: '20%' } },
 						responsive: [
 							{

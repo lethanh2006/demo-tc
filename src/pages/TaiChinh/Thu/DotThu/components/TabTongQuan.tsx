@@ -62,7 +62,7 @@ const TabTongQuanDotThu = () => {
 							formatY={tienVietNamRutGon}
 						/>
 					) : (
-						<Empty description='Không có dữ liệu thống kê' style={{ margin: '32px 0' }} />
+						<Empty description='Không có dữ liệu' style={{ margin: '32px 0' }} />
 					)}
 				</Spin>
 			</Col>
