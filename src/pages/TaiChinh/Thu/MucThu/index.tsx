@@ -47,14 +47,13 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 		{
 			title: 'Mã',
 			dataIndex: 'ma',
-			align: 'center',
 			width: 100,
 			filterType: 'string',
 		},
 		{
 			title: 'Tên mức thu',
 			dataIndex: 'name',
-			width: 250,
+			width: 200,
 			filterType: 'string',
 		},
 		{
@@ -63,7 +62,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			width: 120,
 			render: (val, rec) => rec.khoanThu?.name ?? val,
 			filterType: 'customselect',
-			filterCustomSelect: <SelectKhoanThu hasCreate={false} multiple selectMa />,
+			filterCustomSelect: <SelectKhoanThu multiple selectMa />,
 			hide: !!maKhoanThu,
 		},
 		{

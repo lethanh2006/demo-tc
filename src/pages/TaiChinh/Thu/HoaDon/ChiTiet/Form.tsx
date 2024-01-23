@@ -23,14 +23,16 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 
 	const onChangeNguonThu = (val: string) => {
 		setNguonThu(danhSachNguonThu?.find((i) => i.ma === val));
-		form.setFieldsValue({ productId: undefined, maMucthu: undefined, unitAmount: undefined });
+		form.setFieldsValue({ maKhoanThu: undefined, maMucthu: undefined, unitAmount: undefined });
 	};
 
 	const onChangeKhoanThu = (val: string) => {
-		setKhoanThu(danhSachKhoanThu?.find((i) => i.ma === val));
+		const khoanThu = danhSachKhoanThu?.find((i) => i.ma === val);
+		setKhoanThu(khoanThu);
 		form.setFieldsValue({
 			maMucthu: undefined,
 			unitAmount: undefined,
+			ten: khoanThu?.name,
 		});
 	};
 
@@ -52,11 +54,6 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 		<Form form={form} layout='vertical' onFinish={onFinish}>
 			<Row gutter={[12, 0]}>
 				<Col span={24}>
-					<Form.Item name='ten' label='Nội dung' rules={[...rules.required, ...rules.text, ...rules.length(250)]}>
-						<Input placeholder='Nhập nội dung' />
-					</Form.Item>
-				</Col>
-				<Col span={24}>
 					<Form.Item name='maNguonThu' label='Nguồn thu' rules={[...rules.required]}>
 						<SelectNguonThu selectMa onChange={onChangeNguonThu} />
 					</Form.Item>
@@ -66,6 +63,12 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 						<SelectKhoanThu onChange={onChangeKhoanThu} filters={{ nguonThus: [recNguonThu?.ma ?? ''] }} selectMa />
 					</Form.Item>
 				</Col>
+				<Col span={24}>
+					<Form.Item name='ten' label='Nội dung' rules={[...rules.required, ...rules.text, ...rules.length(250)]}>
+						<Input placeholder='Nhập nội dung' />
+					</Form.Item>
+				</Col>
+
 				{recordKhoanThu ? (
 					<Col span={24}>
 						<Form.Item name='maMucThu' label='Mức thu'>

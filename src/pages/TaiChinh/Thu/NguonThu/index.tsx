@@ -23,7 +23,6 @@ const TaiChinhNguonThu = () => {
 		{
 			title: 'Mã nguồn thu',
 			dataIndex: 'ma',
-			align: 'center',
 			width: 120,
 			filterType: 'string',
 		},

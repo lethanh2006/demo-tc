@@ -28,7 +28,6 @@ const KhoanThuPage = () => {
 		{
 			title: 'Mã',
 			dataIndex: 'ma',
-			align: 'center',
 			width: 120,
 			filterType: 'string',
 		},
@@ -41,10 +40,10 @@ const KhoanThuPage = () => {
 		{
 			title: 'Nguồn thu',
 			dataIndex: 'maNguonThu',
-			width: 200,
+			width: 160,
 			render: (val, rec) => rec.nguonThuChiTiet?.name ?? val,
 			filterType: 'customselect',
-			filterCustomSelect: <SelectNguonThu hasCreate={false} multiple selectMa />,
+			filterCustomSelect: <SelectNguonThu multiple selectMa />,
 		},
 		// {
 		// 	title: 'Định kỳ',

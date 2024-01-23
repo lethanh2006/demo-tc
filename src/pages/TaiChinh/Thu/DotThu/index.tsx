@@ -50,7 +50,7 @@ const TaiChinhDotThu = () => {
 			title: 'Nguồn thu',
 			dataIndex: 'danhSachNguonThu',
 			render: (val: NguonThu.Record[]) => val?.map((item) => item.name)?.join(', '),
-			width: 120,
+			width: 140,
 		},
 		{
 			title: 'Loại khoản thu',
