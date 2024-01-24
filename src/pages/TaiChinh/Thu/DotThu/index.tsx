@@ -2,14 +2,12 @@ import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
-import { exportDotThu } from '@/services/TaiChinh/Thu/DotThu/dotthu';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { currencyFormat } from '@/utils/utils';
-import { DeleteOutlined, EditOutlined, MenuOutlined, PieChartOutlined, PrinterOutlined } from '@ant-design/icons';
-import { Button, Popconfirm, Popover, Switch } from 'antd';
-import fileDownload from 'js-file-download';
+import { DeleteOutlined, EditOutlined, PieChartOutlined } from '@ant-design/icons';
+import { Popconfirm, Switch } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -24,15 +22,6 @@ const TaiChinhDotThu = () => {
 	const handleKichHoat = (record: DotThu.Record) => kichHoatDotThuModel(record?._id, getModel);
 
 	const handleTatKichHoat = (record: DotThu.Record) => tatKichHoatDotThuModel(record?._id, getModel);
-
-	const handleExport = async (record: DotThu.Record) => {
-		try {
-			const res = await exportDotThu(record?._id);
-			if (res) {
-				fileDownload(res?.data, `TongHopThongTinThu_${moment().format('DDMMYYYY')}.xlsx`);
-			}
-		} catch (e) {}
-	};
 
 	const handleReport = (record: DotThu.Record) => {
 		setRecord(record);
@@ -106,30 +95,13 @@ const TaiChinhDotThu = () => {
 			fixed: 'right',
 			render: (record: DotThu.Record) => (
 				<>
-					<Popover
-						content={
-							<>
-								<ButtonExtend
-									tooltip='Thống kê'
-									type='link'
-									className='text-success'
-									onClick={() => handleReport(record)}
-									icon={<PieChartOutlined />}
-								/>
-								<ButtonExtend
-									tooltip='In thông tin thu'
-									type='link'
-									className='text-warning'
-									onClick={() => handleExport(record)}
-									// disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-									icon={<PrinterOutlined />}
-								/>
-							</>
-						}
-						placement='top'
-					>
-						<Button type='link' icon={<MenuOutlined />} />
-					</Popover>
+					<ButtonExtend
+						tooltip='Thống kê'
+						type='link'
+						className='text-success'
+						onClick={() => handleReport(record)}
+						icon={<PieChartOutlined />}
+					/>
 					<ButtonExtend
 						tooltip='Chỉnh sửa'
 						type='link'
