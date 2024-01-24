@@ -126,7 +126,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Đã nộp',
+			title: 'Đã TT',
 			dataIndex: 'amountPaid',
 			width: 120,
 			align: 'right',

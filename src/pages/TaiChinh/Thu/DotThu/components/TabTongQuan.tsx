@@ -46,15 +46,15 @@ const TabTongQuanDotThu = () => {
 				Tổng phải thu:{' '}
 				<b>{tienVietNam((datathongKeDotThu?.totalAmountDue ?? 0) - (datathongKeDotThu?.totalAmountDiscount ?? 0))}</b>
 				<br />
-				Tổng đã thu: <b>{tienVietNam(datathongKeDotThu?.totalAmountPaid ?? 0)}</b> (đã khấu trừ các khoản Hoàn trả cho
-				sinh viên)
+				Tổng đã thanh toán: <b>{tienVietNam(datathongKeDotThu?.totalAmountPaid ?? 0)}</b> (đã khấu trừ các khoản Hoàn
+				trả cho sinh viên)
 			</Col>
 			<Col span={24} md={12}>
 				<Spin spinning={loading}>
 					{datathongKeDotThu?.totalAmountDue ? (
 						<DonutChart
 							height={320}
-							xAxis={['Đã thu', 'Chưa thu']}
+							xAxis={['Đã thanh toán', 'Chưa thu']}
 							colors={['var(--ant-success-color)', 'var(--ant-error-color)']}
 							yAxis={[[datathongKeDotThu?.totalAmountPaid ?? 0, datathongKeDotThu?.totalAmountRemaining ?? 0]]}
 							yLabel={['Số tiền']}

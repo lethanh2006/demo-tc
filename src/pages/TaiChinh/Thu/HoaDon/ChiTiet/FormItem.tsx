@@ -115,7 +115,7 @@ const FormItemHoaDonChiTiet = (props: {
 			hide: !isThanhToan,
 		},
 		{
-			title: 'Đã nộp',
+			title: 'Đã thanh toán',
 			dataIndex: 'amountPaid',
 			align: 'right',
 			width: 110,

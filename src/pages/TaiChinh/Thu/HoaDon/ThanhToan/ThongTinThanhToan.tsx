@@ -65,7 +65,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 							)}{' '}
 							VNĐ
 						</Descriptions.Item>
-						<Descriptions.Item label='Số tiền đã thu'>
+						<Descriptions.Item label='Số tiền đã thanh toán'>
 							{inputFormat(
 								record?.billItems
 									?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
