@@ -1,10 +1,10 @@
-import { Button, Modal, Tabs, Descriptions } from 'antd';
+import { Button, Descriptions, Modal, Tabs } from 'antd';
+import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import GiaoDichPage from '../../GiaoDich';
 import HoaDonThuPage from '../../HoaDon';
 import TabTongQuanDotThu from './TabTongQuan';
-import moment from 'moment';
 
 const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) => any }) => {
 	const { visible, setVisible } = props;
@@ -13,12 +13,14 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 
 	return (
 		<Modal title='Thống kê đợt thu' visible={visible} onCancel={() => setVisible(false)} footer={null} width={1000}>
-			<Descriptions>
-				<Descriptions.Item label='Tên đợt thu'>{recordDotThu?.tenDot}</Descriptions.Item>
-				<Descriptions.Item label='Thời gian bắt đầu'>
+			<Descriptions column={{ xs: 1, sm: 1, md: 4, xl: 4, xxl: 4 }}>
+				<Descriptions.Item label='Tên đợt' span={2}>
+					{recordDotThu?.tenDot}
+				</Descriptions.Item>
+				<Descriptions.Item label='Bắt đầu'>
 					{recordDotThu?.thoiGianBatDau ? moment(recordDotThu.thoiGianBatDau).format('DD/MM/YYYY') : ''}
 				</Descriptions.Item>
-				<Descriptions.Item label='Thời gian kết thúc'>
+				<Descriptions.Item label='Kết thúc'>
 					{recordDotThu?.thoiGianKetThuc ? moment(recordDotThu.thoiGianKetThuc).format('DD/MM/YYYY') : ''}
 				</Descriptions.Item>
 			</Descriptions>
