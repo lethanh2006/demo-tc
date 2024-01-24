@@ -22,11 +22,14 @@ const TabTongQuanDotThu = () => {
 
 	const onExportThongKeDotThu = () => {
 		if (recDotThu?._id)
-			exportThongKeDotThuModel({
-				idDotThu: recDotThu?._id,
-				userMaKhoaSinhVien: recKhoa?.ma,
-				userMaNganh: recNganh?.ma,
-			}).catch((er) => console.log(er));
+			exportThongKeDotThuModel(
+				{
+					idDotThu: recDotThu?._id,
+					userMaKhoaSinhVien: recKhoa?.ma,
+					userMaNganh: recNganh?.ma,
+				},
+				recDotThu.tenDot,
+			).catch((er) => console.log(er));
 	};
 
 	return (
