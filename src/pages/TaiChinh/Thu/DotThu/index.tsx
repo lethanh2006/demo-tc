@@ -8,7 +8,7 @@ import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { currencyFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, MenuOutlined, PieChartOutlined, PrinterOutlined } from '@ant-design/icons';
-import { Button, Popconfirm, Popover, Switch } from 'antd';
+import { Button, Popconfirm, Popover, Switch, Tag } from 'antd';
 import fileDownload from 'js-file-download';
 import moment from 'moment';
 import { useState } from 'react';
@@ -61,7 +61,7 @@ const TaiChinhDotThu = () => {
 		{
 			title: 'Mức thu',
 			dataIndex: 'danhSachMucThu',
-			width: 250,
+			width: 220,
 			render: (val: MucThu.Record[]) => (
 				<ExpandText>
 					{val?.map((item) => (
@@ -74,7 +74,7 @@ const TaiChinhDotThu = () => {
 		},
 		{
 			title: 'Thời gian',
-			width: 140,
+			width: 150,
 			align: 'center',
 			render: (val, rec) =>
 				rec.thoiGianBatDau ? (
@@ -88,6 +88,21 @@ const TaiChinhDotThu = () => {
 		},
 		{
 			title: 'Trạng thái',
+			width: 150,
+			render: (val, rec) =>
+				moment().isAfter(moment(rec.thoiGianKetThuc)) ? (
+					<Tag color='orange'>Đã kết thúc</Tag>
+				) : moment().isBefore(moment(rec.thoiGianBatDau)) ? (
+					<Tag color='yellow'>Chưa bắt đầu</Tag>
+				) : rec.kichHoat ? (
+					<Tag color='green'>Đang diễn ra</Tag>
+				) : (
+					<Tag color='blue'>Đang trong thời gian</Tag>
+				),
+			align: 'center',
+		},
+		{
+			title: 'Kích hoạt',
 			dataIndex: 'kichHoat',
 			align: 'center',
 			width: 80,
