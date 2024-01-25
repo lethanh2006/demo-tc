@@ -6,7 +6,7 @@ import { useState } from 'react';
 
 export default () => {
 	const objInit = useInitModel<HoaDon.IRecord>('bill');
-	const { setLoading, formSubmiting, setFormSubmiting, record } = objInit;
+	const { setLoading, formSubmiting, setFormSubmiting } = objInit;
 	const [datathongKeDotThu, setDataThongKeDotThu] = useState<HoaDon.TThongKeThu>();
 
 	const thongKeDotThuModel = async (
@@ -37,12 +37,12 @@ export default () => {
 		}
 	};
 
-	const exportThongKeDotThuModel = async (condition?: any) => {
+	const exportThongKeDotThuModel = async (condition?: any, tenDot?: string) => {
 		setLoading(true);
 
 		try {
 			const res = await exportThongKeDotThu(condition);
-			fileDownload(res.data, `Thống kê đợt thu - ${record?.dotThu?.tenDot}.xlsx`);
+			fileDownload(res.data, `Thống kê đợt thu - ${tenDot ?? ''}.xlsx`);
 		} catch (err) {
 			return Promise.reject(err);
 		} finally {
