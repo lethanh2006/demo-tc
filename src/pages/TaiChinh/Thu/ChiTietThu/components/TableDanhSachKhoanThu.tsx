@@ -29,8 +29,8 @@ const TableDanhSachKhoanThu = (props: any) => {
 		onChange([
 			...value,
 			{
-				nguonThu: recNguonThu ?? ({} as NguonThu.Record),
-				product: recordKhoanThu ?? ({} as KhoanThu.Record),
+				nguonThu: recNguonThu ?? ({} as NguonThu.IRecord),
+				product: recordKhoanThu ?? ({} as KhoanThu.IRecord),
 				productId: recordKhoanThu?._id ?? '',
 				price: recordMucThu,
 				priceId: recordMucThu?._id ?? '',

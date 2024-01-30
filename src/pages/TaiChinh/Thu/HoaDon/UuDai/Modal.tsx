@@ -1,6 +1,6 @@
 import TableBase from '@/components/Table';
 import type { IColumn } from '@/components/Table/typing';
-import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDaiThanhToan/typing';
+import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { Button, Modal } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';

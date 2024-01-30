@@ -40,7 +40,7 @@ const FormDotThu = (props: any) => {
 			});
 	}, [record?._id, visibleForm]);
 
-	const onFinish = async (values: DotThu.Record & { thoiGian: string[]; urlFile: any }) => {
+	const onFinish = async (values: DotThu.IRecord & { thoiGian: string[]; urlFile: any }) => {
 		const { urlFile, thoiGian, ...val } = values;
 		const fileBase64 = urlFile?.fileList?.length ? await blobToBase64(urlFile.fileList[0].originFileObj) : undefined;
 

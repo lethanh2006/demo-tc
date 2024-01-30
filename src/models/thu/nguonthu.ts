@@ -3,7 +3,7 @@ import { kichHoatNguonThu, tatKichHoatNguonThu } from '@/services/TaiChinh/Thu/N
 import { message } from 'antd';
 
 export default () => {
-	const objInit = useInitModel<NguonThu.Record>('nguon-thu');
+	const objInit = useInitModel<NguonThu.IRecord>('nguon-thu');
 	const { setLoading, getAllModel } = objInit;
 
 	const kichHoatNguonThuModel = async (idNguonThu: string, getData: any) => {

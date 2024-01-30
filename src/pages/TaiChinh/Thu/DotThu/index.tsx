@@ -19,16 +19,16 @@ const TaiChinhDotThu = () => {
 		useModel('thu.dotthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
-	const handleKichHoat = (record: DotThu.Record) => kichHoatDotThuModel(record?._id, getModel);
+	const handleKichHoat = (record: DotThu.IRecord) => kichHoatDotThuModel(record?._id, getModel);
 
-	const handleTatKichHoat = (record: DotThu.Record) => tatKichHoatDotThuModel(record?._id, getModel);
+	const handleTatKichHoat = (record: DotThu.IRecord) => tatKichHoatDotThuModel(record?._id, getModel);
 
-	const handleReport = (record: DotThu.Record) => {
+	const handleReport = (record: DotThu.IRecord) => {
 		setRecord(record);
 		setVisibleModal(true);
 	};
 
-	const columns: IColumn<DotThu.Record>[] = [
+	const columns: IColumn<DotThu.IRecord>[] = [
 		{
 			title: 'Tên đợt thu',
 			dataIndex: 'tenDot',
@@ -38,20 +38,20 @@ const TaiChinhDotThu = () => {
 		{
 			title: 'Nguồn thu',
 			dataIndex: 'danhSachNguonThu',
-			render: (val: NguonThu.Record[]) => val?.map((item) => item.name)?.join(', '),
+			render: (val: NguonThu.IRecord[]) => val?.map((item) => item.name)?.join(', '),
 			width: 140,
 		},
 		{
 			title: 'Loại khoản thu',
 			dataIndex: 'danhSachKhoanThu',
-			render: (val: KhoanThu.Record[]) => val?.map((item) => <div key={item._id}>- {item.name}</div>),
+			render: (val: KhoanThu.IRecord[]) => val?.map((item) => <div key={item._id}>- {item.name}</div>),
 			width: 180,
 		},
 		{
 			title: 'Mức thu',
 			dataIndex: 'danhSachMucThu',
 			width: 220,
-			render: (val: MucThu.Record[]) => (
+			render: (val: MucThu.IRecord[]) => (
 				<ExpandText>
 					{val?.map((item) => (
 						<div key={item._id}>
@@ -108,7 +108,7 @@ const TaiChinhDotThu = () => {
 			align: 'center',
 			width: 120,
 			fixed: 'right',
-			render: (record: DotThu.Record) => (
+			render: (record: DotThu.IRecord) => (
 				<>
 					<ButtonExtend
 						tooltip='Thống kê'

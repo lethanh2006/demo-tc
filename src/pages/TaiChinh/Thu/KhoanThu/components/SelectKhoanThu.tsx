@@ -10,7 +10,7 @@ const SelectKhoanThu = (props: {
 	multiple?: boolean;
 	allowClear?: boolean;
 	disabled?: boolean;
-	condition?: Partial<KhoanThu.Record>;
+	condition?: Partial<KhoanThu.IRecord>;
 	filters?: { nguonThus?: string[] };
 	style?: React.CSSProperties;
 	selectMa?: boolean;

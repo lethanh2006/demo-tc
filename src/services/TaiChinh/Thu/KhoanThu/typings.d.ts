@@ -1,13 +1,13 @@
 import type { EDinhKy, ELoaiXuatHoaDon, EMaDoiTuongApDung, EMaLoaiTinhThueKhoanThu } from '../../constant';
 
 declare module KhoanThu {
-	export interface Record {
+	export interface IRecord {
 		_id: string;
 		ma: string;
 		name: string;
 		thuocTinhLoc: EMaDoiTuongApDung[];
 		maNguonThu: string;
-		nguonThuChiTiet?: NguonThu.Record;
+		nguonThuChiTiet?: NguonThu.IRecord;
 		dinhKy?: EDinhKy | null;
 		thuTheoDot: boolean;
 
@@ -20,7 +20,7 @@ declare module KhoanThu {
 	}
 
 	export interface IDataImport {
-		danhSachKhoanThu: Record[];
+		danhSachKhoanThu: IRecord[];
 		errors: {
 			STT: number;
 			msg: string;

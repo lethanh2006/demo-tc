@@ -1,8 +1,9 @@
+import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import type { KhoanThu } from '../KhoanThu/typings';
 import type { MucThu } from '../MucThu/typings';
 
 declare module DotThu {
-	export interface Record {
+	export interface IRecord {
 		_id: string;
 		tenDot: string; // 'string';
 		thoiGianBatDau: string; // '2023-03-02T08:12:50.994Z';
@@ -11,11 +12,19 @@ declare module DotThu {
 		danhSachMaNguonThu: string[];
 		danhSachMaKhoanThu: string[];
 		danhSachMaMucThu: string[];
-		danhSachNguonThu?: NguonThu.Record[];
-		danhSachKhoanThu?: KhoanThu.Record[]; // {};
-		danhSachMucThu?: MucThu.Record[]; // [{}];
+		danhSachNguonThu?: NguonThu.IRecord[];
+		danhSachKhoanThu?: KhoanThu.IRecord[]; // {};
+		danhSachMucThu?: MucThu.IRecord[]; // [{}];
 
 		kichHoat: boolean; // true;
-		metadata?: Record;
+		metadata?: Record<string, any>;
+	}
+
+	export interface IUuDaiDot {
+		_id: string;
+		dotThuId: string;
+		dotThu?: IRecord;
+		uuDaiId: string;
+		uuDai?: UuDaiThanhToan.IRecord;
 	}
 }

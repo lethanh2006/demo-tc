@@ -30,7 +30,7 @@ const ModalImportMucThu = (props: { visible: boolean; setVisible: any }) => {
 			});
 	};
 
-	const columns: IColumn<MucThu.Record>[] = [
+	const columns: IColumn<MucThu.IRecord>[] = [
 		{
 			title: 'Mã',
 			dataIndex: 'ma',

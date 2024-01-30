@@ -13,7 +13,7 @@ const SelectMucThu = (props: {
 	hasCreate?: boolean;
 	multiple?: boolean;
 	disabled?: boolean;
-	condition?: Partial<MucThu.Record>;
+	condition?: Partial<MucThu.IRecord>;
 	filters?: { khoanThus?: string[] };
 	selectMa?: boolean;
 }) => {

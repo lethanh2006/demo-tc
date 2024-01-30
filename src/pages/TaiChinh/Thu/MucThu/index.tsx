@@ -33,17 +33,17 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 
 	const getData = () => getModel({ namHoc: recNamHoc?.ma, maKhoanThu });
 
-	const handleKichHoat = (record: MucThu.Record) => kichHoatMucThuModel(record?._id, getData);
+	const handleKichHoat = (record: MucThu.IRecord) => kichHoatMucThuModel(record?._id, getData);
 
-	const handleTatKichHoat = (record: MucThu.Record) => tatKichHoatMucThuModel(record?._id, getData);
+	const handleTatKichHoat = (record: MucThu.IRecord) => tatKichHoatMucThuModel(record?._id, getData);
 
-	const handleCopy = (record: MucThu.Record) => {
+	const handleCopy = (record: MucThu.IRecord) => {
 		setRecord({ ...record, _id: '-' + record._id, name: '', ma: '' });
 		setEdit(false);
 		setVisibleForm(true);
 	};
 
-	const columns: IColumn<MucThu.Record>[] = [
+	const columns: IColumn<MucThu.IRecord>[] = [
 		{
 			title: 'Mã',
 			dataIndex: 'ma',

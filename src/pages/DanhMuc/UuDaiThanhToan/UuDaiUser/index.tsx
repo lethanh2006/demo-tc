@@ -1,7 +1,7 @@
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import type { IColumn } from '@/components/Table/typing';
-import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDaiThanhToan/typing';
+import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { DeleteOutlined } from '@ant-design/icons';
 import { Popconfirm, Space } from 'antd';
 import moment from 'moment';

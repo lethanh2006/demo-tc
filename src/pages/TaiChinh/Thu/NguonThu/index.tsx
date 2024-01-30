@@ -11,15 +11,15 @@ const TaiChinhNguonThu = () => {
 		useModel('thu.nguonthu');
 	const nguonThuMacDinh = Object.values(EMaNguonThuMacDinh);
 
-	const handleKichHoat = (record: NguonThu.Record) => {
+	const handleKichHoat = (record: NguonThu.IRecord) => {
 		kichHoatNguonThuModel(record?._id, getModel);
 	};
 
-	const handleTatKichHoat = (record: NguonThu.Record) => {
+	const handleTatKichHoat = (record: NguonThu.IRecord) => {
 		tatKichHoatNguonThuModel(record?._id, getModel);
 	};
 
-	const columns: IColumn<NguonThu.Record>[] = [
+	const columns: IColumn<NguonThu.IRecord>[] = [
 		{
 			title: 'Mã nguồn thu',
 			dataIndex: 'ma',
@@ -51,7 +51,7 @@ const TaiChinhNguonThu = () => {
 			align: 'center',
 			width: 90,
 			fixed: 'right',
-			render: (record: NguonThu.Record) => (
+			render: (record: NguonThu.IRecord) => (
 				<>
 					<Tooltip title='Chỉnh sửa'>
 						<Button onClick={() => handleEdit(record)} type='link' icon={<EditOutlined />} />

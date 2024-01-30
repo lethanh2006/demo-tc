@@ -36,7 +36,7 @@ const FormKhoanThu = (props: any) => {
 			});
 	}, [record?._id, visibleForm]);
 
-	const onFinish = async (values: KhoanThu.Record) => {
+	const onFinish = async (values: KhoanThu.IRecord) => {
 		const payload = {
 			...values,
 			dinhKy: values.dinhKy ?? null,

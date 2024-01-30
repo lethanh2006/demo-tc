@@ -2,7 +2,7 @@ import type { ECurrency, EMaDoiTuongApDung } from '../../constant';
 import type { KhoanThu } from '../KhoanThu/typings';
 
 declare module MucThu {
-	export interface Record extends Partial<Record<EMaDoiTuongApDung>, string>, Partial<Record<EMaDinhKy>, string> {
+	export interface IRecord extends Partial<IRecord<EMaDoiTuongApDung>, string>, Partial<IRecord<EMaDinhKy>, string> {
 		_id: string;
 		currency: ECurrency;
 		unitAmount: number; // 0;
@@ -10,7 +10,7 @@ declare module MucThu {
 		name: string; //'string';
 		vietTat?: string;
 		maKhoanThu: string;
-		khoanThu: KhoanThu.Record;
+		khoanThu: KhoanThu.IRecord;
 		active: boolean; // true;
 		moTa?: string;
 		namHoc: string;
@@ -24,7 +24,7 @@ declare module MucThu {
 	}
 
 	export interface IDataImport {
-		dataInsert: Record[];
+		dataInsert: IRecord[];
 		danhSachLoi: {
 			dong: number;
 			loi: string[];

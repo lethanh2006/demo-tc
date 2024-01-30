@@ -1,7 +1,7 @@
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
-import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDaiThanhToan/typing';
+import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { EMaTrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { PlusCircleOutlined } from '@ant-design/icons';
 import { Button, Modal } from 'antd';

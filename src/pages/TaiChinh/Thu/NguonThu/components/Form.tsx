@@ -18,7 +18,7 @@ const FormNguonThu = (props: any) => {
 		else if (record?._id) form.setFieldsValue(record);
 	}, [record?._id, visibleForm]);
 
-	const onFinish = async (values: NguonThu.Record) => {
+	const onFinish = async (values: NguonThu.IRecord) => {
 		const payload = {
 			...record,
 			...values,

@@ -5,7 +5,7 @@ import { message } from 'antd';
 import { useState } from 'react';
 
 export default () => {
-	const objInit = useInitModel<MucThu.Record>('muc-thu');
+	const objInit = useInitModel<MucThu.IRecord>('muc-thu');
 	const { setLoading, setFormSubmiting, formSubmiting } = objInit;
 	const [dataImport, setDataImport] = useState<MucThu.IDataImport>();
 
@@ -40,7 +40,7 @@ export default () => {
 		}
 	};
 
-	const dongBoMucThuModel = async (namHocId: string, payLoad: Partial<MucThu.Record[]>): Promise<MucThu.Record> => {
+	const dongBoMucThuModel = async (namHocId: string, payLoad: Partial<MucThu.IRecord[]>): Promise<MucThu.IRecord> => {
 		if (formSubmiting) return Promise.reject('form submiting');
 		setFormSubmiting(true);
 

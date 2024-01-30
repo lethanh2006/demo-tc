@@ -9,14 +9,15 @@ declare module UuDaiThanhToan {
 		moTa?: string;
 
 		maKhoanThuApDung: string;
-		khoanThuApDung?: KhoanThu.Record;
-		mucPhiApDung: number;
+		khoanThuApDung?: KhoanThu.IRecord;
 		phanTramUuDai: number;
 
 		thoiGianBatDau: Date;
 		thoiGianKetThuc: Date;
 		active: boolean;
+
 		tuDong: boolean;
+		mucPhiApDung: number;
 	}
 
 	export interface IUuDaiUser {

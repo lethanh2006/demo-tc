@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { useModel } from 'umi';
 import FormItem from '../components/Form';
 
-const FormItemDongBoMucThu = (props: { value?: MucThu.Record[]; onChange?: (data: MucThu.Record[]) => void }) => {
+const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (data: MucThu.IRecord[]) => void }) => {
 	const { loading } = useModel('thu.mucthu');
 	const { value, onChange } = props;
 	const [viewMucThuDongDo, setViewMucThuDongDo] = useState<boolean>(false);
@@ -20,7 +20,7 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.Record[]; onChange?: (data
 		if (onChange) onChange(data);
 	};
 
-	const onAdd = (rec: MucThu.Record) => {
+	const onAdd = (rec: MucThu.IRecord) => {
 		const data = [...(value ?? []), rec];
 		if (onChange) onChange(data);
 		setViewMucThuDongDo(false);
@@ -34,7 +34,7 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.Record[]; onChange?: (data
 		}
 	};
 
-	const columns: IColumn<MucThu.Record & { index: number }>[] = [
+	const columns: IColumn<MucThu.IRecord & { index: number }>[] = [
 		{
 			title: 'Mã',
 			dataIndex: 'ma',

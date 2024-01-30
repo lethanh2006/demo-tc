@@ -1,5 +1,5 @@
 import useInitModel from '@/hooks/useInitModel';
-import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDaiThanhToan/typing';
+import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { useState } from 'react';
 
 export default () => {

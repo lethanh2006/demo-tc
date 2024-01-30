@@ -13,7 +13,7 @@ declare module GiaoDich {
 		billIdentityCode: string;
 		name: string;
 		idDotThu: string;
-		dotThu?: DotThu.Record;
+		dotThu?: DotThu.IRecord;
 		paymentType: ETransactionPaymentType;
 		status: ETransactionStatus;
 		identityCode: string;

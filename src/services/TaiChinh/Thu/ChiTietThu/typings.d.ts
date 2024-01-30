@@ -18,9 +18,9 @@ declare module ChiTietThu {
 		amountRemaining: number; // 0;
 		amountRefund: number; // 0;
 		dotThuId: string;
-		dotThu?: DotThu.Record;
+		dotThu?: DotThu.IRecord;
 		productId: string;
-		product?: KhoanThu.Record;
+		product?: KhoanThu.IRecord;
 		metadata?: any;
 		identityCode: string;
 	}
@@ -29,7 +29,7 @@ declare module ChiTietThu {
 		customerId: string; // 'string';
 		name: string; // 'string';
 		hoTen: string; // 'string';
-    cmtCccd: string; // 'string';
+		cmtCccd: string; // 'string';
 		email: string; //'string';
 		address: string; // 'string';
 		soDienThoai?: string; // 'string';
@@ -38,13 +38,13 @@ declare module ChiTietThu {
 
 	export interface IThongTinSanPham {
 		stt?: number;
-		nguonThu: NguonThu.Record; // 'string';
+		nguonThu: NguonThu.IRecord; // 'string';
 		productId: string;
 		productCode?: string;
 		productName?: string;
-		product: KhoanThu.Record; // 'string';
+		product: KhoanThu.IRecord; // 'string';
 		priceId: string;
-		price?: MucThu.Record; // 'string';
+		price?: MucThu.IRecord; // 'string';
 		quantity: number; // 0;
 		unitAmount: number; // 0;
 		unitLabel?: string;

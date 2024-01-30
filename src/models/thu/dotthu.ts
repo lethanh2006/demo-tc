@@ -4,7 +4,7 @@ import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import { message } from 'antd';
 
 export default () => {
-	const objInit = useInitModel<DotThu.Record>('dot-thu');
+	const objInit = useInitModel<DotThu.IRecord>('dot-thu');
 	const { setLoading, getAllModel } = objInit;
 
 	const kichHoatDotThuModel = async (idDotThu: string, getData: any) => {

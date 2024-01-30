@@ -5,7 +5,7 @@ import { message } from 'antd';
 import { useState } from 'react';
 
 export default () => {
-	const objInit = useInitModel<KhoanThu.Record>('khoan-thu');
+	const objInit = useInitModel<KhoanThu.IRecord>('khoan-thu');
 
 	const { setFormSubmiting, formSubmiting } = objInit;
 	const [dataImport, setDataImport] = useState<KhoanThu.IDataImport>();

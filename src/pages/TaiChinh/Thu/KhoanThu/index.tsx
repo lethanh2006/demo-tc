@@ -24,7 +24,7 @@ const KhoanThuPage = () => {
 		};
 	}, []);
 
-	const columns: IColumn<KhoanThu.Record>[] = [
+	const columns: IColumn<KhoanThu.IRecord>[] = [
 		{
 			title: 'Mã',
 			dataIndex: 'ma',

@@ -20,7 +20,7 @@ import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
 
 const FormItem = (props: {
 	maKhoanThu?: string;
-	onOk?: (val: MucThu.Record) => void;
+	onOk?: (val: MucThu.IRecord) => void;
 	isDongBo?: boolean;
 	visible?: boolean;
 	setVisible?: (val: boolean) => void;
@@ -52,8 +52,8 @@ const FormItem = (props: {
 		setDonViTienTe(record?.currency ?? ECurrency.VND);
 	}, [record?._id, visibleForm]);
 
-	const onFinish = async (values: MucThu.Record) => {
-		const payload: MucThu.Record = {
+	const onFinish = async (values: MucThu.IRecord) => {
+		const payload: MucThu.IRecord = {
 			...values,
 			namHoc: recNamHoc?.ma ?? '',
 			maKhoanThu: khoanThuCoDinh ?? values.maKhoanThu,

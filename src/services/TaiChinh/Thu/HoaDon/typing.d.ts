@@ -1,4 +1,4 @@
-import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDaiThanhToan/typing';
+import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import type { EMaTrangThaiThanhToan } from '../../constant';
 import type { DotThu } from '../DotThu/typings';
 import type { KhoanThu } from '../KhoanThu/typings';
@@ -13,7 +13,7 @@ declare module HoaDon {
 		status: EMaTrangThaiThanhToan;
 		soTienThue: number;
 		idDotThu: string;
-		dotThu?: DotThu.Record;
+		dotThu?: DotThu.IRecord;
 		metadata?: Record;
 		moTa?: string;
 
@@ -65,7 +65,7 @@ declare module HoaDon {
 
 	export interface TThongKeThu {
 		maKhoanThu: string;
-		khoanThu: KhoanThu.Record;
+		khoanThu: KhoanThu.IRecord;
 		totalAmountDue: number;
 		totalAmountPaid: number;
 		totalAmountRemaining: number;

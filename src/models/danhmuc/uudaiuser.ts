@@ -1,5 +1,5 @@
 import useInitModel from '@/hooks/useInitModel';
-import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDaiThanhToan/typing';
+import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { getUuDaiAvailable } from '@/services/TaiChinh/Thu/HoaDon';
 
 export default () => {

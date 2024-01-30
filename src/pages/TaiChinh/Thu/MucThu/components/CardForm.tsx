@@ -7,7 +7,7 @@ const CardFormItem = (props: {
 	maKhoanThu?: string;
 	title?: string;
 	[key: string]: any;
-	onOk?: (val: MucThu.Record) => void;
+	onOk?: (val: MucThu.IRecord) => void;
 }) => {
 	const { title, maKhoanThu } = props;
 	const { edit } = useModel('thu.mucthu');
