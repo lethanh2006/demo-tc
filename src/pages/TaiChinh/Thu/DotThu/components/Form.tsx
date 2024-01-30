@@ -1,17 +1,11 @@
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
-import UploadFile from '@/components/Upload/UploadFile';
-import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu';
-import { type ChiTietThu } from '@/services/TaiChinh/Thu/ChiTietThu/typings';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
 import { blobToBase64, resetFieldsForm } from '@/utils/utils';
-import { DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
-import { Button, Card, Col, Form, Input, Popover, Row } from 'antd';
-import fileDownload from 'js-file-download';
+import { Button, Card, Col, Form, Input, Row } from 'antd';
 import moment from 'moment';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
-import ModalKetQuaImportChiTietThu from '../../ChiTietThu/components/ModalKetQuaImportChiTietThu';
 import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
 import SelectMucThu from '../../MucThu/components/Select';
 import SelectNguonThu from '../../NguonThu/components/SelectnguonThu';
@@ -19,8 +13,6 @@ import SelectNguonThu from '../../NguonThu/components/SelectnguonThu';
 const FormDotThu = (props: any) => {
 	const [form] = Form.useForm();
 	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm } = useModel('thu.dotthu');
-	const [visibleResult, setVisibleResult] = useState(false);
-	const [dataImport, setDataImport] = useState<ChiTietThu.IDataImport>();
 	const title: string = props.title;
 	const danhSachMaNguonThu = Form.useWatch('danhSachMaNguonThu', form);
 	const danhSachMaKhoanThu = Form.useWatch('danhSachMaKhoanThu', form);
@@ -59,13 +51,7 @@ const FormDotThu = (props: any) => {
 				.catch((er) => console.log(er));
 		} else
 			postModel(payload)
-				.then((res: any) => {
-					if (fileBase64) {
-						// Nếu nhập danh sách trong lúc tạo
-						setDataImport(res?.chiTietThu); // Thì show modal kết quả xử lý import
-						setVisibleResult(true);
-					}
-				})
+				.then()
 				.catch((er) => console.log(er));
 	};
 
@@ -117,52 +103,6 @@ const FormDotThu = (props: any) => {
 							<SelectMucThu multiple selectMa filters={{ khoanThus: danhSachMaKhoanThu }} />
 						</Form.Item>
 					</Col>
-
-					{!edit ? (
-						<Col span={24}>
-							<Form.Item
-								name='urlFile'
-								label={
-									<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-										<span>Danh sách thu</span>
-										<Popover
-											title='Danh sách thu'
-											content={
-												<>
-													<p>
-														Nhập danh sách chi tiết của đợt thu từ file Excel.
-														<br />
-													</p>
-													<Button
-														icon={<DownloadOutlined />}
-														type='link'
-														onClick={() =>
-															getTemplateImport().then((response) => {
-																fileDownload(response.data, 'Biểu mẫu import Chi tiết thu.xlsx');
-															})
-														}
-													>
-														Tải về biểu mẫu
-													</Button>
-												</>
-											}
-										>
-											<InfoCircleOutlined />
-										</Popover>
-									</div>
-								}
-							>
-								<UploadFile
-									otherProps={{
-										accept: '.xls, .xlsx',
-										maxCount: 1,
-										multiple: false,
-										showUploadList: { showDownloadIcon: false },
-									}}
-								/>
-							</Form.Item>
-						</Col>
-					) : null}
 				</Row>
 
 				<div className='form-footer'>
@@ -172,10 +112,6 @@ const FormDotThu = (props: any) => {
 					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
 				</div>
 			</Form>
-
-			{dataImport ? (
-				<ModalKetQuaImportChiTietThu dataImport={dataImport} visible={visibleResult} setVisible={setVisibleResult} />
-			) : null}
 		</Card>
 	);
 };
