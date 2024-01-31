@@ -2,50 +2,56 @@ export enum EDinhKy {
 	THANG = 'Tháng',
 	QUY = 'Quý',
 	NAM = 'Năm',
-	HOC_KY = 'Học kỳ',
-	NAM_HOC = 'Năm học',
+	// HOC_KY = 'Học kỳ',
+	// NAM_HOC = 'Năm học',
 }
 
-export const EMaDinhKy = {
+export const EMaDinhKy: Partial<Record<EDinhKy, string>> = {
 	[EDinhKy.THANG]: 'thang',
 	[EDinhKy.QUY]: 'quy',
 	[EDinhKy.NAM]: 'nam',
-	[EDinhKy.HOC_KY]: 'hocKy',
-	[EDinhKy.NAM_HOC]: 'namHoc',
+	// [EDinhKy.HOC_KY]: 'hocKy',
+	// [EDinhKy.NAM_HOC]: 'namHoc',
 };
 
 export enum EMaDoiTuongApDung {
+	// CO_SO_DAO_TAO = 'coSoDaoTao',
 	TRINH_DO_DAO_TAO = 'trinhDoDaoTao',
+	// KHOA_HOC = 'khoaHoc',
 	HINH_THUC_DAO_TAO = 'hinhThucDaoTao',
+	KHOA = 'khoa',
 	NIEN_KHOA = 'nienKhoa',
 	NGANH = 'nganh',
-	KHOA = 'khoa',
+	NAM_HOC = 'namHoc',
+	HOC_KY = 'hocKy',
 	LOP_HANH_CHINH = 'lopHanhChinh',
 	LOP_TIN_CHI = 'lopTinChi',
 	NGUOI_DUNG_CU_THE = 'nguoiDungCuThe',
 }
 
-export const EDoiTuongApDung = {
-	[EMaDoiTuongApDung.TRINH_DO_DAO_TAO]: 'Trình độ đào tạo',
-	[EMaDoiTuongApDung.HINH_THUC_DAO_TAO]: 'Hệ đào tạo',
-	[EMaDoiTuongApDung.NIEN_KHOA]: 'Niên khóa',
-	[EMaDoiTuongApDung.NGANH]: 'Ngành',
+export const EDoiTuongApDung: Record<EMaDoiTuongApDung, string> = {
+	// [EMaDoiTuongApDung.CO_SO_DAO_TAO]: 'Cơ sở đào tạo',
+	[EMaDoiTuongApDung.TRINH_DO_DAO_TAO]: 'Khóa học',
+	[EMaDoiTuongApDung.HINH_THUC_DAO_TAO]: 'Hình thức đào tạo',
 	[EMaDoiTuongApDung.KHOA]: 'Khoa',
+	[EMaDoiTuongApDung.NIEN_KHOA]: 'Khóa sinh viên',
+	[EMaDoiTuongApDung.NGANH]: 'Ngành',
+	[EMaDoiTuongApDung.NAM_HOC]: 'Năm học',
+	[EMaDoiTuongApDung.HOC_KY]: 'Học kỳ',
 	[EMaDoiTuongApDung.LOP_HANH_CHINH]: 'Lớp hành chính',
-	[EMaDoiTuongApDung.LOP_TIN_CHI]: 'Lớp tín chỉ',
+	[EMaDoiTuongApDung.LOP_TIN_CHI]: 'Lớp học phần',
 	[EMaDoiTuongApDung.NGUOI_DUNG_CU_THE]: 'Người dùng cụ thể',
 };
-
 export enum EMaDoiTuongApDungCanBo {
-	DON_VI_KHOA = 'donViKhoa',
+	DON_VI_HANH_CHINH = 'donViHanhChinh',
 	VAI_TRO = 'vaiTro',
 	HOC_HAM = 'hocHam',
 	HOC_VI = 'hocVi',
 	NGUOI_DUNG_CU_THE = 'nguoiDungCuThe',
 }
 
-export const EDoiTuongApDungCanBo = {
-	[EMaDoiTuongApDungCanBo.DON_VI_KHOA]: 'Đơn vị / Khoa',
+export const EDoiTuongApDungCanBo: Record<EMaDoiTuongApDungCanBo, string> = {
+	[EMaDoiTuongApDungCanBo.DON_VI_HANH_CHINH]: 'Đơn vị / Khoa',
 	[EMaDoiTuongApDungCanBo.VAI_TRO]: 'Vai trò',
 	[EMaDoiTuongApDungCanBo.HOC_HAM]: 'Học hàm',
 	[EMaDoiTuongApDungCanBo.HOC_VI]: 'Học vị',
@@ -54,14 +60,13 @@ export const EDoiTuongApDungCanBo = {
 
 export enum EPhamViKhoanChi {
 	SINH_VIEN = 'Sinh viên',
-	CAN_BO = 'Cán bộ, giảng viên',
+	CAN_BO = 'Cán bộ nhân viên',
 }
 
 export enum EMaTrangThaiThanhToan {
 	CHUA_THANH_TOAN = 'open',
 	CHUA_THANH_TOAN_DU = 'underpaid',
 	DA_THANH_TOAN_DU = 'paid',
-	THANH_TOAN_THUA = 'overpaid',
 	DONG = 'closed',
 }
 
@@ -69,7 +74,6 @@ export const ETrangThaiThanhToan = {
 	[EMaTrangThaiThanhToan.CHUA_THANH_TOAN]: 'Chưa thanh toán',
 	[EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]: 'Chưa thanh toán đủ',
 	[EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]: 'Đã thanh toán đủ',
-	[EMaTrangThaiThanhToan.THANH_TOAN_THUA]: 'Thanh toán thừa',
 	[EMaTrangThaiThanhToan.DONG]: 'Đóng',
 };
 
@@ -77,7 +81,6 @@ export const EMauTrangThaiThanhToanTable = {
 	[EMaTrangThaiThanhToan.CHUA_THANH_TOAN]: 'red',
 	[EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]: 'gold',
 	[EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]: 'green',
-	[EMaTrangThaiThanhToan.THANH_TOAN_THUA]: 'orange',
 	[EMaTrangThaiThanhToan.DONG]: undefined,
 };
 
@@ -85,14 +88,7 @@ export const EMauTrangThaiThanhToan = {
 	[ETrangThaiThanhToan[EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU]]: 'rgb(220, 53, 69)',
 	[ETrangThaiThanhToan[EMaTrangThaiThanhToan.CHUA_THANH_TOAN]]: 'rgb(255, 215, 34)',
 	[ETrangThaiThanhToan[EMaTrangThaiThanhToan.DA_THANH_TOAN_DU]]: 'rgb(0, 128, 16)',
-	[ETrangThaiThanhToan[EMaTrangThaiThanhToan.THANH_TOAN_THUA]]: 'rgb(255, 165, 22)',
 	[ETrangThaiThanhToan[EMaTrangThaiThanhToan.DONG]]: undefined,
-};
-
-export const ELoaiGiaoDich = {
-	editPaid: 'asd',
-	pay: 'asd',
-	refund: 'asd',
 };
 
 export enum ELoaiThanhToan {
@@ -152,8 +148,71 @@ export const LoaiXuatHoaDon = {
 	[ELoaiXuatHoaDon.TRUC_TIEP]: 'Xuất trực tiếp',
 };
 
-export enum EHinhThucThanhToanTien {
-	TIEN_MAT = 'Tiền mặt',
-	CHUYEN_KHOAN = 'Chuyển khoản',
-	QUET_QR = 'Quét QR',
+export enum ECurrency {
+	VND = 'VND',
+	USD = 'USD',
+	EUR = 'EUR',
 }
+
+// Giao dịch
+export enum ETransactionType {
+	DEPOSIT = 'deposit',
+	WITHDRAW = 'withdraw',
+	INTERNAL = 'internal',
+	REFUND = 'refund',
+}
+
+export const transactionType: Record<ETransactionType, string> = {
+	[ETransactionType.DEPOSIT]: 'Nộp tiền',
+	[ETransactionType.WITHDRAW]: 'Rút tiền',
+	[ETransactionType.INTERNAL]: 'Thanh toán',
+	[ETransactionType.REFUND]: 'Hoàn trả',
+};
+
+export const colorTransactionType: Record<ETransactionType, string> = {
+	[ETransactionType.DEPOSIT]: 'green',
+	[ETransactionType.WITHDRAW]: 'yellow',
+	[ETransactionType.INTERNAL]: 'purple',
+	[ETransactionType.REFUND]: 'default',
+};
+
+export enum ETransactionPaymentType {
+	BANK = 'bank',
+	MANUAL = 'manual',
+	MOMO_WALLET = 'momo-wallet',
+	INTERNAL = 'internal',
+}
+
+export const transactionPaymentLabel: Record<ETransactionPaymentType, string> = {
+	[ETransactionPaymentType.BANK]: 'Chuyển khoản ngân hàng',
+	[ETransactionPaymentType.MANUAL]: 'Chuyên viên cập nhật',
+	[ETransactionPaymentType.MOMO_WALLET]: 'Ví Momo',
+	[ETransactionPaymentType.INTERNAL]: 'Hệ thống',
+};
+
+export enum ETransactionSourceType {
+	EXTERNAL = 'external',
+	WALLET = 'wallet',
+	SYSTEM = 'system',
+}
+
+export enum ETransactionStatus {
+	PENDING = 'pending',
+	SUCCESS = 'success',
+	FAIL = 'fail',
+	CANCEL = 'cancel',
+}
+
+export const transactionStatus: Record<ETransactionStatus, string> = {
+	[ETransactionStatus.PENDING]: 'Đang thực hiện',
+	[ETransactionStatus.SUCCESS]: 'Thành công',
+	[ETransactionStatus.FAIL]: 'Không thành công',
+	[ETransactionStatus.CANCEL]: 'Đã hủy',
+};
+
+export const colorTransactionStatus: Record<ETransactionStatus, string> = {
+	[ETransactionStatus.PENDING]: 'blue',
+	[ETransactionStatus.SUCCESS]: 'green',
+	[ETransactionStatus.FAIL]: 'red',
+	[ETransactionStatus.CANCEL]: 'default',
+};

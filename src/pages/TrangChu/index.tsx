@@ -1,26 +1,26 @@
 import { Col, Row } from 'antd';
 import CardThongKeChi from './components/CardThongKeChi';
-import CardThongKeThu from './components/CardThongKeThu';
+import ChartHinhThuc from './components/ChartHinhThuc';
+import ChartLoaiKhoanThu from './components/ChartLoaiKhoanThu';
 import './components/style.less';
-import CardSoLuongGiaoDich from './components/CardSoLuongGiaoDich';
 
-const TrangChu = () => {
+const TrangChuPage = () => {
 	return (
 		<>
-			<Row gutter={[18, 18]}>
+			<Row gutter={[16, 16]}>
 				<Col span={24}>
-					<CardThongKeThu />
+					<ChartLoaiKhoanThu />
 				</Col>
 				<Col span={24}>
-					<CardThongKeChi />
+					<ChartHinhThuc />
 				</Col>
 
 				<Col span={24}>
-					<CardSoLuongGiaoDich />
+					<CardThongKeChi />
 				</Col>
 			</Row>
 		</>
 	);
 };
 
-export default TrangChu;
+export default TrangChuPage;

@@ -43,7 +43,7 @@
 				name: 'NguonThu',
 				path: './nguon-thu',
 				// access: 'admin',
-				component: './TaiChinh/Thu/TaiChinhNguonThu',
+				component: './TaiChinh/Thu/NguonThu',
 			},
 			{
 				name: 'KhoanThu',
@@ -54,8 +54,26 @@
 			{
 				name: 'MucThu',
 				path: './muc-thu',
-				// access: 'admin',
-				component: './TaiChinh/Thu/MucThu',
+				routes: [
+					{
+						name: 'MucThuChung',
+						path: './chung',
+						// access: 'admin',
+						component: './TaiChinh/Thu/MucThu',
+					},
+					{
+						name: 'MucThuHocPhi',
+						path: './hoc-phi',
+						// access: 'admin',
+						component: './DaoTao/MucThuHocPhi',
+					},
+					{
+						name: 'MucThuKyTucXa',
+						path: './ky-tuc-xa',
+						// access: 'admin',
+						component: './Slink/MucThu',
+					},
+				],
 			},
 			{
 				name: 'DotThu',
@@ -64,10 +82,10 @@
 				component: './TaiChinh/Thu/DotThu',
 			},
 			{
-				name: 'ChiTietThu',
-				path: './chi-tiet-thu',
+				name: 'PhieuThu',
+				path: './phieu-thu',
 				// access: 'admin',
-				component: './TaiChinh/Thu/ChiTietThu',
+				component: './TaiChinh/Thu/HoaDon',
 			},
 			{
 				name: 'LichSuThanhToan',
@@ -107,34 +125,53 @@
 				// access: 'admin',
 				component: './TaiChinh/Chi/MucChi',
 			},
+			// {
+			// 	name: 'DotChi',
+			// 	path: './dot-chi',
+			// 	// access: 'admin',
+			// 	component: './TaiChinh/Chi/DotChi',
+			// },
+			// {
+			// 	name: 'ChiTietChi',
+			// 	path: './chi-tiet-chi',
+			// 	// access: 'admin',
+			// 	component: './TaiChinh/Chi/ChiTietChi',
+			// },
+		],
+	},
+
+	{
+		name: 'UuDaiThanhToan',
+		path: './uu-dai-thanh-toan',
+		icon: 'ContainerOutlined',
+		routes: [
 			{
-				name: 'DotChi',
-				path: './dot-chi',
-				// access: 'admin',
-				component: './TaiChinh/Chi/DotChi',
+				name: 'DanhSachUuDai',
+				path: 'danh-sach-uu-dai',
+				component: './DanhMuc/UuDaiThanhToan',
 			},
 			{
-				name: 'ChiTietChi',
-				path: './chi-tiet-chi',
-				// access: 'admin',
-				component: './TaiChinh/Chi/ChiTietChi',
+				name: 'UuDaiUser',
+				path: 'sinh-vien-uu-dai',
+				component: './DanhMuc/UuDaiThanhToan/UuDaiUser',
 			},
 		],
 	},
-	{
-		name: 'Quy',
-		path: './quy',
-		// access: 'admin',
-		icon: 'BankOutlined',
-		component: './TaiChinh/Quy',
-	},
-	{
-		name: 'BaoCaoThongKe',
-		path: './bao-cao-thong-ke',
-		// access: 'admin',
-		icon: 'FileWordOutlined',
-		component: './TaiChinh/BaoCaoThongKe',
-	},
+
+	// {
+	// 	name: 'Quy',
+	// 	path: './quy',
+	// 	// access: 'admin',
+	// 	icon: 'BankOutlined',
+	// 	component: './TaiChinh/Quy',
+	// },
+	// {
+	// 	name: 'BaoCaoThongKe',
+	// 	path: './bao-cao-thong-ke',
+	// 	// access: 'admin',
+	// 	icon: 'FileWordOutlined',
+	// 	component: './TaiChinh/BaoCaoThongKe',
+	// },
 
 	{
 		path: '/notification',

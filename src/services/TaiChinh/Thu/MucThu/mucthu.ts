@@ -1,5 +1,5 @@
-import { ip3 } from '@/utils/ip';
 import axios from '@/utils/axios';
+import { ip3 } from '@/utils/ip';
 
 const url = 'muc-thu';
 
@@ -21,4 +21,8 @@ export async function importMucThu(file: any) {
 	const form = new FormData();
 	form.append('file', file);
 	return axios.post(`${ip3}/${url}/import/xlsx/v2`, form);
+}
+
+export async function dongBoMucThu(namHocId: string, payLoad: any) {
+	return axios.post(`${ip3}/${url}/nam-hoc/${namHocId}`, payLoad);
 }

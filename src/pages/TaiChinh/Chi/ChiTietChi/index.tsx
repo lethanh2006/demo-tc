@@ -11,7 +11,7 @@ import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu';
 import fileDownload from 'js-file-download';
 
 const ChiTietChiPage = () => {
-	const { setRecord, record, page, limit } = useModel('chitietchi');
+	const { setRecord, record, page, limit } = useModel('chi.chitietchi');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
 	const handleDetail = (rec: ChiTietChi.Record) => {
@@ -60,7 +60,7 @@ const ChiTietChiPage = () => {
 					},
 				]}
 				dependencies={[page, limit]}
-				modelName='chitietchi'
+				modelName='chi.chitietchi'
 				title='Chi tiết chi'
 				Form={Form}
 				widthDrawer={800}

@@ -1,31 +1,30 @@
-import type { EMaDoiTuongApDung } from '../../constant';
+import type { ECurrency, EMaDoiTuongApDung } from '../../constant';
 import type { KhoanThu } from '../KhoanThu/typings';
 
 declare module MucThu {
-	export interface Record {
+	export interface IRecord extends Partial<IRecord<EMaDoiTuongApDung>, string>, Partial<IRecord<EMaDinhKy>, string> {
 		_id: string;
-		currency: string; //'string';
+		currency: ECurrency;
 		unitAmount: number; // 0;
-		name: string; //'string';
-		code: string; //'string';
 		ma: string;
-		product: string;
-		khoanThu: KhoanThu.Record[]; // {};
+		name: string; //'string';
+		vietTat?: string;
+		maKhoanThu: string;
+		khoanThu: KhoanThu.IRecord;
 		active: boolean; // true;
-		loc: {
-			[EMaDoiTuongApDung]: any;
-		};
-		thang?: number;
-		quy?: number;
-		nam?: number;
-		hocKy?: string;
-		namHoc?: string;
-		metadata?: any;
-		mucThu: number[];
+		moTa?: string;
+		namHoc: string;
+		metaData?: any;
+		mucThu?: number[];
+
+		donViHanhChinh?: string;
+		vaiTro?: string;
+		hocHam?: string;
+		hocVi?: string;
 	}
 
 	export interface IDataImport {
-		dataInsert: Record[];
+		dataInsert: IRecord[];
 		danhSachLoi: {
 			dong: number;
 			loi: string[];

@@ -1,0 +1,172 @@
+import TableBase from '@/components/Table';
+import ButtonExtend from '@/components/Table/ButtonExtend';
+import { type IColumn } from '@/components/Table/typing';
+import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
+import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
+import { ETrangThaiDuyetMucHocPhi, titleMucThuTaiChinh } from '@/services/DaoTao/MucThuHocPhi/constant';
+import type { MucThuHocPhi } from '@/services/DaoTao/MucThuHocPhi/typing';
+import { inputFormat } from '@/utils/utils';
+import { DeleteOutlined, EditOutlined, RetweetOutlined } from '@ant-design/icons';
+import { Popconfirm } from 'antd';
+import { useState } from 'react';
+import { useModel } from 'umi';
+import SelectKhoaSinhVien from '../KhoaSinhVien/Select';
+import SelectNganhCoSo from '../Nganh/Select';
+import ConfirmKhoiTao from './components/ConfirmKhoiTao';
+import FormMucThuHocPhi from './components/Form';
+
+const MucThuHocPhiPage = () => {
+	const {
+		page,
+		limit,
+		handleEdit,
+		deleteModel,
+		formSubmiting,
+		khoiTaoMucThuHocPhiModel,
+		getModel,
+		setRecord,
+		setEdit,
+		setVisibleForm,
+	} = useModel('daotao.mucthuhocphi');
+	const { record: recKhoa } = useModel('daotao.khoasinhvien');
+	const { record: recNganh } = useModel('daotao.nganhdaotao');
+	const {
+		record: recNamHoc,
+		danhSach: danhSachNamHoc,
+		setRecord: setNamHoc,
+		getAllModel: getModelNamHoc,
+	} = useModel('daotao.namhoc');
+	const [viewKhoiTao, setViewKhoiTao] = useState<boolean>(false);
+
+	const getData = () =>
+		recNamHoc?.ma && getModel({ maKhoaSinhVien: recKhoa?.ma, maNganh: recNganh?.ma, maNamHoc: recNamHoc?.ma });
+
+	const handleKhoiTao = () => {
+		if (recNamHoc?._id) {
+			if (recNamHoc?.trangThaiDuyetMucHocPhi === ETrangThaiDuyetMucHocPhi.CHUA_KHOI_TAO)
+				khoiTaoMucThuHocPhiModel(recNamHoc?.ma).then(() => {
+					getData();
+					getModelNamHoc(false).then((rec) => setNamHoc(rec.find((item) => item._id === recNamHoc._id)));
+				});
+			else setViewKhoiTao(true);
+		}
+	};
+
+	const handleUpate = () => {
+		setEdit(false);
+		setRecord(undefined);
+		setVisibleForm(true);
+	};
+
+	const columns: IColumn<MucThuHocPhi.IRecord>[] = [
+		{
+			title: 'Ngành đào tạo',
+			dataIndex: 'maNganh',
+			width: 200,
+			render: (val, rec) => `${val} - ${rec.nganh?.ten ?? ''}`,
+			filterType: 'customselect',
+			filterCustomSelect: <SelectNganhCoSo multiple />,
+		},
+		{
+			title: 'Khóa sinh viên',
+			dataIndex: 'maKhoaSinhVien',
+			width: 150,
+			render: (val, rec) => rec.khoaSinhVien?.ten ?? val ?? <i>Khóa khác</i>,
+			filterType: 'customselect',
+			filterCustomSelect: <SelectKhoaSinhVien multiple />,
+		},
+		{
+			title: 'Mức thu cơ bản',
+			dataIndex: 'unitAmount',
+			align: 'right',
+			width: 120,
+			sortable: true,
+			render: (val, rec) => val && `${inputFormat(val)} ${rec.currency}`,
+		},
+		{
+			title: 'Thao tác',
+			align: 'center',
+			width: 90,
+			fixed: 'right',
+			render: (rec) => (
+				<>
+					<ButtonExtend tooltip='Chỉnh sửa' onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} />
+					<Popconfirm
+						onConfirm={() => deleteModel(rec._id, getData)}
+						title='Bạn có chắc chắn muốn mức thu học phí này?'
+						placement='topRight'
+					>
+						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+					</Popconfirm>
+				</>
+			),
+		},
+	];
+
+	const cols: IColumn<MucThuHocPhi.IRecord>[] = Object.entries(titleMucThuTaiChinh).map(([field, title]) => ({
+		title,
+		dataIndex: field as keyof MucThuHocPhi.IRecord,
+		width: 100,
+		sortable: true,
+	}));
+	columns.splice(3, 0, {
+		title: 'Hệ số thu',
+		width: cols.length * 100,
+		children: cols,
+	});
+
+	return (
+		<>
+			<TableBase
+				columns={columns}
+				params={{ maKhoaSinhVien: recKhoa?.ma, maNganh: recNganh?.ma, maNamHoc: recNamHoc?.ma }}
+				dependencies={[page, limit, recNamHoc?.ma, recKhoa?.ma, recNganh?.ma]}
+				modelName='daotao.mucthuhocphi'
+				title='Chính sách học phí'
+				Form={FormMucThuHocPhi}
+				widthDrawer={800}
+				deleteMany
+				rowSelection
+				formProps={{ getData }}
+				buttons={{ import: true, export: true, create: false }}
+				otherButtons={[
+					<>
+						{/* <ButtonExtend
+							onClick={handleKhoiTao}
+							icon={<RetweetOutlined />}
+							loading={formSubmiting}
+							key='khoiTao'
+							tooltip='Khởi tạo mức thu'
+						>
+							Khởi tạo
+						</ButtonExtend> */}
+
+						<ButtonExtend
+							onClick={handleUpate}
+							icon={<EditOutlined />}
+							loading={formSubmiting}
+							type='primary'
+							key='update'
+							notHideText
+						>
+							Cập nhật mức thu
+						</ButtonExtend>
+					</>,
+				]}
+			>
+				<FilterKhoaNganh notDefault>
+					<SelectNamHoc
+						isSetRecord={!recNamHoc?._id}
+						style={{ width: 200 }}
+						value={recNamHoc?._id}
+						onChange={(val) => setNamHoc(danhSachNamHoc.find((item) => item._id === val))}
+					/>
+				</FilterKhoaNganh>
+			</TableBase>
+
+			<ConfirmKhoiTao visibleForm={viewKhoiTao} setVisibleForm={setViewKhoiTao} onOk={() => getData()} />
+		</>
+	);
+};
+
+export default MucThuHocPhiPage;

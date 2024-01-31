@@ -1,0 +1,37 @@
+import { ip3 } from '@/utils/ip';
+import axios from 'axios';
+
+export const thongKeTheoHinhThucThanhToan = (payload?: { condition?: any; filters?: string[] }) => {
+	return axios.get(`${ip3}/transaction/thong-ke/hinh-thuc-thanh-toan`, { params: payload });
+};
+
+export const getSoDuViSinhVien = (ssoId: string) => {
+	return axios.get(`${ip3}/transaction/wallet/sinh-vien/${ssoId}`);
+};
+
+export const chuyenVienThanhToan = (payLoad: any) => {
+	return axios.post(`${ip3}/transaction/admin`, payLoad);
+};
+
+export const thongKeSoLuongGiaoDich = (type: 'ngay' | 'thang' | 'nam', payload: any) => {
+	return axios.get(`${ip3}/transaction/thong-ke?mode=${type}`, { params: payload });
+};
+
+export async function doiSoatNganHang(file: any) {
+	const files = file?.file?.fileList?.[0]?.originFileObj;
+	const form = new FormData();
+	form.append('file', files);
+	return axios.post(`${ip3}/transaction/doi-soat/du-lieu-ngan-hang`, form, {
+		responseType: 'arraybuffer',
+	});
+}
+
+// THANH TOÁN MOMO
+
+export async function getConfigMomo() {
+	return axios.get(`${ip3}/momo/config`);
+}
+
+export async function postThongTinMomo(payload: { identityCode: string; redirectUrl: string }) {
+	return axios.post(`${ip3}/momo/payment-url`, { ...payload, requestType: 'captureWallet' });
+}

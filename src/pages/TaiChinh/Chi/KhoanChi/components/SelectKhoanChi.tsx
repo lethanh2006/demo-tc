@@ -5,57 +5,57 @@ import { useModel } from 'umi';
 import FormNguonChi from './Form';
 
 const SelectKhoanChi = (props: {
-  value?: string;
-  onChange?: any;
-  hasCreate?: boolean;
-  multiple?: boolean;
+	value?: string;
+	onChange?: any;
+	hasCreate?: boolean;
+	multiple?: boolean;
+	selectMa?: boolean;
+	style?: React.CSSProperties;
+	disabled?: boolean;
 }) => {
-  const { value, onChange, hasCreate, multiple } = props;
-  const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } =
-    useModel('khoanchi');
+	const { value, onChange, hasCreate, multiple, selectMa, style, disabled } = props;
+	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('chi.khoanchi');
 
-  useEffect(() => {
-    if (!visibleForm) getAllModel();
-  }, [visibleForm]);
+	useEffect(() => {
+		if (!visibleForm) getAllModel();
+	}, [visibleForm]);
 
-  const onAddNew = () => {
-    setRecord(undefined);
-    setEdit(false);
-    setVisibleForm(true);
-  };
-  return (
-    <div style={{ display: 'flex', gap: 8 }}>
-      <div className={hasCreate !== false ? 'width-select-custom' : 'fullWidth'}>
-        <Select
-          mode={multiple ? 'multiple' : undefined}
-          value={value}
-          onChange={onChange}
-          options={danhSach.map((item) => ({
-            key: item._id,
-            value: item._id,
-            label: `${item.ten} - ${item.ma}`,
-          }))}
-          showSearch
-          optionFilterProp="label"
-          placeholder="Chọn khoản chi"
-        />
-      </div>
+	const onAddNew = () => {
+		setRecord(undefined);
+		setEdit(false);
+		setVisibleForm(true);
+	};
+	return (
+		<div style={{ display: 'flex', gap: 8 }}>
+			<div className={hasCreate !== false ? 'width-select-custom' : 'fullWidth'}>
+				<Select
+					mode={multiple ? 'multiple' : undefined}
+					value={value}
+					onChange={onChange}
+					options={danhSach.map((item) => ({
+						key: item._id,
+						value: selectMa ? item.ma : item._id,
+						label: `${item.ten} - ${item.ma}`,
+					}))}
+					disabled={disabled}
+					showSearch
+					optionFilterProp='label'
+					placeholder='Chọn khoản chi'
+					style={{ width: '100%', ...style }}
+					showArrow
+				/>
+			</div>
 
-      {hasCreate !== false ? (
-        <>
-          <Button icon={<PlusOutlined />} onClick={onAddNew} />
-          <Modal
-            visible={visibleForm}
-            bodyStyle={{ padding: 0 }}
-            footer={null}
-            onCancel={() => setVisibleForm(false)}
-          >
-            <FormNguonChi />
-          </Modal>
-        </>
-      ) : null}
-    </div>
-  );
+			{hasCreate !== false ? (
+				<>
+					<Button icon={<PlusOutlined />} onClick={onAddNew} />
+					<Modal visible={visibleForm} bodyStyle={{ padding: 0 }} footer={null} onCancel={() => setVisibleForm(false)}>
+						<FormNguonChi />
+					</Modal>
+				</>
+			) : null}
+		</div>
+	);
 };
 
 export default SelectKhoanChi;

@@ -8,8 +8,3 @@ export async function kichHoatDotThu(id: string) {
 export async function tatKichHoatDotThu(id: string) {
 	return axios.put(`${ip3}/dot-thu/${id}/inactive`);
 }
-export async function exportDotThu(id: string) {
-	return axios.get(`${ip3}/chi-tiet-thu/export/dot-thu/${id}`, {
-		responseType: 'arraybuffer',
-	});
-}

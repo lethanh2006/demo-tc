@@ -1,0 +1,78 @@
+import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
+import type { EMaTrangThaiThanhToan } from '../../constant';
+import type { DotThu } from '../DotThu/typings';
+import type { KhoanThu } from '../KhoanThu/typings';
+
+declare module HoaDon {
+	export interface IRecord extends IKhachHang {
+		_id: string;
+		identityCode: string;
+		ma?: string;
+
+		callBackUrl?: string;
+		status: EMaTrangThaiThanhToan;
+		soTienThue: number;
+		idDotThu: string;
+		dotThu?: DotThu.IRecord;
+		metadata?: Record;
+		moTa?: string;
+
+		ngayHetHanThanhToan: string;
+		urlBienLai?: string;
+		maBienLai?: string;
+		billItems?: IBillItem[];
+	}
+
+	interface IKhachHang {
+		userSsoId: string;
+		userFullname: string;
+		userCode: string;
+		userAddress: string;
+		userEmail: string;
+		userDOB: string;
+		userPhone: string;
+		userLopHanhChinh: string;
+		userMaKhoaSinhVien: string;
+		userMaNganh: string;
+		userMetadata?: Record;
+	}
+
+	export interface IBillItem {
+		_id: string;
+		billIdentityCode?: string;
+		// maNguonThu: string;
+		ten: string;
+
+		//Khoản thu
+		maKhoanThu: string;
+		tenKhoanThu: string;
+
+		//Mức thu
+		maMucThu: string;
+		unitAmount: number;
+		unitLabel: string;
+		quantity: number;
+		heSo: number;
+
+		amountDue: number;
+		amountDiscount: number;
+		amountPaid: number;
+		amountRemaining: number;
+
+		listUserUuDai?: Partial<UuDaiThanhToan.IUuDaiUser>[];
+		status: EMaTrangThaiThanhToan;
+	}
+
+	export interface TThongKeThu {
+		maKhoanThu: string;
+		khoanThu: KhoanThu.IRecord;
+		totalAmountDue: number;
+		totalAmountPaid: number;
+		totalAmountRemaining: number;
+		totalAmountDiscount: number;
+	}
+
+	export type TCondition = Partial<Pick<HoaDon.IRecord, 'idDotThu' | 'userMaKhoaSinhVien' | 'userMaNganh'>>;
+
+	export type TPostUuDaiHoaDon = { userUuDaiIds: string[]; identityCode: string };
+}

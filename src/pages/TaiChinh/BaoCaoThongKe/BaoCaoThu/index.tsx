@@ -12,15 +12,15 @@ import { useModel } from 'umi';
 import BaoCaoThuTheoDichVu from './BaoCaoThuTheoDichVu';
 import BaoCaoThuTheoNgay from './BaoCaoThuTheoNgay';
 import BaoCaoThuTheoTrangThai from './BaoCaoThuTheoTrangThai';
-import SelectnguonThu from '@/pages/TaiChinh/Thu/TaiChinhNguonThu/components/SelectnguonThu';
+import SelectnguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/SelectnguonThu';
 import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/SelectKhoanThu';
 import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/SelectDotThu';
 
 const BaoCaoThu = () => {
 	const { setFilterParams, filterParams } = useModel('thongketaichinh');
 	const [dataTongHop, setDataTongHop] = useState<{ tongPhaiThu: number; tongDaThu: number }>();
-	const { getAllModel: getAllKhoanThu } = useModel('khoanthu');
-	const { getAllModel: getAllDotThu } = useModel('dotthu');
+	const { getAllModel: getAllKhoanThu } = useModel('thu.khoanthu');
+	const { getAllModel: getAllDotThu } = useModel('thu.dotthu');
 	const [form] = Form.useForm<ThongKeTaiChinh.TFilterBaoCao>();
 	const currentYear = moment().year();
 
@@ -76,7 +76,7 @@ const BaoCaoThu = () => {
 		if (khoanThu) {
 			form.setFieldsValue({ dot: undefined });
 		}
-    //@ts-ignore
+		//@ts-ignore
 		getAllDotThu(false, undefined, { khoanThu });
 		onFinish();
 	};
@@ -112,7 +112,7 @@ const BaoCaoThu = () => {
 						/>
 					</Form.Item>
 
-					<Button  icon={<ExportOutlined />} onClick={onExport}>
+					<Button icon={<ExportOutlined />} onClick={onExport}>
 						Xuất thống kê
 					</Button>
 				</Row>

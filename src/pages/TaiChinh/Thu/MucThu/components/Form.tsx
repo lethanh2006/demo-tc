@@ -1,96 +1,78 @@
+import SelectHinhThuc from '@/pages/DaoTao/HinhThuc/Select';
+import SelectHocKy from '@/pages/DaoTao/HocKy/Select';
+import SelectKhoaSinhVien from '@/pages/DaoTao/KhoaSinhVien/Select';
+import SelectLopHanhChinhDebounce from '@/pages/DaoTao/LopHanhChinh/SelectDebounce';
+import SelectLopHocPhanDebounce from '@/pages/DaoTao/LopHocPhan/SelectDebounce';
+import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
+import SelectNganhCoSo from '@/pages/DaoTao/Nganh/Select';
+import SelectSinhVienDebounce from '@/pages/DaoTao/SinhVien/Select';
+import SelectTrinhDo from '@/pages/DaoTao/TrinhDo/Select';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
-import { EDinhKy, EDoiTuongApDung, EMaDinhKy, EMaDoiTuongApDung } from '@/services/TaiChinh/constant';
+import { ECurrency, EDinhKy, EDoiTuongApDung, EMaDinhKy, EMaDoiTuongApDung } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
-import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
-import { Button, Card, Col, Form, Input, InputNumber, Row, Select } from 'antd';
+import { Button, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
 
-const FormItem = (props: any) => {
+const FormItem = (props: {
+	maKhoanThu?: string;
+	onOk?: (val: MucThu.IRecord) => void;
+	isDongBo?: boolean;
+	visible?: boolean;
+	setVisible?: (val: boolean) => void;
+}) => {
 	const [form] = Form.useForm();
-	const { khoanThu: khoanThuCoDinh } = props;
-	const title: string = props.title;
-	const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting, visibleForm } =
-		useModel('mucthu');
-	const { danhSach: danhSachKhoanThu, record: recordKhoanThu, setRecord: setRecordKhoanThu } = useModel('khoanthu');
+	const { maKhoanThu: khoanThuCoDinh, isDongBo, onOk } = props;
 	const {
-		getAllNamHocModel,
-		getAllLopTinChiModel,
-		getAllLopHanhChinhModel,
-		getAllNganhModel,
-		getAllKhoaModel,
-		getAllHocKyModel,
-		getAllHinhThucDaoTaoModel,
-		getAllNienKhoaModel,
-	} = useModel('odoo');
-	const [danhSachNamHoc, setDanhSachNamHoc] = useState<OdooObject.INamHoc[]>([]);
-	const [danhSachHeDaoTao, setDanhSachHeDaoTao] = useState<OdooObject.IHinhThucDaoTao[]>([]);
-	const [danhSachNienKhoa, setDanhSachNienKhoa] = useState<OdooObject.IKhoaSinhVien[]>([]);
-	const [danhSachNganh, setDanhSachNganh] = useState<OdooObject.INganh[]>([]);
-	const [danhSachKhoa, setDanhSachKhoa] = useState<OdooObject.IKhoa[]>([]);
-	const [danhSachHocKy, setDanhSachHocKy] = useState<OdooObject.IHocKy[]>([]);
-	const [danhSachLopHanhChinh, setDanhSachLopHanhChinh] = useState<OdooObject.ILopHanhChinh[]>([]);
-	const [danhSachLopTinChi, setDanhSachLopTinChi] = useState<OdooObject.ILopTinChi[]>([]);
-	const [donViTienTe, setDonViTienTe] = useState<string>('VNĐ');
-	const [unitAmount, setUnitAmount] = useState<number>(0);
+		record,
+		setVisibleForm: setVisibleModel,
+		edit,
+		postModel,
+		putModel,
+		getModel,
+		formSubmiting,
+		visibleForm: visibleModel,
+	} = useModel('thu.mucthu');
+	const { danhSach: danhSachKhoanThu, record: recordKhoanThu, setRecord: setRecordKhoanThu } = useModel('thu.khoanthu');
+	const { record: recNamHoc } = useModel('daotao.namhoc');
+	const [donViTienTe, setDonViTienTe] = useState<ECurrency>(ECurrency.VND);
+	const visibleForm = props.visible ?? visibleModel;
+	const setVisibleForm = props.setVisible ?? setVisibleModel;
+	// const unitAmount = Form.useWatch('unitAmount', form);
 
-	const onChangeKhoanThu = (value: string) => {
-		const kt = danhSachKhoanThu?.find((item) => item._id === value);
-		setRecordKhoanThu(kt);
-		if (kt?.dinhKy === EDinhKy.NAM_HOC && !danhSachNamHoc.length)
-			getAllNamHocModel(['id', 'ten_nam_hoc']).then(setDanhSachNamHoc);
-		else if (kt?.dinhKy === EDinhKy.HOC_KY && !danhSachHocKy.length)
-			getAllHocKyModel(['id', 'ma_ky_nam_hoc']).then(setDanhSachHocKy);
-
-		const loc = kt?.thuocTinhLoc;
-		if (loc?.includes(EMaDoiTuongApDung.LOP_TIN_CHI) && !danhSachLopTinChi.length)
-			getAllLopTinChiModel(['id', 'ma_lop']).then(setDanhSachLopTinChi);
-		if (loc?.includes(EMaDoiTuongApDung.LOP_HANH_CHINH) && !danhSachLopHanhChinh.length)
-			getAllLopHanhChinhModel(['id', 'ten_lop_hanh_chinh']).then(setDanhSachLopHanhChinh);
-		if (loc?.includes(EMaDoiTuongApDung.NGANH) && !danhSachNganh.length)
-			getAllNganhModel(['id', 'name']).then(setDanhSachNganh);
-		if (loc?.includes(EMaDoiTuongApDung.KHOA) && !danhSachKhoa.length)
-			getAllKhoaModel(['id', 'ten_don_vi', 'ma_don_vi']).then(setDanhSachKhoa);
-		if (loc?.includes(EMaDoiTuongApDung.NIEN_KHOA) && !danhSachNienKhoa.length)
-			getAllNienKhoaModel(['id', 'ten_hien_thi']).then(setDanhSachNienKhoa);
-		if (loc?.includes(EMaDoiTuongApDung.HINH_THUC_DAO_TAO) && !danhSachHeDaoTao.length)
-			getAllHinhThucDaoTaoModel(['id', 'ten_hinh_thuc_dao_tao']).then(setDanhSachHeDaoTao);
-	};
+	const getData = () => getModel({ namHoc: recNamHoc?.ma, maKhoanThu: khoanThuCoDinh });
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
 		else if (record?._id) form.setFieldsValue(record);
-		form.setFieldsValue({ khoanThu: khoanThuCoDinh ?? record?.product });
-		form.setFieldsValue({ product: khoanThuCoDinh ?? recordKhoanThu?._id });
-		setUnitAmount(record?.unitAmount ?? 0);
+		setDonViTienTe(record?.currency ?? ECurrency.VND);
 	}, [record?._id, visibleForm]);
 
-	useEffect(() => {
-		setDonViTienTe(record?.currency ?? 'VNĐ');
-		if (record?.product || khoanThuCoDinh) onChangeKhoanThu(khoanThuCoDinh ?? record?.product);
-		else setRecordKhoanThu(undefined);
-	}, [record?._id, khoanThuCoDinh]);
-
-	const onFinish = async (values: MucThu.Record) => {
-		const payload = {
+	const onFinish = async (values: MucThu.IRecord) => {
+		const payload: MucThu.IRecord = {
 			...values,
-			kichHoat: true,
+			namHoc: recNamHoc?.ma ?? '',
+			maKhoanThu: khoanThuCoDinh ?? values.maKhoanThu,
+			active: true,
 			currency: donViTienTe,
 		};
 
-		if (edit) {
-			putModel(record?._id ?? '', payload, () => getModel({ product: khoanThuCoDinh }))
-				.then()
-				.catch((er) => console.log(er));
-		} else
-			postModel(payload, () => getModel({ product: khoanThuCoDinh }))
-				.then(() => {
-					if (!khoanThuCoDinh) setRecordKhoanThu(undefined);
-				})
-				.catch((er) => console.log(er));
+		if (isDongBo) {
+			if (onOk) onOk(payload);
+		} else {
+			if (edit) {
+				putModel(record?.ma ?? '', payload, getData)
+					.then()
+					.catch((er) => console.log(er));
+			} else
+				postModel(payload, getData)
+					.then()
+					.catch((er) => console.log(er));
+		}
 	};
 
 	const selectAfter = (
@@ -98,66 +80,37 @@ const FormItem = (props: any) => {
 			value={donViTienTe}
 			onChange={(value) => setDonViTienTe(value)}
 			style={{ width: 80 }}
-			options={['VNĐ', 'USD'].map((item) => ({ key: item, value: item, label: item }))}
+			options={Object.values(ECurrency).map((item) => ({ key: item, value: item, label: item }))}
 		/>
 	);
 
-	const selectDoiTuongApDung = (maDoiTuongApDung: EMaDoiTuongApDung) => {
-		return (
-			<Col md={12} key={maDoiTuongApDung}>
-				<Form.Item
-					name={['loc', maDoiTuongApDung]}
-					label={EDoiTuongApDung[maDoiTuongApDung]}
-					rules={[...rules.required]}
-				>
-					<Select
-						placeholder={`Chọn ${EDoiTuongApDung[maDoiTuongApDung].toLowerCase()}`}
-						showSearch
-						optionFilterProp='label'
-						options={
-							maDoiTuongApDung === EMaDoiTuongApDung.LOP_TIN_CHI
-								? danhSachLopTinChi.map((item) => ({
-										key: item.id,
-										value: item.id.toString(),
-										label: item.ma_lop,
-								  }))
-								: maDoiTuongApDung === EMaDoiTuongApDung.LOP_HANH_CHINH
-								? danhSachLopHanhChinh.map((item) => ({
-										key: item.id,
-										value: item.id.toString(),
-										label: item.ten_lop_hanh_chinh,
-								  }))
-								: maDoiTuongApDung === EMaDoiTuongApDung.NGANH
-								? danhSachNganh.map((item) => ({
-										key: item.id,
-										value: item.id.toString(),
-										label: item.name?.[1],
-								  }))
-								: maDoiTuongApDung === EMaDoiTuongApDung.KHOA
-								? danhSachKhoa.map((item) => ({
-										key: item.id,
-										value: item.id.toString(),
-										label: item.ma_don_vi + ' - ' + item.ten_don_vi,
-								  }))
-								: maDoiTuongApDung === EMaDoiTuongApDung.HINH_THUC_DAO_TAO
-								? danhSachHeDaoTao.map((item) => ({
-										key: item.id,
-										value: item.id.toString(),
-										label: item.ten_hinh_thuc_dao_tao,
-								  }))
-								: maDoiTuongApDung === EMaDoiTuongApDung.NIEN_KHOA
-								? danhSachNienKhoa.map((item) => ({
-										key: item.id,
-										value: item.id.toString(),
-										label: item.ten_hien_thi,
-								  }))
-								: undefined
-						}
-					/>
-				</Form.Item>
-			</Col>
-		);
-	};
+	const selectDoiTuongApDung = (maDoiTuongApDung: EMaDoiTuongApDung) => (
+		<Col md={12} key={maDoiTuongApDung}>
+			<Form.Item name={maDoiTuongApDung} label={EDoiTuongApDung[maDoiTuongApDung]} rules={[...rules.required]}>
+				{maDoiTuongApDung === EMaDoiTuongApDung.HINH_THUC_DAO_TAO ? (
+					<SelectHinhThuc selectMa />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.TRINH_DO_DAO_TAO ? (
+					<SelectTrinhDo selectMa />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.NIEN_KHOA ? (
+					<SelectKhoaSinhVien selectMa />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.NGANH ? (
+					<SelectNganhCoSo selectMa />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.NAM_HOC ? (
+					<SelectNamHoc selectMa />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.HOC_KY ? (
+					<SelectHocKy selectMa />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.LOP_HANH_CHINH ? (
+					<SelectLopHanhChinhDebounce />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.LOP_TIN_CHI ? (
+					<SelectLopHocPhanDebounce />
+				) : maDoiTuongApDung === EMaDoiTuongApDung.KHOA ? (
+					<SelectDonVi />
+				) : (
+					<SelectSinhVienDebounce />
+				)}
+			</Form.Item>
+		</Col>
+	);
 
 	const selectDinhKy = (dinhKy: EDinhKy) => (
 		<Form.Item name={EMaDinhKy[dinhKy]} label={dinhKy} rules={[...rules.required]}>
@@ -167,30 +120,18 @@ const FormItem = (props: any) => {
 						? _.range(2023, 2033).map((item) => ({
 								key: item,
 								value: item,
-								label: item,
+								label: item.toString(),
 						  }))
 						: dinhKy === EDinhKy.QUY
 						? _.range(1, 5).map((item) => ({
 								key: item,
 								value: item,
-								label: item,
+								label: item.toString(),
 						  }))
-						: dinhKy === EDinhKy.THANG
-						? _.range(1, 13).map((item) => ({
+						: _.range(1, 13).map((item) => ({
 								key: item,
 								value: item,
-								label: item,
-						  }))
-						: dinhKy === EDinhKy.NAM_HOC
-						? danhSachNamHoc.map((item) => ({
-								key: item.id,
-								value: item.id,
-								label: item.ten_nam_hoc,
-						  }))
-						: danhSachHocKy.map((item) => ({
-								key: item.id,
-								value: item.id,
-								label: item.ma_ky_nam_hoc,
+								label: item.toString(),
 						  }))
 				}
 				placeholder={`Chọn ${dinhKy?.toLowerCase()}`}
@@ -201,107 +142,125 @@ const FormItem = (props: any) => {
 	);
 
 	return (
-		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
-			<Form onFinish={onFinish} form={form} layout='vertical'>
-				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
-					<Col md={12}>
-						<Form.Item name='name' label='Tên mức thu' rules={[...rules.required, ...rules.text, ...rules.length(250)]}>
-							<Input placeholder='Tên mức thu' />
-						</Form.Item>
-					</Col>
-					<Col md={12}>
-						<Form.Item name='ma' label='Mã mức thu' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
-							<Input placeholder='Mã mức thu' />
-						</Form.Item>
-					</Col>
+		<Form onFinish={onFinish} form={form} layout='vertical'>
+			<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+				<Col md={24}>
+					<Form.Item hidden={isDongBo} label='Năm học' rules={[...rules.required]}>
+						<Input value={recNamHoc?.ten} disabled />
+					</Form.Item>
+				</Col>
+				<Col md={12}>
+					<Form.Item name='ma' label='Mã mức thu' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
+						<Input placeholder='Nhập mã mức thu' disabled={edit} />
+					</Form.Item>
+				</Col>
+				<Col md={12}>
+					<Form.Item name='name' label='Tên mức thu' rules={[...rules.required, ...rules.text, ...rules.length(250)]}>
+						<Input placeholder='Nhập tên mức thu' />
+					</Form.Item>
+				</Col>
 
-					<Col md={12}>
-						<Form.Item name='unitAmount' label='Mức thu' rules={[...rules.required]}>
-							<InputNumber
-								onChange={(val) => {
-									if (val) setUnitAmount(val);
-								}}
-								placeholder='Mức thu'
-								min={0}
-								max={1000000000000}
-								addonAfter={selectAfter}
-								style={{ width: '100%' }}
-								formatter={inputFormat}
-								parser={inputParse}
+				<Col md={12}>
+					{!!khoanThuCoDinh ? (
+						<Form.Item label='Loại khoản thu'>
+							<Input
+								value={
+									recordKhoanThu?._id ? `${recordKhoanThu?.name ?? ''} - ${recordKhoanThu.ma ?? ''}` : khoanThuCoDinh
+								}
+								disabled
 							/>
 						</Form.Item>
-					</Col>
-
-					<Col md={12}>
-						<Form.Item name='product' label='Loại khoản thu' rules={[...rules.required]} >
-							<SelectKhoanThu onChange={onChangeKhoanThu} disabled={!!khoanThuCoDinh} />
+					) : (
+						<Form.Item name='maKhoanThu' label='Loại khoản thu' rules={[...rules.required]}>
+							<SelectKhoanThu
+								onChange={(val) => setRecordKhoanThu(danhSachKhoanThu.find((item) => item.ma === val))}
+								selectMa
+							/>
 						</Form.Item>
-					</Col>
-				</Row>
+					)}
+				</Col>
 
-				{recordKhoanThu?.dinhKy ? (
-					<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
-						<Col span={24}>
-							<b>Định kỳ</b>
-						</Col>
-						<Col md={12}>{selectDinhKy(recordKhoanThu.dinhKy)}</Col>
-					</Row>
-				) : null}
+				<Col md={12}>
+					<Form.Item name='unitAmount' label='Mức thu' rules={[...rules.required]}>
+						<InputNumber
+							placeholder='Nhập mức thu'
+							min={0}
+							max={1000000000000}
+							addonAfter={selectAfter}
+							style={{ width: '100%' }}
+							formatter={inputFormat}
+							parser={inputParse}
+						/>
+					</Form.Item>
+				</Col>
+			</Row>
 
-				{recordKhoanThu?.thuocTinhLoc && recordKhoanThu.thuocTinhLoc?.length ? (
-					<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
-						<Col span={24}>
-							<b>Đối tượng áp dụng</b>
-						</Col>
-						{Object.entries(EMaDoiTuongApDung).map(([val, item]) =>
-							recordKhoanThu?.thuocTinhLoc?.includes(item) ? selectDoiTuongApDung(item) : null,
-						)}
-					</Row>
-				) : null}
-
-				<Row>
-					<Col span={24}>Danh sách mức thu khác</Col>
+			{recordKhoanThu?.dinhKy ? (
+				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
-						<Form.List name='mucThu'>
-							{(fields, { add, remove }, { errors }) => (
-								<>
-									{fields.map((field, index) => (
-										<Form.Item label={`Mức thu ${index + 1}`} required={false} key={field.key}>
-											<Form.Item noStyle {...field} rules={[...rules.required]}>
+						<div className='fw500'>Định kỳ</div>
+					</Col>
+					<Col md={12}>{selectDinhKy(recordKhoanThu.dinhKy)}</Col>
+				</Row>
+			) : null}
+
+			{recordKhoanThu?.thuocTinhLoc && recordKhoanThu.thuocTinhLoc?.length ? (
+				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+					<Col span={24}>
+						<div className='fw500'>Đối tượng áp dụng</div>
+					</Col>
+					{Object.values(EMaDoiTuongApDung).map((item) =>
+						recordKhoanThu?.thuocTinhLoc?.includes(item) ? selectDoiTuongApDung(item) : null,
+					)}
+				</Row>
+			) : null}
+
+			{/* <Row gutter={[8, 0]}>
+					<Col span={24}>
+						<div className='fw500'>Danh sách mức thu khác</div>
+					</Col>
+
+					<Form.List name='mucThu'>
+						{(fields, { add, remove }, { errors }) => (
+							<>
+								{fields.map((field, index) => (
+									<React.Fragment key={field.key}>
+										<Col span={22}>
+											<Form.Item {...field} rules={[...rules.required]} label={`Mức thu ${index + 1}`}>
 												<InputNumber
-													style={{ width: '95%', marginRight: 4 }}
+													style={{ width: '100%' }}
 													addonAfter={selectAfter}
-													formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+													parser={inputParse}
+													formatter={inputFormat}
 													min={0}
 													max={unitAmount}
-													placeholder='Mức thu'
+													placeholder='Nhập mức thu'
 												/>
 											</Form.Item>
-											{fields.length > 0 ? (
-												<Button type='primary' danger onClick={() => remove(field.name)} icon={<MinusOutlined />} />
-											) : null}
-										</Form.Item>
-									))}
+										</Col>
+										<Col span={2} style={{ display: 'flex', alignItems: 'center' }}>
+											<Button type='link' danger onClick={() => remove(field.name)} icon={<DeleteOutlined />} />
+										</Col>
+									</React.Fragment>
+								))}
 
-									<Button type='dashed' onClick={() => add()} style={{ width: '100%' }} icon={<PlusOutlined />}>
-										Thêm mức thu khác
-									</Button>
+								<Button type='dashed' onClick={() => add()} style={{ width: '100%' }} icon={<PlusOutlined />}>
+									Thêm mức thu khác
+								</Button>
 
-									<Form.ErrorList errors={errors} />
-								</>
-							)}
-						</Form.List>
-					</Col>
-				</Row>
+								<Form.ErrorList errors={errors} />
+							</>
+						)}
+					</Form.List>
+				</Row> */}
 
-				<div className='form-footer'>
-					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						{!edit ? 'Thêm mới ' : 'Lưu lại'}
-					</Button>
-					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
-				</div>
-			</Form>
-		</Card>
+			<div className='form-footer'>
+				<Button loading={formSubmiting} htmlType='submit' type='primary'>
+					{!edit ? 'Thêm mới ' : 'Lưu lại'}
+				</Button>
+				<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+			</div>
+		</Form>
 	);
 };
 

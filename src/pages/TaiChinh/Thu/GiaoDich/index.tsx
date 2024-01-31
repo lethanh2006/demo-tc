@@ -1,89 +1,195 @@
+import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import TableBase from '@/components/Table';
-import { type IColumn } from '@/components/Table/typing';
-import { ELoaiThanhToan } from '@/services/TaiChinh/constant';
-import { MapKeyLoaiThanhToan } from '@/services/TaiChinh/constant';
-import { inputFormat } from '@/utils/utils';
+import ModalExport from '@/components/Table/Export';
+import { EOperatorType } from '@/components/Table/constant';
+import type { IColumn, TFilter } from '@/components/Table/typing';
+import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
+import {
+	ETransactionPaymentType,
+	ETransactionStatus,
+	ETransactionType,
+	colorTransactionStatus,
+	colorTransactionType,
+	transactionPaymentLabel,
+	transactionStatus,
+	transactionType,
+} from '@/services/TaiChinh/constant';
+import { formatPhoneNumber, inputFormat } from '@/utils/utils';
+import { BankOutlined, ExportOutlined } from '@ant-design/icons';
+import { Button, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
+import { useState } from 'react';
 import { useModel } from 'umi';
+import ModalDoiSoatNganHang from './components/ModalDoiSoatNganHang';
 
-const GiaoDichPage = (props: { dotThu?: string }) => {
-	const { getModel, page, limit, condition } = useModel('giaodich');
+const GiaoDichPage = (props: { idDotThu?: string }) => {
+	const { getModel, page, limit, filters, setFilters } = useModel('thu.giaodich');
+	const [visibleTraCuu, setVisibleTraCuu] = useState<boolean>(false);
+	const [kieuThanhToan, setKieuThanhToan] = useState<ETransactionType | undefined>(ETransactionType.DEPOSIT);
+	const [visibleExport, setVisibleExport] = useState(false);
+	const { idDotThu } = props;
+	const filterDate = filters?.find(
+		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
+	)?.values;
 
-	const getData = () => {
-		getModel({ dotThu: props?.dotThu });
+	const getData = () => getModel({ type: kieuThanhToan, idDotThu });
+
+	const onChangeDate = (val: any) => {
+		const temp: TFilter<GiaoDich.IRecord>[] = [...(filters ?? [])].filter((item) => item.field !== 'transactionDate');
+		if (Array.isArray(val) && val.length === 2)
+			temp.push({
+				active: true,
+				field: 'transactionDate',
+				values: [moment(val[0]).startOf('d').toISOString(), moment(val[0]).endOf('d').toISOString()],
+				operator: EOperatorType.BETWEEN,
+			});
+		setFilters(temp);
 	};
 
-	const columns: IColumn<any>[] = [
+	const columns: IColumn<GiaoDich.IRecord>[] = [
 		{
-			title: 'Mã TT',
+			title: 'Mã GD',
 			dataIndex: 'identityCode',
-			width: 80,
+			width: 100,
 			align: 'center',
 			filterType: 'string',
 		},
 		{
-			title: 'Họ và tên',
-			dataIndex: 'customerInfo.name',
-			// dataIndex: ['customerInfo','name'],
-			width: 120,
+			title: 'Mã SV',
+			dataIndex: 'userCode',
+			width: 100,
+			align: 'center',
 			filterType: 'string',
-			// filterData:['customerInfo','name'],
-			render: (val, recordVal) => recordVal?.customerInfo?.name,
 		},
 		{
-			title: 'CCCD',
-			dataIndex: 'customerInfo.cmtCccd',
-			width: 120,
+			title: 'Họ tên',
+			dataIndex: 'userFullname',
+			width: 160,
 			filterType: 'string',
-			render: (val, recordVal) => recordVal?.customerInfo?.cmtCccd,
 		},
 		{
-			title: 'Địa chỉ',
-			dataIndex: ['customerInfo', 'address'],
-			width: 220,
+			title: 'SĐT',
+			dataIndex: 'userPhone',
+			width: 120,
+			filterType: 'string',
+			render: (val) => val && formatPhoneNumber(val),
+		},
+		{
+			title: 'Nội dung',
+			dataIndex: 'name',
+			width: 180,
+			filterType: 'string',
+		},
+		{
+			title: 'Phân loại',
+			dataIndex: 'type',
+			align: 'center',
+			width: 100,
+			render: (val: ETransactionType) => val && <Tag color={colorTransactionType[val]}>{transactionType[val]}</Tag>,
+			hide: !!kieuThanhToan,
 		},
 		{
 			title: 'Số tiền',
-			dataIndex: 'paidHistory.amountPaid',
-			width: 150,
-			// sortable:true,
-			filterType: 'number',
-			render: (val, recordVal) => `${inputFormat(recordVal?.paidHistory?.amountPaid)} VNĐ`,
-		},
-		{
-			title: 'Thời gian',
-			dataIndex: 'paidHistory.transactionDate',
+			dataIndex: 'amount',
 			width: 120,
-			align: 'center',
-			// sortable: true,
-			filterType: 'datetime',
-			render: (val, recordVal) =>
-				recordVal?.paidHistory?.transactionDate
-					? moment(recordVal?.paidHistory?.transactionDate).format('HH:mm DD/MM/YYYY')
-					: 'Không có dữ liệu',
+			filterType: 'number',
+			align: 'right',
+			sortable: true,
+			render: (val) => `${inputFormat(val)} VND`,
 		},
-		{ title: 'Người thực hiện', dataIndex: ['paidHistory', 'nguoiThucHien', 'hoTen'], width: 120 },
 		{
 			title: 'Hình thức',
-			dataIndex: 'paidHistory.paymentType',
+			dataIndex: 'paymentType',
 			width: 120,
 			filterType: 'select',
-			filterData: Object.values(ELoaiThanhToan)?.map((val) => ({ label: MapKeyLoaiThanhToan?.[val], value: val })),
-			render: (val: ELoaiThanhToan, recordVal) =>
-				MapKeyLoaiThanhToan?.[recordVal?.paidHistory?.paymentType as ELoaiThanhToan] ?? '',
+			filterData: Object.values(ETransactionPaymentType)?.map((val) => ({
+				label: transactionPaymentLabel[val],
+				value: val,
+			})),
+			render: (val: ETransactionPaymentType) => transactionPaymentLabel[val] ?? '',
+		},
+		{
+			title: 'Trạng thái',
+			dataIndex: 'status',
+			width: 140,
+			align: 'center',
+			filterType: 'select',
+			filterData: Object.values(ETransactionStatus)?.map((val) => ({
+				label: transactionStatus[val],
+				value: val,
+			})),
+			render: (val: ETransactionStatus) => (
+				<Tag color={colorTransactionStatus[val]}>{transactionStatus[val] ?? ''}</Tag>
+			),
+		},
+		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
+		{
+			title: 'Thực hiện',
+			dataIndex: 'createdAt',
+			width: 120,
+			align: 'center',
+			filterType: 'datetime',
+			sortable: true,
+			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
+		},
+		{
+			title: 'Hoàn thành',
+			dataIndex: 'transactionDate',
+			width: 120,
+			align: 'center',
+			filterType: 'datetime',
+			sortable: true,
+			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
 		},
 	];
 
 	return (
-		<TableBase
-			hideCard={!!props.dotThu}
-			buttons={{ create: false }}
-			columns={columns}
-			getData={getData}
-			dependencies={[page, limit, condition, props.dotThu]}
-			modelName='giaodich'
-			title={'Lịch sử thanh toán'}
-		/>
+		<>
+			<TableBase
+				hideCard={!!props.idDotThu}
+				buttons={{ create: false }}
+				columns={columns}
+				getData={getData}
+				dependencies={[page, limit, kieuThanhToan, idDotThu]}
+				modelName='thu.giaodich'
+				title='Lịch sử giao dịch'
+				otherButtons={[
+					<Button icon={<ExportOutlined />} onClick={() => setVisibleExport(true)} key='import'>
+						Xuất dữ liệu
+					</Button>,
+					<Button icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)} key='doi-soat'>
+						Đối soát ngân hàng
+					</Button>,
+				]}
+			>
+				<Space wrap style={{ marginBottom: 12 }}>
+					<span>Thời gian giao dịch thành công</span>
+					<MyDateRangePicker value={filterDate as any} onChange={(val: any) => onChangeDate(val)} allowClear />
+					<Segmented
+						value={kieuThanhToan || '1'}
+						onChange={(val) => setKieuThanhToan(val === '1' ? undefined : (val as ETransactionType))}
+						options={[
+							...[ETransactionType.DEPOSIT, ETransactionType.INTERNAL, ETransactionType.REFUND].map((item) => ({
+								value: item,
+								label: transactionType[item],
+							})),
+							{ value: '1', label: 'Tất cả giao dịch' },
+						]}
+					/>
+				</Space>
+			</TableBase>
+
+			<ModalExport
+				visible={visibleExport}
+				modelName='thu.giaodich'
+				onCancel={() => setVisibleExport(false)}
+				fileName='Danh sách giao dịch'
+				filters={filters}
+				condition={{ type: kieuThanhToan, idDotThu }}
+			/>
+
+			<ModalDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} />
+		</>
 	);
 };
 

@@ -3,15 +3,17 @@ import { AppModules, EModuleKey } from '@/services/base/constant';
 const ipRoot = APP_CONFIG_IP_ROOT; // ip dev
 
 // Ip Chính => Mặc định dùng trong các useInitModel
-const ip3 = ipRoot + 'tai-chinh-api'; // ip dev
-// const ip3 = 'http://192.168.1.77:3067';
+const ip3 = ipRoot + 'tai-chinh-api-v2'; // ip dev
+// const ip3 = 'http://192.168.1.81:3000';
 
 // Ip khác
+const ipDaoTao = ipRoot + 'qldt';
 const ipCore = ipRoot + 'core';
 const ipNhanSu = ipRoot + 'tcns'; // ip dev
 
 const ipNotif = ipRoot + 'notification'; // ip dev
 const ipSlink = ipRoot + 'slink'; // ip dev
+// const ipSlink = 'http://192.168.1.54:3005'; // ip dev
 
 const currentRole = EModuleKey.TC;
 const oneSignalRole = EModuleKey.CONG_CAN_BO;
@@ -28,6 +30,7 @@ const oneSignalClient = APP_CONFIG_ONE_SIGNAL_ID;
 
 export {
 	ip3,
+	ipDaoTao,
 	ipNotif,
 	ipSlink,
 	currentRole,

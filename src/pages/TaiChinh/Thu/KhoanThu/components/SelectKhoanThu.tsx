@@ -1,79 +1,60 @@
-import { PlusOutlined } from '@ant-design/icons';
-import { Button, Modal, Select } from 'antd';
+import { EOperatorType } from '@/components/Table/constant';
+import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
+import { Select } from 'antd';
 import React, { useEffect } from 'react';
 import { useModel } from 'umi';
-import FormNguonChi from './Form';
-import { EOperatorType } from '@/components/Table/constant';
 
 const SelectKhoanThu = (props: {
 	value?: string;
-	onChange?: any;
-	hasCreate?: boolean;
+	onChange?: (val: string) => void;
 	multiple?: boolean;
-  allowClear?: boolean;
+	allowClear?: boolean;
 	disabled?: boolean;
-	condition?: { nguonThu?: string };
+	condition?: Partial<KhoanThu.IRecord>;
 	filters?: { nguonThus?: string[] };
-  style?: React.CSSProperties;
+	style?: React.CSSProperties;
+	selectMa?: boolean;
 }) => {
-	const { value, onChange, hasCreate, multiple, disabled, condition, filters,style,allowClear } = props;
-	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('khoanthu');
+	const { value, onChange, multiple, disabled, condition, filters, style, allowClear, selectMa } = props;
+	const { danhSach, getAllModel, loading } = useModel('thu.khoanthu');
 
 	useEffect(() => {
-		if (!visibleForm)
-			getAllModel(
-				false,
-				undefined,
-				condition,
-				filters
-					? [
-							{
-								active: true,
-								field: 'nguonThu',
-								values: filters?.nguonThus ?? [],
-								operator: EOperatorType.INCLUDE,
-							},
-					  ]
-					: undefined,
-			);
-	}, [visibleForm, JSON.stringify(condition), JSON.stringify(filters)]);
-
-	const onAddNew = () => {
-		setRecord(undefined);
-		setEdit(false);
-		setVisibleForm(true);
-	};
+		getAllModel(
+			false,
+			undefined,
+			condition,
+			filters
+				? [
+						{
+							active: true,
+							field: 'maNguonThu',
+							values: filters?.nguonThus ?? [],
+							operator: EOperatorType.INCLUDE,
+						},
+				  ]
+				: undefined,
+		);
+	}, [JSON.stringify(condition), JSON.stringify(filters)]);
 
 	return (
-		<div style={{ display: 'flex', gap: 8 }}>
-			<div className={hasCreate !== false ? 'width-select-custom' : 'fullWidth'}>
-				<Select
-					mode={multiple ? 'multiple' : undefined}
-					value={value}
-          style={style}
-					disabled={disabled}
-          allowClear={allowClear}
-					onChange={onChange}
-					options={danhSach.map((item) => ({
-						key: item._id,
-						value: item._id,
-						label: `${item.name} - ${item.code}`,
-					}))}
-					showSearch
-					optionFilterProp='label'
-					placeholder='Chọn loại khoản thu'
-				/>
-			</div>
-
-			{hasCreate !== false ? (
-				<>
-					<Button icon={<PlusOutlined />} onClick={onAddNew} />
-					<Modal visible={visibleForm} bodyStyle={{ padding: 0 }} footer={null} onCancel={() => setVisibleForm(false)}>
-						<FormNguonChi title='khoản thu' />
-					</Modal>
-				</>
-			) : null}
-		</div>
+		<Select
+			mode={multiple ? 'multiple' : undefined}
+			value={value}
+			style={style}
+			disabled={disabled}
+			allowClear={allowClear}
+			onChange={onChange}
+			options={danhSach.map((item) => ({
+				key: item._id,
+				value: selectMa ? item.ma : item._id,
+				label: `${item.name} - ${item.ma}`,
+			}))}
+			showSearch
+			optionFilterProp='label'
+			placeholder='Chọn loại khoản thu'
+			showArrow
+			loading={loading}
+		/>
 	);
 };
 

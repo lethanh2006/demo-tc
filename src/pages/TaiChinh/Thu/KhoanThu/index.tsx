@@ -1,33 +1,33 @@
 import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
-import { exportTemplateImportKhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/khoanthu';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
-import { EDinhKy, ELoaiXuatHoaDon, EMaLoaiTinhThueKhoanThu } from '@/services/TaiChinh/constant';
-import { DeleteOutlined, EditOutlined, ImportOutlined, PlusCircleOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Menu, Modal, Popconfirm, Tooltip } from 'antd';
-import fileDownload from 'js-file-download';
+import { EMaKhoanThuMacDinh } from '@/services/TaiChinh/Thu/constant';
+import { ELoaiXuatHoaDon, EMaLoaiTinhThueKhoanThu } from '@/services/TaiChinh/constant';
+import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { Button, Modal, Popconfirm, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import MucThuPage from '../MucThu';
-import SelectNguonThu from '../TaiChinhNguonThu/components/SelectnguonThu';
+import SelectNguonThu from '../NguonThu/components/SelectnguonThu';
 import Form from './components/Form';
 import ModalImportKhoanThu from './components/ModalImportKhoanThu';
 
 const KhoanThuPage = () => {
-	const { setRecord, getModel, record, page, limit, deleteModel, handleEdit } = useModel('khoanthu');
-	const { getAllModel } = useModel('nguonthu');
+	const { setRecord, getModel, record, page, limit, deleteModel, handleEdit } = useModel('thu.khoanthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visibleImport, setVisibleImport] = useState(false);
+	const khoanThuMacDinh = Object.values(EMaKhoanThuMacDinh);
 
 	useEffect(() => {
-		getAllModel(false, undefined, { kichHoat: true });
+		return () => {
+			setRecord(undefined);
+		};
 	}, []);
 
-	const columns: IColumn<KhoanThu.Record>[] = [
+	const columns: IColumn<KhoanThu.IRecord>[] = [
 		{
 			title: 'Mã',
-			dataIndex: 'code',
-			align: 'center',
+			dataIndex: 'ma',
 			width: 120,
 			filterType: 'string',
 		},
@@ -39,17 +39,23 @@ const KhoanThuPage = () => {
 		},
 		{
 			title: 'Nguồn thu',
-			dataIndex: 'nguonThu',
-			width: 200,
-			render: (val, rec) => rec.nguonThuChiTiet?.[0]?.name,
+			dataIndex: 'maNguonThu',
+			width: 160,
+			render: (val, rec) => rec.nguonThuChiTiet?.name ?? val,
 			filterType: 'customselect',
-			filterCustomSelect: <SelectNguonThu hasCreate={false} multiple />,
+			filterCustomSelect: <SelectNguonThu multiple selectMa />,
 		},
+		// {
+		// 	title: 'Định kỳ',
+		// 	dataIndex: 'dinhKy',
+		// 	width: 120,
+		// 	filterType: 'select',
+		// 	filterData: Object.values(EDinhKy),
+		// },
 		{
 			title: 'Loại dịch vụ',
 			dataIndex: 'loaiTinhThue',
 			width: 120,
-			align: 'center',
 			filterType: 'select',
 			filterData: Object.values(EMaLoaiTinhThueKhoanThu),
 			render: (val, rec) => `${val} ${val === EMaLoaiTinhThueKhoanThu.TINH_THUE ? `(${rec.mucThue}%)` : ''}`,
@@ -58,17 +64,8 @@ const KhoanThuPage = () => {
 			title: 'Xuất hóa đơn',
 			dataIndex: 'xuatHoaDon',
 			width: 120,
-			align: 'center',
 			filterType: 'select',
 			filterData: Object.values(ELoaiXuatHoaDon),
-		},
-		{
-			title: 'Định kỳ',
-			dataIndex: 'dinhKy',
-			width: 150,
-			align: 'center',
-			filterType: 'select',
-			filterData: Object.values(EDinhKy),
 		},
 		{
 			title: 'Thao tác',
@@ -91,52 +88,34 @@ const KhoanThuPage = () => {
 						<Button onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} />
 					</Tooltip>
 					<Tooltip title='Xóa'>
-						<Popconfirm onConfirm={() => deleteModel(rec._id, getModel)} title='Bạn có chắc chắn muốn khoản thu này?'>
-							<Button type='link' danger icon={<DeleteOutlined />} />
+						<Popconfirm
+							disabled={khoanThuMacDinh.includes(rec.ma as EMaKhoanThuMacDinh)}
+							onConfirm={() => deleteModel(rec._id, getModel)}
+							title='Bạn có chắc chắn muốn xóa loại khoản thu này?'
+						>
+							<Button
+								disabled={khoanThuMacDinh.includes(rec.ma as EMaKhoanThuMacDinh)}
+								type='link'
+								danger
+								icon={<DeleteOutlined />}
+							/>
 						</Popconfirm>
 					</Tooltip>
 				</>
 			),
 		},
 	];
-useEffect(()=>{
-  return(()=>{
-   setRecord(undefined)
-  })
-},[])
+
 	return (
 		<>
 			<TableBase
 				columns={columns}
 				dependencies={[page, limit]}
-				modelName='khoanthu'
+				modelName='thu.khoanthu'
 				title='Loại khoản thu'
 				Form={Form}
-				widthDrawer={600}
-				otherButtons={[
-					<Dropdown
-						key={'IMPORT'}
-						overlay={
-							<Menu>
-								<Menu.Item
-									key='1'
-									onClick={() =>
-										exportTemplateImportKhoanThu().then((response) => {
-											fileDownload(response.data, 'Biểu mẫu import Loại khoản thu.xlsx');
-										})
-									}
-								>
-									Tải biểu mẫu
-								</Menu.Item>
-								<Menu.Item key='2' onClick={() => setVisibleImport(true)}>
-									Nhập dữ liệu
-								</Menu.Item>
-							</Menu>
-						}
-					>
-						<Button icon={<ImportOutlined />}>Nhập dữ liệu</Button>
-					</Dropdown>,
-				]}
+				widthDrawer={800}
+				buttons={{ export: true, import: true }}
 			/>
 
 			<Modal
@@ -146,8 +125,9 @@ useEffect(()=>{
 				bodyStyle={{ padding: 0 }}
 				width={1000}
 			>
-				{record?._id ? <MucThuPage khoanThu={record._id} /> : null}
+				<MucThuPage maKhoanThu={record?.ma} />
 			</Modal>
+
 			<ModalImportKhoanThu visible={visibleImport} setVisible={setVisibleImport} />
 		</>
 	);

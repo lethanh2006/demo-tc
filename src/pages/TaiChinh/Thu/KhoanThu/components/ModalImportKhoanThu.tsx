@@ -7,8 +7,8 @@ import ModalKetQuaImportKhoanThu from './ModalKetQuaImportKhoanThu';
 
 const ModalImportKhoanThu = (props: { visible: boolean; setVisible: any }) => {
 	const { visible, setVisible } = props;
-	const { importKhoanThuModel, getModel, formSubmiting, dataImport, setFormSubmiting } = useModel('khoanthu');
-	const { danhSach } = useModel('nguonthu');
+	const { importKhoanThuModel, getModel, formSubmiting, dataImport, setFormSubmiting } = useModel('thu.khoanthu');
+	const { danhSach } = useModel('thu.nguonthu');
 	const [form] = Form.useForm();
 	const [visibleResult, setVisibleResult] = useState(false);
 

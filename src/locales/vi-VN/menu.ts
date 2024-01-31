@@ -9,11 +9,16 @@ export default {
 	'menu.Thu': 'Thông tin thu',
 	'menu.Thu.NguonThu': 'Nguồn thu',
 	'menu.Thu.KhoanThu': 'Loại khoản thu',
+
 	'menu.Thu.MucThu': 'Mức thu',
+	'menu.Thu.MucThu.MucThuChung': 'Danh sách mức thu',
+	'menu.Thu.MucThu.MucThuHocPhi': 'Chính sách học phí',
+	'menu.Thu.MucThu.MucThuKyTucXa': 'Chính sách ký túc xá',
+
 	'menu.Thu.DotThu': 'Đợt thu',
-	'menu.Thu.ChiTietThu': 'Khoản thu',
+	'menu.Thu.PhieuThu': 'Phiếu thu',
 	'menu.Thu.DoiSoat': 'Đối soát',
-	'menu.Thu.LichSuThanhToan': 'Lịch sử thanh toán',
+	'menu.Thu.LichSuThanhToan': 'Lịch sử giao dịch',
 
 	'menu.Chi': 'Thông tin chi',
 	'menu.Chi.NguonChi': 'Nguồn chi',
@@ -21,6 +26,10 @@ export default {
 	'menu.Chi.MucChi': 'Mức chi',
 	'menu.Chi.DotChi': 'Đợt chi',
 	'menu.Chi.ChiTietChi': 'Chi tiết chi',
+
+	'menu.UuDaiThanhToan': 'Ưu đãi thanh toán',
+	'menu.UuDaiThanhToan.DanhSachUuDai': 'Danh sách ưu đãi',
+	'menu.UuDaiThanhToan.UuDaiUser': 'Sinh viên hưởng ưu đãi',
 
 	'menu.Quy': 'Thông tin quỹ',
 	'menu.BaoCaoThongKe': 'Báo cáo thống kê',
