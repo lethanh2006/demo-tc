@@ -1,5 +1,10 @@
 import useInitModel from '@/hooks/useInitModel';
-import { applyDiscountManual, exportThongKeDotThu, thongKeDotThu } from '@/services/TaiChinh/Thu/HoaDon';
+import {
+	applyDiscountManual,
+	exportThongKeDotThu,
+	thongKeDotThu,
+	thongKeKhoaNganhDotThu,
+} from '@/services/TaiChinh/Thu/HoaDon';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import fileDownload from 'js-file-download';
 import { useState } from 'react';
@@ -8,16 +13,16 @@ export default () => {
 	const objInit = useInitModel<HoaDon.IRecord>('bill');
 	const { setLoading, formSubmiting, setFormSubmiting } = objInit;
 	const [datathongKeDotThu, setDataThongKeDotThu] = useState<HoaDon.TThongKeThu>();
+	const [dataKhoaNganhDotThu, setDataKhoaNganhDotThu] = useState<HoaDon.TKhoaNganhDotThu[]>([]);
 
-	const thongKeDotThuModel = async (
-		idDotThu: string,
-		condition?: Partial<Pick<HoaDon.IRecord, 'userMaKhoaSinhVien' | 'userMaNganh'>>,
-	) => {
+	const thongKeDotThuModel = async (idDotThu: string, condition?: HoaDon.TCondition): Promise<HoaDon.TThongKeThu> => {
 		setLoading(true);
 		try {
 			const res = await thongKeDotThu(idDotThu, condition);
 			setDataThongKeDotThu(res?.data?.data ?? []);
-		} catch {
+			return res.data?.data;
+		} catch (er) {
+			return Promise.reject(er);
 		} finally {
 			setLoading(false);
 		}
@@ -37,7 +42,20 @@ export default () => {
 		}
 	};
 
-	const exportThongKeDotThuModel = async (condition?: any, tenDot?: string) => {
+	const thongKeKhoaNganhDotThuModel = async (idDotThu: string): Promise<HoaDon.TKhoaNganhDotThu[]> => {
+		setLoading(true);
+		try {
+			const res = await thongKeKhoaNganhDotThu({ idDotThu });
+			setDataKhoaNganhDotThu(res?.data?.data ?? []);
+			return res.data?.data;
+		} catch (er) {
+			return Promise.reject(er);
+		} finally {
+			setLoading(false);
+		}
+	};
+
+	const exportThongKeDotThuModel = async (condition?: HoaDon.TCondition, tenDot?: string) => {
 		setLoading(true);
 
 		try {
@@ -55,6 +73,8 @@ export default () => {
 		thongKeDotThuModel,
 		datathongKeDotThu,
 		applyDiscountModel,
+		thongKeKhoaNganhDotThuModel,
 		exportThongKeDotThuModel,
+		dataKhoaNganhDotThu,
 	};
 };

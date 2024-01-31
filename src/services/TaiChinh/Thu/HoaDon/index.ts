@@ -20,8 +20,12 @@ export const applyDiscountManual = (payload?: any) => {
 };
 
 export const exportThongKeDotThu = (condition?: any) => {
-	return axios.get(`${ip3}/bill/thong-ke-khoa-nganh/export`, {
+	return axios.get(`${ip3}/bill/thong-ke/khoa-nganh/export`, {
 		params: { condition },
 		responseType: 'arraybuffer',
 	});
+};
+
+export const thongKeKhoaNganhDotThu = (condition?: any) => {
+	return axios.get(`${ip3}/bill/thong-ke/khoa-nganh`, { params: { condition } });
 };

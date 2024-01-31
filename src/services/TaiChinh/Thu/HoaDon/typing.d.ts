@@ -1,4 +1,5 @@
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
+import type { NganhDaoTao } from '@/services/DaoTao/Nganh/typing';
 import type { EMaTrangThaiThanhToan } from '../../constant';
 import type { DotThu } from '../DotThu/typings';
 import type { KhoanThu } from '../KhoanThu/typings';
@@ -70,6 +71,18 @@ declare module HoaDon {
 		totalAmountPaid: number;
 		totalAmountRemaining: number;
 		totalAmountDiscount: number;
+	}
+
+	export interface TKhoaNganhDotThu {
+		maKhoaSinhVien: string;
+		tenKhoaSinhVien: string;
+		maNganh: string;
+		tenNganh: string;
+
+		soTienPhaiThu: number;
+		soTienDaThu: number;
+		soTienConLai: number;
+		soTienKhuyenMai: number;
 	}
 
 	export type TCondition = Partial<Pick<HoaDon.IRecord, 'idDotThu' | 'userMaKhoaSinhVien' | 'userMaNganh'>>;
