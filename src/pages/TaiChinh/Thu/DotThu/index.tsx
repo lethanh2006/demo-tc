@@ -79,15 +79,17 @@ const TaiChinhDotThu = () => {
 			title: 'Trạng thái',
 			width: 150,
 			render: (val, rec) =>
-				moment().isAfter(moment(rec.thoiGianKetThuc)) ? (
-					<Tag color='orange'>Đã kết thúc</Tag>
-				) : moment().isBefore(moment(rec.thoiGianBatDau)) ? (
-					<Tag color='yellow'>Chưa bắt đầu</Tag>
-				) : rec.kichHoat ? (
-					<Tag color='green'>Đang diễn ra</Tag>
-				) : (
-					<Tag color='blue'>Đang trong thời gian</Tag>
-				),
+				rec.thoiGianBatDau && rec.thoiGianKetThuc ? (
+					moment().isAfter(moment(rec.thoiGianKetThuc)) ? (
+						<Tag color='orange'>Đã kết thúc</Tag>
+					) : moment().isBefore(moment(rec.thoiGianBatDau)) ? (
+						<Tag color='yellow'>Chưa bắt đầu</Tag>
+					) : rec.kichHoat ? (
+						<Tag color='green'>Đang diễn ra</Tag>
+					) : (
+						<Tag color='blue'>Đang trong thời gian</Tag>
+					)
+				) : null,
 			align: 'center',
 		},
 		{
