@@ -1,6 +1,6 @@
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import TableBase from '@/components/Table';
-import ModalExport from '@/components/Table/Export';
+import ButtonExtend from '@/components/Table/ButtonExtend';
 import { EOperatorType } from '@/components/Table/constant';
 import type { IColumn, TFilter } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
@@ -15,18 +15,17 @@ import {
 	transactionType,
 } from '@/services/TaiChinh/constant';
 import { formatPhoneNumber, inputFormat } from '@/utils/utils';
-import { BankOutlined, ExportOutlined } from '@ant-design/icons';
-import { Button, Segmented, Space, Tag } from 'antd';
+import { BankOutlined, DeleteOutlined } from '@ant-design/icons';
+import { Button, Modal, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import ModalDoiSoatNganHang from './components/ModalDoiSoatNganHang';
 
 const GiaoDichPage = (props: { idDotThu?: string }) => {
-	const { getModel, page, limit, filters, setFilters } = useModel('thu.giaodich');
+	const { getModel, page, limit, filters, setFilters, deleteModel } = useModel('thu.giaodich');
 	const [visibleTraCuu, setVisibleTraCuu] = useState<boolean>(false);
 	const [kieuThanhToan, setKieuThanhToan] = useState<ETransactionType | undefined>(ETransactionType.DEPOSIT);
-	const [visibleExport, setVisibleExport] = useState(false);
 	const { idDotThu } = props;
 	const filterDate = filters?.find(
 		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
@@ -44,6 +43,26 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 				operator: EOperatorType.BETWEEN,
 			});
 		setFilters(temp);
+	};
+
+	const onDelete = (rec: GiaoDich.IRecord) => () => {
+		if (rec._id && rec.paymentType === ETransactionPaymentType.MANUAL)
+			Modal.confirm({
+				title: 'Xóa giao dịch',
+				content: (
+					<>
+						Xác nhận xóa giao dịch tạo lúc <b>{moment(rec.transactionDate).format('HH:mm DD/MM/YYYY')}</b>, số tiền giao
+						dịch: <b>{inputFormat(rec.amount)} VND</b>, do <b>{rec.manualUserFullname}</b> thực hiện?
+					</>
+				),
+				okButtonProps: { danger: true },
+				okText: 'Xác nhận',
+				onOk: () =>
+					deleteModel(rec._id, () => {
+						getData();
+					}),
+				width: 600,
+			});
 	};
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
@@ -141,22 +160,40 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 			sortable: true,
 			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
 		},
+		{
+			title: 'Thao tác',
+			width: 60,
+			align: 'center',
+			fixed: 'right',
+			render: (val, rec) => (
+				<>
+					<ButtonExtend
+						disabled={rec.paymentType !== ETransactionPaymentType.MANUAL}
+						icon={<DeleteOutlined />}
+						tooltip='Xóa'
+						danger
+						type='link'
+						onClick={onDelete(rec)}
+					/>
+				</>
+			),
+			hide: !!kieuThanhToan && kieuThanhToan !== ETransactionType.DEPOSIT,
+		},
 	];
 
 	return (
 		<>
 			<TableBase
 				hideCard={!!props.idDotThu}
-				buttons={{ create: false }}
+				buttons={{ create: false, import: true, export: true }}
 				columns={columns}
 				getData={getData}
+				params={{ type: kieuThanhToan, idDotThu }}
 				dependencies={[page, limit, kieuThanhToan, idDotThu]}
 				modelName='thu.giaodich'
+				modelImportName='thu.giaodichimport'
 				title='Lịch sử giao dịch'
 				otherButtons={[
-					<Button icon={<ExportOutlined />} onClick={() => setVisibleExport(true)} key='import'>
-						Xuất dữ liệu
-					</Button>,
 					<Button icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)} key='doi-soat'>
 						Đối soát ngân hàng
 					</Button>,
@@ -178,15 +215,6 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 					/>
 				</Space>
 			</TableBase>
-
-			<ModalExport
-				visible={visibleExport}
-				modelName='thu.giaodich'
-				onCancel={() => setVisibleExport(false)}
-				fileName='Danh sách giao dịch'
-				filters={filters}
-				condition={{ type: kieuThanhToan, idDotThu }}
-			/>
 
 			<ModalDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} />
 		</>

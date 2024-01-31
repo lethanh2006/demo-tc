@@ -97,7 +97,6 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
-					{/*  TODO: Thanh toán, hủy giao dịch */}
 					<ButtonExtend
 						disabled={rec.paymentType !== ETransactionPaymentType.MANUAL}
 						icon={<DeleteOutlined />}
