@@ -8,13 +8,12 @@ import { useModel } from 'umi';
 const ChartKhoaNganh = () => {
 	const { dataKhoaNganhDotThu, loading } = useModel('thu.hoadon');
 	const [view, setView] = useState<string>('1');
-	const dsKhoa = _.uniqBy(dataKhoaNganhDotThu, (item) => item.maKhoaSinhVien);
-	const dsNganh = _.uniqBy(dataKhoaNganhDotThu, (item) => item.maNganh);
-	const dataHienThi = view === '1' ? dsNganh : dsKhoa;
+	const dataHienThi = _.groupBy(dataKhoaNganhDotThu, (item) => (view === '1' ? item.maNganh : item.maKhoaSinhVien));
+	const xAxis = Object.keys(dataHienThi);
 
 	return (
 		<Spin spinning={loading}>
-			{dataHienThi.length ? (
+			{xAxis.length ? (
 				<>
 					<Segmented
 						value={view}
@@ -28,17 +27,17 @@ const ChartKhoaNganh = () => {
 					<ColumnChart
 						height={320}
 						yLabel={['Số tiền']}
-						xAxis={view === '1' ? dsNganh.map((item) => item.maNganh) : dsKhoa.map((item) => item.maKhoaSinhVien)}
+						xAxis={xAxis}
 						series={[
 							{
 								name: 'Phải thu',
-								data: dataHienThi.map((item) => ({
-									x: view === '1' ? item.maNganh : item.maKhoaSinhVien,
-									y: (item.soTienPhaiThu ?? 0) - (item.soTienKhuyenMai ?? 0),
+								data: Object.values(dataHienThi).map((item) => ({
+									x: xAxis,
+									y: _.sumBy(item, (j) => (j.soTienPhaiThu ?? 0) - (j.soTienKhuyenMai ?? 0)),
 									goals: [
 										{
 											name: 'Đã thu',
-											value: item.soTienDaThu,
+											value: _.sumBy(item, (j) => j.soTienDaThu ?? 0),
 											strokeHeight: 5,
 											strokeColor: '#0ed10a',
 										},

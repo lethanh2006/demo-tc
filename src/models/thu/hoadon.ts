@@ -43,7 +43,7 @@ export default () => {
 	};
 
 	const thongKeKhoaNganhDotThuModel = async (idDotThu: string): Promise<HoaDon.TKhoaNganhDotThu[]> => {
-		setLoading(true);
+		// setLoading(true);
 		try {
 			const res = await thongKeKhoaNganhDotThu({ idDotThu });
 			setDataKhoaNganhDotThu(res?.data?.data ?? []);
@@ -51,7 +51,7 @@ export default () => {
 		} catch (er) {
 			return Promise.reject(er);
 		} finally {
-			setLoading(false);
+			// setLoading(false);
 		}
 	};
 
