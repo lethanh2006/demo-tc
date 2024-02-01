@@ -60,6 +60,7 @@ const TabTongQuanDotThu = () => {
 						}))}
 						onChange={(val) => setSelectNganh(val)}
 						allowClear
+						showSearch
 						placeholder='Lọc theo ngành đào tạo'
 					/>
 					<Select
@@ -72,6 +73,7 @@ const TabTongQuanDotThu = () => {
 						}))}
 						onChange={(val) => setSelectKhoa(val)}
 						allowClear
+						showSearch
 						placeholder='Lọc theo khóa sinh viên'
 					/>
 					<ButtonExtend loading={loading} onClick={() => onExportThongKeDotThu()} icon={<ExportOutlined />}>
