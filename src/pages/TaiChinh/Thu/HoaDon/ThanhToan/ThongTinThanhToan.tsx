@@ -46,8 +46,8 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 								<i>Đang cập nhật</i>
 							)}
 						</Descriptions.Item>
-						<Descriptions.Item label='Họ tên người nộp'>
-							{record?.userFullname ?? <i>Đang cập nhật</i>}
+						<Descriptions.Item label='Người nộp tiền'>
+							{record?.userFullname ? `${record.userFullname} - ${record.userCode}` : <i>Đang cập nhật</i>}
 						</Descriptions.Item>
 						<Descriptions.Item label='Tổng thành tiền'>
 							{inputFormat(
