@@ -39,7 +39,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 			temp.push({
 				active: true,
 				field: 'transactionDate',
-				values: [moment(val[0]).startOf('d').toISOString(), moment(val[0]).endOf('d').toISOString()],
+				values: [moment(val[0]).startOf('d').toISOString(), moment(val[1]).endOf('d').toISOString()],
 				operator: EOperatorType.BETWEEN,
 			});
 		setFilters(temp);
