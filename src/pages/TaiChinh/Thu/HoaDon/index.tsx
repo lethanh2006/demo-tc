@@ -6,7 +6,7 @@ import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { CloseOutlined, EditOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import { CloseOutlined, EditOutlined, TableOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { Modal, Popconfirm, Tag, notification } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
@@ -16,7 +16,13 @@ import Form from './components/Form';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { getModel, page, limit, handleEdit, deleteModel, record, setRecord } = useModel('thu.hoadon');
-	const { record: recDotThu, setRecord: setRecDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
+	const {
+		record: recDotThu,
+		setRecord: setRecDotThu,
+		danhSach: danhSachDotThu,
+		thongKeChiTietModel,
+		loading,
+	} = useModel('thu.dotthu');
 	const { record: recKhoa } = useModel('daotao.khoasinhvien');
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
@@ -44,6 +50,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 		setRecord(rec);
 		setVisibleModal(true);
 	};
+
+	const onExportAll = () => recDotThu?._id && thongKeChiTietModel(recDotThu._id, recDotThu.tenDot);
 
 	const columns: IColumn<HoaDon.IRecord>[] = [
 		{
@@ -189,6 +197,17 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				Form={Form}
 				formProps={{ getData }}
 				widthDrawer={1100}
+				otherButtons={[
+					<ButtonExtend
+						icon={<TableOutlined />}
+						key='1'
+						disabled={!recDotThu?._id}
+						onClick={onExportAll}
+						loading={loading}
+					>
+						Bảng công nợ chi tiết
+					</ButtonExtend>,
+				]}
 			>
 				<FilterKhoaNganh notDefault>
 					{!dotThuCoDinh ? (

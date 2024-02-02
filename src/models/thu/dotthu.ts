@@ -1,7 +1,8 @@
 import useInitModel from '@/hooks/useInitModel';
-import { kichHoatDotThu, tatKichHoatDotThu } from '@/services/TaiChinh/Thu/DotThu/dotthu';
+import { kichHoatDotThu, tatKichHoatDotThu, thongKeDotThuChiTiet } from '@/services/TaiChinh/Thu/DotThu';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import { message } from 'antd';
+import fileDownload from 'js-file-download';
 
 export default () => {
 	const objInit = useInitModel<DotThu.IRecord>('dot-thu');
@@ -25,10 +26,25 @@ export default () => {
 
 	const getDotThuKichHoatModel = async () => getAllModel(false, undefined, { kichHoat: true });
 
+	const thongKeChiTietModel = async (idDotThu: string, tenDot: string): Promise<unknown> => {
+		if (!idDotThu) return;
+		setLoading(true);
+		try {
+			const res = await thongKeDotThuChiTiet(idDotThu);
+			fileDownload(res.data, `Thống kê chi tiết đợt thu ${tenDot}.xlsx`);
+			return res.data;
+		} catch (er) {
+			return Promise.reject(er);
+		} finally {
+			setLoading(false);
+		}
+	};
+
 	return {
+		...objInit,
 		kichHoatDotThuModel,
 		tatKichHoatDotThuModel,
 		getDotThuKichHoatModel,
-		...objInit,
+		thongKeChiTietModel,
 	};
 };
