@@ -44,7 +44,13 @@ const TaiChinhDotThu = () => {
 		{
 			title: 'Loại khoản thu',
 			dataIndex: 'danhSachKhoanThu',
-			render: (val: KhoanThu.IRecord[]) => val?.map((item) => <div key={item._id}>- {item.name}</div>),
+			render: (val: KhoanThu.IRecord[]) => (
+				<ExpandText>
+					{val?.map((item) => (
+						<div key={item._id}>- {item.name}</div>
+					))}
+				</ExpandText>
+			),
 			width: 180,
 		},
 		{
@@ -153,7 +159,7 @@ const TaiChinhDotThu = () => {
 				modelName='thu.dotthu'
 				title='Đợt thu'
 				Form={Form}
-				widthDrawer={600}
+				widthDrawer={800}
 			/>
 
 			<ModalThongKeDotThu visible={visibleModal} setVisible={setVisibleModal} />

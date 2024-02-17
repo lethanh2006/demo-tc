@@ -1,6 +1,7 @@
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import type { IColumn } from '@/components/Table/typing';
+import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/Select';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { DeleteOutlined } from '@ant-design/icons';
 import { Popconfirm, Space } from 'antd';
@@ -8,15 +9,16 @@ import moment from 'moment';
 import { useModel } from 'umi';
 import SelectUuDai from '../components/Select';
 
-const UuDaiUserPage = () => {
+const UuDaiUserPage = (props: { idDotThu?: string }) => {
 	const { page, limit, deleteModel } = useModel('danhmuc.uudaiuser');
 	const { record: recUuDai, danhSach: danhSachUuDai, setRecord: setUuDai } = useModel('danhmuc.uudai');
+	const { idDotThu } = props; // Xem từ thống kê đợt thu
 
 	const columns: IColumn<UuDaiThanhToan.IUuDaiUser>[] = [
 		{
 			title: 'Mã SV',
 			dataIndex: 'userCode',
-			width: 100,
+			width: 120,
 			align: 'center',
 			filterType: 'string',
 		},
@@ -33,16 +35,16 @@ const UuDaiUserPage = () => {
 			filterType: 'customselect',
 			filterCustomSelect: <SelectUuDai multiple />,
 			render: (val, rec) => `${rec.maUuDai} - ${val ?? ''}`,
-			hide: !!recUuDai?.ma,
+			hide: !!recUuDai?.ma && !idDotThu,
 		},
 		{
-			title: 'Loại khoản thu áp dụng',
+			title: 'Loại khoản thu',
 			dataIndex: ['uuDai', 'maKhoanThuApDung'],
 			width: 140,
 			render: (val, rec) => rec.uuDai?.khoanThuApDung?.name ?? val,
 		},
 		{
-			title: 'Giá trị ưu đãi',
+			title: 'Giá trị',
 			dataIndex: ['uuDai', 'phanTramUuDai'],
 			align: 'center',
 			width: 80,
@@ -52,19 +54,28 @@ const UuDaiUserPage = () => {
 			title: 'Ngày nhận',
 			dataIndex: 'createdAt',
 			align: 'center',
-			width: 100,
+			width: 110,
 			filterType: 'date',
 			sortable: true,
 			render: (val) => val && moment(val).format('DD/MM/YYYY'),
 		},
 		{
-			title: 'Thời gian sử dụng',
+			title: 'Sử dụng',
 			dataIndex: 'thoiGianSuDung',
 			align: 'center',
-			width: 120,
+			width: 130,
 			filterType: 'datetime',
 			sortable: true,
 			render: (val) => (val ? moment(val).format('HH:mm DD/MM/YYYY') : <i>Chưa sử dụng</i>),
+		},
+		{
+			title: 'Đợt thu',
+			dataIndex: 'idDotThu',
+			width: 160,
+			filterType: 'customselect',
+			filterCustomSelect: <SelectDotThu multiple allowClear />,
+			render: (val, rec) => rec.dotThu?.tenDot ?? '',
+			hide: !!idDotThu,
 		},
 		{
 			title: 'Thao tác',
@@ -90,27 +101,31 @@ const UuDaiUserPage = () => {
 					</Popconfirm>
 				</>
 			),
+			hide: !!idDotThu,
 		},
 	];
 
 	return (
 		<TableBase
-			buttons={{ import: true, create: false }}
+			buttons={{ import: !idDotThu, create: false, export: true }}
 			columns={columns}
-			dependencies={[page, limit, recUuDai?.ma]}
-			params={{ maUuDai: recUuDai?.ma }}
+			dependencies={[page, limit, recUuDai?.ma, idDotThu]}
+			params={idDotThu ? { idDotThu } : { maUuDai: recUuDai?.ma }}
 			modelName='danhmuc.uudaiuser'
 			title='Sinh viên hưởng ưu đãi'
+			hideCard={!!idDotThu}
 		>
-			<Space style={{ marginBottom: 12 }}>
-				<SelectUuDai
-					value={recUuDai?._id}
-					onChange={(val) => setUuDai(danhSachUuDai.find((item) => item._id === val))}
-					style={{ width: 300 }}
-					isSetRecord
-					allowClear
-				/>
-			</Space>
+			{!idDotThu ? (
+				<Space style={{ marginBottom: 12 }}>
+					<SelectUuDai
+						value={recUuDai?._id}
+						onChange={(val) => setUuDai(danhSachUuDai.find((item) => item._id === val))}
+						style={{ width: 300 }}
+						isSetRecord
+						allowClear
+					/>
+				</Space>
+			) : null}
 		</TableBase>
 	);
 };

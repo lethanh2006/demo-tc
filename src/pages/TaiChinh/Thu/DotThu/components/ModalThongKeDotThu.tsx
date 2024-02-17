@@ -1,3 +1,4 @@
+import UuDaiUserPage from '@/pages/DanhMuc/UuDaiThanhToan/UuDaiUser';
 import { Button, Descriptions, Modal, Tabs } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
@@ -28,7 +29,8 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 			<Tabs activeKey={tabActive} onChange={(tab) => setTabActive(tab)}>
 				<Tabs.TabPane key='1' tab='Tổng quan' />
 				<Tabs.TabPane key='2' tab='Phiếu thu' />
-				<Tabs.TabPane key='3' tab='Lịch sử thanh toán' />
+				<Tabs.TabPane key='4' tab='SV hưởng ưu đãi' />
+				<Tabs.TabPane key='3' tab='Lịch sử giao dịch' />
 			</Tabs>
 
 			{tabActive === '1' ? (
@@ -37,6 +39,8 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 				<HoaDonThuPage idDotThu={recordDotThu?._id} />
 			) : tabActive === '3' ? (
 				<GiaoDichPage idDotThu={recordDotThu?._id} />
+			) : tabActive === '4' ? (
+				<UuDaiUserPage idDotThu={recordDotThu?._id} />
 			) : null}
 
 			<div style={{ textAlign: 'center', marginTop: 12 }}>

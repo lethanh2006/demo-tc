@@ -1,3 +1,4 @@
+import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 
@@ -27,9 +28,10 @@ declare module UuDaiThanhToan {
 		userFullname: string;
 
 		daSuDung: boolean;
-		idDotThu?: string;
-		idTransaction?: string;
 		thoiGianSuDung?: string;
+		idTransaction?: string;
+		idDotThu?: string;
+		dotThu?: DotThu.IRecord;
 
 		createdAt?: string;
 	}
