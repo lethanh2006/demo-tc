@@ -2,13 +2,12 @@ import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
-import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/SelectKhoanThu';
+import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/Select';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Popconfirm, Switch } from 'antd';
 import { useModel } from 'umi';
 import Form from './components/Form';
-import moment from 'moment';
 
 const UuDaiThanhToanPage = () => {
 	const { page, limit, deleteModel, handleEdit, putModel } = useModel('danhmuc.uudai');
@@ -58,24 +57,6 @@ const UuDaiThanhToanPage = () => {
 		// 	sortable: true,
 		// 	render: (val, rec) => val && `${inputFormat(val)} VND`,
 		// },
-		{
-			title: 'Thời gian bắt đầu',
-			dataIndex: 'thoiGianBatDau',
-			align: 'center',
-			width: 100,
-			filterType: 'date',
-			sortable: true,
-			render: (val, rec) => val && moment(val).format('DD/MM/YYYY'),
-		},
-		{
-			title: 'Thời gian kết thúc',
-			dataIndex: 'thoiGianKetThuc',
-			align: 'center',
-			width: 100,
-			filterType: 'date',
-			sortable: true,
-			render: (val, rec) => val && moment(val).format('DD/MM/YYYY'),
-		},
 		{
 			title: 'Mô tả',
 			dataIndex: 'moTa',

@@ -7,7 +7,7 @@ import { CopyOutlined, DeleteOutlined, EditOutlined, SyncOutlined } from '@ant-d
 import { Button, Popconfirm, Space, Switch, Tooltip } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
-import SelectKhoanThu from '../KhoanThu/components/SelectKhoanThu';
+import SelectKhoanThu from '../KhoanThu/components/Select';
 import ModalDongBoMucThu from './DongBoMucThu/ModalDongBo';
 import CardFormItem from './components/CardForm';
 import ModalImportMucThu from './components/ModalImportMucThu';

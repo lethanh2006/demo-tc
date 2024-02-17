@@ -6,7 +6,7 @@ import { Button, Card, Col, Form, Input, Row } from 'antd';
 import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
-import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
+import SelectKhoanThu from '../../KhoanThu/components/Select';
 import SelectMucThu from '../../MucThu/components/Select';
 import SelectNguonThu from '../../NguonThu/components/SelectnguonThu';
 

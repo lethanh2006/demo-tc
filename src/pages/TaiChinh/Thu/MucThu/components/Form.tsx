@@ -16,7 +16,7 @@ import { Button, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
-import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
+import SelectKhoanThu from '../../KhoanThu/components/Select';
 
 const FormItem = (props: {
 	maKhoanThu?: string;

@@ -4,7 +4,7 @@ import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { Button, Col, Form, Input, InputNumber, Row } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
-import SelectKhoanThu from '../../KhoanThu/components/SelectKhoanThu';
+import SelectKhoanThu from '../../KhoanThu/components/Select';
 import SelectMucThu from '../../MucThu/components/Select';
 import SelectNguonThu from '../../NguonThu/components/SelectnguonThu';
 

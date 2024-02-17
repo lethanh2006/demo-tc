@@ -12,12 +12,9 @@ declare module UuDaiThanhToan {
 		khoanThuApDung?: KhoanThu.IRecord;
 		phanTramUuDai: number;
 
-		thoiGianBatDau: Date;
-		thoiGianKetThuc: Date;
-		active: boolean;
-
 		tuDong: boolean;
 		mucPhiApDung: number;
+		active: boolean;
 	}
 
 	export interface IUuDaiUser {

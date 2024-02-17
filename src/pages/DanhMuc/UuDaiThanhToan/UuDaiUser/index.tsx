@@ -49,15 +49,6 @@ const UuDaiUserPage = () => {
 			render: (val) => val && `${val}%`,
 		},
 		{
-			title: 'Thời gian áp dụng',
-			align: 'center',
-			width: 120,
-			render: (val, rec) =>
-				`${rec.uuDai?.thoiGianBatDau ? moment(rec.uuDai?.thoiGianBatDau).format('DD/MM/YYYY') : ''} - ${
-					rec.uuDai?.thoiGianKetThuc ? moment(rec.uuDai?.thoiGianKetThuc).format('DD/MM/YYYY') : ''
-				}`,
-		},
-		{
 			title: 'Ngày nhận',
 			dataIndex: 'createdAt',
 			align: 'center',
