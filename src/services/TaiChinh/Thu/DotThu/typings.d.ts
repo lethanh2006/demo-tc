@@ -16,7 +16,7 @@ declare module DotThu {
 		danhSachKhoanThu?: KhoanThu.IRecord[]; // {};
 		danhSachMucThu?: MucThu.IRecord[]; // [{}];
 
-		uuDaiList: string[];
+		uuDaiList?: Partial<IUuDaiDot>[];
 		nguonThuDotThuList?: IUuDaiDot[];
 
 		kichHoat: boolean; // true;
@@ -27,7 +27,7 @@ declare module DotThu {
 		_id: string;
 		dotThuId: string;
 		dotThu?: IRecord;
-		uuDaiId: string;
+		maUuDai: string;
 		uuDai?: UuDaiThanhToan.IRecord;
 	}
 }

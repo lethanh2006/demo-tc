@@ -30,10 +30,11 @@ const FormDotThu = (props: any) => {
 				danhSachMaNguonThu: record?.danhSachNguonThu?.map((item) => item.ma) ?? [],
 				danhSachMaKhoanThu: record?.danhSachKhoanThu?.map((item) => item.ma) ?? [],
 				danhSachMaMucThu: record?.danhSachMucThu?.map((item) => item.ma) ?? [],
+				maUuDaiList: record.uuDaiList?.map((item) => item.maUuDai) ?? [],
 			});
 	}, [record?._id, visibleForm]);
 
-	const onFinish = async (values: DotThu.IRecord & { thoiGian: string[]; urlFile: any }) => {
+	const onFinish = async (values: DotThu.IRecord & { thoiGian: string[]; urlFile: any; maUuDaiList: string[] }) => {
 		const { urlFile, thoiGian, ...val } = values;
 		const fileBase64 = urlFile?.fileList?.length ? await blobToBase64(urlFile.fileList[0].originFileObj) : undefined;
 
@@ -44,6 +45,7 @@ const FormDotThu = (props: any) => {
 			kichHoat: true,
 			thoiGianBatDau: values.thoiGian[0],
 			thoiGianKetThuc: values.thoiGian[1],
+			uuDaiList: val.maUuDaiList?.map((maUuDai) => ({ maUuDai })),
 		};
 
 		if (edit) {
@@ -116,7 +118,7 @@ const FormDotThu = (props: any) => {
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item name='uuDaiList' label='Ưu đãi áp dụng'>
+						<Form.Item name='maUuDaiList' label='Ưu đãi áp dụng'>
 							<SelectUuDai multiple selectMa allowClear />
 						</Form.Item>
 					</Col>
