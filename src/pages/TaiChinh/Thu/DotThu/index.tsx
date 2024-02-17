@@ -50,7 +50,7 @@ const TaiChinhDotThu = () => {
 		{
 			title: 'Mức thu',
 			dataIndex: 'danhSachMucThu',
-			width: 220,
+			width: 180,
 			render: (val: MucThu.IRecord[]) => (
 				<ExpandText>
 					{val?.map((item) => (

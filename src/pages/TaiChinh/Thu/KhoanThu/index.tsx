@@ -8,7 +8,7 @@ import { Button, Modal, Popconfirm, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import MucThuPage from '../MucThu';
-import SelectNguonThu from '../NguonThu/components/SelectnguonThu';
+import SelectNguonThu from '../NguonThu/components/Select';
 import Form from './components/Form';
 import ModalImportKhoanThu from './components/ModalImportKhoanThu';
 

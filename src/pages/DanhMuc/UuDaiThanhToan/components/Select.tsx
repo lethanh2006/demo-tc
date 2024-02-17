@@ -19,7 +19,7 @@ const SelectUuDai = (props: {
 }) => {
 	const { value, onChange, multiple, allowClear, placeholder, disabled, hasDefault, selectMa, style, isSetRecord } =
 		props;
-	const { danhSach, getAllModel } = useModel('danhmuc.uudai');
+	const { danhSach, getAllModel, loading } = useModel('danhmuc.uudai');
 
 	useEffect(() => {
 		getAllModel(isSetRecord).then((data) => {
@@ -32,6 +32,7 @@ const SelectUuDai = (props: {
 	return (
 		<Select
 			mode={multiple ? 'multiple' : undefined}
+			loading={loading}
 			disabled={disabled}
 			allowClear={allowClear}
 			value={value}

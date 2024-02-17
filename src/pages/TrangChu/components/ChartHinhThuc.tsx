@@ -1,5 +1,5 @@
 import DonutChart from '@/components/Chart/DonutChart';
-import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/SelectDotThu';
+import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/Select';
 import { transactionPaymentLabel } from '@/services/TaiChinh/constant';
 import { tienVietNamRutGon } from '@/utils/utils';
 import { Card, Empty, Spin } from 'antd';

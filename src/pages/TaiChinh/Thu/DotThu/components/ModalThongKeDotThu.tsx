@@ -18,10 +18,10 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 					{recordDotThu?.tenDot}
 				</Descriptions.Item>
 				<Descriptions.Item label='Bắt đầu'>
-					{recordDotThu?.thoiGianBatDau ? moment(recordDotThu.thoiGianBatDau).format('DD/MM/YYYY') : ''}
+					{recordDotThu?.thoiGianBatDau ? moment(recordDotThu.thoiGianBatDau).format('HH:mm DD/MM/YYYY') : ''}
 				</Descriptions.Item>
 				<Descriptions.Item label='Kết thúc'>
-					{recordDotThu?.thoiGianKetThuc ? moment(recordDotThu.thoiGianKetThuc).format('DD/MM/YYYY') : ''}
+					{recordDotThu?.thoiGianKetThuc ? moment(recordDotThu.thoiGianKetThuc).format('HH:mm DD/MM/YYYY') : ''}
 				</Descriptions.Item>
 			</Descriptions>
 

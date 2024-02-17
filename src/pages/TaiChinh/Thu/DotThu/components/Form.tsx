@@ -1,4 +1,5 @@
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
+import SelectUuDai from '@/pages/DanhMuc/UuDaiThanhToan/components/Select';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
 import { blobToBase64, resetFieldsForm } from '@/utils/utils';
@@ -8,7 +9,7 @@ import { useEffect } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/Select';
 import SelectMucThu from '../../MucThu/components/Select';
-import SelectNguonThu from '../../NguonThu/components/SelectnguonThu';
+import SelectNguonThu from '../../NguonThu/components/Select';
 
 const FormDotThu = (props: any) => {
 	const [form] = Form.useForm();
@@ -70,7 +71,10 @@ const FormDotThu = (props: any) => {
 					</Col>
 					<Col span={24}>
 						<Form.Item name='thoiGian' label='Thời gian' rules={[...rules.required]}>
-							<MyDateRangePicker showTime={{ showHour: true, showMinute: true }} format='HH:mm DD/MM/YYYY' />
+							<MyDateRangePicker
+								showTime={{ showHour: true, showMinute: true, minuteStep: 15 }}
+								format='HH:mm DD/MM/YYYY'
+							/>
 						</Form.Item>
 					</Col>
 
@@ -82,6 +86,7 @@ const FormDotThu = (props: any) => {
 								onChange={() => {
 									form.setFieldsValue({ danhSachMaKhoanThu: [], danhSachMaMucThu: [] });
 								}}
+								allowClear
 							/>
 						</Form.Item>
 					</Col>
@@ -95,12 +100,24 @@ const FormDotThu = (props: any) => {
 									form.setFieldsValue({ danhSachMaMucThu: [] });
 								}}
 								filters={{ nguonThus: danhSachMaNguonThu }}
+								allowClear
 							/>
 						</Form.Item>
 					</Col>
 					<Col span={24}>
 						<Form.Item name='danhSachMaMucThu' label='Mức thu'>
-							<SelectMucThu multiple selectMa filters={{ khoanThus: danhSachMaKhoanThu }} />
+							<SelectMucThu
+								multiple
+								selectMa
+								filters={{ khoanThus: danhSachMaKhoanThu }}
+								hasCreate={false}
+								allowClear
+							/>
+						</Form.Item>
+					</Col>
+					<Col span={24}>
+						<Form.Item name='uuDaiList' label='Ưu đãi áp dụng'>
+							<SelectUuDai multiple selectMa allowClear />
 						</Form.Item>
 					</Col>
 				</Row>

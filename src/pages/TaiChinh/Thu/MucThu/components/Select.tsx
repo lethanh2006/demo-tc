@@ -16,9 +16,10 @@ const SelectMucThu = (props: {
 	condition?: Partial<MucThu.IRecord>;
 	filters?: { khoanThus?: string[] };
 	selectMa?: boolean;
+	allowClear?: boolean;
 }) => {
-	const { value, onChange, hasCreate, multiple, disabled, condition, filters, selectMa } = props;
-	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('thu.mucthu');
+	const { value, onChange, hasCreate, multiple, disabled, condition, filters, selectMa, allowClear } = props;
+	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord, loading } = useModel('thu.mucthu');
 
 	useEffect(() => {
 		if (!visibleForm)
@@ -50,6 +51,7 @@ const SelectMucThu = (props: {
 			<div className={hasCreate !== false ? 'width-select-custom' : 'fullWidth'}>
 				<Select
 					mode={multiple ? 'multiple' : undefined}
+					allowClear={allowClear}
 					value={value}
 					disabled={disabled}
 					onChange={onChange}
@@ -61,6 +63,8 @@ const SelectMucThu = (props: {
 					showSearch
 					optionFilterProp='label'
 					placeholder='Chọn mức thu'
+					showArrow
+					loading={loading}
 				/>
 			</div>
 

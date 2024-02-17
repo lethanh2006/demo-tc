@@ -6,7 +6,7 @@ import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, Row } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
-import SelectDotThu from '../../DotThu/components/SelectDotThu';
+import SelectDotThu from '../../DotThu/components/Select';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 
 const FormChiTietThu = (props: { getData?: () => void; title?: string; [key: string]: any }) => {

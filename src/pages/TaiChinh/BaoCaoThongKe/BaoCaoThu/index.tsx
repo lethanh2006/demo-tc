@@ -12,9 +12,9 @@ import { useModel } from 'umi';
 import BaoCaoThuTheoDichVu from './BaoCaoThuTheoDichVu';
 import BaoCaoThuTheoNgay from './BaoCaoThuTheoNgay';
 import BaoCaoThuTheoTrangThai from './BaoCaoThuTheoTrangThai';
-import SelectnguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/SelectnguonThu';
+import SelectnguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/Select';
 import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/Select';
-import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/SelectDotThu';
+import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/Select';
 
 const BaoCaoThu = () => {
 	const { setFilterParams, filterParams } = useModel('thongketaichinh');

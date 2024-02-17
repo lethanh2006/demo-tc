@@ -13,7 +13,7 @@ import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
-import SelectNguonThu from '../../NguonThu/components/SelectnguonThu';
+import SelectNguonThu from '../../NguonThu/components/Select';
 
 const FormKhoanThu = (props: any) => {
 	const [form] = Form.useForm();

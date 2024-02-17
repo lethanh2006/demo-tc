@@ -1,6 +1,6 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
 import DonutChart from '@/components/Chart/DonutChart';
-import SelectNguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/SelectnguonThu';
+import SelectNguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/Select';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { tienVietNamRutGon } from '@/utils/utils';
 import { Card, Empty, Space, Spin } from 'antd';

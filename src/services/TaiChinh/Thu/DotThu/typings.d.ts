@@ -16,6 +16,9 @@ declare module DotThu {
 		danhSachKhoanThu?: KhoanThu.IRecord[]; // {};
 		danhSachMucThu?: MucThu.IRecord[]; // [{}];
 
+		uuDaiList: string[];
+		nguonThuDotThuList?: IUuDaiDot[];
+
 		kichHoat: boolean; // true;
 		metadata?: Record<string, any>;
 	}

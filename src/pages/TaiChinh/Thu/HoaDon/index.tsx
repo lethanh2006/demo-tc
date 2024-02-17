@@ -10,7 +10,7 @@ import { CloseOutlined, EditOutlined, TableOutlined, UnorderedListOutlined } fro
 import { Modal, Popconfirm, Tag, notification } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
-import SelectDotThu from '../DotThu/components/SelectDotThu';
+import SelectDotThu from '../DotThu/components/Select';
 import ThongTinThanhToan from './ThanhToan/ThongTinThanhToan';
 import Form from './components/Form';
 
