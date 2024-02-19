@@ -116,7 +116,7 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 								</span>
 								<br />
 								<span>
-									Họ và tên người nộp tiền: <b>{record?.userFullname ?? ''}</b>
+									Họ và tên người nộp tiền: <b>{record?.userFullname?.toUpperCase() ?? ''}</b>
 								</span>
 								<br />
 								<span>Địa chỉ: {record?.userAddress ?? ''}</span>
@@ -142,17 +142,16 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 						otherProps={{ scroll: false, pagination: false }}
 					/>
 					<Row style={{ marginTop: 8 }} gutter={[8, 0]}>
-						<Col span={10}>
+						<Col span={12}>
 							<b>Tổng tiền: {inputFormat(tongTien)} VND.</b>
 						</Col>
-						<Col span={14}>
+						<Col span={12}>
 							<b>Giảm trừ: {inputFormat(soDuVi)} VND.</b>
 						</Col>
-						<Col span={10}>
-							<b>Số tiền thu: {inputFormat(tongTien - soDuVi)} VND.</b>
-						</Col>
-						<Col span={14}>
-							<b>Bằng chữ: {numberToWords(tongTien - soDuVi)} Đồng./.</b>
+						<Col span={24}>
+							<b>
+								Số tiền thu: {inputFormat(tongTien - soDuVi)} VND, Bằng chữ: {numberToWords(tongTien - soDuVi)} Đồng./.
+							</b>
 						</Col>
 					</Row>
 				</div>
