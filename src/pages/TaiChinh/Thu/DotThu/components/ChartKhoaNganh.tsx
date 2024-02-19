@@ -9,7 +9,7 @@ const ChartKhoaNganh = () => {
 	const { dataKhoaNganhDotThu, loading } = useModel('thu.hoadon');
 	const [view, setView] = useState<string>('1');
 	const dataHienThi = _.groupBy(dataKhoaNganhDotThu, (item) => (view === '1' ? item.maNganh : item.maKhoaSinhVien));
-	const xAxis = Object.keys(dataHienThi);
+	const xAxis = Object.values(dataHienThi).map((item) => (view === '1' ? item[0].maNganh : item[0].tenKhoaSinhVien));
 
 	return (
 		<Spin spinning={loading}>
