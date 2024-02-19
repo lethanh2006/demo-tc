@@ -13,6 +13,7 @@ import './style.less';
 
 const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 	const { record } = useModel('thu.hoadon');
+	const { soDuVi } = useModel('thu.giaodich');
 	const tongTien = _.sumBy(props.dataHienThi, (item: HoaDon.IBillItem) => item?.amountDue) ?? 0;
 	const payList: Record<string, number> = props.payList;
 
@@ -140,11 +141,20 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 						size='small'
 						otherProps={{ scroll: false, pagination: false }}
 					/>
-					<div style={{ marginTop: 8 }}>
-						<b>Tổng tiền: {inputFormat(tongTien)} VND.</b>
-						<br />
-						<b>Bằng chữ: {numberToWords(tongTien)} Đồng./.</b>
-					</div>
+					<Row style={{ marginTop: 8 }} gutter={[8, 0]}>
+						<Col span={10}>
+							<b>Tổng tiền: {inputFormat(tongTien)} VND.</b>
+						</Col>
+						<Col span={14}>
+							<b>Giảm trừ: {inputFormat(soDuVi)} VND.</b>
+						</Col>
+						<Col span={10}>
+							<b>Số tiền thu: {inputFormat(tongTien - soDuVi)} VND.</b>
+						</Col>
+						<Col span={14}>
+							<b>Bằng chữ: {numberToWords(tongTien - soDuVi)} Đồng./.</b>
+						</Col>
+					</Row>
 				</div>
 
 				<div className='to-print' style={{ marginTop: 8 }}>
