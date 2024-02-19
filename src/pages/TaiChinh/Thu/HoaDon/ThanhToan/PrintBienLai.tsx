@@ -14,7 +14,7 @@ import './style.less';
 const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 	const { record } = useModel('thu.hoadon');
 	const { soDuVi } = useModel('thu.giaodich');
-	const payList: Record<string, number> = props.payList;
+	const payList: Record<string, number> = props.payList ?? {};
 	const tongTien = _.sumBy(Object.values(payList)) ?? 0;
 
 	const numberToWords = (number: number): string => {
