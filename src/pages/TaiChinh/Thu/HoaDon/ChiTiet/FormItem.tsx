@@ -218,6 +218,7 @@ const FormItemHoaDonChiTiet = (props: {
 									columnWidth: 40,
 							  }
 							: null,
+						pagination: false,
 					}}
 				/>
 			</Col>

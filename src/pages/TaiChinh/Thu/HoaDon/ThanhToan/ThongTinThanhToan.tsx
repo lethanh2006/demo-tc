@@ -104,7 +104,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 									type='primary'
 									className='btn-success'
 								>
-									Thanh toán
+									Thông tin thanh toán
 								</ButtonExtend>
 								<ButtonExtend onClick={() => setVisibleUuDai(true)} icon={<ContainerOutlined />}>
 									Áp dụng ưu đãi
