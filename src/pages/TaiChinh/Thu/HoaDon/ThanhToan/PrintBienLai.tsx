@@ -13,9 +13,9 @@ import './style.less';
 
 const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 	const { record } = useModel('thu.hoadon');
-	const { soDuVi } = useModel('thu.giaodich');
 	const payList: Record<string, number> = props.payList ?? {};
 	const tongTien = _.sumBy(Object.values(payList)) ?? 0;
+	const { topupAmount } = props;
 
 	const numberToWords = (number: number): string => {
 		const units: string[] = ['', 'Nghìn', 'Triệu', 'Tỷ'];
@@ -146,11 +146,11 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 							<b>Tổng tiền: {inputFormat(tongTien)} VND.</b>
 						</Col>
 						<Col span={12}>
-							<b>Giảm trừ: {inputFormat(soDuVi)} VND.</b>
+							<b>Giảm trừ: {inputFormat(Math.max(tongTien - topupAmount, 0))} VND.</b>
 						</Col>
 						<Col span={24}>
 							<b>
-								Số tiền thu: {inputFormat(tongTien - soDuVi)} VND, Bằng chữ: {numberToWords(tongTien - soDuVi)} Đồng./.
+								Số tiền thu: {inputFormat(topupAmount)} VND, Bằng chữ: {numberToWords(topupAmount)} Đồng./.
 							</b>
 						</Col>
 					</Row>
