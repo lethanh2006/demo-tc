@@ -1,0 +1,89 @@
+import rules from '@/utils/rules';
+import { inputFormat, resetFieldsForm } from '@/utils/utils';
+import { Button, Col, Form, Input, InputNumber, Row } from 'antd';
+import { useWatch } from 'antd/lib/form/Form';
+import { useEffect } from 'react';
+import { useModel } from 'umi';
+
+const FormDuToanKinhPhi = (props: {
+	onOk: (val: KeHoachNam.IDuToanKinhPhi) => void;
+	recKinhPhi: any;
+	setRecKinhPhi: any;
+	getData: () => void;
+}) => {
+	const [form] = Form.useForm();
+	const { onOk, recKinhPhi, setRecKinhPhi, getData } = props;
+	const { formSubmiting, setVisibleForm, visibleForm, record, putModel, postModel, edit } =
+		useModel('kehoachnam.dutoankinhphi');
+	const { record: recKeHoachHoatDong } = useModel('kehoachnam.kehoachhoatdong');
+	const soLuong: number = useWatch('soLuong', form);
+	const dinhMuc: number = useWatch('dinhMuc', form);
+
+	useEffect(() => {
+		if (!visibleForm) {
+			resetFieldsForm(form);
+		} else if (recKinhPhi?.index) form.setFieldsValue(recKinhPhi);
+	}, [visibleForm, recKinhPhi?.index]);
+
+	const onFinish = async (values: KeHoachNam.IDuToanKinhPhi) => {
+		if (!record?._id) {
+			onOk(values);
+		} else {
+			if (edit) {
+				putModel(record?._id ?? '', values, getData)
+					.then()
+					.catch((err) => console.log(err));
+			} else {
+				postModel({ ...values, keHoachHoatDongNamId: recKeHoachHoatDong?._id }, getData)
+					.then()
+					.catch((err) => console.log(err));
+			}
+		}
+	};
+
+	return (
+		<Form onFinish={onFinish} form={form} layout='vertical'>
+			<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+				<Col xs={24}>
+					<Form.Item name='hoatDong' label='Hoạt động' rules={[...rules.required]}>
+						<Input placeholder='Nhập hoạt động' />
+					</Form.Item>
+				</Col>
+				<Col xs={24}>
+					<Form.Item name='donViTinh' label='Đơn vị tính'>
+						<Input placeholder='Nhập đơn vị tính' />
+					</Form.Item>
+				</Col>
+				<Col xs={24} md={12}>
+					<Form.Item name='soLuong' label='Số lượng' rules={[...rules.required]}>
+						<InputNumber style={{ width: '100%' }} placeholder='Nhập số lượng' min={0} />
+					</Form.Item>
+				</Col>
+				<Col xs={24} md={12}>
+					<Form.Item name='dinhMuc' label='Định mức' rules={[...rules.required]}>
+						<InputNumber style={{ width: '100%' }} placeholder='Nhập định mức' min={0} />
+					</Form.Item>
+				</Col>
+				<Col xs={24}>
+					<Form.Item label='Thành tiền'>
+						<Input value={soLuong && dinhMuc ? inputFormat(soLuong * dinhMuc) : 0} disabled />
+					</Form.Item>
+				</Col>
+				<Col xs={24}>
+					<Form.Item name='ghiChu' label='Ghi chú' rules={[...rules.required]}>
+						<Input.TextArea placeholder='Nhập ghi chú' rows={3} />
+					</Form.Item>
+				</Col>
+			</Row>
+
+			<div className='form-footer'>
+				<Button loading={formSubmiting} htmlType='submit' type='primary'>
+					{!recKinhPhi?.index ? 'Thêm mới ' : 'Lưu lại'}
+				</Button>
+				<Button onClick={() => (setVisibleForm(false), setRecKinhPhi(''))}>Hủy</Button>
+			</div>
+		</Form>
+	);
+};
+
+export default FormDuToanKinhPhi;
