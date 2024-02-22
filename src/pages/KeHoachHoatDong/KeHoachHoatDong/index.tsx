@@ -55,12 +55,14 @@ const KeHoachHoatDongPage = () => {
 			dataIndex: 'keHoachNamId',
 			width: 150,
 			render: (val, rec) => rec.keHoachNam?.noiDung,
+			onCell,
 		},
 		{
 			title: 'Tên kế hoạch',
 			dataIndex: 'ten',
 			width: 150,
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
+			onCell,
 		},
 		// {
 		// 	title: 'Nội dung',
