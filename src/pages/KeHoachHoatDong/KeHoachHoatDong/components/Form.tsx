@@ -127,7 +127,7 @@ const FormKeHoachHoatDong = (props: any) => {
 					</Col>
 					<Col span={24}>
 						<Form.Item label=' '>
-							<FormItemToChucCongViec disabled={isView} getData={getData} />
+							<FormItemToChucCongViec disabled={isView || edit} getData={getData} />
 						</Form.Item>
 					</Col>
 					<Col span={24}>

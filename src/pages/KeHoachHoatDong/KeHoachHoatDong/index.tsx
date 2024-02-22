@@ -4,7 +4,7 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
 import { colorTrangThaiKeHoachHoatDong, ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
-import { CheckOutlined } from '@ant-design/icons';
+import { CheckOutlined, EditOutlined } from '@ant-design/icons';
 import { Popconfirm, Space, Tag } from 'antd';
 import { useModel } from 'umi';
 import SelectDotKeHoachNam from '../DotKeHoachNam/Select';
@@ -12,7 +12,8 @@ import CardFormKeHoachHoatDong from './components/CardForm';
 
 const KeHoachHoatDongPage = () => {
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
-	const { getModel, page, limit, handleView, duyetKeHoachHoatDongModel } = useModel('kehoachnam.kehoachhoatdong');
+	const { getModel, page, limit, handleView, duyetKeHoachHoatDongModel, handleEdit } =
+		useModel('kehoachnam.kehoachhoatdong');
 
 	const getData = () => getModel({ dotKeHoachNamId: recDotKeHoachNam?._id });
 
@@ -118,7 +119,7 @@ const KeHoachHoatDongPage = () => {
 		{
 			title: 'Thao tác',
 			align: 'center',
-			width: 60,
+			width: 90,
 			fixed: 'right',
 			render: (record) => (
 				<>
@@ -133,8 +134,13 @@ const KeHoachHoatDongPage = () => {
 							icon={<CheckOutlined />}
 							className='text-success'
 						/>
-						{/* <ButtonExtend onClick={() => {}} type='link' icon={<MessageOutlined />} /> */}
 					</Popconfirm>
+					<ButtonExtend
+						disabled={record?.trangThai === ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET}
+						onClick={() => handleEdit(record)}
+						type='link'
+						icon={<EditOutlined />}
+					/>
 				</>
 			),
 		},

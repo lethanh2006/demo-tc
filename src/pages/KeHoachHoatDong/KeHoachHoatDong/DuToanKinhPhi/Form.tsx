@@ -57,21 +57,31 @@ const FormDuToanKinhPhi = (props: {
 				</Col>
 				<Col xs={24} md={12}>
 					<Form.Item name='soLuong' label='Số lượng' rules={[...rules.required]}>
-						<InputNumber style={{ width: '100%' }} placeholder='Nhập số lượng' min={0} />
+						<InputNumber
+							formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+							style={{ width: '100%' }}
+							placeholder='Nhập số lượng'
+							min={0}
+						/>
 					</Form.Item>
 				</Col>
 				<Col xs={24} md={12}>
-					<Form.Item name='dinhMuc' label='Định mức' rules={[...rules.required]}>
-						<InputNumber style={{ width: '100%' }} placeholder='Nhập định mức' min={0} />
+					<Form.Item name='dinhMuc' label='Định mức (VNĐ)' rules={[...rules.required]}>
+						<InputNumber
+							formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+							style={{ width: '100%' }}
+							placeholder='Nhập định mức'
+							min={0}
+						/>
 					</Form.Item>
 				</Col>
 				<Col xs={24}>
-					<Form.Item label='Thành tiền'>
+					<Form.Item label='Thành tiền (VNĐ)'>
 						<Input value={soLuong && dinhMuc ? inputFormat(soLuong * dinhMuc) : 0} disabled />
 					</Form.Item>
 				</Col>
 				<Col xs={24}>
-					<Form.Item name='ghiChu' label='Ghi chú' rules={[...rules.required]}>
+					<Form.Item name='ghiChu' label='Ghi chú'>
 						<Input.TextArea placeholder='Nhập ghi chú' rows={3} />
 					</Form.Item>
 				</Col>
