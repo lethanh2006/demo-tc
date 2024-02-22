@@ -2,15 +2,17 @@ import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
-import { CheckOutlined, MessageOutlined } from '@ant-design/icons';
-import { Space } from 'antd';
+import { colorTrangThaiKeHoachHoatDong, ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
+import type { KeHoachNam } from '@/services/KeHoachNam/typing';
+import { CheckOutlined } from '@ant-design/icons';
+import { Popconfirm, Space, Tag } from 'antd';
 import { useModel } from 'umi';
 import SelectDotKeHoachNam from '../DotKeHoachNam/Select';
 import CardFormKeHoachHoatDong from './components/CardForm';
 
 const KeHoachHoatDongPage = () => {
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
-	const { getModel, page, limit, handleView } = useModel('kehoachnam.kehoachhoatdong');
+	const { getModel, page, limit, handleView, duyetKeHoachHoatDongModel } = useModel('kehoachnam.kehoachhoatdong');
 
 	const getData = () => getModel({ dotKeHoachNamId: recDotKeHoachNam?._id });
 
@@ -18,6 +20,20 @@ const KeHoachHoatDongPage = () => {
 		onClick: () => handleView(record),
 		style: { cursor: 'pointer' },
 	});
+
+	const hanldeDuyet = (rec: KeHoachNam.IKeHoachHoatDong) => {
+		duyetKeHoachHoatDongModel(
+			rec?._id ?? '',
+			{
+				trangThai: ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET,
+			},
+			getData,
+		)
+			.then()
+			.catch((err) => {
+				console.log(err);
+			});
+	};
 
 	const columns: IColumn<KeHoachNam.IKeHoachHoatDong>[] = [
 		{
@@ -92,18 +108,31 @@ const KeHoachHoatDongPage = () => {
 		{
 			title: 'Trạng thái',
 			dataIndex: 'trangThai',
-			width: 90,
+			align: 'center',
+			width: 150,
+			render: (val, rec) => <Tag color={colorTrangThaiKeHoachHoatDong[val as ETrangThaiKeHoachHoatDong]}>{val}</Tag>,
 			onCell,
 		},
 		{
 			title: 'Thao tác',
 			align: 'center',
-			width: 120,
+			width: 60,
 			fixed: 'right',
 			render: (record) => (
 				<>
-					<ButtonExtend onClick={() => {}} type='link' icon={<CheckOutlined />} className='text-success' />
-					<ButtonExtend onClick={() => {}} type='link' icon={<MessageOutlined />} />
+					<Popconfirm
+						onConfirm={() => hanldeDuyet(record)}
+						title='Bạn có chắc chắn muốn duyệt kế hoạch hoạt động này?'
+						placement='topRight'
+					>
+						<ButtonExtend
+							disabled={record?.trangThai === ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET}
+							type='link'
+							icon={<CheckOutlined />}
+							className='text-success'
+						/>
+						{/* <ButtonExtend onClick={() => {}} type='link' icon={<MessageOutlined />} /> */}
+					</Popconfirm>
 				</>
 			),
 		},

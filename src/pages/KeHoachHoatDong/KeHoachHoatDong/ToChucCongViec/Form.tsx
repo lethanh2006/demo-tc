@@ -3,6 +3,7 @@ import MyDatePicker from '@/components/MyDatePicker';
 // import SelectNhanSuDebounce from '@/pages/ToChucNhanSu/NhanSu/select';
 // import { ELoaiHoSo } from '@/services/ToChucNhanSu/constant';
 
+import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Col, Form, Input, Row } from 'antd';

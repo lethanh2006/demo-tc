@@ -132,7 +132,7 @@ const FormKeHoachHoatDong = (props: any) => {
 					</Col>
 					<Col span={24}>
 						<Form.Item label='Thành phần'>
-							<TinyEditor value={record?.thanhPhan} height={300} hideMenubar miniToolbar />
+							<TinyEditor disabled value={record?.thanhPhan} height={300} hideMenubar miniToolbar />
 						</Form.Item>
 					</Col>
 				</Row>

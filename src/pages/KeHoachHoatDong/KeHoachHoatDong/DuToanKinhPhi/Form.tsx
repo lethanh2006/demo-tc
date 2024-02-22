@@ -1,3 +1,4 @@
+import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import rules from '@/utils/rules';
 import { inputFormat, resetFieldsForm } from '@/utils/utils';
 import { Button, Col, Form, Input, InputNumber, Row } from 'antd';

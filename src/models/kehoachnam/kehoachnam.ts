@@ -1,5 +1,6 @@
 import useInitModel from '@/hooks/useInitModel';
 import { duyetKeHoachNam } from '@/services/KeHoachNam';
+import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { ipSlink } from '@/utils/ip';
 import { message } from 'antd';
 

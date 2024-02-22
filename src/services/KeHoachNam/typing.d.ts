@@ -1,3 +1,5 @@
+import type { ETrangThaiKeHoachHoatDong } from './constants';
+
 declare module KeHoachNam {
 	export interface IRecord {
 		_id: string;
@@ -76,7 +78,7 @@ declare module KeHoachNam {
 		thoiGianDiaDiemThanhPhan: string;
 		phanCongNhiemVu: string;
 		thanhPhan: string;
-		trangThai: string;
+		trangThai: ETrangThaiKeHoachHoatDong;
 	}
 
 	export interface IToChucCongViec {

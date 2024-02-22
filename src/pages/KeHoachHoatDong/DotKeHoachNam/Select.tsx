@@ -1,3 +1,4 @@
+import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { Select } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';

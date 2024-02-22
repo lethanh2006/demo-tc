@@ -2,6 +2,7 @@ import ExpandText from '@/components/ExpandText';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
+import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { Modal, Popconfirm } from 'antd';
@@ -54,24 +55,28 @@ const FormItemDuToanKinhPhi = (props: {
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'DVT',
+			title: 'DV',
 			dataIndex: 'donViTinh',
+			align: 'center',
 			width: 60,
 		},
 		{
 			title: 'Số lượng',
 			dataIndex: 'soLuong',
+			align: 'center',
 			width: 80,
 		},
 		{
 			title: 'Định mức',
 			dataIndex: 'dinhMuc',
+			align: 'center',
 			width: 80,
 			render: (val, rec) => inputFormat(val),
 		},
 		{
-			title: 'Thanh tiền',
-			width: 80,
+			title: 'Thành tiền',
+			align: 'center',
+			width: 120,
 			render: (val, rec) => <>{inputFormat(rec.dinhMuc * rec.soLuong)} VNĐ</>,
 		},
 		{
