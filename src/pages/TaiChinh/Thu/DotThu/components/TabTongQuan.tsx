@@ -83,7 +83,8 @@ const TabTongQuanDotThu = () => {
 			</Col>
 
 			<Col span={24}>
-				Tổng phải thu:{' '}
+				Tổng thành tiền: <b>{tienVietNam(datathongKeDotThu?.totalAmountDue ?? 0)}</b> Tổng ưu đãi:{' '}
+				<b>{tienVietNam(datathongKeDotThu?.totalAmountDiscount ?? 0)}</b> Tổng phải thu:{' '}
 				<b>{tienVietNam((datathongKeDotThu?.totalAmountDue ?? 0) - (datathongKeDotThu?.totalAmountDiscount ?? 0))}</b>
 				<br />
 				Tổng đã thanh toán: <b>{tienVietNam(datathongKeDotThu?.totalAmountPaid ?? 0)}</b> (đã khấu trừ các khoản Hoàn
