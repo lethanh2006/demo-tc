@@ -162,11 +162,11 @@ const FormKeHoachHoatDong = (props: any) => {
 								<Button style={{ marginRight: 12 }} onClick={() => setVisibleForm(false)}>
 									Hủy
 								</Button>
-								{!isView ? (
+								{/* {!isView ? (
 									<Button loading={formSubmiting} htmlType='submit' type='primary' style={{ marginRight: 12 }}>
 										{!edit ? 'Thêm mới' : 'Lưu lại'}
 									</Button>
-								) : null}
+								) : null} */}
 							</>
 						)}
 					</Col>
