@@ -15,7 +15,8 @@ const KeHoachHoatDongPage = () => {
 	const { getModel, page, limit, handleView, duyetKeHoachHoatDongModel, handleEdit } =
 		useModel('kehoachnam.kehoachhoatdong');
 
-	const getData = () => getModel({ dotKeHoachNamId: recDotKeHoachNam?._id });
+	const getData = () =>
+		getModel(undefined, undefined, undefined, undefined, undefined, `dot/${recDotKeHoachNam?._id}/phong-tai-chinh`);
 
 	const onCell = (record: KeHoachNam.IKeHoachHoatDong) => ({
 		onClick: () => handleView(record),
