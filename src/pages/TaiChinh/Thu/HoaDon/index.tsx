@@ -81,7 +81,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			render: (val, rec) => rec.dotThu?.tenDot,
 			hide: !!dotThuCoDinh || !!recDotThu?._id,
 			filterType: 'customselect',
-			filterCustomSelect: <SelectDotThu multiple hasCreate={false} />,
+			filterCustomSelect: <SelectDotThu multiple />,
 		},
 		{
 			title: 'Loại khoản thu',
@@ -212,7 +212,6 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				<FilterKhoaNganh notDefault>
 					{!dotThuCoDinh ? (
 						<SelectDotThu
-							hasCreate={false}
 							value={recDotThu?._id}
 							onChange={(val: any) => {
 								setRecDotThu(danhSachDotThu.find((item) => item._id === val));

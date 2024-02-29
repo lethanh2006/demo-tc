@@ -11,6 +11,7 @@ import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 
 const FormChiTietThu = (props: { getData?: () => void; title?: string; [key: string]: any }) => {
 	const [form] = Form.useForm();
+	const { record: recDotThu } = useModel('thu.dotthu');
 	const { postModel, putModel, record, edit, setVisibleForm, formSubmiting, visibleForm } = useModel('thu.hoadon');
 	const { danhSach: danhSachSinhVien, setRecord: setSinhVien } = useModel('daotao.sinhvien');
 	const { title = '', getData } = props;
@@ -18,6 +19,7 @@ const FormChiTietThu = (props: { getData?: () => void; title?: string; [key: str
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
 		else if (record?._id) form.setFieldsValue(record);
+		else form.setFieldsValue({ idDotThu: recDotThu?._id });
 	}, [record?._id, visibleForm]);
 
 	const onFinish = async (values: HoaDon.IRecord) => {
@@ -96,7 +98,7 @@ const FormChiTietThu = (props: { getData?: () => void; title?: string; [key: str
 
 					<Col span={24}>
 						<Form.Item name='moTa' label='Mô tả'>
-							<Input.TextArea rows={3} />
+							<Input.TextArea rows={2} placeholder='Nhập mô tả' />
 						</Form.Item>
 					</Col>
 				</Row>

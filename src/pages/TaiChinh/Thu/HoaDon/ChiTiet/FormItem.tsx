@@ -29,10 +29,21 @@ const FormItemHoaDonChiTiet = (props: {
 		setSelectedIds,
 		loading,
 	} = useModel('thu.hoadonchitiet');
-	const { value = [], onChange, isThanhToan, getData: getBills } = props;
+	const { onChange, isThanhToan, getData: getBills } = props;
+	const value = props.value ?? [];
 
+	/** Get Bill Items and Auto select all  */
 	const getBillItems = () =>
-		recHoaDon?.identityCode && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
+		recHoaDon?.identityCode &&
+		getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode }).then((res) =>
+			setSelectedIds(
+				res
+					.filter((item) =>
+						[EMaTrangThaiThanhToan.CHUA_THANH_TOAN, EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU].includes(item.status),
+					)
+					.map((item) => item._id),
+			),
+		);
 
 	const getData = () => {
 		getBillItems();
@@ -41,7 +52,7 @@ const FormItemHoaDonChiTiet = (props: {
 
 	useEffect(() => {
 		getBillItems();
-	}, [recHoaDon?._id]);
+	}, [recHoaDon?.identityCode]);
 
 	const onDelete = (index: number, rec: HoaDon.IBillItem) => {
 		if (recHoaDon?._id) {
@@ -144,6 +155,7 @@ const FormItemHoaDonChiTiet = (props: {
 					title='Xác nhận đóng mục chi tiết này?'
 					onConfirm={() => onDelete(rec.index - 1, rec)}
 					disabled={rec.status === EMaTrangThaiThanhToan.DONG}
+					placement='topRight'
 				>
 					<ButtonExtend
 						tooltip='Đóng'
@@ -219,6 +231,7 @@ const FormItemHoaDonChiTiet = (props: {
 							  }
 							: null,
 						pagination: false,
+						scroll: { y: 400 },
 					}}
 				/>
 			</Col>

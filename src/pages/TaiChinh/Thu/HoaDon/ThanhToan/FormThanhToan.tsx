@@ -174,7 +174,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 
 				<Row gutter={[12, 0]}>
 					<Col span={24} md={8}>
-						<Form.Item name='topupAmount' label='Số tiền sinh viên nộp thêm'>
+						<Form.Item name='topupAmount' label={<b className='text-error'>Số tiền sinh viên nộp thêm</b>}>
 							<InputNumber
 								step={1000}
 								addonAfter='VND'
