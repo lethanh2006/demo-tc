@@ -63,7 +63,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 		},
 		{
 			title: 'Mã SV',
-			width: 100,
+			width: 120,
 			dataIndex: 'userCode',
 			align: 'center',
 			filterType: 'string',

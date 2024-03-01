@@ -69,14 +69,14 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 		{
 			title: 'Mã GD',
 			dataIndex: 'identityCode',
-			width: 100,
+			width: 120,
 			align: 'center',
 			filterType: 'string',
 		},
 		{
 			title: 'Mã SV',
 			dataIndex: 'userCode',
-			width: 100,
+			width: 120,
 			align: 'center',
 			filterType: 'string',
 		},
@@ -96,7 +96,7 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 		{
 			title: 'Nội dung',
 			dataIndex: 'name',
-			width: 180,
+			width: 200,
 			filterType: 'string',
 		},
 		{
