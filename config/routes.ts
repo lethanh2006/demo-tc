@@ -93,12 +93,12 @@
 				// access: 'admin',
 				component: './TaiChinh/Thu/GiaoDich',
 			},
-			// {
-			// 	name: 'DoiSoat',
-			// 	path: './doi-soat',
-			// 	// access: 'admin',
-			// 	component: './TaiChinh/Thu/DoiSoat',
-			// },
+			{
+				name: 'DoiSoat',
+				path: './doi-soat',
+				// access: 'admin',
+				component: './TaiChinh/Thu/DoiSoat',
+			},
 		],
 	},
 	{

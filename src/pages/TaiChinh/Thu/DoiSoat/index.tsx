@@ -1,48 +1,98 @@
-import { exportDoiSoat } from '@/services/TaiChinh/Thu/DoiSoat';
+import TableBase from '@/components/Table';
+import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
-import { ExportOutlined } from '@ant-design/icons';
-import { Button, Card } from 'antd';
-import fileDownload from 'js-file-download';
-import moment from 'moment';
-import { useState } from 'react';
-import TableStaticData from '@/components/Table/TableStaticData';
+import { inputFormat } from '@/utils/utils';
+import { ExportOutlined, MenuOutlined } from '@ant-design/icons';
+import { Modal } from 'antd';
+import { useModel } from 'umi';
+import GiaoDichPage from '../GiaoDich';
 
-const TaiChinhNguonThu = () => {
-  const [data, setData] = useState<DoiSoatThanhToan.IRecord[]>([]);
-  const [loading, setLoading] = useState(false);
+const DoiSoatThanhToanPage = () => {
+	const { page, limit, loading, exportDoiSoatModel, handleView, record, visibleForm, setVisibleForm } =
+		useModel('thu.doisoat');
 
-  const onExport = () => {
-    exportDoiSoat(moment()).then((response) => {
-      fileDownload(response.data, `Đối soát thanh toán ${moment().format('YYYY-MM-DD')}.xlsx`);
-    });
-  };
+	const columns: IColumn<DoiSoatThanhToan.IBalance>[] = [
+		{
+			title: 'Mã SV',
+			dataIndex: 'userCode',
+			width: 120,
+			filterType: 'string',
+		},
+		{
+			title: 'Họ tên',
+			dataIndex: 'userFullname',
+			width: 160,
+			filterType: 'string',
+		},
+		{
+			title: 'Lớp hành chính',
+			dataIndex: 'userLopHanhChinh',
+			width: 120,
+		},
+		{
+			title: 'Khóa',
+			dataIndex: 'userMaKhoaSinhVien',
+			width: 100,
+		},
+		{
+			title: 'Ngành',
+			dataIndex: 'userMaNganh',
+			width: 160,
+		},
+		{
+			title: 'Số dư hiện tại',
+			dataIndex: 'balance',
+			align: 'right',
+			width: 140,
+			sortable: true,
+			render: (val) => val && `${inputFormat(val)} VND`,
+		},
+		{
+			title: 'Thao tác',
+			width: 60,
+			align: 'center',
+			fixed: 'right',
+			render: (val, rec) => (
+				<ButtonExtend onClick={() => handleView(rec)} type='link' icon={<MenuOutlined />} tooltip='Lịch sử giao dịch' />
+			),
+		},
+	];
 
-  const columns: IColumn<DoiSoatThanhToan.IRecord>[] = [
-    {
-      title: 'Mã',
-      align: 'center',
-      width: 80,
-      filterType: 'string',
-    },
-    {
-      title: 'Tên nguồn thu',
-      align: 'center',
-      width: 150,
-      filterType: 'string',
-    },
-  ];
+	return (
+		<>
+			<TableBase
+				columns={columns}
+				dependencies={[page, limit]}
+				buttons={{ create: false }}
+				modelName='thu.doisoat'
+				title='Đối soát số dư'
+				otherButtons={[
+					<ButtonExtend
+						icon={<ExportOutlined />}
+						key='expot'
+						notHideText
+						onClick={() => exportDoiSoatModel()}
+						loading={loading}
+					>
+						Xuất dữ liệu
+					</ButtonExtend>,
+				]}
+			/>
 
-  return (
-    <Card title="Đối soát thanh toán">
-      <TableStaticData columns={columns} data={data} addStt hasTotal loading={loading}>
-        <div style={{ display: 'inline-flex', gap: 8 }}>
-          <Button icon={<ExportOutlined />} onClick={onExport} type="primary">
-            Xuất dữ liệu
-          </Button>
-        </div>
-      </TableStaticData>
-    </Card>
-  );
+			{record?.userSsoId ? (
+				<Modal
+					visible={visibleForm}
+					onCancel={() => setVisibleForm(false)}
+					okButtonProps={{ hidden: true }}
+					cancelText='Đóng'
+					width={1000}
+					bodyStyle={{ padding: 0 }}
+				>
+					<GiaoDichPage userSsoId={record?.userSsoId} />
+				</Modal>
+			) : null}
+		</>
+	);
 };
 
-export default TaiChinhNguonThu;
+export default DoiSoatThanhToanPage;

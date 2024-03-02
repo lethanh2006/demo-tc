@@ -22,16 +22,16 @@ import { useState } from 'react';
 import { useModel } from 'umi';
 import ModalDoiSoatNganHang from './components/ModalDoiSoatNganHang';
 
-const GiaoDichPage = (props: { idDotThu?: string }) => {
+const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 	const { getModel, page, limit, filters, setFilters, deleteModel } = useModel('thu.giaodich');
 	const [visibleTraCuu, setVisibleTraCuu] = useState<boolean>(false);
 	const [kieuThanhToan, setKieuThanhToan] = useState<ETransactionType | undefined>(ETransactionType.DEPOSIT);
-	const { idDotThu } = props;
+	const { idDotThu, userSsoId } = props;
 	const filterDate = filters?.find(
 		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
 	)?.values;
 
-	const getData = () => getModel({ type: kieuThanhToan, idDotThu });
+	const getData = () => getModel({ type: kieuThanhToan, idDotThu, userSsoId });
 
 	const onChangeDate = (val: any) => {
 		const temp: TFilter<GiaoDich.IRecord>[] = [...(filters ?? [])].filter((item) => item.field !== 'transactionDate');
@@ -185,19 +185,23 @@ const GiaoDichPage = (props: { idDotThu?: string }) => {
 		<>
 			<TableBase
 				hideCard={!!props.idDotThu}
-				buttons={{ create: false, import: true, export: true }}
+				buttons={{ create: false, import: !userSsoId, export: true }}
 				columns={columns}
 				getData={getData}
-				params={{ type: kieuThanhToan, idDotThu }}
-				dependencies={[page, limit, kieuThanhToan, idDotThu]}
+				params={{ type: kieuThanhToan, idDotThu, userSsoId }}
+				dependencies={[page, limit, kieuThanhToan, idDotThu, userSsoId]}
 				modelName='thu.giaodich'
 				modelImportName='thu.giaodichimport'
 				title='Lịch sử giao dịch'
-				otherButtons={[
-					<Button icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)} key='doi-soat'>
-						Đối soát ngân hàng
-					</Button>,
-				]}
+				otherButtons={
+					!userSsoId
+						? [
+								<Button icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)} key='doi-soat'>
+									Đối soát ngân hàng
+								</Button>,
+						  ]
+						: undefined
+				}
 			>
 				<Space wrap style={{ marginBottom: 12 }}>
 					<span>Thời gian giao dịch thành công</span>
