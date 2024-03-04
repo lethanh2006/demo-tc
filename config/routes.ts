@@ -157,7 +157,24 @@
 			},
 		],
 	},
-
+  {
+    path: 'bang-luong',
+    name: 'BangLuong',
+    icon: 'FileDoneOutlined',
+    // component: './BangChamCong',
+    routes: [
+      {
+        path: './',
+        component: './BangLuong',
+        hideInMenu: true,
+      },
+      {
+        path: './:id',
+        hideInMenu: true,
+        component: './BangLuong/$id.tsx',
+      },
+    ],
+  },
 	// {
 	// 	name: 'Quy',
 	// 	path: './quy',

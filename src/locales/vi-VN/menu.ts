@@ -33,4 +33,7 @@ export default {
 
 	'menu.Quy': 'Thông tin quỹ',
 	'menu.BaoCaoThongKe': 'Báo cáo thống kê',
+
+
+	'menu.BangLuong': 'Bảng lương',
 };
