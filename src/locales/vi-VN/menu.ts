@@ -33,4 +33,6 @@ export default {
 
 	'menu.Quy': 'Thông tin quỹ',
 	'menu.BaoCaoThongKe': 'Báo cáo thống kê',
+
+	'menu.KeHoachHoatDong': 'Kế hoạch hoạt động',
 };

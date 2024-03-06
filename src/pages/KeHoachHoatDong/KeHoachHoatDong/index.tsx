@@ -1,0 +1,175 @@
+import ExpandText from '@/components/ExpandText';
+import TableBase from '@/components/Table';
+import ButtonExtend from '@/components/Table/ButtonExtend';
+import { type IColumn } from '@/components/Table/typing';
+import { colorTrangThaiKeHoachHoatDong, ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
+import type { KeHoachNam } from '@/services/KeHoachNam/typing';
+import { CheckOutlined, EditOutlined } from '@ant-design/icons';
+import { Popconfirm, Space, Tag } from 'antd';
+import { useModel } from 'umi';
+import SelectDotKeHoachNam from '../DotKeHoachNam/Select';
+import CardFormKeHoachHoatDong from './components/CardForm';
+
+const KeHoachHoatDongPage = () => {
+	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
+	const { getModel, page, limit, handleView, duyetKeHoachHoatDongModel, handleEdit } =
+		useModel('kehoachnam.kehoachhoatdong');
+
+	const getData = () =>
+		getModel(undefined, undefined, undefined, undefined, undefined, `dot/${recDotKeHoachNam?._id}/phong-tai-chinh`);
+
+	const onCell = (record: KeHoachNam.IKeHoachHoatDong) => ({
+		onClick: () => handleView(record),
+		style: { cursor: 'pointer' },
+	});
+
+	const hanldeDuyet = (rec: KeHoachNam.IKeHoachHoatDong) => {
+		duyetKeHoachHoatDongModel(
+			rec?._id ?? '',
+			{
+				trangThai: ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET,
+			},
+			getData,
+		)
+			.then()
+			.catch((err) => {
+				console.log(err);
+			});
+	};
+
+	const columns: IColumn<KeHoachNam.IKeHoachHoatDong>[] = [
+		{
+			title: 'Mã hoạt động',
+			dataIndex: 'keHoachNamId',
+			width: 120,
+			render: (val, rec) => rec.keHoachNam?.maHoatDong,
+			// render: (val, rec) =>
+			// 	[
+			// 		recDotKeHoachNam?.nam,
+			// 		rec?.maLinhVucChung,
+			// 		rec?.donViDauMoi?.maDonVi,
+			// 		`${rec?.thuTuHoatDong}`.padStart(3, '0'),
+			// 	].join(''),
+			onCell,
+		},
+		{
+			title: 'Tên hoạt động',
+			dataIndex: 'keHoachNamId',
+			width: 150,
+			render: (val, rec) => rec.keHoachNam?.noiDung,
+			onCell,
+		},
+		{
+			title: 'Tên kế hoạch',
+			dataIndex: 'ten',
+			width: 150,
+			render: (val, rec) => <ExpandText>{val}</ExpandText>,
+			onCell,
+		},
+		// {
+		// 	title: 'Nội dung',
+		// 	dataIndex: 'mucTieuYeuCau',
+		// 	width: 180,
+		// 	render: (val, rec) => <ExpandText>{val}</ExpandText>,
+		// 	filterType: 'string',
+		// 	onCell,
+		// },
+
+		{
+			title: 'Đơn vị đầu mối',
+			dataIndex: 'keHoachNamId',
+			width: 150,
+			render: (val, rec) => rec?.keHoachNam?.donViDauMoi?.tenDonVi,
+			// filterType: 'customselect',
+			// filterCustomSelect: <SelectDonVi multiple />,
+			onCell,
+		},
+		{
+			title: 'Đơn vị phối hợp',
+			dataIndex: 'keHoachNamId',
+			width: 150,
+			render: (val, rec) => (
+				<ExpandText>
+					{[rec.keHoachNam?.donViPhoiHop?.map((e: any) => e?.tenDonVi)?.join(', '), rec?.keHoachNam?.donViPhoiHopKhac]
+						?.filter((e) => typeof e === 'string' && !!e?.trim())
+						?.join(', ')}
+				</ExpandText>
+			),
+			onCell,
+		},
+		{
+			title: 'Thời gian',
+			dataIndex: 'keHoachNamId',
+			align: 'center',
+			width: 120,
+			render: (val, rec) => (
+				<>
+					Tháng {rec.keHoachNam?.tuThang}-{rec.keHoachNam?.denThang}
+				</>
+			),
+			onCell,
+		},
+		{
+			title: 'Trạng thái',
+			dataIndex: 'trangThai',
+			align: 'center',
+			width: 150,
+			render: (val, rec) => <Tag color={colorTrangThaiKeHoachHoatDong[val as ETrangThaiKeHoachHoatDong]}>{val}</Tag>,
+			onCell,
+		},
+		{
+			title: 'Thao tác',
+			align: 'center',
+			width: 90,
+			fixed: 'right',
+			render: (record) => (
+				<>
+					<Popconfirm
+						onConfirm={() => hanldeDuyet(record)}
+						title='Bạn có chắc chắn muốn duyệt kế hoạch hoạt động này?'
+						placement='topRight'
+					>
+						<ButtonExtend
+							disabled={record?.trangThai === ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET}
+							type='link'
+							icon={<CheckOutlined />}
+							className='text-success'
+						/>
+					</Popconfirm>
+					<ButtonExtend
+						disabled={record?.trangThai === ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET}
+						onClick={() => handleEdit(record)}
+						type='link'
+						icon={<EditOutlined />}
+					/>
+				</>
+			),
+		},
+	];
+
+	return (
+		<TableBase
+			getData={getData}
+			columns={columns}
+			params={{ idDotXayDungKeHoachNam: recDotKeHoachNam?._id }}
+			dependencies={[page, limit, recDotKeHoachNam?._id]}
+			Form={CardFormKeHoachHoatDong}
+			formProps={{ getData }}
+			widthDrawer={1000}
+			buttons={{ create: false }}
+			modelName='kehoachnam.kehoachhoatdong'
+			title='Kế hoạch hoạt động'
+		>
+			<Space wrap style={{ marginBottom: 12 }}>
+				<SelectDotKeHoachNam
+					isSetRecord
+					style={{ width: 250 }}
+					value={recDotKeHoachNam?._id}
+					onChange={(val) => setRecDotKeKhoachNam(danhSach.find((item) => item._id === val))}
+				/>
+			</Space>
+		</TableBase>
+	);
+};
+
+export default KeHoachHoatDongPage;
