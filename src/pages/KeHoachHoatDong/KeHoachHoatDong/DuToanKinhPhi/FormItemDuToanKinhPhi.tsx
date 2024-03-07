@@ -157,12 +157,14 @@ const FormItemDuToanKinhPhi = (props: {
 						return (
 							<>
 								<Table.Summary.Row>
-									<Table.Summary.Cell align='center' index={0} colSpan={6}>
+									<Table.Summary.Cell align='center' index={0} colSpan={5}>
 										<b>Tổng tiền</b>
 									</Table.Summary.Cell>
-									<Table.Summary.Cell align='right' index={1} colSpan={2}>
+									<Table.Summary.Cell align='right' index={1}>
 										<b> {inputFormat(tongTien ?? 0)} VND</b>
 									</Table.Summary.Cell>
+									<Table.Summary.Cell index={2} />
+									{!disabled ? <Table.Summary.Cell index={3} /> : null}
 								</Table.Summary.Row>
 							</>
 						);

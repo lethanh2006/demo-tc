@@ -30,7 +30,7 @@ const FormKeHoachHoatDong = (props: any) => {
 				type='navigation'
 			>
 				<Steps.Step title='Thông tin kế hoạch chuyên môn' />
-				<Steps.Step title='Thông tin kế hoạch' />
+				<Steps.Step title='Chi tiết kế hoạch' />
 				{record?.keHoachNam?.maNguonKinhPhi?.length ? <Steps.Step title='Dự toán kinh phí' /> : null}
 			</Steps>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
