@@ -126,7 +126,7 @@ const KeHoachHoatDongPage = () => {
 				<>
 					<Popconfirm
 						onConfirm={() => hanldeDuyet(record)}
-						title='Bạn có chắc chắn muốn duyệt kế hoạch hoạt động này?'
+						title='Bạn có chắc chắn muốn duyệt dự toán?'
 						placement='topRight'
 					>
 						<ButtonExtend
