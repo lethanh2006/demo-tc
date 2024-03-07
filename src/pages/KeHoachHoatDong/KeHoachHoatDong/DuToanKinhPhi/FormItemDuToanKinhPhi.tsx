@@ -5,10 +5,11 @@ import { type IColumn } from '@/components/Table/typing';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
-import { Modal, Popconfirm } from 'antd';
+import { Modal, Popconfirm, Table } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormToChucCongViec from './Form';
+import _ from 'lodash';
 
 const FormItemDuToanKinhPhi = (props: {
 	value?: KeHoachNam.IDuToanKinhPhi[];
@@ -69,6 +70,7 @@ const FormItemDuToanKinhPhi = (props: {
 			title: 'Hoạt động',
 			dataIndex: 'hoatDong',
 			width: 180,
+			filterType: 'string',
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
 			onCell,
 		},
@@ -77,6 +79,7 @@ const FormItemDuToanKinhPhi = (props: {
 			dataIndex: 'donViTinh',
 			align: 'center',
 			width: 100,
+			filterType: 'string',
 			onCell,
 		},
 		{
@@ -84,6 +87,8 @@ const FormItemDuToanKinhPhi = (props: {
 			dataIndex: 'soLuong',
 			align: 'center',
 			width: 100,
+			filterType: 'number',
+			sortable: true,
 			onCell,
 		},
 		{
@@ -92,6 +97,8 @@ const FormItemDuToanKinhPhi = (props: {
 			align: 'center',
 			width: 100,
 			render: (val, rec) => inputFormat(val),
+			filterType: 'number',
+			sortable: true,
 			onCell,
 		},
 		{
@@ -106,6 +113,7 @@ const FormItemDuToanKinhPhi = (props: {
 			dataIndex: 'ghiChu',
 			width: 150,
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
+			filterType: 'string',
 			onCell,
 		},
 		{
@@ -142,7 +150,24 @@ const FormItemDuToanKinhPhi = (props: {
 				columns={columns}
 				size='small'
 				addStt
-				otherProps={{ pagination: false }}
+				otherProps={{
+					pagination: false,
+					summary: (pageData: KeHoachNam.IDuToanKinhPhi[]) => {
+						const tongTien = _.sumBy(pageData, (item) => item.dinhMuc * item.soLuong);
+						return (
+							<>
+								<Table.Summary.Row>
+									<Table.Summary.Cell align='center' index={0} colSpan={6}>
+										<b>Tổng tiền</b>
+									</Table.Summary.Cell>
+									<Table.Summary.Cell align='right' index={1} colSpan={2}>
+										<b> {inputFormat(tongTien ?? 0)} VND</b>
+									</Table.Summary.Cell>
+								</Table.Summary.Row>
+							</>
+						);
+					},
+				}}
 				hasTotal
 			>
 				{!disabled ? (

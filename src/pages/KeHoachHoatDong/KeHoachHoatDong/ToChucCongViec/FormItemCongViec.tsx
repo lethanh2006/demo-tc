@@ -69,6 +69,7 @@ const FormItemToChucCongViec = (props: {
 			title: 'Tên công việc',
 			dataIndex: 'ten',
 			width: 120,
+			filterType: 'string',
 			onCell,
 		},
 		{
@@ -90,6 +91,8 @@ const FormItemToChucCongViec = (props: {
 			dataIndex: 'thoiGianBatDau',
 			width: 120,
 			render: (val, rec) => val && moment(val).format('DD/MM/YYYY'),
+			filterType: 'date',
+			sortable: true,
 			onCell,
 		},
 		{
@@ -97,6 +100,7 @@ const FormItemToChucCongViec = (props: {
 			dataIndex: 'yeuCauCanDat',
 			width: 150,
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
+			filterType: 'string',
 			onCell,
 		},
 		{

@@ -11,7 +11,7 @@ import FormItemToChucCongViec from '../ToChucCongViec/FormItemCongViec';
 const FormKeHoachHoatDong = (props: any) => {
 	const [form] = Form.useForm();
 	const { getData } = props;
-	const { record, isView, edit, setVisibleForm, formSubmiting } = useModel('kehoachnam.kehoachhoatdong');
+	const { record, isView, edit, setVisibleForm } = useModel('kehoachnam.kehoachhoatdong');
 	const { record: recDotKeHoachNam } = useModel('kehoachnam.dotkehoachnam');
 	const [currentStep, setCurrentStep] = useState(0);
 
@@ -29,7 +29,7 @@ const FormKeHoachHoatDong = (props: any) => {
 				onChange={onChangeStep}
 				type='navigation'
 			>
-				<Steps.Step title='Thông tin chung' />
+				<Steps.Step title='Thông tin kế hoạch chuyên môn' />
 				<Steps.Step title='Thông tin kế hoạch' />
 				{record?.keHoachNam?.maNguonKinhPhi?.length ? <Steps.Step title='Dự toán kinh phí' /> : null}
 			</Steps>
@@ -43,6 +43,11 @@ const FormKeHoachHoatDong = (props: any) => {
 					<Col span={24} md={12}>
 						<Form.Item label='Tên hoạt động'>
 							<Input value={record?.keHoachNam?.noiDung} disabled />
+						</Form.Item>
+					</Col>
+					<Col span={24} md={12}>
+						<Form.Item label='Mã hoạt động'>
+							<Input value={record?.keHoachNam?.maHoatDong} disabled />
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
