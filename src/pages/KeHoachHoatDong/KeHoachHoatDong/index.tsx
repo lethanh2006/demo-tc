@@ -64,6 +64,7 @@ const KeHoachHoatDongPage = () => {
 			dataIndex: 'ten',
 			width: 150,
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
+			filterType: 'string',
 			onCell,
 		},
 		// {
@@ -115,6 +116,11 @@ const KeHoachHoatDongPage = () => {
 			align: 'center',
 			width: 150,
 			render: (val, rec) => <Tag color={colorTrangThaiKeHoachHoatDong[val as ETrangThaiKeHoachHoatDong]}>{val}</Tag>,
+			filterType: 'select',
+			filterData: Object.values(ETrangThaiKeHoachHoatDong).map((item) => ({
+				label: item,
+				value: item,
+			})),
 			onCell,
 		},
 		{
