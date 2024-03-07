@@ -5,10 +5,11 @@ import { type IColumn } from '@/components/Table/typing';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
-import { Modal, Popconfirm } from 'antd';
-import { useEffect, useState } from 'react';
+import { Modal, Popconfirm, Table } from 'antd';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormToChucCongViec from './Form';
+import _ from 'lodash';
 
 const FormItemDuToanKinhPhi = (props: {
 	value?: KeHoachNam.IDuToanKinhPhi[];
@@ -17,10 +18,22 @@ const FormItemDuToanKinhPhi = (props: {
 	disabled?: boolean;
 }) => {
 	const { record: recKeHoachHoatDong } = useModel('kehoachnam.kehoachhoatdong');
-	const { handleEdit, setVisibleForm, visibleForm, getModel, danhSach, setEdit, deleteModel } =
-		useModel('kehoachnam.dutoankinhphi');
+	const {
+		handleEdit,
+		setVisibleForm,
+		visibleForm,
+		getModel,
+		danhSach,
+		setEdit,
+		deleteModel,
+		edit,
+		record,
+		setRecord,
+		setIsView,
+		isView,
+		handleView,
+	} = useModel('kehoachnam.dutoankinhphi');
 	const { value = [], onChange, getData: getDataExternal, disabled } = props;
-	const [recKinhPhi, setRecKinhPhi] = useState<any>();
 
 	const getData = () => getModel({ keHoachHoatDongNamId: recKeHoachHoatDong?._id });
 
@@ -35,36 +48,48 @@ const FormItemDuToanKinhPhi = (props: {
 	};
 
 	const onAdd = (rec: KeHoachNam.IDuToanKinhPhi) => {
-		if (!recKinhPhi?.index) {
+		if (!record?.index) {
 			const data = [...value, rec];
 			if (onChange) onChange(data);
 			setVisibleForm(false);
 		} else {
 			const data = [...value];
-			data.splice(recKinhPhi?.index - 1, 1, rec);
+			data.splice(record?.index - 1, 1, rec);
 			if (onChange) onChange(data);
 			setVisibleForm(false);
 		}
 	};
+
+	const onCell = (rec: KeHoachNam.IDuToanKinhPhi) => ({
+		onClick: () => handleView(rec),
+		style: { cursor: 'pointer' },
+	});
 
 	const columns: IColumn<KeHoachNam.IDuToanKinhPhi & { index: number }>[] = [
 		{
 			title: 'Hoạt động',
 			dataIndex: 'hoatDong',
 			width: 180,
+			filterType: 'string',
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
+			onCell,
 		},
 		{
 			title: 'ĐVT',
 			dataIndex: 'donViTinh',
 			align: 'center',
 			width: 100,
+			filterType: 'string',
+			onCell,
 		},
 		{
 			title: 'SL',
 			dataIndex: 'soLuong',
 			align: 'center',
 			width: 100,
+			filterType: 'number',
+			sortable: true,
+			onCell,
 		},
 		{
 			title: 'Định mức (VNĐ)',
@@ -72,18 +97,24 @@ const FormItemDuToanKinhPhi = (props: {
 			align: 'center',
 			width: 100,
 			render: (val, rec) => inputFormat(val),
+			filterType: 'number',
+			sortable: true,
+			onCell,
 		},
 		{
 			title: 'Thành tiền (VNĐ)',
 			align: 'center',
 			width: 120,
 			render: (val, rec) => inputFormat(rec.dinhMuc * rec.soLuong),
+			onCell,
 		},
 		{
 			title: 'Ghi chú',
 			dataIndex: 'ghiChu',
 			width: 150,
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
+			filterType: 'string',
+			onCell,
 		},
 		{
 			title: 'Thao tác',
@@ -92,12 +123,7 @@ const FormItemDuToanKinhPhi = (props: {
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
-					<ButtonExtend
-						tooltip='Chỉnh sửa'
-						type='link'
-						onClick={() => (setRecKinhPhi(rec), handleEdit(rec))}
-						icon={<EditOutlined />}
-					/>
+					<ButtonExtend tooltip='Chỉnh sửa' type='link' onClick={() => handleEdit(rec)} icon={<EditOutlined />} />
 					<Popconfirm
 						onConfirm={() =>
 							recKeHoachHoatDong?._id
@@ -124,15 +150,36 @@ const FormItemDuToanKinhPhi = (props: {
 				columns={columns}
 				size='small'
 				addStt
-				otherProps={{ pagination: false }}
+				otherProps={{
+					pagination: false,
+					summary: (pageData: KeHoachNam.IDuToanKinhPhi[]) => {
+						const tongTien = _.sumBy(pageData, (item) => item.dinhMuc * item.soLuong);
+						return (
+							<>
+								<Table.Summary.Row>
+									<Table.Summary.Cell align='center' index={0} colSpan={5}>
+										<b>Tổng tiền</b>
+									</Table.Summary.Cell>
+									<Table.Summary.Cell align='right' index={1}>
+										<b> {inputFormat(tongTien ?? 0)} VND</b>
+									</Table.Summary.Cell>
+									<Table.Summary.Cell index={2} />
+									{!disabled ? <Table.Summary.Cell index={3} /> : null}
+								</Table.Summary.Row>
+							</>
+						);
+					},
+				}}
 				hasTotal
 			>
 				{!disabled ? (
 					<ButtonExtend
 						icon={<PlusCircleOutlined />}
 						onClick={() => {
-							setVisibleForm(true);
+							setRecord({} as KeHoachNam.IDuToanKinhPhi);
 							setEdit(false);
+							setIsView(false);
+							setVisibleForm(true);
 						}}
 						size='small'
 						type='primary'
@@ -143,16 +190,14 @@ const FormItemDuToanKinhPhi = (props: {
 			</TableStaticData>
 
 			<Modal
-				title='Thêm mới dự toán kinh phí'
+				title={`${edit ? 'Chỉnh sửa' : isView ? 'Chi tiết' : 'Thêm mới'} dự toán kinh phí`}
 				visible={visibleForm}
 				width={600}
 				footer={null}
-				onCancel={() => (setVisibleForm(false), setRecKinhPhi(''))}
+				onCancel={() => setVisibleForm(false)}
 			>
 				<FormToChucCongViec
 					onOk={onAdd}
-					recKinhPhi={recKinhPhi}
-					setRecKinhPhi={setRecKinhPhi}
 					getData={() => {
 						getData();
 						if (getDataExternal) getDataExternal();

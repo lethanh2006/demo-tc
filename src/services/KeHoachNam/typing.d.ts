@@ -92,6 +92,9 @@ declare module KeHoachNam {
 		thoiGianBatDau: string;
 		thoiGianKetThuc: string;
 		yeuCauCanDat: string;
+
+		//fake data
+		index: number;
 	}
 
 	export interface IDuToanKinhPhi {
@@ -102,6 +105,9 @@ declare module KeHoachNam {
 		soLuong: number;
 		dinhMuc: number;
 		ghiChu: string;
+
+		//fake data
+		index: number;
 	}
 
 	export type TCaNhanPhoiHop = {
