@@ -15,8 +15,9 @@ const FormItemUrlOrUpload = (props: {
 	accept?: string;
 	isRequired?: boolean;
 	label?: string;
+	disabled?: boolean;
 }) => {
-	const { form, initValue, isRequired } = props;
+	const { form, initValue, isRequired, disabled } = props;
 	const [typeUpload, setTypeUpload] = useState<'UPLOAD' | 'URL'>('UPLOAD');
 	const field = props.field || 'url';
 	const accept = props.accept || '.docx, .pdf, .doc';
@@ -34,6 +35,7 @@ const FormItemUrlOrUpload = (props: {
 				<>
 					{label} &nbsp;
 					<Radio.Group
+						disabled={disabled}
 						onChange={(e) => {
 							setTypeUpload(e.target.value);
 							form.setFieldsValue({ [field]: undefined });
@@ -51,9 +53,9 @@ const FormItemUrlOrUpload = (props: {
 			]}
 		>
 			{typeUpload === 'UPLOAD' ? (
-				<UploadFile maxCount={1} otherProps={{ accept }} />
+				<UploadFile disabled={disabled} maxCount={1} otherProps={{ accept }} />
 			) : (
-				<Input placeholder='Nhập đường dẫn' />
+				<Input disabled={disabled} placeholder='Nhập đường dẫn' />
 			)}
 		</Form.Item>
 	);

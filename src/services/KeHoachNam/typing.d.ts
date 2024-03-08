@@ -1,0 +1,129 @@
+import type { ETrangThaiKeHoachHoatDong } from './constants';
+
+declare module KeHoachNam {
+	export interface IRecord {
+		_id: string;
+		idDotXayDungKeHoachNam: string;
+		dotXayDungKeHoachNam: IDotKeHoachNam;
+		maHoatDong: string;
+		noiDung: string;
+		maLinhVucChung: string;
+		linhVucChung: LinhVuc.IRecord;
+		maLinhVucChiTiet: string;
+		linhVucChiTiet: LinhVuc.IRecord;
+		nam: number;
+		tuThang: number;
+		denThang: number;
+		donViDauMoi: TDonVi;
+		donViPhoiHop: TDonVi[];
+		donViPhoiHopKhac: string;
+		maNguonKinhPhi: string;
+		nguonKinhPhi: NguonKinhPhi.IRecord[];
+		danhSachYeuCau: IYeuCauKeHoachNam[];
+
+		phongKeToanDuyet: boolean;
+		lanhDaoDuyetLan1: boolean;
+		donViDaRaSoat: boolean;
+		lanhDaoDuyetLan2: boolean;
+		thuTuHoatDong: number;
+		url: url;
+	}
+
+	export interface IYeuCauKeHoachNam {
+		_id: string;
+		noiDung: string;
+		idKeHoachNam: string;
+		keHoachNam: IRecord;
+	}
+
+	export interface IYKienKeHoachNam {
+		_id: string;
+		maDonVi: string;
+		idKeHoachNam: string;
+		keHoachNam: string;
+		tenDonVi: string;
+		maCanBo: string;
+		canBoSsoId: string;
+		hoTenCanBo: string;
+		noiDung: string;
+		thoiGianGuiYKien: Date;
+	}
+
+	export interface IDotKeHoachNam {
+		_id: string;
+		ten: string;
+		nam: number;
+		tgBdDonViChoYKien: Date;
+		tgKtDonViChoYKien: Date;
+	}
+
+	export type TPostYeuCauKeHoachNam = {
+		keHoachNam: IRecord;
+		danhSachYeuCau: IYeuCauKeHoachNam[];
+	};
+
+	export type TDonVi = {
+		maDonVi: string;
+		tenDonVi: string;
+	};
+
+	export interface IKeHoachHoatDong {
+		_id: string;
+		dotKeHoachNamId: string;
+		keHoachNamId: string;
+		keHoachNam?: IRecord;
+		ten: string;
+		noiDung: string;
+		mucTieuYeuCau: string;
+		thoiGianDiaDiemThanhPhan: string;
+		phanCongNhiemVu: string;
+		thanhPhan: string;
+		trangThai: ETrangThaiKeHoachHoatDong;
+	}
+
+	export interface IToChucCongViec {
+		_id: string;
+		keHoachHoatDongNamId: string;
+		ten: string;
+		donViDauMoi: TDonVi;
+		donViPhoiHop: TDonVi[];
+		caNhanPhoiHop: TCaNhanPhoiHop[];
+		caNhanPhuTrach: TCaNhanPhoiHop;
+		thoiGianBatDau: string;
+		thoiGianKetThuc: string;
+		yeuCauCanDat: string;
+
+		//fake data
+		index: number;
+	}
+
+	export interface IDuToanKinhPhi {
+		_id: string;
+		keHoachHoatDongNamId: string;
+		hoatDong: string;
+		donViTinh: string;
+		soLuong: number;
+		dinhMuc: number;
+		ghiChu: string;
+
+		//fake data
+		index: number;
+	}
+
+	export type TCaNhanPhoiHop = {
+		nhanSuSsoId: string;
+		ten: string;
+		maCanBo: string;
+	};
+
+	export type TpostKeHoachHoatDong = {
+		thongTinKeHoachNam: {
+			keHoachNam: IRecord;
+			danhSachYeuCau: IYeuCauKeHoachNam[];
+		};
+		keHoachNamPhongBan: boolean;
+		keHoachHoatDongNam: IKeHoachHoatDong;
+		danhSachCongViecCuThe: IToChucCongViec[];
+		danhSachDuToanKinhPhi: IDuToanKinhPhi[];
+	};
+}
