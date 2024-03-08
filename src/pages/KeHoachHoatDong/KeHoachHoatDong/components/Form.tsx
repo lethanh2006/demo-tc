@@ -135,11 +135,11 @@ const FormKeHoachHoatDong = (props: any) => {
 							<FormItemToChucCongViec disabled={isView || edit} getData={getData} />
 						</Form.Item>
 					</Col>
-					<Col span={24}>
+					{/* <Col span={24}>
 						<Form.Item label='Thành phần'>
 							<TinyEditor disabled value={record?.thanhPhan} height={300} hideMenubar miniToolbar />
 						</Form.Item>
-					</Col>
+					</Col> */}
 				</Row>
 
 				<Form.Item hidden={currentStep === 0 || currentStep === 1}>

@@ -27,6 +27,8 @@ declare module KeHoachNam {
 		lanhDaoDuyetLan2: boolean;
 		thuTuHoatDong: number;
 		url: url;
+
+		keHoachNamPhongBan?: boolean;
 	}
 
 	export interface IYeuCauKeHoachNam {
