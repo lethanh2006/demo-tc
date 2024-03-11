@@ -1,7 +1,8 @@
 import UploadFile from '@/components/Upload/UploadFile';
 import { doiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
 import rules from '@/utils/rules';
-import { resetFieldsForm } from '@/utils/utils';
+import { genExcelFile, resetFieldsForm } from '@/utils/utils';
+import { DownloadOutlined } from '@ant-design/icons';
 import { Button, Form, Modal, Spin } from 'antd';
 import fileDownload from 'js-file-download';
 import moment from 'moment';
@@ -29,6 +30,10 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 		}
 	};
 
+	const onDownloadTemplate = () => {
+		genExcelFile([['STT', 'Ngay Giao dich', 'So Tien Giao dich', 'Dien Giai']], 'BIỂU MẪU ĐỐI SOÁT NGÂN HÀNG.xlsx');
+	};
+
 	return (
 		<Modal
 			title='Tra cứu đối soát ngân hàng'
@@ -50,12 +55,18 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 							}}
 						/>
 					</Form.Item>
+					<div>
+						Tải biểu mẫu:{' '}
+						<a onClick={() => onDownloadTemplate()} href='#!'>
+							<DownloadOutlined /> Tải xuống
+						</a>
+					</div>
 
 					<div className='form-footer' style={{ marginTop: 18 }}>
 						<Button type='primary' htmlType='submit'>
 							Xác nhận
 						</Button>
-						<Button onClick={() => setVisible(false)}>Đóng</Button>
+						<Button onClick={() => setVisible(false)}>Hủy</Button>
 					</div>
 				</Form>
 			</Spin>
