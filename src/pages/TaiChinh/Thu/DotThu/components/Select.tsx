@@ -10,12 +10,13 @@ const SelectDotThu = (props: {
 	style?: React.CSSProperties;
 	disabled?: boolean;
 	isSetRecord?: boolean;
+	selectAll?: boolean;
 }) => {
-	const { value, onChange, multiple, style, allowClear, disabled, isSetRecord } = props;
+	const { value, onChange, multiple, style, allowClear, disabled, isSetRecord, selectAll } = props;
 	const { danhSach, getAllModel, loading } = useModel('thu.dotthu');
 
 	useEffect(() => {
-		getAllModel(!!isSetRecord);
+		getAllModel(!!isSetRecord, undefined, selectAll ? undefined : { kichHoat: true });
 	}, []);
 
 	return (
