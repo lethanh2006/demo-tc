@@ -66,7 +66,7 @@ const FormLuongTheoNgach = () => {
 		<Card title={'Bảng thanh toán tiền làm ngoài giờ'}>
 			{!isHasLuongThang && (
 				<Typography.Text italic={true} style={{ color: 'red' }}>
-					(Vui lòng duyệt bảng lương để hệ thống tính toán tiền lương tháng của đơn vị)
+					(Vui lòng duyệt bảng chấm công để hệ thống tính toán tiền lương tháng của đơn vị)
 				</Typography.Text>
 			)}
 
