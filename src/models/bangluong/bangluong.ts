@@ -5,9 +5,10 @@ import { useState } from 'react';
 import { updateTrangThaiBangLuong } from '@/services/BangLuong/bangluong';
 import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/BangLuong/constants';
 import { message } from 'antd';
+import { ipTaiChinh } from '@/utils/ip';
 
 export default () => {
-	const objInit = useInitModel<BangLuong.Record>('bang-luong');
+	const objInit = useInitModel<BangLuong.Record>('bang-luong',undefined,undefined,ipTaiChinh);
 	const [danhSachDonVi, setDanhSachDonVi] = useState<BangLuong.IDsDonVi[]>([]);
 	const [recordDonVi, setRecordDonVi] = useState<BangLuong.IDsDonVi>();
 	const [dataQuyen, setDataQuyen] = useState<BangLuong.PhanQuyen>();

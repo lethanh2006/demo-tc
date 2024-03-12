@@ -1,4 +1,4 @@
-import { Button, Card, Col, Divider, Form, Input, InputNumber, Row } from 'antd';
+import { Button, Card, Col, Divider, Form, Input, InputNumber, Row, Typography } from 'antd';
 import { useEffect } from 'react';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
@@ -11,6 +11,8 @@ const FormLuongTheoNgach = () => {
 	const { visibleForm, setVisibleForm, record, edit, isView, putModel } = useModel('bangluong.bangluong');
 
 	const [form] = Form.useForm();
+
+	const isHasLuongThang = !!record?.thucLinh;
 
 	function updateGioLam(values: any, chiTietOT: BangLuong.IChiTietOt[]) {
 		const array = [...chiTietOT];
@@ -62,6 +64,12 @@ const FormLuongTheoNgach = () => {
 
 	return (
 		<Card title={'Bảng thanh toán tiền làm ngoài giờ'}>
+			{!isHasLuongThang && (
+				<Typography.Text italic={true} style={{ color: 'red' }}>
+					(Vui lòng duyệt bảng lương để hệ thống tính toán tiền lương tháng của đơn vị)
+				</Typography.Text>
+			)}
+
 			<Form
 				onFinish={onFinish}
 				id={'FormLuongTheoNgach'}
@@ -163,10 +171,14 @@ const FormLuongTheoNgach = () => {
 							<>
 								<Row gutter={[12, 0]}>
 									<Col span={12} sm={24} lg={12}>
-										<Form.Item name={`soTien|${val?.loai}`} label={val?.loai} tooltip={{
-                      title: <div>{val?.congThuc}</div>,
-                      icon: <InfoCircleOutlined />,
-                    }}>
+										<Form.Item
+											name={`soTien|${val?.loai}`}
+											label={val?.loai}
+											tooltip={{
+												title: <div>{val?.congThuc}</div>,
+												icon: <InfoCircleOutlined />,
+											}}
+										>
 											<InputNumber
 												style={{ width: '100%' }}
 												formatter={inputFormat}

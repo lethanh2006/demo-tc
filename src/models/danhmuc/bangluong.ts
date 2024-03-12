@@ -4,9 +4,10 @@ import { useState } from 'react';
 import { message } from 'antd';
 import {createSetting, getByKey, update } from '@/services/Setting';
 import { SettingKey } from '@/services/Setting/constants';
+import {ipTaiChinh} from "@/utils/ip";
 
 export default () => {
-	const objInit = useInitModel<DMBangLuong.IRecord>('danh-muc-luong-phu-cap');
+	const objInit = useInitModel<DMBangLuong.IRecord>('danh-muc-luong-phu-cap',undefined,undefined,ipTaiChinh);
 	const { putModel, getModel, setLoading } = objInit;
 
 	const [settingMap, setSettingMap] = useState<Record<SettingKey, any>>({} as any);

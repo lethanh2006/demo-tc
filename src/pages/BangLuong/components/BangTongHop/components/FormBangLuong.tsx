@@ -1,4 +1,4 @@
-import { Button, Card, Col, Divider, Form, Input, InputNumber, Row } from 'antd';
+import {Button, Card, Col, Divider, Form, Input, InputNumber, Row, Typography} from 'antd';
 import { useEffect } from 'react';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
@@ -6,7 +6,7 @@ import { useModel } from 'umi';
 const FormBangLuong = () => {
 	const { visibleForm, setVisibleForm, record, edit, isView, putModel } = useModel('bangluong.bangluong');
 	const [form] = Form.useForm();
-
+  const isHasSoTienCong = !!record?.soTienCongLaoDongTheoHopDong;
 	const luongSauOt = Form.useWatch('luongSauOt', form);
 	const thucLinh = Form.useWatch('thucLinh', form);
 	const soTienCongLaoDongTheoHopDong = Form.useWatch('soTienCongLaoDongTheoHopDong', form);
@@ -30,8 +30,8 @@ const FormBangLuong = () => {
 			tongSo:
 				(luongSauOt ?? 0) +
 				// (thucLinh ?? 0) +
-				// (soTienCongLaoDongTheoHopDong ?? 0) +
-				// (tienOT ?? 0) +
+				(soTienCongLaoDongTheoHopDong ?? 0) +
+				(tienOT ?? 0) +
 				(tienThuong ?? 0) +
 				(tienPhuCapKhac ?? 0) +
 				(tienKhoan ?? 0) +
@@ -47,6 +47,11 @@ const FormBangLuong = () => {
 	return (
 		<>
 			<Card title={'Bảng lương'}>
+        {!isHasSoTienCong && (
+          <Typography.Text italic={true} style={{ color: 'red' }}>
+            (Vui lòng thêm diễn biến lương của nhân sự để hệ thống tính toán tiền lương tháng)
+          </Typography.Text>
+        )}
 				<Form onFinish={onFinish} id={'FormBangLuong'} layout={'vertical'} form={form}>
 					<Row gutter={[12, 0]}>
 						<Col span={12} sm={24} lg={12}>
@@ -78,7 +83,7 @@ const FormBangLuong = () => {
 							</Form.Item>
 						</Col>
 						<Col span={12} sm={24} lg={12}>
-							<Form.Item name={'tongSo'} label={'Tổng số (1=2+5+7+8+9)'}>
+							<Form.Item name={'tongSo'} label={'Tổng số (1=3+4+5+6+7+8+9)'}>
 								<InputNumber
 									disabled
 									style={{ width: '100%' }}
