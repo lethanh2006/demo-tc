@@ -157,24 +157,41 @@
 			},
 		],
 	},
-  {
-    path: 'bang-luong',
-    name: 'BangLuong',
-    icon: 'FileDoneOutlined',
-    // component: './BangChamCong',
-    routes: [
-      {
-        path: './',
-        component: './BangLuong',
-        hideInMenu: true,
-      },
-      {
-        path: './:id',
-        hideInMenu: true,
-        component: './BangLuong/$id.tsx',
-      },
-    ],
-  },
+	{
+		path: 'bang-luong',
+		name: 'BangLuong',
+		icon: 'FileDoneOutlined',
+		// component: './BangChamCong',
+		routes: [
+			{
+				path: 'bang-luong-page',
+				name: 'BangLuong',
+				// component: './BangLuong',
+				// hideInMenu: true,
+				routes: [
+					{
+						path: './',
+						component: './BangLuong',
+						hideInMenu: true,
+					},
+					{
+						path: './:id',
+						hideInMenu: true,
+						component: './BangLuong/$id.tsx',
+					},
+				],
+			},
+			{
+				path: 'danh-muc',
+				name: 'DanhMuc',
+				component: './DanhMuc/BangLuong',
+			},	{
+				path: 'cau-hinh',
+				name: 'CauHinh',
+				component: './DanhMuc/BangLuong/CauHinh',
+			},
+		],
+	},
 	// {
 	// 	name: 'Quy',
 	// 	path: './quy',

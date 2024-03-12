@@ -1,7 +1,7 @@
 import { history, useModel } from 'umi';
 import { IColumn } from '@/components/Table/typing';
 import ExpandText from '@/components/ExpandText';
-import { Button, Card, Form, Input, message, Modal, Popconfirm, Select, Space, Tag, Tooltip } from 'antd';
+import { Button, Card, Form, Input, Modal, Popconfirm, Select, Space, Tag, Tooltip } from 'antd';
 import MyDatePicker from '@/components/MyDatePicker';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { useEffect, useState } from 'react';
@@ -9,40 +9,34 @@ import moment from 'moment';
 
 import rules from '@/utils/rules';
 import { BangLuong } from '@/services/BangLuong/typings';
+import { CheckOutlined, CloseOutlined, EyeOutlined, UndoOutlined } from '@ant-design/icons';
+import { ETrangThaiDuyetLuong, MapColorETrangThaiDuyetLuong } from '@/services/DanhMuc/BangLuong/constants';
 
 const BangLuongPage = () => {
-	const { danhSachDonVi, getDataDonVi, loading } = useModel('bangluong.bangluong');
+	const {
+		danhSachDonVi,
+		getDataDonVi,
+		loading,
+		dataQuyen,
+		handleCheckQuyenGiamDoc,
+		handleUpdateTrangThaiBangLuong,
+		setRecordDonVi,
+		recordDonVi,
+	} = useModel('bangluong.bangluong');
 	const [dataThang, setDataThang] = useState(moment().month());
 	const [dataNam, setDataNam] = useState(moment().year());
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
-	const [recordBangChamCong, setRecordBangChamCong] = useState<BangLuong.Record>();
 	const getData = async () => {
 		await getDataDonVi(dataThang + 1, dataNam);
 	};
-	const onCell = (rec: BangLuong.Record) => ({
+	const onCell = (rec: BangLuong.IDsDonVi) => ({
 		onClick: () => {
-			history.push(`/trien-khai-che-do-chinh-sach/bang-luong/${rec?._id}?thang=${dataThang + 1}&nam=${dataNam}`);
+			history.push(`/bang-luong/bang-luong-page/${rec?._id}?thang=${dataThang + 1}&nam=${dataNam}`);
 		},
 		style: { cursor: 'pointer' },
 	});
 
-	const handleUpdateTrangThai = async (idDonVi: string, trangThai: any, ghiChu?: string) => {
-		try {
-			// const res = await updateTrangThai(idDonVi, dataThang + 1, dataNam, { trangThaiDuyet: trangThai, ghiChu: ghiChu });
-			// if (res) {
-			// 	message.success(
-			// 		`${
-			// 			trangThai === ETrangThaiDuyetLuong.DUYET ? 'Duyệt bảng lương thành công' : 'Từ chối bảng lương thành công'
-			// 		}`,
-			// 	);
-			// 	setVisibleModal(false);
-			// 	getData();
-			// }
-		} catch (e) {
-			console.log(e);
-		}
-	};
-	const columns: IColumn<BangLuong.Record>[] = [
+	const columns: IColumn<BangLuong.IDsDonVi>[] = [
 		{
 			title: 'Mã đơn vị',
 			dataIndex: 'maDonVi',
@@ -82,66 +76,85 @@ const BangLuongPage = () => {
 			onCell,
 			align: 'center',
 			width: 120,
-			// render: (val) => <Tag color={MapColorETrangThaiDuyetLuong?.[val as ETrangThaiDuyetLuong]}>{val}</Tag>,
+			render: (val) => <Tag color={MapColorETrangThaiDuyetLuong?.[val as ETrangThaiDuyetLuong]}>{val}</Tag>,
 		},
-
 		{
 			title: 'Thao tác',
 			align: 'center',
 			width: 90,
 			fixed: 'right',
-
-			render: (record: BangLuong.Record) => (
+			render: (recordVal: BangLuong.IDsDonVi) => (
 				<>
-					{/*<Tooltip title='Duyệt'>*/}
-					{/*	<Popconfirm*/}
-					{/*		disabled={record?.trangThai !== ETrangThaiDuyetLuong.CHO_DUYET}*/}
-					{/*		onConfirm={() => {*/}
-					{/*			handleUpdateTrangThai(record?._id, ETrangThaiDuyetLuong.DUYET);*/}
-					{/*		}}*/}
-					{/*		title='Bạn có chắc chắn muốn duyệt bảng chấm công này ?'*/}
-					{/*		placement='topLeft'*/}
-					{/*	>*/}
-					{/*		<Button*/}
-					{/*			disabled={record?.trangThai !== ETrangThaiDuyetLuong.CHO_DUYET}*/}
-					{/*			// onClick={() => {*/}
-					{/*			// 	handleUpdateTrangThai(record?._id, ETrangThaiDuyetLuong.DUYET);*/}
-					{/*			// }}*/}
-					{/*			type='link'*/}
-					{/*			icon={<CheckOutlined />}*/}
-					{/*		/>*/}
-					{/*	</Popconfirm>*/}
-					{/*</Tooltip>*/}
+					{dataQuyen?.isGiamDoc ? (
+						<>
+							<Popconfirm
+								title={'Bạn có chắc chắn duyệt bảng lương cho đơn vị này'}
+								onConfirm={() => {
+									handleUpdateTrangThaiBangLuong(
+										recordVal?._id ?? '',
+										recordVal?.thang,
+										recordVal?.nam,
+										ETrangThaiDuyetLuong.DUYET,
+										undefined,
+										undefined,
+										getData,
+									);
+								}}
+							>
+								<Tooltip title='Duyệt'>
+									<Button type='link' icon={<CheckOutlined />} />
+								</Tooltip>
+							</Popconfirm>
 
-					{/*<Tooltip title='Không duyệt'>*/}
-					{/*	<Button*/}
-					{/*		onClick={() => {*/}
-					{/*			setRecordBangChamCong(record);*/}
-					{/*			setVisibleModal(true);*/}
-					{/*		}}*/}
-					{/*		disabled={record?.trangThai !== ETrangThaiDuyetLuong.CHO_DUYET}*/}
-					{/*		danger*/}
-					{/*		type='link'*/}
-					{/*		icon={<CloseOutlined />}*/}
-					{/*	/>*/}
-					{/*</Tooltip>*/}
-					{/*<Tooltip title='Đặt lại trạng thái'>*/}
-					{/*	<Popconfirm*/}
-					{/*		disabled={record?.trangThai === ETrangThaiDuyetLuong.CHO_DUYET}*/}
-					{/*		onConfirm={() => {*/}
-					{/*			handleUpdateTrangThai(record?._id, ETrangThaiDuyetLuong.CHO_DUYET);*/}
-					{/*		}}*/}
-					{/*		title='Bạn có chắc chắn muốn đưa bảng chấm công này về trạng thái Chờ duyệt?'*/}
-					{/*		placement='topLeft'*/}
-					{/*	>*/}
-					{/*		<Button*/}
-					{/*			disabled={record?.trangThai === ETrangThaiDuyetLuong.CHO_DUYET}*/}
-					{/*			danger*/}
-					{/*			type='link'*/}
-					{/*			icon={<UndoOutlined />}*/}
-					{/*		/>*/}
-					{/*	</Popconfirm>*/}
-					{/*</Tooltip>*/}
+							<Tooltip title='Yêu cầu chỉnh sửa'>
+								<Button
+									danger
+									onClick={() => {
+										setRecordDonVi(recordVal);
+										setVisibleModal(true);
+									}}
+									type='link'
+									icon={<CloseOutlined />}
+								/>
+							</Tooltip>
+							<Popconfirm
+								disabled={recordVal?.trangThai !== ETrangThaiDuyetLuong.DUYET}
+								title={'Bạn có chắc chắn đổi lại trạng thái bảng lương cho đơn vị này'}
+								onConfirm={() => {
+									handleUpdateTrangThaiBangLuong(
+										recordVal?._id ?? '',
+										recordVal?.thang,
+										recordVal?.nam,
+										ETrangThaiDuyetLuong.CHO_DUYET,
+										undefined,
+										undefined,
+										getData,
+									);
+								}}
+							>
+								<Tooltip title='Đổi lại trạng thái chờ duyệt'>
+									<Button
+										disabled={recordVal?.trangThai !== ETrangThaiDuyetLuong.DUYET}
+										onClick={() => {}}
+										type='link'
+										icon={<UndoOutlined />}
+									/>
+								</Tooltip>
+							</Popconfirm>
+						</>
+					) : (
+						<Tooltip title='Xem chi tiết'>
+							<Button
+								onClick={() => {
+									history.push(`/bang-luong/bang-luong-page/${recordVal?._id}?thang=${dataThang + 1}&nam=${dataNam}`);
+									// setRecordChamCong(record);
+									// setVisibleModalChamCong(true);
+								}}
+								type='link'
+								icon={<EyeOutlined />}
+							/>
+						</Tooltip>
+					)}
 				</>
 			),
 		},
@@ -149,6 +162,7 @@ const BangLuongPage = () => {
 
 	useEffect(() => {
 		getData();
+		handleCheckQuyenGiamDoc();
 	}, [dataThang, dataNam]);
 
 	return (
@@ -197,7 +211,7 @@ const BangLuongPage = () => {
 				</TableStaticData>
 			</Card>
 			<Modal
-				title={'Không duyệt bảng chấm công'}
+				title={'Yêu cầu chỉnh sửa'}
 				visible={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
@@ -206,15 +220,20 @@ const BangLuongPage = () => {
 				<Form
 					layout={'vertical'}
 					onFinish={(values) => {
-						console.log('vaslue', values);
-						handleUpdateTrangThai(
-							recordBangChamCong?._id ?? '',
-							'ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA',
+						handleUpdateTrangThaiBangLuong(
+							recordDonVi?._id ?? '',
+							recordDonVi?.thang,
+							recordDonVi?.nam,
+							ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
 							values?.ghiChu,
-						);
+							undefined,
+							getData,
+						).then(() => {
+							setVisibleModal(false);
+						});
 					}}
 				>
-					<Form.Item name={'ghiChu'} label={'Ghi chú'} rules={[...rules.required]}>
+					<Form.Item name={'ghiChu'} label={'Lý do'} rules={[...rules.required]}>
 						<Input.TextArea rows={3} />
 					</Form.Item>
 

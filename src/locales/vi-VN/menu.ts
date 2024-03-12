@@ -36,4 +36,7 @@ export default {
 
 
 	'menu.BangLuong': 'Bảng lương',
+	'menu.BangLuong.BangLuong': 'Bảng lương',
+	'menu.BangLuong.DanhMuc': 'Danh mục',
+	'menu.BangLuong.CauHinh': 'Cấu hình',
 };

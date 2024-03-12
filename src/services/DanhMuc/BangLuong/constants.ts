@@ -1,0 +1,49 @@
+export enum ELoai {
+	TOAN_TU = 'Toán tử',
+	GIA_TRI = 'Giá trị',
+}
+
+export enum LoaiToanTu {
+	CONG = '+',
+	TRU = '-',
+	NHAN = '*',
+	CHIA = '/',
+	LUY_THUA = '^',
+	MO_NGOAC = '(',
+	DONG_NGOAC = ')',
+}
+
+export enum LoaiGiaTri {
+	HE_SO = 'heSo',
+	TY_LE = 'tyLe',
+	LCB = 'LCB',
+	CONG_THUC_TE = 'congThucTe',
+	CONG_BASE = 'congBase',
+}
+export const MapTitleLoaiGiaTri = {
+	[LoaiGiaTri.HE_SO]: 'Hệ số',
+	[LoaiGiaTri.TY_LE]: 'Tỷ lệ',
+	[LoaiGiaTri.LCB]: 'Lương cơ bản',
+	[LoaiGiaTri.CONG_THUC_TE]: 'Công thực tế',
+	[LoaiGiaTri.CONG_BASE]: 'Công cơ bản',
+};
+
+export enum ETypeView {
+	LUONG_NGACH_BAC_PHU_CAP = 'Lương theo ngạch bậc, phụ cấp',
+	BANG_THANH_TOAN_LAM_NGOAI_GIO = 'Bảng thanh toán tiền làm ngoài giờ',
+	BANG_LUONG = 'Bảng lương',
+}
+
+export enum ETrangThaiDuyetLuong {
+	DUYET = 'Duyệt',
+	YEU_CAU_CHINH_SUA = 'Yêu cầu chỉnh sửa',
+	CHO_DUYET = 'Chờ duyệt',
+	CHUA_GUI = 'Chưa gửi',
+}
+
+export const MapColorETrangThaiDuyetLuong = {
+	[ETrangThaiDuyetLuong.CHO_DUYET]: 'blue',
+	[ETrangThaiDuyetLuong.DUYET]: 'green',
+	[ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA]: 'red',
+	[ETrangThaiDuyetLuong.CHUA_GUI]: 'yellow',
+};
