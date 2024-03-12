@@ -5,7 +5,7 @@ import { useModel } from 'umi';
 import { InfoCircleOutlined } from '@ant-design/icons';
 
 const FormBangLuong = () => {
-	const { visibleForm, setVisibleForm, record, edit, isView } = useModel('bangluong.bangluong');
+	const { visibleForm, setVisibleForm, record, edit, isView } = useModel('tochucnhansu.bangluong');
 	const luongCoBan = 1490000;
 	const [form] = Form.useForm();
 

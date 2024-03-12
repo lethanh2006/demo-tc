@@ -14,7 +14,7 @@ import rules from '@/utils/rules';
 
 const FormThemMoi = () => {
 	const { edit, formSubmiting, setVisibleForm, record, visibleForm, postModel, putModel, getAllModel, isView } =
-		useModel('danhmuc.bangluong');
+		useModel('danhmuc.loaibangluong');
 	const [form] = Form.useForm();
 	const [allDanhMuc, setAllDanhMuc] = useState<DMBangLuong.IRecord[]>([]);
 	const dataCongThuCoBan = Object.entries(MapTitleLoaiGiaTri)?.map((val) => {

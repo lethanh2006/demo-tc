@@ -6,7 +6,7 @@ import { inputFormat, inputParse } from '@/utils/utils';
 import { SettingKey } from '@/services/Setting/constants';
 
 const CauHinh = () => {
-	const { fetchSettingMapModel, settingMap, updateSettingModel, loading } = useModel('danhmuc.bangluong');
+	const { fetchSettingMapModel, settingMap, updateSettingModel, loading } = useModel('danhmuc.loaibangluong');
 	const [form] = Form.useForm();
 
 	const getData = () => {

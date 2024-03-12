@@ -4,7 +4,7 @@ import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
 
 const FormBangLuong = () => {
-	const { visibleForm, setVisibleForm, record, edit, isView, putModel } = useModel('bangluong.bangluong');
+	const { visibleForm, setVisibleForm, record, edit, isView, putModel } = useModel('tochucnhansu.bangluong');
 	const [form] = Form.useForm();
   const isHasSoTienCong = !!record?.soTienCongLaoDongTheoHopDong;
 	const luongSauOt = Form.useWatch('luongSauOt', form);

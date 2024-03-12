@@ -20,7 +20,7 @@ const DetailBangChamCong = ({
 		dataQuyen,
 		handleGetDetailData,
 		dataBangLuong,
-	} = useModel('bangluong.bangluong');
+	} = useModel('tochucnhansu.bangluong');
 
 	const [visibleModalChamCong, setVisibleModalChamCong] = useState<boolean>(false);
 	const [visibleModalDuyet, setVisibleModalDuyet] = useState<boolean>(false);

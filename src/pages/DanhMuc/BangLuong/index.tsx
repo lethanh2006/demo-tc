@@ -8,7 +8,7 @@ import { Checkbox, Popconfirm, Switch } from 'antd';
 import { useModel } from 'umi';
 
 const Bangluong = () => {
-	const { handleEdit, deleteModel, handleChangeStatus, handleView } = useModel('danhmuc.bangluong');
+	const { handleEdit, deleteModel, handleChangeStatus, handleView } = useModel('danhmuc.loaibangluong');
 
 	const onCell = (rec: DMBangLuong.IRecord) => ({
 		onClick: () => {
@@ -94,7 +94,7 @@ const Bangluong = () => {
 				widthDrawer={1000}
 				Form={FormThemMoi}
 				title={'Danh mục lương'}
-				modelName={'danhmuc.bangluong'}
+				modelName={'danhmuc.loaibangluong'}
 				columns={columns}
 			/>
 		</>

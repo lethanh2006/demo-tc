@@ -22,7 +22,7 @@ const BangLuongPage = () => {
 		handleUpdateTrangThaiBangLuong,
 		setRecordDonVi,
 		recordDonVi,
-	} = useModel('bangluong.bangluong');
+	} = useModel('tochucnhansu.bangluong');
 	const [dataThang, setDataThang] = useState(moment().month());
 	const [dataNam, setDataNam] = useState(moment().year());
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);

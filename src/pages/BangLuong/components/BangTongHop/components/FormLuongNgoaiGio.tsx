@@ -8,7 +8,7 @@ import type { BangLuong } from '@/services/BangLuong/typings';
 import { InfoCircleOutlined } from '@ant-design/icons';
 
 const FormLuongTheoNgach = () => {
-	const { visibleForm, setVisibleForm, record, edit, isView, putModel } = useModel('bangluong.bangluong');
+	const { visibleForm, setVisibleForm, record, edit, isView, putModel } = useModel('tochucnhansu.bangluong');
 
 	const [form] = Form.useForm();
 

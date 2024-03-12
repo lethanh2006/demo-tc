@@ -22,7 +22,7 @@ interface IProps {
 const BangTongHop = (props: IProps) => {
 	const { idDonVi, typeView } = props;
 	const { getModel, handleView, handleEdit, dataQuyen, handleUpdateTrangThaiBangLuong } =
-		useModel('bangluong.bangluong');
+		useModel('tochucnhansu.bangluong');
 
 	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
 
@@ -206,7 +206,7 @@ const BangTongHop = (props: IProps) => {
 			<TableBase
 				hideCard={true}
 				getData={getData}
-				modelName={'bangluong.bangluong'}
+				modelName={'tochucnhansu.bangluong'}
 				columns={columns}
 				buttons={{ create: false, export: true }}
 				Form={FormTable}
