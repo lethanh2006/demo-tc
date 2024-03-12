@@ -7,7 +7,6 @@ declare module DMBangLuong {
 		soThuTu: number | null;
 		tenPhuCap: string | null;
 		maDanhMuc: string | null;
-		tenPhuCap: string | null;
 		loai: string | null;
 		loaiToanTu: string | null;
 		loaiGiaTri: string | null;

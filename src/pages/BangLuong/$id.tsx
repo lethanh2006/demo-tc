@@ -3,7 +3,7 @@ import { Button, Card, Descriptions, Form, Input, Modal, Space, Steps, Tag } fro
 import { LeftOutlined } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
 import rules from '@/utils/rules';
-import { ETrangThaiDuyetLuong, ETypeView, MapColorETrangThaiDuyetLuong } from '@/services/DanhMuc/BangLuong/constants';
+import { ETrangThaiDuyetLuong, ETypeView, MapColorETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import BangTongHop from '@/pages/BangLuong/components/BangTongHop';
 
 const { Step } = Steps;

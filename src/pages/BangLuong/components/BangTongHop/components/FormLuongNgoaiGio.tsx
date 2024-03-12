@@ -2,9 +2,9 @@ import { Button, Card, Col, Divider, Form, Input, InputNumber, Row, Typography }
 import { useEffect } from 'react';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
-import { ELoaiLamThemGio } from '@/services/BangLuong/constants';
+import { ELoaiLamThemGio } from '@/services/ToChucNhanSu/BangLuong/constants';
 import { last } from 'lodash';
-import type { BangLuong } from '@/services/BangLuong/typings';
+import type { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import { InfoCircleOutlined } from '@ant-design/icons';
 
 const FormLuongTheoNgach = () => {

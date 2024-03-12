@@ -1,9 +1,9 @@
 import useInitModel from '@/hooks/useInitModel';
-import { BangLuong } from '@/services/BangLuong/typings';
-import { checkQuyenGiamDoc, getDataBangChamCongDonViAll, getDetailData } from '@/services/DanhMuc/BangLuong';
+import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
+import { checkQuyenGiamDoc, getDataBangChamCongDonViAll, getDetailData } from '@/services/DanhMuc/LoaiBangLuong';
 import { useState } from 'react';
-import { updateTrangThaiBangLuong } from '@/services/BangLuong/bangluong';
-import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/BangLuong/constants';
+import { updateTrangThaiBangLuong } from '@/services/ToChucNhanSu/BangLuong/bangluong';
+import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import { message } from 'antd';
 import { ipTaiChinh } from '@/utils/ip';
 

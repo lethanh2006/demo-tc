@@ -4,8 +4,8 @@ import { CheckOutlined, CloseOutlined, EditOutlined, EyeOutlined, SendOutlined }
 import { IColumn } from '@/components/Table/typing';
 import { useModel } from '@@/plugin-model/useModel';
 import { inputFormat } from '@/utils/utils';
-import { BangLuong } from '@/services/BangLuong/typings';
-import { ETrangThaiDuyetLuong, ETypeView } from '@/services/DanhMuc/BangLuong/constants';
+import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
+import { ETrangThaiDuyetLuong, ETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import ExpandText from '@/components/ExpandText';
 import FormLuongTheoNgach from '@/pages/BangLuong/components/BangTongHop/components/FormLuongTheoNgach';
 import FormLuongNgoaiGio from '@/pages/BangLuong/components/BangTongHop/components/FormLuongNgoaiGio';

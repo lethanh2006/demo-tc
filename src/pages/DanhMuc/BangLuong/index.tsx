@@ -1,6 +1,6 @@
 import TableBase from '@/components/Table';
 import { IColumn } from '@/components/Table/typing';
-import { DMBangLuong } from '@/services/DanhMuc/BangLuong/typing';
+import { DMBangLuong } from '@/services/DanhMuc/LoaiBangLuong/typing';
 import FormThemMoi from '@/pages/DanhMuc/BangLuong/components/Form';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
