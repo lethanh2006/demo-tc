@@ -35,4 +35,9 @@ export default {
 	'menu.BaoCaoThongKe': 'Báo cáo thống kê',
 
 	'menu.KeHoachHoatDong': 'Kế hoạch hoạt động',
+
+	'menu.BangLuong': 'Bảng lương',
+	'menu.BangLuong.BangLuong': 'Bảng lương',
+	'menu.BangLuong.DanhMuc': 'Danh mục',
+	'menu.BangLuong.CauHinh': 'Cấu hình',
 };

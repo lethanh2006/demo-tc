@@ -1,0 +1,74 @@
+import type { EMaTrangThaiThanhToan } from '../../constant';
+import { type ChiTietThu } from '../../Thu/ChiTietThu/typings';
+import { type KhoanChi } from '../KhoanChi/typings';
+import { type MucChi } from '../MucChi/typings';
+
+declare module BangLuong {
+	export interface IDsDonVi {
+		ten: string;
+		maDonVi: string;
+		_id: string;
+		soLuongNhanSu: number;
+		trangThai: string;
+		ghiChu: string;
+		thang: number;
+		nam: number;
+	}
+	export interface Record {
+		_id: string;
+		ssoId: string;
+		maCanBo: string;
+		hoTen: string;
+		tenDonVi: string;
+		idDonVi: string;
+		nam: number;
+		thang: number;
+		soGioiLamThemBuoiDem: number;
+		soGioiLamThemNgayCuoiTuan: number;
+		soGioiLamThemNgayLe: number;
+		soGioiLamThemNgayThuong: number;
+		tongSoGioLamThemTrongThang: number;
+		soCongHuongTheoThoiGian: number;
+		soCongNghiKhongLuong: number;
+		soCongHuongBHXH: number;
+		tienLuong: number;
+		tienOT: number;
+		luongSauOt: number;
+		chiTietLuong: IChiTietLuong[];
+		trangThaiDuyet: string;
+		createdAt: string;
+		updatedAt: string;
+		thucLinh: number;
+		tienKhauTru: number;
+		tongThuNhap: number;
+		ngayNghiBu: number;
+		luongNgayCongBase: number;
+		luongGioCongBase: number;
+		chiTietOt: IChiTietOt[];
+		[k: string]: any;
+	}
+	export interface IChiTietOt {
+		loai: string;
+		congThuc: string;
+		soTien: number;
+		id: number;
+		dacBiet: boolean;
+		gioLam: number;
+	}
+	export interface IChiTietLuong {
+		tenPhuCapLuong: string; //'Lương ngạch bậc/Hợp đồng';
+		congThuc: string; //'Hệ số lương * LCB * ngày công thực tế/ngày công base';
+		heSo: number;
+		tyLe: number;
+		soThuTu: number;
+		tongTien: number;
+		dacBiet: boolean; //true;
+		khauTru: boolean; //true;
+	}
+	export interface PhanQuyen {
+		quyenDuyetLuong: boolean;
+		idDonVi: string;
+		tenDonVi: string;
+		isGiamDoc: boolean;
+	}
+}

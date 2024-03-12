@@ -4,9 +4,10 @@ const ipRoot = APP_CONFIG_IP_ROOT; // ip dev
 
 // Ip Chính => Mặc định dùng trong các useInitModel
 const ip3 = ipRoot + 'tai-chinh-api-v2'; // ip dev
-// const ip3 = 'http://192.168.1.81:3000';
+// const ip3 = 'http://192.168.1.186:3002';
 
 // Ip khác
+const ipTaiChinh = ipRoot + 'ph-tc';
 const ipDaoTao = ipRoot + 'qldt';
 const ipCore = ipRoot + 'core';
 const ipNhanSu = ipRoot + 'tcns'; // ip dev
@@ -30,6 +31,7 @@ const oneSignalClient = APP_CONFIG_ONE_SIGNAL_ID;
 
 export {
 	ip3,
+	ipTaiChinh,
 	ipDaoTao,
 	ipNotif,
 	ipSlink,
