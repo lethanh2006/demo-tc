@@ -1,5 +1,5 @@
 import useInitModel from '@/hooks/useInitModel';
-import { DMBangLuong } from '@/services/DanhMuc/BangLuong/typing';
+import { DMBangLuong } from '@/services/DanhMuc/LoaiBangLuong/typing';
 import { useState } from 'react';
 import { message } from 'antd';
 import {createSetting, getByKey, update } from '@/services/Setting';

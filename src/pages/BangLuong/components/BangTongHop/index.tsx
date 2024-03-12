@@ -4,8 +4,8 @@ import { CheckOutlined, CloseOutlined, EditOutlined, EyeOutlined, SendOutlined }
 import { IColumn } from '@/components/Table/typing';
 import { useModel } from '@@/plugin-model/useModel';
 import { inputFormat } from '@/utils/utils';
-import { BangLuong } from '@/services/BangLuong/typings';
-import { ETrangThaiDuyetLuong, ETypeView } from '@/services/DanhMuc/BangLuong/constants';
+import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
+import { ETrangThaiDuyetLuong, ETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import ExpandText from '@/components/ExpandText';
 import FormLuongTheoNgach from '@/pages/BangLuong/components/BangTongHop/components/FormLuongTheoNgach';
 import FormLuongNgoaiGio from '@/pages/BangLuong/components/BangTongHop/components/FormLuongNgoaiGio';
@@ -22,7 +22,7 @@ interface IProps {
 const BangTongHop = (props: IProps) => {
 	const { idDonVi, typeView } = props;
 	const { getModel, handleView, handleEdit, dataQuyen, handleUpdateTrangThaiBangLuong } =
-		useModel('bangluong.bangluong');
+		useModel('tochucnhansu.bangluong');
 
 	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
 
@@ -206,7 +206,7 @@ const BangTongHop = (props: IProps) => {
 			<TableBase
 				hideCard={true}
 				getData={getData}
-				modelName={'bangluong.bangluong'}
+				modelName={'tochucnhansu.bangluong'}
 				columns={columns}
 				buttons={{ create: false, export: true }}
 				Form={FormTable}

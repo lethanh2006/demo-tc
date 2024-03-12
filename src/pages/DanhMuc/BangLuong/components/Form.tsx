@@ -4,17 +4,17 @@ import { SelectLoaiPhuCap } from '@/pages/DanhMuc/DMLoaiPhuCap/Select';
 import { useEffect, useState } from 'react';
 import { resetFieldsForm } from '@/utils/utils';
 import type { LoaiPhuCap } from '@/services/DanhMuc/LoaiPhuCap/typing';
-import { ELoai, LoaiGiaTri, MapTitleLoaiGiaTri } from '@/services/DanhMuc/BangLuong/constants';
+import { ELoai, LoaiGiaTri, MapTitleLoaiGiaTri } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
-import type { DMBangLuong } from '@/services/DanhMuc/BangLuong/typing';
-import { kiemTraCongThuc } from '@/services/DanhMuc/BangLuong';
+import type { DMBangLuong } from '@/services/DanhMuc/LoaiBangLuong/typing';
+import { kiemTraCongThuc } from '@/services/DanhMuc/LoaiBangLuong';
 import { InfoCircleOutlined, SearchOutlined } from '@ant-design/icons';
 import rules from '@/utils/rules';
 
 const FormThemMoi = () => {
 	const { edit, formSubmiting, setVisibleForm, record, visibleForm, postModel, putModel, getAllModel, isView } =
-		useModel('danhmuc.bangluong');
+		useModel('danhmuc.loaibangluong');
 	const [form] = Form.useForm();
 	const [allDanhMuc, setAllDanhMuc] = useState<DMBangLuong.IRecord[]>([]);
 	const dataCongThuCoBan = Object.entries(MapTitleLoaiGiaTri)?.map((val) => {

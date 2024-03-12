@@ -2,13 +2,13 @@ import { Button, Card, Col, Divider, Form, Input, InputNumber, Row, Typography }
 import { useEffect } from 'react';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
-import { ELoaiLamThemGio } from '@/services/BangLuong/constants';
+import { ELoaiLamThemGio } from '@/services/ToChucNhanSu/BangLuong/constants';
 import { last } from 'lodash';
-import type { BangLuong } from '@/services/BangLuong/typings';
+import type { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import { InfoCircleOutlined } from '@ant-design/icons';
 
 const FormLuongTheoNgach = () => {
-	const { visibleForm, setVisibleForm, record, edit, isView, putModel } = useModel('bangluong.bangluong');
+	const { visibleForm, setVisibleForm, record, edit, isView, putModel } = useModel('tochucnhansu.bangluong');
 
 	const [form] = Form.useForm();
 
@@ -66,7 +66,7 @@ const FormLuongTheoNgach = () => {
 		<Card title={'Bảng thanh toán tiền làm ngoài giờ'}>
 			{!isHasLuongThang && (
 				<Typography.Text italic={true} style={{ color: 'red' }}>
-					(Vui lòng duyệt bảng lương để hệ thống tính toán tiền lương tháng của đơn vị)
+					(Vui lòng duyệt bảng chấm công để hệ thống tính toán tiền lương tháng của đơn vị)
 				</Typography.Text>
 			)}
 

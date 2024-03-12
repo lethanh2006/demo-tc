@@ -4,7 +4,7 @@ import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
 
 const FormBangLuong = () => {
-	const { visibleForm, setVisibleForm, record, edit, isView, putModel } = useModel('bangluong.bangluong');
+	const { visibleForm, setVisibleForm, record, edit, isView, putModel } = useModel('tochucnhansu.bangluong');
 	const [form] = Form.useForm();
   const isHasSoTienCong = !!record?.soTienCongLaoDongTheoHopDong;
 	const luongSauOt = Form.useWatch('luongSauOt', form);
@@ -183,7 +183,7 @@ const FormBangLuong = () => {
 						</Col>
 						<Col span={12} sm={24} lg={24}>
 							<Form.Item name={'ghiChu'} label={'Ghi chú'}>
-								<Input.TextArea placeholder={'Nhập ghi chú'} />
+								<Input.TextArea 	disabled={isView} placeholder={'Nhập ghi chú'} />
 							</Form.Item>
 						</Col>
 					</Row>

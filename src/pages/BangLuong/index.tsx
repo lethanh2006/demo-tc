@@ -8,9 +8,9 @@ import { useEffect, useState } from 'react';
 import moment from 'moment';
 
 import rules from '@/utils/rules';
-import { BangLuong } from '@/services/BangLuong/typings';
+import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import { CheckOutlined, CloseOutlined, EyeOutlined, UndoOutlined } from '@ant-design/icons';
-import { ETrangThaiDuyetLuong, MapColorETrangThaiDuyetLuong } from '@/services/DanhMuc/BangLuong/constants';
+import { ETrangThaiDuyetLuong, MapColorETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
 
 const BangLuongPage = () => {
 	const {
@@ -22,7 +22,7 @@ const BangLuongPage = () => {
 		handleUpdateTrangThaiBangLuong,
 		setRecordDonVi,
 		recordDonVi,
-	} = useModel('bangluong.bangluong');
+	} = useModel('tochucnhansu.bangluong');
 	const [dataThang, setDataThang] = useState(moment().month());
 	const [dataNam, setDataNam] = useState(moment().year());
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
