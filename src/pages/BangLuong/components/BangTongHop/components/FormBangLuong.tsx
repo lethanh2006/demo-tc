@@ -183,7 +183,7 @@ const FormBangLuong = () => {
 						</Col>
 						<Col span={12} sm={24} lg={24}>
 							<Form.Item name={'ghiChu'} label={'Ghi chú'}>
-								<Input.TextArea placeholder={'Nhập ghi chú'} />
+								<Input.TextArea 	disabled={isView} placeholder={'Nhập ghi chú'} />
 							</Form.Item>
 						</Col>
 					</Row>
