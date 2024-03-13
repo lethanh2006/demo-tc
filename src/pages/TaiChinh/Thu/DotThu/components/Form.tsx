@@ -35,7 +35,7 @@ const FormDotThu = (props: any) => {
 	}, [record?._id, visibleForm]);
 
 	const onFinish = async (values: DotThu.IRecord & { thoiGian: string[]; urlFile: any; maUuDaiList: string[] }) => {
-		const { urlFile, thoiGian, ...val } = values;
+		const { urlFile, thoiGian, maUuDaiList, ...val } = values;
 		const fileBase64 = urlFile?.fileList?.length ? await blobToBase64(urlFile.fileList[0].originFileObj) : undefined;
 
 		const payload = {
@@ -43,9 +43,9 @@ const FormDotThu = (props: any) => {
 			...val,
 			fileBase64,
 			kichHoat: true,
-			thoiGianBatDau: values.thoiGian[0],
-			thoiGianKetThuc: values.thoiGian[1],
-			uuDaiList: val.maUuDaiList?.map((maUuDai) => ({ maUuDai })),
+			thoiGianBatDau: thoiGian?.[0],
+			thoiGianKetThuc: thoiGian?.[1],
+			uuDaiList: maUuDaiList?.map((maUuDai) => ({ maUuDai })),
 		};
 
 		if (edit) {
@@ -72,10 +72,11 @@ const FormDotThu = (props: any) => {
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item name='thoiGian' label='Thời gian' rules={[...rules.required]}>
+						<Form.Item name='thoiGian' label='Thời gian'>
 							<MyDateRangePicker
 								showTime={{ showHour: true, showMinute: true, minuteStep: 15 }}
 								format='HH:mm DD/MM/YYYY'
+								allowClear
 							/>
 						</Form.Item>
 					</Col>
