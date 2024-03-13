@@ -10,7 +10,7 @@ const PhaseSecond = () => {
 	const [currentStep, setCurrenStep] = useState<number>(0);
 
 	return (
-		<Card title={'Bảng lương(đợt 2)'}>
+		<Card title={'Bảng lương (đợt 2)'}>
 			<Steps current={currentStep} onChange={(val) => setCurrenStep(val)} style={{ marginBottom: 16 }}>
 				<Step title='Phụ cấp ăn trưa' />
 				<Step title='Phụ cấp tăng thêm' />

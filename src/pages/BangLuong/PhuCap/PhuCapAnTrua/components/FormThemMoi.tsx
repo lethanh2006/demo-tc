@@ -129,7 +129,7 @@ const FormThemMoi = () => {
 					</Col>
 					<Col sm={24} xl={24}>
 						<Form.Item name={'ghiChu'} label={'Ghi chú'}>
-							<Input.TextArea rows={3} placeholder={'Ghi chú'} />
+							<Input.TextArea disabled={isView} rows={3} placeholder={'Ghi chú'} />
 						</Form.Item>
 					</Col>
 				</Row>

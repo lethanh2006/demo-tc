@@ -1,5 +1,5 @@
 import { IColumn } from '@/components/Table/typing';
-import { Popconfirm, Select } from 'antd';
+import {Popconfirm, Select, Space} from 'antd';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { DeleteOutlined, EditOutlined, PlayCircleOutlined } from '@ant-design/icons';
 import { useModel } from 'umi';
@@ -41,21 +41,21 @@ const PhuCapPage = (props: IProps) => {
 		{
 			title: 'Mã cán bộ',
 			dataIndex: 'maCanBo',
-			width: 80,
+			width: 120,
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Họ và tên',
+			title: 'Họ tên',
 			dataIndex: 'hoTen',
-			width: 120,
+			width: 150,
 			filterType: 'string',
 			onCell,
 		},
 		{
 			title: 'Đơn vị',
 			dataIndex: 'tenDonVi',
-			width: 120,
+			width: 220,
 			filterType: 'string',
 			onCell,
 		},
@@ -64,76 +64,79 @@ const PhuCapPage = (props: IProps) => {
 		{
 			title: 'Định mức',
 			dataIndex: 'dinhMuc',
-			width: 60,
-			align: 'center',
+			width: 120,
+			align: 'right',
 			hide: type !== ELoaiPhuCap.AN_TRUA,
 			onCell,
-			render: (val) => inputFormat(val ?? 0),
+      render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Tỷ lệ(%)',
+			title: 'Tỷ lệ',
 			dataIndex: 'tyLe',
 			width: 60,
 			hide: type !== ELoaiPhuCap.AN_TRUA,
 			sortable: true,
 			align: 'center',
 			onCell,
+      render:(val)=>`${val}%`
 		},
 		{
 			title: 'Thành tiền',
 			dataIndex: 'thanhTien',
-			width: 60,
+			width: 120,
 			hide: type !== ELoaiPhuCap.AN_TRUA,
-			align: 'center',
+			align: 'right',
 			sortable: true,
 			onCell,
-			render: (val) => inputFormat(val ?? 0),
+      render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		//tang them
 
 		{
 			title: 'Mức chi',
 			dataIndex: 'mucChi',
-			width: 60,
-			align: 'center',
+			width: 120,
+			align: 'right',
 			hide: type !== ELoaiPhuCap.TANG_THEM,
 			onCell,
-			render: (val) => inputFormat(val ?? 0),
+      render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Tỷ lệ hưởng(%)',
+			title: 'Tỷ lệ hưởng',
 			dataIndex: 'tyLeHuong',
 			width: 60,
 			hide: type !== ELoaiPhuCap.TANG_THEM,
 			sortable: true,
 			align: 'center',
 			onCell,
+      render:(val)=>`${val}%`
 		},
 		{
 			title: 'Số tiền',
 			dataIndex: 'thanhTien',
-			width: 60,
+			width: 120,
 			hide: type !== ELoaiPhuCap.TANG_THEM,
-			align: 'center',
+			align: 'right',
 			sortable: true,
 			onCell,
-			render: (val) => inputFormat(val ?? 0),
+      render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		//hoc vien
 
 		{
-			title: 'Tỷ lệ(%)',
+			title: 'Tỷ lệ',
 			dataIndex: 'tyLe',
 			width: 60,
 			hide: type !== ELoaiPhuCap.HOC_VIEN,
 			sortable: true,
 			align: 'center',
 			onCell,
+      render:(val)=>`${val}%`
 		},
 		{
 			title: 'Số tháng được hưởng',
 			dataIndex: 'soThangDuocHuong',
-			width: 60,
+			width: 90,
 			align: 'center',
 			hide: type !== ELoaiPhuCap.HOC_VIEN,
 			onCell,
@@ -143,12 +146,12 @@ const PhuCapPage = (props: IProps) => {
 		{
 			title: 'Số tiền',
 			dataIndex: 'thanhTien',
-			width: 60,
+			width: 120,
 			hide: type !== ELoaiPhuCap.HOC_VIEN,
-			align: 'center',
+			align: 'right',
 			sortable: true,
 			onCell,
-			render: (val) => inputFormat(val ?? 0),
+      render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 
 		//quy che khoan
@@ -156,19 +159,18 @@ const PhuCapPage = (props: IProps) => {
 		{
 			title: 'Tổng cộng',
 			dataIndex: 'thanhTien',
-			width: 60,
+			width: 120,
 			hide: type !== ELoaiPhuCap.QUY_CHE,
-			align: 'center',
+			align: 'right',
 			sortable: true,
 			onCell,
-			render: (val) => inputFormat(val ?? 0),
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 
 		{
 			title: 'Ghi chú',
 			dataIndex: 'ghiChu',
 			width: 150,
-			align: 'center',
 			onCell,
 			render: (val) => <ExpandText>{val}</ExpandText>,
 		},
@@ -217,7 +219,7 @@ const PhuCapPage = (props: IProps) => {
 				Form={Form}
 				hideCard
 				dataState={
-					[ELoaiPhuCap.QUY_CHE, ELoaiPhuCap.TANG_THEM]?.includes(type as ELoaiPhuCap) ? 'dataPhake' : 'danhSach'
+					 'dataPhake'
 				}
 				dependencies={[page, limit, condition, dataThang, dataNam]}
 				getData={getData}
@@ -229,35 +231,37 @@ const PhuCapPage = (props: IProps) => {
 							title={'Trong quá trình khởi tạo có thể dữ liệu đã khởi tạo trước bị xoá, bạn muốn khởi tạo lại?'}
 							onConfirm={() => handleInitData(dataThang, dataNam, getData)}
 						>
-							<ButtonExtend icon={<PlayCircleOutlined />} title={'Khởi tạo'}>
+							<ButtonExtend className={"btn-success"} icon={<PlayCircleOutlined />} title={'Khởi tạo'}>
 								Khởi tạo
 							</ButtonExtend>
 						</Popconfirm>
-						<Select
-							style={{ width: 120 }}
-							value={dataThang}
-							onChange={(value) => {
-								setDataThang(value);
-							}}
-							placeholder={'Chọn tháng'}
-							options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
-								value: val,
-								label: `Tháng ${val}`,
-							}))}
-						/>
-						<MyDatePicker
-							value={moment().add(dataNam)}
-							picker={'year'}
-							pickerStyle={'year'}
-							format={'YYYY'}
-							style={{ width: 120 }}
-							onChange={(val) => {
-								setDataNam(moment(val).year());
-							}}
-						/>
+
 					</>,
 				]}
-			/>
+      ><Space style={{marginBottom:12}}>
+        <Select
+          style={{ width: 120 }}
+          value={dataThang}
+          onChange={(value) => {
+            setDataThang(value);
+          }}
+          placeholder={'Chọn tháng'}
+          options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
+            value: val,
+            label: `Tháng ${val}`,
+          }))}
+        />
+        <MyDatePicker
+          value={moment().add(dataNam)}
+          picker={'year'}
+          pickerStyle={'year'}
+          format={'YYYY'}
+          style={{ width: 120 }}
+          onChange={(val) => {
+            setDataNam(moment(val).year());
+          }}
+        />
+      </Space></TableBase>
 		</>
 	);
 };

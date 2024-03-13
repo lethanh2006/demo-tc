@@ -37,8 +37,8 @@ export default {
 	'menu.KeHoachHoatDong': 'Kế hoạch hoạt động',
 
 	'menu.BangLuong': 'Bảng lương',
-	'menu.BangLuong.PhaseSecond': 'Bảng lương(đợt 2)',
-	'menu.BangLuong.BangLuong': 'Bảng lương(đợt 1)',
+	'menu.BangLuong.PhaseSecond': 'Bảng lương (đợt 2)',
+	'menu.BangLuong.BangLuong': 'Bảng lương (đợt 1)',
 	'menu.BangLuong.DanhMuc': 'Danh mục',
 	'menu.BangLuong.PhuCap': 'Phụ cấp',
 	'menu.BangLuong.PhuCap.PhuCapAnTrua': 'Phụ cấp ăn trưa',
