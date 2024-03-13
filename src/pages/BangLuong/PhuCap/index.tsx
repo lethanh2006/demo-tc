@@ -104,7 +104,7 @@ const PhuCapPage = (props: IProps) => {
 		{
 			title: 'Tỷ lệ hưởng',
 			dataIndex: 'tyLeHuong',
-			width: 60,
+			width: 120,
 			hide: type !== ELoaiPhuCap.TANG_THEM,
 			sortable: true,
 			align: 'center',
@@ -136,7 +136,7 @@ const PhuCapPage = (props: IProps) => {
 		{
 			title: 'Số tháng được hưởng',
 			dataIndex: 'soThangDuocHuong',
-			width: 90,
+			width: 150,
 			align: 'center',
 			hide: type !== ELoaiPhuCap.HOC_VIEN,
 			onCell,
