@@ -1,10 +1,11 @@
-import { Button, Card, Col, Form, InputNumber, Row, Spin } from 'antd';
+import { Button, Card, Col, Collapse, Form, InputNumber, Row, Spin } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { SettingKey } from '@/services/Setting/constants';
-
+import CauHinhPhuCap from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhPhuCap';
+const { Panel } = Collapse;
 const CauHinh = () => {
 	const { fetchSettingMapModel, settingMap, updateSettingModel, loading } = useModel('danhmuc.loaibangluong');
 	const [form] = Form.useForm();
@@ -33,42 +34,51 @@ const CauHinh = () => {
 		getData();
 	}, []);
 
+	const onChange = (val: any) => {};
+
 	return (
 		<>
 			<Card title={'Cấu hình bảng lương'}>
 				<Spin spinning={loading}>
-					<Form onFinish={onFinish} layout={'vertical'} form={form}>
-						<Row gutter={[12, 12]}>
-							<Col span={8}>
-								<Form.Item name={SettingKey.LUONG_CO_BAN} label={'Lương cơ bản'} rules={[...rules.required]}>
-									<InputNumber
-										formatter={inputFormat}
-										parser={inputParse}
-										style={{ width: '100%' }}
-										min={0}
-										placeholder={'Nhập lương cơ bản'}
-									/>
-								</Form.Item>
-							</Col>{' '}
-							<Col span={8}>
-								<Form.Item name={SettingKey.KHAU_TRU} label={'Khấu trừ(%)'} rules={[...rules.required]}>
-									<InputNumber
-										// formatter={inputFormat}
-										// parser={inputParse}
-										style={{ width: '100%' }}
-										max={100}
-										min={0}
-										placeholder={'Nhập khấu trừ'}
-									/>
-								</Form.Item>
-							</Col>
-						</Row>
-						<div className='form-footer'>
-							<Button htmlType='submit' type='primary'>
-								Lưu lại
-							</Button>
-						</div>
-					</Form>
+					<Collapse defaultActiveKey={['1']} onChange={onChange}>
+						<Panel header='Thông tin lương' key='1'>
+							<Form onFinish={onFinish} layout={'vertical'} form={form}>
+								<Row gutter={[12, 12]}>
+									<Col span={8}>
+										<Form.Item name={SettingKey.LUONG_CO_BAN} label={'Lương cơ bản'} rules={[...rules.required]}>
+											<InputNumber
+												formatter={inputFormat}
+												parser={inputParse}
+												style={{ width: '100%' }}
+												min={0}
+												placeholder={'Nhập lương cơ bản'}
+											/>
+										</Form.Item>
+									</Col>{' '}
+									<Col span={8}>
+										<Form.Item name={SettingKey.KHAU_TRU} label={'Khấu trừ(%)'} rules={[...rules.required]}>
+											<InputNumber
+												// formatter={inputFormat}
+												// parser={inputParse}
+												style={{ width: '100%' }}
+												max={100}
+												min={0}
+												placeholder={'Nhập khấu trừ'}
+											/>
+										</Form.Item>
+									</Col>
+								</Row>
+								<div className='form-footer'>
+									<Button htmlType='submit' type='primary'>
+										Lưu lại
+									</Button>
+								</div>
+							</Form>
+						</Panel>
+						<Panel header='Thông tin phụ cấp' key='2'>
+							<CauHinhPhuCap />
+						</Panel>
+					</Collapse>
 				</Spin>
 			</Card>
 		</>

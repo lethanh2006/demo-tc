@@ -182,10 +182,42 @@
 				],
 			},
 			{
+				path: 'bang-luong-dot-2',
+				name: 'PhaseSecond',
+				component: './BangLuong/PhaseSecond',
+			},
+      {
 				path: 'danh-muc',
 				name: 'DanhMuc',
 				component: './DanhMuc/BangLuong',
-			},	{
+			},
+			// {
+			// 	path: 'phu-cap',
+			// 	name: 'PhuCap',
+			// 	routes: [
+			// 		{
+			// 			path: 'phucapantrua',
+			// 			name: 'PhuCapAnTrua',
+			// 			component: './BangLuong/PhuCap/PhuCapAnTrua',
+			// 		},
+			// 		{
+			// 			path: 'phucaphocvien',
+			// 			name: 'PhuCapHocVien',
+			// 			component: './BangLuong/PhuCap/PhuCapHocVien',
+			// 		},
+			// 		{
+			// 			path: 'phucapkhoan',
+			// 			name: 'PhuCapKhoan',
+			// 			component: './BangLuong/PhuCap/PhuCapKhoan',
+			// 		},
+			// 		{
+			// 			path: 'phucaptangthem',
+			// 			name: 'PhuCapTangThem',
+			// 			component: './BangLuong/PhuCap/PhuCapTangThem',
+			// 		},
+			// 	],
+			// },
+			{
 				path: 'cau-hinh',
 				name: 'CauHinh',
 				component: './DanhMuc/BangLuong/CauHinh',

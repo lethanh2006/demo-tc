@@ -81,7 +81,7 @@ const BangLuongPage = () => {
 		{
 			title: 'Thao tác',
 			align: 'center',
-			width: 90,
+			width: 120,
 			fixed: 'right',
 			render: (recordVal: BangLuong.IDsDonVi) => (
 				<>
