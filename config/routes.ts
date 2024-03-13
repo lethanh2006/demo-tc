@@ -166,6 +166,21 @@
 		component: './KeHoachHoatDong/KeHoachHoatDong',
 	},
 
+  //DICH VU HANH CHINH
+  {
+    path: 'quan-ly-don',
+    name: 'QuanLyDon',
+    icon: 'OrderedListOutlined',
+    routes: [
+      {
+        path: 'xu-ly',
+        name: 'XuLy',
+        component: './QuyTrinhDong/TiepNhanDieuPhoiQuyTrinh/TiepNhan',
+
+      },
+    ],
+  },
+
 	// {
 	// 	name: 'Quy',
 	// 	path: './quy',

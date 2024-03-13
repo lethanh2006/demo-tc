@@ -35,4 +35,7 @@ export default {
 	'menu.BaoCaoThongKe': 'Báo cáo thống kê',
 
 	'menu.KeHoachHoatDong': 'Kế hoạch hoạt động',
+
+	'menu.QuanLyDon': 'Dịch vụ hành chính',
+	'menu.QuanLyDon.XuLy': 'Xử lý',
 };
