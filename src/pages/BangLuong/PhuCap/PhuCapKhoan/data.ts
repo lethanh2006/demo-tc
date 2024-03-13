@@ -2,9 +2,9 @@ export const dataKhoan = [
 	{
 		_id: '65f1507143860df4c814ca53',
 		ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
-		maCanBo: '20180317051',
-		hoTen: 'Hà Thị Thanh Vân',
-		tenDonVi: 'Ban Giám đốc Học viện',
+		maCanBo: '2023.22.05.64.195',
+		hoTen: 'Nguyễn Thị Phương Thuỳ',
+		tenDonVi: 'Trung tâm Bồi dưỡng cán bộ',
 		idDonVi: '652e1cccf1730e6b5d9000a2',
 		nam: 2024,
 		thang: 3,
@@ -45,7 +45,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -159,7 +159,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -257,7 +257,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -355,7 +355,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -448,9 +448,9 @@ export const dataKhoan = [
 	{
 		_id: '65f1507143860df4c814ca53',
 		ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
-		maCanBo: '2012.03.16.043',
-		hoTen: 'Trần Quang Tiến',
-		tenDonVi: 'Ban Giám đốc Học viện',
+		maCanBo: '2022.22.05.64.167',
+		hoTen: 'Lê Tấn Tài',
+		tenDonVi: 'Trung tâm Bồi dưỡng cán bộ',
 		idDonVi: '652e1cccf1730e6b5d9000a2',
 		nam: 2024,
 		thang: 3,
@@ -491,7 +491,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -605,7 +605,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -703,7 +703,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -801,7 +801,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -894,9 +894,9 @@ export const dataKhoan = [
 	{
 		_id: '65f1507143860df4c814ca53',
 		ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
-		maCanBo: '20120317001',
-		hoTen: 'Dương Kim Anh',
-		tenDonVi: 'Ban Giám đốc Học viện',
+		maCanBo: '2018.22.05.14.035',
+		hoTen: 'Lê Thị Thanh Tâm',
+		tenDonVi: 'Trung tâm Bồi dưỡng cán bộ',
 		idDonVi: '652e1cccf1730e6b5d9000a2',
 		nam: 2024,
 		thang: 3,
@@ -937,7 +937,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -1051,7 +1051,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -1149,7 +1149,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -1247,7 +1247,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -1340,9 +1340,9 @@ export const dataKhoan = [
 	{
 		_id: '65f1507143860df4c814ca53',
 		ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
-		maCanBo: '2021.04.04.032',
-		hoTen: 'Nguyễn Thị Phương',
-		tenDonVi: 'Hội đồng Học viện',
+		maCanBo: '2023.22.05.14.194',
+		hoTen: 'Nguyễn Hồng Nhung',
+		tenDonVi: 'Trung tâm Bồi dưỡng cán bộ',
 		idDonVi: '652e1cccf1730e6b5d9000a2',
 		nam: 2024,
 		thang: 3,
@@ -1383,7 +1383,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -1497,7 +1497,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -1595,7 +1595,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
@@ -1693,7 +1693,7 @@ export const dataKhoan = [
 					ssoId: 'acc6ef5b-19f7-41e3-a098-c90bde76ad6e',
 					donViChinh: {
 						maDonVi: '03',
-						ten: 'Ban Giám đốc Học viện',
+						ten: 'Trung tâm Bồi dưỡng cán bộ',
 					},
 					donViViTri: {
 						tenChucVu: 'Giám đốc Học viện',
