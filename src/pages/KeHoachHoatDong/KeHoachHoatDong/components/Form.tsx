@@ -110,7 +110,12 @@ const FormKeHoachHoatDong = (props: any) => {
 				</Row>
 
 				<Row hidden={currentStep === 0 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
-					<Col span={24}>
+					<Col span={24} md={12}>
+						<Form.Item label='Số kế hoạch'>
+							<Input value={record?.soKeHoach} disabled />
+						</Form.Item>
+					</Col>
+					<Col span={24} md={12}>
 						<Form.Item label='Tên kế hoạch'>
 							<Input value={record?.ten} disabled />
 						</Form.Item>

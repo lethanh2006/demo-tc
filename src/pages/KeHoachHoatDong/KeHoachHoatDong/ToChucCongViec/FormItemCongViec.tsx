@@ -88,7 +88,7 @@ const FormItemToChucCongViec = (props: {
 		},
 		{
 			title: 'Thời gian hoàn thành',
-			dataIndex: 'thoiGianBatDau',
+			dataIndex: 'thoiGianKetThuc',
 			width: 120,
 			render: (val, rec) => val && moment(val).format('DD/MM/YYYY'),
 			filterType: 'date',
