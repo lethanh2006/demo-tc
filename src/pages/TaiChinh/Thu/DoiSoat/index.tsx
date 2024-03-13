@@ -2,7 +2,7 @@ import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
-import { ExportOutlined, MenuOutlined } from '@ant-design/icons';
+import { ExportOutlined, EyeOutlined } from '@ant-design/icons';
 import { Modal } from 'antd';
 import { useModel } from 'umi';
 import GiaoDichPage from '../GiaoDich';
@@ -28,16 +28,19 @@ const DoiSoatThanhToanPage = () => {
 			title: 'Lớp hành chính',
 			dataIndex: 'userLopHanhChinh',
 			width: 120,
+			filterType: 'string',
 		},
 		{
 			title: 'Khóa',
 			dataIndex: 'userMaKhoaSinhVien',
-			width: 100,
+			width: 120,
+			filterType: 'string',
 		},
 		{
 			title: 'Ngành',
 			dataIndex: 'userMaNganh',
-			width: 160,
+			width: 120,
+			filterType: 'string',
 		},
 		{
 			title: 'Số dư hiện tại',
@@ -45,6 +48,7 @@ const DoiSoatThanhToanPage = () => {
 			align: 'right',
 			width: 140,
 			sortable: true,
+			filterType: 'number',
 			render: (val) => val && `${inputFormat(val)} VND`,
 		},
 		{
@@ -53,7 +57,7 @@ const DoiSoatThanhToanPage = () => {
 			align: 'center',
 			fixed: 'right',
 			render: (val, rec) => (
-				<ButtonExtend onClick={() => handleView(rec)} type='link' icon={<MenuOutlined />} tooltip='Lịch sử giao dịch' />
+				<ButtonExtend onClick={() => handleView(rec)} type='link' icon={<EyeOutlined />} tooltip='Lịch sử giao dịch' />
 			),
 		},
 	];
