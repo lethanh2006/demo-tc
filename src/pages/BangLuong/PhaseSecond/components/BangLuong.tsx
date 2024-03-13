@@ -17,19 +17,19 @@ const BangLuongP2 = () => {
 		{
 			title: 'Mã cán bộ',
 			dataIndex: 'maCanBo',
-			width: 80,
+			width: 120,
 			filterType: 'string',
 		},
 		{
 			title: 'Họ và tên',
 			dataIndex: 'hoTen',
-			width: 120,
+			width: 150,
 			filterType: 'string',
 		},
 		{
 			title: 'Đơn vị',
 			dataIndex: 'tenDonVi',
-			width: 120,
+			width: 220,
 			filterType: 'string',
 		},
 		{
@@ -42,7 +42,7 @@ const BangLuongP2 = () => {
 		{
 			title: 'Phụ cấp tăng thêm',
 			dataIndex: 'thanhTienPhuCapTangThem',
-			width: 120,
+			width: 150,
 			align: 'right',
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
@@ -56,15 +56,16 @@ const BangLuongP2 = () => {
 		{
 			title: 'Phụ cấp quy chế, khoán',
 			dataIndex: 'thanhTienPhuCapKhoan',
-			width: 120,
+			width: 160,
 			align: 'right',
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
 			title: 'Tổng tiền',
 			dataIndex: 'thanhTien',
-			width: 60,
-			align: 'center',
+			width: 120,
+			align: 'right',
+      fixed:'right',
       render: (val,recordVal) => `${inputFormat(recordVal?.thanhTienPhuCapAn +
         recordVal?.thanhTienPhuCapTangThem +
         recordVal?.thanhTienPhuCapHocVien +
