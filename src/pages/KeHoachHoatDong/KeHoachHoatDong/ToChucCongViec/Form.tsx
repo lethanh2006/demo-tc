@@ -170,7 +170,7 @@ const FormToChucCongViec = (props: { onOk: (val: KeHoachNam.IToChucCongViec) => 
 							</Form.Item>
 						</Col>
 						<Col xs={24} md={12}>
-							<Form.Item name='thoiGianBatDau' label='Thời gian bắt đầu' rules={[...rules.required]}>
+							<Form.Item name='thoiGianBatDau' label='Thời gian bắt đầu'>
 								<MyDatePicker
 									onChange={(val) => {
 										form.validateFields(['thoiGianKetThuc']);

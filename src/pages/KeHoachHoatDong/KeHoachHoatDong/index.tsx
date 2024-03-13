@@ -124,11 +124,12 @@ const KeHoachHoatDongPage = () => {
 			dataIndex: 'keHoachNamId',
 			align: 'center',
 			width: 120,
-			render: (val, rec) => (
-				<>
-					Tháng {rec.keHoachNam?.tuThang}-{rec.keHoachNam?.denThang}
-				</>
-			),
+			render: (val, rec) =>
+				rec.keHoachNam?.tuThang && rec.keHoachNam?.denThang ? (
+					<>
+						Tháng {rec.keHoachNam?.tuThang}-{rec.keHoachNam?.denThang}
+					</>
+				) : null,
 			onCell,
 		},
 		{

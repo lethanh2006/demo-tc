@@ -74,6 +74,7 @@ declare module KeHoachNam {
 		dotKeHoachNamId: string;
 		keHoachNamId: string;
 		keHoachNam?: IRecord;
+		soKeHoach: string;
 		ten: string;
 		noiDung: string;
 		mucTieuYeuCau: string;
