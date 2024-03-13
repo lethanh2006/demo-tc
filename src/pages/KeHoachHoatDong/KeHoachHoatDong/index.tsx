@@ -9,6 +9,7 @@ import { Popconfirm, Space, Tag } from 'antd';
 import { useModel } from 'umi';
 import SelectDotKeHoachNam from '../DotKeHoachNam/Select';
 import CardFormKeHoachHoatDong from './components/CardForm';
+import { EOperatorType } from '@/components/Table/constant';
 
 const KeHoachHoatDongPage = () => {
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
@@ -16,7 +17,21 @@ const KeHoachHoatDongPage = () => {
 		useModel('kehoachnam.kehoachhoatdong');
 
 	const getData = () =>
-		getModel(undefined, undefined, undefined, undefined, undefined, `dot/${recDotKeHoachNam?._id}/phong-tai-chinh`);
+		getModel(
+			undefined,
+			[
+				{
+					active: true,
+					field: 'trangThai',
+					values: [ETrangThaiKeHoachHoatDong.DU_THAO],
+					operator: EOperatorType.NOT_EQUAL,
+				},
+			],
+			undefined,
+			undefined,
+			undefined,
+			`dot/${recDotKeHoachNam?._id}/phong-tai-chinh`,
+		);
 
 	const onCell = (record: KeHoachNam.IKeHoachHoatDong) => ({
 		onClick: () => handleView(record),
@@ -109,11 +124,12 @@ const KeHoachHoatDongPage = () => {
 			dataIndex: 'keHoachNamId',
 			align: 'center',
 			width: 120,
-			render: (val, rec) => (
-				<>
-					Tháng {rec.keHoachNam?.tuThang}-{rec.keHoachNam?.denThang}
-				</>
-			),
+			render: (val, rec) =>
+				rec.keHoachNam?.tuThang && rec.keHoachNam?.denThang ? (
+					<>
+						Tháng {rec.keHoachNam?.tuThang}-{rec.keHoachNam?.denThang}
+					</>
+				) : null,
 			onCell,
 		},
 		{
