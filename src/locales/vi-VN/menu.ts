@@ -40,4 +40,6 @@ export default {
 	'menu.BangLuong.BangLuong': 'Bảng lương',
 	'menu.BangLuong.DanhMuc': 'Danh mục',
 	'menu.BangLuong.CauHinh': 'Cấu hình',
+	'menu.QuanLyDon': 'Dịch vụ hành chính',
+	'menu.QuanLyDon.XuLy': 'Xử lý',
 };
