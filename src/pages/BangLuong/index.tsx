@@ -103,9 +103,11 @@ const BangLuongPage = () => {
 							>
 								<Tooltip title='Duyệt'>
 									<Button
-										disabled={[ETrangThaiDuyetLuong.DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-											recordVal?.trangThai as ETrangThaiDuyetLuong,
-										)}
+										disabled={[
+											ETrangThaiDuyetLuong.DUYET,
+											ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
+											ETrangThaiDuyetLuong.CHUA_GUI,
+										].includes(recordVal?.trangThai as ETrangThaiDuyetLuong)}
 										type='link'
 										icon={<CheckOutlined />}
 									/>
@@ -114,9 +116,11 @@ const BangLuongPage = () => {
 
 							<Tooltip title='Yêu cầu chỉnh sửa'>
 								<Button
-                  disabled={[ETrangThaiDuyetLuong.DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-                    recordVal?.trangThai as ETrangThaiDuyetLuong,
-                  )}
+									disabled={[
+										ETrangThaiDuyetLuong.DUYET,
+										ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
+										ETrangThaiDuyetLuong.CHUA_GUI,
+									].includes(recordVal?.trangThai as ETrangThaiDuyetLuong)}
 									danger
 									onClick={() => {
 										setRecordDonVi(recordVal);
