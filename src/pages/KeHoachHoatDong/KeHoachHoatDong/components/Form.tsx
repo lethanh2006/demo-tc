@@ -41,7 +41,7 @@ const FormKeHoachHoatDong = (props: any) => {
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
-						<Form.Item label='Tên hoạt động'>
+						<Form.Item label='Tên kế hoạch chuyên môn'>
 							<Input value={record?.keHoachNam?.noiDung} disabled />
 						</Form.Item>
 					</Col>
@@ -112,11 +112,11 @@ const FormKeHoachHoatDong = (props: any) => {
 				<Row hidden={currentStep === 0 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24} md={12}>
 						<Form.Item label='Số kế hoạch'>
-							<Input value={record?.soKeHoach} disabled />
+							<Input value={record?.soKeHoachHoatDong} disabled />
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
-						<Form.Item label='Tên kế hoạch'>
+						<Form.Item label='Tên kế hoạch hoạt động'>
 							<Input value={record?.ten} disabled />
 						</Form.Item>
 					</Col>
