@@ -105,22 +105,22 @@ const ChartLoaiKhoanThu = (
 								xAxis={dataHienThi.map((item) => item.maKhoanThu)}
 								series={[
 									{
-										name: 'Phải thu',
-										data: dataHienThi.map((item) => ({
-											x: item?.khoanThu?.name ?? item.maKhoanThu,
-											y: (item.totalAmountDue ?? 0) - (item.totalAmountDiscount ?? 0),
-											goals: [
-												{
-													name: 'Đã thu',
-													value: item.totalAmountPaid,
-													strokeHeight: 5,
-													strokeColor: '#0ed10a',
-												},
-											],
-										})),
+										name: 'Đã thu',
+										data: dataHienThi.map((item) => item.totalAmountPaid),
+										color: 'var(--ant-success-color)',
+									},
+									{
+										name: 'Chưa thu',
+										data: dataHienThi.map(
+											(item) => (item.totalAmountDue ?? 0) - (item.totalAmountDiscount ?? 0) - item.totalAmountPaid,
+										),
+										color: 'var(--ant-error-color)',
 									},
 								]}
 								otherOptions={{
+									chart: {
+										stacked: true,
+									},
 									yaxis: {
 										labels: { formatter: (val) => tienVietNamRutGon(val, '') },
 									},
@@ -137,6 +137,9 @@ const ChartLoaiKhoanThu = (
 											},
 										},
 									],
+									legend: {
+										show: false,
+									},
 								}}
 							/>
 						</Pane>

@@ -9,7 +9,8 @@ const ChartKhoaNganh = () => {
 	const { dataKhoaNganhDotThu, loading } = useModel('thu.hoadon');
 	const [view, setView] = useState<string>('1');
 	const dataHienThi = _.groupBy(dataKhoaNganhDotThu, (item) => (view === '1' ? item.maNganh : item.maKhoaSinhVien));
-	const xAxis = Object.values(dataHienThi).map((item) => (view === '1' ? item[0].maNganh : item[0].tenKhoaSinhVien));
+	const gHienThi = Object.values(dataHienThi);
+	const xAxis = gHienThi.map((item) => (view === '1' ? item[0].tenNganh : item[0].tenKhoaSinhVien));
 
 	return (
 		<Spin spinning={loading}>
@@ -30,22 +31,22 @@ const ChartKhoaNganh = () => {
 						xAxis={xAxis}
 						series={[
 							{
-								name: 'Phải thu',
-								data: Object.values(dataHienThi).map((item) => ({
-									x: xAxis,
-									y: _.sumBy(item, (j) => (j.soTienPhaiThu ?? 0) - (j.soTienKhuyenMai ?? 0)),
-									goals: [
-										{
-											name: 'Đã thu',
-											value: _.sumBy(item, (j) => j.soTienDaThu ?? 0),
-											strokeHeight: 5,
-											strokeColor: '#0ed10a',
-										},
-									],
-								})),
+								name: 'Đã thu',
+								data: gHienThi.map((item) => _.sumBy(item, (j) => j.soTienDaThu)),
+								color: 'var(--ant-success-color)',
+							},
+							{
+								name: 'Chưa thu',
+								data: gHienThi.map((item) =>
+									_.sumBy(item, (j) => (j.soTienPhaiThu ?? 0) - (j.soTienKhuyenMai ?? 0) - j.soTienDaThu),
+								),
+								color: 'var(--ant-error-color)',
 							},
 						]}
 						otherOptions={{
+							chart: {
+								stacked: true,
+							},
 							yaxis: {
 								labels: { formatter: (val) => tienVietNamRutGon(val, '') },
 							},
@@ -62,6 +63,9 @@ const ChartKhoaNganh = () => {
 									},
 								},
 							],
+							legend: {
+								show: false,
+							},
 						}}
 					/>
 				</>
