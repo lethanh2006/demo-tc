@@ -102,12 +102,21 @@ const BangLuongPage = () => {
 								}}
 							>
 								<Tooltip title='Duyệt'>
-									<Button type='link' icon={<CheckOutlined />} />
+									<Button
+										disabled={[ETrangThaiDuyetLuong.DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+											recordVal?.trangThai as ETrangThaiDuyetLuong,
+										)}
+										type='link'
+										icon={<CheckOutlined />}
+									/>
 								</Tooltip>
 							</Popconfirm>
 
 							<Tooltip title='Yêu cầu chỉnh sửa'>
 								<Button
+                  disabled={[ETrangThaiDuyetLuong.DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+                    recordVal?.trangThai as ETrangThaiDuyetLuong,
+                  )}
 									danger
 									onClick={() => {
 										setRecordDonVi(recordVal);
