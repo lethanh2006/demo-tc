@@ -43,7 +43,7 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 				{isView ? (
 					<>
 						<Descriptions column={{ xs: 1, sm: 1, md: 2 }}>
-							<Descriptions.Item label='Tên hoạt động'>{record?.hoatDong ?? '--'}</Descriptions.Item>
+							<Descriptions.Item label='Tên kế hoạch chuyên môn'>{record?.hoatDong ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Đơn vị tính'>{record?.donViTinh ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Số lượng'>{record?.soLuong ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Định mức (VNĐ)'>{inputFormat(record?.dinhMuc) ?? '--'}</Descriptions.Item>
