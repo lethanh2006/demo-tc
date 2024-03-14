@@ -6,11 +6,18 @@ import { ELoaiLamThemGio } from '@/services/ToChucNhanSu/BangLuong/constants';
 import { last } from 'lodash';
 import type { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import { InfoCircleOutlined } from '@ant-design/icons';
+import {history} from "umi";
 
-const FormLuongTheoNgach = () => {
-	const { visibleForm, setVisibleForm, record, edit, isView, putModel } = useModel('tochucnhansu.bangluong');
+const FormLuongTheoNgach = (props: { idDonVi?: string,[key: string]: any }) => {
+	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel } = useModel('tochucnhansu.bangluong');
 
 	const [form] = Form.useForm();
+
+	const getData = () => {
+		// @ts-ignore
+		getModel({ idDonVi: props?.idDonVi, thang: +history?.location?.query?.thang, nam: +history?.location?.query?.nam });
+		// getModel();
+	};
 
 	const isHasLuongThang = !!record?.thucLinh;
 
@@ -51,7 +58,7 @@ const FormLuongTheoNgach = () => {
 
 				chiTietOt: updateGioLam(value, record?.chiTietOt as BangLuong.IChiTietOt[]),
 			};
-			putModel(record?._id ?? '', { ...payload });
+			putModel(record?._id ?? '', { ...payload },getData);
 		} catch (e) {
 			console.log(e);
 		}
