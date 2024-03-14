@@ -1,16 +1,16 @@
-import { history, useModel } from 'umi';
-import { IColumn } from '@/components/Table/typing';
+import {history, useModel} from 'umi';
+import {IColumn} from '@/components/Table/typing';
 import ExpandText from '@/components/ExpandText';
-import { Button, Card, Form, Input, Modal, Popconfirm, Select, Space, Tag, Tooltip } from 'antd';
+import {Button, Card, Form, Input, Modal, Popconfirm, Select, Space, Tag, Tooltip} from 'antd';
 import MyDatePicker from '@/components/MyDatePicker';
 import TableStaticData from '@/components/Table/TableStaticData';
-import { useEffect, useState } from 'react';
+import {useEffect, useState} from 'react';
 import moment from 'moment';
 
 import rules from '@/utils/rules';
-import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
-import { CheckOutlined, CloseOutlined, EyeOutlined, UndoOutlined } from '@ant-design/icons';
-import { ETrangThaiDuyetLuong, MapColorETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import {BangLuong} from '@/services/ToChucNhanSu/BangLuong/typings';
+import {CheckOutlined, CloseOutlined, EyeOutlined, UndoOutlined} from '@ant-design/icons';
+import {ETrangThaiDuyetLuong, MapColorETrangThaiDuyetLuong} from '@/services/DanhMuc/LoaiBangLuong/constants';
 
 const BangLuongPage = () => {
 	const {
@@ -102,12 +102,21 @@ const BangLuongPage = () => {
 								}}
 							>
 								<Tooltip title='Duyệt'>
-									<Button type='link' icon={<CheckOutlined />} />
+									<Button
+										disabled={[ETrangThaiDuyetLuong.DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,ETrangThaiDuyetLuong.CHUA_GUI].includes(
+											recordVal?.trangThai as ETrangThaiDuyetLuong,
+										)}
+										type='link'
+										icon={<CheckOutlined />}
+									/>
 								</Tooltip>
 							</Popconfirm>
 
 							<Tooltip title='Yêu cầu chỉnh sửa'>
 								<Button
+                  disabled={[ETrangThaiDuyetLuong.DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,ETrangThaiDuyetLuong.CHUA_GUI].includes(
+                    recordVal?.trangThai as ETrangThaiDuyetLuong,
+                  )}
 									danger
 									onClick={() => {
 										setRecordDonVi(recordVal);
