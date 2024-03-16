@@ -1,12 +1,12 @@
 import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
 import { useModel } from 'umi';
-import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
+import { inputFormat, resetFieldsForm } from '@/utils/utils';
 import { useEffect } from 'react';
 import { AutoCompleteCanBo } from '@/pages/ToChucNhanSu/NhanSu/Select';
 import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import { SettingKey } from '@/services/Setting/constants';
 import moment from 'moment';
-import TablePhuCapKhoan from '@/pages/BangLuong/PhuCap/PhuCapKhoan/components/TablePhuCapKhoan';
+import { TablePhuCapKhoan } from './TablePhuCapKhoan';
 
 const FormThemMoi = () => {
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
@@ -92,56 +92,12 @@ const FormThemMoi = () => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'mucChi'} label={'Mức chi'}>
-							<InputNumber 	style={{ width: '100%' }} formatter={inputFormat} disabled placeholder={'Mức chi'} />
-						</Form.Item>
-					</Col>
-					<Col sm={24} xl={12}>
-						<Form.Item name={'heSoDanhGia'} label={'Hệ số đánh giá kết quả làm việc'}>
-							<Input disabled placeholder={'Hệ số đánh giá kết quả làm việc'} />
+						<Form.Item name={'thanhTien'} label={'Tổng cộng'}>
+							<InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled placeholder={'Tổng cộng'} />
 						</Form.Item>
 					</Col>
 					<Col span={24} style={{ marginBottom: 12 }}>
-						<TablePhuCapKhoan data={record?.khoan} />
-					</Col>
-					<Col sm={24} xl={12}>
-						<Form.Item name={'tyLe'} label={'Tỷ lệ hưởng(%)'}>
-							<InputNumber
-								disabled={isView}
-								style={{ width: '100%' }}
-								formatter={inputFormat}
-								// parser={inputParse}
-								min={0}
-								max={100}
-								step={0.1}
-								placeholder={'Tỷ lệ'}
-							/>
-						</Form.Item>
-					</Col>
-					<Col sm={24} xl={12}>
-						<Form.Item name={'soThang'} label={'Số tháng'}>
-							<InputNumber
-								disabled={isView}
-								style={{ width: '100%' }}
-								formatter={inputFormat}
-								// parser={inputParse}
-								min={0}
-								max={100}
-								step={0.1}
-								placeholder={'Số tháng'}
-							/>
-						</Form.Item>
-					</Col>
-					<Col sm={24} xl={12}>
-						<Form.Item name={'thanhTien'} label={'Số tiền'}>
-							<InputNumber
-								disabled={true}
-								style={{ width: '100%' }}
-								formatter={inputFormat}
-								parser={inputParse}
-								placeholder={'Số tiền'}
-							/>
-						</Form.Item>
+						<TablePhuCapKhoan />
 					</Col>
 					<Col sm={24} xl={24}>
 						<Form.Item name={'ghiChu'} label={'Ghi chú'}>

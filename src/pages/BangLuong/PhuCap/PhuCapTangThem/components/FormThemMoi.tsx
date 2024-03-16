@@ -1,22 +1,35 @@
 import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
 import { useModel } from 'umi';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AutoCompleteCanBo } from '@/pages/ToChucNhanSu/NhanSu/Select';
 import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import moment from 'moment';
-import TablePhuCapTangThem from '@/pages/BangLuong/PhuCap/PhuCapTangThem/components/TablePhuCapTangThem';
+import { SelectHeSoHieuQua } from '@/pages/ToChucNhanSu/HeSoDanhGiaKQCongViec/Select';
+import { TablePhuCapTangThem } from './TablePhuCapTangThem';
+import { DienBienPhuCapTangThem } from '@/services/ToChucNhanSu/PhuCap/DienBienPhuCapTangThem/typing';
 
 const FormThemMoi = () => {
 	const { settingMap } = useModel('danhmuc.loaibangluong');
 	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel } = useModel(
 		'tochucnhansu.phucap.phucaptangthem',
 	);
+	const { getAllModel } = useModel('tochucnhansu.phucaptangthem.dienbienphucaptangthem');
 
 	const [form] = Form.useForm();
-
+	const [danhSachPhuCapAll, setDanhSachPhuCapAll] = useState<DienBienPhuCapTangThem.IRecord[]>([]);
 	const tyLe = Form.useWatch('tyLe', form);
-	const dinhMuc = Form.useWatch('dinhMuc', form);
+	const mucChi = Form.useWatch('mucChi', form);
+	const heSoDanhGia = Form.useWatch('heSoDanhGia', form);
+	const soThangDuocHuong = Form.useWatch('soThangDuocHuong', form);
+
+	const tongHeSoPhuCap = danhSachPhuCapAll.reduce((total, item) => total + (item.heSo || 0), 0);
+
+	const getAllPhuCap = () => {
+		getAllModel(false, undefined, undefined, undefined, undefined, false).then((res) => {
+			setDanhSachPhuCapAll(res);
+		});
+	};
 
 	const getDataDinhMuc = () => {
 		// fetchSettingMapModel(SettingKey.PHU_CAP_AN_TRUA).then(() => {
@@ -39,10 +52,10 @@ const FormThemMoi = () => {
 	};
 
 	useEffect(() => {
-		if (tyLe && dinhMuc) {
-			form.setFieldsValue({ thanhTien: (dinhMuc * tyLe) / 100 });
+		if (tyLe && mucChi) {
+			form.setFieldsValue({ thanhTien: (mucChi * (tongHeSoPhuCap + heSoDanhGia) * tyLe * soThangDuocHuong)/100 });
 		}
-	}, [tyLe, dinhMuc]);
+	}, [tyLe, mucChi, soThangDuocHuong, heSoDanhGia]);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -55,6 +68,10 @@ const FormThemMoi = () => {
 			else form.setFieldsValue({ dinhMuc: settingMap?.PHU_CAP_AN_TRUA?.value?.dinhMuc });
 		}
 	}, [edit, isView, visibleForm]);
+
+	useEffect(() => {
+		getAllPhuCap();
+	}, []);
 
 	return (
 		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
@@ -96,12 +113,26 @@ const FormThemMoi = () => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'heSoDanhGia'} label={'Hệ số đánh giá kết quả làm việc'}>
-							<Input disabled placeholder={'Hệ số đánh giá kết quả làm việc'} />
+						<Form.Item name={'tenHeSoDanhGia'} hidden />
+						<Form.Item name={'heSoDanhGia'} hidden />
+						<Form.Item name={'heSoDanhGiaId'} label={'Hệ số đánh giá kết quả làm việc'}>
+							<SelectHeSoHieuQua
+								disabled={isView}
+								onChange={(value, option) => {
+									const rawData: HeSoDanhGiaHieuQuaCongViec.IRecord =
+										option?.rawData as HeSoDanhGiaHieuQuaCongViec.IRecord;
+									if (rawData) {
+										form.setFieldsValue({
+											tenHeSoDanhGia: rawData?.ten,
+											heSoDanhGia: rawData?.heSo,
+										});
+									}
+								}}
+							/>
 						</Form.Item>
 					</Col>
 					<Col span={24} style={{ marginBottom: 12 }}>
-						<TablePhuCapTangThem data={record?.khoan} />
+						<TablePhuCapTangThem />
 					</Col>
 					<Col sm={24} xl={12}>
 						<Form.Item name={'tyLe'} label={'Tỷ lệ hưởng(%)'}>
@@ -118,7 +149,7 @@ const FormThemMoi = () => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'soThang'} label={'Số tháng'}>
+						<Form.Item name={'soThangDuocHuong'} label={'Số tháng được hưởng'}>
 							<InputNumber
 								disabled={isView}
 								style={{ width: '100%' }}
@@ -127,7 +158,7 @@ const FormThemMoi = () => {
 								min={0}
 								max={100}
 								step={0.1}
-								placeholder={'Số tháng'}
+								placeholder={'Số tháng được hưởng'}
 							/>
 						</Form.Item>
 					</Col>
