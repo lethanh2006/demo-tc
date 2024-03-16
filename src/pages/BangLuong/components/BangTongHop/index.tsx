@@ -220,6 +220,7 @@ const BangTongHop = (props: IProps) => {
 				buttons={{ create: false, export: true }}
 				Form={FormTable}
 				widthDrawer={800}
+				formProps={{ idDonVi: idDonVi }}
 				otherButtons={[
 					<>
 						{typeView === ETypeView.BANG_LUONG && (

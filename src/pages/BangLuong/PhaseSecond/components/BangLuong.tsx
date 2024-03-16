@@ -1,19 +1,23 @@
-import TableStaticData from '@/components/Table/TableStaticData';
 import { IColumn } from '@/components/Table/typing';
-import { dataBangLuong } from '@/pages/BangLuong/PhaseSecond/data';
 import { inputFormat } from '@/utils/utils';
-import ButtonExtend from '@/components/Table/ButtonExtend';
-import { ExportOutlined } from '@ant-design/icons';
-import {message, Select, Space} from 'antd';
-import MyDatePicker from "@/components/MyDatePicker";
-import moment from "moment/moment";
-import {useState} from "react";
+import { Select, Space } from 'antd';
+import MyDatePicker from '@/components/MyDatePicker';
+import moment from 'moment/moment';
+import { useState } from 'react';
+import TableBase from '@/components/Table';
+import { useModel } from 'umi';
+import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
 
 const BangLuongP2 = () => {
-  const [dataThang, setDataThang] = useState<any>(moment().month() + 1);
-  const [dataNam, setDataNam] = useState<any>(moment().year());
+	const { getModel, page, limit, condition } = useModel('tochucnhansu.bangluongphasesecond');
+	const [dataThang, setDataThang] = useState<any>(moment().month() + 1);
+	const [dataNam, setDataNam] = useState<any>(moment().year());
 
-  const columns: IColumn<any>[] = [
+	const getData = () => {
+		getModel({ thang: dataThang, nam: dataNam });
+	};
+
+	const columns: IColumn<BangLuongPhaseSecond.IRecord>[] = [
 		{
 			title: 'Mã cán bộ',
 			dataIndex: 'maCanBo',
@@ -34,104 +38,78 @@ const BangLuongP2 = () => {
 		},
 		{
 			title: 'Phụ cấp ăn trưa',
-			dataIndex: 'thanhTienPhuCapAn',
+			dataIndex: 'tienPhuCapAnTrua',
 			width: 120,
 			align: 'right',
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
 			title: 'Phụ cấp tăng thêm',
-			dataIndex: 'thanhTienPhuCapTangThem',
+			dataIndex: 'tienPhuCapTangThem',
 			width: 150,
 			align: 'right',
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
 			title: 'Phụ cấp học viện',
-			dataIndex: 'thanhTienPhuCapHocVien',
+			dataIndex: 'tienPhuCapHocVien',
 			width: 120,
 			align: 'right',
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
 			title: 'Phụ cấp quy chế, khoán',
-			dataIndex: 'thanhTienPhuCapKhoan',
+			dataIndex: 'tienPhuCapQuyCheKhoan',
 			width: 160,
 			align: 'right',
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
 			title: 'Tổng tiền',
-			dataIndex: 'thanhTien',
+			dataIndex: 'tongTien',
 			width: 120,
 			align: 'right',
-      fixed:'right',
-      render: (val,recordVal) => `${inputFormat(recordVal?.thanhTienPhuCapAn +
-        recordVal?.thanhTienPhuCapTangThem +
-        recordVal?.thanhTienPhuCapHocVien +
-        recordVal?.thanhTienPhuCapKhoan ?? 0,)} VND`,
-
+			fixed: 'right',
+			render: (val, recordVal) => `${inputFormat(val)} VND`,
 		},
 	];
 	return (
 		<>
-			<TableStaticData
-				hasCreate={false}
-				hasTotal
-				// showEdit={visibleForm}
-				// setShowEdit={handleCreate}
-				data={dataBangLuong ?? []}
+			<TableBase
+        hideCard
 				columns={columns}
-				addStt
-				widthDrawer={700}
-				// Form={FormDienBienPhuCap}
-				// formProps={
-				//   {
-				//     record,
-				//     isEdit,
-				//     isView,
-				//     onCancel: handleCloseModal,
-				//     onFinish: handleSubmitForm,
-				//   } as FormDienBienPhuCapProps
-				// }
+				modelName={'tochucnhansu.bangluongphasesecond'}
+				buttons={{ create: false, export: true }}
+				getData={getData}
+				dependencies={[dataNam, dataThang, page, limit, condition]}
 			>
-        <div>
-          <Space style={{marginBottom:12}}>
-            <Select
-              style={{ width: 120 }}
-              value={dataThang}
-              onChange={(value) => {
-                setDataThang(value);
-              }}
-              placeholder={'Chọn tháng'}
-              options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
-                value: val,
-                label: `Tháng ${val}`,
-              }))}
-            />
-            <MyDatePicker
-              value={moment().add(dataNam)}
-              picker={'year'}
-              pickerStyle={'year'}
-              format={'YYYY'}
-              style={{ width: 120 }}
-              onChange={(val) => {
-                setDataNam(moment(val).year());
-              }}
-            />
-          </Space>
-          <div>
-            <ButtonExtend
-              icon={<ExportOutlined />}
-              onClick={() => {
-                message.info('Tính năng đang phát triển');
-              }}
-            >
-              Xuất dữ liệu
-            </ButtonExtend>
-          </div>
-        </div>
-			</TableStaticData>
+				<div>
+					<Space style={{ marginBottom: 12 }}>
+						<Select
+							style={{ width: 120 }}
+							value={dataThang}
+							onChange={(value) => {
+								setDataThang(value);
+							}}
+							placeholder={'Chọn tháng'}
+							options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
+								value: val,
+								label: `Tháng ${val}`,
+							}))}
+						/>
+						<MyDatePicker
+							value={moment().add(dataNam)}
+							picker={'year'}
+							pickerStyle={'year'}
+							format={'YYYY'}
+							style={{ width: 120 }}
+							onChange={(val) => {
+								setDataNam(moment(val).year());
+							}}
+						/>
+					</Space>
+				</div>
+			</TableBase>
 		</>
 	);
 };

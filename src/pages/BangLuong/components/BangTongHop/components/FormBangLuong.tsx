@@ -1,12 +1,13 @@
-import {Button, Card, Col, Divider, Form, Input, InputNumber, Row, Typography} from 'antd';
+import { Button, Card, Col, Divider, Form, Input, InputNumber, Row, Typography } from 'antd';
 import { useEffect } from 'react';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
+import { history } from '@@/core/history';
 
-const FormBangLuong = () => {
-	const { visibleForm, setVisibleForm, record, edit, isView, putModel } = useModel('tochucnhansu.bangluong');
+const FormBangLuong = (props: { idDonVi?: string,[key: string]: any }) => {
+	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel } = useModel('tochucnhansu.bangluong');
 	const [form] = Form.useForm();
-  const isHasSoTienCong = !!record?.soTienCongLaoDongTheoHopDong;
+	const isHasSoTienCong = !!record?.soTienCongLaoDongTheoHopDong;
 	const luongSauOt = Form.useWatch('luongSauOt', form);
 	const thucLinh = Form.useWatch('thucLinh', form);
 	const soTienCongLaoDongTheoHopDong = Form.useWatch('soTienCongLaoDongTheoHopDong', form);
@@ -16,10 +17,15 @@ const FormBangLuong = () => {
 	const tienKhoan = Form.useWatch('tienKhoan', form);
 	const tienHocBong = Form.useWatch('tienHocBong', form);
 
+	const getData = () => {
+		// @ts-ignore
+		getModel({ idDonVi: props?.idDonVi, thang: +history?.location?.query?.thang, nam: +history?.location?.query?.nam });
+		// getModel();
+	};
+
 	const onFinish = async (value: any) => {
 		try {
-			console.log('value', value);
-			putModel(record?._id ?? '', { ...record, ...value });
+			putModel(record?._id ?? '', { ...record, ...value }, getData);
 		} catch (e) {
 			console.log(e);
 		}
@@ -47,11 +53,11 @@ const FormBangLuong = () => {
 	return (
 		<>
 			<Card title={'Bảng lương'}>
-        {!isHasSoTienCong && (
-          <Typography.Text italic={true} style={{ color: 'red' }}>
-            (Vui lòng thêm diễn biến lương của nhân sự để hệ thống tính toán tiền lương tháng)
-          </Typography.Text>
-        )}
+				{!isHasSoTienCong && (
+					<Typography.Text italic={true} style={{ color: 'red' }}>
+						(Vui lòng thêm diễn biến lương của nhân sự để hệ thống tính toán tiền lương tháng)
+					</Typography.Text>
+				)}
 				<Form onFinish={onFinish} id={'FormBangLuong'} layout={'vertical'} form={form}>
 					<Row gutter={[12, 0]}>
 						<Col span={12} sm={24} lg={12}>
@@ -183,7 +189,7 @@ const FormBangLuong = () => {
 						</Col>
 						<Col span={12} sm={24} lg={24}>
 							<Form.Item name={'ghiChu'} label={'Ghi chú'}>
-								<Input.TextArea 	disabled={isView} placeholder={'Nhập ghi chú'} />
+								<Input.TextArea disabled={isView} placeholder={'Nhập ghi chú'} />
 							</Form.Item>
 						</Col>
 					</Row>

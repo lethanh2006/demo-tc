@@ -1,5 +1,5 @@
 import { IColumn } from '@/components/Table/typing';
-import {Popconfirm, Select, Space} from 'antd';
+import { Form, InputNumber, Modal, Popconfirm, Select, Space } from 'antd';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { DeleteOutlined, EditOutlined, PlayCircleOutlined } from '@ant-design/icons';
 import { useModel } from 'umi';
@@ -19,15 +19,16 @@ interface IProps {
 }
 
 const PhuCapPage = (props: IProps) => {
-	const { modalName, Form, type } = props;
+	const { modalName, Form: FormThemMoi, type } = props;
 	const modal = useModel(modalName);
 	const { getModel, handleEdit, handleView, deleteModel, handleInitData, page, limit, condition } = modal;
 	const [dataThang, setDataThang] = useState<any>(moment().month() + 1);
 	const [dataNam, setDataNam] = useState<any>(moment().year());
 
+	const [visibleMucChi, setVisibleMucChi] = useState<boolean>(false);
+
 	const getData = () => {
-		if ([ELoaiPhuCap.QUY_CHE, ELoaiPhuCap.TANG_THEM]?.includes(type as ELoaiPhuCap)) {
-		} else getModel();
+		getModel({ thang: dataThang, nam: dataNam });
 	};
 
 	const onCell = (rec: PhuCapAnTrua.IRecord) => ({
@@ -68,7 +69,7 @@ const PhuCapPage = (props: IProps) => {
 			align: 'right',
 			hide: type !== ELoaiPhuCap.AN_TRUA,
 			onCell,
-      render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
 			title: 'Tỷ lệ',
@@ -78,7 +79,7 @@ const PhuCapPage = (props: IProps) => {
 			sortable: true,
 			align: 'center',
 			onCell,
-      render:(val)=>`${val}%`
+			render: (val) => `${val}%`,
 		},
 		{
 			title: 'Thành tiền',
@@ -88,7 +89,7 @@ const PhuCapPage = (props: IProps) => {
 			align: 'right',
 			sortable: true,
 			onCell,
-      render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		//tang them
 
@@ -99,17 +100,17 @@ const PhuCapPage = (props: IProps) => {
 			align: 'right',
 			hide: type !== ELoaiPhuCap.TANG_THEM,
 			onCell,
-      render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
 			title: 'Tỷ lệ hưởng',
-			dataIndex: 'tyLeHuong',
+			dataIndex: 'tyLe',
 			width: 120,
 			hide: type !== ELoaiPhuCap.TANG_THEM,
 			sortable: true,
 			align: 'center',
 			onCell,
-      render:(val)=>`${val}%`
+			render: (val) => `${val}%`,
 		},
 		{
 			title: 'Số tiền',
@@ -119,7 +120,7 @@ const PhuCapPage = (props: IProps) => {
 			align: 'right',
 			sortable: true,
 			onCell,
-      render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		//hoc vien
 
@@ -131,7 +132,7 @@ const PhuCapPage = (props: IProps) => {
 			sortable: true,
 			align: 'center',
 			onCell,
-      render:(val)=>`${val}%`
+			render: (val) => `${val}%`,
 		},
 		{
 			title: 'Số tháng được hưởng',
@@ -151,7 +152,7 @@ const PhuCapPage = (props: IProps) => {
 			align: 'right',
 			sortable: true,
 			onCell,
-      render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 
 		//quy che khoan
@@ -216,11 +217,8 @@ const PhuCapPage = (props: IProps) => {
 				// title={'Phụ cấp ăn trưa'}
 				modelName={modalName}
 				columns={columns}
-				Form={Form}
+				Form={FormThemMoi}
 				hideCard
-				dataState={
-					 'dataPhake'
-				}
 				dependencies={[page, limit, condition, dataThang, dataNam]}
 				getData={getData}
 				widthDrawer={800}
@@ -229,39 +227,72 @@ const PhuCapPage = (props: IProps) => {
 					<>
 						<Popconfirm
 							title={'Trong quá trình khởi tạo có thể dữ liệu đã khởi tạo trước bị xoá, bạn muốn khởi tạo lại?'}
-							onConfirm={() => handleInitData(dataThang, dataNam, getData)}
+							onConfirm={() => {
+								if ([ELoaiPhuCap.TANG_THEM].includes(type as ELoaiPhuCap)) {
+									setVisibleMucChi(true);
+								} else {
+									handleInitData(dataThang, dataNam, getData);
+								}
+							}}
 						>
-							<ButtonExtend className={"btn-success"} icon={<PlayCircleOutlined />} title={'Khởi tạo'}>
+							<ButtonExtend className={'btn-success'} icon={<PlayCircleOutlined />} title={'Khởi tạo'}>
 								Khởi tạo
 							</ButtonExtend>
 						</Popconfirm>
-
 					</>,
 				]}
-      ><Space style={{marginBottom:12}}>
-        <Select
-          style={{ width: 120 }}
-          value={dataThang}
-          onChange={(value) => {
-            setDataThang(value);
-          }}
-          placeholder={'Chọn tháng'}
-          options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
-            value: val,
-            label: `Tháng ${val}`,
-          }))}
-        />
-        <MyDatePicker
-          value={moment().add(dataNam)}
-          picker={'year'}
-          pickerStyle={'year'}
-          format={'YYYY'}
-          style={{ width: 120 }}
-          onChange={(val) => {
-            setDataNam(moment(val).year());
-          }}
-        />
-      </Space></TableBase>
+			>
+				<Space style={{ marginBottom: 12 }}>
+					<Select
+						style={{ width: 120 }}
+						value={dataThang}
+						onChange={(value) => {
+							setDataThang(value);
+						}}
+						placeholder={'Chọn tháng'}
+						options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
+							value: val,
+							label: `Tháng ${val}`,
+						}))}
+					/>
+					<MyDatePicker
+						value={moment().add(dataNam)}
+						picker={'year'}
+						pickerStyle={'year'}
+						format={'YYYY'}
+						style={{ width: 120 }}
+						onChange={(val) => {
+							setDataNam(moment(val).year());
+						}}
+					/>
+				</Space>
+
+				<Modal
+					destroyOnClose
+					title={'Nhập mức chi'}
+					visible={visibleMucChi}
+					onCancel={() => setVisibleMucChi(false)}
+					footer={null}
+				>
+					<Form
+						onFinish={(values) => {
+							handleInitData(dataThang, dataNam, getData, values?.mucChi);
+							setVisibleMucChi(false);
+						}}
+						layout={'vertical'}
+					>
+						<Form.Item name={'mucChi'} label={'Mức chi'}>
+							<InputNumber placeholder={'Nhập mức chi'} style={{ width: '100%' }} formatter={inputFormat} min={0} />
+						</Form.Item>
+						<div style={{ display: 'flex', justifyContent: 'center' }}>
+							<ButtonExtend style={{ marginRight: 8 }} htmlType={'submit'} type={'primary'} title={'Khởi tạo'}>
+								Khởi tạo
+							</ButtonExtend>
+							<ButtonExtend onClick={() => setVisibleMucChi(false)}>Đóng</ButtonExtend>
+						</div>
+					</Form>
+				</Modal>
+			</TableBase>
 		</>
 	);
 };
