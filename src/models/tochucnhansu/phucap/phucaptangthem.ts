@@ -1,18 +1,16 @@
 import useInitModel from '@/hooks/useInitModel';
 import { ipTaiChinh } from '@/utils/ip';
-import { useState } from 'react';
-import { dataTangThem } from '@/pages/BangLuong/PhuCap/PhuCapTangThem/data';
-import { initPhucap } from '@/services/ToChucNhanSu/BangLuong/PhuCap/phucap';
+import {  initPhucapTangThem } from '@/services/ToChucNhanSu/BangLuong/PhuCap/phucap';
 import { message } from 'antd';
 
 export default () => {
-	const objInit = useInitModel<PhuCapAnTrua.IRecord>('phu-cap-an-trua', undefined, undefined, ipTaiChinh);
-	const [dataPhake, setDataPhake] = useState<any[]>(dataTangThem);
+	const objInit = useInitModel<PhuCapAnTrua.IRecord>('phu-cap-tang-them', undefined, undefined, ipTaiChinh);
+
 	const { getModel } = objInit;
 
-	const handleInitData = async (thang: any, nam: any, getData?: () => void) => {
+	const handleInitData = async (thang: any, nam: any, getData?: () => void, mucChi?: any) => {
 		try {
-			const res = await initPhucap('phu-cap-an-trua',thang, nam);
+			const res = await initPhucapTangThem('phu-cap-tang-them', thang, nam, mucChi);
 			if (res) {
 				message.success('Khởi tạo thành công');
 				if (getData) getData();
@@ -24,8 +22,6 @@ export default () => {
 	};
 
 	return {
-		dataPhake,
-		setDataPhake,
 		...objInit,
 		handleInitData,
 	};
