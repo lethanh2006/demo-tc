@@ -28,7 +28,7 @@ const PhuCapPage = (props: IProps) => {
 	const [visibleMucChi, setVisibleMucChi] = useState<boolean>(false);
 
 	const getData = () => {
-		getModel();
+		getModel({ thang: dataThang, nam: dataNam });
 	};
 
 	const onCell = (rec: PhuCapAnTrua.IRecord) => ({
@@ -267,11 +267,17 @@ const PhuCapPage = (props: IProps) => {
 					/>
 				</Space>
 
-				<Modal destroyOnClose title={'Nhập mức chi'} visible={visibleMucChi} onCancel={() => setVisibleMucChi(false)} footer={null}>
+				<Modal
+					destroyOnClose
+					title={'Nhập mức chi'}
+					visible={visibleMucChi}
+					onCancel={() => setVisibleMucChi(false)}
+					footer={null}
+				>
 					<Form
 						onFinish={(values) => {
 							handleInitData(dataThang, dataNam, getData, values?.mucChi);
-              setVisibleMucChi(false)
+							setVisibleMucChi(false);
 						}}
 						layout={'vertical'}
 					>

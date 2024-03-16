@@ -1,9 +1,6 @@
-import TableStaticData from '@/components/Table/TableStaticData';
 import { IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
-import ButtonExtend from '@/components/Table/ButtonExtend';
-import { ExportOutlined } from '@ant-design/icons';
-import { message, Select, Space } from 'antd';
+import { Select, Space } from 'antd';
 import MyDatePicker from '@/components/MyDatePicker';
 import moment from 'moment/moment';
 import { useState } from 'react';
@@ -12,9 +9,13 @@ import { useModel } from 'umi';
 import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
 
 const BangLuongP2 = () => {
-	const {} = useModel('tochucnhansu.bangluongphasesecond');
+	const { getModel, page, limit, condition } = useModel('tochucnhansu.bangluongphasesecond');
 	const [dataThang, setDataThang] = useState<any>(moment().month() + 1);
 	const [dataNam, setDataNam] = useState<any>(moment().year());
+
+	const getData = () => {
+		getModel({ thang: dataThang, nam: dataNam });
+	};
 
 	const columns: IColumn<BangLuongPhaseSecond.IRecord>[] = [
 		{
@@ -75,9 +76,12 @@ const BangLuongP2 = () => {
 	return (
 		<>
 			<TableBase
+        hideCard
 				columns={columns}
 				modelName={'tochucnhansu.bangluongphasesecond'}
 				buttons={{ create: false, export: true }}
+				getData={getData}
+				dependencies={[dataNam, dataThang, page, limit, condition]}
 			>
 				<div>
 					<Space style={{ marginBottom: 12 }}>
