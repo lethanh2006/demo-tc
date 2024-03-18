@@ -1,20 +1,23 @@
 import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
+import { EOperatorType } from '@/components/Table/constant';
 import { type IColumn } from '@/components/Table/typing';
 import { colorTrangThaiKeHoachHoatDong, ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
-import { CheckOutlined, EditOutlined } from '@ant-design/icons';
-import { Popconfirm, Space, Tag } from 'antd';
+import { CheckOutlined, CloseOutlined, EditOutlined, MenuOutlined } from '@ant-design/icons';
+import { Popover, Space, Tag } from 'antd';
+import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotKeHoachNam from '../DotKeHoachNam/Select';
 import CardFormKeHoachHoatDong from './components/CardForm';
-import { EOperatorType } from '@/components/Table/constant';
+import ConfirmDuyetKeHoachHoatDong from './components/ModalDuyet';
 
 const KeHoachHoatDongPage = () => {
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
-	const { getModel, page, limit, handleView, duyetKeHoachHoatDongModel, handleEdit } =
-		useModel('kehoachnam.kehoachhoatdong');
+	const { getModel, page, limit, handleView, handleEdit, setRecord } = useModel('kehoachnam.kehoachhoatdong');
+	const [visibleDuyet, setVisibleDuyet] = useState<boolean>(false);
+	const [trangThaiDuyet, setTrangThaiDuyet] = useState<ETrangThaiKeHoachHoatDong>();
 
 	const getData = () =>
 		getModel(
@@ -37,20 +40,6 @@ const KeHoachHoatDongPage = () => {
 		onClick: () => handleView(record),
 		style: { cursor: 'pointer' },
 	});
-
-	const hanldeDuyet = (rec: KeHoachNam.IKeHoachHoatDong) => {
-		duyetKeHoachHoatDongModel(
-			rec?._id ?? '',
-			{
-				trangThai: ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET,
-			},
-			getData,
-		)
-			.then()
-			.catch((err) => {
-				console.log(err);
-			});
-	};
 
 	const columns: IColumn<KeHoachNam.IKeHoachHoatDong>[] = [
 		{
@@ -117,7 +106,6 @@ const KeHoachHoatDongPage = () => {
 						?.join(', ')}
 				</ExpandText>
 			),
-			onCell,
 		},
 		{
 			title: 'Thời gian',
@@ -148,55 +136,82 @@ const KeHoachHoatDongPage = () => {
 		{
 			title: 'Thao tác',
 			align: 'center',
-			width: 90,
+			width: 60,
 			fixed: 'right',
 			render: (record) => (
-				<>
-					<Popconfirm
-						onConfirm={() => hanldeDuyet(record)}
-						title='Bạn có chắc chắn muốn duyệt dự toán?'
-						placement='topRight'
-					>
-						<ButtonExtend
-							disabled={record?.trangThai === ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET}
-							type='link'
-							icon={<CheckOutlined />}
-							className='text-success'
-						/>
-					</Popconfirm>
-					<ButtonExtend
-						disabled={record?.trangThai === ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET}
-						onClick={() => handleEdit(record)}
-						type='link'
-						icon={<EditOutlined />}
-					/>
-				</>
+				<Popover
+					placement='left'
+					content={
+						<>
+							<ButtonExtend
+								tooltip='Duyệt'
+								onClick={() => {
+									setRecord(record);
+									setVisibleDuyet(true);
+									setTrangThaiDuyet(ETrangThaiKeHoachHoatDong.PHONG_TAI_CHINH_DUYET);
+								}}
+								disabled={record?.trangThai === ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET}
+								type='link'
+								icon={<CheckOutlined />}
+								className='text-success'
+							/>
+							<ButtonExtend
+								onClick={() => {
+									setRecord(record);
+									setVisibleDuyet(true);
+									setTrangThaiDuyet(ETrangThaiKeHoachHoatDong.DU_THAO);
+								}}
+								tooltip='Không duyệt'
+								disabled={record?.trangThai === ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET}
+								type='link'
+								danger
+								icon={<CloseOutlined />}
+							/>
+							<ButtonExtend
+								disabled={record?.trangThai === ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET}
+								onClick={() => handleEdit(record)}
+								type='link'
+								icon={<EditOutlined />}
+							/>
+						</>
+					}
+				>
+					<ButtonExtend type='link' icon={<MenuOutlined />} />
+				</Popover>
 			),
 		},
 	];
 
 	return (
-		<TableBase
-			getData={getData}
-			columns={columns}
-			params={{ idDotXayDungKeHoachNam: recDotKeHoachNam?._id }}
-			dependencies={[page, limit, recDotKeHoachNam?._id]}
-			Form={CardFormKeHoachHoatDong}
-			formProps={{ getData }}
-			widthDrawer={1000}
-			buttons={{ create: false }}
-			modelName='kehoachnam.kehoachhoatdong'
-			title='Kế hoạch hoạt động'
-		>
-			<Space wrap style={{ marginBottom: 12 }}>
-				<SelectDotKeHoachNam
-					isSetRecord
-					style={{ width: 250 }}
-					value={recDotKeHoachNam?._id}
-					onChange={(val) => setRecDotKeKhoachNam(danhSach.find((item) => item._id === val))}
-				/>
-			</Space>
-		</TableBase>
+		<>
+			<TableBase
+				getData={getData}
+				columns={columns}
+				params={{ idDotXayDungKeHoachNam: recDotKeHoachNam?._id }}
+				dependencies={[page, limit, recDotKeHoachNam?._id]}
+				Form={CardFormKeHoachHoatDong}
+				formProps={{ getData }}
+				widthDrawer={1000}
+				buttons={{ create: false }}
+				modelName='kehoachnam.kehoachhoatdong'
+				title='Kế hoạch hoạt động'
+			>
+				<Space wrap style={{ marginBottom: 12 }}>
+					<SelectDotKeHoachNam
+						isSetRecord
+						style={{ width: 250 }}
+						value={recDotKeHoachNam?._id}
+						onChange={(val) => setRecDotKeKhoachNam(danhSach.find((item) => item._id === val))}
+					/>
+				</Space>
+			</TableBase>
+			<ConfirmDuyetKeHoachHoatDong
+				visibleForm={visibleDuyet}
+				setVisibleForm={setVisibleDuyet}
+				trangThai={trangThaiDuyet}
+				onOk={() => getData()}
+			/>
+		</>
 	);
 };
 
