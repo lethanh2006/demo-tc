@@ -12,7 +12,7 @@ import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants
 import rules from '@/utils/rules';
 import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 
-const BangLuongP2 = (props: { idDonVi?: string; dataBangLuong?: BangLuong.Record }) => {
+const BangLuongP2 = (props: { idDonVi?: string; dataBangLuong?: BangLuong.IDsDonVi }) => {
 	const { handleUpdateTrangThaiBangLuongTangThem, dataQuyen } = useModel('tochucnhansu.bangluong');
 	const { getModel, page, limit, condition } = useModel('tochucnhansu.bangluongphasesecond');
 	const [dataThang, setDataThang] = useState<any>(moment().month() + 1);
@@ -116,11 +116,11 @@ const BangLuongP2 = (props: { idDonVi?: string; dataBangLuong?: BangLuong.Record
 								>
 									<Tooltip title='Duyệt bảng lương'>
 										<Button
-											// disabled={
-											// 	![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-											// 		trangThaiBangLuong as ETrangThaiDuyetLuong,
-											// 	)
-											// }
+											disabled={
+												![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+													props?.dataBangLuong?.trangThaiDuyetDotHai as ETrangThaiDuyetLuong,
+												)
+											}
 											type={'primary'}
 											icon={<CheckOutlined />}
 										>
@@ -129,23 +129,23 @@ const BangLuongP2 = (props: { idDonVi?: string; dataBangLuong?: BangLuong.Record
 									</Tooltip>
 								</Popconfirm>
 								<Popconfirm
-									// disabled={
-									// 	![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-									// 		trangThaiBangLuong as ETrangThaiDuyetLuong,
-									// 	)
-									// }
+									disabled={
+										![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+											props?.dataBangLuong?.trangThaiDuyetDotHai as ETrangThaiDuyetLuong,
+										)
+									}
 									title={`Bạn có chắc chắn muốn yêu cầu chỉnh sửa lại bảng lương tăng thêm ?`}
 									onConfirm={() => {
-										// setVisbleFormYeuCau(true);
+										setVisbleFormYeuCau(true);
 									}}
 								>
 									<Tooltip title='Yêu cầu chỉnh sửa'>
 										<Button
-											// disabled={
-											// 	![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-											// 		props?.dataBangLuong?.trangThaiDuyet as ETrangThaiDuyetLuong,
-											// 	)
-											// }
+											disabled={
+												![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+													props?.dataBangLuong?.trangThaiDuyetDotHai as ETrangThaiDuyetLuong,
+												)
+											}
 											icon={<CloseOutlined />}
 										>
 											Yêu cầu chỉnh sửa
