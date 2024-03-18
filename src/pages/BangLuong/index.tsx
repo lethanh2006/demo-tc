@@ -9,7 +9,7 @@ import moment from 'moment';
 
 import rules from '@/utils/rules';
 import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
-import { CheckOutlined, CloseOutlined, EyeOutlined, UndoOutlined } from '@ant-design/icons';
+import {CheckOutlined, CloseOutlined, EyeOutlined, UndoOutlined} from '@ant-design/icons';
 import { ETrangThaiDuyetLuong, MapColorETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import { ELoaiBangLuong } from '@/services/ToChucNhanSu/BangLuong/constants';
 
@@ -126,15 +126,39 @@ const BangLuongPage = (props: { type?: ELoaiBangLuong }) => {
 								<Popconfirm
 									title={'Bạn có chắc chắn duyệt bảng lương cho đơn vị này'}
 									onConfirm={() => {
-										handleUpdateTrangThaiBangLuong(
-											recordVal?._id ?? '',
-											recordVal?.thang,
-											recordVal?.nam,
-											ETrangThaiDuyetLuong.DUYET,
-											undefined,
-											undefined,
-											getData,
-										);
+										if (type === ELoaiBangLuong.LUONG_CO_BAN) {
+											handleUpdateTrangThaiBangLuong(
+												recordVal?._id ?? '',
+												recordVal?.thang,
+												recordVal?.nam,
+												ETrangThaiDuyetLuong.DUYET,
+												undefined,
+												undefined,
+												getData,
+											);
+										} else {
+											if (type === ELoaiBangLuong.LAM_THEM_GIO) {
+												handleUpdateTrangThaiBangLuongLamThemGio(
+													recordVal?._id ?? '',
+													recordVal?.thang,
+													recordVal?.nam,
+													ETrangThaiDuyetLuong.DUYET,
+													undefined,
+													undefined,
+													getData,
+												);
+											} else {
+												handleUpdateTrangThaiBangLuongTangThem(
+													recordVal?._id ?? '',
+													recordVal?.thang,
+													recordVal?.nam,
+													ETrangThaiDuyetLuong.DUYET,
+													undefined,
+													undefined,
+													getData,
+												);
+											}
+										}
 									}}
 								>
 									<Tooltip title='Duyệt'>
@@ -167,18 +191,42 @@ const BangLuongPage = (props: { type?: ELoaiBangLuong }) => {
 									/>
 								</Tooltip>
 								<Popconfirm
-									disabled={recordVal?.trangThai !== ETrangThaiDuyetLuong.DUYET}
+									disabled={trangThai !== ETrangThaiDuyetLuong.DUYET}
 									title={'Bạn có chắc chắn đổi lại trạng thái bảng lương cho đơn vị này'}
 									onConfirm={() => {
-										handleUpdateTrangThaiBangLuong(
-											recordVal?._id ?? '',
-											recordVal?.thang,
-											recordVal?.nam,
-											ETrangThaiDuyetLuong.CHO_DUYET,
-											undefined,
-											undefined,
-											getData,
-										);
+										if (type === ELoaiBangLuong.LUONG_CO_BAN) {
+											handleUpdateTrangThaiBangLuong(
+												recordVal?._id ?? '',
+												recordVal?.thang,
+												recordVal?.nam,
+												ETrangThaiDuyetLuong.CHO_DUYET,
+												undefined,
+												undefined,
+												getData,
+											);
+										} else {
+											if (type === ELoaiBangLuong.LAM_THEM_GIO) {
+												handleUpdateTrangThaiBangLuongLamThemGio(
+													recordVal?._id ?? '',
+													recordVal?.thang,
+													recordVal?.nam,
+													ETrangThaiDuyetLuong.CHO_DUYET,
+													undefined,
+													undefined,
+													getData,
+												);
+											} else {
+												handleUpdateTrangThaiBangLuongTangThem(
+													recordVal?._id ?? '',
+													recordVal?.thang,
+													recordVal?.nam,
+													ETrangThaiDuyetLuong.CHO_DUYET,
+													undefined,
+													undefined,
+													getData,
+												);
+											}
+										}
 									}}
 								>
 									<Tooltip title='Đổi lại trạng thái chờ duyệt'>

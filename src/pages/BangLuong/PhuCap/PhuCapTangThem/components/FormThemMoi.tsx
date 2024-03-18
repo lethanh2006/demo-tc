@@ -23,7 +23,9 @@ const FormThemMoi = () => {
 	const heSoDanhGia = Form.useWatch('heSoDanhGia', form);
 	const soThangDuocHuong = Form.useWatch('soThangDuocHuong', form);
 
-	const tongHeSoPhuCap = danhSachPhuCapAll.reduce((total, item) => total + (item.heSo || 0), 0);
+	// const tongHeSoPhuCap = danhSachPhuCapAll.reduce((total, item) => total + (item.heSo || 0), 0);
+
+	const tongHeSoPhuCap = record?.tongHeSo;
 
 	const getAllPhuCap = () => {
 		getAllModel(false, undefined, undefined, undefined, undefined, false).then((res) => {
