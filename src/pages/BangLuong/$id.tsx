@@ -89,7 +89,11 @@ const DetailBangChamCong = ({
 				</Descriptions.Item>
 				{dataBangLuong?.ghiChu && dataBangLuong?.trangThai === ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA && (
 					<Descriptions.Item label='Lý do' span={24}>
-						{dataBangLuong?.ghiChu}
+						{query?.type === ELoaiBangLuong.LUONG_CO_BAN
+							? dataBangLuong?.ghiChu
+							: query?.type === ELoaiBangLuong.LAM_THEM_GIO
+							? dataBangLuong?.ghiChuLamThemGio
+							: dataBangLuong?.ghiChuLuongDotHai}
 					</Descriptions.Item>
 				)}
 			</Descriptions>
@@ -116,7 +120,7 @@ const DetailBangChamCong = ({
 			)}
 			{query?.type === ELoaiBangLuong.LUONG_TANG_THEM && (
 				<>
-					<PhaseSecond idDonVi={id} dataBangLuong={dataBangLuong}/>
+					<PhaseSecond idDonVi={id} dataBangLuong={dataBangLuong} />
 				</>
 			)}
 

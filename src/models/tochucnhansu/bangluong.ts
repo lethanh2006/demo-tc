@@ -1,5 +1,5 @@
 import useInitModel from '@/hooks/useInitModel';
-import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
+import {BangLuong, IDsDonVi} from '@/services/ToChucNhanSu/BangLuong/typings';
 import { checkQuyenGiamDoc, getDataBangChamCongDonViAll, getDetailData } from '@/services/DanhMuc/LoaiBangLuong';
 import { useState } from 'react';
 import {
@@ -17,7 +17,7 @@ export default () => {
 	const [recordDonVi, setRecordDonVi] = useState<BangLuong.IDsDonVi>();
 	const [dataQuyen, setDataQuyen] = useState<BangLuong.PhanQuyen>();
 	const [recordChamCong, setRecordChamCong] = useState<any>();
-	const [dataBangLuong, setDataBangLuong] = useState<BangLuong.Record>();
+	const [dataBangLuong, setDataBangLuong] = useState<BangLuong.IDsDonVi>();
 	const { setLoading } = objInit;
 
 	const handleGetDetailData = async (idDonVi: string, thang?: string, nam?: string) => {
