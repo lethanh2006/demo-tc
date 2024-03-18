@@ -15,7 +15,7 @@ declare module BangLuong {
 		trangThaiDuyetLamThem: string;
 		ghiChu: string;
     ghiChuLamThemGio: string;
-    ghiChuLuongDot2: string;
+    ghiChuLuongDotHai: string;
 		thang: number;
 		nam: number;
 	}

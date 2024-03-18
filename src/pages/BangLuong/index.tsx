@@ -86,7 +86,7 @@ const BangLuongPage = (props: { type?: ELoaiBangLuong }) => {
 						? recordVal?.ghiChu
 						: type === ELoaiBangLuong.LAM_THEM_GIO
 						? recordVal?.ghiChuLamThemGio
-						: recordVal?.ghiChuLuongDot2;
+						: recordVal?.ghiChuLuongDotHai;
 				return <ExpandText ellipsis={{ rows: 3 }}>{ghiChu}</ExpandText>;
 			},
 			filterType: 'string',

@@ -125,7 +125,7 @@ export default () => {
 		try {
 			const res = await updateTrangThaiBangLuongTangThem(idDonVi, thang, nam, {
 				trangThaiDuyetDotHai: trangThai,
-        ghiChuLuongDot2: ghiChu,
+        ghiChuLuongDotHai: ghiChu,
 			});
 			if (res) {
 				message.success(messageSuccess ? messageSuccess : 'Đổi trạng thái thành công');
