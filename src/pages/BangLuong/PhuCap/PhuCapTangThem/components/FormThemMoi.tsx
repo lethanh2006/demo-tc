@@ -109,7 +109,7 @@ const FormThemMoi = () => {
 					</Col>
 					<Col sm={24} xl={12}>
 						<Form.Item name={'mucChi'} label={'Mức chi'}>
-							<InputNumber min={0}  style={{ width: '100%' }} formatter={inputFormat} disabled placeholder={'Mức chi'} />
+							<InputNumber min={0}  style={{ width: '100%' }} formatter={inputFormat} disabled={edit||isView} placeholder={'Mức chi'} />
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>

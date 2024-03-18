@@ -1,4 +1,4 @@
-import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
+import {Button, Card, Col, Form, Input, InputNumber, Row, Typography} from 'antd';
 import { useModel } from 'umi';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useEffect } from 'react';
@@ -59,6 +59,7 @@ const FormThemMoi = () => {
 
 	return (
 		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
+      <Typography.Text italic style={{color:'red'}}>(Lưu ý: Không thêm mới những cán bộ đã được khởi tạo bởi hệ thống)</Typography.Text>
 			<Form id={'FormPCAnTrua'} onFinish={onFinish} layout={'vertical'} form={form}>
 				<Row gutter={[12, 0]}>
 					<Col sm={24} xl={12}>

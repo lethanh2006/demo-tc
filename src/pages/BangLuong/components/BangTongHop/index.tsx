@@ -1,18 +1,29 @@
 import TableBase from '@/components/Table';
-import { Button, Form, Input, Modal, Popconfirm, Tooltip } from 'antd';
-import { CheckOutlined, CloseOutlined, EditOutlined, EyeOutlined, SendOutlined } from '@ant-design/icons';
-import { IColumn } from '@/components/Table/typing';
-import { useModel } from '@@/plugin-model/useModel';
-import { inputFormat } from '@/utils/utils';
-import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
-import { ETrangThaiDuyetLuong, ETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import {Button, Form, Input, Modal, Popconfirm, Tooltip} from 'antd';
+import {
+  CheckOutlined,
+  CloseOutlined,
+  EditOutlined,
+  ExportOutlined,
+  EyeOutlined,
+  SendOutlined,
+} from '@ant-design/icons';
+import {IColumn} from '@/components/Table/typing';
+import {useModel} from '@@/plugin-model/useModel';
+import { inputFormat} from '@/utils/utils';
+import {BangLuong} from '@/services/ToChucNhanSu/BangLuong/typings';
+import {ETrangThaiDuyetLuong, ETypeView} from '@/services/DanhMuc/LoaiBangLuong/constants';
 import ExpandText from '@/components/ExpandText';
 import FormLuongTheoNgach from '@/pages/BangLuong/components/BangTongHop/components/FormLuongTheoNgach';
 import FormLuongNgoaiGio from '@/pages/BangLuong/components/BangTongHop/components/FormLuongNgoaiGio';
 import FormBangLuong from './components/FormBangLuong';
-import { history } from 'umi';
-import { useState } from 'react';
+import {history} from 'umi';
 import rules from '@/utils/rules';
+import ButtonExtend from '@/components/Table/ButtonExtend';
+import {exportBangLamThemGio, exportBangLuong} from '@/services/ToChucNhanSu/BangLuong/bangluong';
+import fileDownload from 'js-file-download';
+import FormWaiting from '@/components/Loading/FormWaiting';
+import { useState } from 'react';
 
 interface IProps {
 	idDonVi: string;
@@ -31,6 +42,38 @@ const BangTongHop = (props: IProps) => {
 		getModel({ idDonVi: idDonVi, thang: +history?.location?.query?.thang, nam: +history?.location?.query?.nam });
 		// getModel();
 	};
+
+	const handleExportBangLuong = async () => {
+		try {
+			FormWaiting('Hệ thống đang xuất bảng lương');
+			// @ts-ignore
+      const res = await exportBangLuong(idDonVi, +history?.location?.query?.thang, +history?.location?.query?.nam);
+			if (res) {
+        // @ts-ignore
+        fileDownload(res?.data, `bang-luong-${+history?.location?.query?.thang}-${+history?.location?.query?.nam}.xlsx`);
+			}
+		} catch (e) {
+			console.log(e);
+		} finally {
+			Modal.destroyAll();
+		}
+	};
+
+  const handleExportBangLuongLamNgoaiGio = async () => {
+    try {
+      FormWaiting('Hệ thống đang xuất bảng thanh toán tiền làm ngoài giờ');
+      // @ts-ignore
+      const res = await exportBangLamThemGio(idDonVi, +history?.location?.query?.thang, +history?.location?.query?.nam);
+      if (res) {
+        // @ts-ignore
+        fileDownload(res?.data, `bang-thanh-toan-ngoai-gio-${+history?.location?.query?.thang}-${+history?.location?.query?.nam}.xlsx`);
+      }
+    } catch (e) {
+      console.log(e);
+    } finally {
+      Modal.destroyAll();
+    }
+  };
 
 	const onCell = (rec: BangLuong.Record) => ({
 		onClick: () => {
@@ -217,7 +260,7 @@ const BangTongHop = (props: IProps) => {
 				getData={getData}
 				modelName={'tochucnhansu.bangluong'}
 				columns={columns}
-				buttons={{ create: false, export: true }}
+				buttons={{ create: false, export: typeView === ETypeView.LUONG_NGACH_BAC_PHU_CAP }}
 				Form={FormTable}
 				widthDrawer={800}
 				formProps={{ idDonVi: idDonVi }}
@@ -225,6 +268,14 @@ const BangTongHop = (props: IProps) => {
 					<>
 						{typeView === ETypeView.BANG_LUONG && (
 							<>
+								<ButtonExtend
+									icon={<ExportOutlined />}
+									onClick={() => {
+										handleExportBangLuong();
+									}}
+								>
+									Xuất dữ liệu
+								</ButtonExtend>
 								{dataQuyen?.isGiamDoc ? (
 									<>
 										<Popconfirm
@@ -310,6 +361,16 @@ const BangTongHop = (props: IProps) => {
 								)}
 							</>
 						)}
+            {typeView===ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO&&<>
+              <ButtonExtend
+                icon={<ExportOutlined />}
+                onClick={() => {
+                  handleExportBangLuongLamNgoaiGio();
+                }}
+              >
+                Xuất dữ liệu
+              </ButtonExtend>
+            </>}
 					</>,
 				]}
 			></TableBase>
