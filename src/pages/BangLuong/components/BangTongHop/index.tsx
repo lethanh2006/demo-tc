@@ -28,7 +28,7 @@ import {useState} from 'react';
 interface IProps {
 	idDonVi: string;
 	typeView: ETypeView;
-	dataBangLuong?: BangLuong.Record;
+	dataBangLuong?: BangLuong.IDsDonVi;
 }
 const BangTongHop = (props: IProps) => {
 	const { idDonVi, typeView, dataBangLuong } = props;
@@ -458,7 +458,7 @@ const BangTongHop = (props: IProps) => {
 										<Button
 											disabled={
 												![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-													props?.dataBangLuong?.trangThaiDuyet as ETrangThaiDuyetLuong,
+                          trangThaiBangLuong as ETrangThaiDuyetLuong,
 												)
 											}
 											icon={<CloseOutlined />}

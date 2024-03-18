@@ -28,6 +28,20 @@ const DetailBangChamCong = ({
 	// const [currentStep, setCurrenStep] = useState<number>(0);
 	const query = history?.location?.query;
 
+	const dataGhiChu =
+		query?.type === ELoaiBangLuong.LUONG_CO_BAN
+			? dataBangLuong?.ghiChu
+			: query?.type === ELoaiBangLuong.LAM_THEM_GIO
+			? dataBangLuong?.ghiChuLamThemGio
+			: dataBangLuong?.ghiChuLuongDotHai;
+
+	const trangThaiBangLuong =
+		query?.type === ELoaiBangLuong.LAM_THEM_GIO
+			? dataBangLuong?.trangThaiDuyetLamThem
+			: query?.type === ELoaiBangLuong.LUONG_CO_BAN
+			? dataBangLuong?.trangThaiDuyet
+			: dataBangLuong?.trangThaiDuyetDotHai;
+
 	useEffect(() => {
 		if (id && history?.location?.query) {
 			// const { query } = history?.location;
@@ -87,7 +101,7 @@ const DetailBangChamCong = ({
 							: dataBangLuong?.trangThaiDuyetDotHai}
 					</Tag>
 				</Descriptions.Item>
-				{dataBangLuong?.ghiChu && dataBangLuong?.trangThai === ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA && (
+				{dataGhiChu && trangThaiBangLuong === ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA && (
 					<Descriptions.Item label='Lý do' span={24}>
 						{query?.type === ELoaiBangLuong.LUONG_CO_BAN
 							? dataBangLuong?.ghiChu

@@ -7,7 +7,7 @@ import PhuCapKhoan from '@/pages/BangLuong/PhuCap/PhuCapKhoan';
 import BangLuongP2 from '@/pages/BangLuong/PhaseSecond/components/BangLuong';
 import {BangLuong} from "@/services/ToChucNhanSu/BangLuong/typings";
 const { Step } = Steps;
-const PhaseSecond = (props: { idDonVi?: string; dataBangLuong?: BangLuong.Record }) => {
+const PhaseSecond = (props: { idDonVi?: string; dataBangLuong?: BangLuong.IDsDonVi }) => {
 	const [currentStep, setCurrenStep] = useState<number>(0);
 
 	return (

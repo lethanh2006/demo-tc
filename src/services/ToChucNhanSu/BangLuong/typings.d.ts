@@ -6,6 +6,7 @@ import { type MucChi } from '../MucChi/typings';
 declare module BangLuong {
 	export interface IDsDonVi {
 		ten: string;
+    tenDonVi: string;
 		maDonVi: string;
 		_id: string;
 		soLuongNhanSu: number;
