@@ -125,6 +125,59 @@
 				// access: 'admin',
 				component: './TaiChinh/Chi/MucChi',
 			},
+			{
+				name: 'LuongCoBan',
+				path: './luong-co-ban',
+				// access: 'admin',
+				// component: './BangLuong/components/LuongCoBan',
+				routes: [
+					{
+						path: './',
+						component: './BangLuong/components/LuongCoBan',
+						hideInMenu: true,
+					},
+					{
+						path: './:id',
+						hideInMenu: true,
+						component: './BangLuong/$id.tsx',
+					},
+				],
+			},
+			{
+				name: 'ThanhToanLamThemGio',
+				path: './thanh-toan-lam-them-gio',
+				// access: 'admin',
+				// component: './BangLuong/components/ThanhToanLamThemGio',
+				routes: [
+					{
+						path: './',
+						component: './BangLuong/components/ThanhToanLamThemGio',
+						hideInMenu: true,
+					},
+					{
+						path: './:id',
+						hideInMenu: true,
+						component: './BangLuong/$id.tsx',
+					},
+				],
+			},
+			{
+				path: './luong-tang-them',
+				name: 'LuongTangThem',
+				// component: './BangLuong/PhaseSecond',
+				routes: [
+					{
+						path: './',
+						component: './BangLuong/components/LuongTangThem',
+						hideInMenu: true,
+					},
+					{
+						path: './:id',
+						hideInMenu: true,
+						component: './BangLuong/$id.tsx',
+					},
+				],
+			},
 			// {
 			// 	name: 'DotChi',
 			// 	path: './dot-chi',
@@ -172,30 +225,30 @@
 		icon: 'FileDoneOutlined',
 		// component: './BangChamCong',
 		routes: [
+			// {
+			// 	path: 'bang-luong-page',
+			// 	name: 'BangLuong',
+			// 	// component: './BangLuong',
+			// 	// hideInMenu: true,
+			// 	routes: [
+			// 		{
+			// 			path: './',
+			// 			component: './BangLuong',
+			// 			hideInMenu: true,
+			// 		},
+			// 		{
+			// 			path: './:id',
+			// 			hideInMenu: true,
+			// 			component: './BangLuong/$id.tsx',
+			// 		},
+			// 	],
+			// },
+			// {
+			// 	path: 'bang-luong-dot-2',
+			// 	name: 'PhaseSecond',
+			// 	component: './BangLuong/PhaseSecond',
+			// },
 			{
-				path: 'bang-luong-page',
-				name: 'BangLuong',
-				// component: './BangLuong',
-				// hideInMenu: true,
-				routes: [
-					{
-						path: './',
-						component: './BangLuong',
-						hideInMenu: true,
-					},
-					{
-						path: './:id',
-						hideInMenu: true,
-						component: './BangLuong/$id.tsx',
-					},
-				],
-			},
-			{
-				path: 'bang-luong-dot-2',
-				name: 'PhaseSecond',
-				component: './BangLuong/PhaseSecond',
-			},
-      {
 				path: 'danh-muc',
 				name: 'DanhMuc',
 				component: './DanhMuc/BangLuong',

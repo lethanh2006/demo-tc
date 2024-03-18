@@ -12,3 +12,9 @@ export enum ELoaiPhuCap {
 	QUY_CHE = 'Phụ cấp quy chế, khoán',
 	CHUNG = 'Bảng lương',
 }
+export enum ELoaiBangLuong {
+  LUONG_CO_BAN = 'Lương cơ bản',
+  LAM_THEM_GIO = 'Thanh toán làm thêm giờ',
+  LUONG_TANG_THEM = 'Lương tăng thêm',
+
+}

@@ -10,7 +10,12 @@ declare module BangLuong {
 		_id: string;
 		soLuongNhanSu: number;
 		trangThai: string;
+		trangThaiDuyet: string;
+		trangThaiDuyetDotHai: string;
+		trangThaiDuyetLamThem: string;
 		ghiChu: string;
+    ghiChuLamThemGio: string;
+    ghiChuLuongDot2: string;
 		thang: number;
 		nam: number;
 	}
@@ -45,6 +50,9 @@ declare module BangLuong {
 		luongNgayCongBase: number;
 		luongGioCongBase: number;
 		chiTietOt: IChiTietOt[];
+		trangThai: string;
+		trangThaiDuyetDotHai: string;
+		trangThaiDuyetLamThem: string;
 		[k: string]: any;
 	}
 	export interface IChiTietOt {

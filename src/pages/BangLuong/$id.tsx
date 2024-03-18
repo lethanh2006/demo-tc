@@ -1,12 +1,18 @@
 import { history, useModel } from 'umi';
-import { Button, Card, Descriptions, Form, Input, Modal, Space, Steps, Tag } from 'antd';
+import { Button, Card, Descriptions, Form, Input, Modal, Space, Tag } from 'antd';
 import { LeftOutlined } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
 import rules from '@/utils/rules';
-import { ETrangThaiDuyetLuong, ETypeView, MapColorETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import {
+	ETrangThaiDuyetLuong,
+	ETypeView,
+	MapColorETrangThaiDuyetLuong,
+} from '@/services/DanhMuc/LoaiBangLuong/constants';
 import BangTongHop from '@/pages/BangLuong/components/BangTongHop';
+import { ELoaiBangLuong } from '@/services/ToChucNhanSu/BangLuong/constants';
+import PhaseSecond from '@/pages/BangLuong/PhaseSecond';
 
-const { Step } = Steps;
+// const { Step } = Steps;
 const DetailBangChamCong = ({
 	match: {
 		params: { id },
@@ -14,21 +20,17 @@ const DetailBangChamCong = ({
 }: {
 	match: { params: { id: string } };
 }) => {
-	const {
-		recordChamCong,
-		handleCheckQuyenGiamDoc,
-		dataQuyen,
-		handleGetDetailData,
-		dataBangLuong,
-	} = useModel('tochucnhansu.bangluong');
+	const { recordChamCong, handleCheckQuyenGiamDoc, dataQuyen, handleGetDetailData, dataBangLuong } =
+		useModel('tochucnhansu.bangluong');
 
 	const [visibleModalChamCong, setVisibleModalChamCong] = useState<boolean>(false);
 	const [visibleModalDuyet, setVisibleModalDuyet] = useState<boolean>(false);
-	const [currentStep, setCurrenStep] = useState<number>(0);
+	// const [currentStep, setCurrenStep] = useState<number>(0);
+	const query = history?.location?.query;
 
 	useEffect(() => {
 		if (id && history?.location?.query) {
-			const { query } = history?.location;
+			// const { query } = history?.location;
 			// @ts-ignore
 			handleGetDetailData(id, query?.thang, query?.nam);
 		}
@@ -48,7 +50,8 @@ const DetailBangChamCong = ({
 									type={'link'}
 									icon={<LeftOutlined />}
 									onClick={() => {
-										history.push(`/bang-luong/bang-luong-page`);
+										// history.push(`/bang-luong/bang-luong-page`);
+										window.history.back();
 									}}
 								>
 									Quay lại
@@ -66,8 +69,22 @@ const DetailBangChamCong = ({
 					Tháng {dataBangLuong?.thang}/{dataBangLuong?.nam}
 				</Descriptions.Item>
 				<Descriptions.Item label='Trạng thái'>
-					<Tag color={MapColorETrangThaiDuyetLuong?.[dataBangLuong?.trangThai as ETrangThaiDuyetLuong]}>
-						{dataBangLuong?.trangThai}
+					<Tag
+						color={
+							MapColorETrangThaiDuyetLuong?.[
+								(query?.type === ELoaiBangLuong.LUONG_CO_BAN
+									? dataBangLuong?.trangThaiDuyet
+									: query?.type === ELoaiBangLuong.LAM_THEM_GIO
+									? dataBangLuong?.trangThaiDuyetLamThem
+									: dataBangLuong?.trangThaiDuyetDotHai) as ETrangThaiDuyetLuong
+							]
+						}
+					>
+						{query?.type === ELoaiBangLuong.LUONG_CO_BAN
+							? dataBangLuong?.trangThaiDuyet
+							: query?.type === ELoaiBangLuong.LAM_THEM_GIO
+							? dataBangLuong?.trangThaiDuyetLamThem
+							: dataBangLuong?.trangThaiDuyetDotHai}
 					</Tag>
 				</Descriptions.Item>
 				{dataBangLuong?.ghiChu && dataBangLuong?.trangThai === ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA && (
@@ -77,22 +94,31 @@ const DetailBangChamCong = ({
 				)}
 			</Descriptions>
 
-			<Steps current={currentStep} onChange={(val) => setCurrenStep(val)} style={{ marginBottom: 16 }}>
-				{Object.values(ETypeView)?.map((val) => (
-					<Step title={val} />
-				))}
-				{/*<Step title='Lương theo ngạch bậc, phụ cấp' />*/}
-				{/*<Step title='Bảng thanh toán tiền làm ngoài giờ' />*/}
-				{/*<Step title='Bảng lương' />*/}
-			</Steps>
+			{/*<Steps current={currentStep} onChange={(val) => setCurrenStep(val)} style={{ marginBottom: 16 }}>*/}
+			{/*	{Object.values(ETypeView)?.map((val) => (*/}
+			{/*		<Step title={val} />*/}
+			{/*	))}*/}
+			{/*</Steps>*/}
 
-			{currentStep === 0 && (
+			{/*{currentStep === 0 && (*/}
+			{/*	<BangTongHop dataBangLuong={dataBangLuong} idDonVi={id} typeView={ETypeView.LUONG_NGACH_BAC_PHU_CAP} />*/}
+			{/*)}*/}
+			{/*{currentStep === 1 && (*/}
+			{/*	<BangTongHop dataBangLuong={dataBangLuong} idDonVi={id} typeView={ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO} />*/}
+			{/*)}*/}
+			{/*{currentStep === 2 && <BangTongHop dataBangLuong={dataBangLuong} idDonVi={id} typeView={ETypeView.BANG_LUONG} />}*/}
+
+			{query?.type === ELoaiBangLuong.LUONG_CO_BAN && (
 				<BangTongHop dataBangLuong={dataBangLuong} idDonVi={id} typeView={ETypeView.LUONG_NGACH_BAC_PHU_CAP} />
 			)}
-			{currentStep === 1 && (
+			{query?.type === ELoaiBangLuong.LAM_THEM_GIO && (
 				<BangTongHop dataBangLuong={dataBangLuong} idDonVi={id} typeView={ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO} />
 			)}
-			{currentStep === 2 && <BangTongHop dataBangLuong={dataBangLuong} idDonVi={id} typeView={ETypeView.BANG_LUONG} />}
+			{query?.type === ELoaiBangLuong.LUONG_TANG_THEM && (
+				<>
+					<PhaseSecond idDonVi={id} dataBangLuong={dataBangLuong}/>
+				</>
+			)}
 
 			<Modal
 				visible={visibleModalChamCong}

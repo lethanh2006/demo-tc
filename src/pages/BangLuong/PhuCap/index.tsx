@@ -1,25 +1,25 @@
 import { IColumn } from '@/components/Table/typing';
-import { Form, InputNumber, Modal, Popconfirm, Select, Space } from 'antd';
+import { Form, InputNumber, Modal, Popconfirm } from 'antd';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { DeleteOutlined, EditOutlined, PlayCircleOutlined } from '@ant-design/icons';
-import { useModel } from 'umi';
+import { useModel,history } from 'umi';
 import TableBase from '@/components/Table';
 import { useState } from 'react';
 import moment from 'moment';
 import { inputFormat } from '@/utils/utils';
 import ExpandText from '@/components/ExpandText';
-import MyDatePicker from '@/components/MyDatePicker';
 import { ELoaiPhuCap } from '@/services/ToChucNhanSu/BangLuong/constants';
 
 interface IProps {
 	modalName: any;
+	idDonVi?: string;
 	type?: ELoaiPhuCap;
 	Form?: React.FC;
 	dataPhake?: any[];
 }
 
 const PhuCapPage = (props: IProps) => {
-	const { modalName, Form: FormThemMoi, type } = props;
+	const { modalName, Form: FormThemMoi, type, idDonVi } = props;
 	const modal = useModel(modalName);
 	const { getModel, handleEdit, handleView, deleteModel, handleInitData, page, limit, condition } = modal;
 	const [dataThang, setDataThang] = useState<any>(moment().month() + 1);
@@ -28,7 +28,9 @@ const PhuCapPage = (props: IProps) => {
 	const [visibleMucChi, setVisibleMucChi] = useState<boolean>(false);
 
 	const getData = () => {
-		getModel({ thang: dataThang, nam: dataNam });
+		// getModel({ thang: dataThang, nam: dataNam, idDonVi: idDonVi });
+    //@ts-ignore
+		getModel({ thang: +history?.location?.query?.thang, nam: +history?.location?.query?.nam, idDonVi: idDonVi });
 	};
 
 	const onCell = (rec: PhuCapAnTrua.IRecord) => ({
@@ -242,30 +244,30 @@ const PhuCapPage = (props: IProps) => {
 					</>,
 				]}
 			>
-				<Space style={{ marginBottom: 12 }}>
-					<Select
-						style={{ width: 120 }}
-						value={dataThang}
-						onChange={(value) => {
-							setDataThang(value);
-						}}
-						placeholder={'Chọn tháng'}
-						options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
-							value: val,
-							label: `Tháng ${val}`,
-						}))}
-					/>
-					<MyDatePicker
-						value={moment().add(dataNam)}
-						picker={'year'}
-						pickerStyle={'year'}
-						format={'YYYY'}
-						style={{ width: 120 }}
-						onChange={(val) => {
-							setDataNam(moment(val).year());
-						}}
-					/>
-				</Space>
+				{/*<Space style={{ marginBottom: 12 }}>*/}
+				{/*	<Select*/}
+				{/*		style={{ width: 120 }}*/}
+				{/*		value={dataThang}*/}
+				{/*		onChange={(value) => {*/}
+				{/*			setDataThang(value);*/}
+				{/*		}}*/}
+				{/*		placeholder={'Chọn tháng'}*/}
+				{/*		options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({*/}
+				{/*			value: val,*/}
+				{/*			label: `Tháng ${val}`,*/}
+				{/*		}))}*/}
+				{/*	/>*/}
+				{/*	<MyDatePicker*/}
+				{/*		value={moment().add(dataNam)}*/}
+				{/*		picker={'year'}*/}
+				{/*		pickerStyle={'year'}*/}
+				{/*		format={'YYYY'}*/}
+				{/*		style={{ width: 120 }}*/}
+				{/*		onChange={(val) => {*/}
+				{/*			setDataNam(moment(val).year());*/}
+				{/*		}}*/}
+				{/*	/>*/}
+				{/*</Space>*/}
 
 				<Modal
 					destroyOnClose

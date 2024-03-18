@@ -11,8 +11,9 @@ import rules from '@/utils/rules';
 import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import { CheckOutlined, CloseOutlined, EyeOutlined, UndoOutlined } from '@ant-design/icons';
 import { ETrangThaiDuyetLuong, MapColorETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import { ELoaiBangLuong } from '@/services/ToChucNhanSu/BangLuong/constants';
 
-const BangLuongPage = () => {
+const BangLuongPage = (props: { type?: ELoaiBangLuong }) => {
 	const {
 		danhSachDonVi,
 		getDataDonVi,
@@ -20,18 +21,30 @@ const BangLuongPage = () => {
 		dataQuyen,
 		handleCheckQuyenGiamDoc,
 		handleUpdateTrangThaiBangLuong,
+		handleUpdateTrangThaiBangLuongTangThem,
+		handleUpdateTrangThaiBangLuongLamThemGio,
 		setRecordDonVi,
 		recordDonVi,
 	} = useModel('tochucnhansu.bangluong');
+	const { type } = props;
 	const [dataThang, setDataThang] = useState(moment().month());
 	const [dataNam, setDataNam] = useState(moment().year());
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
+	const redirect =
+		type === ELoaiBangLuong.LUONG_CO_BAN
+			? '/chi/luong-co-ban'
+			: type === ELoaiBangLuong.LAM_THEM_GIO
+			? '/chi/thanh-toan-lam-them-gio'
+			: '/chi/luong-tang-them';
+
 	const getData = async () => {
 		await getDataDonVi(dataThang + 1, dataNam);
 	};
+
 	const onCell = (rec: BangLuong.IDsDonVi) => ({
 		onClick: () => {
-			history.push(`/bang-luong/bang-luong-page/${rec?._id}?thang=${dataThang + 1}&nam=${dataNam}`);
+			// history.push(`/bang-luong/bang-luong-page/${rec?._id}?thang=${dataThang + 1}&nam=${dataNam}&type=${type}`);
+			history.push(`${redirect}/${rec?._id}?thang=${dataThang + 1}&nam=${dataNam}&type=${type}`);
 		},
 		style: { cursor: 'pointer' },
 	});
@@ -67,109 +80,133 @@ const BangLuongPage = () => {
 			title: 'Ghi chú',
 			dataIndex: 'ghiChu',
 			width: 220,
-			render: (val) => <ExpandText ellipsis={{ rows: 3 }}>{val}</ExpandText>,
+			render: (val, recordVal) => {
+				const ghiChu =
+					type === ELoaiBangLuong.LUONG_CO_BAN
+						? recordVal?.ghiChu
+						: type === ELoaiBangLuong.LAM_THEM_GIO
+						? recordVal?.ghiChuLamThemGio
+						: recordVal?.ghiChuLuongDot2;
+				return <ExpandText ellipsis={{ rows: 3 }}>{ghiChu}</ExpandText>;
+			},
 			filterType: 'string',
 		},
 		{
 			title: 'Trạng thái',
-			dataIndex: 'trangThai',
+			dataIndex: 'trangThaiDuyet',
 			onCell,
 			align: 'center',
 			width: 120,
-			render: (val) => <Tag color={MapColorETrangThaiDuyetLuong?.[val as ETrangThaiDuyetLuong]}>{val}</Tag>,
+			render: (val, recordVal) => {
+				const trangThai =
+					type === ELoaiBangLuong.LUONG_CO_BAN
+						? recordVal?.trangThaiDuyet
+						: type === ELoaiBangLuong.LAM_THEM_GIO
+						? recordVal?.trangThaiDuyetLamThem
+						: recordVal?.trangThaiDuyetDotHai;
+				return <Tag color={MapColorETrangThaiDuyetLuong?.[trangThai as ETrangThaiDuyetLuong]}>{trangThai}</Tag>;
+			},
 		},
 		{
 			title: 'Thao tác',
 			align: 'center',
 			width: 120,
 			fixed: 'right',
-			render: (recordVal: BangLuong.IDsDonVi) => (
-				<>
-					{dataQuyen?.isGiamDoc ? (
-						<>
-							<Popconfirm
-								title={'Bạn có chắc chắn duyệt bảng lương cho đơn vị này'}
-								onConfirm={() => {
-									handleUpdateTrangThaiBangLuong(
-										recordVal?._id ?? '',
-										recordVal?.thang,
-										recordVal?.nam,
-										ETrangThaiDuyetLuong.DUYET,
-										undefined,
-										undefined,
-										getData,
-									);
-								}}
-							>
-								<Tooltip title='Duyệt'>
+			render: (recordVal: BangLuong.IDsDonVi) => {
+				const trangThai =
+					type === ELoaiBangLuong.LUONG_CO_BAN
+						? recordVal?.trangThaiDuyet
+						: type === ELoaiBangLuong.LAM_THEM_GIO
+						? recordVal?.trangThaiDuyetLamThem
+						: recordVal?.trangThaiDuyetDotHai;
+				return (
+					<>
+						{dataQuyen?.isGiamDoc ? (
+							<>
+								<Popconfirm
+									title={'Bạn có chắc chắn duyệt bảng lương cho đơn vị này'}
+									onConfirm={() => {
+										handleUpdateTrangThaiBangLuong(
+											recordVal?._id ?? '',
+											recordVal?.thang,
+											recordVal?.nam,
+											ETrangThaiDuyetLuong.DUYET,
+											undefined,
+											undefined,
+											getData,
+										);
+									}}
+								>
+									<Tooltip title='Duyệt'>
+										<Button
+											disabled={[
+												ETrangThaiDuyetLuong.DUYET,
+												ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
+												ETrangThaiDuyetLuong.CHUA_GUI,
+											].includes(trangThai as ETrangThaiDuyetLuong)}
+											type='link'
+											icon={<CheckOutlined />}
+										/>
+									</Tooltip>
+								</Popconfirm>
+
+								<Tooltip title='Yêu cầu chỉnh sửa'>
 									<Button
 										disabled={[
 											ETrangThaiDuyetLuong.DUYET,
 											ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
 											ETrangThaiDuyetLuong.CHUA_GUI,
-										].includes(recordVal?.trangThai as ETrangThaiDuyetLuong)}
+										].includes(trangThai as ETrangThaiDuyetLuong)}
+										danger
+										onClick={() => {
+											setRecordDonVi(recordVal);
+											setVisibleModal(true);
+										}}
 										type='link'
-										icon={<CheckOutlined />}
+										icon={<CloseOutlined />}
 									/>
 								</Tooltip>
-							</Popconfirm>
-
-							<Tooltip title='Yêu cầu chỉnh sửa'>
+								<Popconfirm
+									disabled={recordVal?.trangThai !== ETrangThaiDuyetLuong.DUYET}
+									title={'Bạn có chắc chắn đổi lại trạng thái bảng lương cho đơn vị này'}
+									onConfirm={() => {
+										handleUpdateTrangThaiBangLuong(
+											recordVal?._id ?? '',
+											recordVal?.thang,
+											recordVal?.nam,
+											ETrangThaiDuyetLuong.CHO_DUYET,
+											undefined,
+											undefined,
+											getData,
+										);
+									}}
+								>
+									<Tooltip title='Đổi lại trạng thái chờ duyệt'>
+										<Button
+											disabled={trangThai !== ETrangThaiDuyetLuong.DUYET}
+											onClick={() => {}}
+											type='link'
+											icon={<UndoOutlined />}
+										/>
+									</Tooltip>
+								</Popconfirm>
+							</>
+						) : (
+							<Tooltip title='Xem chi tiết'>
 								<Button
-									disabled={[
-										ETrangThaiDuyetLuong.DUYET,
-										ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
-										ETrangThaiDuyetLuong.CHUA_GUI,
-									].includes(recordVal?.trangThai as ETrangThaiDuyetLuong)}
-									danger
 									onClick={() => {
-										setRecordDonVi(recordVal);
-										setVisibleModal(true);
+										history.push(`/bang-luong/bang-luong-page/${recordVal?._id}?thang=${dataThang + 1}&nam=${dataNam}`);
+										// setRecordChamCong(record);
+										// setVisibleModalChamCong(true);
 									}}
 									type='link'
-									icon={<CloseOutlined />}
+									icon={<EyeOutlined />}
 								/>
 							</Tooltip>
-							<Popconfirm
-								disabled={recordVal?.trangThai !== ETrangThaiDuyetLuong.DUYET}
-								title={'Bạn có chắc chắn đổi lại trạng thái bảng lương cho đơn vị này'}
-								onConfirm={() => {
-									handleUpdateTrangThaiBangLuong(
-										recordVal?._id ?? '',
-										recordVal?.thang,
-										recordVal?.nam,
-										ETrangThaiDuyetLuong.CHO_DUYET,
-										undefined,
-										undefined,
-										getData,
-									);
-								}}
-							>
-								<Tooltip title='Đổi lại trạng thái chờ duyệt'>
-									<Button
-										disabled={recordVal?.trangThai !== ETrangThaiDuyetLuong.DUYET}
-										onClick={() => {}}
-										type='link'
-										icon={<UndoOutlined />}
-									/>
-								</Tooltip>
-							</Popconfirm>
-						</>
-					) : (
-						<Tooltip title='Xem chi tiết'>
-							<Button
-								onClick={() => {
-									history.push(`/bang-luong/bang-luong-page/${recordVal?._id}?thang=${dataThang + 1}&nam=${dataNam}`);
-									// setRecordChamCong(record);
-									// setVisibleModalChamCong(true);
-								}}
-								type='link'
-								icon={<EyeOutlined />}
-							/>
-						</Tooltip>
-					)}
-				</>
-			),
+						)}
+					</>
+				);
+			},
 		},
 	];
 
@@ -233,17 +270,45 @@ const BangLuongPage = () => {
 				<Form
 					layout={'vertical'}
 					onFinish={(values) => {
-						handleUpdateTrangThaiBangLuong(
-							recordDonVi?._id ?? '',
-							recordDonVi?.thang,
-							recordDonVi?.nam,
-							ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
-							values?.ghiChu,
-							undefined,
-							getData,
-						).then(() => {
-							setVisibleModal(false);
-						});
+						if (type === ELoaiBangLuong.LUONG_CO_BAN) {
+							handleUpdateTrangThaiBangLuong(
+								recordDonVi?._id ?? '',
+								recordDonVi?.thang,
+								recordDonVi?.nam,
+								ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
+								values?.ghiChu,
+								undefined,
+								getData,
+							).then(() => {
+								setVisibleModal(false);
+							});
+						} else {
+							if (type === ELoaiBangLuong.LAM_THEM_GIO) {
+								handleUpdateTrangThaiBangLuongLamThemGio(
+									recordDonVi?._id ?? '',
+									recordDonVi?.thang,
+									recordDonVi?.nam,
+									ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
+									values?.ghiChu,
+									undefined,
+									getData,
+								).then(() => {
+									setVisibleModal(false);
+								});
+							} else {
+								handleUpdateTrangThaiBangLuongTangThem(
+									recordDonVi?._id ?? '',
+									recordDonVi?.thang,
+									recordDonVi?.nam,
+									ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
+									values?.ghiChu,
+									undefined,
+									getData,
+								).then(() => {
+									setVisibleModal(false);
+								});
+							}
+						}
 					}}
 				>
 					<Form.Item name={'ghiChu'} label={'Lý do'} rules={[...rules.required]}>

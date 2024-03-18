@@ -1,20 +1,34 @@
 import { IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
-import { Select, Space } from 'antd';
-import MyDatePicker from '@/components/MyDatePicker';
+import { Button, Form, Input, Modal, Popconfirm, Tooltip } from 'antd';
 import moment from 'moment/moment';
 import { useState } from 'react';
 import TableBase from '@/components/Table';
 import { useModel } from 'umi';
 import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
+import { CheckOutlined, CloseOutlined, SendOutlined } from '@ant-design/icons';
+import { history } from '@@/core/history';
+import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import rules from '@/utils/rules';
+import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 
-const BangLuongP2 = () => {
+const BangLuongP2 = (props: { idDonVi?: string; dataBangLuong?: BangLuong.Record }) => {
+	const { handleUpdateTrangThaiBangLuongTangThem, dataQuyen } = useModel('tochucnhansu.bangluong');
 	const { getModel, page, limit, condition } = useModel('tochucnhansu.bangluongphasesecond');
 	const [dataThang, setDataThang] = useState<any>(moment().month() + 1);
 	const [dataNam, setDataNam] = useState<any>(moment().year());
+	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
 
 	const getData = () => {
-		getModel({ thang: dataThang, nam: dataNam });
+		// getModel({ thang: dataThang, nam: dataNam, idDonVi: props?.idDonVi??'' });
+		//@ts-ignore
+		getModel({
+			//@ts-ignore
+			thang: +history?.location?.query?.thang,
+			//@ts-ignore
+			nam: +history?.location?.query?.nam,
+			idDonVi: props?.idDonVi ?? '',
+		});
 	};
 
 	const columns: IColumn<BangLuongPhaseSecond.IRecord>[] = [
@@ -76,40 +90,161 @@ const BangLuongP2 = () => {
 	return (
 		<>
 			<TableBase
-        hideCard
+				hideCard
 				columns={columns}
 				modelName={'tochucnhansu.bangluongphasesecond'}
 				buttons={{ create: false, export: true }}
 				getData={getData}
 				dependencies={[dataNam, dataThang, page, limit, condition]}
+				otherButtons={[
+					<>
+						{dataQuyen?.isGiamDoc ? (
+							<>
+								<Popconfirm
+									title={`Bạn có chắc chắn muốn duyệt bảng lương tăng thêm ?`}
+									onConfirm={() => {
+										handleUpdateTrangThaiBangLuongTangThem(
+											props?.idDonVi ?? '',
+											+(props?.dataBangLuong?.thang ?? 0),
+											+(props?.dataBangLuong?.nam ?? 0),
+											ETrangThaiDuyetLuong.DUYET,
+											undefined,
+											undefined,
+											getData,
+										);
+									}}
+								>
+									<Tooltip title='Duyệt bảng lương'>
+										<Button
+											// disabled={
+											// 	![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+											// 		trangThaiBangLuong as ETrangThaiDuyetLuong,
+											// 	)
+											// }
+											type={'primary'}
+											icon={<CheckOutlined />}
+										>
+											Duyệt
+										</Button>
+									</Tooltip>
+								</Popconfirm>
+								<Popconfirm
+									// disabled={
+									// 	![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+									// 		trangThaiBangLuong as ETrangThaiDuyetLuong,
+									// 	)
+									// }
+									title={`Bạn có chắc chắn muốn yêu cầu chỉnh sửa lại bảng lương tăng thêm ?`}
+									onConfirm={() => {
+										// setVisbleFormYeuCau(true);
+									}}
+								>
+									<Tooltip title='Yêu cầu chỉnh sửa'>
+										<Button
+											// disabled={
+											// 	![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+											// 		props?.dataBangLuong?.trangThaiDuyet as ETrangThaiDuyetLuong,
+											// 	)
+											// }
+											icon={<CloseOutlined />}
+										>
+											Yêu cầu chỉnh sửa
+										</Button>
+									</Tooltip>
+								</Popconfirm>
+							</>
+						) : (
+							<>
+								<Popconfirm
+									title={'Bạn có chắc chắn muốn gửi bảng lương tăng thêm của đơn vị không?'}
+									onConfirm={() => {
+										handleUpdateTrangThaiBangLuongTangThem(
+											props?.idDonVi ?? '',
+											+(props?.dataBangLuong?.thang ?? 0),
+											+(props?.dataBangLuong?.nam ?? 0),
+											ETrangThaiDuyetLuong.CHO_DUYET,
+											undefined,
+											undefined,
+										);
+									}}
+								>
+									<Tooltip title='Gửi bảng lương'>
+										<Button icon={<SendOutlined />} type={'primary'}>
+											Gửi
+										</Button>
+									</Tooltip>
+								</Popconfirm>
+							</>
+						)}
+					</>,
+				]}
 			>
 				<div>
-					<Space style={{ marginBottom: 12 }}>
-						<Select
-							style={{ width: 120 }}
-							value={dataThang}
-							onChange={(value) => {
-								setDataThang(value);
-							}}
-							placeholder={'Chọn tháng'}
-							options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
-								value: val,
-								label: `Tháng ${val}`,
-							}))}
-						/>
-						<MyDatePicker
-							value={moment().add(dataNam)}
-							picker={'year'}
-							pickerStyle={'year'}
-							format={'YYYY'}
-							style={{ width: 120 }}
-							onChange={(val) => {
-								setDataNam(moment(val).year());
-							}}
-						/>
-					</Space>
+					{/*<Space style={{ marginBottom: 12 }}>*/}
+					{/*	<Select*/}
+					{/*		style={{ width: 120 }}*/}
+					{/*		value={dataThang}*/}
+					{/*		onChange={(value) => {*/}
+					{/*			setDataThang(value);*/}
+					{/*		}}*/}
+					{/*		placeholder={'Chọn tháng'}*/}
+					{/*		options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({*/}
+					{/*			value: val,*/}
+					{/*			label: `Tháng ${val}`,*/}
+					{/*		}))}*/}
+					{/*	/>*/}
+					{/*	<MyDatePicker*/}
+					{/*		value={moment().add(dataNam)}*/}
+					{/*		picker={'year'}*/}
+					{/*		pickerStyle={'year'}*/}
+					{/*		format={'YYYY'}*/}
+					{/*		style={{ width: 120 }}*/}
+					{/*		onChange={(val) => {*/}
+					{/*			setDataNam(moment(val).year());*/}
+					{/*		}}*/}
+					{/*	/>*/}
+					{/*</Space>*/}
 				</div>
 			</TableBase>
+
+			<Modal
+				title={'Yêu cầu chỉnh sửa'}
+				visible={visibleFormYeuCau}
+				onCancel={() => setVisbleFormYeuCau(false)}
+				footer={null}
+			>
+				<Form
+					layout={'vertical'}
+					onFinish={(val) => {
+						handleUpdateTrangThaiBangLuongTangThem(
+							props?.idDonVi ?? '',
+							+(props?.dataBangLuong?.thang ?? 0),
+							+(props?.dataBangLuong?.nam ?? 0),
+							ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
+							val?.ghiChu,
+							undefined,
+						).then(() => {
+							setVisbleFormYeuCau(false);
+						});
+					}}
+				>
+					<Form.Item name={'ghiChu'} label={'Lý do'} rules={[...rules?.required]}>
+						<Input.TextArea placeholder={'Nhập lý do'} />
+					</Form.Item>
+					<div style={{ textAlign: 'center', marginTop: 24 }}>
+						<Button style={{ marginRight: 8 }} htmlType='submit' type='primary'>
+							Lưu
+						</Button>
+						<Button
+							onClick={() => {
+								setVisbleFormYeuCau(false);
+							}}
+						>
+							Đóng
+						</Button>
+					</div>
+				</Form>
+			</Modal>
 		</>
 	);
 };

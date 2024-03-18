@@ -10,7 +10,7 @@ import {
 } from '@ant-design/icons';
 import {IColumn} from '@/components/Table/typing';
 import {useModel} from '@@/plugin-model/useModel';
-import { inputFormat} from '@/utils/utils';
+import {inputFormat} from '@/utils/utils';
 import {BangLuong} from '@/services/ToChucNhanSu/BangLuong/typings';
 import {ETrangThaiDuyetLuong, ETypeView} from '@/services/DanhMuc/LoaiBangLuong/constants';
 import ExpandText from '@/components/ExpandText';
@@ -23,7 +23,7 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import {exportBangLamThemGio, exportBangLuong} from '@/services/ToChucNhanSu/BangLuong/bangluong';
 import fileDownload from 'js-file-download';
 import FormWaiting from '@/components/Loading/FormWaiting';
-import { useState } from 'react';
+import {useState} from 'react';
 
 interface IProps {
 	idDonVi: string;
@@ -31,11 +31,22 @@ interface IProps {
 	dataBangLuong?: BangLuong.Record;
 }
 const BangTongHop = (props: IProps) => {
-	const { idDonVi, typeView } = props;
-	const { getModel, handleView, handleEdit, dataQuyen, handleUpdateTrangThaiBangLuong } =
-		useModel('tochucnhansu.bangluong');
+	const { idDonVi, typeView, dataBangLuong } = props;
+	const {
+		getModel,
+		handleView,
+		handleEdit,
+		dataQuyen,
+		handleUpdateTrangThaiBangLuong,
+		handleUpdateTrangThaiBangLuongLamThemGio,
+	} = useModel('tochucnhansu.bangluong');
 
 	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
+
+	const trangThaiBangLuong =
+		typeView === ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO
+			? dataBangLuong?.trangThaiDuyetLamThem
+			: dataBangLuong?.trangThaiDuyet;
 
 	const getData = () => {
 		// @ts-ignore
@@ -47,10 +58,14 @@ const BangTongHop = (props: IProps) => {
 		try {
 			FormWaiting('Hệ thống đang xuất bảng lương');
 			// @ts-ignore
-      const res = await exportBangLuong(idDonVi, +history?.location?.query?.thang, +history?.location?.query?.nam);
+			const res = await exportBangLuong(idDonVi, +history?.location?.query?.thang, +history?.location?.query?.nam);
 			if (res) {
-        // @ts-ignore
-        fileDownload(res?.data, `bang-luong-${+history?.location?.query?.thang}-${+history?.location?.query?.nam}.xlsx`);
+				// @ts-ignore
+				fileDownload(
+					res?.data,
+					// @ts-ignore
+					`bang-luong-${+history?.location?.query?.thang}-${+history?.location?.query?.nam}.xlsx`,
+				);
 			}
 		} catch (e) {
 			console.log(e);
@@ -59,21 +74,41 @@ const BangTongHop = (props: IProps) => {
 		}
 	};
 
-  const handleExportBangLuongLamNgoaiGio = async () => {
-    try {
-      FormWaiting('Hệ thống đang xuất bảng thanh toán tiền làm ngoài giờ');
-      // @ts-ignore
-      const res = await exportBangLamThemGio(idDonVi, +history?.location?.query?.thang, +history?.location?.query?.nam);
-      if (res) {
-        // @ts-ignore
-        fileDownload(res?.data, `bang-thanh-toan-ngoai-gio-${+history?.location?.query?.thang}-${+history?.location?.query?.nam}.xlsx`);
-      }
-    } catch (e) {
-      console.log(e);
-    } finally {
-      Modal.destroyAll();
-    }
-  };
+	const handleExportBangLuongLamNgoaiGio = async () => {
+		try {
+			FormWaiting('Hệ thống đang xuất bảng thanh toán tiền làm ngoài giờ');
+			// @ts-ignore
+			const res = await exportBangLamThemGio(idDonVi, +history?.location?.query?.thang, +history?.location?.query?.nam);
+			if (res) {
+				// @ts-ignore
+				fileDownload(
+					res?.data,
+					// @ts-ignore
+					`bang-thanh-toan-ngoai-gio-${+history?.location?.query?.thang}-${+history?.location?.query?.nam}.xlsx`,
+				);
+			}
+		} catch (e) {
+			console.log(e);
+		} finally {
+			Modal.destroyAll();
+		}
+	};
+
+	const handleDuyetBangLuong = async (
+		idDonViValue: string,
+		thang: any,
+		nam: any,
+		trangThai: ETrangThaiDuyetLuong,
+		typeBangLuong: ETypeView,
+		ghiChu?: string,
+		messageSuccess?: string,
+	) => {
+		if (typeView === ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO) {
+			handleUpdateTrangThaiBangLuongLamThemGio(idDonViValue, thang, nam, trangThai, ghiChu, messageSuccess, getData);
+		} else {
+			handleUpdateTrangThaiBangLuong(idDonViValue, thang, nam, trangThai, ghiChu, messageSuccess, getData);
+		}
+	};
 
 	const onCell = (rec: BangLuong.Record) => ({
 		onClick: () => {
@@ -283,14 +318,14 @@ const BangTongHop = (props: IProps) => {
 												props?.dataBangLuong?.tenDonVi ?? ''
 											} ?`}
 											onConfirm={() => {
-												handleUpdateTrangThaiBangLuong(
+												handleDuyetBangLuong(
 													idDonVi,
 													+(props?.dataBangLuong?.thang ?? 0),
 													+(props?.dataBangLuong?.nam ?? 0),
 													ETrangThaiDuyetLuong.DUYET,
+													typeView,
 													undefined,
 													undefined,
-													getData,
 												);
 											}}
 										>
@@ -298,7 +333,7 @@ const BangTongHop = (props: IProps) => {
 												<Button
 													disabled={
 														![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-															props?.dataBangLuong?.trangThaiDuyet as ETrangThaiDuyetLuong,
+															trangThaiBangLuong as ETrangThaiDuyetLuong,
 														)
 													}
 													type={'primary'}
@@ -311,7 +346,7 @@ const BangTongHop = (props: IProps) => {
 										<Popconfirm
 											disabled={
 												![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-													props?.dataBangLuong?.trangThaiDuyet as ETrangThaiDuyetLuong,
+													trangThaiBangLuong as ETrangThaiDuyetLuong,
 												)
 											}
 											title={`Bạn có chắc chắn muốn yêu cầu đơn vị ${
@@ -340,14 +375,14 @@ const BangTongHop = (props: IProps) => {
 										<Popconfirm
 											title={'Bạn có chắc chắn muốn gửi bảng lương của đơn vị không?'}
 											onConfirm={() => {
-												handleUpdateTrangThaiBangLuong(
+												handleDuyetBangLuong(
 													idDonVi,
 													+(props?.dataBangLuong?.thang ?? 0),
 													+(props?.dataBangLuong?.nam ?? 0),
 													ETrangThaiDuyetLuong.CHO_DUYET,
+													typeView,
 													undefined,
 													undefined,
-													getData,
 												);
 											}}
 										>
@@ -361,19 +396,106 @@ const BangTongHop = (props: IProps) => {
 								)}
 							</>
 						)}
-            {typeView===ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO&&<>
-              <ButtonExtend
-                icon={<ExportOutlined />}
-                onClick={() => {
-                  handleExportBangLuongLamNgoaiGio();
-                }}
-              >
-                Xuất dữ liệu
-              </ButtonExtend>
-            </>}
+
+						{typeView === ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO && (
+							<>
+								<ButtonExtend
+									icon={<ExportOutlined />}
+									onClick={() => {
+										handleExportBangLuongLamNgoaiGio();
+									}}
+								>
+									Xuất dữ liệu
+								</ButtonExtend>
+							</>
+						)}
+
+						{dataQuyen?.isGiamDoc ? (
+							<>
+								{' '}
+								<Popconfirm
+									title={`Bạn có chắc chắn muốn duyệt bảng lương của đơn vị ${props?.dataBangLuong?.tenDonVi ?? ''} ?`}
+									onConfirm={() => {
+										handleDuyetBangLuong(
+											idDonVi,
+											+(props?.dataBangLuong?.thang ?? 0),
+											+(props?.dataBangLuong?.nam ?? 0),
+											ETrangThaiDuyetLuong.DUYET,
+											typeView,
+											undefined,
+											undefined,
+										);
+									}}
+								>
+									<Tooltip title='Duyệt bảng lương'>
+										<Button
+											disabled={
+												![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+													trangThaiBangLuong as ETrangThaiDuyetLuong,
+												)
+											}
+											type={'primary'}
+											icon={<CheckOutlined />}
+										>
+											Duyệt
+										</Button>
+									</Tooltip>
+								</Popconfirm>
+								<Popconfirm
+									disabled={
+										![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+											trangThaiBangLuong as ETrangThaiDuyetLuong,
+										)
+									}
+									title={`Bạn có chắc chắn muốn yêu cầu đơn vị ${
+										props?.dataBangLuong?.tenDonVi ?? ''
+									} chỉnh sửa lại bảng lương ?`}
+									onConfirm={() => {
+										setVisbleFormYeuCau(true);
+									}}
+								>
+									<Tooltip title='Yêu cầu chỉnh sửa'>
+										<Button
+											disabled={
+												![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+													props?.dataBangLuong?.trangThaiDuyet as ETrangThaiDuyetLuong,
+												)
+											}
+											icon={<CloseOutlined />}
+										>
+											Yêu cầu chỉnh sửa
+										</Button>
+									</Tooltip>
+								</Popconfirm>
+							</>
+						) : (
+							<>
+								<Popconfirm
+									title={'Bạn có chắc chắn muốn gửi bảng lương của đơn vị không?'}
+									onConfirm={() => {
+										handleDuyetBangLuong(
+											idDonVi,
+											+(props?.dataBangLuong?.thang ?? 0),
+											+(props?.dataBangLuong?.nam ?? 0),
+											ETrangThaiDuyetLuong.CHO_DUYET,
+											typeView,
+											undefined,
+											undefined,
+										);
+									}}
+								>
+									<Tooltip title='Gửi bảng lương'>
+										<Button icon={<SendOutlined />} type={'primary'}>
+											Gửi
+										</Button>
+									</Tooltip>
+								</Popconfirm>
+							</>
+						)}
 					</>,
 				]}
 			></TableBase>
+
 			<Modal
 				title={'Yêu cầu chỉnh sửa'}
 				visible={visibleFormYeuCau}
@@ -383,17 +505,32 @@ const BangTongHop = (props: IProps) => {
 				<Form
 					layout={'vertical'}
 					onFinish={(val) => {
-						handleUpdateTrangThaiBangLuong(
-							idDonVi,
-							+(props?.dataBangLuong?.thang ?? 0),
-							+(props?.dataBangLuong?.nam ?? 0),
-							ETrangThaiDuyetLuong.DUYET,
-							val?.ghiChu,
-							undefined,
-							getData,
-						).then(() => {
-							setVisbleFormYeuCau(false);
-						});
+            if (typeView===ETypeView.LUONG_NGACH_BAC_PHU_CAP){
+              handleDuyetBangLuong(
+                idDonVi,
+                +(props?.dataBangLuong?.thang ?? 0),
+                +(props?.dataBangLuong?.nam ?? 0),
+                ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
+                typeView,
+                val?.ghiChu,
+                undefined,
+              ).then(() => {
+                setVisbleFormYeuCau(false);
+              });
+            }else {
+              handleUpdateTrangThaiBangLuongLamThemGio(
+                idDonVi,
+                +(props?.dataBangLuong?.thang ?? 0),
+                +(props?.dataBangLuong?.nam ?? 0),
+                ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
+                typeView,
+                val?.ghiChu,
+                undefined,
+              ).then(() => {
+                setVisbleFormYeuCau(false);
+              });
+            }
+
 					}}
 				>
 					<Form.Item name={'ghiChu'} label={'Lý do'} rules={[...rules?.required]}>
