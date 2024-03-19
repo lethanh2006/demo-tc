@@ -51,4 +51,8 @@ export default {
 	'menu.BangLuong.CauHinh': 'Cấu hình',
 	'menu.QuanLyDon': 'Dịch vụ hành chính',
 	'menu.QuanLyDon.XuLy': 'Xử lý',
+
+	'menu.DanhMuc': 'Danh mục',
+  'menu.DanhMuc.DanhMuc': 'Danh mục lương',
+  'menu.DanhMuc.CauHinh': 'Cấu hình',
 };

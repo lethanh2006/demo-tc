@@ -75,7 +75,7 @@ const CauHinh = () => {
 								</div>
 							</Form>
 						</Panel>
-						<Panel header='Thông tin phụ cấp' key='2'>
+						<Panel header='Phụ cấp ăn trưa' key='2'>
 							<CauHinhPhuCap />
 						</Panel>
 					</Collapse>

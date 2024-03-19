@@ -221,7 +221,7 @@
 
 	{
 		path: 'bang-luong',
-		name: 'BangLuong',
+		name: 'DanhMuc',
 		icon: 'FileDoneOutlined',
 		// component: './BangChamCong',
 		routes: [

@@ -1,8 +1,8 @@
 import { IColumn } from '@/components/Table/typing';
 import { Form, InputNumber, Modal, Popconfirm } from 'antd';
 import ButtonExtend from '@/components/Table/ButtonExtend';
-import { DeleteOutlined, EditOutlined, PlayCircleOutlined } from '@ant-design/icons';
-import { useModel,history } from 'umi';
+import { EditOutlined, PlayCircleOutlined } from '@ant-design/icons';
+import { useModel, history } from 'umi';
 import TableBase from '@/components/Table';
 import { useState } from 'react';
 import moment from 'moment';
@@ -29,7 +29,7 @@ const PhuCapPage = (props: IProps) => {
 
 	const getData = () => {
 		// getModel({ thang: dataThang, nam: dataNam, idDonVi: idDonVi });
-    //@ts-ignore
+		//@ts-ignore
 		getModel({ thang: +history?.location?.query?.thang, nam: +history?.location?.query?.nam, idDonVi: idDonVi });
 	};
 
@@ -74,9 +74,9 @@ const PhuCapPage = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Tỷ lệ',
+			title: 'Mức phụ cấp',
 			dataIndex: 'tyLe',
-			width: 60,
+			width: 120,
 			hide: type !== ELoaiPhuCap.AN_TRUA,
 			sortable: true,
 			align: 'center',
@@ -193,22 +193,24 @@ const PhuCapPage = (props: IProps) => {
 						type='link'
 						icon={<EditOutlined />}
 					/>
-					<Popconfirm
-						// disabled={rec.active}
-						onConfirm={() => {
-							deleteModel(rec?._id);
-						}}
-						title='Bạn có chắc chắn muốn xóa phụ cấp này?'
-						placement='topRight'
-					>
-						<ButtonExtend
-							// disabled={rec.active}
-							tooltip={rec?.active ? 'Trạng thái đang kích hoạt không được xoá bản ghi' : 'Xoá'}
-							danger
-							type='link'
-							icon={<DeleteOutlined />}
-						/>
-					</Popconfirm>
+					{/*{[ELoaiPhuCap.TANG_THEM].includes(type as ELoaiPhuCap) && (*/}
+					{/*	<Popconfirm*/}
+					{/*		// disabled={rec.active}*/}
+					{/*		onConfirm={() => {*/}
+					{/*			deleteModel(rec?._id);*/}
+					{/*		}}*/}
+					{/*		title='Bạn có chắc chắn muốn xóa phụ cấp này?'*/}
+					{/*		placement='topRight'*/}
+					{/*	>*/}
+					{/*		<ButtonExtend*/}
+					{/*			// disabled={rec.active}*/}
+					{/*			tooltip={rec?.active ? 'Trạng thái đang kích hoạt không được xoá bản ghi' : 'Xoá'}*/}
+					{/*			danger*/}
+					{/*			type='link'*/}
+					{/*			icon={<DeleteOutlined />}*/}
+					{/*		/>*/}
+					{/*	</Popconfirm>*/}
+					{/*)}*/}
 				</>
 			),
 		},
@@ -224,7 +226,7 @@ const PhuCapPage = (props: IProps) => {
 				dependencies={[page, limit, condition, dataThang, dataNam]}
 				getData={getData}
 				widthDrawer={800}
-				buttons={{ create: true, export: true, import: true }}
+				buttons={{ create:false, export: true, import: true }}
 				otherButtons={[
 					<>
 						<Popconfirm

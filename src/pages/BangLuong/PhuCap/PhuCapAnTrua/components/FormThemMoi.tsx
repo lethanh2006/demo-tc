@@ -104,9 +104,9 @@ const FormThemMoi = () => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'tyLe'} label={'Tỷ lệ(%)'} rules={[...rules.required]}>
+						<Form.Item name={'tyLe'} label={'Mức phụ cấp(%)'} rules={[...rules.required]}>
 							<InputNumber
-								disabled={isView}
+								disabled={true}
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								// parser={inputParse}

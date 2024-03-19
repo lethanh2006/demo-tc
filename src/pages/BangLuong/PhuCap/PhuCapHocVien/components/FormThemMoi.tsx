@@ -104,7 +104,7 @@ const FormThemMoi = () => {
 					<Col sm={24} xl={12}>
 						<Form.Item name={'heSoLuong'} label={'Hệ số(1)'}>
 							<InputNumber
-								disabled={isView}
+								disabled
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
@@ -129,7 +129,7 @@ const FormThemMoi = () => {
 					<Col sm={24} xl={12}>
 						<Form.Item name={'heSoPhuCap'} label={'Hệ số(3)'}>
 							<InputNumber
-								disabled={isView}
+								disabled
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
@@ -154,7 +154,7 @@ const FormThemMoi = () => {
 					<Col sm={24} xl={12}>
 						<Form.Item name={'tyLe'} label={'Tỷ lệ(%)(5)'}>
 							<InputNumber
-								disabled={isView}
+								disabled
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								// parser={inputParse}
@@ -168,7 +168,7 @@ const FormThemMoi = () => {
 					<Col sm={24} xl={12}>
 						<Form.Item name={'soThangDuocHuong'} label={'Số tháng được hưởng(6)'}>
 							<InputNumber
-								disabled={isView}
+								disabled
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								// parser={inputParse}

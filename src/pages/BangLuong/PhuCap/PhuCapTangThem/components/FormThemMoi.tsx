@@ -153,7 +153,7 @@ const FormThemMoi = () => {
 					<Col sm={24} xl={12}>
 						<Form.Item name={'soThangDuocHuong'} label={'Số tháng được hưởng'}>
 							<InputNumber
-								disabled={isView}
+								disabled
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								// parser={inputParse}
