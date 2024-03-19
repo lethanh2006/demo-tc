@@ -142,7 +142,7 @@ export enum ELoaiXuatHoaDon {
 	KHONG = 'Không xuất hóa đơn',
 	XUAT_THU_CONG = 'Xuất hóa đơn thủ công',
 	XUAT_NHAP_TU_DONG = 'Xuất nháp tự động',
-	XUAT_TRUC_TIEP_DONG = 'Xuấttrực tiếp tự động',
+	XUAT_TRUC_TIEP_DONG = 'Xuất trực tiếp tự động',
 }
 
 // export const LoaiXuatHoaDon = {
