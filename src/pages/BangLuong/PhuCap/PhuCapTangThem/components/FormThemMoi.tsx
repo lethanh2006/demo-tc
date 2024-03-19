@@ -134,7 +134,7 @@ const FormThemMoi = () => {
 						</Form.Item>
 					</Col>
 					<Col span={24} style={{ marginBottom: 12 }}>
-						<TablePhuCapTangThem />
+						<TablePhuCapTangThem data={record?.phuCap} />
 					</Col>
 					<Col sm={24} xl={12}>
 						<Form.Item name={'tyLe'} label={'Tỷ lệ hưởng(%)'}>

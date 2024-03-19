@@ -19,6 +19,7 @@ export enum LoaiGiaTri {
 	LCB = 'LCB',
 	CONG_THUC_TE = 'congThucTe',
 	CONG_BASE = 'congBase',
+  HE_SO_LUONG = "heSoLuong",
 }
 export const MapTitleLoaiGiaTri = {
 	[LoaiGiaTri.HE_SO]: 'Hệ số',
@@ -26,6 +27,7 @@ export const MapTitleLoaiGiaTri = {
 	[LoaiGiaTri.LCB]: 'Lương cơ bản',
 	[LoaiGiaTri.CONG_THUC_TE]: 'Công thực tế',
 	[LoaiGiaTri.CONG_BASE]: 'Công cơ bản',
+	[LoaiGiaTri.HE_SO_LUONG]: 'Hệ số lương',
 };
 
 export enum ETypeView {
