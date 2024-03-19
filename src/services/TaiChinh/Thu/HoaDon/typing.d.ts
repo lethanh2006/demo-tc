@@ -22,6 +22,8 @@ declare module HoaDon {
 		urlBienLai?: string;
 		maBienLai?: string;
 		billItems?: IBillItem[];
+
+		xuatKhoanThuCanXuatHoaDon?: boolean;
 	}
 
 	interface IKhachHang {
