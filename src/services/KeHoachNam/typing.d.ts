@@ -82,6 +82,8 @@ declare module KeHoachNam {
 		phanCongNhiemVu: string;
 		thanhPhan: string;
 		trangThai: ETrangThaiKeHoachHoatDong;
+		ghiChu: string;
+		thongTinLanhDaoDuyet: TThongTinLanhDaoDuyet;
 	}
 
 	export interface IToChucCongViec {
@@ -128,5 +130,12 @@ declare module KeHoachNam {
 		keHoachHoatDongNam: IKeHoachHoatDong;
 		danhSachCongViecCuThe: IToChucCongViec[];
 		danhSachDuToanKinhPhi: IDuToanKinhPhi[];
+	};
+
+	export type TThongTinLanhDaoDuyet = {
+		canBoSsoId: string;
+		maCanBo: string;
+		tenCanBo: string;
+		chucVu: string;
 	};
 }

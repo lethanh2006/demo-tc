@@ -13,3 +13,8 @@ export const colorTrangThaiKeHoachHoatDong: Record<ETrangThaiKeHoachHoatDong, st
 	[ETrangThaiKeHoachHoatDong.LANH_DAO_DUYET]: 'beige',
 	[ETrangThaiKeHoachHoatDong.DA_DUYET]: 'green',
 };
+
+export enum ELoaiPhongBan {
+	LANH_DAO = 'LANH_DAO',
+	PHONG_TAI_CHINH = 'PHONG_TAI_CHINH',
+}
