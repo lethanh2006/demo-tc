@@ -26,11 +26,11 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 	}, [visibleForm, record?.index]);
 
 	const onFinish = async (values: KeHoachNam.IDuToanKinhPhi) => {
-		if (!!values.chungTuYeuCau && typeof values.chungTuYeuCau !== 'string') {
+		if (!!values.tepDinhKem && typeof values.tepDinhKem !== 'string') {
 			setFormSubmiting(true);
-			await buildUpLoadMultiFile(values, 'chungTuYeuCau')
-				.then((chungTuYeuCau) => (values.chungTuYeuCau = chungTuYeuCau))
-				.catch(() => (values.chungTuYeuCau = null))
+			await buildUpLoadMultiFile(values, 'tepDinhKem')
+				.then((tepDinhKem) => (values.tepDinhKem = tepDinhKem))
+				.catch(() => (values.tepDinhKem = null))
 				.finally(() => setFormSubmiting(false));
 		}
 		if (!recKeHoachHoatDong?._id) {
@@ -67,8 +67,11 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 								{inputFormat((record?.dinhMuc ?? 0) * (record?.soLuong ?? 0))}
 							</Descriptions.Item>
 							<Descriptions.Item label='Tiến độ hoàn thành'>{record?.tienDoHoanThanh ?? '--'}</Descriptions.Item>
-							<Descriptions.Item label='Chứng từ yêu cầu'>
-								{record?.chungTuYeuCau?.map((item, index) => (
+							<Descriptions.Item span={2} label='Chứng từ yêu cầu'>
+								{record?.chungTuYeuCau ?? '--'}
+							</Descriptions.Item>
+							<Descriptions.Item span={2} label='Tệp đính kèm'>
+								{record?.tepDinhKem?.map((item, index) => (
 									<Space key={item}>
 										<a href={item} target='_blank' rel='noreferrer'>
 											Xem tệp {index + 1}
@@ -76,7 +79,7 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 									</Space>
 								))}
 							</Descriptions.Item>
-							<Descriptions.Item label='Ghi chú' span={2}>
+							<Descriptions.Item span={2} label='Ghi chú'>
 								{record?.ghiChu ?? '--'}
 							</Descriptions.Item>
 						</Descriptions>
@@ -127,7 +130,7 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 								/>
 							</Form.Item>
 						</Col>
-						<Col xs={24}>
+						<Col xs={24} md={12}>
 							<Form.Item label='Thành tiền (VNĐ)'>
 								<Input value={soLuong && dinhMuc ? inputFormat(soLuong * dinhMuc) : 0} disabled />
 							</Form.Item>
@@ -137,8 +140,13 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 								<Input placeholder='Nhập tiến độ hoàn thành' />
 							</Form.Item>
 						</Col>
-						<Col xs={24} md={12}>
+						<Col xs={24}>
 							<Form.Item label='Chứng từ yêu cầu' name='chungTuYeuCau'>
+								<Input.TextArea placeholder='Nhập chứng từ yêu cầu' rows={3} />
+							</Form.Item>
+						</Col>
+						<Col xs={24}>
+							<Form.Item label='Tệp đính kèm' name='tepDinhKem'>
 								<UploadFile maxCount={5} />
 							</Form.Item>
 						</Col>
