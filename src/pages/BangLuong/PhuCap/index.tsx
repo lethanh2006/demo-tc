@@ -226,7 +226,7 @@ const PhuCapPage = (props: IProps) => {
 				dependencies={[page, limit, condition, dataThang, dataNam]}
 				getData={getData}
 				widthDrawer={800}
-				buttons={{ create:false, export: true, import: true }}
+				buttons={{ create:false, export: true, import: false }}
 				otherButtons={[
 					<>
 						<Popconfirm
