@@ -111,8 +111,9 @@ declare module KeHoachNam {
 		soLuong: number;
 		dinhMuc: number;
 		ghiChu: string;
-		tienDoHoanThanh?: string;
-		chungTuYeuCau: string[] | null;
+		tienDoHoanThanh: string;
+		tepDinhKem: string[] | null;
+		chungTuYeuCau: string;
 
 		//fake data
 		index: number;
