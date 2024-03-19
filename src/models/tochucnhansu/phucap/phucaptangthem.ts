@@ -3,6 +3,7 @@ import { ipTaiChinh } from '@/utils/ip';
 import {  initPhucapTangThem } from '@/services/ToChucNhanSu/BangLuong/PhuCap/phucap';
 import {message, Modal} from 'antd';
 import FormWaiting from "@/components/Loading/FormWaiting";
+import {PhuCapTangThem} from "@/services/ToChucNhanSu/BangLuong/PhuCap/PhuCapTangThem/typings";
 
 export default () => {
 	const objInit = useInitModel<PhuCapTangThem.IRecord>('phu-cap-tang-them', undefined, undefined, ipTaiChinh);

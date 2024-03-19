@@ -7,8 +7,9 @@ import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import moment from 'moment';
 import { SettingKey } from '@/services/Setting/constants';
 
-const FormThemMoi = () => {
+const FormThemMoi = (props:{getData?:()=>void}) => {
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
+  const {getData}=props
 	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel } = useModel(
 		'tochucnhansu.phucap.phucaphocvien',
 	);
@@ -35,26 +36,26 @@ const FormThemMoi = () => {
 			delete values?.canBo;
 			const payload = { ...values };
 			if (edit) {
-				putModel(record?._id ?? '', { ...payload });
+				putModel(record?._id ?? '', { ...payload },getData);
 			} else {
-				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 });
+				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 },getData);
 			}
 		} catch (e) {
 			console.log(e);
 		}
 	};
 
-	useEffect(() => {
-		if (heSoLuong || heSoPhuCap) {
-			form.setFieldsValue({ luongHeSo: heSoLuong * luongCoBan, tienPhuCap: heSoPhuCap * luongCoBan });
-		}
-	}, [heSoLuong, heSoPhuCap]);
+	// useEffect(() => {
+	// 	if (heSoLuong || heSoPhuCap) {
+	// 		form.setFieldsValue({ luongHeSo: heSoLuong * luongCoBan, tienPhuCap: heSoPhuCap * luongCoBan });
+	// 	}
+	// }, [heSoLuong, heSoPhuCap]);
 
-	useEffect(() => {
-		if (luongHeSo || tienPhuCap) {
-			form.setFieldsValue({ thanhTien: (tienPhuCap + luongHeSo) * tyLe * soThangDuocHuong });
-		}
-	}, [luongHeSo, tienPhuCap, tyLe, soThangDuocHuong]);
+	// useEffect(() => {
+	// 	if (luongHeSo || tienPhuCap) {
+	// 		form.setFieldsValue({ thanhTien: (tienPhuCap + luongHeSo) * tyLe * soThangDuocHuong });
+	// 	}
+	// }, [luongHeSo, tienPhuCap, tyLe, soThangDuocHuong]);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);

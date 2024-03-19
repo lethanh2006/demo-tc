@@ -9,7 +9,8 @@ import { SelectHeSoHieuQua } from '@/pages/ToChucNhanSu/HeSoDanhGiaKQCongViec/Se
 import { TablePhuCapTangThem } from './TablePhuCapTangThem';
 import { DienBienPhuCapTangThem } from '@/services/ToChucNhanSu/PhuCap/DienBienPhuCapTangThem/typing';
 
-const FormThemMoi = () => {
+const FormThemMoi = (props:{getData?:()=>void}) => {
+  const {getData}=props
 	const { settingMap } = useModel('danhmuc.loaibangluong');
 	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel } = useModel(
 		'tochucnhansu.phucap.phucaptangthem',
@@ -44,9 +45,9 @@ const FormThemMoi = () => {
 			delete values?.canBo;
 			const payload = { ...values };
 			if (edit) {
-				putModel(record?._id ?? '', { ...payload });
+				putModel(record?._id ?? '', { ...payload },getData);
 			} else {
-				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 });
+				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 },getData);
 			}
 		} catch (e) {
 			console.log(e);
@@ -117,7 +118,7 @@ const FormThemMoi = () => {
 					<Col sm={24} xl={12}>
 						<Form.Item name={'tenHeSoDanhGia'} hidden />
 						<Form.Item name={'heSoDanhGia'} hidden />
-						<Form.Item name={'heSoDanhGiaId'} label={'Hệ số đánh giá kết quả làm việc'}>
+						<Form.Item name={'heSoDanhGiaId'} label={'Hệ số đánh giá kết quả công việc'}>
 							<SelectHeSoHieuQua
 								disabled={isView}
 								onChange={(value, option) => {
