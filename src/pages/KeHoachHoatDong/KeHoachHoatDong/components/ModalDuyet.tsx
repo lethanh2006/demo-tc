@@ -36,7 +36,7 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 		<Modal
 			visible={visibleForm}
 			onCancel={() => setVisibleForm(false)}
-			title={`Xác nhận ${trangThai === ETrangThaiKeHoachHoatDong.DU_THAO ? 'không' : ''} duyệt kế hoạch hoạt động`}
+			title={`Xác nhận ${trangThai === ETrangThaiKeHoachHoatDong.DU_THAO ? 'yêu cầu chỉnh sửa' : 'duyệt'} dự toán`}
 			footer={null}
 			maskClosable={false}
 			width={600}
@@ -57,8 +57,8 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 								<ExclamationCircleFilled />
 							</div>
 							<div>
-								Bạn có chắc chắn {trangThai === ETrangThaiKeHoachHoatDong.DU_THAO ? 'không' : ''} duyệt kế hoạch hoạt
-								động này ?
+								Bạn có chắc chắn{' '}
+								{trangThai === ETrangThaiKeHoachHoatDong.DU_THAO ? 'gửi yêu cầu chỉnh sửa' : 'muốn duyệt'} dự toán ?
 							</div>
 						</div>
 					</Col>

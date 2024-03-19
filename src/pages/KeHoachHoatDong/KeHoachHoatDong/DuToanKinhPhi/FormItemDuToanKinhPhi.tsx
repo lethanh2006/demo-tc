@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormToChucCongViec from './Form';
 import _ from 'lodash';
+import { EDonViTinh, mapDonViTinh } from '@/services/KeHoachNam/constants';
 
 const FormItemDuToanKinhPhi = (props: {
 	value?: KeHoachNam.IDuToanKinhPhi[];
@@ -79,7 +80,12 @@ const FormItemDuToanKinhPhi = (props: {
 			dataIndex: 'donViTinh',
 			align: 'center',
 			width: 100,
-			filterType: 'string',
+			render: (val, rec) => mapDonViTinh[val as EDonViTinh],
+			filterType: 'select',
+			filterData: Object.values(EDonViTinh).map((item) => ({
+				label: item,
+				value: mapDonViTinh[item as EDonViTinh],
+			})),
 			onCell,
 		},
 		{
