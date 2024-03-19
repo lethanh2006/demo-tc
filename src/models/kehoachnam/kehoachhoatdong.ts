@@ -1,6 +1,6 @@
 import useInitModel from '@/hooks/useInitModel';
 import { duyetKeHoachHoatDong, postKeHoachHoatDong } from '@/services/KeHoachNam';
-import type { ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
+import type { ELoaiPhongBan, ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { ipSlink } from '@/utils/ip';
 import { message } from 'antd';
@@ -33,6 +33,8 @@ export default () => {
 		keHoachHoatDongId: string,
 		payLoad: {
 			trangThai: ETrangThaiKeHoachHoatDong;
+			loaiPhongBan: ELoaiPhongBan;
+			noiDung: string;
 		},
 		getData?: () => void,
 	): Promise<KeHoachNam.IKeHoachHoatDong> => {
