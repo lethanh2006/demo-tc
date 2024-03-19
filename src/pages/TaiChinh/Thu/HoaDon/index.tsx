@@ -219,7 +219,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 											setVisibleExport(true);
 										}}
 									>
-										Không xuất hóa đơn
+										Toàn bộ dữ liệu
 									</Menu.Item>
 								</Menu>
 							}
