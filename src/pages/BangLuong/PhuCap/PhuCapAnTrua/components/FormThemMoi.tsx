@@ -8,7 +8,8 @@ import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import { SettingKey } from '@/services/Setting/constants';
 import moment from 'moment';
 
-const FormThemMoi = () => {
+const FormThemMoi = (props:{getData?:()=>void}) => {
+  const {getData}=props
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
 	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel } = useModel(
 		'tochucnhansu.phucap.phucapantrua',
@@ -30,9 +31,9 @@ const FormThemMoi = () => {
 			delete values?.canBo;
 			const payload = { ...values };
 			if (edit) {
-				putModel(record?._id ?? '', { ...payload });
+				putModel(record?._id ?? '', { ...payload },getData);
 			} else {
-				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 });
+				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 },getData);
 			}
 		} catch (e) {
 			console.log(e);
