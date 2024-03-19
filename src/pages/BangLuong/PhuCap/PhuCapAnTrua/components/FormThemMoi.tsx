@@ -39,11 +39,11 @@ const FormThemMoi = () => {
 		}
 	};
 
-	useEffect(() => {
-		if (tyLe && dinhMuc) {
-			form.setFieldsValue({ thanhTien: (dinhMuc * tyLe)/100 });
-		}
-	}, [tyLe, dinhMuc]);
+	// useEffect(() => {
+	// 	if (tyLe && dinhMuc) {
+	// 		form.setFieldsValue({ thanhTien: (dinhMuc * tyLe)/100 });
+	// 	}
+	// }, [tyLe, dinhMuc]);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -104,7 +104,7 @@ const FormThemMoi = () => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'tyLe'} label={'Mức phụ cấp(%)'} rules={[...rules.required]}>
+						<Form.Item name={'mucPhuCap'} label={'Mức phụ cấp'} >
 							<InputNumber
 								disabled={true}
 								style={{ width: '100%' }}
@@ -113,12 +113,12 @@ const FormThemMoi = () => {
                 min={0}
                 max={100}
                 step={0.1}
-								placeholder={'Tỷ lệ'}
+								placeholder={'Mức phụ cấp'}
 							/>
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'thanhTien'} label={'Thành tiền'} rules={[...rules.required]}>
+						<Form.Item name={'thanhTien'} label={'Thành tiền'}>
 							<InputNumber
 								disabled={true}
 								style={{ width: '100%' }}

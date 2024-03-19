@@ -75,13 +75,13 @@ const PhuCapPage = (props: IProps) => {
 		},
 		{
 			title: 'Mức phụ cấp',
-			dataIndex: 'tyLe',
+			dataIndex: 'mucPhuCap',
 			width: 120,
 			hide: type !== ELoaiPhuCap.AN_TRUA,
 			sortable: true,
 			align: 'center',
 			onCell,
-			render: (val) => `${val}%`,
+			render: (val) => `${val ? val : ''}`,
 		},
 		{
 			title: 'Thành tiền',
@@ -226,7 +226,7 @@ const PhuCapPage = (props: IProps) => {
 				dependencies={[page, limit, condition, dataThang, dataNam]}
 				getData={getData}
 				widthDrawer={800}
-				buttons={{ create:false, export: true, import: false }}
+				buttons={{ create: false, export: true, import: false }}
 				otherButtons={[
 					<>
 						<Popconfirm
