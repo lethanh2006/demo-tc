@@ -18,3 +18,16 @@ export enum ELoaiPhongBan {
 	LANH_DAO = 'LANH_DAO',
 	PHONG_TAI_CHINH = 'PHONG_TAI_CHINH',
 }
+
+//Dự toán kinh phí
+export enum EDonViTinh {
+	NGUOI = 'NGUOI',
+	NGAY = 'NGAY',
+	KHAC = 'KHAC',
+}
+
+export const mapDonViTinh: Record<EDonViTinh, string> = {
+	[EDonViTinh.NGUOI]: 'Người',
+	[EDonViTinh.NGAY]: 'Ngày',
+	[EDonViTinh.KHAC]: 'Khác',
+};

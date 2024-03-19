@@ -1,4 +1,4 @@
-import type { ETrangThaiKeHoachHoatDong } from './constants';
+import type { EDonViTinh, ETrangThaiKeHoachHoatDong } from './constants';
 
 declare module KeHoachNam {
 	export interface IRecord {
@@ -106,10 +106,13 @@ declare module KeHoachNam {
 		_id: string;
 		keHoachHoatDongNamId: string;
 		hoatDong: string;
-		donViTinh: string;
+		donViTinh: EDonViTinh;
+		donViTinhKhac: string;
 		soLuong: number;
 		dinhMuc: number;
 		ghiChu: string;
+		tienDoHoanThanh?: string;
+		chungTuYeuCau: string[] | null;
 
 		//fake data
 		index: number;
