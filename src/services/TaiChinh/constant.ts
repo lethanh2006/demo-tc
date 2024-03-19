@@ -139,14 +139,16 @@ export const LoaiTinhThueKhoanThu = {
 };
 
 export enum ELoaiXuatHoaDon {
-	NHAP = 'Nháp',
-	TRUC_TIEP = 'Trực tiếp',
+	KHONG = 'Không xuất hóa đơn',
+	XUAT_THU_CONG = 'Xuất hóa đơn thủ công',
+	XUAT_NHAP_TU_DONG = 'Xuất nháp tự động',
+	XUAT_TRUC_TIEP_DONG = 'Xuấttrực tiếp tự động',
 }
 
-export const LoaiXuatHoaDon = {
-	[ELoaiXuatHoaDon.NHAP]: 'Xuất nháp',
-	[ELoaiXuatHoaDon.TRUC_TIEP]: 'Xuất trực tiếp',
-};
+// export const LoaiXuatHoaDon = {
+// 	[ELoaiXuatHoaDon.NHAP]: 'Xuất nháp',
+// 	[ELoaiXuatHoaDon.TRUC_TIEP]: 'Xuất trực tiếp',
+// };
 
 export enum ECurrency {
 	VND = 'VND',
