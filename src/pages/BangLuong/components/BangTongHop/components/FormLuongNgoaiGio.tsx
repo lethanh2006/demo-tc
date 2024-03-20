@@ -6,9 +6,9 @@ import { ELoaiLamThemGio } from '@/services/ToChucNhanSu/BangLuong/constants';
 import { last } from 'lodash';
 import type { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import {history} from "umi";
+import { history } from 'umi';
 
-const FormLuongTheoNgach = (props: { idDonVi?: string,[key: string]: any }) => {
+const FormLuongTheoNgach = (props: { idDonVi?: string; [key: string]: any }) => {
 	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel } = useModel('tochucnhansu.bangluong');
 
 	const [form] = Form.useForm();
@@ -55,10 +55,9 @@ const FormLuongTheoNgach = (props: { idDonVi?: string,[key: string]: any }) => {
 		try {
 			const payload = {
 				...record,
-
 				chiTietOt: updateGioLam(value, record?.chiTietOt as BangLuong.IChiTietOt[]),
 			};
-			putModel(record?._id ?? '', { ...payload },getData);
+			putModel(record?._id ?? '', { ...payload }, getData);
 		} catch (e) {
 			console.log(e);
 		}
@@ -89,24 +88,42 @@ const FormLuongTheoNgach = (props: { idDonVi?: string,[key: string]: any }) => {
 							switch (arrFields?.[1]) {
 								case ELoaiLamThemGio.THUONG:
 									form.setFieldsValue({
-										[`soTien|${arrFields?.[1]}`]:
-											(val?.[`soGio|${arrFields?.[1]}`] * record?.luongGioCongBase * 150) / 100,
+										[`soTien|${arrFields?.[1]}`]: val?.[`soGio|${arrFields?.[1]}`] * (record?.luongGioCongBase * 1.5),
 									});
+                  break;
 								case ELoaiLamThemGio.CUOI_TUAN:
 									form.setFieldsValue({
-										[`soTien|${arrFields?.[1]}`]:
-											(val?.[`soGio|${arrFields?.[1]}`] * record?.luongGioCongBase * 200) / 100,
+										[`soTien|${arrFields?.[1]}`]: val?.[`soGio|${arrFields?.[1]}`] * (record?.luongGioCongBase * 2),
 									});
+                  break;
 								case ELoaiLamThemGio.LE:
 									form.setFieldsValue({
-										[`soTien|${arrFields?.[1]}`]:
-											(val?.[`soGio|${arrFields?.[1]}`] * record?.luongGioCongBase * 300) / 100,
+										[`soTien|${arrFields?.[1]}`]: val?.[`soGio|${arrFields?.[1]}`] * (record?.luongGioCongBase * 3),
 									});
+                  break;
 								case ELoaiLamThemGio.DEM:
 									form.setFieldsValue({
 										[`soTien|${arrFields?.[1]}`]:
-											(val?.[`soGio|${arrFields?.[1]}`] * record?.luongGioCongBase * 150) / 100,
+											val?.[`soGio|${arrFields?.[1]}`] *
+											(record?.luongGioCongBase * 1.5 +
+												record?.luongGioCongBase * 0.2 +
+												record?.luongGioCongBase * 0.3),
 									});
+                  break;
+								case ELoaiLamThemGio.DEM_CUOI_TUAN:
+									form.setFieldsValue({
+										[`soTien|${arrFields?.[1]}`]:
+											val?.[`soGio|${arrFields?.[1]}`] *
+											(record?.luongGioCongBase * 2 + record?.luongGioCongBase * 0.2 + record?.luongGioCongBase * 0.3),
+									});
+                  break;
+								case ELoaiLamThemGio.DEM_LE:
+									form.setFieldsValue({
+										[`soTien|${arrFields?.[1]}`]:
+											val?.[`soGio|${arrFields?.[1]}`] *
+											(record?.luongGioCongBase * 3 + record?.luongGioCongBase * 0.2 + record?.luongGioCongBase * 0.3),
+									});
+                  break;
 								default:
 									break;
 							}
@@ -115,7 +132,9 @@ const FormLuongTheoNgach = (props: { idDonVi?: string,[key: string]: any }) => {
 									+(form.getFieldValue(`soTien|${ELoaiLamThemGio.THUONG}`) ?? 0) +
 									+(form.getFieldValue(`soTien|${ELoaiLamThemGio.CUOI_TUAN}`) ?? 0) +
 									+(form.getFieldValue(`soTien|${ELoaiLamThemGio.LE}`) ?? 0) +
-									+(form.getFieldValue(`soTien|${ELoaiLamThemGio.DEM}`) ?? 0),
+									+(form.getFieldValue(`soTien|${ELoaiLamThemGio.DEM}`) ?? 0) +
+									+(form.getFieldValue(`soTien|${ELoaiLamThemGio.DEM_LE}`) ?? 0) +
+									+(form.getFieldValue(`soTien|${ELoaiLamThemGio.DEM_CUOI_TUAN}`) ?? 0),
 							});
 						}
 					});

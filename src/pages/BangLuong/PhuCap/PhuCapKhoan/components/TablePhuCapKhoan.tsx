@@ -4,11 +4,13 @@ import { useModel } from '@@/plugin-model/useModel';
 import moment from 'moment';
 import { ETrangThaiChinhSuaNhanSu } from '@/services/ToChucNhanSu/constant';
 import { DienBienKhoan } from '@/services/ToChucNhanSu/Khoan/DienBienKhoan/typing';
+import TableStaticData from '@/components/Table/TableStaticData';
 
 interface Props {
 	disabled?: boolean;
+	data?: DienBienKhoan.IRecord[];
 }
-export const TablePhuCapKhoan = ({ disabled }: Props) => {
+export const TablePhuCapKhoan = ({ disabled, data }: Props) => {
 	const { record: recPhuCap } = useModel('tochucnhansu.phucap.phucapkhoan');
 	const { getOneModel } = useModel('tochucnhansu.nhansu');
 	const { getModel, page, limit, condition } = useModel('tochucnhansu.khoan.dienbiekhoan');
@@ -129,16 +131,17 @@ export const TablePhuCapKhoan = ({ disabled }: Props) => {
 	return (
 		<>
 			<div>Diễn biến khoán</div>
-			<TableBase
-				columns={columns}
-				dependencies={[page, limit, condition, recPhuCap?._id]}
-				modelName='tochucnhansu.khoan.dienbiekhoan'
-				formProps={{ getData }}
-				getData={getData}
-				hideCard
-				buttons={{ create: false }}
-				widthDrawer={600}
-			/>
+			<TableStaticData data={data??[]} columns={columns} otherProps={{pagination:false}}/>
+			{/*<TableBase*/}
+			{/*	columns={columns}*/}
+			{/*	dependencies={[page, limit, condition, recPhuCap?._id]}*/}
+			{/*	modelName='tochucnhansu.khoan.dienbiekhoan'*/}
+			{/*	formProps={{ getData }}*/}
+			{/*	getData={getData}*/}
+			{/*	hideCard*/}
+			{/*	buttons={{ create: false }}*/}
+			{/*	widthDrawer={600}*/}
+			{/*/>*/}
 		</>
 	);
 };

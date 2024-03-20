@@ -58,7 +58,7 @@ export const TablePhuCapTangThem = ({ disabled, data }: Props) => {
 		{
 			title: 'Mức phụ cấp tăng thêm',
 			// align: 'center',
-			width: 120,
+			width: 150,
 			dataIndex: 'mucPhuCapTangThemId',
 			filterType: 'customselect',
 			// filterCustomSelect: (
@@ -131,7 +131,7 @@ export const TablePhuCapTangThem = ({ disabled, data }: Props) => {
 	return (
 		<>
 			<div>Diễn biến phụ cấp tăng thêm</div>
-			<TableStaticData data={data??[]} columns={columns} />
+			<TableStaticData data={data??[]} columns={columns} otherProps={{pagination:false}}/>
 			{/*<TableBase*/}
 			{/*	columns={columns}*/}
 			{/*	dependencies={[page, limit, condition, recPhuCap?._id]}*/}

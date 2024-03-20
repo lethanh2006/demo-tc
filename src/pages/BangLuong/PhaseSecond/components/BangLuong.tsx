@@ -102,6 +102,11 @@ const BangLuongP2 = (props: { idDonVi?: string; dataBangLuong?: BangLuong.IDsDon
 							<>
 								<Popconfirm
 									title={`Bạn có chắc chắn muốn duyệt bảng lương tăng thêm ?`}
+                  disabled={
+                    ![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+                      props?.dataBangLuong?.trangThaiDuyetDotHai as ETrangThaiDuyetLuong,
+                    )
+                  }
 									onConfirm={() => {
 										handleUpdateTrangThaiBangLuongTangThem(
 											props?.idDonVi ?? '',

@@ -83,6 +83,16 @@ const PhuCapPage = (props: IProps) => {
 			onCell,
 			render: (val) => `${val ? val : ''}`,
 		},
+    {
+      title: 'Ngày làm thực tế',
+      dataIndex: 'ngayLamThucTe',
+      width: 150,
+      hide: type !== ELoaiPhuCap.AN_TRUA,
+      sortable: true,
+      align: 'right',
+      onCell,
+      render: (val) => `${val ? `${val} ngày` : ''}`,
+    },
 		{
 			title: 'Thành tiền',
 			dataIndex: 'thanhTien',
@@ -127,9 +137,9 @@ const PhuCapPage = (props: IProps) => {
 		//hoc vien
 
 		{
-			title: 'Tỷ lệ',
+			title: 'PC Học viện(Tỷ lệ)',
 			dataIndex: 'tyLe',
-			width: 60,
+			width: 150,
 			hide: type !== ELoaiPhuCap.HOC_VIEN,
 			sortable: true,
 			align: 'center',
@@ -225,7 +235,7 @@ const PhuCapPage = (props: IProps) => {
 				hideCard
 				dependencies={[page, limit, condition, dataThang, dataNam]}
 				getData={getData}
-				widthDrawer={800}
+				widthDrawer={1000}
 				formProps={{
 					getData: getData,
 				}}

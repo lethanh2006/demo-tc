@@ -107,24 +107,24 @@
 		// access: 'admin',
 		icon: 'ExportOutlined',
 		routes: [
-			{
-				name: 'NguonChi',
-				path: './nguon-chi',
-				// access: 'admin',
-				component: './TaiChinh/Chi/TaiChinhNguonChi',
-			},
-			{
-				name: 'KhoanChi',
-				path: './khoan-chi',
-				// access: 'admin',
-				component: './TaiChinh/Chi/KhoanChi',
-			},
-			{
-				name: 'MucChi',
-				path: './muc-chi',
-				// access: 'admin',
-				component: './TaiChinh/Chi/MucChi',
-			},
+			// {
+			// 	name: 'NguonChi',
+			// 	path: './nguon-chi',
+			// 	// access: 'admin',
+			// 	component: './TaiChinh/Chi/TaiChinhNguonChi',
+			// },
+			// {
+			// 	name: 'KhoanChi',
+			// 	path: './khoan-chi',
+			// 	// access: 'admin',
+			// 	component: './TaiChinh/Chi/KhoanChi',
+			// },
+			// {
+			// 	name: 'MucChi',
+			// 	path: './muc-chi',
+			// 	// access: 'admin',
+			// 	component: './TaiChinh/Chi/MucChi',
+			// },
 			{
 				name: 'LuongCoBan',
 				path: './luong-co-ban',

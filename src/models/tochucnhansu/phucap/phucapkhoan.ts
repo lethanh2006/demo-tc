@@ -5,7 +5,7 @@ import {message, Modal} from "antd";
 import FormWaiting from "@/components/Loading/FormWaiting";
 
 export default () => {
-	const objInit = useInitModel<PhuCapAnTrua.IRecord>('phu-cap-quy-che-khoan', undefined, undefined, ipTaiChinh);
+	const objInit = useInitModel<PhuCapKhoan.IRecord>('phu-cap-quy-che-khoan', undefined, undefined, ipTaiChinh);
 
   const { getModel } = objInit;
 

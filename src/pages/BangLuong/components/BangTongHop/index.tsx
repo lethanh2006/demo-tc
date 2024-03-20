@@ -94,6 +94,26 @@ const BangTongHop = (props: IProps) => {
 		}
 	};
 
+  const handleExportBangLuongNgachBac = async () => {
+		try {
+			FormWaiting('Hệ thống đang xuất bảng thanh toán tiền lương theo ngạch');
+			// @ts-ignore
+			const res = await exportBangLuong(idDonVi, +history?.location?.query?.thang, +history?.location?.query?.nam);
+			if (res) {
+				// @ts-ignore
+				fileDownload(
+					res?.data,
+					// @ts-ignore
+					`bang-thanh-toan-luong-theo-ngach-${+history?.location?.query?.thang}-${+history?.location?.query?.nam}.xlsx`,
+				);
+			}
+		} catch (e) {
+			console.log(e);
+		} finally {
+			Modal.destroyAll();
+		}
+	};
+
 	const handleDuyetBangLuong = async (
 		idDonViValue: string,
 		thang: any,
@@ -317,6 +337,11 @@ const BangTongHop = (props: IProps) => {
 											title={`Bạn có chắc chắn muốn duyệt bảng lương của đơn vị ${
 												props?.dataBangLuong?.tenDonVi ?? ''
 											} ?`}
+                      disabled={
+                        ![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+                          trangThaiBangLuong as ETrangThaiDuyetLuong,
+                        )
+                      }
 											onConfirm={() => {
 												handleDuyetBangLuong(
 													idDonVi,
@@ -397,6 +422,19 @@ const BangTongHop = (props: IProps) => {
 							</>
 						)}
 
+            {typeView === ETypeView.LUONG_NGACH_BAC_PHU_CAP && (
+              <>
+                <ButtonExtend
+                  icon={<ExportOutlined />}
+                  onClick={() => {
+                    handleExportBangLuongNgachBac();
+                  }}
+                >
+                  Xuất dữ liệu
+                </ButtonExtend>
+              </>
+            )}
+
 						{typeView === ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO && (
 							<>
 								<ButtonExtend
@@ -415,6 +453,11 @@ const BangTongHop = (props: IProps) => {
 								{' '}
 								<Popconfirm
 									title={`Bạn có chắc chắn muốn duyệt bảng lương của đơn vị ${props?.dataBangLuong?.tenDonVi ?? ''} ?`}
+                  disabled={
+                    ![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+                      trangThaiBangLuong as ETrangThaiDuyetLuong,
+                    )
+                  }
 									onConfirm={() => {
 										handleDuyetBangLuong(
 											idDonVi,

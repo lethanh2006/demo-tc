@@ -1,4 +1,4 @@
-import {Button, Card, Col, Form, Input, InputNumber, Row, Typography} from 'antd';
+import { Button, Card, Col, Form, Input, InputNumber, Row, Typography } from 'antd';
 import { useModel } from 'umi';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useEffect } from 'react';
@@ -8,8 +8,8 @@ import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import { SettingKey } from '@/services/Setting/constants';
 import moment from 'moment';
 
-const FormThemMoi = (props:{getData?:()=>void}) => {
-  const {getData}=props
+const FormThemMoi = (props: { getData?: () => void }) => {
+	const { getData } = props;
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
 	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel } = useModel(
 		'tochucnhansu.phucap.phucapantrua',
@@ -31,9 +31,9 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 			delete values?.canBo;
 			const payload = { ...values };
 			if (edit) {
-				putModel(record?._id ?? '', { ...payload },getData);
+				putModel(record?._id ?? '', { ...payload }, getData);
 			} else {
-				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 },getData);
+				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 }, getData);
 			}
 		} catch (e) {
 			console.log(e);
@@ -48,7 +48,7 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
-		else if (record) form.setFieldsValue({ ...record,canBo:record?.maCanBo });
+		else if (record) form.setFieldsValue({ ...record, canBo: record?.maCanBo });
 	}, [record, visibleForm]);
 
 	useEffect(() => {
@@ -60,7 +60,7 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 
 	return (
 		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
-      {/*<Typography.Text italic style={{color:'red'}}>(Lưu ý: Không thêm mới những cán bộ đã được khởi tạo bởi hệ thống)</Typography.Text>*/}
+			{/*<Typography.Text italic style={{color:'red'}}>(Lưu ý: Không thêm mới những cán bộ đã được khởi tạo bởi hệ thống)</Typography.Text>*/}
 			<Form id={'FormPCAnTrua'} onFinish={onFinish} layout={'vertical'} form={form}>
 				<Row gutter={[12, 0]}>
 					<Col sm={24} xl={12}>
@@ -105,16 +105,42 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'mucPhuCap'} label={'Mức phụ cấp'} >
+						<Form.Item name={'mucPhuCap'} label={'Mức phụ cấp'}>
 							<InputNumber
 								disabled={true}
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								// parser={inputParse}
-                min={0}
-                max={100}
-                step={0.1}
+								min={0}
+								max={100}
+								step={0.1}
 								placeholder={'Mức phụ cấp'}
+							/>
+						</Form.Item>
+					</Col>
+					<Col sm={24} xl={12}>
+						<Form.Item name={'ngayLamThucTe'} label={'Ngày làm thực tế'}>
+							<InputNumber
+								disabled={true}
+								style={{ width: '100%' }}
+								formatter={inputFormat}
+								// parser={inputParse}
+								min={0}
+								step={0.1}
+								placeholder={'Ngày làm thực tế'}
+							/>
+						</Form.Item>
+					</Col>
+					<Col sm={24} xl={12}>
+						<Form.Item name={'ngayCongBase'} label={'Ngày công cơ bản'}>
+							<InputNumber
+								disabled={true}
+								style={{ width: '100%' }}
+								formatter={inputFormat}
+								// parser={inputParse}
+								min={0}
+								step={0.1}
+								placeholder={'Ngày công cơ bản'}
 							/>
 						</Form.Item>
 					</Col>
