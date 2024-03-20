@@ -337,6 +337,11 @@ const BangTongHop = (props: IProps) => {
 											title={`Bạn có chắc chắn muốn duyệt bảng lương của đơn vị ${
 												props?.dataBangLuong?.tenDonVi ?? ''
 											} ?`}
+                      disabled={
+                        ![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+                          trangThaiBangLuong as ETrangThaiDuyetLuong,
+                        )
+                      }
 											onConfirm={() => {
 												handleDuyetBangLuong(
 													idDonVi,
@@ -448,6 +453,11 @@ const BangTongHop = (props: IProps) => {
 								{' '}
 								<Popconfirm
 									title={`Bạn có chắc chắn muốn duyệt bảng lương của đơn vị ${props?.dataBangLuong?.tenDonVi ?? ''} ?`}
+                  disabled={
+                    ![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+                      trangThaiBangLuong as ETrangThaiDuyetLuong,
+                    )
+                  }
 									onConfirm={() => {
 										handleDuyetBangLuong(
 											idDonVi,

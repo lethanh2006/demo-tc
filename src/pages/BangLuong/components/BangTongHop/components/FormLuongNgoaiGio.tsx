@@ -100,6 +100,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; [key: string]: any }) => 
 									form.setFieldsValue({
 										[`soTien|${arrFields?.[1]}`]: val?.[`soGio|${arrFields?.[1]}`] * (record?.luongGioCongBase * 3),
 									});
+                  break;
 								case ELoaiLamThemGio.DEM:
 									form.setFieldsValue({
 										[`soTien|${arrFields?.[1]}`]:
