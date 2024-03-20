@@ -165,7 +165,7 @@ const BangLuongPage = (props: { type?: ELoaiBangLuong }) => {
 										<Button
 											disabled={[
 												ETrangThaiDuyetLuong.DUYET,
-												ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
+												// ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
 												ETrangThaiDuyetLuong.CHUA_GUI,
 											].includes(trangThai as ETrangThaiDuyetLuong)}
 											type='link'
