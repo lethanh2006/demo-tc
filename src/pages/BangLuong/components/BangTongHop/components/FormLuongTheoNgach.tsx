@@ -81,8 +81,8 @@ const FormBangLuong = (props: { idDonVi?: string,[key: string]: any }) => {
 							<Input disabled placeholder={'Đơn vị'} />
 						</Form.Item>
 					</Col>
-					{record?.chiTietLuong?.map((val) => {
-						if (val?.dacBiet) {
+					{record?.chiTietLuong?.map((val,index) => {
+						if (val?.dacBiet&&index!==0) {
 							return (
 								<>
 									{/*<Divider orientation={'left'}>{val?.tenPhuCapLuong}</Divider>*/}

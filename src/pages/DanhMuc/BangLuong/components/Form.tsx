@@ -1,4 +1,4 @@
-import { Button, Card, Col, Form, Input, InputNumber, message, Modal, Row, Switch } from 'antd';
+import { Button, Card, Col, Form, Input, InputNumber, message, Modal, Row, Select } from 'antd';
 import { useModel } from 'umi';
 import { SelectLoaiPhuCap } from '@/pages/DanhMuc/DMLoaiPhuCap/Select';
 import { useEffect, useState } from 'react';
@@ -205,7 +205,7 @@ const FormThemMoi = () => {
 	};
 
 	useEffect(() => {
-		if (!visibleForm) resetFieldsForm(form, { khauTru: false });
+		if (!visibleForm) resetFieldsForm(form, { khauTru: false,laPhuCapChucVu:false });
 		else if (record?._id) form.setFieldsValue({ ...record, congThuc: convertArrayToFormula(record?.congThuc) });
 	}, [record?._id, visibleForm]);
 
@@ -366,8 +366,41 @@ const FormThemMoi = () => {
 									</Form.Item>
 								</Col>
 								<Col span={12}>
-									<Form.Item name={'khauTru'} label={'Khấu trừ'} valuePropName='checked'>
-										<Switch />
+									<Form.Item name={'khauTru'} label={'Khấu trừ'} >
+										{/*<Switch />*/}
+										<Select
+                      disabled={isView}
+											options={[
+												{ value: true, label: 'Có khấu trừ' },
+												{ value: false, label: 'Không khấu trừ' },
+											]}
+											placeholder={'Khấu trừ'}
+										/>
+									</Form.Item>
+								</Col>
+								<Col span={12}>
+									<Form.Item
+										name={'laPhuCapChucVu'}
+										label={'Là phụ cấp chức vụ'}
+										tooltip={{
+											title: (
+												<div>
+													Khi danh mục phụ cấp là phụ cấp chức vụ thì hệ số của danh mục phụ cấp sẽ được tính vào lương
+													cơ bản
+												</div>
+											),
+											icon: <InfoCircleOutlined />,
+										}}
+									>
+                    <Select
+                      disabled={isView}
+                      options={[
+                        { value: true, label: 'Là phụ cấp chức vụ' },
+                        { value: false, label: 'Không là phụ cấp chức vụ' },
+                      ]}
+                      placeholder={'Phụ cấp chức vụ'}
+                    />
+										{/*<Switch />*/}
 									</Form.Item>
 								</Col>
 								<Col span={24}>

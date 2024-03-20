@@ -98,7 +98,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						</Form.Item>
 					</Col>
 					<Col span={24} style={{ marginBottom: 12 }}>
-						<TablePhuCapKhoan />
+						<TablePhuCapKhoan data={record?.phuCap}/>
 					</Col>
 					<Col sm={24} xl={24}>
 						<Form.Item name={'ghiChu'} label={'Ghi chú'}>

@@ -153,7 +153,7 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 					</Col>
 
 					<Col sm={24} xl={12}>
-						<Form.Item name={'tyLe'} label={'Tỷ lệ(%)(5)'}>
+						<Form.Item name={'tyLe'} label={'PC Học viện(Tỷ lệ)(5)'}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
@@ -162,7 +162,7 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 								min={0}
 								max={100}
 								step={0.1}
-								placeholder={'Tỷ lệ'}
+								placeholder={'PC Học viện(Tỷ lệ)(%)'}
 							/>
 						</Form.Item>
 					</Col>
