@@ -5,6 +5,7 @@ import moment from 'moment';
 import { ETrangThaiChinhSuaNhanSu } from '@/services/ToChucNhanSu/constant';
 import { DienBienKhoan } from '@/services/ToChucNhanSu/Khoan/DienBienKhoan/typing';
 import TableStaticData from '@/components/Table/TableStaticData';
+import {inputFormat} from "@/utils/utils";
 
 interface Props {
 	disabled?: boolean;
@@ -83,9 +84,11 @@ export const TablePhuCapKhoan = ({ disabled, data }: Props) => {
 			dataIndex: 'heSo',
 			align: 'center',
 			onCell: onCell,
-			render: (_, record) => {
-				return record?.heSo;
-			},
+			// render: (_, record) => {
+			// 	return record?.heSo;
+      //
+			// },
+      render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
 			title: 'Từ ngày',
