@@ -19,6 +19,11 @@ export async function exportBangLuong(idDonVi: string, thang: any, nam: any) {
 		params: { condition: { idDonVi: idDonVi, thang: thang, nam: nam } },
 		responseType: 'arraybuffer',
 	});
+}export async function exportBangLuongNgachBac(idDonVi: string, thang: any, nam: any) {
+	return axios.get(`${ipTaiChinh}/bang-luong/export/danh-sach`, {
+		params: { condition: { idDonVi: idDonVi, thang: thang, nam: nam } },
+		responseType: 'arraybuffer',
+	});
 }
 export async function exportBangLamThemGio(idDonVi: string, thang: any, nam: any) {
 	return axios.get(`${ipTaiChinh}/bang-luong/export/lam-them-gio`, {
