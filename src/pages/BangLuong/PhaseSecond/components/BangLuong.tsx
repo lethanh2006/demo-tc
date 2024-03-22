@@ -2,7 +2,7 @@ import { IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
 import { Button, Dropdown, Form, Input, Menu, message, Modal, Popconfirm, Tooltip } from 'antd';
 import moment from 'moment/moment';
-import { useState } from 'react';
+import  { useState } from 'react';
 import TableBase from '@/components/Table';
 import { useModel } from 'umi';
 import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
@@ -13,12 +13,14 @@ import rules from '@/utils/rules';
 import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 import ButtonExtend from '@/components/Table/ButtonExtend';
+import ModalExport from '@/components/Table/Export';
 
 const BangLuongP2 = (props: { idDonVi?: string; dataBangLuong?: BangLuong.IDsDonVi }) => {
 	const { handleUpdateTrangThaiBangLuongTangThem, dataQuyen } = useModel('tochucnhansu.bangluong');
 	const { getModel, page, limit, condition, handleExportMauNganHangModel } = useModel(
 		'tochucnhansu.bangluongphasesecond',
 	);
+	const [visibleExport, setVisibleExport] = useState(false);
 	const [dataThang, setDataThang] = useState<any>(moment().month() + 1);
 	const [dataNam, setDataNam] = useState<any>(moment().year());
 	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
@@ -108,14 +110,14 @@ const BangLuongP2 = (props: { idDonVi?: string; dataBangLuong?: BangLuong.IDsDon
 							overlay={
 								<Menu
 									items={[
-										// {
-										//   label: 'Mẫu 09',
-										//   key: '1',
-										//   icon: <ExportOutlined />,
-										//   onClick: () => {
-										//
-										//   },
-										// },
+										{
+											label: 'Mẫu cơ bản',
+											key: '1',
+											icon: <ExportOutlined />,
+											onClick: () => {
+												setVisibleExport(true);
+											},
+										},
 										// {
 										//   label: 'Mẫu 07 (Mẫu 1)',
 										//   key: '2',
@@ -303,6 +305,12 @@ const BangLuongP2 = (props: { idDonVi?: string; dataBangLuong?: BangLuong.IDsDon
 					</div>
 				</Form>
 			</Modal>
+			<ModalExport
+				visible={visibleExport}
+				modelName={'tochucnhansu.bangluongphasesecond'}
+				onCancel={() => setVisibleExport(false)}
+				fileName={`Danh sách ${'dữ liệu'}.xlsx`}
+			/>
 		</>
 	);
 };

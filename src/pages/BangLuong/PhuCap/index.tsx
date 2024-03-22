@@ -1,16 +1,17 @@
 import { IColumn } from '@/components/Table/typing';
-import {Dropdown, Form, InputNumber, Menu, Modal, Popconfirm} from 'antd';
+import { Dropdown, Form, InputNumber, Menu, Modal, Popconfirm } from 'antd';
 import ButtonExtend from '@/components/Table/ButtonExtend';
-import {EditOutlined, ExportOutlined, PlayCircleOutlined} from '@ant-design/icons';
+import { EditOutlined, ExportOutlined, PlayCircleOutlined } from '@ant-design/icons';
 import { useModel, history } from 'umi';
 import TableBase from '@/components/Table';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import moment from 'moment';
 import { inputFormat } from '@/utils/utils';
 import ExpandText from '@/components/ExpandText';
 import { ELoaiPhuCap } from '@/services/ToChucNhanSu/BangLuong/constants';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
-import rules from "@/utils/rules";
+import rules from '@/utils/rules';
+import ModalExport from '@/components/Table/Export';
 
 interface IProps {
 	modalName: any;
@@ -23,10 +24,20 @@ interface IProps {
 const PhuCapPage = (props: IProps) => {
 	const { modalName, Form: FormThemMoi, type, idDonVi } = props;
 	const modal = useModel(modalName);
-	const { getModel, handleEdit, handleView, deleteModel, handleInitData, page, limit, condition,handleExportMau09Model } = modal;
+	const {
+		getModel,
+		handleEdit,
+		handleView,
+		deleteModel,
+		handleInitData,
+		page,
+		limit,
+		condition,
+		handleExportMau09Model,
+	} = modal;
 	const [dataThang, setDataThang] = useState<any>(moment().month() + 1);
 	const [dataNam, setDataNam] = useState<any>(moment().year());
-
+  const [visibleExport, setVisibleExport] = useState(false);
 	const [visibleMucChi, setVisibleMucChi] = useState<boolean>(false);
 	const query = history?.location?.query;
 
@@ -247,49 +258,51 @@ const PhuCapPage = (props: IProps) => {
 				buttons={{ create: false, export: false, import: false }}
 				otherButtons={[
 					<>
-            <Dropdown
-              overlay={
-                <Menu
-                  items={[
-                    {
-                      label: 'Mẫu 09',
-                      key: '1',
-                      icon: <ExportOutlined />,
-                      onClick: () => {
-                        handleExportMau09Model()
-                      },
-                    },
-                    // {
-                    //   label: 'Mẫu 07 (Mẫu 1)',
-                    //   key: '2',
-                    //   icon: <ExportOutlined />,
-                    //   onClick: () => {},
-                    // },
-                    // {
-                    //   label: 'Mẫu 07 (Mẫu 2)',
-                    //   key: '3',
-                    //   icon: <ExportOutlined />,
-                    //   onClick: () => {},
-                    // },
-                    // {
-                    //   label: 'Mẫu ngân hàng',
-                    //   key: '4',
-                    //   icon: <ExportOutlined />,
-                    //   onClick: () => {},
-                    // },
-                  ]}
-                />
-              }
-            >
-              <ButtonExtend
-                icon={<ExportOutlined />}
-                // onClick={() => {
-                //   handleExportBangLuong();
-                // }}
-              >
-                Xuất dữ liệu
-              </ButtonExtend>
-            </Dropdown>
+						<Dropdown
+							overlay={
+								<Menu
+									items={[
+										{
+											label: 'Mẫu 09',
+											key: '1',
+											icon: <ExportOutlined />,
+											onClick: () => {
+												handleExportMau09Model();
+											},
+										},
+										{
+											label: 'Mẫu cơ bản',
+											key: '2',
+											icon: <ExportOutlined />,
+											onClick: () => {
+												setVisibleExport(true);
+											},
+										},
+										// {
+										//   label: 'Mẫu 07 (Mẫu 2)',
+										//   key: '3',
+										//   icon: <ExportOutlined />,
+										//   onClick: () => {},
+										// },
+										// {
+										//   label: 'Mẫu ngân hàng',
+										//   key: '4',
+										//   icon: <ExportOutlined />,
+										//   onClick: () => {},
+										// },
+									]}
+								/>
+							}
+						>
+							<ButtonExtend
+								icon={<ExportOutlined />}
+								// onClick={() => {
+								//   handleExportBangLuong();
+								// }}
+							>
+								Xuất dữ liệu
+							</ButtonExtend>
+						</Dropdown>
 
 						<Popconfirm
 							title={'Trong quá trình khởi tạo có thể dữ liệu đã khởi tạo trước bị xoá, bạn muốn khởi tạo lại?'}
@@ -334,6 +347,12 @@ const PhuCapPage = (props: IProps) => {
 					</Form>
 				</Modal>
 			</TableBase>
+			<ModalExport
+				visible={visibleExport}
+				modelName={modalName}
+				onCancel={() => setVisibleExport(false)}
+				fileName={`Danh sách ${'dữ liệu'}.xlsx`}
+			/>
 		</>
 	);
 };
