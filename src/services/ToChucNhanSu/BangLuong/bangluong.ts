@@ -14,18 +14,18 @@ export async function updateTrangThaiBangLuongTangThem(idDonVi: string, thang: a
 		...payload,
 	});
 }
-export async function exportBangLuong(idDonVi: string, thang: any, nam: any) {
-	return axios.get(`${ipTaiChinh}/bang-luong/export/bang-luong`, {
+export async function exportBangLuong(idDonVi?: string, thang?: any, nam?: any) {
+	return axios.get(`${ipTaiChinh}/bang-luong/export/tong`, {
 		params: { condition: { idDonVi: idDonVi, thang: thang, nam: nam } },
 		responseType: 'arraybuffer',
 	});
-}export async function exportBangLuongNgachBac(idDonVi: string, thang: any, nam: any) {
+}export async function exportBangLuongNgachBac(idDonVi?: string, thang?: any, nam?: any) {
 	return axios.get(`${ipTaiChinh}/bang-luong/export/danh-sach`, {
 		params: { condition: { idDonVi: idDonVi, thang: thang, nam: nam } },
 		responseType: 'arraybuffer',
 	});
 }
-export async function exportBangLamThemGio(idDonVi: string, thang: any, nam: any) {
+export async function exportBangLamThemGio(idDonVi?: string, thang?: any, nam?: any) {
 	return axios.get(`${ipTaiChinh}/bang-luong/export/lam-them-gio`, {
 		params: { condition: { idDonVi: idDonVi, thang: thang, nam: nam } },
 		responseType: 'arraybuffer',

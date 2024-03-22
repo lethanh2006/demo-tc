@@ -13,8 +13,9 @@ const SelectDonVi = (props: {
 	style?: React.CSSProperties;
 	allowClear?: boolean;
 	placeholder?: string;
+  selectId?:boolean
 }) => {
-	const { value, onChange, multiple, disabled, style, allowClear, placeholder } = props;
+	const { value, onChange, multiple, disabled, style, allowClear, placeholder,selectId } = props;
 	const { danhSach, getAllModel, loading } = useModel('tochucnhansu.donvi');
 
 	useEffect(() => {
@@ -39,7 +40,7 @@ const SelectDonVi = (props: {
 			disabled={disabled}
 			options={danhSach.map((item) => ({
 				key: item._id,
-				value: item.maDonVi,
+				value: selectId?item?._id:item.maDonVi,
 				label: `${item.ten} (${item.maDonVi ?? ''})`,
 			}))}
 			showSearch
