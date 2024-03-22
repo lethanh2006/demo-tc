@@ -1,8 +1,8 @@
 import axios from '@/utils/axios';
 import { ip3 } from '@/utils/ip';
 
-export const thongKeTheoKhoanThu = (condition?: any) => {
-	return axios.get(`${ip3}/bill-item/thong-ke/khoan-thu`, { params: { condition } });
+export const thongKeTheoKhoanThu = (condition?: any, filters?: any) => {
+	return axios.get(`${ip3}/bill-item/thong-ke/khoan-thu`, { params: { condition, filters } });
 };
 
 export const thongKeDotThu = (idDotThu: string, condition?: any) => {
