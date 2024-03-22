@@ -64,6 +64,8 @@ declare module HoaDon {
 
 		listUserUuDai?: Partial<UuDaiThanhToan.IUuDaiUser>[];
 		status: EMaTrangThaiThanhToan;
+
+		createdAt?: string;
 	}
 
 	export interface TThongKeThu {

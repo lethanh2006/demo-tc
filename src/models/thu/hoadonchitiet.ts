@@ -1,3 +1,4 @@
+import type { TFilter } from '@/components/Table/typing';
 import useInitModel from '@/hooks/useInitModel';
 import { thongKeTheoKhoanThu } from '@/services/TaiChinh/Thu/HoaDon';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
@@ -9,10 +10,10 @@ export default () => {
 	const [visibleThanhToan, setVisibleThanhToan] = useState<boolean>(false);
 	const [dataThongKe, setDataThongKe] = useState<HoaDon.TThongKeThu[]>([]);
 
-	const thongKeDashboardModel = async (condition?: HoaDon.TCondition) => {
+	const thongKeDashboardModel = async (condition?: HoaDon.TCondition, filters?: TFilter<HoaDon.IBillItem>[]) => {
 		setLoading(true);
 		try {
-			const res = await thongKeTheoKhoanThu(condition);
+			const res = await thongKeTheoKhoanThu(condition, filters);
 			setDataThongKe(res?.data?.data ?? []);
 		} catch {
 		} finally {

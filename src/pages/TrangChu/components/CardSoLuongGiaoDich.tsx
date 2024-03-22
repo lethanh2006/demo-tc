@@ -41,7 +41,7 @@ const CardSoLuongGiaoDich = () => {
 
 	return (
 		<>
-			<Space style={{ marginBottom: 12 }}>
+			<Space style={{ marginBottom: 12 }} wrap>
 				<Segmented
 					value={kieuHienThi}
 					onChange={(val) => setKieuHienThi(val as EKieuHienThi)}
@@ -56,6 +56,11 @@ const CardSoLuongGiaoDich = () => {
 					<MyDateRangePicker
 						value={[moment(dateRange[0]), moment(dateRange[1])]}
 						onChange={(val: any) => setDateRange(val)}
+						ranges={{
+							'Hôm nay': [moment(), moment()],
+							'Tuần này': [moment().startOf('week'), moment().endOf('week')],
+							'Tháng này': [moment().startOf('M'), moment().endOf('M')],
+						}}
 					/>
 				) : kieuHienThi === EKieuHienThi.THANG ? (
 					<Select

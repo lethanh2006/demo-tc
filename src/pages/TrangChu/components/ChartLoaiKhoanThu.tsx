@@ -1,9 +1,12 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
 import DonutChart from '@/components/Chart/DonutChart';
+import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
+import { EOperatorType } from '@/components/Table/constant';
 import SelectNguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/Select';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { tienVietNamRutGon } from '@/utils/utils';
 import { Card, Empty, Space, Spin } from 'antd';
+import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
@@ -21,13 +24,29 @@ const ChartLoaiKhoanThu = (
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
 	const [paneSize, setPaneSize] = useState('35%');
 	const [danhSachMaKhoanThu, setDanhSachMaKhoanThu] = useState<string[]>([]);
-	const { idDotThu, userMaKhoaSinhVien, userMaNganh } = props;
+	const [dateRange, setDateRange] = useState<string[]>([
+		moment().startOf('y').toISOString(),
+		moment().endOf('y').toISOString(),
+	]);
+	const { idDotThu, userMaKhoaSinhVien, userMaNganh, hideDetail } = props;
 
 	const handlePaneSizeChange = (size: any) => setPaneSize(size[0]);
 
 	useEffect(() => {
-		thongKeDashboardModel({ idDotThu, userMaKhoaSinhVien, userMaNganh });
-	}, [idDotThu, userMaKhoaSinhVien, userMaNganh]);
+		thongKeDashboardModel(
+			{ idDotThu, userMaKhoaSinhVien, userMaNganh },
+			!hideDetail && dateRange.length === 2
+				? [
+						{
+							active: true,
+							field: 'createdAt',
+							values: [dateRange[0], dateRange[1]],
+							operator: EOperatorType.BETWEEN,
+						},
+				  ]
+				: undefined,
+		);
+	}, [idDotThu, userMaKhoaSinhVien, userMaNganh, dateRange]);
 
 	useEffect(() => {
 		getKhoanThu(false, undefined, { maNguonThu: recNguonThu?.ma }).then((res) =>
@@ -36,7 +55,7 @@ const ChartLoaiKhoanThu = (
 	}, [recNguonThu?.ma]);
 
 	// Ở màn thống kê đợt thu
-	if (props.hideDetail)
+	if (hideDetail)
 		return (
 			<Spin spinning={loading}>
 				{dataThongKe.length ? (
@@ -62,18 +81,27 @@ const ChartLoaiKhoanThu = (
 	return (
 		<Card
 			className='card-thong-ke'
-			loading={loading}
 			title='Thống kê thu theo loại khoản thu'
 			style={{ height: 'auto' }}
 			bordered={props.idDotThu ? false : true}
 		>
-			<Space style={{ marginBottom: 12 }}>
+			<Space style={{ marginBottom: 12 }} wrap>
 				<SelectNguonThu
 					style={{ width: 250 }}
 					allowClear
 					selectMa
 					value={recNguonThu?.ma}
 					onChange={(val: any) => setNguonThu(danhSachNguonThu.find((item) => item.ma === val))}
+				/>
+				<MyDateRangePicker
+					value={[moment(dateRange[0]), moment(dateRange[1])]}
+					onChange={(val: any) => setDateRange(val)}
+					ranges={{
+						'Tháng này': [moment().startOf('M'), moment().endOf('M')],
+						'6T đầu năm': [moment().startOf('year'), moment().startOf('year').add(6, 'months').add(-1, 'd')],
+						'6T cuối năm': [moment().startOf('year').add(6, 'months'), moment().endOf('year')],
+						'Năm nay': [moment().startOf('year'), moment().endOf('year')],
+					}}
 				/>
 			</Space>
 
