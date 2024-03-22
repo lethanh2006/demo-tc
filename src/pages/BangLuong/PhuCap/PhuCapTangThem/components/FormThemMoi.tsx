@@ -8,10 +8,10 @@ import moment from 'moment';
 import { SelectHeSoHieuQua } from '@/pages/ToChucNhanSu/HeSoDanhGiaKQCongViec/Select';
 import { TablePhuCapTangThem } from './TablePhuCapTangThem';
 import { DienBienPhuCapTangThem } from '@/services/ToChucNhanSu/PhuCap/DienBienPhuCapTangThem/typing';
-import rules from "@/utils/rules";
+import rules from '@/utils/rules';
 
-const FormThemMoi = (props:{getData?:()=>void}) => {
-  const {getData}=props
+const FormThemMoi = (props: { getData?: () => void }) => {
+	const { getData } = props;
 	const { settingMap } = useModel('danhmuc.loaibangluong');
 	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel } = useModel(
 		'tochucnhansu.phucap.phucaptangthem',
@@ -46,9 +46,9 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 			delete values?.canBo;
 			const payload = { ...values };
 			if (edit) {
-				putModel(record?._id ?? '', { ...payload },getData);
+				putModel(record?._id ?? '', { ...payload }, getData);
 			} else {
-				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 },getData);
+				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 }, getData);
 			}
 		} catch (e) {
 			console.log(e);
@@ -57,7 +57,7 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 
 	useEffect(() => {
 		if (tyLe && mucChi) {
-			form.setFieldsValue({ thanhTien: (mucChi * (tongHeSoPhuCap + heSoDanhGia) * tyLe * soThangDuocHuong)/100 });
+			form.setFieldsValue({ thanhTien: (mucChi * (tongHeSoPhuCap + heSoDanhGia) * tyLe * soThangDuocHuong) / 100 });
 		}
 	}, [tyLe, mucChi, soThangDuocHuong, heSoDanhGia]);
 
@@ -113,35 +113,41 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 					</Col>
 					<Col sm={24} xl={12}>
 						<Form.Item name={'mucChi'} label={'Mức chi'}>
-							<InputNumber min={0}  style={{ width: '100%' }} formatter={inputFormat} disabled={edit||isView} placeholder={'Mức chi'} />
+							<InputNumber
+								min={0}
+								style={{ width: '100%' }}
+								formatter={inputFormat}
+								disabled={edit || isView}
+								placeholder={'Mức chi'}
+							/>
 						</Form.Item>
 					</Col>
 					<Col span={24} style={{ marginBottom: 12 }}>
 						<TablePhuCapTangThem data={record?.phuCap} />
 					</Col>
-          <Col sm={24} xl={12}>
-            <Form.Item name={'tenHeSoDanhGia'} hidden />
-            <Form.Item name={'heSoDanhGia'} hidden />
-            <Form.Item name={'heSoDanhGiaId'} label={'Hệ số đánh giá kết quả công việc'}>
-              <SelectHeSoHieuQua
-                disabled={isView}
-                onChange={(value, option) => {
-                  const rawData: HeSoDanhGiaHieuQuaCongViec.IRecord =
-                    option?.rawData as HeSoDanhGiaHieuQuaCongViec.IRecord;
-                  if (rawData) {
-                    form.setFieldsValue({
-                      tenHeSoDanhGia: rawData?.ten,
-                      heSoDanhGia: rawData?.heSo,
-                    });
-                  }
-                }}
-              />
-            </Form.Item>
-          </Col>
+					<Col sm={24} xl={12}>
+						<Form.Item name={'tenHeSoDanhGia'} hidden />
+						<Form.Item name={'heSoDanhGia'} hidden />
+						<Form.Item name={'heSoDanhGiaId'} label={'Hệ số đánh giá kết quả công việc'}>
+							<SelectHeSoHieuQua
+								disabled
+								onChange={(value, option) => {
+									const rawData: HeSoDanhGiaHieuQuaCongViec.IRecord =
+										option?.rawData as HeSoDanhGiaHieuQuaCongViec.IRecord;
+									if (rawData) {
+										form.setFieldsValue({
+											tenHeSoDanhGia: rawData?.ten,
+											heSoDanhGia: rawData?.heSo,
+										});
+									}
+								}}
+							/>
+						</Form.Item>
+					</Col>
 					<Col sm={24} xl={12}>
 						<Form.Item name={'tyLe'} label={'Tỷ lệ hưởng(%)'} rules={[...rules.required]}>
 							<InputNumber
-								disabled={isView}
+								disabled
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								// parser={inputParse}

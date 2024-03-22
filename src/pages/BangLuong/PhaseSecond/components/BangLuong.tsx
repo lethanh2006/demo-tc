@@ -1,33 +1,37 @@
 import { IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
-import { Button, Form, Input, Modal, Popconfirm, Tooltip } from 'antd';
+import { Button, Dropdown, Form, Input, Menu, message, Modal, Popconfirm, Tooltip } from 'antd';
 import moment from 'moment/moment';
 import { useState } from 'react';
 import TableBase from '@/components/Table';
 import { useModel } from 'umi';
 import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
-import { CheckOutlined, CloseOutlined, SendOutlined } from '@ant-design/icons';
+import { CheckOutlined, CloseOutlined, ExportOutlined, SendOutlined } from '@ant-design/icons';
 import { history } from '@@/core/history';
 import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import rules from '@/utils/rules';
 import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
+import ButtonExtend from '@/components/Table/ButtonExtend';
 
 const BangLuongP2 = (props: { idDonVi?: string; dataBangLuong?: BangLuong.IDsDonVi }) => {
 	const { handleUpdateTrangThaiBangLuongTangThem, dataQuyen } = useModel('tochucnhansu.bangluong');
-	const { getModel, page, limit, condition } = useModel('tochucnhansu.bangluongphasesecond');
+	const { getModel, page, limit, condition, handleExportMauNganHangModel } = useModel(
+		'tochucnhansu.bangluongphasesecond',
+	);
 	const [dataThang, setDataThang] = useState<any>(moment().month() + 1);
 	const [dataNam, setDataNam] = useState<any>(moment().year());
 	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
-
+	const query = history?.location?.query;
 	const getData = () => {
 		// getModel({ thang: dataThang, nam: dataNam, idDonVi: props?.idDonVi??'' });
 		//@ts-ignore
 		getModel({
 			//@ts-ignore
-			thang: +history?.location?.query?.thang,
+			thang: +query?.thang,
 			//@ts-ignore
-			nam: +history?.location?.query?.nam,
-			idDonVi: props?.idDonVi ?? '',
+			nam: +query?.nam,
+			idDonVi: props?.idDonVi,
 		});
 	};
 
@@ -46,9 +50,11 @@ const BangLuongP2 = (props: { idDonVi?: string; dataBangLuong?: BangLuong.IDsDon
 		},
 		{
 			title: 'Đơn vị',
-			dataIndex: 'tenDonVi',
+			dataIndex: 'idDonVi',
 			width: 220,
-			filterType: 'string',
+			filterType: 'customselect',
+			filterCustomSelect: <SelectDonVi selectId multiple />,
+			render: (val, recordVal) => recordVal?.tenDonVi,
 		},
 		{
 			title: 'Phụ cấp ăn trưa',
@@ -93,20 +99,67 @@ const BangLuongP2 = (props: { idDonVi?: string; dataBangLuong?: BangLuong.IDsDon
 				hideCard
 				columns={columns}
 				modelName={'tochucnhansu.bangluongphasesecond'}
-				buttons={{ create: false, export: true }}
+				buttons={{ create: false, export: false }}
 				getData={getData}
-				dependencies={[dataNam, dataThang, page, limit, condition]}
+				dependencies={[dataNam, dataThang, page, limit, condition, query]}
 				otherButtons={[
 					<>
+						<Dropdown
+							overlay={
+								<Menu
+									items={[
+										// {
+										//   label: 'Mẫu 09',
+										//   key: '1',
+										//   icon: <ExportOutlined />,
+										//   onClick: () => {
+										//
+										//   },
+										// },
+										// {
+										//   label: 'Mẫu 07 (Mẫu 1)',
+										//   key: '2',
+										//   icon: <ExportOutlined />,
+										//   onClick: () => {},
+										// },
+										// {
+										//   label: 'Mẫu 07 (Mẫu 2)',
+										//   key: '3',
+										//   icon: <ExportOutlined />,
+										//   onClick: () => {},
+										// },
+										{
+											label: 'Mẫu ngân hàng',
+											key: '4',
+											icon: <ExportOutlined />,
+											onClick: () => {
+												message.info('Tính năng đang phát triển');
+												// handleExportMauNganHangModel()
+											},
+										},
+									]}
+								/>
+							}
+						>
+							<ButtonExtend
+								icon={<ExportOutlined />}
+								// onClick={() => {
+								//   handleExportBangLuong();
+								// }}
+							>
+								Xuất dữ liệu
+							</ButtonExtend>
+						</Dropdown>
+
 						{dataQuyen?.isGiamDoc ? (
 							<>
 								<Popconfirm
 									title={`Bạn có chắc chắn muốn duyệt bảng lương tăng thêm ?`}
-                  disabled={
-                    ![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-                      props?.dataBangLuong?.trangThaiDuyetDotHai as ETrangThaiDuyetLuong,
-                    )
-                  }
+									disabled={
+										![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+											props?.dataBangLuong?.trangThaiDuyetDotHai as ETrangThaiDuyetLuong,
+										)
+									}
 									onConfirm={() => {
 										handleUpdateTrangThaiBangLuongTangThem(
 											props?.idDonVi ?? '',

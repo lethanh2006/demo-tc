@@ -161,6 +161,19 @@
 					},
 				],
 			},
+      {
+        name: 'BangLuong',
+        path: './bang-luong',
+        // access: 'admin',
+        // component: './BangLuong/components/ThanhToanLamThemGio',
+        routes: [
+          {
+            path: './',
+            component: './BangLuong',
+            hideInMenu: true,
+          },
+        ],
+      },
 			{
 				path: './luong-tang-them',
 				name: 'LuongTangThem',

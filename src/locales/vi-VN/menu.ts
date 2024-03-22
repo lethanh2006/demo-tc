@@ -27,8 +27,9 @@ export default {
 	'menu.Chi.DotChi': 'Đợt chi',
 	'menu.Chi.ChiTietChi': 'Chi tiết chi',
 	'menu.Chi.LuongCoBan': 'Lương cơ bản',
-	'menu.Chi.ThanhToanLamThemGio': 'Thanh toán làm thêm giờ',
+	'menu.Chi.ThanhToanLamThemGio': 'Làm thêm giờ',
 	'menu.Chi.LuongTangThem': 'Lương tăng thêm',
+	'menu.Chi.BangLuong': 'Bảng lương',
 
 	'menu.UuDaiThanhToan': 'Ưu đãi thanh toán',
 	'menu.UuDaiThanhToan.DanhSachUuDai': 'Danh sách ưu đãi',

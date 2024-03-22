@@ -1,7 +1,7 @@
 import { IColumn } from '@/components/Table/typing';
-import { Form, InputNumber, Modal, Popconfirm } from 'antd';
+import {Dropdown, Form, InputNumber, Menu, Modal, Popconfirm} from 'antd';
 import ButtonExtend from '@/components/Table/ButtonExtend';
-import { EditOutlined, PlayCircleOutlined } from '@ant-design/icons';
+import {EditOutlined, ExportOutlined, PlayCircleOutlined} from '@ant-design/icons';
 import { useModel, history } from 'umi';
 import TableBase from '@/components/Table';
 import { useState } from 'react';
@@ -9,28 +9,31 @@ import moment from 'moment';
 import { inputFormat } from '@/utils/utils';
 import ExpandText from '@/components/ExpandText';
 import { ELoaiPhuCap } from '@/services/ToChucNhanSu/BangLuong/constants';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
+import rules from "@/utils/rules";
 
 interface IProps {
 	modalName: any;
 	idDonVi?: string;
 	type?: ELoaiPhuCap;
-	Form?: React.FC;
+	Form?: any;
 	dataPhake?: any[];
 }
 
 const PhuCapPage = (props: IProps) => {
 	const { modalName, Form: FormThemMoi, type, idDonVi } = props;
 	const modal = useModel(modalName);
-	const { getModel, handleEdit, handleView, deleteModel, handleInitData, page, limit, condition } = modal;
+	const { getModel, handleEdit, handleView, deleteModel, handleInitData, page, limit, condition,handleExportMau09Model } = modal;
 	const [dataThang, setDataThang] = useState<any>(moment().month() + 1);
 	const [dataNam, setDataNam] = useState<any>(moment().year());
 
 	const [visibleMucChi, setVisibleMucChi] = useState<boolean>(false);
+	const query = history?.location?.query;
 
 	const getData = () => {
 		// getModel({ thang: dataThang, nam: dataNam, idDonVi: idDonVi });
 		//@ts-ignore
-		getModel({ thang: +history?.location?.query?.thang, nam: +history?.location?.query?.nam, idDonVi: idDonVi });
+		if (query) getModel({ thang: +query?.thang, nam: +query?.nam, idDonVi: idDonVi });
 	};
 
 	const onCell = (rec: PhuCapAnTrua.IRecord) => ({
@@ -57,10 +60,12 @@ const PhuCapPage = (props: IProps) => {
 		},
 		{
 			title: 'Đơn vị',
-			dataIndex: 'tenDonVi',
+			dataIndex: 'idDonVi',
 			width: 220,
-			filterType: 'string',
+			filterType: 'customselect',
 			onCell,
+			filterCustomSelect: <SelectDonVi selectId multiple />,
+			render: (val, recordVal) => recordVal?.tenDonVi,
 		},
 
 		//Phu cap an trua
@@ -83,16 +88,16 @@ const PhuCapPage = (props: IProps) => {
 			onCell,
 			render: (val) => `${val ? val : ''}`,
 		},
-    {
-      title: 'Ngày làm thực tế',
-      dataIndex: 'ngayLamThucTe',
-      width: 150,
-      hide: type !== ELoaiPhuCap.AN_TRUA,
-      sortable: true,
-      align: 'right',
-      onCell,
-      render: (val) => `${val ? `${val} ngày` : ''}`,
-    },
+		{
+			title: 'Ngày làm thực tế',
+			dataIndex: 'ngayLamThucTe',
+			width: 150,
+			hide: type !== ELoaiPhuCap.AN_TRUA,
+			sortable: true,
+			align: 'right',
+			onCell,
+			render: (val) => `${val ? `${val} ngày` : ''}`,
+		},
 		{
 			title: 'Thành tiền',
 			dataIndex: 'thanhTien',
@@ -233,15 +238,59 @@ const PhuCapPage = (props: IProps) => {
 				columns={columns}
 				Form={FormThemMoi}
 				hideCard
-				dependencies={[page, limit, condition, dataThang, dataNam]}
+				dependencies={[page, limit, condition, dataThang, dataNam, query]}
 				getData={getData}
 				widthDrawer={1000}
 				formProps={{
 					getData: getData,
 				}}
-				buttons={{ create: false, export: true, import: false }}
+				buttons={{ create: false, export: false, import: false }}
 				otherButtons={[
 					<>
+            <Dropdown
+              overlay={
+                <Menu
+                  items={[
+                    {
+                      label: 'Mẫu 09',
+                      key: '1',
+                      icon: <ExportOutlined />,
+                      onClick: () => {
+                        handleExportMau09Model()
+                      },
+                    },
+                    // {
+                    //   label: 'Mẫu 07 (Mẫu 1)',
+                    //   key: '2',
+                    //   icon: <ExportOutlined />,
+                    //   onClick: () => {},
+                    // },
+                    // {
+                    //   label: 'Mẫu 07 (Mẫu 2)',
+                    //   key: '3',
+                    //   icon: <ExportOutlined />,
+                    //   onClick: () => {},
+                    // },
+                    // {
+                    //   label: 'Mẫu ngân hàng',
+                    //   key: '4',
+                    //   icon: <ExportOutlined />,
+                    //   onClick: () => {},
+                    // },
+                  ]}
+                />
+              }
+            >
+              <ButtonExtend
+                icon={<ExportOutlined />}
+                // onClick={() => {
+                //   handleExportBangLuong();
+                // }}
+              >
+                Xuất dữ liệu
+              </ButtonExtend>
+            </Dropdown>
+
 						<Popconfirm
 							title={'Trong quá trình khởi tạo có thể dữ liệu đã khởi tạo trước bị xoá, bạn muốn khởi tạo lại?'}
 							onConfirm={() => {
@@ -259,31 +308,6 @@ const PhuCapPage = (props: IProps) => {
 					</>,
 				]}
 			>
-				{/*<Space style={{ marginBottom: 12 }}>*/}
-				{/*	<Select*/}
-				{/*		style={{ width: 120 }}*/}
-				{/*		value={dataThang}*/}
-				{/*		onChange={(value) => {*/}
-				{/*			setDataThang(value);*/}
-				{/*		}}*/}
-				{/*		placeholder={'Chọn tháng'}*/}
-				{/*		options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({*/}
-				{/*			value: val,*/}
-				{/*			label: `Tháng ${val}`,*/}
-				{/*		}))}*/}
-				{/*	/>*/}
-				{/*	<MyDatePicker*/}
-				{/*		value={moment().add(dataNam)}*/}
-				{/*		picker={'year'}*/}
-				{/*		pickerStyle={'year'}*/}
-				{/*		format={'YYYY'}*/}
-				{/*		style={{ width: 120 }}*/}
-				{/*		onChange={(val) => {*/}
-				{/*			setDataNam(moment(val).year());*/}
-				{/*		}}*/}
-				{/*	/>*/}
-				{/*</Space>*/}
-
 				<Modal
 					destroyOnClose
 					title={'Nhập mức chi'}
@@ -298,7 +322,7 @@ const PhuCapPage = (props: IProps) => {
 						}}
 						layout={'vertical'}
 					>
-						<Form.Item name={'mucChi'} label={'Mức chi'}>
+						<Form.Item name={'mucChi'} label={'Mức chi'} rules={[...rules.required]}>
 							<InputNumber placeholder={'Nhập mức chi'} style={{ width: '100%' }} formatter={inputFormat} min={0} />
 						</Form.Item>
 						<div style={{ display: 'flex', justifyContent: 'center' }}>
