@@ -5,6 +5,8 @@ import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { SettingKey } from '@/services/Setting/constants';
 import CauHinhPhuCap from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhPhuCap';
+import CauHinhQuyTrinh from "@/pages/DanhMuc/BangLuong/CauHinh/CauHinhQuyTrinh";
+import NguoiKy from "@/pages/DanhMuc/BangLuong/CauHinh/NguoiKy";
 const { Panel } = Collapse;
 const CauHinh = () => {
 	const { fetchSettingMapModel, settingMap, updateSettingModel, loading } = useModel('danhmuc.loaibangluong');
@@ -78,6 +80,12 @@ const CauHinh = () => {
 						<Panel header='Phụ cấp ăn trưa' key='2'>
 							<CauHinhPhuCap />
 						</Panel>
+            <Panel header='Cấu hình quy trình' key='3'>
+              <CauHinhQuyTrinh />
+            </Panel>
+            <Panel header='Người ký' key='4'>
+              <NguoiKy />
+            </Panel>
 					</Collapse>
 				</Spin>
 			</Card>
