@@ -5,7 +5,7 @@ export default () => {
 	const objInit = useInitModel<Setting.IRecord>('setting');
 
 	const [dataCauHinhQuyTrinhThanhToan, setDataCauHinhQuyTrinhThanhToan] = useState<Setting.IRecordDataCauHinh[]>([]);
-	const [recordCauHinhQuyTrinhThanhToan, setRecodCauHinhQuyTrinhThanhToan] = useState<Setting.IRecordDataCauHinh>();
+	const [recordCauHinhQuyTrinhThanhToan, setRecordCauHinhQuyTrinhThanhToan] = useState<Setting.IRecordDataCauHinh>();
 	const [visibleCauHinhQuyTrinhThanhToan, setVisibleCauHinhQuyTrinhThanhToan] = useState<boolean>(false);
 	const [editCauHinhQuyTrinhThanhToan, setEditCauHinhQuyTrinhThanhToan] = useState<boolean>(false);
 
@@ -15,7 +15,7 @@ export default () => {
 		recordCauHinhQuyTrinhThanhToan,
 		visibleCauHinhQuyTrinhThanhToan,
 		setDataCauHinhQuyTrinhThanhToan,
-		setRecodCauHinhQuyTrinhThanhToan,
+		setRecordCauHinhQuyTrinhThanhToan,
 		setVisibleCauHinhQuyTrinhThanhToan,editCauHinhQuyTrinhThanhToan,setEditCauHinhQuyTrinhThanhToan
 	};
 };

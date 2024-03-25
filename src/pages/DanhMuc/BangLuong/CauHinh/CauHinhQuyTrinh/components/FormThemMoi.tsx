@@ -1,4 +1,4 @@
-import { Button, Card, Col, Form, InputNumber, Row } from 'antd';
+import { Button, Card, Col, Form, InputNumber, Row, Select } from 'antd';
 import { resetFieldsForm } from '@/utils/utils';
 import { useModel } from '@@/plugin-model/useModel';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
@@ -32,7 +32,6 @@ const FormThemMoi = () => {
 			} else {
 				dataRes?.push({ ...values, id: nanoid() });
 			}
-
 			setDataCauHinhQuyTrinhThanhToan(dataRes);
 			updateSettingModel({ key: SettingKey.QUY_TRINH_DUYET_LUONG, value: dataRes });
 			setVisibleCauHinhQuyTrinhThanhToan(false);
@@ -43,7 +42,7 @@ const FormThemMoi = () => {
 
 	useEffect(() => {
 		if (editCauHinhQuyTrinhThanhToan) form.setFieldsValue({ ...recordCauHinhQuyTrinhThanhToan });
-		else form.setFieldsValue({ buoc: dataCauHinhQuyTrinhThanhToan?.length + 1 });
+		else form.setFieldsValue({ buoc: dataCauHinhQuyTrinhThanhToan?.length + 1, yeuCauTruongDonVi: false });
 	}, [recordCauHinhQuyTrinhThanhToan, visibleCauHinhQuyTrinhThanhToan]);
 	return (
 		<>
@@ -66,6 +65,17 @@ const FormThemMoi = () => {
 											tenDonVi: rawData?.ten,
 										});
 									}}
+								/>
+							</Form.Item>
+						</Col>
+						<Col span={24}>
+							<Form.Item name={'yeuCauTruongDonVi'} label={'Chức vụ duyệt'}>
+								<Select
+									options={[
+										{ value: true, label: 'Trưởng đơn vị' },
+										{ value: false, label: 'Nhân sự khác' },
+									]}
+									placeholder={'Chọn chức vụ duyệt'}
 								/>
 							</Form.Item>
 						</Col>

@@ -1,5 +1,5 @@
 import { useModel } from '@@/plugin-model/useModel';
-import {  Popconfirm } from 'antd';
+import { Popconfirm } from 'antd';
 import { SettingKey } from '@/services/Setting/constants';
 import { useEffect } from 'react';
 import TableStaticData from '@/components/Table/TableStaticData';
@@ -7,6 +7,7 @@ import FormThemMoi from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhQuyTrinh/compo
 import { IColumn } from '@/components/Table/typing';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { nanoid } from 'nanoid';
 
 const CauHinhQuyTrinh = () => {
 	const { fetchSettingMapModel, settingMap, updateSettingModel } = useModel('danhmuc.loaibangluong');
@@ -15,11 +16,14 @@ const CauHinhQuyTrinh = () => {
 		setVisibleCauHinhQuyTrinhThanhToan,
 		visibleCauHinhQuyTrinhThanhToan,
 		setDataCauHinhQuyTrinhThanhToan,
+    setRecordCauHinhQuyTrinhThanhToan,
+    setEditCauHinhQuyTrinhThanhToan
 	} = useModel('setting');
 
 	const getData = () => {
 		fetchSettingMapModel(SettingKey.QUY_TRINH_DUYET_LUONG).then(() => {
-			setDataCauHinhQuyTrinhThanhToan(settingMap?.QUY_TRINH_DUYET_LUONG?.value??[]);
+			const dataQuyTrinh = settingMap?.QUY_TRINH_DUYET_LUONG?.value ?? [];
+			setDataCauHinhQuyTrinhThanhToan(dataQuyTrinh?.map((val: any) => ({ ...val, id: nanoid() })));
 		});
 	};
 
@@ -48,15 +52,25 @@ const CauHinhQuyTrinh = () => {
 					<ButtonExtend
 						// disabled={rec.active}
 						tooltip={'Chỉnh sửa'}
-						onClick={() => {}}
+						onClick={() => {
+              setEditCauHinhQuyTrinhThanhToan(true)
+              setRecordCauHinhQuyTrinhThanhToan(rec);
+							setVisibleCauHinhQuyTrinhThanhToan(true);
+						}}
 						type='link'
 						icon={<EditOutlined />}
 					/>
-					<Popconfirm title={'Bạn có chắc muốn xoá?'} onConfirm={() => {}}>
+					<Popconfirm
+						title={'Bạn có chắc muốn xoá?'}
+						onConfirm={() => {
+							const data = [...dataCauHinhQuyTrinhThanhToan]?.filter((item) => item?.id !== rec?.id);
+							setDataCauHinhQuyTrinhThanhToan(data);
+							updateSettingModel({ key: SettingKey.QUY_TRINH_DUYET_LUONG, value: data });
+						}}
+					>
 						<ButtonExtend
 							// disabled={rec.active}
 							tooltip={'Xoá'}
-							onClick={() => {}}
 							type='link'
 							danger
 							icon={<DeleteOutlined />}

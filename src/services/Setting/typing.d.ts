@@ -6,6 +6,7 @@ declare module Setting {
 		buoc: number;
 		idDonVi: string;
 		tenDonVi: string;
+		yeuCauTruongDonVi: boolean;
 		id: string;
 	}
 }

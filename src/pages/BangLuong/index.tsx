@@ -1,14 +1,13 @@
 import { history, useModel } from 'umi';
-import { Button, Card, Form, Input, Modal, Select, Space, Steps, } from 'antd';
+import { Button, Card, Form, Input, Modal, Select, Space, Steps, Tabs } from 'antd';
 import { useEffect, useState } from 'react';
 import rules from '@/utils/rules';
-import {
-	ETypeView,
-} from '@/services/DanhMuc/LoaiBangLuong/constants';
+import { ETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import BangTongHop from '@/pages/BangLuong/components/BangTongHop';
 import { ELoaiBangLuong } from '@/services/ToChucNhanSu/BangLuong/constants';
 import MyDatePicker from '@/components/MyDatePicker';
 import moment from 'moment/moment';
+import ViewQuyTrinh from '@/pages/BangLuong/QuyTrinh';
 
 const { Step } = Steps;
 const BangLuongPage = () => {
@@ -17,7 +16,7 @@ const BangLuongPage = () => {
 
 	const [visibleModalChamCong, setVisibleModalChamCong] = useState<boolean>(false);
 	const [visibleModalDuyet, setVisibleModalDuyet] = useState<boolean>(false);
-	const [currentStep, setCurrenStep] = useState<number>(0);
+	const [currentStep, setCurrenStep] = useState<ETypeView>(ETypeView.BANG_LUONG);
 
 	const [dataThang, setDataThang] = useState<number>(moment().month());
 	const [dataNam, setDataNam] = useState<number>(moment().year());
@@ -67,7 +66,7 @@ const BangLuongPage = () => {
 							{/*		Quay lại*/}
 							{/*	</Button>*/}
 							{/*</div>*/}
-							<div>Bảng lương</div>
+							<div>Thanh toán lương cơ bản và làm thêm giờ</div>
 						</Space>
 						<Space>
 							<Select
@@ -131,28 +130,58 @@ const BangLuongPage = () => {
 			{/*		</Descriptions.Item>*/}
 			{/*	)}*/}
 			{/*</Descriptions>*/}
-
-			<Steps
-				current={currentStep}
+			<div style={{ marginBottom: 12 }}>
+				<ViewQuyTrinh />
+			</div>
+			<Tabs
 				onChange={(val) => {
-					setCurrenStep(val);
-					setPage(1);
+					setCurrenStep(val as ETypeView);
 				}}
-				style={{ marginBottom: 16 }}
+        defaultActiveKey={currentStep}
 			>
 				{Object.values(ETypeView)?.map((val) => (
-					<Step title={val} />
+					<Tabs.TabPane tab={val} key={val} />
 				))}
-			</Steps>
+			</Tabs>
+			{/*<Steps*/}
+			{/*	current={currentStep}*/}
+			{/*	onChange={(val) => {*/}
+			{/*		setCurrenStep(val);*/}
+			{/*		setPage(1);*/}
+			{/*	}}*/}
+			{/*	style={{ marginBottom: 16 }}*/}
+			{/*>*/}
+			{/*	{Object.values(ETypeView)?.map((val) => (*/}
+			{/*		<Step title={val} />*/}
+			{/*	))}*/}
+			{/*</Steps>*/}
 
-			{currentStep === 0 && (
-				<BangTongHop hideSelectTime dataBangLuong={dataBangLuong} typeView={ETypeView.LUONG_NGACH_BAC_PHU_CAP} dataThangProps={dataThang} dataNamProps={dataNam} />
+			{currentStep === ETypeView.LUONG_NGACH_BAC_PHU_CAP && (
+				<BangTongHop
+					hideSelectTime
+					dataBangLuong={dataBangLuong}
+					typeView={ETypeView.LUONG_NGACH_BAC_PHU_CAP}
+					dataThangProps={dataThang}
+					dataNamProps={dataNam}
+				/>
 			)}
-			{currentStep === 1 && (
-				<BangTongHop hideSelectTime dataBangLuong={dataBangLuong} typeView={ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO} dataThangProps={dataThang} dataNamProps={dataNam} />
+			{currentStep === ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO && (
+				<BangTongHop
+					hideSelectTime
+					dataBangLuong={dataBangLuong}
+					typeView={ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO}
+					dataThangProps={dataThang}
+					dataNamProps={dataNam}
+				/>
 			)}
-			{currentStep === 2 && (
-				<BangTongHop hideSelectTime dataBangLuong={dataBangLuong} typeView={ETypeView.BANG_LUONG} dataThangProps={dataThang} dataNamProps={dataNam} />
+			{currentStep === ETypeView.BANG_LUONG && (
+				<BangTongHop
+					hideSelectTime
+					dataBangLuong={dataBangLuong}
+					typeView={ETypeView.BANG_LUONG}
+					dataThangProps={dataThang}
+					dataNamProps={dataNam}
+				/>
 			)}
 
 			<Modal
