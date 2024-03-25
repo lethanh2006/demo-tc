@@ -4,14 +4,14 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import { EditOutlined, ExportOutlined, PlayCircleOutlined } from '@ant-design/icons';
 import { useModel, history } from 'umi';
 import TableBase from '@/components/Table';
-import React, { useState } from 'react';
-import moment from 'moment';
+import { useState } from 'react';
 import { inputFormat } from '@/utils/utils';
 import ExpandText from '@/components/ExpandText';
 import { ELoaiPhuCap } from '@/services/ToChucNhanSu/BangLuong/constants';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 import rules from '@/utils/rules';
 import ModalExport from '@/components/Table/Export';
+import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
 
 interface IProps {
 	modalName: any;
@@ -24,22 +24,20 @@ interface IProps {
 const PhuCapPage = (props: IProps) => {
 	const { modalName, Form: FormThemMoi, type, idDonVi } = props;
 	const modal = useModel(modalName);
-	const {
-		getModel,
-		handleEdit,
-		handleView,
-		deleteModel,
-		handleInitData,
-		page,
-		limit,
-		condition,
-		handleExportMau09Model,
-	} = modal;
-	const [dataThang, setDataThang] = useState<any>(moment().month() + 1);
-	const [dataNam, setDataNam] = useState<any>(moment().year());
-  const [visibleExport, setVisibleExport] = useState(false);
+	const { getModel, handleEdit, handleView, handleInitData, page, limit, condition, handleExportMau09Model } = modal;
+	const { dataBangLuong } = useModel('tochucnhansu.bangluong');
+	const [visibleExport, setVisibleExport] = useState(false);
 	const [visibleMucChi, setVisibleMucChi] = useState<boolean>(false);
 	const query = history?.location?.query;
+	const trangThaiBangLuong =
+		dataBangLuong?.duyetLanHai?.find((item) => item?.buoc === dataBangLuong?.buocHienTai)?.trangThaiDuyet ??
+		ETrangThaiDuyetLuong.CHO_XY_LY;
+
+	const disableThaoTac =
+		!dataBangLuong?.quyenThaoTacDotHai ||
+		![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+			trangThaiBangLuong as ETrangThaiDuyetLuong,
+		);
 
 	const getData = () => {
 		// getModel({ thang: dataThang, nam: dataNam, idDonVi: idDonVi });
@@ -211,8 +209,14 @@ const PhuCapPage = (props: IProps) => {
 			render: (val, rec) => (
 				<>
 					<ButtonExtend
+						disabled={
+							!dataBangLuong?.quyenThaoTacDotHai ||
+							![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+								trangThaiBangLuong as ETrangThaiDuyetLuong,
+							)
+						}
 						// disabled={rec.active}
-						tooltip={rec?.active ? 'Trạng thái đang kích hoạt không được sửa bản ghi' : 'Chỉnh sửa'}
+						tooltip={disableThaoTac ? 'Bảng lương đã được duyệt hoặc không có quyền thao tác' : 'Chỉnh sửa'}
 						onClick={() => {
 							handleEdit(rec);
 						}}
@@ -249,7 +253,7 @@ const PhuCapPage = (props: IProps) => {
 				columns={columns}
 				Form={FormThemMoi}
 				hideCard
-				dependencies={[page, limit, condition, dataThang, dataNam, query]}
+				dependencies={[page, limit, condition, query]}
 				getData={getData}
 				widthDrawer={1000}
 				formProps={{
@@ -310,11 +314,17 @@ const PhuCapPage = (props: IProps) => {
 								if ([ELoaiPhuCap.TANG_THEM].includes(type as ELoaiPhuCap)) {
 									setVisibleMucChi(true);
 								} else {
-									handleInitData(dataThang, dataNam, getData);
+									// @ts-ignore
+									handleInitData(+query?.thang, +query?.nam, getData);
 								}
 							}}
 						>
-							<ButtonExtend className={'btn-success'} icon={<PlayCircleOutlined />} title={'Khởi tạo'}>
+							<ButtonExtend
+								disabled={disableThaoTac}
+								className={'btn-success'}
+								icon={<PlayCircleOutlined />}
+								tooltip={disableThaoTac ? 'Bảng lương đã được duyệt hoặc không có quyền thao tác' : 'Khởi tạo'}
+							>
 								Khởi tạo
 							</ButtonExtend>
 						</Popconfirm>
@@ -330,7 +340,8 @@ const PhuCapPage = (props: IProps) => {
 				>
 					<Form
 						onFinish={(values) => {
-							handleInitData(dataThang, dataNam, getData, values?.mucChi);
+							// @ts-ignore
+							handleInitData(+query?.thang, +query?.nam, getData, values?.mucChi);
 							setVisibleMucChi(false);
 						}}
 						layout={'vertical'}

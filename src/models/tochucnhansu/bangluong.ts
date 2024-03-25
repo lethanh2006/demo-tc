@@ -1,13 +1,15 @@
 import useInitModel from '@/hooks/useInitModel';
-import {BangLuong, IDsDonVi} from '@/services/ToChucNhanSu/BangLuong/typings';
+import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import { checkQuyenGiamDoc, getDataBangChamCongDonViAll, getDetailData } from '@/services/DanhMuc/LoaiBangLuong';
 import { useState } from 'react';
 import {
 	updateTrangThaiBangLuong,
+	updateTrangThaiBangLuongDotHai,
+	updateTrangThaiBangLuongDotMot,
 	updateTrangThaiBangLuongLamThemGio,
 	updateTrangThaiBangLuongTangThem,
 } from '@/services/ToChucNhanSu/BangLuong/bangluong';
-import { ETrangThaiDuyetLuong, } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import type { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import { message } from 'antd';
 import { ipTaiChinh } from '@/utils/ip';
 
@@ -17,12 +19,12 @@ export default () => {
 	const [recordDonVi, setRecordDonVi] = useState<BangLuong.IDsDonVi>();
 	const [dataQuyen, setDataQuyen] = useState<BangLuong.PhanQuyen>();
 	const [recordChamCong, setRecordChamCong] = useState<any>();
-	const [dataBangLuong, setDataBangLuong] = useState<BangLuong.IDsDonVi>();
+	const [dataBangLuong, setDataBangLuong] = useState<BangLuong.IThongTinBangLuong>();
 	const { setLoading } = objInit;
 
-	const handleGetDetailData = async (idDonVi: string, thang?: string, nam?: string) => {
+	const handleGetDetailData = async (thang?: string, nam?: string) => {
 		try {
-			const res = await getDetailData(idDonVi, thang, nam);
+			const res = await getDetailData(thang, nam);
 			if (res) {
 				setDataBangLuong(res?.data?.data);
 			}
@@ -70,6 +72,7 @@ export default () => {
 		}
 	};
 
+	//phase cũ
 	const handleUpdateTrangThaiBangLuong = async (
 		idDonVi: string,
 		thang: any,
@@ -85,13 +88,15 @@ export default () => {
 			const res = await updateTrangThaiBangLuong(idDonVi, thang, nam, { ...payloadSend });
 			if (res) {
 				message.success(messageSuccess ? messageSuccess : 'Đổi trạng thái thành công');
-				handleGetDetailData(idDonVi, thang, nam);
+				handleGetDetailData(thang, nam);
 				if (getData) getData();
 			}
 		} catch (e) {
 			console.log(e);
 		}
 	};
+
+	//phase cũ
 	const handleUpdateTrangThaiBangLuongLamThemGio = async (
 		idDonVi: string,
 		thang: any,
@@ -106,13 +111,15 @@ export default () => {
 			const res = await updateTrangThaiBangLuongLamThemGio(idDonVi, thang, nam, { ...payloadSend });
 			if (res) {
 				message.success(messageSuccess ? messageSuccess : 'Đổi trạng thái thành công');
-				handleGetDetailData(idDonVi, thang, nam);
+				handleGetDetailData(thang, nam);
 				if (getData) getData();
 			}
 		} catch (e) {
 			console.log(e);
 		}
 	};
+
+	//phase cũ
 	const handleUpdateTrangThaiBangLuongTangThem = async (
 		idDonVi: string,
 		thang: any,
@@ -125,12 +132,46 @@ export default () => {
 		try {
 			const res = await updateTrangThaiBangLuongTangThem(idDonVi, thang, nam, {
 				trangThaiDuyetDotHai: trangThai,
-        ghiChuLuongDotHai: ghiChu,
+				ghiChuLuongDotHai: ghiChu,
 			});
 			if (res) {
 				message.success(messageSuccess ? messageSuccess : 'Đổi trạng thái thành công');
-				handleGetDetailData(idDonVi, thang, nam);
+				handleGetDetailData(thang, nam);
 				if (getData) getData();
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	};
+
+	const handleDuyetBangLuongDotMot = async (
+		thang: any,
+		nam: any,
+		payload?: { trangThaiDuyet: ETrangThaiDuyetLuong; ghiChu?: string },
+		messageSuccess?: string,
+	) => {
+		try {
+			const res = await updateTrangThaiBangLuongDotMot(thang, nam, { ...payload });
+			if (res) {
+				message.success(messageSuccess ? messageSuccess : 'Đổi trạng thái thành công');
+				handleGetDetailData(thang, nam);
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	};
+
+	const handleDuyetBangLuongDotHai = async (
+		thang: any,
+		nam: any,
+		payload?: { trangThaiDuyet: ETrangThaiDuyetLuong; ghiChu?: string },
+		messageSuccess?: string,
+	) => {
+		try {
+			const res = await updateTrangThaiBangLuongDotHai(thang, nam, { ...payload });
+			if (res) {
+				message.success(messageSuccess ? messageSuccess : 'Đổi trạng thái thành công');
+				handleGetDetailData(thang, nam);
 			}
 		} catch (e) {
 			console.log(e);
@@ -155,5 +196,7 @@ export default () => {
 		setRecordDonVi,
 		handleUpdateTrangThaiBangLuongTangThem,
 		handleUpdateTrangThaiBangLuongLamThemGio,
+		handleDuyetBangLuongDotMot,
+		handleDuyetBangLuongDotHai,
 	};
 };

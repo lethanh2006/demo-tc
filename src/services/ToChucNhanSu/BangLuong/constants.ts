@@ -19,3 +19,5 @@ export enum ELoaiBangLuong {
 	LAM_THEM_GIO = 'Thanh toán làm thêm giờ',
 	LUONG_TANG_THEM = 'Lương tăng thêm',
 }
+
+

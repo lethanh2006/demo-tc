@@ -1,15 +1,6 @@
 import TableBase from '@/components/Table';
 import { Button, Dropdown, Form, Input, Menu, Modal, Popconfirm, Select, Space, Tooltip } from 'antd';
-import {
-	CheckOutlined,
-	CloseOutlined,
-	DownloadOutlined,
-	EditOutlined,
-	ExportOutlined,
-	EyeOutlined,
-	ImportOutlined,
-	SendOutlined,
-} from '@ant-design/icons';
+import { CheckOutlined, CloseOutlined, EditOutlined, ExportOutlined, EyeOutlined } from '@ant-design/icons';
 import { IColumn } from '@/components/Table/typing';
 import { useModel } from '@@/plugin-model/useModel';
 import { inputFormat } from '@/utils/utils';
@@ -19,7 +10,6 @@ import ExpandText from '@/components/ExpandText';
 import FormLuongTheoNgach from '@/pages/BangLuong/components/BangTongHop/components/FormLuongTheoNgach';
 import FormLuongNgoaiGio from '@/pages/BangLuong/components/BangTongHop/components/FormLuongNgoaiGio';
 import FormBangLuong from './components/FormBangLuong';
-import { history } from 'umi';
 import rules from '@/utils/rules';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import {
@@ -37,34 +27,24 @@ import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 interface IProps {
 	idDonVi?: string;
 	typeView: ETypeView;
-	dataBangLuong?: BangLuong.IDsDonVi;
+	dataBangLuong?: BangLuong.IThongTinBangLuong;
 	hideSelectTime?: boolean;
 	dataThangProps?: number;
 	dataNamProps?: number;
 }
 const BangTongHop = (props: IProps) => {
 	const { idDonVi, typeView, dataBangLuong, hideSelectTime, dataNamProps, dataThangProps } = props;
-	const {
-		getModel,
-		handleView,
-		handleEdit,
-		dataQuyen,
-		handleUpdateTrangThaiBangLuong,
-		handleUpdateTrangThaiBangLuongLamThemGio,
-		page,
-		limit,
-		condition,
-	} = useModel('tochucnhansu.bangluong');
+	const { getModel, handleView, handleEdit, page, limit, condition, handleDuyetBangLuongDotMot } =
+		useModel('tochucnhansu.bangluong');
 
-	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
+	const [visibleFormYeuCau, setVisibleFormYeuCau] = useState<boolean>(false);
 
 	const [dataThang, setDataThang] = useState<number>(moment().month());
 	const [dataNam, setDataNam] = useState<number>(moment().year());
 
 	const trangThaiBangLuong =
-		typeView === ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO
-			? dataBangLuong?.trangThaiDuyetLamThem
-			: dataBangLuong?.trangThaiDuyet;
+		dataBangLuong?.duyetLanMot?.find((item) => item?.buoc === dataBangLuong?.buocHienTai)?.trangThaiDuyet ??
+		ETrangThaiDuyetLuong.CHO_XY_LY;
 
 	const getData = () => {
 		// @ts-ignore
@@ -146,22 +126,6 @@ const BangTongHop = (props: IProps) => {
 			console.log(e);
 		} finally {
 			Modal.destroyAll();
-		}
-	};
-
-	const handleDuyetBangLuong = async (
-		idDonViValue: string,
-		thang: any,
-		nam: any,
-		trangThai: ETrangThaiDuyetLuong,
-		typeBangLuong: ETypeView,
-		ghiChu?: string,
-		messageSuccess?: string,
-	) => {
-		if (typeView === ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO) {
-			handleUpdateTrangThaiBangLuongLamThemGio(idDonViValue, thang, nam, trangThai, ghiChu, messageSuccess, getData);
-		} else {
-			handleUpdateTrangThaiBangLuong(idDonViValue, thang, nam, trangThai, ghiChu, messageSuccess, getData);
 		}
 	};
 
@@ -282,15 +246,15 @@ const BangTongHop = (props: IProps) => {
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
-    {
-      title: 'Tiền PC và trợ cấp khác',
-      dataIndex: 'tienPhuCapKhac',
-      width: 150,
-      align: 'right',
-      hide: typeView !== ETypeView.BANG_LUONG,
-      onCell,
-      render: (val) => `${inputFormat(val ?? 0)} VND`,
-    },
+		{
+			title: 'Tiền PC và trợ cấp khác',
+			dataIndex: 'tienPhuCapKhac',
+			width: 150,
+			align: 'right',
+			hide: typeView !== ETypeView.BANG_LUONG,
+			onCell,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
+		},
 		{
 			title: 'Ghi chú',
 			dataIndex: 'ghiChu',
@@ -318,8 +282,23 @@ const BangTongHop = (props: IProps) => {
 									icon={<EyeOutlined />}
 								/>
 							</Tooltip>
-							<Tooltip title='Chỉnh sửa'>
+							<Tooltip
+								title={
+									!dataBangLuong?.quyenThaoTac ||
+									![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+										trangThaiBangLuong as ETrangThaiDuyetLuong,
+									)
+										? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+										: 'Chỉnh sửa'
+								}
+							>
 								<Button
+									disabled={
+										!dataBangLuong?.quyenThaoTac ||
+										![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+											trangThaiBangLuong as ETrangThaiDuyetLuong,
+										)
+									}
 									onClick={() => {
 										// setRecordChamCong(record);
 										// setVisibleModalChamCong(true);
@@ -413,33 +392,35 @@ const BangTongHop = (props: IProps) => {
 									</ButtonExtend>
 								</Dropdown>
 
-								{dataQuyen?.isGiamDoc ? (
+								{dataBangLuong?.quyenThaoTac && (
 									<>
 										<Popconfirm
-											title={`Bạn có chắc chắn muốn duyệt bảng lương của đơn vị ${
-												props?.dataBangLuong?.tenDonVi ?? ''
-											} ?`}
+											title={`Bạn có chắc chắn muốn duyệt bảng lương ?`}
 											disabled={
-												![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+												![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 													trangThaiBangLuong as ETrangThaiDuyetLuong,
 												)
 											}
 											onConfirm={() => {
-												handleDuyetBangLuong(
-													idDonVi,
+												handleDuyetBangLuongDotMot(
 													+(props?.dataBangLuong?.thang ?? 0),
 													+(props?.dataBangLuong?.nam ?? 0),
-													ETrangThaiDuyetLuong.DUYET,
-													typeView,
-													undefined,
-													undefined,
+													{ trangThaiDuyet: ETrangThaiDuyetLuong.DUYET },
 												);
 											}}
 										>
-											<Tooltip title='Duyệt bảng lương'>
+											<Tooltip
+												title={
+													![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+														trangThaiBangLuong as ETrangThaiDuyetLuong,
+													)
+														? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+														: 'Duyệt bảng lương'
+												}
+											>
 												<Button
 													disabled={
-														![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+														![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 															trangThaiBangLuong as ETrangThaiDuyetLuong,
 														)
 													}
@@ -452,50 +433,33 @@ const BangTongHop = (props: IProps) => {
 										</Popconfirm>
 										<Popconfirm
 											disabled={
-												![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+												![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 													trangThaiBangLuong as ETrangThaiDuyetLuong,
 												)
 											}
-											title={`Bạn có chắc chắn muốn yêu cầu đơn vị ${
-												props?.dataBangLuong?.tenDonVi ?? ''
-											} chỉnh sửa lại bảng lương ?`}
+											title={`Bạn có chắc chắn muốn yêu cầu chỉnh sửa lại bảng lương ?`}
 											onConfirm={() => {
-												setVisbleFormYeuCau(true);
+												setVisibleFormYeuCau(true);
 											}}
 										>
-											<Tooltip title='Yêu cầu chỉnh sửa'>
+											<Tooltip
+												title={
+													![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+														trangThaiBangLuong as ETrangThaiDuyetLuong,
+													)
+														? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+														: 'Yêu cầu chỉnh sửa'
+												}
+											>
 												<Button
 													disabled={
-														![ETrangThaiDuyetLuong.CHO_DUYET, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-															props?.dataBangLuong?.trangThaiDuyet as ETrangThaiDuyetLuong,
+														![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+															trangThaiBangLuong as ETrangThaiDuyetLuong,
 														)
 													}
 													icon={<CloseOutlined />}
 												>
 													Yêu cầu chỉnh sửa
-												</Button>
-											</Tooltip>
-										</Popconfirm>
-									</>
-								) : (
-									<>
-										<Popconfirm
-											title={'Bạn có chắc chắn muốn gửi bảng lương của đơn vị không?'}
-											onConfirm={() => {
-												handleDuyetBangLuong(
-													idDonVi,
-													+(props?.dataBangLuong?.thang ?? 0),
-													+(props?.dataBangLuong?.nam ?? 0),
-													ETrangThaiDuyetLuong.CHO_DUYET,
-													typeView,
-													undefined,
-													undefined,
-												);
-											}}
-										>
-											<Tooltip title='Gửi bảng lương'>
-												<Button icon={<SendOutlined />} type={'primary'}>
-													Gửi
 												</Button>
 											</Tooltip>
 										</Popconfirm>
@@ -563,37 +527,18 @@ const BangTongHop = (props: IProps) => {
 			<Modal
 				title={'Yêu cầu chỉnh sửa'}
 				visible={visibleFormYeuCau}
-				onCancel={() => setVisbleFormYeuCau(false)}
+				onCancel={() => setVisibleFormYeuCau(false)}
 				footer={null}
 			>
 				<Form
 					layout={'vertical'}
 					onFinish={(val) => {
-						if (typeView === ETypeView.LUONG_NGACH_BAC_PHU_CAP) {
-							handleDuyetBangLuong(
-								idDonVi,
-								+(props?.dataBangLuong?.thang ?? 0),
-								+(props?.dataBangLuong?.nam ?? 0),
-								ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
-								typeView,
-								val?.ghiChu,
-								undefined,
-							).then(() => {
-								setVisbleFormYeuCau(false);
-							});
-						} else {
-							handleUpdateTrangThaiBangLuongLamThemGio(
-								idDonVi,
-								+(props?.dataBangLuong?.thang ?? 0),
-								+(props?.dataBangLuong?.nam ?? 0),
-								ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
-								typeView,
-								val?.ghiChu,
-								undefined,
-							).then(() => {
-								setVisbleFormYeuCau(false);
-							});
-						}
+						handleDuyetBangLuongDotMot(+(props?.dataBangLuong?.thang ?? 0), +(props?.dataBangLuong?.nam ?? 0), {
+							trangThaiDuyet: ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
+							ghiChu: val?.ghiChu,
+						}).then(() => {
+							setVisibleFormYeuCau(false);
+						});
 					}}
 				>
 					<Form.Item name={'ghiChu'} label={'Lý do'} rules={[...rules?.required]}>
@@ -605,7 +550,7 @@ const BangTongHop = (props: IProps) => {
 						</Button>
 						<Button
 							onClick={() => {
-								setVisbleFormYeuCau(false);
+								setVisibleFormYeuCau(false);
 							}}
 						>
 							Đóng

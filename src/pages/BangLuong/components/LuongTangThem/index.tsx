@@ -18,7 +18,7 @@ const LuongTangThem = () => {
 			title={
 				<>
 					<div style={{ display: 'flex', justifyContent: 'space-between' }}>
-						<div>Lương tăng thêm</div>
+						<div>Thanh toán lương tăng thêm</div>
 						<Space>
 							<Select
 								value={dataThang + 1}

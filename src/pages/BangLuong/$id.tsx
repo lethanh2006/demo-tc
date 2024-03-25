@@ -112,20 +112,6 @@ const DetailBangChamCong = ({
 				)}
 			</Descriptions>
 
-			{/*<Steps current={currentStep} onChange={(val) => setCurrenStep(val)} style={{ marginBottom: 16 }}>*/}
-			{/*	{Object.values(ETypeView)?.map((val) => (*/}
-			{/*		<Step title={val} />*/}
-			{/*	))}*/}
-			{/*</Steps>*/}
-
-			{/*{currentStep === 0 && (*/}
-			{/*	<BangTongHop dataBangLuong={dataBangLuong} idDonVi={id} typeView={ETypeView.LUONG_NGACH_BAC_PHU_CAP} />*/}
-			{/*)}*/}
-			{/*{currentStep === 1 && (*/}
-			{/*	<BangTongHop dataBangLuong={dataBangLuong} idDonVi={id} typeView={ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO} />*/}
-			{/*)}*/}
-			{/*{currentStep === 2 && <BangTongHop dataBangLuong={dataBangLuong} idDonVi={id} typeView={ETypeView.BANG_LUONG} />}*/}
-
 			{query?.type === ELoaiBangLuong.LUONG_CO_BAN && (
 				<BangTongHop dataBangLuong={dataBangLuong} idDonVi={id} typeView={ETypeView.LUONG_NGACH_BAC_PHU_CAP} />
 			)}
@@ -134,7 +120,7 @@ const DetailBangChamCong = ({
 			)}
 			{query?.type === ELoaiBangLuong.LUONG_TANG_THEM && (
 				<>
-					<PhaseSecond idDonVi={id} dataBangLuong={dataBangLuong} />
+					<PhaseSecond idDonVi={id} />
 				</>
 			)}
 
