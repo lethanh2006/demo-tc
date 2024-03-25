@@ -49,3 +49,12 @@ export const MapColorETrangThaiDuyetLuong = {
 	[ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA]: 'red',
 	[ETrangThaiDuyetLuong.CHUA_GUI]: 'yellow',
 };
+
+
+export enum EStepBangLuongHai {
+  PHU_CAP_AN_TRUA = 'Phụ cấp ăn trưa',
+  PHU_CAP_TANG_THEM = 'Phụ cấp tăng thêm',
+  PHU_CAP_HOC_VIEN = 'Phụ cấp học viện',
+  PHU_CAP_QUY_CHE_KHOAN = 'Phụ cấp quy chế, khoán',
+  BANG_LUONG = 'Bảng lương',
+}
