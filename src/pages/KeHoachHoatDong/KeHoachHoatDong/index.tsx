@@ -106,6 +106,7 @@ const KeHoachHoatDongPage = () => {
 						?.join(', ')}
 				</ExpandText>
 			),
+			onCell,
 		},
 		{
 			title: 'Thời gian',
