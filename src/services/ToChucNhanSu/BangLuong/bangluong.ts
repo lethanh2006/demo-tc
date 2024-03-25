@@ -31,3 +31,16 @@ export async function exportBangLamThemGio(idDonVi?: string, thang?: any, nam?: 
 		responseType: 'arraybuffer',
 	});
 }
+
+
+export async function updateTrangThaiBangLuongDotMot( thang: any, nam: any, payload: any) {
+  return axios.put(`${ipTaiChinh}/bang-luong/trang-thai-luong-dot-mot/${thang}/${nam}`, {
+    ...payload,
+  });
+}
+
+export async function updateTrangThaiBangLuongDotHai( thang: any, nam: any, payload: any) {
+  return axios.put(`${ipTaiChinh}/bang-luong/trang-thai-luong-dot-hai/${thang}/${nam}`, {
+    ...payload,
+  });
+}

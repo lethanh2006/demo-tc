@@ -9,4 +9,12 @@ declare module Setting {
 		yeuCauTruongDonVi: boolean;
 		id: string;
 	}
+
+	export interface IThongTinBuocQuyTrinhDetail extends IRecordDataCauHinh {
+		ssoId: string;
+		nguoiDuyet: string;
+    thoiGianDuyet: string;
+		ghiChu: string;
+		trangThaiDuyet: string;
+	}
 }

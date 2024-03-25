@@ -6,7 +6,7 @@ import { type MucChi } from '../MucChi/typings';
 declare module BangLuong {
 	export interface IDsDonVi {
 		ten: string;
-    tenDonVi: string;
+		tenDonVi: string;
 		maDonVi: string;
 		_id: string;
 		soLuongNhanSu: number;
@@ -15,10 +15,32 @@ declare module BangLuong {
 		trangThaiDuyetDotHai: string;
 		trangThaiDuyetLamThem: string;
 		ghiChu: string;
-    ghiChuLamThemGio: string;
-    ghiChuLuongDotHai: string;
+		ghiChuLamThemGio: string;
+		ghiChuLuongDotHai: string;
 		thang: number;
 		nam: number;
+	}
+	export interface IThongTinBangLuong {
+		_id: string;
+		ghiChu: string;
+		nam: number;
+		thang: number;
+		duyetLanHai: Setting.IThongTinBuocQuyTrinhDetail[];
+		duyetLanMot: Setting.IThongTinBuocQuyTrinhDetail[];
+		quyTrinh: Setting.IRecordDataCauHinh[];
+		chotBangLuong: boolean;
+		createdAt: string;
+		updatedAt: string;
+		buocHienTai: number;
+		trangThaiDuyet: string;
+		buocHienTaiDotHai: number;
+		trangThaiDuyetDotHai: string;
+		quyenThaoTac: boolean;
+		quyenThaoTacDotHai: boolean;
+		ssoId: string;
+		hoTen: string;
+
+		[k: string]: any;
 	}
 	export interface Record {
 		_id: string;

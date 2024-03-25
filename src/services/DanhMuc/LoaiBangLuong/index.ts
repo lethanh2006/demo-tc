@@ -12,6 +12,6 @@ export async function getDataBangChamCongDonViAll(thang: any, nam: any) {
 export async function checkQuyenGiamDoc() {
 	return axios.get(`${ipNhanSu}/don-vi-can-bo-vi-tri/check-quyen`);
 }
-export async function getDetailData(idDonVi: string, thang: any, nam: any) {
-  return axios.get(`${ipTaiChinh}/bang-luong/don-vi/trang-thai-luong/${idDonVi}/${thang}/${nam}`);
+export async function getDetailData( thang: any, nam: any) {
+  return axios.get(`${ipTaiChinh}/bang-luong/trang-thai-luong/${thang}/${nam}`);
 }

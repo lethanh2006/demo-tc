@@ -41,10 +41,12 @@ export enum ETrangThaiDuyetLuong {
 	YEU_CAU_CHINH_SUA = 'Yêu cầu chỉnh sửa',
 	CHO_DUYET = 'Chờ duyệt',
 	CHUA_GUI = 'Chưa gửi',
+  CHO_XY_LY = "Chờ xử lý",
 }
 
 export const MapColorETrangThaiDuyetLuong = {
 	[ETrangThaiDuyetLuong.CHO_DUYET]: 'blue',
+	[ETrangThaiDuyetLuong.CHO_XY_LY]: 'blue',
 	[ETrangThaiDuyetLuong.DUYET]: 'green',
 	[ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA]: 'red',
 	[ETrangThaiDuyetLuong.CHUA_GUI]: 'yellow',
