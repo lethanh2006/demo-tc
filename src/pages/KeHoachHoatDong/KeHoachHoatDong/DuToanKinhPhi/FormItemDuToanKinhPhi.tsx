@@ -80,12 +80,13 @@ const FormItemDuToanKinhPhi = (props: {
 			dataIndex: 'donViTinh',
 			align: 'center',
 			width: 100,
-			render: (val, rec) => mapDonViTinh[val as EDonViTinh],
 			filterType: 'select',
 			filterData: Object.values(EDonViTinh).map((item) => ({
-				label: item,
-				value: mapDonViTinh[item as EDonViTinh],
+				label: mapDonViTinh[item as EDonViTinh],
+				value: item,
 			})),
+			render: (val, rec) =>
+				val === EDonViTinh.KHAC ? <>Khác ({rec?.donViTinhKhac})</> : mapDonViTinh[val as EDonViTinh],
 			onCell,
 		},
 		{
