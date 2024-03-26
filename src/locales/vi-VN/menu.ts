@@ -10,6 +10,7 @@ export default {
 	'menu.Thu.MucThu': 'Mức thu',
 	'menu.Thu.MucThu.MucThuChung': 'Danh sách mức thu',
 	'menu.Thu.MucThu.MucThuHocPhi': 'Chính sách học phí',
+	'menu.Thu.MucThu.HocPhiNhuCau': 'Học phí nhu cầu',
 	'menu.Thu.MucThu.MucThuKyTucXa': 'Chính sách ký túc xá',
 
 	'menu.Thu.UuDaiThanhToan': 'Ưu đãi thanh toán',
