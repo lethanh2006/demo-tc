@@ -21,7 +21,7 @@ const FormItemToChucCongViec = (props: {
 		handleEdit,
 		setVisibleForm,
 		visibleForm,
-		getModel,
+		getAllModel,
 		danhSach,
 		edit,
 		setEdit,
@@ -34,7 +34,7 @@ const FormItemToChucCongViec = (props: {
 	} = useModel('kehoachnam.tochuccongviec');
 	const { value = [], onChange, getData: getDataExternal, disabled } = props;
 
-	const getData = () => getModel({ keHoachHoatDongNamId: recKeHoachHoatDong?._id });
+	const getData = () => getAllModel(undefined, undefined, { keHoachHoatDongNamId: recKeHoachHoatDong?._id });
 
 	useEffect(() => {
 		if (recKeHoachHoatDong?._id) getData();
@@ -141,7 +141,7 @@ const FormItemToChucCongViec = (props: {
 				columns={columns}
 				size='small'
 				addStt
-				otherProps={{ pagination: false }}
+				otherProps={{ pagination: true }}
 				hasTotal
 			>
 				{!disabled ? (
