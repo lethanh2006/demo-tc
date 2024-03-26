@@ -23,7 +23,7 @@ const FormItemDuToanKinhPhi = (props: {
 		handleEdit,
 		setVisibleForm,
 		visibleForm,
-		getModel,
+		getAllModel,
 		danhSach,
 		setEdit,
 		deleteModel,
@@ -36,7 +36,7 @@ const FormItemDuToanKinhPhi = (props: {
 	} = useModel('kehoachnam.dutoankinhphi');
 	const { value = [], onChange, getData: getDataExternal, disabled } = props;
 
-	const getData = () => getModel({ keHoachHoatDongNamId: recKeHoachHoatDong?._id });
+	const getData = () => getAllModel(undefined, undefined, { keHoachHoatDongNamId: recKeHoachHoatDong?._id });
 
 	useEffect(() => {
 		if (recKeHoachHoatDong?._id) getData();
@@ -171,10 +171,11 @@ const FormItemDuToanKinhPhi = (props: {
 				addStt
 				otherProps={{
 					pagination: false,
+					scroll: { y: 250 },
 					summary: (pageData: KeHoachNam.IDuToanKinhPhi[]) => {
 						const tongTien = _.sumBy(pageData, (item) => item.dinhMuc * item.soLuong);
 						return (
-							<>
+							<Table.Summary fixed>
 								<Table.Summary.Row>
 									<Table.Summary.Cell align='center' index={0} colSpan={5}>
 										<b>Tổng tiền</b>
@@ -185,9 +186,8 @@ const FormItemDuToanKinhPhi = (props: {
 									<Table.Summary.Cell index={2} />
 									<Table.Summary.Cell index={3} />
 									<Table.Summary.Cell index={4} />
-									{!disabled ? <Table.Summary.Cell index={5} /> : null}
 								</Table.Summary.Row>
-							</>
+							</Table.Summary>
 						);
 					},
 				}}
