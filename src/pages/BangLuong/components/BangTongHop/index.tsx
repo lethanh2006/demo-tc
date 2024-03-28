@@ -73,6 +73,7 @@ const BangTongHop = (props: IProps) => {
 
 	const handleInitDataPage = async () => {
 		try {
+			FormWaiting('Đang khởi tạo bảng lương');
 			const res = await handleInitData(
 				dataThangProps ? dataThangProps + 1 : dataThang + 1,
 				dataNamProps ? dataNamProps : dataNam,
@@ -84,6 +85,8 @@ const BangTongHop = (props: IProps) => {
 			}
 		} catch (e) {
 			console.log(e);
+		} finally {
+			Modal.destroyAll();
 		}
 	};
 
@@ -192,7 +195,7 @@ const BangTongHop = (props: IProps) => {
 			dataIndex: 'tongThuNhap',
 			width: 150,
 			align: 'right',
-      sortable:true,
+			sortable: true,
 			hide: typeView !== ETypeView.LUONG_NGACH_BAC_PHU_CAP,
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
@@ -202,7 +205,7 @@ const BangTongHop = (props: IProps) => {
 			dataIndex: 'tienKhauTru',
 			width: 150,
 			align: 'right',
-      sortable:true,
+			sortable: true,
 			hide: typeView !== ETypeView.LUONG_NGACH_BAC_PHU_CAP,
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
@@ -212,7 +215,7 @@ const BangTongHop = (props: IProps) => {
 			dataIndex: 'thucLinh',
 			width: 150,
 			align: 'right',
-      sortable:true,
+			sortable: true,
 			hide: typeView !== ETypeView.LUONG_NGACH_BAC_PHU_CAP,
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
@@ -223,7 +226,7 @@ const BangTongHop = (props: IProps) => {
 			dataIndex: 'thucLinh',
 			width: 150,
 			align: 'right',
-      sortable:true,
+			sortable: true,
 			hide: typeView !== ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO,
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
@@ -232,7 +235,7 @@ const BangTongHop = (props: IProps) => {
 			title: 'Tổng cộng tiền làm ngoài giờ',
 			dataIndex: 'tienOT',
 			width: 150,
-      sortable:true,
+			sortable: true,
 			align: 'right',
 			hide: typeView !== ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO,
 			onCell,
@@ -251,7 +254,7 @@ const BangTongHop = (props: IProps) => {
 		{
 			title: 'Tổng số',
 			dataIndex: 'tongSo',
-      sortable:true,
+			sortable: true,
 			width: 150,
 			align: 'right',
 			hide: typeView !== ETypeView.BANG_LUONG,
@@ -261,7 +264,7 @@ const BangTongHop = (props: IProps) => {
 		{
 			title: 'Lương và phụ cấp theo lương',
 			dataIndex: 'thucLinh',
-      sortable:true,
+			sortable: true,
 			width: 150,
 			align: 'right',
 			hide: typeView !== ETypeView.BANG_LUONG,
@@ -272,7 +275,7 @@ const BangTongHop = (props: IProps) => {
 			title: 'Tiền thưởng/Làm thêm giờ',
 			dataIndex: 'tienOT',
 			width: 150,
-      sortable:true,
+			sortable: true,
 			align: 'right',
 			hide: typeView !== ETypeView.BANG_LUONG,
 			onCell,
@@ -281,7 +284,7 @@ const BangTongHop = (props: IProps) => {
 		{
 			title: 'Tiền PC và trợ cấp khác',
 			dataIndex: 'tienPhuCapKhac',
-      sortable:true,
+			sortable: true,
 			width: 150,
 			align: 'right',
 			hide: typeView !== ETypeView.BANG_LUONG,
@@ -376,7 +379,7 @@ const BangTongHop = (props: IProps) => {
 				Form={FormTable}
 				dependencies={[dataThang, dataNam, page, limit, condition]}
 				widthDrawer={800}
-				formProps={{ idDonVi: idDonVi,dataThang:dataThangProps??dataThang,dataNam:dataNamProps??dataNam }}
+				formProps={{ idDonVi: idDonVi, dataThang: dataThangProps ?? dataThang, dataNam: dataNamProps ?? dataNam }}
 				otherButtons={[
 					<>
 						{typeView === ETypeView.BANG_LUONG && (
