@@ -6,16 +6,15 @@ import { ELoaiLamThemGio } from '@/services/ToChucNhanSu/BangLuong/constants';
 import { last } from 'lodash';
 import type { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import { history } from 'umi';
 
-const FormLuongTheoNgach = (props: { idDonVi?: string; [key: string]: any }) => {
+const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?: any; [key: string]: any }) => {
 	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel } = useModel('tochucnhansu.bangluong');
 
 	const [form] = Form.useForm();
 
 	const getData = () => {
 		// @ts-ignore
-		getModel({ idDonVi: props?.idDonVi, thang: +history?.location?.query?.thang, nam: +history?.location?.query?.nam });
+    getModel({ idDonVi: props?.idDonVi, thang: props?.dataThang+1, nam: props?.dataNam });
 		// getModel();
 	};
 

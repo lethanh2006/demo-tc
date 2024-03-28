@@ -1,6 +1,13 @@
 import TableBase from '@/components/Table';
-import { Button, Dropdown, Form, Input, Menu, Modal, Popconfirm, Select, Space, Tooltip } from 'antd';
-import { CheckOutlined, CloseOutlined, EditOutlined, ExportOutlined, EyeOutlined } from '@ant-design/icons';
+import { Button, Dropdown, Form, Input, Menu, message, Modal, Popconfirm, Select, Space, Tooltip } from 'antd';
+import {
+	CheckOutlined,
+	CloseOutlined,
+	EditOutlined,
+	ExportOutlined,
+	EyeOutlined,
+	PlayCircleOutlined,
+} from '@ant-design/icons';
 import { IColumn } from '@/components/Table/typing';
 import { useModel } from '@@/plugin-model/useModel';
 import { inputFormat } from '@/utils/utils';
@@ -16,6 +23,7 @@ import {
 	exportBangLamThemGio,
 	exportBangLuong,
 	exportBangLuongNgachBac,
+	handleInitData,
 } from '@/services/ToChucNhanSu/BangLuong/bangluong';
 import fileDownload from 'js-file-download';
 import FormWaiting from '@/components/Loading/FormWaiting';
@@ -62,6 +70,22 @@ const BangTongHop = (props: IProps) => {
 			setDataNam(dataNamProps);
 		}
 	}, [dataNamProps, dataThangProps]);
+
+	const handleInitDataPage = async () => {
+		try {
+			const res = await handleInitData(
+				dataThangProps ? dataThangProps + 1 : dataThang + 1,
+				dataNamProps ? dataNamProps : dataNam,
+				{ idDonVi: idDonVi },
+			);
+			if (res) {
+				message.success('Khởi tạo thành công');
+				getData();
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	};
 
 	const handleExportBangLuong = async () => {
 		try {
@@ -168,6 +192,7 @@ const BangTongHop = (props: IProps) => {
 			dataIndex: 'tongThuNhap',
 			width: 150,
 			align: 'right',
+      sortable:true,
 			hide: typeView !== ETypeView.LUONG_NGACH_BAC_PHU_CAP,
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
@@ -177,6 +202,7 @@ const BangTongHop = (props: IProps) => {
 			dataIndex: 'tienKhauTru',
 			width: 150,
 			align: 'right',
+      sortable:true,
 			hide: typeView !== ETypeView.LUONG_NGACH_BAC_PHU_CAP,
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
@@ -186,6 +212,7 @@ const BangTongHop = (props: IProps) => {
 			dataIndex: 'thucLinh',
 			width: 150,
 			align: 'right',
+      sortable:true,
 			hide: typeView !== ETypeView.LUONG_NGACH_BAC_PHU_CAP,
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
@@ -196,6 +223,7 @@ const BangTongHop = (props: IProps) => {
 			dataIndex: 'thucLinh',
 			width: 150,
 			align: 'right',
+      sortable:true,
 			hide: typeView !== ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO,
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
@@ -204,6 +232,7 @@ const BangTongHop = (props: IProps) => {
 			title: 'Tổng cộng tiền làm ngoài giờ',
 			dataIndex: 'tienOT',
 			width: 150,
+      sortable:true,
 			align: 'right',
 			hide: typeView !== ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO,
 			onCell,
@@ -222,6 +251,7 @@ const BangTongHop = (props: IProps) => {
 		{
 			title: 'Tổng số',
 			dataIndex: 'tongSo',
+      sortable:true,
 			width: 150,
 			align: 'right',
 			hide: typeView !== ETypeView.BANG_LUONG,
@@ -231,6 +261,7 @@ const BangTongHop = (props: IProps) => {
 		{
 			title: 'Lương và phụ cấp theo lương',
 			dataIndex: 'thucLinh',
+      sortable:true,
 			width: 150,
 			align: 'right',
 			hide: typeView !== ETypeView.BANG_LUONG,
@@ -241,6 +272,7 @@ const BangTongHop = (props: IProps) => {
 			title: 'Tiền thưởng/Làm thêm giờ',
 			dataIndex: 'tienOT',
 			width: 150,
+      sortable:true,
 			align: 'right',
 			hide: typeView !== ETypeView.BANG_LUONG,
 			onCell,
@@ -249,6 +281,7 @@ const BangTongHop = (props: IProps) => {
 		{
 			title: 'Tiền PC và trợ cấp khác',
 			dataIndex: 'tienPhuCapKhac',
+      sortable:true,
 			width: 150,
 			align: 'right',
 			hide: typeView !== ETypeView.BANG_LUONG,
@@ -343,7 +376,7 @@ const BangTongHop = (props: IProps) => {
 				Form={FormTable}
 				dependencies={[dataThang, dataNam, page, limit, condition]}
 				widthDrawer={800}
-				formProps={{ idDonVi: idDonVi }}
+				formProps={{ idDonVi: idDonVi,dataThang:dataThangProps??dataThang,dataNam:dataNamProps??dataNam }}
 				otherButtons={[
 					<>
 						{typeView === ETypeView.BANG_LUONG && (
@@ -391,6 +424,33 @@ const BangTongHop = (props: IProps) => {
 										Xuất dữ liệu
 									</ButtonExtend>
 								</Dropdown>
+								<Popconfirm
+									title={'Trong quá trình khởi tạo có thể dữ liệu đã khởi tạo trước bị xoá, bạn muốn khởi tạo lại?'}
+									onConfirm={() => {
+										handleInitDataPage();
+									}}
+								>
+									<ButtonExtend
+										disabled={
+											!dataBangLuong?.quyenThaoTac ||
+											![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+												trangThaiBangLuong as ETrangThaiDuyetLuong,
+											)
+										}
+										className={'btn-success'}
+										icon={<PlayCircleOutlined />}
+										tooltip={
+											!dataBangLuong?.quyenThaoTac ||
+											![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+												trangThaiBangLuong as ETrangThaiDuyetLuong,
+											)
+												? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+												: 'Khởi tạo'
+										}
+									>
+										Khởi tạo
+									</ButtonExtend>
+								</Popconfirm>
 
 								{dataBangLuong?.quyenThaoTac && (
 									<>

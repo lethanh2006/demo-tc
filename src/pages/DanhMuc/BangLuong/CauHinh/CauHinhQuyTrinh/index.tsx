@@ -23,7 +23,7 @@ const CauHinhQuyTrinh = () => {
 	const getData = () => {
 		fetchSettingMapModel(SettingKey.QUY_TRINH_DUYET_LUONG).then(() => {
 			const dataQuyTrinh = settingMap?.QUY_TRINH_DUYET_LUONG?.value ?? [];
-			setDataCauHinhQuyTrinhThanhToan(dataQuyTrinh?.map((val: any) => ({ ...val, id: nanoid() })));
+			setDataCauHinhQuyTrinhThanhToan(dataQuyTrinh?.map((val: any) => ({ ...val })));
 		});
 	};
 
