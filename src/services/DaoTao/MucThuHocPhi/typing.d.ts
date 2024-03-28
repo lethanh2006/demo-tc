@@ -39,6 +39,9 @@ declare module MucThuHocPhi {
 		_id: string;
 		maNamHoc: string;
 		namHoc?: NamHoc.IRecord;
+		listMaNganh?: string[];
+		listMaLoaiKhoaNganh?: string[];
+
 		mucThuGoc: number;
 		mucTinChi: Partial<TSiSoToiThieu>[];
 		mienGiamSiSo?: Partial<TMienGiam>[];
@@ -51,6 +54,7 @@ declare module MucThuHocPhi {
 
 	export type TMienGiam = {
 		siSo: number;
+		soTinChi: number;
 		phanTramMienGiam: number;
 	};
 }

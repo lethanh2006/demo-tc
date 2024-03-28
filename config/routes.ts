@@ -55,7 +55,7 @@
 					{
 						name: 'HocPhiNhuCau',
 						path: './hoc-phi-nhu-cau',
-						component: './DaoTao/MucThuHocPhi/HocPhiNhuCau.tsx',
+						component: './DaoTao/MucThuHocPhi/HocPhiNhuCau',
 					},
 					{
 						name: 'MucThuKyTucXa',
