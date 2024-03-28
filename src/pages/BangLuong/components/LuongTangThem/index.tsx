@@ -4,13 +4,27 @@ import MyDatePicker from '@/components/MyDatePicker';
 import moment from 'moment/moment';
 import { useEffect, useState } from 'react';
 import { history } from 'umi';
+import {SettingKey} from "@/services/Setting/constants";
+import {useModel} from "@@/plugin-model/useModel";
 
 const LuongTangThem = () => {
 	const [dataThang, setDataThang] = useState(moment().month());
 	const [dataNam, setDataNam] = useState(moment().year());
-
+  const { fetchSettingMapModel, settingMap, } = useModel('danhmuc.loaibangluong');
 	useEffect(() => {
-		history.push(`/chi/luong-tang-them?thang=${dataThang+1}&nam=${dataNam}`);
+    fetchSettingMapModel(SettingKey.NGAY_QUYET_TOAN).then(() => {
+   const ngayQuyetToan=settingMap?.NGAY_QUYET_TOAN?.value??1;
+
+   //nếu ngày hiện tại nhỏ hơn nagyf quyêết toán thì lấy tháng -1
+   if (moment().date()<ngayQuyetToan){
+     setDataThang(dataThang)
+     history.push(`/chi/luong-tang-them?thang=${dataThang}&nam=${dataNam}`);
+   }else {
+     setDataThang(dataThang+1)
+     history.push(`/chi/luong-tang-them?thang=${dataThang+1}&nam=${dataNam}`);
+   }
+    });
+
 	}, [dataThang,dataNam]);
 
 	return (
@@ -21,9 +35,9 @@ const LuongTangThem = () => {
 						<div>Thanh toán lương tăng thêm</div>
 						<Space>
 							<Select
-								value={dataThang + 1}
+								value={dataThang}
 								onChange={(value) => {
-									setDataThang(value - 1);
+									setDataThang(value );
 								}}
 								placeholder={'Chọn tháng'}
 								options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({

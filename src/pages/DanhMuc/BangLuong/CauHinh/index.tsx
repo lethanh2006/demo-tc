@@ -5,26 +5,30 @@ import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { SettingKey } from '@/services/Setting/constants';
 import CauHinhPhuCap from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhPhuCap';
-import CauHinhQuyTrinh from "@/pages/DanhMuc/BangLuong/CauHinh/CauHinhQuyTrinh";
-import NguoiKy from "@/pages/DanhMuc/BangLuong/CauHinh/NguoiKy";
+import CauHinhQuyTrinh from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhQuyTrinh';
+import NguoiKy from '@/pages/DanhMuc/BangLuong/CauHinh/NguoiKy';
 const { Panel } = Collapse;
 const CauHinh = () => {
 	const { fetchSettingMapModel, settingMap, updateSettingModel, loading } = useModel('danhmuc.loaibangluong');
 	const [form] = Form.useForm();
 
-	const getData = () => {
+	const getData = async () => {
 		fetchSettingMapModel(SettingKey.LUONG_CO_BAN).then(() => {
 			form.setFieldsValue({ [SettingKey.LUONG_CO_BAN]: settingMap?.LUONG_CO_BAN?.value });
 		});
 		fetchSettingMapModel(SettingKey.KHAU_TRU).then(() => {
 			form.setFieldsValue({ [SettingKey.KHAU_TRU]: settingMap?.KHAU_TRU?.value });
 		});
+		fetchSettingMapModel(SettingKey.NGAY_QUYET_TOAN).then(() => {
+			form.setFieldsValue({ [SettingKey.NGAY_QUYET_TOAN]: settingMap?.NGAY_QUYET_TOAN?.value });
+		});
 	};
 
 	const onFinish = async (value: any) => {
 		try {
-			updateSettingModel({ key: SettingKey.LUONG_CO_BAN, value: value?.[SettingKey.LUONG_CO_BAN] });
-			updateSettingModel({ key: SettingKey.KHAU_TRU, value: value?.[SettingKey.KHAU_TRU] });
+			await updateSettingModel({ key: SettingKey.LUONG_CO_BAN, value: value?.[SettingKey.LUONG_CO_BAN] });
+			await updateSettingModel({ key: SettingKey.KHAU_TRU, value: value?.[SettingKey.KHAU_TRU] });
+			await updateSettingModel({ key: SettingKey.NGAY_QUYET_TOAN, value: value?.[SettingKey.NGAY_QUYET_TOAN] });
 
 			getData();
 		} catch (e) {
@@ -69,6 +73,18 @@ const CauHinh = () => {
 											/>
 										</Form.Item>
 									</Col>
+									<Col span={8}>
+										<Form.Item name={SettingKey.NGAY_QUYET_TOAN} label={'Ngày quyết toán'} rules={[...rules.required]}>
+											<InputNumber
+												// formatter={inputFormat}
+												// parser={inputParse}
+												style={{ width: '100%' }}
+												max={29}
+												min={0}
+												placeholder={'Nhập ngày quyết toán'}
+											/>
+										</Form.Item>
+									</Col>
 								</Row>
 								<div className='form-footer'>
 									<Button htmlType='submit' type='primary'>
@@ -80,12 +96,12 @@ const CauHinh = () => {
 						<Panel header='Phụ cấp ăn trưa' key='2'>
 							<CauHinhPhuCap />
 						</Panel>
-            <Panel header='Cấu hình quy trình' key='3'>
-              <CauHinhQuyTrinh />
-            </Panel>
-            <Panel header='Người ký' key='4'>
-              <NguoiKy />
-            </Panel>
+						<Panel header='Cấu hình quy trình' key='3'>
+							<CauHinhQuyTrinh />
+						</Panel>
+						<Panel header='Người ký' key='4'>
+							<NguoiKy />
+						</Panel>
 					</Collapse>
 				</Spin>
 			</Card>
