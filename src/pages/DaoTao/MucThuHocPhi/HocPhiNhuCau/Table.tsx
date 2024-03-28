@@ -14,7 +14,8 @@ const TableHocPhiNhuCau = (props: { input?: Partial<MucThuHocPhi.IHocPhiNhuCau>;
 		let hp = (input?.mucThuGoc || 0) * soTinChi;
 		if (siSo < siSoChuan) hp *= siSoChuan / siSo;
 		if (isMienGiam) {
-			const mienGiam = input?.mienGiamSiSo?.find((item) => item.siSo === siSo)?.phanTramMienGiam ?? 0;
+			const mienGiam =
+				input?.mienGiamSiSo?.find((item) => item.siSo === siSo && item.soTinChi === soTinChi)?.phanTramMienGiam ?? 0;
 			hp -= (mienGiam * hp) / 100;
 		}
 		return `${inputFormat(Math.round(hp))} VND`;
@@ -31,52 +32,56 @@ const TableHocPhiNhuCau = (props: { input?: Partial<MucThuHocPhi.IHocPhiNhuCau>;
 			title: 'Số sinh viên / lớp',
 			dataIndex: 'index',
 			align: 'center',
-			width: 100,
+			width: 90,
 			fixed: 'left',
-		},
-		{
-			title: 'Miễn giảm',
-			width: 120,
-			render: (__, rec) => (
-				<>
-					<Form.Item
-						name={['mienGiamSiSo', rec.index - 1, 'phanTramMienGiam']}
-						rules={[...rules.number(100, 0, false)]}
-						noStyle
-					>
-						<InputNumber
-							style={{ width: '100%' }}
-							min={0}
-							max={100}
-							onChange={(val) => onChangePercent(val || 0, rec.index - 1)}
-							addonAfter='%'
-							placeholder='--'
-						/>
-					</Form.Item>
-					<Form.Item name={['mienGiamSiSo', rec.index - 1, 'siSo']} hidden />
-				</>
-			),
 		},
 	];
 
-	_.range(0, 3).forEach((val) => {
+	_.range(0, 3).forEach((stc) => {
 		const cols: IColumn<{ index: number }>[] = [
 			{
 				title: 'Học phí',
 				width: 120,
 				align: 'right',
-				render: (__, rec) => renderHocPhi(val + 2, rec.index),
+				render: (__, rec) => renderHocPhi(stc + 2, rec.index),
+			},
+			{
+				title: 'Miễn giảm',
+				width: 100,
+				render: (__, rec) =>
+					rec.index <= 15 ? (
+						<>
+							<Form.Item
+								name={['mienGiamSiSo', (rec.index - 1) * 3 + stc, 'phanTramMienGiam']}
+								rules={[...rules.number(100, 0, false)]}
+								noStyle
+							>
+								<InputNumber
+									style={{ width: '100%' }}
+									min={0}
+									max={100}
+									onChange={(val1) => onChangePercent(val1 || 0, (rec.index - 1) * 3 + stc)}
+									addonAfter='%'
+									placeholder='--'
+								/>
+							</Form.Item>
+							<Form.Item name={['mienGiamSiSo', (rec.index - 1) * 3 + stc, 'siSo']} hidden />
+							<Form.Item name={['mienGiamSiSo', (rec.index - 1) * 3 + stc, 'soTinChi']} hidden />
+						</>
+					) : (
+						'--'
+					),
 			},
 			{
 				title: 'Sau miễn giảm',
 				width: 120,
 				align: 'right',
-				render: (__, rec) => <span className='text-success'>{renderHocPhi(val + 2, rec.index, true)}</span>,
+				render: (__, rec) => <span className='text-success'>{renderHocPhi(stc + 2, rec.index, true)}</span>,
 			},
 		];
-		columns.splice(2 + val, 0, {
-			title: `Lớp ${val + 2} tín chỉ`,
-			width: 240,
+		columns.splice(2 + stc, 0, {
+			title: `Lớp ${stc + 2} tín chỉ`,
+			width: 340,
 			children: cols,
 		});
 	});
