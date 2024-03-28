@@ -1,6 +1,6 @@
 import { IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
-import { Button, Dropdown, Form, Input, Menu, message, Modal, Popconfirm, Tooltip } from 'antd';
+import { Button, Dropdown, Form, Input, Menu, Modal, Popconfirm, Tooltip } from 'antd';
 import { useState } from 'react';
 import TableBase from '@/components/Table';
 import { useModel } from 'umi';
@@ -15,7 +15,9 @@ import ModalExport from '@/components/Table/Export';
 
 const BangLuongP2 = (props: { idDonVi?: string }) => {
 	const { dataBangLuong, handleDuyetBangLuongDotHai } = useModel('tochucnhansu.bangluong');
-	const { getModel, page, limit, condition } = useModel('tochucnhansu.bangluongphasesecond');
+	const { getModel, page, limit, condition, handleExportMauNganHangModel } = useModel(
+		'tochucnhansu.bangluongphasesecond',
+	);
 	const [visibleExport, setVisibleExport] = useState(false);
 	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
 
@@ -134,8 +136,8 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 											key: '4',
 											icon: <ExportOutlined />,
 											onClick: () => {
-												message.info('Tính năng đang phát triển');
-												// handleExportMauNganHangModel()
+												// message.info('Tính năng đang phát triển');
+												handleExportMauNganHangModel();
 											},
 										},
 									]}
@@ -152,75 +154,117 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 							</ButtonExtend>
 						</Dropdown>
 
-						{dataBangLuong?.quyenThaoTacDotHai && (
+						{dataBangLuong?.quyenThaoTacDotHai && dataBangLuong?.buocHienTai > 1 && (
 							<>
-								<Popconfirm
-									title={`Bạn có chắc chắn muốn duyệt bảng lương tăng thêm ?`}
-									disabled={
-										![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-											trangThaiBangLuong as ETrangThaiDuyetLuong,
-										)
-									}
-									onConfirm={() => {
-										handleDuyetBangLuongDotHai(+(dataBangLuong?.thang ?? 0), +(dataBangLuong?.nam ?? 0), {
-											trangThaiDuyet: ETrangThaiDuyetLuong.DUYET,
-										});
-									}}
-								>
-									<Tooltip
-										title={
-											![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-												trangThaiBangLuong as ETrangThaiDuyetLuong,
-											)
-												? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-												: 'Duyệt bảng lương'
-										}
-									>
-										<Button
+								{dataBangLuong?.buocHienTai > 1 ? (
+									<>
+										<Popconfirm
+											title={`Bạn có chắc chắn muốn duyệt bảng lương tăng thêm ?`}
 											disabled={
 												![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 													trangThaiBangLuong as ETrangThaiDuyetLuong,
 												)
 											}
-											type={'primary'}
-											icon={<CheckOutlined />}
+											onConfirm={() => {
+												handleDuyetBangLuongDotHai(+(dataBangLuong?.thang ?? 0), +(dataBangLuong?.nam ?? 0), {
+													trangThaiDuyet: ETrangThaiDuyetLuong.DUYET,
+												});
+											}}
 										>
-											Duyệt
-										</Button>
-									</Tooltip>
-								</Popconfirm>
-								<Popconfirm
-									disabled={
-										![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-											trangThaiBangLuong as ETrangThaiDuyetLuong,
-										)
-									}
-									title={`Bạn có chắc chắn muốn yêu cầu chỉnh sửa lại bảng lương tăng thêm ?`}
-									onConfirm={() => {
-										setVisbleFormYeuCau(true);
-									}}
-								>
-									<Tooltip
-										title={
-											![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-												trangThaiBangLuong as ETrangThaiDuyetLuong,
-											)
-												? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-												: 'Yêu cầu chỉnh sửa'
-										}
-									>
-										<Button
+											<Tooltip
+												title={
+													![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+														trangThaiBangLuong as ETrangThaiDuyetLuong,
+													)
+														? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+														: 'Duyệt bảng lương'
+												}
+											>
+												<Button
+													disabled={
+														![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+															trangThaiBangLuong as ETrangThaiDuyetLuong,
+														)
+													}
+													type={'primary'}
+													icon={<CheckOutlined />}
+												>
+													Duyệt
+												</Button>
+											</Tooltip>
+										</Popconfirm>
+										<Popconfirm
 											disabled={
 												![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 													trangThaiBangLuong as ETrangThaiDuyetLuong,
 												)
 											}
-											icon={<CloseOutlined />}
+											title={`Bạn có chắc chắn muốn yêu cầu chỉnh sửa lại bảng thanh toán lương tăng thêm ?`}
+											onConfirm={() => {
+												setVisbleFormYeuCau(true);
+											}}
 										>
-											Yêu cầu chỉnh sửa
-										</Button>
-									</Tooltip>
-								</Popconfirm>
+											<Tooltip
+												title={
+													![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+														trangThaiBangLuong as ETrangThaiDuyetLuong,
+													)
+														? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+														: 'Yêu cầu chỉnh sửa'
+												}
+											>
+												<Button
+													disabled={
+														![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+															trangThaiBangLuong as ETrangThaiDuyetLuong,
+														)
+													}
+													icon={<CloseOutlined />}
+												>
+													Yêu cầu chỉnh sửa
+												</Button>
+											</Tooltip>
+										</Popconfirm>
+									</>
+								) : (
+									<>
+										<Popconfirm
+											title={`Bạn có chắc chắn muốn duyệt bảng lương tăng thêm ?`}
+											disabled={
+												![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+													trangThaiBangLuong as ETrangThaiDuyetLuong,
+												)
+											}
+											onConfirm={() => {
+												handleDuyetBangLuongDotHai(+(dataBangLuong?.thang ?? 0), +(dataBangLuong?.nam ?? 0), {
+													trangThaiDuyet: ETrangThaiDuyetLuong.DUYET,
+												});
+											}}
+										>
+											<Tooltip
+												title={
+													![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+														trangThaiBangLuong as ETrangThaiDuyetLuong,
+													)
+														? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+														: 'Gửi bảng lương'
+												}
+											>
+												<Button
+													disabled={
+														![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+															trangThaiBangLuong as ETrangThaiDuyetLuong,
+														)
+													}
+													type={'primary'}
+													icon={<CheckOutlined />}
+												>
+													Gửi
+												</Button>
+											</Tooltip>
+										</Popconfirm>
+									</>
+								)}
 							</>
 						)}
 					</>,

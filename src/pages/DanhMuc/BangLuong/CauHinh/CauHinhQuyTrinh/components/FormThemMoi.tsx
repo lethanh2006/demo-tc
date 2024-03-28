@@ -26,7 +26,7 @@ const FormThemMoi = () => {
 			if (editCauHinhQuyTrinhThanhToan) {
 				dataRes?.forEach((item, index) => {
 					if (item?.id === recordCauHinhQuyTrinhThanhToan?.id) {
-						dataRes?.splice(index, 1, { ...values, id: nanoid() });
+						dataRes?.splice(index, 1, { ...values, id: recordCauHinhQuyTrinhThanhToan?.id ?? nanoid() });
 					}
 				});
 			} else {

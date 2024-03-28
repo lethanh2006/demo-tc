@@ -130,7 +130,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						<Form.Item name={'heSoDanhGia'} hidden />
 						<Form.Item name={'heSoDanhGiaId'} label={'Hệ số đánh giá kết quả công việc'}>
 							<SelectHeSoHieuQua
-								disabled
+								disabled={isView}
 								onChange={(value, option) => {
 									const rawData: HeSoDanhGiaHieuQuaCongViec.IRecord =
 										option?.rawData as HeSoDanhGiaHieuQuaCongViec.IRecord;

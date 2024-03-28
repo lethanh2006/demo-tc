@@ -2,9 +2,8 @@ import { Button, Card, Col, Divider, Form, Input, InputNumber, Row, Typography }
 import { useEffect } from 'react';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
-import { history } from '@@/core/history';
 
-const FormBangLuong = (props: { idDonVi?: string,[key: string]: any }) => {
+const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any; [key: string]: any }) => {
 	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel } = useModel('tochucnhansu.bangluong');
 	const [form] = Form.useForm();
 	const isHasSoTienCong = !!record?.soTienCongLaoDongTheoHopDong;
@@ -19,7 +18,7 @@ const FormBangLuong = (props: { idDonVi?: string,[key: string]: any }) => {
 
 	const getData = () => {
 		// @ts-ignore
-		getModel({ idDonVi: props?.idDonVi, thang: +history?.location?.query?.thang, nam: +history?.location?.query?.nam });
+		getModel({ idDonVi: props?.idDonVi, thang: props?.dataThang+1, nam: props?.dataNam });
 		// getModel();
 	};
 
@@ -32,18 +31,30 @@ const FormBangLuong = (props: { idDonVi?: string,[key: string]: any }) => {
 	};
 
 	useEffect(() => {
-		form.setFieldsValue({
-			tongSo:
-				(luongSauOt ?? 0) +
-				// (thucLinh ?? 0) +
-				(soTienCongLaoDongTheoHopDong ?? 0) +
-				(tienOT ?? 0) +
-				(tienThuong ?? 0) +
-				(tienPhuCapKhac ?? 0) +
-				(tienKhoan ?? 0) +
-				(tienHocBong ?? 0),
-		});
-	}, [luongSauOt, thucLinh, soTienCongLaoDongTheoHopDong, tienThuong, tienOT, tienPhuCapKhac, tienKhoan, tienHocBong]);
+		if (edit) {
+			form.setFieldsValue({
+				tongSo:
+					// (luongSauOt ?? 0) +
+					(thucLinh ?? 0) +
+					(soTienCongLaoDongTheoHopDong ?? 0) +
+					(tienOT ?? 0) +
+					(tienThuong ?? 0) +
+					(tienPhuCapKhac ?? 0) +
+					(tienKhoan ?? 0) +
+					(tienHocBong ?? 0),
+			});
+		}
+	}, [
+		luongSauOt,
+		thucLinh,
+		soTienCongLaoDongTheoHopDong,
+		tienThuong,
+		tienOT,
+		tienPhuCapKhac,
+		tienKhoan,
+		tienHocBong,
+		edit,
+	]);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -99,17 +110,17 @@ const FormBangLuong = (props: { idDonVi?: string,[key: string]: any }) => {
 								/>
 							</Form.Item>
 						</Col>
-						<Col span={12} sm={24} lg={12}>
-							<Form.Item name={'luongSauOt'} label={'Lương và phụ cấp theo lương (2=3+6)'}>
-								<InputNumber
-									disabled
-									style={{ width: '100%' }}
-									formatter={inputFormat}
-									parser={inputParse}
-									placeholder={'Lương và phụ cấp theo lương'}
-								/>
-							</Form.Item>
-						</Col>
+						{/*<Col span={12} sm={24} lg={12}>*/}
+						{/*	<Form.Item name={'luongSauOt'} label={'Lương và phụ cấp theo lương (2=3+6)'}>*/}
+						{/*		<InputNumber*/}
+						{/*			disabled*/}
+						{/*			style={{ width: '100%' }}*/}
+						{/*			formatter={inputFormat}*/}
+						{/*			parser={inputParse}*/}
+						{/*			placeholder={'Lương và phụ cấp theo lương'}*/}
+						{/*		/>*/}
+						{/*	</Form.Item>*/}
+						{/*</Col>*/}
 						<Col span={12} sm={24} lg={12}>
 							<Form.Item name={'thucLinh'} label={'Lương và phụ cấp theo lương (3)'}>
 								<InputNumber
