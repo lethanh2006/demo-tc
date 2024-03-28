@@ -53,6 +53,11 @@
 						component: './DaoTao/MucThuHocPhi',
 					},
 					{
+						name: 'HocPhiNhuCau',
+						path: './hoc-phi-nhu-cau',
+						component: './DaoTao/MucThuHocPhi/HocPhiNhuCau',
+					},
+					{
 						name: 'MucThuKyTucXa',
 						path: './ky-tuc-xa',
 						component: './Slink/MucThu',

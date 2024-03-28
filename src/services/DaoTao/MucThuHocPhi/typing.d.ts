@@ -1,7 +1,6 @@
-import type { NganhDaoTao } from '@/services/DanhMucHeThong/Nganh/typings';
-import type { NamHoc } from '@/services/NamHoc/NamHoc/typings';
-import type { MucThuTaiChinh } from '@/services/TaiChinh/MucThu/typing';
+import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import type { ECurrency } from '@/services/TaiChinh/constant';
+import type { NganhDaoTao } from '../Nganh/typing';
 
 declare module MucThuHocPhi {
 	export interface IRecord {
@@ -18,7 +17,7 @@ declare module MucThuHocPhi {
 		nganh?: NganhDaoTao.IRecordCoSo;
 
 		maMucThuCoBan: string;
-		mucThuCoBan?: MucThuTaiChinh.IRecord;
+		mucThuCoBan?: MucThu.IRecord;
 		// Giống bên tài chính
 		currency: ECurrency;
 		unitAmount: number;
@@ -35,4 +34,27 @@ declare module MucThuHocPhi {
 		danhSachMaNganh?: string[];
 		danhSachMaKhoa?: string[];
 	}
+
+	export interface IHocPhiNhuCau {
+		_id: string;
+		maNamHoc: string;
+		namHoc?: NamHoc.IRecord;
+		listMaNganh?: string[];
+		listMaLoaiKhoaNganh?: string[];
+
+		mucThuGoc: number;
+		mucTinChi: Partial<TSiSoToiThieu>[];
+		mienGiamSiSo?: Partial<TMienGiam>[];
+	}
+
+	export type TSiSoToiThieu = {
+		soTinChi: number;
+		siSo: number;
+	};
+
+	export type TMienGiam = {
+		siSo: number;
+		soTinChi: number;
+		phanTramMienGiam: number;
+	};
 }
