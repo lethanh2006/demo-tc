@@ -137,7 +137,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 											icon: <ExportOutlined />,
 											onClick: () => {
 												// message.info('Tính năng đang phát triển');
-												handleExportMauNganHangModel();
+												handleExportMauNganHangModel(+query?.thang, +query?.nam);
 											},
 										},
 									]}
@@ -154,9 +154,9 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 							</ButtonExtend>
 						</Dropdown>
 
-						{dataBangLuong?.quyenThaoTacDotHai && dataBangLuong?.buocHienTai > 1 && (
+						{dataBangLuong?.quyenThaoTacDotHai && (
 							<>
-								{dataBangLuong?.buocHienTai > 1 ? (
+								{dataBangLuong?.buocHienTaiDotHai > 1 ? (
 									<>
 										<Popconfirm
 											title={`Bạn có chắc chắn muốn duyệt bảng lương tăng thêm ?`}
@@ -229,7 +229,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 								) : (
 									<>
 										<Popconfirm
-											title={`Bạn có chắc chắn muốn duyệt bảng lương tăng thêm ?`}
+											title={`Bạn có chắc chắn muốn gửi duyệt bảng lương tăng thêm ?`}
 											disabled={
 												![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 													trangThaiBangLuong as ETrangThaiDuyetLuong,
@@ -259,7 +259,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 													type={'primary'}
 													icon={<CheckOutlined />}
 												>
-													Gửi
+													Gửi duyệt
 												</Button>
 											</Tooltip>
 										</Popconfirm>
