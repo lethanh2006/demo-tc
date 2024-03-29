@@ -216,7 +216,10 @@ const PhuCapPage = (props: IProps) => {
 							)
 						}
 						// disabled={rec.active}
-						tooltip={disableThaoTac ? 'Bảng lương đã được duyệt hoặc không có quyền thao tác' : 'Chỉnh sửa'}
+						tooltip={(!dataBangLuong?.quyenSuaDotHai ||
+              ![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+                trangThaiBangLuong as ETrangThaiDuyetLuong,
+              )) ? 'Bảng lương đã được duyệt hoặc không có quyền thao tác' : 'Chỉnh sửa'}
 						onClick={() => {
 							handleEdit(rec);
 						}}
