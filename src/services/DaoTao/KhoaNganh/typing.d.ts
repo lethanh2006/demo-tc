@@ -11,9 +11,18 @@ declare module KhoaNganh {
 		khoaSinhVien: KhoaSinhVien.IRecord;
 		maNganh: string;
 		nganh: NganhDaoTao.IRecordCoSo;
+		maLoaiKhoaNganh?: string;
+		loaiKhoaNganh?: ILoai;
+
 		namBatDau?: number;
 		namKetThuc?: number;
 		createdAt?: string;
 		updatedAt?: string;
+	}
+
+	export interface ILoai {
+		_id: string;
+		ma: string;
+		ten: string;
 	}
 }

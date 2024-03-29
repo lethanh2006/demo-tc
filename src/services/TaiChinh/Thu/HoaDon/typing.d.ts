@@ -22,6 +22,8 @@ declare module HoaDon {
 		urlBienLai?: string;
 		maBienLai?: string;
 		billItems?: IBillItem[];
+
+		xuatKhoanThuCanXuatHoaDon?: boolean;
 	}
 
 	interface IKhachHang {
@@ -62,6 +64,8 @@ declare module HoaDon {
 
 		listUserUuDai?: Partial<UuDaiThanhToan.IUuDaiUser>[];
 		status: EMaTrangThaiThanhToan;
+
+		createdAt?: string;
 	}
 
 	export interface TThongKeThu {

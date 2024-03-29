@@ -35,11 +35,10 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 			{!isDotThu ? (
 				<div style={{ marginBottom: 12 }}>
 					<SelectDotThu
-						hasCreate={false}
 						style={{ width: 250 }}
 						allowClear
 						value={recDotThu?._id}
-						onChange={(val: string) => setDotThu(danhSachDotThu.find((item) => item._id === val))}
+						onChange={(val) => setDotThu(danhSachDotThu.find((item) => item._id === val))}
 					/>
 				</div>
 			) : null}

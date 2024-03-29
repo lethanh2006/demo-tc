@@ -1,13 +1,14 @@
 import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
+import ModalExport from '@/components/Table/Export';
 import { type IColumn } from '@/components/Table/typing';
 import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { CloseOutlined, EditOutlined, TableOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Modal, Popconfirm, Tag, notification } from 'antd';
+import { CloseOutlined, EditOutlined, ExportOutlined, TableOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import { Dropdown, Menu, Modal, Popconfirm, Tag, notification } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotThu from '../DotThu/components/Select';
@@ -26,6 +27,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { record: recKhoa } = useModel('daotao.khoasinhvien');
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
+	const [visibleExport, setVisibleExport] = useState<boolean>(false);
+	const [checkHoaDon, setCheckHoaDon] = useState<any>(undefined);
 	const { idDotThu: dotThuCoDinh } = props;
 
 	// Callback from MOMO
@@ -189,7 +192,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 					userMaKhoaSinhVien: recKhoa?.ma,
 					userMaNganh: recNganh?.ma,
 				}}
-				buttons={{ create: !dotThuCoDinh, import: true, export: true }}
+				buttons={{ create: !dotThuCoDinh, import: true }}
 				hideCard={!!dotThuCoDinh}
 				dependencies={[page, limit, dotThuCoDinh, recDotThu?._id, recKhoa?.ma, recNganh?.ma]}
 				modelName='thu.hoadon'
@@ -198,15 +201,35 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				formProps={{ getData }}
 				widthDrawer={1100}
 				otherButtons={[
-					<ButtonExtend
-						icon={<TableOutlined />}
-						key='1'
-						disabled={!recDotThu?._id}
-						onClick={onExportAll}
-						loading={loading}
-					>
-						Bảng công nợ chi tiết
-					</ButtonExtend>,
+					<>
+						<Dropdown
+							overlay={
+								<Menu>
+									<Menu.Item
+										onClick={() => {
+											setCheckHoaDon(true);
+											setVisibleExport(true);
+										}}
+									>
+										Xuất hóa đơn
+									</Menu.Item>
+									<Menu.Item
+										onClick={() => {
+											setCheckHoaDon(undefined);
+											setVisibleExport(true);
+										}}
+									>
+										Toàn bộ dữ liệu
+									</Menu.Item>
+								</Menu>
+							}
+						>
+							<ButtonExtend icon={<ExportOutlined />}>Xuất dữ liệu</ButtonExtend>
+						</Dropdown>
+						<ButtonExtend icon={<TableOutlined />} disabled={!recDotThu?._id} onClick={onExportAll} loading={loading}>
+							Bảng công nợ chi tiết
+						</ButtonExtend>
+					</>,
 				]}
 			>
 				<FilterKhoaNganh notDefault>
@@ -233,6 +256,19 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			>
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
 			</Modal>
+
+			<ModalExport
+				visible={visibleExport}
+				modelName='thu.hoadon'
+				onCancel={() => setVisibleExport(false)}
+				fileName='Danh sách phiếu thu.xlsx'
+				condition={{
+					idDotThu: dotThuCoDinh ?? recDotThu?._id,
+					userMaKhoaSinhVien: recKhoa?.ma,
+					userMaNganh: recNganh?.ma,
+					xuatKhoanThuCanXuatHoaDon: checkHoaDon,
+				}}
+			/>
 		</>
 	);
 };

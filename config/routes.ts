@@ -37,20 +37,7 @@
 		name: 'Thu',
 		path: 'thu',
 		icon: 'ImportOutlined',
-		// access: 'admin',
 		routes: [
-			{
-				name: 'NguonThu',
-				path: './nguon-thu',
-				// access: 'admin',
-				component: './TaiChinh/Thu/NguonThu',
-			},
-			{
-				name: 'KhoanThu',
-				path: './khoan-thu',
-				// access: 'admin',
-				component: './TaiChinh/Thu/KhoanThu',
-			},
 			{
 				name: 'MucThu',
 				path: './muc-thu',
@@ -58,19 +45,21 @@
 					{
 						name: 'MucThuChung',
 						path: './chung',
-						// access: 'admin',
 						component: './TaiChinh/Thu/MucThu',
 					},
 					{
 						name: 'MucThuHocPhi',
 						path: './hoc-phi',
-						// access: 'admin',
 						component: './DaoTao/MucThuHocPhi',
+					},
+					{
+						name: 'HocPhiNhuCau',
+						path: './hoc-phi-nhu-cau',
+						component: './DaoTao/MucThuHocPhi/HocPhiNhuCau',
 					},
 					{
 						name: 'MucThuKyTucXa',
 						path: './ky-tuc-xa',
-						// access: 'admin',
 						component: './Slink/MucThu',
 					},
 				],
@@ -78,33 +67,45 @@
 			{
 				name: 'DotThu',
 				path: './dot-thu',
-				// access: 'admin',
 				component: './TaiChinh/Thu/DotThu',
 			},
 			{
 				name: 'PhieuThu',
 				path: './phieu-thu',
-				// access: 'admin',
 				component: './TaiChinh/Thu/HoaDon',
 			},
 			{
 				name: 'LichSuThanhToan',
 				path: './lich-su-thanh-toan',
-				// access: 'admin',
 				component: './TaiChinh/Thu/GiaoDich',
 			},
 			{
 				name: 'DoiSoat',
 				path: './doi-soat',
-				// access: 'admin',
 				component: './TaiChinh/Thu/DoiSoat',
+			},
+			{
+				name: 'UuDaiThanhToan',
+				path: './uu-dai-thanh-toan',
+				icon: 'ContainerOutlined',
+				routes: [
+					{
+						name: 'DanhSachUuDai',
+						path: 'danh-sach-uu-dai',
+						component: './DanhMuc/UuDaiThanhToan',
+					},
+					{
+						name: 'UuDaiUser',
+						path: 'sinh-vien-uu-dai',
+						component: './DanhMuc/UuDaiThanhToan/UuDaiUser',
+					},
+				],
 			},
 		],
 	},
 	{
 		name: 'Chi',
 		path: 'chi',
-		// access: 'admin',
 		icon: 'ExportOutlined',
 		routes: [
 			// {
@@ -191,36 +192,22 @@
 					},
 				],
 			},
+				{
+				name: 'MucChi',
+				path: './muc-chi',
+				// access: 'admin',
+				component: './TaiChinh/Chi/MucChi',
+			},
 			// {
 			// 	name: 'DotChi',
 			// 	path: './dot-chi',
-			// 	// access: 'admin',
 			// 	component: './TaiChinh/Chi/DotChi',
 			// },
 			// {
 			// 	name: 'ChiTietChi',
 			// 	path: './chi-tiet-chi',
-			// 	// access: 'admin',
 			// 	component: './TaiChinh/Chi/ChiTietChi',
 			// },
-		],
-	},
-
-	{
-		name: 'UuDaiThanhToan',
-		path: './uu-dai-thanh-toan',
-		icon: 'ContainerOutlined',
-		routes: [
-			{
-				name: 'DanhSachUuDai',
-				path: 'danh-sach-uu-dai',
-				component: './DanhMuc/UuDaiThanhToan',
-			},
-			{
-				name: 'UuDaiUser',
-				path: 'sinh-vien-uu-dai',
-				component: './DanhMuc/UuDaiThanhToan/UuDaiUser',
-			},
 		],
 	},
 
@@ -296,6 +283,26 @@
 				path: 'cau-hinh',
 				name: 'CauHinh',
 				component: './DanhMuc/BangLuong/CauHinh',
+			},
+			{
+				name: 'NguonThu',
+				path: './nguon-thu',
+				component: './TaiChinh/Thu/NguonThu',
+			},
+			{
+				name: 'KhoanThu',
+				path: './khoan-thu',
+				component: './TaiChinh/Thu/KhoanThu',
+			},
+			{
+				name: 'NguonChi',
+				path: './nguon-chi',
+				component: './TaiChinh/Chi/TaiChinhNguonChi',
+			},
+			{
+				name: 'KhoanChi',
+				path: './khoan-chi',
+				component: './TaiChinh/Chi/KhoanChi',
 			},
 		],
 	},

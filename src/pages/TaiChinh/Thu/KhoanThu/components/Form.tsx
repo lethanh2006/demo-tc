@@ -6,7 +6,6 @@ import {
 	EMaDoiTuongApDung,
 	EMaLoaiTinhThueKhoanThu,
 	LoaiTinhThueKhoanThu,
-	LoaiXuatHoaDon,
 } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
@@ -26,13 +25,13 @@ const FormKhoanThu = (props: any) => {
 		if (!visibleForm)
 			resetFieldsForm(form, {
 				loaiTinhThue: EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE,
-				xuatHoaDon: ELoaiXuatHoaDon.TRUC_TIEP,
+				xuatHoaDon: ELoaiXuatHoaDon.XUAT_TRUC_TIEP_DONG,
 			});
 		else if (record?._id) form.setFieldsValue(record);
 		else
 			form.setFieldsValue({
 				loaiTinhThue: EMaLoaiTinhThueKhoanThu.KHONG_TINH_THUE,
-				xuatHoaDon: ELoaiXuatHoaDon.TRUC_TIEP,
+				xuatHoaDon: ELoaiXuatHoaDon.XUAT_TRUC_TIEP_DONG,
 			});
 	}, [record?._id, visibleForm]);
 
@@ -137,7 +136,7 @@ const FormKhoanThu = (props: any) => {
 								options={Object.values(ELoaiXuatHoaDon).map((item) => ({
 									key: item,
 									value: item,
-									label: LoaiXuatHoaDon[item],
+									label: item,
 								}))}
 							/>
 						</Form.Item>

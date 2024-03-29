@@ -1,4 +1,4 @@
-import type { ETrangThaiKeHoachHoatDong } from './constants';
+import type { EDonViTinh, ETrangThaiKeHoachHoatDong } from './constants';
 
 declare module KeHoachNam {
 	export interface IRecord {
@@ -82,6 +82,8 @@ declare module KeHoachNam {
 		phanCongNhiemVu: string;
 		thanhPhan: string;
 		trangThai: ETrangThaiKeHoachHoatDong;
+		ghiChu: string;
+		thongTinLanhDaoDuyet: TThongTinLanhDaoDuyet;
 	}
 
 	export interface IToChucCongViec {
@@ -104,10 +106,14 @@ declare module KeHoachNam {
 		_id: string;
 		keHoachHoatDongNamId: string;
 		hoatDong: string;
-		donViTinh: string;
+		donViTinh: EDonViTinh;
+		donViTinhKhac: string;
 		soLuong: number;
 		dinhMuc: number;
 		ghiChu: string;
+		tienDoHoanThanh: string;
+		tepDinhKem: string[] | null;
+		chungTuYeuCau: string;
 
 		//fake data
 		index: number;
@@ -128,5 +134,12 @@ declare module KeHoachNam {
 		keHoachHoatDongNam: IKeHoachHoatDong;
 		danhSachCongViecCuThe: IToChucCongViec[];
 		danhSachDuToanKinhPhi: IDuToanKinhPhi[];
+	};
+
+	export type TThongTinLanhDaoDuyet = {
+		canBoSsoId: string;
+		maCanBo: string;
+		tenCanBo: string;
+		chucVu: string;
 	};
 }

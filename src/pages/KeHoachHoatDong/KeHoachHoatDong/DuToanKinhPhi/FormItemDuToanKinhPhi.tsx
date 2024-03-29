@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormToChucCongViec from './Form';
 import _ from 'lodash';
+import { EDonViTinh, mapDonViTinh } from '@/services/KeHoachNam/constants';
 
 const FormItemDuToanKinhPhi = (props: {
 	value?: KeHoachNam.IDuToanKinhPhi[];
@@ -22,7 +23,7 @@ const FormItemDuToanKinhPhi = (props: {
 		handleEdit,
 		setVisibleForm,
 		visibleForm,
-		getModel,
+		getAllModel,
 		danhSach,
 		setEdit,
 		deleteModel,
@@ -35,7 +36,7 @@ const FormItemDuToanKinhPhi = (props: {
 	} = useModel('kehoachnam.dutoankinhphi');
 	const { value = [], onChange, getData: getDataExternal, disabled } = props;
 
-	const getData = () => getModel({ keHoachHoatDongNamId: recKeHoachHoatDong?._id });
+	const getData = () => getAllModel(undefined, undefined, { keHoachHoatDongNamId: recKeHoachHoatDong?._id });
 
 	useEffect(() => {
 		if (recKeHoachHoatDong?._id) getData();
@@ -67,7 +68,7 @@ const FormItemDuToanKinhPhi = (props: {
 
 	const columns: IColumn<KeHoachNam.IDuToanKinhPhi & { index: number }>[] = [
 		{
-			title: 'Hoạt động',
+			title: 'Chi tiết công việc',
 			dataIndex: 'hoatDong',
 			width: 180,
 			filterType: 'string',
@@ -79,7 +80,13 @@ const FormItemDuToanKinhPhi = (props: {
 			dataIndex: 'donViTinh',
 			align: 'center',
 			width: 100,
-			filterType: 'string',
+			filterType: 'select',
+			filterData: Object.values(EDonViTinh).map((item) => ({
+				label: mapDonViTinh[item as EDonViTinh],
+				value: item,
+			})),
+			render: (val, rec) =>
+				val === EDonViTinh.KHAC ? <>Khác ({rec?.donViTinhKhac})</> : mapDonViTinh[val as EDonViTinh],
 			onCell,
 		},
 		{
@@ -107,6 +114,18 @@ const FormItemDuToanKinhPhi = (props: {
 			width: 120,
 			render: (val, rec) => inputFormat(rec.dinhMuc * rec.soLuong),
 			onCell,
+		},
+		{
+			title: 'Tiến độ hoàn thành',
+			dataIndex: 'tienDoHoanThanh',
+			width: 120,
+			onCell,
+		},
+		{
+			title: 'Chứng từ yêu cầu',
+			dataIndex: 'chungTuYeuCau',
+			width: 150,
+			render: (val, rec) => <ExpandText>{val}</ExpandText>,
 		},
 		{
 			title: 'Ghi chú',
@@ -152,10 +171,11 @@ const FormItemDuToanKinhPhi = (props: {
 				addStt
 				otherProps={{
 					pagination: false,
+					scroll: { y: 250 },
 					summary: (pageData: KeHoachNam.IDuToanKinhPhi[]) => {
 						const tongTien = _.sumBy(pageData, (item) => item.dinhMuc * item.soLuong);
 						return (
-							<>
+							<Table.Summary fixed>
 								<Table.Summary.Row>
 									<Table.Summary.Cell align='center' index={0} colSpan={5}>
 										<b>Tổng tiền</b>
@@ -164,9 +184,10 @@ const FormItemDuToanKinhPhi = (props: {
 										<b> {inputFormat(tongTien ?? 0)} VND</b>
 									</Table.Summary.Cell>
 									<Table.Summary.Cell index={2} />
-									{!disabled ? <Table.Summary.Cell index={3} /> : null}
+									<Table.Summary.Cell index={3} />
+									<Table.Summary.Cell index={4} />
 								</Table.Summary.Row>
-							</>
+							</Table.Summary>
 						);
 					},
 				}}
@@ -192,7 +213,7 @@ const FormItemDuToanKinhPhi = (props: {
 			<Modal
 				title={`${edit ? 'Chỉnh sửa' : isView ? 'Chi tiết' : 'Thêm mới'} dự toán kinh phí`}
 				visible={visibleForm}
-				width={600}
+				width={800}
 				footer={null}
 				onCancel={() => setVisibleForm(false)}
 			>
