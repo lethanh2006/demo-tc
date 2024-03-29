@@ -1,0 +1,321 @@
+import { IColumn } from '@/components/Table/typing';
+import { inputFormat } from '@/utils/utils';
+import { Button, Dropdown, Form, Input, Menu, Modal, Popconfirm, Tooltip } from 'antd';
+import { useState } from 'react';
+import TableBase from '@/components/Table';
+import { useModel } from 'umi';
+import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
+import { CheckOutlined, CloseOutlined, ExportOutlined } from '@ant-design/icons';
+import { history } from '@@/core/history';
+import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import rules from '@/utils/rules';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
+import ButtonExtend from '@/components/Table/ButtonExtend';
+import ModalExport from '@/components/Table/Export';
+
+const BangLuongP2 = (props: { idDonVi?: string }) => {
+	const { dataBangLuong, handleDuyetBangLuongDotHai } = useModel('tochucnhansu.bangluong');
+	const { getModel, page, limit, condition, handleExportMauNganHangModel } = useModel(
+		'tochucnhansu.bangluongphasesecond',
+	);
+	const [visibleExport, setVisibleExport] = useState(false);
+	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
+
+	const trangThaiBangLuong =
+		dataBangLuong?.duyetLanHai?.find((item) => item?.buoc === dataBangLuong?.buocHienTai)?.trangThaiDuyet ??
+		ETrangThaiDuyetLuong.CHO_XY_LY;
+
+	const query = history?.location?.query;
+	const getData = () => {
+		// getModel({ thang: dataThang, nam: dataNam, idDonVi: props?.idDonVi??'' });
+		//@ts-ignore
+		getModel({
+			//@ts-ignore
+			thang: +query?.thang,
+			//@ts-ignore
+			nam: +query?.nam,
+			idDonVi: props?.idDonVi,
+		});
+	};
+
+	const columns: IColumn<BangLuongPhaseSecond.IRecord>[] = [
+		{
+			title: 'Mã cán bộ',
+			dataIndex: 'maCanBo',
+			width: 120,
+			filterType: 'string',
+		},
+		{
+			title: 'Họ và tên',
+			dataIndex: 'hoTen',
+			width: 150,
+			filterType: 'string',
+		},
+		{
+			title: 'Đơn vị',
+			dataIndex: 'idDonVi',
+			width: 220,
+			filterType: 'customselect',
+			filterCustomSelect: <SelectDonVi selectId multiple />,
+			render: (val, recordVal) => recordVal?.tenDonVi,
+		},
+		{
+			title: 'Phụ cấp ăn trưa',
+			dataIndex: 'tienPhuCapAnTrua',
+			width: 120,
+			align: 'right',
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
+		},
+		{
+			title: 'Phụ cấp tăng thêm',
+			dataIndex: 'tienPhuCapTangThem',
+			width: 150,
+			align: 'right',
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
+		},
+		{
+			title: 'Phụ cấp học viện',
+			dataIndex: 'tienPhuCapHocVien',
+			width: 120,
+			align: 'right',
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
+		},
+		{
+			title: 'Phụ cấp quy chế, khoán',
+			dataIndex: 'tienPhuCapQuyCheKhoan',
+			width: 160,
+			align: 'right',
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
+		},
+		{
+			title: 'Tổng tiền',
+			dataIndex: 'tongTien',
+			width: 120,
+			align: 'right',
+			fixed: 'right',
+			render: (val, recordVal) => `${inputFormat(val)} VND`,
+		},
+	];
+	return (
+		<>
+			<TableBase
+				hideCard
+				columns={columns}
+				modelName={'tochucnhansu.bangluongphasesecond'}
+				buttons={{ create: false, export: false }}
+				getData={getData}
+				dependencies={[page, limit, condition, query]}
+				otherButtons={[
+					<>
+						<Dropdown
+							overlay={
+								<Menu
+									items={[
+										{
+											label: 'Mẫu cơ bản',
+											key: '1',
+											icon: <ExportOutlined />,
+											onClick: () => {
+												setVisibleExport(true);
+											},
+										},
+										// {
+										//   label: 'Mẫu 07 (Mẫu 1)',
+										//   key: '2',
+										//   icon: <ExportOutlined />,
+										//   onClick: () => {},
+										// },
+										// {
+										//   label: 'Mẫu 07 (Mẫu 2)',
+										//   key: '3',
+										//   icon: <ExportOutlined />,
+										//   onClick: () => {},
+										// },
+										{
+											label: 'Mẫu ngân hàng',
+											key: '4',
+											icon: <ExportOutlined />,
+											onClick: () => {
+												// message.info('Tính năng đang phát triển');
+												handleExportMauNganHangModel(+query?.thang, +query?.nam);
+											},
+										},
+									]}
+								/>
+							}
+						>
+							<ButtonExtend
+								icon={<ExportOutlined />}
+								// onClick={() => {
+								//   handleExportBangLuong();
+								// }}
+							>
+								Xuất dữ liệu
+							</ButtonExtend>
+						</Dropdown>
+
+						{dataBangLuong?.quyenThaoTacDotHai && (
+							<>
+								{dataBangLuong?.buocHienTaiDotHai > 1 ? (
+									<>
+										<Popconfirm
+											title={`Bạn có chắc chắn muốn duyệt bảng lương tăng thêm ?`}
+											disabled={
+												![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+													trangThaiBangLuong as ETrangThaiDuyetLuong,
+												)
+											}
+											onConfirm={() => {
+												handleDuyetBangLuongDotHai(+(dataBangLuong?.thang ?? 0), +(dataBangLuong?.nam ?? 0), {
+													trangThaiDuyet: ETrangThaiDuyetLuong.DUYET,
+												});
+											}}
+										>
+											<Tooltip
+												title={
+													![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+														trangThaiBangLuong as ETrangThaiDuyetLuong,
+													)
+														? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+														: 'Duyệt bảng lương'
+												}
+											>
+												<Button
+													disabled={
+														![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+															trangThaiBangLuong as ETrangThaiDuyetLuong,
+														)
+													}
+													type={'primary'}
+													icon={<CheckOutlined />}
+												>
+													Duyệt
+												</Button>
+											</Tooltip>
+										</Popconfirm>
+										{/*<Popconfirm*/}
+										{/*	disabled={*/}
+										{/*		![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(*/}
+										{/*			trangThaiBangLuong as ETrangThaiDuyetLuong,*/}
+										{/*		)*/}
+										{/*	}*/}
+										{/*	title={`Bạn có chắc chắn muốn yêu cầu chỉnh sửa lại bảng thanh toán lương tăng thêm ?`}*/}
+										{/*	onConfirm={() => {*/}
+										{/*		setVisbleFormYeuCau(true);*/}
+										{/*	}}*/}
+										{/*>*/}
+											<Tooltip
+												title={
+													![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+														trangThaiBangLuong as ETrangThaiDuyetLuong,
+													)
+														? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+														: 'Yêu cầu chỉnh sửa'
+												}
+											>
+												<Button
+                          onClick={()=>{
+                            setVisbleFormYeuCau(true);
+                          }}
+													disabled={
+														![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+															trangThaiBangLuong as ETrangThaiDuyetLuong,
+														)
+													}
+													icon={<CloseOutlined />}
+												>
+													Yêu cầu chỉnh sửa
+												</Button>
+											</Tooltip>
+										{/*</Popconfirm>*/}
+									</>
+								) : (
+									<>
+										<Popconfirm
+											title={`Bạn có chắc chắn muốn gửi duyệt bảng lương tăng thêm ?`}
+											disabled={
+												![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+													trangThaiBangLuong as ETrangThaiDuyetLuong,
+												)
+											}
+											onConfirm={() => {
+												handleDuyetBangLuongDotHai(+(dataBangLuong?.thang ?? 0), +(dataBangLuong?.nam ?? 0), {
+													trangThaiDuyet: ETrangThaiDuyetLuong.DUYET,
+												});
+											}}
+										>
+											<Tooltip
+												title={
+													![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+														trangThaiBangLuong as ETrangThaiDuyetLuong,
+													)
+														? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+														: 'Gửi bảng lương'
+												}
+											>
+												<Button
+													disabled={
+														![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+															trangThaiBangLuong as ETrangThaiDuyetLuong,
+														)
+													}
+													type={'primary'}
+													icon={<CheckOutlined />}
+												>
+													Tổng hợp và xin xét duyệt
+												</Button>
+											</Tooltip>
+										</Popconfirm>
+									</>
+								)}
+							</>
+						)}
+					</>,
+				]}
+			></TableBase>
+
+			<Modal
+				title={'Yêu cầu chỉnh sửa'}
+				visible={visibleFormYeuCau}
+				onCancel={() => setVisbleFormYeuCau(false)}
+				footer={null}
+			>
+				<Form
+					layout={'vertical'}
+					onFinish={(val) => {
+						handleDuyetBangLuongDotHai(+(dataBangLuong?.thang ?? 0), +(dataBangLuong?.nam ?? 0), {
+							trangThaiDuyet: ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA,
+							ghiChu: val?.ghiChu,
+						}).then(() => {
+							setVisbleFormYeuCau(false);
+						});
+					}}
+				>
+					<Form.Item name={'ghiChu'} label={'Lý do'} rules={[...rules?.required]}>
+						<Input.TextArea placeholder={'Nhập lý do'} />
+					</Form.Item>
+					<div style={{ textAlign: 'center', marginTop: 24 }}>
+						<Button style={{ marginRight: 8 }} htmlType='submit' type='primary'>
+							Lưu
+						</Button>
+						<Button
+							onClick={() => {
+								setVisbleFormYeuCau(false);
+							}}
+						>
+							Đóng
+						</Button>
+					</div>
+				</Form>
+			</Modal>
+			<ModalExport
+				visible={visibleExport}
+				modelName={'tochucnhansu.bangluongphasesecond'}
+				onCancel={() => setVisibleExport(false)}
+				fileName={`Danh sách ${'dữ liệu'}.xlsx`}
+				condition={{ thang: +query?.thang, nam: +query?.nam }}
+			/>
+		</>
+	);
+};
+export default BangLuongP2;

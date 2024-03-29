@@ -108,9 +108,94 @@
 		path: 'chi',
 		icon: 'ExportOutlined',
 		routes: [
+			// {
+			// 	name: 'NguonChi',
+			// 	path: './nguon-chi',
+			// 	// access: 'admin',
+			// 	component: './TaiChinh/Chi/TaiChinhNguonChi',
+			// },
+			// {
+			// 	name: 'KhoanChi',
+			// 	path: './khoan-chi',
+			// 	// access: 'admin',
+			// 	component: './TaiChinh/Chi/KhoanChi',
+			// },
+			// {
+			// 	name: 'MucChi',
+			// 	path: './muc-chi',
+			// 	// access: 'admin',
+			// 	component: './TaiChinh/Chi/MucChi',
+			// },
 			{
+				name: 'LuongCoBan',
+				path: './luong-co-ban',
+				// access: 'admin',
+				// component: './BangLuong/components/LuongCoBan',
+				routes: [
+					{
+						path: './',
+						component: './BangLuong/components/LuongCoBan',
+						hideInMenu: true,
+					},
+					{
+						path: './:id',
+						hideInMenu: true,
+						component: './BangLuong/$id.tsx',
+					},
+				],
+			},
+			{
+				name: 'ThanhToanLamThemGio',
+				path: './thanh-toan-lam-them-gio',
+				// access: 'admin',
+				// component: './BangLuong/components/ThanhToanLamThemGio',
+				routes: [
+					{
+						path: './',
+						component: './BangLuong/components/ThanhToanLamThemGio',
+						hideInMenu: true,
+					},
+					{
+						path: './:id',
+						hideInMenu: true,
+						component: './BangLuong/$id.tsx',
+					},
+				],
+			},
+      {
+        name: 'BangLuong',
+        path: './bang-luong',
+        // access: 'admin',
+        // component: './BangLuong/components/ThanhToanLamThemGio',
+        routes: [
+          {
+            path: './',
+            component: './BangLuong',
+            hideInMenu: true,
+          },
+        ],
+      },
+			{
+				path: './luong-tang-them',
+				name: 'LuongTangThem',
+				// component: './BangLuong/PhaseSecond',
+				routes: [
+					{
+						path: './',
+						component: './BangLuong/components/LuongTangThem',
+						hideInMenu: true,
+					},
+					{
+						path: './:id',
+						hideInMenu: true,
+						component: './BangLuong/$id.tsx',
+					},
+				],
+			},
+				{
 				name: 'MucChi',
 				path: './muc-chi',
+				// access: 'admin',
 				component: './TaiChinh/Chi/MucChi',
 			},
 			// {
@@ -134,12 +219,71 @@
 		component: './KeHoachHoatDong/KeHoachHoatDong',
 	},
 
-	// DANH MỤC
 	{
+		path: 'bang-luong',
 		name: 'DanhMuc',
-		path: './danh-muc',
-		icon: 'copy',
+		icon: 'FileDoneOutlined',
+		// component: './BangChamCong',
 		routes: [
+			// {
+			// 	path: 'bang-luong-page',
+			// 	name: 'BangLuong',
+			// 	// component: './BangLuong',
+			// 	// hideInMenu: true,
+			// 	routes: [
+			// 		{
+			// 			path: './',
+			// 			component: './BangLuong',
+			// 			hideInMenu: true,
+			// 		},
+			// 		{
+			// 			path: './:id',
+			// 			hideInMenu: true,
+			// 			component: './BangLuong/$id.tsx',
+			// 		},
+			// 	],
+			// },
+			// {
+			// 	path: 'bang-luong-dot-2',
+			// 	name: 'PhaseSecond',
+			// 	component: './BangLuong/PhaseSecond',
+			// },
+			{
+				path: 'danh-muc',
+				name: 'DanhMuc',
+				component: './DanhMuc/BangLuong',
+			},
+			// {
+			// 	path: 'phu-cap',
+			// 	name: 'PhuCap',
+			// 	routes: [
+			// 		{
+			// 			path: 'phucapantrua',
+			// 			name: 'PhuCapAnTrua',
+			// 			component: './BangLuong/PhuCap/PhuCapAnTrua',
+			// 		},
+			// 		{
+			// 			path: 'phucaphocvien',
+			// 			name: 'PhuCapHocVien',
+			// 			component: './BangLuong/PhuCap/PhuCapHocVien',
+			// 		},
+			// 		{
+			// 			path: 'phucapkhoan',
+			// 			name: 'PhuCapKhoan',
+			// 			component: './BangLuong/PhuCap/PhuCapKhoan',
+			// 		},
+			// 		{
+			// 			path: 'phucaptangthem',
+			// 			name: 'PhuCapTangThem',
+			// 			component: './BangLuong/PhuCap/PhuCapTangThem',
+			// 		},
+			// 	],
+			// },
+			{
+				path: 'cau-hinh',
+				name: 'CauHinh',
+				component: './DanhMuc/BangLuong/CauHinh',
+			},
 			{
 				name: 'NguonThu',
 				path: './nguon-thu',
@@ -159,6 +303,20 @@
 				name: 'KhoanChi',
 				path: './khoan-chi',
 				component: './TaiChinh/Chi/KhoanChi',
+			},
+		],
+	},
+
+	//DICH VU HANH CHINH
+	{
+		path: 'quan-ly-don',
+		name: 'QuanLyDon',
+		icon: 'OrderedListOutlined',
+		routes: [
+			{
+				path: 'xu-ly',
+				name: 'XuLy',
+				component: './QuyTrinhDong/TiepNhanDieuPhoiQuyTrinh/TiepNhan',
 			},
 		],
 	},

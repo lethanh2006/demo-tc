@@ -7,14 +7,15 @@ import { useModel } from 'umi';
  */
 const SelectDonVi = (props: {
 	value?: string;
-	onChange?: (val: string) => void;
+	onChange?: (val: string, option: any) => void;
 	multiple?: boolean;
 	disabled?: boolean;
 	style?: React.CSSProperties;
 	allowClear?: boolean;
 	placeholder?: string;
+	selectId?: boolean;
 }) => {
-	const { value, onChange, multiple, disabled, style, allowClear, placeholder } = props;
+	const { value, onChange, multiple, disabled, style, allowClear, placeholder, selectId } = props;
 	const { danhSach, getAllModel, loading } = useModel('tochucnhansu.donvi');
 
 	useEffect(() => {
@@ -39,7 +40,8 @@ const SelectDonVi = (props: {
 			disabled={disabled}
 			options={danhSach.map((item) => ({
 				key: item._id,
-				value: item.maDonVi,
+				value: selectId ? item?._id : item.maDonVi,
+        rawData:item,
 				label: `${item.ten} (${item.maDonVi ?? ''})`,
 			}))}
 			showSearch
