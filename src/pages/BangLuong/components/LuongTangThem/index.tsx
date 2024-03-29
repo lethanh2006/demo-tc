@@ -11,16 +11,15 @@ const LuongTangThem = () => {
 	const [dataThang, setDataThang] = useState(moment().month());
 	const [dataNam, setDataNam] = useState(moment().year());
   const { fetchSettingMapModel, settingMap, } = useModel('danhmuc.loaibangluong');
+  const query=history?.location?.query
 	useEffect(() => {
     fetchSettingMapModel(SettingKey.NGAY_QUYET_TOAN).then(() => {
    const ngayQuyetToan=settingMap?.NGAY_QUYET_TOAN?.value??1;
 
    //nếu ngày hiện tại nhỏ hơn nagyf quyêết toán thì lấy tháng -1
    if (moment().date()<ngayQuyetToan){
-     setDataThang(dataThang)
      history.push(`/chi/luong-tang-them?thang=${dataThang}&nam=${dataNam}`);
    }else {
-     setDataThang(dataThang+1)
      history.push(`/chi/luong-tang-them?thang=${dataThang+1}&nam=${dataNam}`);
    }
     });
@@ -35,9 +34,9 @@ const LuongTangThem = () => {
 						<div>Thanh toán lương tăng thêm</div>
 						<Space>
 							<Select
-								value={dataThang}
+								value={+query?.thang}
 								onChange={(value) => {
-									setDataThang(value );
+                  history.push(`/chi/luong-tang-them?thang=${value}&nam=${dataNam}`);
 								}}
 								placeholder={'Chọn tháng'}
 								options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
