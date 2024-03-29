@@ -42,7 +42,7 @@ const FormThemMoi = () => {
 
 	useEffect(() => {
 		if (editCauHinhQuyTrinhThanhToan) form.setFieldsValue({ ...recordCauHinhQuyTrinhThanhToan });
-		else form.setFieldsValue({ buoc: dataCauHinhQuyTrinhThanhToan?.length + 1, yeuCauTruongDonVi: false });
+		else form.setFieldsValue({ buoc: dataCauHinhQuyTrinhThanhToan?.length + 1, yeuCauTruongDonVi: false,quyenSua:false });
 	}, [recordCauHinhQuyTrinhThanhToan, visibleCauHinhQuyTrinhThanhToan]);
 	return (
 		<>
@@ -68,7 +68,7 @@ const FormThemMoi = () => {
 								/>
 							</Form.Item>
 						</Col>
-						<Col span={24}>
+						<Col span={12}>
 							<Form.Item name={'yeuCauTruongDonVi'} label={'Chức vụ duyệt'}>
 								<Select
 									options={[
@@ -76,6 +76,21 @@ const FormThemMoi = () => {
 										{ value: false, label: 'Nhân sự khác' },
 									]}
 									placeholder={'Chọn chức vụ duyệt'}
+								/>
+							</Form.Item>
+						</Col>
+						<Col span={12}>
+							<Form.Item
+								name={'quyenSua'}
+								label={'Quyền chỉnh sửa thông tin'}
+								tooltip='Khi có quyền sửa thông tin cán bộ có thể chỉnh sửa thông tin của bảng lương.'
+							>
+								<Select
+									options={[
+										{ value: true, label: 'Có quyền' },
+										{ value: false, label: 'Không có quyền' },
+									]}
+									placeholder={'Chọn quyền'}
 								/>
 							</Form.Item>
 						</Col>

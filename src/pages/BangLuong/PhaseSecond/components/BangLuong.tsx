@@ -193,17 +193,17 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 												</Button>
 											</Tooltip>
 										</Popconfirm>
-										<Popconfirm
-											disabled={
-												![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-													trangThaiBangLuong as ETrangThaiDuyetLuong,
-												)
-											}
-											title={`Bạn có chắc chắn muốn yêu cầu chỉnh sửa lại bảng thanh toán lương tăng thêm ?`}
-											onConfirm={() => {
-												setVisbleFormYeuCau(true);
-											}}
-										>
+										{/*<Popconfirm*/}
+										{/*	disabled={*/}
+										{/*		![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(*/}
+										{/*			trangThaiBangLuong as ETrangThaiDuyetLuong,*/}
+										{/*		)*/}
+										{/*	}*/}
+										{/*	title={`Bạn có chắc chắn muốn yêu cầu chỉnh sửa lại bảng thanh toán lương tăng thêm ?`}*/}
+										{/*	onConfirm={() => {*/}
+										{/*		setVisbleFormYeuCau(true);*/}
+										{/*	}}*/}
+										{/*>*/}
 											<Tooltip
 												title={
 													![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
@@ -214,6 +214,9 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 												}
 											>
 												<Button
+                          onClick={()=>{
+                            setVisbleFormYeuCau(true);
+                          }}
 													disabled={
 														![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 															trangThaiBangLuong as ETrangThaiDuyetLuong,
@@ -224,7 +227,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 													Yêu cầu chỉnh sửa
 												</Button>
 											</Tooltip>
-										</Popconfirm>
+										{/*</Popconfirm>*/}
 									</>
 								) : (
 									<>
@@ -259,7 +262,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 													type={'primary'}
 													icon={<CheckOutlined />}
 												>
-													Gửi duyệt
+													Tổng hợp và xin xét duyệt
 												</Button>
 											</Tooltip>
 										</Popconfirm>
@@ -310,6 +313,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				modelName={'tochucnhansu.bangluongphasesecond'}
 				onCancel={() => setVisibleExport(false)}
 				fileName={`Danh sách ${'dữ liệu'}.xlsx`}
+				condition={{ thang: +query?.thang, nam: +query?.nam }}
 			/>
 		</>
 	);

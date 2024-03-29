@@ -210,7 +210,7 @@ const PhuCapPage = (props: IProps) => {
 				<>
 					<ButtonExtend
 						disabled={
-							!dataBangLuong?.quyenThaoTacDotHai ||
+							!dataBangLuong?.quyenSuaDotHai ||
 							![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 								trangThaiBangLuong as ETrangThaiDuyetLuong,
 							)
@@ -271,7 +271,7 @@ const PhuCapPage = (props: IProps) => {
 											key: '1',
 											icon: <ExportOutlined />,
 											onClick: () => {
-												handleExportMau09Model();
+												handleExportMau09Model(+query?.thang, +query?.nam);
 											},
 										},
 										{
@@ -309,6 +309,12 @@ const PhuCapPage = (props: IProps) => {
 						</Dropdown>
 
 						<Popconfirm
+							disabled={
+								!dataBangLuong?.quyenSuaDotHai ||
+								![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+									trangThaiBangLuong as ETrangThaiDuyetLuong,
+								)
+							}
 							title={'Trong quá trình khởi tạo có thể dữ liệu đã khởi tạo trước bị xoá, bạn muốn khởi tạo lại?'}
 							onConfirm={() => {
 								if ([ELoaiPhuCap.TANG_THEM].includes(type as ELoaiPhuCap)) {
@@ -320,7 +326,12 @@ const PhuCapPage = (props: IProps) => {
 							}}
 						>
 							<ButtonExtend
-								disabled={disableThaoTac}
+								disabled={
+									!dataBangLuong?.quyenSuaDotHai ||
+									![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+										trangThaiBangLuong as ETrangThaiDuyetLuong,
+									)
+								}
 								className={'btn-success'}
 								icon={<PlayCircleOutlined />}
 								tooltip={disableThaoTac ? 'Bảng lương đã được duyệt hoặc không có quyền thao tác' : 'Khởi tạo'}
@@ -363,6 +374,7 @@ const PhuCapPage = (props: IProps) => {
 				modelName={modalName}
 				onCancel={() => setVisibleExport(false)}
 				fileName={`Danh sách ${'dữ liệu'}.xlsx`}
+				condition={{ thang: +query?.thang, nam: +query?.nam }}
 			/>
 		</>
 	);
