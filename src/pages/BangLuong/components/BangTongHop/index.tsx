@@ -223,7 +223,7 @@ const BangTongHop = (props: IProps) => {
 
 		{
 			title: 'Tiền lương tháng',
-			dataIndex: 'thucLinh',
+			dataIndex: 'luongBaseThang',
 			width: 150,
 			align: 'right',
 			sortable: true,
@@ -330,7 +330,7 @@ const BangTongHop = (props: IProps) => {
 							>
 								<Button
 									disabled={
-										!dataBangLuong?.quyenThaoTac ||
+										!dataBangLuong?.quyenSua ||
 										![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 											trangThaiBangLuong as ETrangThaiDuyetLuong,
 										)
@@ -427,33 +427,6 @@ const BangTongHop = (props: IProps) => {
 										Xuất dữ liệu
 									</ButtonExtend>
 								</Dropdown>
-								<Popconfirm
-									title={'Trong quá trình khởi tạo có thể dữ liệu đã khởi tạo trước bị xoá, bạn muốn khởi tạo lại?'}
-									onConfirm={() => {
-										handleInitDataPage();
-									}}
-								>
-									<ButtonExtend
-										disabled={
-											!dataBangLuong?.quyenThaoTac ||
-											![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-												trangThaiBangLuong as ETrangThaiDuyetLuong,
-											)
-										}
-										className={'btn-success'}
-										icon={<PlayCircleOutlined />}
-										tooltip={
-											!dataBangLuong?.quyenThaoTac ||
-											![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-												trangThaiBangLuong as ETrangThaiDuyetLuong,
-											)
-												? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-												: 'Khởi tạo'
-										}
-									>
-										Khởi tạo
-									</ButtonExtend>
-								</Popconfirm>
 
 								{dataBangLuong?.quyenThaoTac && (
 									<>
@@ -497,38 +470,39 @@ const BangTongHop = (props: IProps) => {
 															</Button>
 														</Tooltip>
 													</Popconfirm>
-													<Popconfirm
-														disabled={
+													{/*<Popconfirm*/}
+													{/*	disabled={*/}
+													{/*		![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(*/}
+													{/*			trangThaiBangLuong as ETrangThaiDuyetLuong,*/}
+													{/*		)*/}
+													{/*	}*/}
+													{/*	title={`Bạn có chắc chắn muốn yêu cầu chỉnh sửa lại bảng lương ?`}*/}
+													{/*	onConfirm={() => {*/}
+													{/*		setVisibleFormYeuCau(true);*/}
+													{/*	}}*/}
+													{/*>*/}
+													<Tooltip
+														title={
 															![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 																trangThaiBangLuong as ETrangThaiDuyetLuong,
 															)
+																? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+																: 'Yêu cầu chỉnh sửa'
 														}
-														title={`Bạn có chắc chắn muốn yêu cầu chỉnh sửa lại bảng lương ?`}
-														onConfirm={() => {
-															setVisibleFormYeuCau(true);
-														}}
 													>
-														<Tooltip
-															title={
+														<Button
+															onClick={() => setVisibleFormYeuCau(true)}
+															disabled={
 																![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 																	trangThaiBangLuong as ETrangThaiDuyetLuong,
 																)
-																	? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-																	: 'Yêu cầu chỉnh sửa'
 															}
+															icon={<CloseOutlined />}
 														>
-															<Button
-																disabled={
-																	![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-																		trangThaiBangLuong as ETrangThaiDuyetLuong,
-																	)
-																}
-																icon={<CloseOutlined />}
-															>
-																Yêu cầu chỉnh sửa
-															</Button>
-														</Tooltip>
-													</Popconfirm>
+															Yêu cầu chỉnh sửa
+														</Button>
+													</Tooltip>
+													{/*</Popconfirm>*/}
 												</>
 											</>
 										) : (
@@ -567,7 +541,7 @@ const BangTongHop = (props: IProps) => {
 																type={'primary'}
 																icon={<CheckOutlined />}
 															>
-																Gửi duyệt
+																Tổng hợp và xin xét duyệt
 															</Button>
 														</Tooltip>
 													</Popconfirm>
@@ -631,6 +605,34 @@ const BangTongHop = (props: IProps) => {
 								/>
 							</Space>
 						)}
+
+						<Popconfirm
+							title={'Trong quá trình khởi tạo có thể dữ liệu đã khởi tạo trước bị xoá, bạn muốn khởi tạo lại?'}
+							onConfirm={() => {
+								handleInitDataPage();
+							}}
+						>
+							<ButtonExtend
+								disabled={
+									!dataBangLuong?.quyenSua ||
+									![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+										trangThaiBangLuong as ETrangThaiDuyetLuong,
+									)
+								}
+								className={'btn-success'}
+								icon={<PlayCircleOutlined />}
+								tooltip={
+									!dataBangLuong?.quyenThaoTac ||
+									![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+										trangThaiBangLuong as ETrangThaiDuyetLuong,
+									)
+										? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+										: 'Khởi tạo'
+								}
+							>
+								Khởi tạo
+							</ButtonExtend>
+						</Popconfirm>
 					</>,
 				]}
 			></TableBase>

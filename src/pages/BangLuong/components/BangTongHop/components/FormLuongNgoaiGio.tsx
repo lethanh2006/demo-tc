@@ -157,7 +157,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 						</Form.Item>
 					</Col>
 					<Col span={12} sm={24} lg={12}>
-						<Form.Item name={'thucLinh'} label={'Tiền lương tháng (1)'}>
+						<Form.Item name={'luongBaseThang'} label={'Tiền lương tháng (1)'}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}

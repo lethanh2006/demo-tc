@@ -37,6 +37,8 @@ declare module BangLuong {
 		trangThaiDuyetDotHai: string;
 		quyenThaoTac: boolean;
 		quyenThaoTacDotHai: boolean;
+		quyenSua: boolean;
+		quyenSuaDotHai: boolean;
 		ssoId: string;
 		hoTen: string;
 
@@ -60,6 +62,7 @@ declare module BangLuong {
 		soCongNghiKhongLuong: number;
 		soCongHuongBHXH: number;
 		tienLuong: number;
+		luongBaseThang: number;
 		tienOT: number;
 		luongSauOt: number;
 		chiTietLuong: IChiTietLuong[];
