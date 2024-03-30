@@ -50,8 +50,13 @@ export default {
 	'menu.QuanLyDon.XuLy': 'Xử lý',
 
 	'menu.DanhMuc': 'Danh mục',
+<<<<<<< HEAD
 	'menu.DanhMuc.DanhMuc': 'Danh mục lương',
 	'menu.DanhMuc.CauHinh': 'Cấu hình',
+=======
+  'menu.DanhMuc.DanhMuc': 'Danh mục lương',
+  'menu.DanhMuc.CauHinh': 'Cấu hình',
+>>>>>>> 124a023e372d9d062de074586fc1557f93404f55
 	'menu.DanhMuc.NguonThu': 'Nguồn thu',
 	'menu.DanhMuc.KhoanThu': 'Loại khoản thu',
 	'menu.DanhMuc.NguonChi': 'Nguồn chi',

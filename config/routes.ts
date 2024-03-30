@@ -283,29 +283,6 @@
 				name: 'CauHinh',
 				component: './DanhMuc/BangLuong/CauHinh',
 			},
-		],
-	},
-
-	//DICH VU HANH CHINH
-	{
-		path: 'quan-ly-don',
-		name: 'QuanLyDon',
-		icon: 'OrderedListOutlined',
-		routes: [
-			{
-				path: 'xu-ly',
-				name: 'XuLy',
-				component: './QuyTrinhDong/TiepNhanDieuPhoiQuyTrinh/TiepNhan',
-			},
-		],
-	},
-
-	// DANH MỤC
-	{
-		name: 'DanhMuc',
-		path: './danh-muc',
-		icon: 'copy',
-		routes: [
 			{
 				name: 'NguonThu',
 				path: './nguon-thu',
@@ -325,6 +302,20 @@
 				name: 'KhoanChi',
 				path: './khoan-chi',
 				component: './TaiChinh/Chi/KhoanChi',
+			},
+		],
+	},
+
+	//DICH VU HANH CHINH
+	{
+		path: 'quan-ly-don',
+		name: 'QuanLyDon',
+		icon: 'OrderedListOutlined',
+		routes: [
+			{
+				path: 'xu-ly',
+				name: 'XuLy',
+				component: './QuyTrinhDong/TiepNhanDieuPhoiQuyTrinh/TiepNhan',
 			},
 		],
 	},

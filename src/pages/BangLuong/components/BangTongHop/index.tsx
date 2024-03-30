@@ -320,7 +320,7 @@ const BangTongHop = (props: IProps) => {
 							</Tooltip>
 							<Tooltip
 								title={
-									!dataBangLuong?.quyenThaoTac ||
+									!dataBangLuong?.quyenSua ||
 									![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 										trangThaiBangLuong as ETrangThaiDuyetLuong,
 									)
