@@ -1,4 +1,4 @@
-import {  useModel } from 'umi';
+import { useModel } from 'umi';
 import { Button, Card, Form, Input, Modal, Select, Space, Tabs } from 'antd';
 import { useEffect, useState } from 'react';
 import rules from '@/utils/rules';
@@ -7,6 +7,7 @@ import BangTongHop from '@/pages/BangLuong/components/BangTongHop';
 import MyDatePicker from '@/components/MyDatePicker';
 import moment from 'moment/moment';
 import ViewQuyTrinh from '@/pages/BangLuong/QuyTrinh';
+import { history } from '@@/core/history';
 
 const BangLuongPage = () => {
 	const { recordChamCong, handleGetDetailData, dataBangLuong } = useModel('tochucnhansu.bangluong');
@@ -17,18 +18,23 @@ const BangLuongPage = () => {
 
 	const [dataThang, setDataThang] = useState<number>(moment().month());
 	const [dataNam, setDataNam] = useState<number>(moment().year());
+	const query = history?.location?.query;
+
+	useEffect(() => {
+		history.push(`/chi/bang-luong?thang=${dataThang + 1}&nam=${dataNam}`);
+	}, [dataThang, dataNam]);
 
 	useEffect(() => {
 		// const { query } = history?.location;
-		if (dataNam && dataThang) {
+		if (query) {
 			//@ts-ignore
-			handleGetDetailData(dataThang + 1, dataNam);
+			handleGetDetailData(query?.thang, query?.nam);
 		}
 
 		// if (!dataQuyen) {
 		// 	handleCheckQuyenGiamDoc();
 		// }
-	}, [dataThang, dataNam]);
+	}, [query]);
 
 	return (
 		<Card
@@ -41,9 +47,10 @@ const BangLuongPage = () => {
 						<Space>
 							<Select
 								style={{ width: 120 }}
-								value={dataThang + 1}
+                //@ts-ignore
+								value={+query?.thang}
 								onChange={(value) => {
-									setDataThang(value - 1);
+									history.push(`/chi/bang-luong?thang=${value}&nam=${query?.nam}`);
 								}}
 								placeholder={'Chọn tháng'}
 								options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
@@ -53,12 +60,13 @@ const BangLuongPage = () => {
 							/>
 							<MyDatePicker
 								style={{ width: 120 }}
-								value={moment().set({ year: dataNam })}
+                //@ts-ignore
+								value={moment().set({ year: +query?.nam })}
 								pickerStyle={'year'}
 								format={'YYYY'}
 								onChange={(val) => {
 									const year = moment(val).year();
-									setDataNam(year);
+									history.push(`/chi/bang-luong?thang=${query?.thang}&nam=${year}`);
 								}}
 							/>
 						</Space>

@@ -18,7 +18,7 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 
 	const getData = () => {
 		// @ts-ignore
-		getModel({ idDonVi: props?.idDonVi, thang: props?.dataThang+1, nam: props?.dataNam });
+		getModel({ idDonVi: props?.idDonVi, thang: props?.dataThang, nam: props?.dataNam });
 		// getModel();
 	};
 

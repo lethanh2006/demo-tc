@@ -5,7 +5,7 @@ import { Card } from 'antd';
 const ThanhToanLamThemGio = () => {
 	return (
 		<Card title={'Làm thêm giờ'}>
-			<BangTongHop typeView={ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO} />
+			<BangTongHop typeView={ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO} notHasInit />
 		</Card>
 	);
 };
