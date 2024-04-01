@@ -29,7 +29,7 @@ import {
 } from '@/services/ToChucNhanSu/BangLuong/bangluong';
 import fileDownload from 'js-file-download';
 import FormWaiting from '@/components/Loading/FormWaiting';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import moment from 'moment';
 import MyDatePicker from '@/components/MyDatePicker';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
@@ -60,10 +60,10 @@ const BangTongHop = (props: IProps) => {
 		ETrangThaiDuyetLuong.CHO_XY_LY;
 
 	const getData = () => {
-    if (query?.thang&&query?.nam){
-      // @ts-ignore
-      getModel({ idDonVi: idDonVi, thang: +query?.thang, nam: +query?.nam });
-    }
+		if (query?.thang && query?.nam) {
+			// @ts-ignore
+			getModel({ idDonVi: idDonVi, thang: +query?.thang, nam: +query?.nam });
+		}
 		// getModel();
 	};
 
@@ -187,6 +187,12 @@ const BangTongHop = (props: IProps) => {
 			Modal.destroyAll();
 		}
 	};
+
+	useEffect(() => {
+		if (!hideSelectTime) {
+			history.push(`${history?.location?.pathname}?thang=${moment().month() + 1}&nam=${moment().year()}`);
+		}
+	}, [hideSelectTime]);
 
 	const onCell = (rec: BangLuong.Record) => ({
 		onClick: () => {
@@ -613,10 +619,10 @@ const BangTongHop = (props: IProps) => {
 							<Space>
 								<Select
 									style={{ width: 120 }}
-                  //@ts-ignore
+									//@ts-ignore
 									value={+query?.thang}
 									onChange={(value) => {
-										history.push(`/chi/bang-luong?thang=${value}&nam=${query?.nam}`);
+										history.push(`${history?.location?.pathname}?thang=${value}&nam=${query?.nam}`);
 									}}
 									placeholder={'Chọn tháng'}
 									options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
@@ -626,13 +632,13 @@ const BangTongHop = (props: IProps) => {
 								/>
 								<MyDatePicker
 									style={{ width: 120 }}
-                  //@ts-ignore
+									//@ts-ignore
 									value={moment().set({ year: +query?.nam })}
 									pickerStyle={'year'}
 									format={'YYYY'}
 									onChange={(val) => {
 										const year = moment(val).year();
-										history.push(`/chi/bang-luong?thang=${query?.thang}&nam=${year}`);
+										history.push(`${history?.location?.pathname}?thang=${query?.thang}&nam=${year}`);
 									}}
 								/>
 							</Space>
