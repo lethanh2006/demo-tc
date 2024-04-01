@@ -15,7 +15,7 @@ import {
 	transactionType,
 } from '@/services/TaiChinh/constant';
 import { formatPhoneNumber, inputFormat } from '@/utils/utils';
-import { BankOutlined, DeleteOutlined } from '@ant-design/icons';
+import { BankOutlined, CloseOutlined } from '@ant-design/icons';
 import { Button, Modal, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
@@ -51,8 +51,9 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 				title: 'Xóa giao dịch',
 				content: (
 					<>
-						Xác nhận xóa giao dịch tạo lúc <b>{moment(rec.transactionDate).format('HH:mm DD/MM/YYYY')}</b>, số tiền giao
-						dịch: <b>{inputFormat(rec.amount)} VND</b>, do <b>{rec.manualUserFullname}</b> thực hiện?
+						Xác nhận xóa giao dịch tạo lúc{' '}
+						<b>{moment(rec.transactionDate || rec.createdAt).format('HH:mm DD/MM/YYYY')}</b>, số tiền giao dịch:{' '}
+						<b>{inputFormat(rec.amount)} VND</b>, do <b>{rec.manualUserFullname}</b> thực hiện?
 					</>
 				),
 				okButtonProps: { danger: true },
@@ -168,8 +169,8 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 			render: (val, rec) => (
 				<>
 					<ButtonExtend
-						disabled={rec.paymentType !== ETransactionPaymentType.MANUAL}
-						icon={<DeleteOutlined />}
+						disabled={rec.paymentType !== ETransactionPaymentType.MANUAL || rec.status === ETransactionStatus.CANCEL}
+						icon={<CloseOutlined />}
 						tooltip='Xóa'
 						danger
 						type='link'
