@@ -24,6 +24,7 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 			...value,
 			loaiPhongBan: ELoaiPhongBan.PHONG_TAI_CHINH,
 			trangThai: trangThai,
+			phongTaiChinhDuyet: trangThai === ETrangThaiKeHoachHoatDong.PHONG_TAI_CHINH_DUYET ? true : false,
 		})
 			.then(() => {
 				setVisibleForm(false);

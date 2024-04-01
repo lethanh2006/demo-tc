@@ -10,7 +10,7 @@ export const colorTrangThaiKeHoachHoatDong: Record<ETrangThaiKeHoachHoatDong, st
 	[ETrangThaiKeHoachHoatDong.DU_THAO]: 'yellow',
 	[ETrangThaiKeHoachHoatDong.CHO_DUYET]: 'blue',
 	[ETrangThaiKeHoachHoatDong.PHONG_TAI_CHINH_DUYET]: 'orange',
-	[ETrangThaiKeHoachHoatDong.LANH_DAO_DUYET]: 'beige',
+	[ETrangThaiKeHoachHoatDong.LANH_DAO_DUYET]: 'pink',
 	[ETrangThaiKeHoachHoatDong.DA_DUYET]: 'green',
 };
 

@@ -35,6 +35,7 @@ export default () => {
 			trangThai: ETrangThaiKeHoachHoatDong;
 			loaiPhongBan: ELoaiPhongBan;
 			noiDung: string;
+			phongTaiChinhDuyet?: boolean;
 		},
 		getData?: () => void,
 	): Promise<KeHoachNam.IKeHoachHoatDong> => {

@@ -84,6 +84,8 @@ declare module KeHoachNam {
 		trangThai: ETrangThaiKeHoachHoatDong;
 		ghiChu: string;
 		thongTinLanhDaoDuyet: TThongTinLanhDaoDuyet;
+		lanhDaoDuyet: boolean;
+		phongTaiChinhDuyet: boolean;
 	}
 
 	export interface IToChucCongViec {
