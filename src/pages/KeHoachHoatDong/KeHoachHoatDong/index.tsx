@@ -128,14 +128,12 @@ const KeHoachHoatDongPage = () => {
 			width: 150,
 			render: (val, rec) => <Tag color={colorTrangThaiKeHoachHoatDong[val as ETrangThaiKeHoachHoatDong]}>{val}</Tag>,
 			filterType: 'select',
-			filterData: Object.values([
-				ETrangThaiKeHoachHoatDong.CHO_DUYET,
-				ETrangThaiKeHoachHoatDong.PHONG_TAI_CHINH_DUYET,
-				ETrangThaiKeHoachHoatDong.DA_DUYET,
-			]).map((item) => ({
-				label: item,
-				value: item,
-			})),
+			filterData: Object.values(ETrangThaiKeHoachHoatDong)
+				.slice(1, 5)
+				.map((item) => ({
+					label: item,
+					value: item,
+				})),
 			onCell,
 		},
 		{
