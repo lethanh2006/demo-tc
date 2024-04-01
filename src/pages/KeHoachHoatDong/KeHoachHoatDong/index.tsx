@@ -3,10 +3,10 @@ import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { EOperatorType } from '@/components/Table/constant';
 import { type IColumn } from '@/components/Table/typing';
-import { colorTrangThaiKeHoachHoatDong, ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
+import { ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { CheckOutlined, EditOutlined, MenuOutlined, RollbackOutlined } from '@ant-design/icons';
-import { Popover, Space, Tag } from 'antd';
+import { Popover, Select, Space, Tag } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotKeHoachNam from '../DotKeHoachNam/Select';
@@ -123,17 +123,23 @@ const KeHoachHoatDongPage = () => {
 		},
 		{
 			title: 'Trạng thái',
-			dataIndex: 'trangThai',
+			dataIndex: 'phongTaiChinhDuyet',
 			align: 'center',
-			width: 150,
-			render: (val, rec) => <Tag color={colorTrangThaiKeHoachHoatDong[val as ETrangThaiKeHoachHoatDong]}>{val}</Tag>,
-			filterType: 'select',
-			filterData: Object.values(ETrangThaiKeHoachHoatDong)
-				.slice(1, 5)
-				.map((item) => ({
-					label: item,
-					value: item,
-				})),
+			width: 130,
+			render: (val, rec) => (val ? <Tag color='green'>Phòng TCKT duyệt</Tag> : <Tag color='blue'>Chờ duyệt</Tag>),
+			fixed: 'right',
+			filterType: 'customselect',
+			filterCustomSelect: (
+				<Select
+					mode='multiple'
+					placeholder='Chọn trạng thái'
+					options={[
+						{ value: false, label: 'Chờ duyệt' },
+						{ value: true, label: 'Phòng TCKT duyệt' },
+					]}
+					showArrow
+				/>
+			),
 			onCell,
 		},
 		{
@@ -153,10 +159,7 @@ const KeHoachHoatDongPage = () => {
 									setVisibleDuyet(true);
 									setTrangThaiDuyet(ETrangThaiKeHoachHoatDong.PHONG_TAI_CHINH_DUYET);
 								}}
-								disabled={
-									record?.trangThai === ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET ||
-									record?.trangThai === ETrangThaiKeHoachHoatDong?.DA_DUYET
-								}
+								disabled={record.phongTaiChinhDuyet}
 								type='link'
 								icon={<CheckOutlined />}
 								className='text-success'
@@ -168,19 +171,13 @@ const KeHoachHoatDongPage = () => {
 									setTrangThaiDuyet(ETrangThaiKeHoachHoatDong.DU_THAO);
 								}}
 								tooltip='Yêu cầu chỉnh sửa'
-								disabled={
-									record?.trangThai === ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET ||
-									record?.trangThai === ETrangThaiKeHoachHoatDong?.DA_DUYET
-								}
+								disabled={record.phongTaiChinhDuyet}
 								type='link'
 								danger
 								icon={<RollbackOutlined />}
 							/>
 							<ButtonExtend
-								disabled={
-									record?.trangThai === ETrangThaiKeHoachHoatDong?.PHONG_TAI_CHINH_DUYET ||
-									record?.trangThai === ETrangThaiKeHoachHoatDong?.DA_DUYET
-								}
+								disabled={record.phongTaiChinhDuyet}
 								onClick={() => handleEdit(record)}
 								type='link'
 								icon={<EditOutlined />}
