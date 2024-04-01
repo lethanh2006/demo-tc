@@ -60,8 +60,10 @@ const BangTongHop = (props: IProps) => {
 		ETrangThaiDuyetLuong.CHO_XY_LY;
 
 	const getData = () => {
-		// @ts-ignore
-		getModel({ idDonVi: idDonVi, thang: +query?.thang, nam: +query?.nam });
+    if (query?.thang&&query?.nam){
+      // @ts-ignore
+      getModel({ idDonVi: idDonVi, thang: +query?.thang, nam: +query?.nam });
+    }
 		// getModel();
 	};
 

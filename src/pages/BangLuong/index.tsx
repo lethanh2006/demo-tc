@@ -26,7 +26,7 @@ const BangLuongPage = () => {
 
 	useEffect(() => {
 		// const { query } = history?.location;
-		if (query) {
+		if (query?.thang && query?.nam) {
 			//@ts-ignore
 			handleGetDetailData(query?.thang, query?.nam);
 		}
@@ -47,7 +47,7 @@ const BangLuongPage = () => {
 						<Space>
 							<Select
 								style={{ width: 120 }}
-                //@ts-ignore
+								//@ts-ignore
 								value={+query?.thang}
 								onChange={(value) => {
 									history.push(`/chi/bang-luong?thang=${value}&nam=${query?.nam}`);
@@ -60,7 +60,7 @@ const BangLuongPage = () => {
 							/>
 							<MyDatePicker
 								style={{ width: 120 }}
-                //@ts-ignore
+								//@ts-ignore
 								value={moment().set({ year: +query?.nam })}
 								pickerStyle={'year'}
 								format={'YYYY'}
