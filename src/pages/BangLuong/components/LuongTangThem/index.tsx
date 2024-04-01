@@ -34,6 +34,7 @@ const LuongTangThem = () => {
 						<div>Thanh toán lương tăng thêm</div>
 						<Space>
 							<Select
+                //@ts-ignore
 								value={+query?.thang}
 								onChange={(value) => {
                   history.push(`/chi/luong-tang-them?thang=${value}&nam=${dataNam}`);
@@ -50,7 +51,8 @@ const LuongTangThem = () => {
 								format={'YYYY'}
 								onChange={(val) => {
 									const year = moment(val).year();
-									setDataNam(year);
+
+                  history.push(`/chi/luong-tang-them?thang=${query?.thang}&nam=${year}`);
 								}}
 							/>
 						</Space>

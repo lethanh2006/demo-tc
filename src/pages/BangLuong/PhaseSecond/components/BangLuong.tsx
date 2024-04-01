@@ -137,6 +137,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 											icon: <ExportOutlined />,
 											onClick: () => {
 												// message.info('Tính năng đang phát triển');
+                        //@ts-ignore
 												handleExportMauNganHangModel(+query?.thang, +query?.nam);
 											},
 										},
@@ -313,6 +314,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				modelName={'tochucnhansu.bangluongphasesecond'}
 				onCancel={() => setVisibleExport(false)}
 				fileName={`Danh sách ${'dữ liệu'}.xlsx`}
+        //@ts-ignore
 				condition={{ thang: +query?.thang, nam: +query?.nam }}
 			/>
 		</>
