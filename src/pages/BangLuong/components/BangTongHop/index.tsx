@@ -608,6 +608,12 @@ const BangTongHop = (props: IProps) => {
 
 						<Popconfirm
 							title={'Trong quá trình khởi tạo có thể dữ liệu đã khởi tạo trước bị xoá, bạn muốn khởi tạo lại?'}
+              disabled={
+                !dataBangLuong?.quyenSua ||
+                ![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+                  trangThaiBangLuong as ETrangThaiDuyetLuong,
+                )
+              }
 							onConfirm={() => {
 								handleInitDataPage();
 							}}
