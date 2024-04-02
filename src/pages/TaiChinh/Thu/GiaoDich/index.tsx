@@ -97,7 +97,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 		{
 			title: 'Nội dung',
 			dataIndex: 'name',
-			width: 200,
+			width: 220,
 			filterType: 'string',
 		},
 		{
