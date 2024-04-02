@@ -22,6 +22,8 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import {
 	exportBangLamThemGio,
 	exportBangLuong,
+	exportBangLuongMau07,
+	exportBangLuongMauNganHang,
 	exportBangLuongNgachBac,
 	handleInitData,
 } from '@/services/ToChucNhanSu/BangLuong/bangluong';
@@ -31,6 +33,7 @@ import { useEffect, useState } from 'react';
 import moment from 'moment';
 import MyDatePicker from '@/components/MyDatePicker';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
+import { history } from 'umi';
 
 interface IProps {
 	idDonVi?: string;
@@ -39,46 +42,35 @@ interface IProps {
 	hideSelectTime?: boolean;
 	dataThangProps?: number;
 	dataNamProps?: number;
+	notHasInit?: boolean;
 }
 const BangTongHop = (props: IProps) => {
-	const { idDonVi, typeView, dataBangLuong, hideSelectTime, dataNamProps, dataThangProps } = props;
+	const { idDonVi, typeView, dataBangLuong, hideSelectTime, notHasInit } = props;
 	const { getModel, handleView, handleEdit, page, limit, condition, handleDuyetBangLuongDotMot } =
 		useModel('tochucnhansu.bangluong');
 
 	const [visibleFormYeuCau, setVisibleFormYeuCau] = useState<boolean>(false);
 
-	const [dataThang, setDataThang] = useState<number>(moment().month());
-	const [dataNam, setDataNam] = useState<number>(moment().year());
+	// const [dataThang, setDataThang] = useState<number>(moment().month());
+	// const [dataNam, setDataNam] = useState<number>(moment().year());
+	const query = history?.location?.query;
 
 	const trangThaiBangLuong =
 		dataBangLuong?.duyetLanMot?.find((item) => item?.buoc === dataBangLuong?.buocHienTai)?.trangThaiDuyet ??
 		ETrangThaiDuyetLuong.CHO_XY_LY;
 
 	const getData = () => {
-		// @ts-ignore
-		getModel({
-			idDonVi: idDonVi,
-			thang: dataThangProps ? dataThangProps + 1 : dataThang + 1,
-			nam: dataNamProps ?? dataNam,
-		});
+		if (query?.thang && query?.nam) {
+			// @ts-ignore
+			getModel({ idDonVi: idDonVi, thang: +query?.thang, nam: +query?.nam });
+		}
 		// getModel();
 	};
-
-	useEffect(() => {
-		if (dataThangProps && dataNamProps) {
-			setDataThang(dataThangProps);
-			setDataNam(dataNamProps);
-		}
-	}, [dataNamProps, dataThangProps]);
 
 	const handleInitDataPage = async () => {
 		try {
 			FormWaiting('Đang khởi tạo bảng lương');
-			const res = await handleInitData(
-				dataThangProps ? dataThangProps + 1 : dataThang + 1,
-				dataNamProps ? dataNamProps : dataNam,
-				{ idDonVi: idDonVi },
-			);
+			const res = await handleInitData(query?.thang, query?.nam, { idDonVi: idDonVi });
 			if (res) {
 				message.success('Khởi tạo thành công');
 				getData();
@@ -94,13 +86,53 @@ const BangTongHop = (props: IProps) => {
 		try {
 			FormWaiting('Hệ thống đang xuất bảng lương');
 			// @ts-ignore
-			const res = await exportBangLuong(idDonVi, dataThang + 1, dataNam);
+			const res = await exportBangLuong(idDonVi, query?.thang, query?.nam);
 			if (res) {
 				// @ts-ignore
 				fileDownload(
 					res?.data,
 					// @ts-ignore
-					`bang-luong-${+dataThang + 1}-${+dataNam}.xlsx`,
+					`bang-luong-09-${+query?.thang}-${+query?.nam}.xlsx`,
+				);
+			}
+		} catch (e) {
+			console.log(e);
+		} finally {
+			Modal.destroyAll();
+		}
+	};
+
+	const handleExportBangLuongMauNganHang = async () => {
+		try {
+			FormWaiting('Hệ thống đang xuất bảng lương');
+			// @ts-ignore
+			const res = await exportBangLuongMauNganHang(idDonVi, query?.thang, query?.nam);
+			if (res) {
+				// @ts-ignore
+				fileDownload(
+					res?.data,
+					// @ts-ignore
+					`bang-luong-ngan-hang-${+query?.thang}-${+query?.nam}.xlsx`,
+				);
+			}
+		} catch (e) {
+			console.log(e);
+		} finally {
+			Modal.destroyAll();
+		}
+	};
+
+	const handleExportBangLuongMau07 = async () => {
+		try {
+			FormWaiting('Hệ thống đang xuất bảng lương');
+			// @ts-ignore
+			const res = await exportBangLuongMau07(idDonVi, query?.thang, query?.nam);
+			if (res) {
+				// @ts-ignore
+				fileDownload(
+					res?.data,
+					// @ts-ignore
+					`bang-luong-07-${+query?.thang}-${+query?.nam}.xlsx`,
 				);
 			}
 		} catch (e) {
@@ -114,13 +146,13 @@ const BangTongHop = (props: IProps) => {
 		try {
 			FormWaiting('Hệ thống đang xuất bảng thanh toán tiền làm ngoài giờ');
 			// @ts-ignore
-			const res = await exportBangLamThemGio(idDonVi, +dataThang + 1, +dataNam);
+			const res = await exportBangLamThemGio(idDonVi, +query?.thang, +query?.nam);
 			if (res) {
 				// @ts-ignore
 				fileDownload(
 					res?.data,
 					// @ts-ignore
-					`bang-thanh-toan-ngoai-gio-${+dataThang + 1}-${+dataNam}.xlsx`,
+					`bang-thanh-toan-ngoai-gio-${+query?.thang}-${+query?.nam}.xlsx`,
 				);
 			}
 		} catch (e) {
@@ -137,16 +169,16 @@ const BangTongHop = (props: IProps) => {
 			const res = await exportBangLuongNgachBac(
 				idDonVi,
 				// @ts-ignore
-				+dataThang + 1,
+				+query?.thang,
 				// @ts-ignore
-				+dataNam,
+				+query?.nam,
 			);
 			if (res) {
 				// @ts-ignore
 				fileDownload(
 					res?.data,
 					// @ts-ignore
-					`bang-thanh-toan-luong-theo-ngach-${+dataThang + 1}-${+dataNam}.xlsx`,
+					`bang-thanh-toan-luong-theo-ngach-${+query?.thang}-${+query?.nam}.xlsx`,
 				);
 			}
 		} catch (e) {
@@ -155,6 +187,12 @@ const BangTongHop = (props: IProps) => {
 			Modal.destroyAll();
 		}
 	};
+
+	useEffect(() => {
+		if (!hideSelectTime) {
+			history.push(`${history?.location?.pathname}?thang=${moment().month() + 1}&nam=${moment().year()}`);
+		}
+	}, [hideSelectTime]);
 
 	const onCell = (rec: BangLuong.Record) => ({
 		onClick: () => {
@@ -377,9 +415,9 @@ const BangTongHop = (props: IProps) => {
 				columns={columns}
 				buttons={{ create: false, export: false }}
 				Form={FormTable}
-				dependencies={[dataThang, dataNam, page, limit, condition]}
+				dependencies={[page, limit, condition, query]}
 				widthDrawer={800}
-				formProps={{ idDonVi: idDonVi, dataThang: dataThangProps ?? dataThang, dataNam: dataNamProps ?? dataNam }}
+				formProps={{ idDonVi: idDonVi, dataThang: query?.thang, dataNam: query?.nam }}
 				otherButtons={[
 					<>
 						{typeView === ETypeView.BANG_LUONG && (
@@ -397,22 +435,20 @@ const BangTongHop = (props: IProps) => {
 													},
 												},
 												{
-													label: 'Mẫu 07 (Mẫu 1)',
+													label: 'Mẫu 07',
 													key: '2',
 													icon: <ExportOutlined />,
-													onClick: () => {},
-												},
-												{
-													label: 'Mẫu 07 (Mẫu 2)',
-													key: '3',
-													icon: <ExportOutlined />,
-													onClick: () => {},
+													onClick: () => {
+														handleExportBangLuongMau07();
+													},
 												},
 												{
 													label: 'Mẫu ngân hàng',
-													key: '4',
+													key: '3',
 													icon: <ExportOutlined />,
-													onClick: () => {},
+													onClick: () => {
+														handleExportBangLuongMauNganHang();
+													},
 												},
 											]}
 										/>
@@ -583,9 +619,10 @@ const BangTongHop = (props: IProps) => {
 							<Space>
 								<Select
 									style={{ width: 120 }}
-									value={dataThang + 1}
+									//@ts-ignore
+									value={+query?.thang}
 									onChange={(value) => {
-										setDataThang(value - 1);
+										history.push(`${history?.location?.pathname}?thang=${value}&nam=${query?.nam}`);
 									}}
 									placeholder={'Chọn tháng'}
 									options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
@@ -595,44 +632,54 @@ const BangTongHop = (props: IProps) => {
 								/>
 								<MyDatePicker
 									style={{ width: 120 }}
-									value={moment().set({ year: dataNam })}
+									//@ts-ignore
+									value={moment().set({ year: +query?.nam })}
 									pickerStyle={'year'}
 									format={'YYYY'}
 									onChange={(val) => {
 										const year = moment(val).year();
-										setDataNam(year);
+										history.push(`${history?.location?.pathname}?thang=${query?.thang}&nam=${year}`);
 									}}
 								/>
 							</Space>
 						)}
-
-						<Popconfirm
-							title={'Trong quá trình khởi tạo có thể dữ liệu đã khởi tạo trước bị xoá, bạn muốn khởi tạo lại?'}
-							onConfirm={() => {
-								handleInitDataPage();
-							}}
-						>
-							<ButtonExtend
-								disabled={
-									!dataBangLuong?.quyenSua ||
-									![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-										trangThaiBangLuong as ETrangThaiDuyetLuong,
-									)
-								}
-								className={'btn-success'}
-								icon={<PlayCircleOutlined />}
-								tooltip={
-									!dataBangLuong?.quyenThaoTac ||
-									![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-										trangThaiBangLuong as ETrangThaiDuyetLuong,
-									)
-										? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-										: 'Khởi tạo'
-								}
-							>
-								Khởi tạo
-							</ButtonExtend>
-						</Popconfirm>
+						{!notHasInit && (
+							<>
+								<Popconfirm
+									title={'Trong quá trình khởi tạo có thể dữ liệu đã khởi tạo trước bị xoá, bạn muốn khởi tạo lại?'}
+									disabled={
+										!dataBangLuong?.quyenSua ||
+										![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+											trangThaiBangLuong as ETrangThaiDuyetLuong,
+										)
+									}
+									onConfirm={() => {
+										handleInitDataPage();
+									}}
+								>
+									<ButtonExtend
+										disabled={
+											!dataBangLuong?.quyenSua ||
+											![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+												trangThaiBangLuong as ETrangThaiDuyetLuong,
+											)
+										}
+										className={'btn-success'}
+										icon={<PlayCircleOutlined />}
+										tooltip={
+											!dataBangLuong?.quyenThaoTac ||
+											![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+												trangThaiBangLuong as ETrangThaiDuyetLuong,
+											)
+												? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+												: 'Khởi tạo'
+										}
+									>
+										Khởi tạo
+									</ButtonExtend>
+								</Popconfirm>
+							</>
+						)}
 					</>,
 				]}
 			></TableBase>

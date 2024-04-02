@@ -1,4 +1,4 @@
-import { Button, Card, Col, Form, Input, InputNumber, message, Modal, Row, Select } from 'antd';
+import { Button, Card, Checkbox, Col, Form, Input, InputNumber, message, Modal, Row } from 'antd';
 import { useModel } from 'umi';
 import { SelectLoaiPhuCap } from '@/pages/DanhMuc/DMLoaiPhuCap/Select';
 import { useEffect, useState } from 'react';
@@ -205,7 +205,7 @@ const FormThemMoi = () => {
 	};
 
 	useEffect(() => {
-		if (!visibleForm) resetFieldsForm(form, { khauTru: false,laPhuCapChucVu:false });
+		if (!visibleForm) resetFieldsForm(form, { khauTru: false, laPhuCapChucVu: false, luongNS: false, luongHP: false });
 		else if (record?._id) form.setFieldsValue({ ...record, congThuc: convertArrayToFormula(record?.congThuc) });
 	}, [record?._id, visibleForm]);
 
@@ -365,41 +365,106 @@ const FormThemMoi = () => {
 										<InputNumber style={{ width: '100%' }} placeholder={'Tỷ lệ'} min={0} disabled={isView} />
 									</Form.Item>
 								</Col>
+								<Col span={12}></Col>
 								<Col span={12}>
-									<Form.Item name={'khauTru'} label={'Khấu trừ'} >
+									<Form.Item
+										name={'khauTru'}
+										valuePropName='checked'
+										// label={'Khấu trừ'}
+									>
 										{/*<Switch />*/}
-										<Select
-                      disabled={isView}
-											options={[
-												{ value: true, label: 'Có khấu trừ' },
-												{ value: false, label: 'Không khấu trừ' },
-											]}
-											placeholder={'Khấu trừ'}
-										/>
+
+										<Checkbox>Khấu trừ</Checkbox>
+
+										{/*<Select*/}
+										{/*	disabled={isView}*/}
+										{/*	options={[*/}
+										{/*		{ value: true, label: 'Có khấu trừ' },*/}
+										{/*		{ value: false, label: 'Không khấu trừ' },*/}
+										{/*	]}*/}
+										{/*	placeholder={'Khấu trừ'}*/}
+										{/*/>*/}
 									</Form.Item>
 								</Col>
 								<Col span={12}>
 									<Form.Item
 										name={'laPhuCapChucVu'}
-										label={'Là phụ cấp chức vụ'}
-										tooltip={{
-											title: (
-												<div>
-													Khi danh mục phụ cấp là phụ cấp chức vụ thì hệ số của danh mục phụ cấp sẽ được tính vào lương
-													cơ bản
-												</div>
-											),
-											icon: <InfoCircleOutlined />,
-										}}
+										valuePropName='checked'
+										// label={'Là phụ cấp chức vụ'}
+										// tooltip={{
+										// 	title: (
+										// 		<div>
+										// 			Khi danh mục phụ cấp là phụ cấp chức vụ thì hệ số của danh mục phụ cấp sẽ được tính vào lương
+										// 			cơ bản
+										// 		</div>
+										// 	),
+										// 	icon: <InfoCircleOutlined />,
+										// }}
 									>
-                    <Select
-                      disabled={isView}
-                      options={[
-                        { value: true, label: 'Là phụ cấp chức vụ' },
-                        { value: false, label: 'Không là phụ cấp chức vụ' },
-                      ]}
-                      placeholder={'Phụ cấp chức vụ'}
-                    />
+										<Checkbox>Phụ cấp chức vụ</Checkbox>
+
+										{/*<Select*/}
+										{/*	disabled={isView}*/}
+										{/*	options={[*/}
+										{/*		{ value: true, label: 'Là phụ cấp chức vụ' },*/}
+										{/*		{ value: false, label: 'Không là phụ cấp chức vụ' },*/}
+										{/*	]}*/}
+										{/*	placeholder={'Phụ cấp chức vụ'}*/}
+										{/*/>*/}
+										{/*<Switch />*/}
+									</Form.Item>
+								</Col>
+								<Col span={12}>
+									<Form.Item
+										name={'luongHP'}
+										valuePropName='checked'
+										// label={'Lương học phí'}
+										// tooltip={{
+										// 	title: (
+										// 		<div>
+										// 			Nguồn tiền đến từ học phí
+										// 		</div>
+										// 	),
+										// 	icon: <InfoCircleOutlined />,
+										// }}
+									>
+										<Checkbox>Lương học phí</Checkbox>
+
+										{/*<Select*/}
+										{/*	disabled={isView}*/}
+										{/*	options={[*/}
+										{/*		{ value: true, label: 'Là lương học phí' },*/}
+										{/*		{ value: false, label: 'Không là lương học phí' },*/}
+										{/*	]}*/}
+										{/*	placeholder={'Lương học phí'}*/}
+										{/*/>*/}
+										{/*<Switch />*/}
+									</Form.Item>
+								</Col>
+								<Col span={12}>
+									<Form.Item
+										valuePropName='checked'
+										name={'luongNS'}
+										// label={'Lương ngân sách'}
+										// tooltip={{
+										// 	title: (
+										// 		<div>
+										//       Nguồn tiền đến từ ngân sách
+										// 		</div>
+										// 	),
+										// 	icon: <InfoCircleOutlined />,
+										// }}
+									>
+										<Checkbox>Lương ngân sách</Checkbox>
+
+										{/*<Select*/}
+										{/*	disabled={isView}*/}
+										{/*	options={[*/}
+										{/*		{ value: true, label: 'Là lương ngân sách' },*/}
+										{/*		{ value: false, label: 'Không là lương ngân sách' },*/}
+										{/*	]}*/}
+										{/*	placeholder={'Phụ cấp chức vụ'}*/}
+										{/*/>*/}
 										{/*<Switch />*/}
 									</Form.Item>
 								</Col>

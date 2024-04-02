@@ -20,6 +20,18 @@ export async function exportBangLuong(idDonVi?: string, thang?: any, nam?: any) 
 		responseType: 'arraybuffer',
 	});
 }
+export async function exportBangLuongMauNganHang(idDonVi?: string, thang?: any, nam?: any) {
+  return axios.get(`${ipTaiChinh}/bang-luong/export/mau-ngan-hang`, {
+    params: { condition: { idDonVi: idDonVi, thang: thang, nam: nam } },
+    responseType: 'arraybuffer',
+  });
+}
+export async function exportBangLuongMau07(idDonVi?: string, thang?: any, nam?: any) {
+  return axios.get(`${ipTaiChinh}/bang-luong/export/mau-07`, {
+    params: { condition: { idDonVi: idDonVi, thang: thang, nam: nam } },
+    responseType: 'arraybuffer',
+  });
+}
 export async function exportBangLuongNgachBac(idDonVi?: string, thang?: any, nam?: any) {
 	return axios.get(`${ipTaiChinh}/bang-luong/export/danh-sach`, {
 		params: { condition: { idDonVi: idDonVi, thang: thang, nam: nam } },
