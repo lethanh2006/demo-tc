@@ -162,19 +162,19 @@
 					},
 				],
 			},
-      {
-        name: 'BangLuong',
-        path: './bang-luong',
-        // access: 'admin',
-        // component: './BangLuong/components/ThanhToanLamThemGio',
-        routes: [
-          {
-            path: './',
-            component: './BangLuong',
-            hideInMenu: true,
-          },
-        ],
-      },
+			{
+				name: 'BangLuong',
+				path: './bang-luong',
+				// access: 'admin',
+				// component: './BangLuong/components/ThanhToanLamThemGio',
+				routes: [
+					{
+						path: './',
+						component: './BangLuong',
+						hideInMenu: true,
+					},
+				],
+			},
 			{
 				path: './luong-tang-them',
 				name: 'LuongTangThem',
@@ -192,7 +192,13 @@
 					},
 				],
 			},
-				{
+			{
+				name: 'DuyetDuTooan',
+				path: './duyet-du-toan',
+				// access: 'admin',
+				component: './KeHoachHoatDong/KeHoachHoatDong',
+			},
+			{
 				name: 'MucChi',
 				path: './muc-chi',
 				// access: 'admin',
@@ -212,12 +218,12 @@
 	},
 
 	//Kế hoạch hoạt động
-	{
-		name: 'KeHoachHoatDong',
-		path: './ke-hoach-hoat-dong',
-		icon: 'OrderedListOutlined',
-		component: './KeHoachHoatDong/KeHoachHoatDong',
-	},
+	// {
+	// 	name: 'KeHoachHoatDong',
+	// 	path: './ke-hoach-hoat-dong',
+	// 	icon: 'OrderedListOutlined',
+	// 	component: './KeHoachHoatDong/KeHoachHoatDong',
+	// },
 
 	{
 		path: 'bang-luong',
