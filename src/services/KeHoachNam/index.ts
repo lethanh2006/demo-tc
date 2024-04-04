@@ -1,4 +1,5 @@
 import { ipSlink } from '@/utils/ip';
+import { buildFormData } from '@/utils/utils';
 import axios from 'axios';
 
 export async function postYeuCauKeHoachNam(payLoad: any) {
@@ -21,4 +22,16 @@ export async function postKeHoachHoatDong(payLoad: any) {
 
 export async function duyetKeHoachHoatDong(keHoachHoatDongId: string, payLoad: any) {
 	return axios.post(`${ipSlink}/ke-hoach-hoat-dong-nam/${keHoachHoatDongId}/duyet`, payLoad);
+}
+
+//Dự toán kinh phí
+export async function taiBieuMauImportDuToanKinhPhi() {
+	return axios.get(`${ipSlink}/du-toan-kinh-phi/import/template/xlsx`, {
+		responseType: 'arraybuffer',
+	});
+}
+
+export async function importToChucDuToan(payload: any) {
+	const formData = buildFormData(payload);
+	return axios.post(`${ipSlink}/du-toan-kinh-phi/danh-sach-du-toan-kinh-phi`, formData);
 }

@@ -65,7 +65,7 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 					</Col>
 					{trangThai === ETrangThaiKeHoachHoatDong.DU_THAO ? (
 						<Col xs={24} md={24}>
-							<Form.Item name='noiDung' label='Ý kiến' rules={[...rules.required]}>
+							<Form.Item name='noiDungGopY' label='Ý kiến' rules={[...rules.required]}>
 								<Input.TextArea rows={3} placeholder='Nhập ý kiến' />
 							</Form.Item>
 						</Col>
