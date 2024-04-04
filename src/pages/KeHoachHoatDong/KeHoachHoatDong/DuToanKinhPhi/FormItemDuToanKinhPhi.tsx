@@ -4,13 +4,16 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { inputFormat } from '@/utils/utils';
-import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
-import { Modal, Popconfirm, Table } from 'antd';
-import { useEffect } from 'react';
+import { DeleteOutlined, DownloadOutlined, EditOutlined, ImportOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { Modal, Popconfirm, Space, Table } from 'antd';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormToChucCongViec from './Form';
 import _ from 'lodash';
 import { EDonViTinh, mapDonViTinh } from '@/services/KeHoachNam/constants';
+import { taiBieuMauImportDuToanKinhPhi } from '@/services/KeHoachNam';
+import fileDownload from 'js-file-download';
+import ModalImportDuToanKinhPhi from './ModalImport';
 
 const FormItemDuToanKinhPhi = (props: {
 	value?: KeHoachNam.IDuToanKinhPhi[];
@@ -35,6 +38,8 @@ const FormItemDuToanKinhPhi = (props: {
 		handleView,
 	} = useModel('kehoachnam.dutoankinhphi');
 	const { value = [], onChange, getData: getDataExternal, disabled } = props;
+	const [loadingDowLoad, setLoadingDowLoad] = useState<boolean>(false);
+	const [visibleImport, setVisibleImport] = useState<boolean>(false);
 
 	const getData = () => getAllModel(undefined, undefined, { keHoachHoatDongNamId: recKeHoachHoatDong?._id });
 
@@ -65,6 +70,14 @@ const FormItemDuToanKinhPhi = (props: {
 		onClick: () => handleView(rec),
 		style: { cursor: 'pointer' },
 	});
+
+	const handleTaiBieuMau = () => {
+		setLoadingDowLoad(true);
+		taiBieuMauImportDuToanKinhPhi().then((res) => {
+			fileDownload(res.data, 'Biểu mẫu dự toán kinh phí.xlsx');
+			setLoadingDowLoad(false);
+		});
+	};
 
 	const columns: IColumn<KeHoachNam.IDuToanKinhPhi & { index: number }>[] = [
 		{
@@ -194,19 +207,33 @@ const FormItemDuToanKinhPhi = (props: {
 				hasTotal
 			>
 				{!disabled ? (
-					<ButtonExtend
-						icon={<PlusCircleOutlined />}
-						onClick={() => {
-							setRecord({} as KeHoachNam.IDuToanKinhPhi);
-							setEdit(false);
-							setIsView(false);
-							setVisibleForm(true);
-						}}
-						size='small'
-						type='primary'
-					>
-						Thêm mới
-					</ButtonExtend>
+					<Space wrap>
+						<ButtonExtend
+							icon={<PlusCircleOutlined />}
+							onClick={() => {
+								setRecord({} as KeHoachNam.IDuToanKinhPhi);
+								setEdit(false);
+								setIsView(false);
+								setVisibleForm(true);
+							}}
+							size='small'
+							type='primary'
+						>
+							Thêm mới
+						</ButtonExtend>
+						<ButtonExtend
+							loading={loadingDowLoad}
+							icon={<DownloadOutlined />}
+							onClick={() => handleTaiBieuMau()}
+							type='default'
+							size='small'
+						>
+							Tải biểu mẫu
+						</ButtonExtend>
+						<ButtonExtend icon={<ImportOutlined />} onClick={() => setVisibleImport(true)} type='default' size='small'>
+							Nhập dữ liệu
+						</ButtonExtend>
+					</Space>
 				) : null}
 			</TableStaticData>
 
@@ -225,6 +252,8 @@ const FormItemDuToanKinhPhi = (props: {
 					}}
 				/>
 			</Modal>
+
+			<ModalImportDuToanKinhPhi visible={visibleImport} setVisible={setVisibleImport} />
 		</>
 	);
 };
