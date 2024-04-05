@@ -25,7 +25,7 @@ declare module DotThu {
 
 	export interface IUuDaiDot {
 		_id: string;
-		dotThuId: string;
+		idDotThu: string;
 		dotThu?: IRecord;
 		maUuDai: string;
 		uuDai?: UuDaiThanhToan.IRecord;

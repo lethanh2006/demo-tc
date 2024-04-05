@@ -61,7 +61,7 @@ const ChartLoaiKhoanThu = (
 				{dataThongKe.length ? (
 					<DonutChart
 						showTotal
-						xAxis={dataThongKe.map((item) => item?.khoanThu?.name ?? item.maKhoanThu)}
+						xAxis={dataThongKe.map((item) => item?.khoanThu?.name ?? item.maKhoanThu ?? 'Không xác định')}
 						yAxis={[dataThongKe.map((item) => (item.totalAmountDue ?? 0) - (item.totalAmountDiscount ?? 0))]}
 						yLabel={['Số tiền']}
 						height={320}

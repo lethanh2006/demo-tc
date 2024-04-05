@@ -44,6 +44,24 @@ declare module UuDaiThanhToan {
 		billIdentityCode: string;
 		bill?: HoaDon.IRecord;
 
+		amount?: number;
 		createdAt?: string;
+	}
+
+	export interface IUuDaiUserDotThu {
+		_id: string;
+		userCode: string;
+		userFullname: string;
+		userSsoId: string;
+		maUuDai: string;
+		uuDai?: IRecord;
+		idDotThu: string;
+		dotThu?: DotThu.IRecord;
+
+		idUserUuDai: string;
+		userUuDai: IUuDaiUser;
+		idUuDaiDotThu: string;
+		uuDaiDotThu?: DotThu.IUuDaiDot;
+		uUB?: IUuDaiUserBill[];
 	}
 }
