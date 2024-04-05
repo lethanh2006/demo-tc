@@ -41,8 +41,11 @@ const FormKeHoachHoatDong = (props: any) => {
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
-						<Form.Item label='Tên kế hoạch chuyên môn'>
+						<Form.Item label='Tên hoạt động theo Kế hoạch năm'>
 							<Input value={record?.keHoachNam?.noiDung} disabled />
+							<small style={{ color: 'red' }}>
+								<i>(Lưu ý: Khi KHHĐ phát sinh mới nhập chữ)</i>
+							</small>
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
@@ -116,7 +119,7 @@ const FormKeHoachHoatDong = (props: any) => {
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
-						<Form.Item label='Tên kế hoạch hoạt động'>
+						<Form.Item label='Tên hoạt động thực tế'>
 							<Input value={record?.ten} disabled />
 						</Form.Item>
 					</Col>

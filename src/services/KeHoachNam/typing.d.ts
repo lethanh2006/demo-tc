@@ -87,7 +87,20 @@ declare module KeHoachNam {
 		thongTinLanhDaoDuyet: TThongTinLanhDaoDuyet;
 		lanhDaoDuyet: boolean;
 		phongTaiChinhDuyet: boolean;
-		thongTinYKienYeuCauChinhSua: IYKienKeHoachNam[];
+		thongTinYKienYeuCauChinhSua: IYKienKeHoachHoatDong[];
+	}
+
+	export interface IYKienKeHoachHoatDong {
+		_id: string;
+		keHoachHoatDongId: string;
+		noiDung: string;
+		canBoSsoId: string;
+		maCanBo: string;
+		tenCanBo: string;
+		maDonVi: string;
+		tenDonVi: string;
+		loaiPhongBan: ELoaiPhongBan;
+		thoiGianChoYKien: Date;
 	}
 
 	export interface IToChucCongViec {
