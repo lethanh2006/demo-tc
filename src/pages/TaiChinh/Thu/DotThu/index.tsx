@@ -11,7 +11,7 @@ import { Popconfirm, Switch, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
-import Form from './components/Form';
+import Modal from './components/Modal';
 import ModalThongKeDotThu from './components/ModalThongKeDotThu';
 
 const TaiChinhDotThu = () => {
@@ -37,7 +37,7 @@ const TaiChinhDotThu = () => {
 		{
 			title: 'Tên đợt thu',
 			dataIndex: 'tenDot',
-			width: 180,
+			width: 200,
 			filterType: 'string',
 			onCell,
 		},
@@ -59,7 +59,6 @@ const TaiChinhDotThu = () => {
 				</ExpandText>
 			),
 			width: 180,
-			onCell,
 		},
 		{
 			title: 'Mức thu',
@@ -74,7 +73,6 @@ const TaiChinhDotThu = () => {
 					))}
 				</ExpandText>
 			),
-			onCell,
 		},
 		{
 			title: 'Thời gian',
@@ -169,7 +167,7 @@ const TaiChinhDotThu = () => {
 				dependencies={[page, limit]}
 				modelName='thu.dotthu'
 				title='Đợt thu'
-				Form={Form}
+				Form={Modal}
 				widthDrawer={800}
 			/>
 

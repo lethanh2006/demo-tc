@@ -69,15 +69,15 @@ const UuDaiUserPage = (props: { idDotThu?: string }) => {
 			render: (val, rec) =>
 				val ? moment(val).format('HH:mm DD/MM/YYYY') : rec.daSuDung ? 'Đã sử dụng' : <i>Chưa sử dụng</i>,
 		},
-		{
-			title: 'Đợt thu',
-			dataIndex: 'idDotThu',
-			width: 160,
-			filterType: 'customselect',
-			filterCustomSelect: <SelectDotThu multiple allowClear />,
-			render: (val, rec) => rec.dotThu?.tenDot ?? '',
-			hide: !!idDotThu,
-		},
+		// {
+		// 	title: 'Đợt thu',
+		// 	dataIndex: 'idDotThu',
+		// 	width: 160,
+		// 	filterType: 'customselect',
+		// 	filterCustomSelect: <SelectDotThu multiple allowClear />,
+		// 	render: (val, rec) => rec.dotThu?.tenDot ?? '',
+		// 	hide: !!idDotThu,
+		// },
 		{
 			title: 'Thao tác',
 			align: 'center',
