@@ -28,18 +28,25 @@ const TaiChinhDotThu = () => {
 		setVisibleModal(true);
 	};
 
+	const onCell = (rec: DotThu.IRecord) => ({
+		onClick: () => handleReport(rec),
+		style: { cursor: 'pointer' },
+	});
+
 	const columns: IColumn<DotThu.IRecord>[] = [
 		{
 			title: 'Tên đợt thu',
 			dataIndex: 'tenDot',
 			width: 180,
 			filterType: 'string',
+			onCell,
 		},
 		{
 			title: 'Nguồn thu',
 			dataIndex: 'danhSachNguonThu',
 			render: (val: NguonThu.IRecord[]) => val?.map((item) => item.name)?.join(', '),
 			width: 140,
+			onCell,
 		},
 		{
 			title: 'Loại khoản thu',
@@ -52,6 +59,7 @@ const TaiChinhDotThu = () => {
 				</ExpandText>
 			),
 			width: 180,
+			onCell,
 		},
 		{
 			title: 'Mức thu',
@@ -66,6 +74,7 @@ const TaiChinhDotThu = () => {
 					))}
 				</ExpandText>
 			),
+			onCell,
 		},
 		{
 			title: 'Thời gian',
@@ -80,6 +89,7 @@ const TaiChinhDotThu = () => {
 				) : (
 					<i style={{ color: 'red' }}>Chưa có thời gian</i>
 				),
+			onCell,
 		},
 		{
 			title: 'Trạng thái',
@@ -97,6 +107,7 @@ const TaiChinhDotThu = () => {
 					)
 				) : null,
 			align: 'center',
+			onCell,
 		},
 		{
 			title: 'Kích hoạt',

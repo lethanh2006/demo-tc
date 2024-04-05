@@ -97,7 +97,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 		{
 			title: 'Nội dung',
 			dataIndex: 'name',
-			width: 200,
+			width: 220,
 			filterType: 'string',
 		},
 		{
@@ -166,18 +166,17 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 			width: 60,
 			align: 'center',
 			fixed: 'right',
-			render: (val, rec) => (
-				<>
+			render: (val, rec) =>
+				rec.paymentType === ETransactionPaymentType.MANUAL ? (
 					<ButtonExtend
-						disabled={rec.paymentType !== ETransactionPaymentType.MANUAL || rec.status === ETransactionStatus.CANCEL}
+						disabled={rec.status === ETransactionStatus.CANCEL}
 						icon={<CloseOutlined />}
-						tooltip='Xóa'
+						tooltip='Hủy giao dịch'
 						danger
 						type='link'
 						onClick={onDelete(rec)}
 					/>
-				</>
-			),
+				) : null,
 			hide: !!kieuThanhToan && kieuThanhToan !== ETransactionType.DEPOSIT,
 		},
 	];

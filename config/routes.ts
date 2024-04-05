@@ -193,6 +193,12 @@
 				],
 			},
 			{
+				name: 'DuyetDuTooan',
+				path: './duyet-du-toan',
+				// access: 'admin',
+				component: './KeHoachHoatDong/KeHoachHoatDong',
+			},
+			{
 				name: 'MucChi',
 				path: './muc-chi',
 				component: './TaiChinh/Chi/MucChi',

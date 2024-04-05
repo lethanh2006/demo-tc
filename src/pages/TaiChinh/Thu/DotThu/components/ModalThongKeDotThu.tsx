@@ -13,7 +13,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 	const [tabActive, setTabActive] = useState('1');
 
 	return (
-		<Modal title='Thống kê đợt thu' visible={visible} onCancel={() => setVisible(false)} footer={null} width={1000}>
+		<Modal title='Thống kê đợt thu' visible={visible} onCancel={() => setVisible(false)} footer={null} width={1200}>
 			<Descriptions column={{ xs: 1, sm: 1, md: 4, xl: 4, xxl: 4 }}>
 				<Descriptions.Item label='Tên đợt' span={2}>
 					{recordDotThu?.tenDot}

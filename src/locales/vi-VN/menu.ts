@@ -24,6 +24,7 @@ export default {
 
 	'menu.Chi': 'Thông tin chi',
 	'menu.Chi.MucChi': 'Mức chi',
+	'menu.Chi.DuyetDuTooan': 'Duyệt dự toán KHHĐ',
 	'menu.Chi.DotChi': 'Đợt chi',
 	'menu.Chi.ChiTietChi': 'Chi tiết chi',
 	'menu.Chi.LuongCoBan': 'Lương cơ bản',

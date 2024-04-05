@@ -4,31 +4,52 @@ import { type IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import {
 	ETransactionPaymentType,
+	ETransactionStatus,
 	colorTransactionStatus,
 	colorTransactionType,
 	transactionPaymentLabel,
 	transactionStatus,
 	transactionType,
-	ETransactionStatus,
 	type ETransactionType,
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { CloseOutlined } from '@ant-design/icons';
+import { CloseOutlined, CopyOutlined } from '@ant-design/icons';
 import { Modal, Tag } from 'antd';
 import moment from 'moment';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+import ReactToPrint from 'react-to-print';
 import { useModel } from 'umi';
+import PrintBienLai from './PrintBienLai';
 
 const LichSuThanhToan = (props: { getData?: () => void }) => {
-	const { record } = useModel('thu.hoadon');
-	const { getAllModel, danhSach, loading, deleteModel } = useModel('thu.giaodich');
+	const { record: recHoaDon } = useModel('thu.hoadon');
+	const { getAllModel, danhSach, loading, deleteModel, setRecord, record } = useModel('thu.giaodich');
 	const { getData: getGiaoDich } = props;
+	const componentRef = useRef(null);
 
-	const getData = () => record?._id && getAllModel(undefined, undefined, { billIdentityCode: record?.identityCode });
+	const reactToPrintContent = useCallback(() => componentRef.current, [componentRef.current]);
+
+	const reactToPrintTrigger = useCallback(
+		() => (
+			<ButtonExtend
+				icon={<CopyOutlined />}
+				size='small'
+				disabled={!record?._id}
+				tooltip='In biên lai giao dịch do chuyên viên cập nhật'
+			>
+				In biên lai
+			</ButtonExtend>
+		),
+		[record?._id],
+	);
+
+	const getData = () =>
+		recHoaDon?._id && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
 
 	useEffect(() => {
 		getData();
-	}, [record?._id]);
+		setRecord(undefined);
+	}, [recHoaDon?._id]);
 
 	const onDelete = (rec: GiaoDich.IRecord) => () => {
 		if (rec._id && rec.paymentType === ETransactionPaymentType.MANUAL)
@@ -54,6 +75,13 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
 		{
+			title: 'Mã GD',
+			dataIndex: 'identityCode',
+			width: 120,
+			align: 'center',
+			filterType: 'string',
+		},
+		{
 			title: 'Phân loại',
 			dataIndex: 'type',
 			align: 'center',
@@ -71,7 +99,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 			title: 'Hình thức',
 			dataIndex: 'paymentType',
 			width: 140,
-			render: (val: ETransactionPaymentType, rec) => transactionPaymentLabel?.[val as ETransactionPaymentType] ?? '',
+			render: (val: ETransactionPaymentType) => transactionPaymentLabel?.[val as ETransactionPaymentType] ?? '',
 		},
 		{
 			title: 'Trạng thái',
@@ -96,22 +124,59 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 			width: 60,
 			align: 'center',
 			fixed: 'right',
-			render: (val, rec) => (
-				<>
+			render: (val, rec) =>
+				rec.paymentType === ETransactionPaymentType.MANUAL ? (
 					<ButtonExtend
-						disabled={rec.paymentType !== ETransactionPaymentType.MANUAL || rec.status === ETransactionStatus.CANCEL}
+						disabled={rec.status === ETransactionStatus.CANCEL}
 						icon={<CloseOutlined />}
-						tooltip='Xóa'
+						tooltip='Hủy giao dịch'
 						danger
 						type='link'
 						onClick={onDelete(rec)}
 					/>
-				</>
-			),
+				) : null,
 		},
 	];
 
-	return <TableStaticData columns={columns} data={danhSach} addStt size='small' loading={loading} hasTotal />;
+	return (
+		<>
+			<TableStaticData
+				columns={columns}
+				data={danhSach}
+				addStt
+				size='small'
+				loading={loading}
+				hasTotal
+				otherProps={{
+					rowKey: (rec: GiaoDich.IRecord) => rec._id,
+					rowSelection: {
+						type: 'radio',
+						selectedRowKeys: [record?._id],
+						onChange: (selectedRowKeys: any[]) =>
+							setRecord(danhSach.find((item) => item._id === selectedRowKeys?.at(-1))),
+						columnWidth: 40,
+						getCheckboxProps: (val: GiaoDich.IRecord) => ({
+							disabled: val.paymentType !== ETransactionPaymentType.MANUAL,
+						}),
+					},
+				}}
+			>
+				<ReactToPrint
+					content={reactToPrintContent}
+					documentTitle='Biên lai thanh toán'
+					trigger={reactToPrintTrigger}
+					removeAfterPrint
+				/>
+			</TableStaticData>
+
+			<PrintBienLai
+				ref={componentRef}
+				dataHienThi={[{ _id: '1', ten: recHoaDon?.name, amountDue: record?.amount ?? 0 }]}
+				transactionDate={record?.transactionDate || record?.createdAt}
+				topupAmount={record?.amount ?? 0}
+			/>
+		</>
+	);
 };
 
 export default LichSuThanhToan;
