@@ -4,19 +4,21 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
 import { ELoaiPhongBan, ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
-import { CheckOutlined, EditOutlined, MenuOutlined, RollbackOutlined } from '@ant-design/icons';
+import { CheckOutlined, EditOutlined, MenuOutlined, MessageOutlined, RollbackOutlined } from '@ant-design/icons';
 import { Popover, Select, Space, Tag } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotKeHoachNam from '../DotKeHoachNam/Select';
 import CardFormKeHoachHoatDong from './components/CardForm';
 import ConfirmDuyetKeHoachHoatDong from './components/ModalDuyet';
+import ModalYKienHeHoachHoatDong from './components/ModalYKien';
 
 const KeHoachHoatDongPage = () => {
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
 	const { getModel, page, limit, handleView, handleEdit, setRecord } = useModel('kehoachnam.kehoachhoatdong');
 	const [visibleDuyet, setVisibleDuyet] = useState<boolean>(false);
 	const [trangThaiDuyet, setTrangThaiDuyet] = useState<ETrangThaiKeHoachHoatDong>();
+	const [visibleYKien, setVisibleYKien] = useState<boolean>(false);
 
 	const getData = () =>
 		getModel(undefined, undefined, undefined, undefined, undefined, `dot/${recDotKeHoachNam?._id}/phong-tai-chinh`);
@@ -48,14 +50,14 @@ const KeHoachHoatDongPage = () => {
 			onCell,
 		},
 		{
-			title: 'Tên kế hoạch chuyên môn',
+			title: 'Tên hoạt động theo Kế hoạch năm',
 			dataIndex: 'keHoachNamId',
 			width: 150,
 			render: (val, rec) => rec.keHoachNam?.noiDung,
 			onCell,
 		},
 		{
-			title: 'Tên kế hoạch hoạt động',
+			title: 'Tên hoạt động thực tế',
 			dataIndex: 'ten',
 			width: 150,
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
@@ -192,7 +194,7 @@ const KeHoachHoatDongPage = () => {
 									setTrangThaiDuyet(ETrangThaiKeHoachHoatDong.DU_THAO);
 								}}
 								tooltip='Yêu cầu chỉnh sửa'
-								disabled={record.phongTaiChinhDuyet || record?.trangThai === ETrangThaiKeHoachHoatDong.DU_THAO}
+								disabled={record.phongTaiChinhDuyet}
 								type='link'
 								danger
 								icon={<RollbackOutlined />}
@@ -202,6 +204,54 @@ const KeHoachHoatDongPage = () => {
 								onClick={() => handleEdit(record)}
 								type='link'
 								icon={<EditOutlined />}
+							/>
+
+							<ButtonExtend
+								tooltip='Danh sách ý kiến'
+								onClick={() => {
+									setRecord(record);
+									setVisibleYKien(true);
+								}}
+								type='link'
+								icon={
+									<div
+										style={{
+											position: 'relative',
+											display: 'inline-block',
+											top: -3,
+										}}
+									>
+										<MessageOutlined />
+										{record?.thongTinYKienYeuCauChinhSua?.filter(
+											(item: any) =>
+												item.keHoachHoatDongId === record?._id && item.loaiPhongBan === ELoaiPhongBan.PHONG_TAI_CHINH,
+										).length ? (
+											<div
+												style={{
+													fontSize: 12,
+													position: 'absolute',
+													top: -8,
+													right: -11,
+													backgroundColor: '#ff4d4f',
+													color: 'white',
+													borderRadius: 10,
+													textAlign: 'center',
+													minWidth: 17,
+													height: 18,
+													fontWeight: 400,
+												}}
+											>
+												{
+													record?.thongTinYKienYeuCauChinhSua?.filter(
+														(item: any) =>
+															item.keHoachHoatDongId === record?._id &&
+															item.loaiPhongBan === ELoaiPhongBan.PHONG_TAI_CHINH,
+													).length
+												}
+											</div>
+										) : null}
+									</div>
+								}
 							/>
 						</>
 					}
@@ -241,6 +291,8 @@ const KeHoachHoatDongPage = () => {
 				trangThai={trangThaiDuyet}
 				onOk={() => getData()}
 			/>
+
+			<ModalYKienHeHoachHoatDong visibleForm={visibleYKien} setVisibleForm={setVisibleYKien} />
 		</>
 	);
 };
