@@ -218,12 +218,12 @@
 	},
 
 	//Kế hoạch hoạt động
-	// {
-	// 	name: 'KeHoachHoatDong',
-	// 	path: './ke-hoach-hoat-dong',
-	// 	icon: 'OrderedListOutlined',
-	// 	component: './KeHoachHoatDong/KeHoachHoatDong',
-	// },
+	{
+		name: 'KeHoachHoatDong',
+		path: './ke-hoach-hoat-dong',
+		icon: 'OrderedListOutlined',
+		component: './KeHoachHoatDong/KeHoachHoatDong',
+	},
 
 	{
 		path: 'bang-luong',
