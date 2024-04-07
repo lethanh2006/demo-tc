@@ -2,17 +2,17 @@ import ExpandText from '@/components/ExpandText';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
+import { taiBieuMauImportDuToanKinhPhi } from '@/services/KeHoachNam';
+import { EDonViTinh, mapDonViTinh } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, DownloadOutlined, EditOutlined, ImportOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { Modal, Popconfirm, Space, Table } from 'antd';
+import fileDownload from 'js-file-download';
+import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
-import FormToChucCongViec from './Form';
-import _ from 'lodash';
-import { EDonViTinh, mapDonViTinh } from '@/services/KeHoachNam/constants';
-import { taiBieuMauImportDuToanKinhPhi } from '@/services/KeHoachNam';
-import fileDownload from 'js-file-download';
+import FormDuToanKinhPhi from './Form';
 import ModalImportDuToanKinhPhi from './ModalImport';
 
 const FormItemDuToanKinhPhi = (props: {
@@ -244,7 +244,7 @@ const FormItemDuToanKinhPhi = (props: {
 				footer={null}
 				onCancel={() => setVisibleForm(false)}
 			>
-				<FormToChucCongViec
+				<FormDuToanKinhPhi
 					onOk={onAdd}
 					getData={() => {
 						getData();
@@ -253,7 +253,14 @@ const FormItemDuToanKinhPhi = (props: {
 				/>
 			</Modal>
 
-			<ModalImportDuToanKinhPhi visible={visibleImport} setVisible={setVisibleImport} />
+			<ModalImportDuToanKinhPhi
+				visible={visibleImport}
+				setVisible={setVisibleImport}
+				getData={() => {
+					getData();
+					if (getDataExternal) getDataExternal();
+				}}
+			/>
 		</>
 	);
 };

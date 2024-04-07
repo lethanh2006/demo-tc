@@ -24,6 +24,14 @@ export async function duyetKeHoachHoatDong(keHoachHoatDongId: string, payLoad: a
 	return axios.post(`${ipSlink}/ke-hoach-hoat-dong-nam/${keHoachHoatDongId}/duyet`, payLoad);
 }
 
+export async function putKeHoachNamHoatDong(idKeHoachHoatDong: string, payLoad: any) {
+	return axios.put(`${ipSlink}/ke-hoach-hoat-dong-nam/${idKeHoachHoatDong}/ke-hoach-nam`, payLoad);
+}
+
+export async function ghiChuTaiChinh(keHoachHoatDongId: string, payLoad: any) {
+	return axios.post(`${ipSlink}/ke-hoach-hoat-dong-nam/${keHoachHoatDongId}/phong-tai-chinh/ghi-chu`, payLoad);
+}
+
 //Dự toán kinh phí
 export async function taiBieuMauImportDuToanKinhPhi() {
 	return axios.get(`${ipSlink}/du-toan-kinh-phi/import/template/xlsx`, {

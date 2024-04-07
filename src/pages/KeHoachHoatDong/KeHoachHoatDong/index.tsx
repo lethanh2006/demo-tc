@@ -2,23 +2,33 @@ import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
-import { ELoaiPhongBan, ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
+import {
+	ELoaiPhongBan,
+	ETrangThaiLanhDaoDuyet,
+	ETrangThaiPhongTaiChinhDuyet,
+	colorTrangThaiLanhDaoDuyet,
+	colorTrangThaiPhongTaiChinhDuyet,
+	mapTrangThaiLanhDaoDuyet,
+	mapTrangThaiPhongTaiChinhDuyet,
+} from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { CheckOutlined, EditOutlined, MenuOutlined, MessageOutlined, RollbackOutlined } from '@ant-design/icons';
-import { Popover, Select, Space, Tag } from 'antd';
+import { Popover, Space, Tag } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotKeHoachNam from '../DotKeHoachNam/Select';
 import CardFormKeHoachHoatDong from './components/CardForm';
 import ConfirmDuyetKeHoachHoatDong from './components/ModalDuyet';
+import ModalGhiChu from './components/ModalGhiChu';
 import ModalYKienHeHoachHoatDong from './components/ModalYKien';
 
 const KeHoachHoatDongPage = () => {
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
 	const { getModel, page, limit, handleView, handleEdit, setRecord } = useModel('kehoachnam.kehoachhoatdong');
 	const [visibleDuyet, setVisibleDuyet] = useState<boolean>(false);
-	const [trangThaiDuyet, setTrangThaiDuyet] = useState<ETrangThaiKeHoachHoatDong>();
+	const [trangThaiDuyet, setTrangThaiDuyet] = useState<ETrangThaiPhongTaiChinhDuyet>();
 	const [visibleYKien, setVisibleYKien] = useState<boolean>(false);
+	const [visibleGhiChu, setVisibleGhiChu] = useState<boolean>(false);
 
 	const getData = () =>
 		getModel(undefined, undefined, undefined, undefined, undefined, `dot/${recDotKeHoachNam?._id}/phong-tai-chinh`);
@@ -102,33 +112,17 @@ const KeHoachHoatDongPage = () => {
 			dataIndex: 'lanhDaoDuyet',
 			align: 'center',
 			width: 130,
-			render: (val, rec) =>
-				val ? (
-					<Tag color='green'>Lãnh đạo duyệt</Tag>
-				) : rec?.trangThai === ETrangThaiKeHoachHoatDong.DU_THAO ? (
-					<>
-						<Tag color='yellow'>Dự thảo</Tag> <br />
-						{rec?.thongTinYKienYeuCauChinhSua?.[rec?.thongTinYKienYeuCauChinhSua?.length - 1]?.loaiPhongBan ===
-						ELoaiPhongBan.LANH_DAO ? (
-							<i style={{ fontSize: 13 }}>(Yêu cầu chỉnh sửa)</i>
-						) : null}
-					</>
-				) : (
-					<Tag color='blue'>Chờ duyệt</Tag>
-				),
-			fixed: 'right',
-			filterType: 'customselect',
-			filterCustomSelect: (
-				<Select
-					mode='multiple'
-					placeholder='Chọn trạng thái'
-					options={[
-						{ value: false, label: 'Chờ duyệt' },
-						{ value: true, label: 'Lãnh đạo duyệt' },
-					]}
-					showArrow
-				/>
+			render: (val, rec) => (
+				<Tag color={colorTrangThaiLanhDaoDuyet[val as ETrangThaiLanhDaoDuyet]}>
+					{mapTrangThaiLanhDaoDuyet[val as ETrangThaiLanhDaoDuyet]}
+				</Tag>
 			),
+			fixed: 'right',
+			filterType: 'select',
+			filterData: Object.values(ETrangThaiLanhDaoDuyet).map((item) => ({
+				label: mapTrangThaiLanhDaoDuyet[item],
+				value: item,
+			})),
 			onCell,
 		},
 		{
@@ -136,33 +130,17 @@ const KeHoachHoatDongPage = () => {
 			dataIndex: 'phongTaiChinhDuyet',
 			align: 'center',
 			width: 130,
-			render: (val, rec) =>
-				val ? (
-					<Tag color='green'>Phòng TCKT duyệt</Tag>
-				) : rec?.trangThai === ETrangThaiKeHoachHoatDong.DU_THAO ? (
-					<>
-						<Tag color='yellow'>Dự thảo</Tag> <br />
-						{rec?.thongTinYKienYeuCauChinhSua?.[rec?.thongTinYKienYeuCauChinhSua?.length - 1]?.loaiPhongBan ===
-						ELoaiPhongBan.PHONG_TAI_CHINH ? (
-							<i style={{ fontSize: 13 }}>(Yêu cầu chỉnh sửa)</i>
-						) : null}
-					</>
-				) : (
-					<Tag color='blue'>Chờ duyệt</Tag>
-				),
-			fixed: 'right',
-			filterType: 'customselect',
-			filterCustomSelect: (
-				<Select
-					mode='multiple'
-					placeholder='Chọn trạng thái'
-					options={[
-						{ value: false, label: 'Chờ duyệt' },
-						{ value: true, label: 'Phòng TCKT duyệt' },
-					]}
-					showArrow
-				/>
+			render: (val, rec) => (
+				<Tag color={colorTrangThaiPhongTaiChinhDuyet[val as ETrangThaiPhongTaiChinhDuyet]}>
+					{mapTrangThaiPhongTaiChinhDuyet[val as ETrangThaiPhongTaiChinhDuyet]}
+				</Tag>
 			),
+			fixed: 'right',
+			filterType: 'select',
+			filterData: Object.values(ETrangThaiPhongTaiChinhDuyet).map((item) => ({
+				label: mapTrangThaiPhongTaiChinhDuyet[item],
+				value: item,
+			})),
 			onCell,
 		},
 		{
@@ -180,9 +158,12 @@ const KeHoachHoatDongPage = () => {
 								onClick={() => {
 									setRecord(record);
 									setVisibleDuyet(true);
-									setTrangThaiDuyet(ETrangThaiKeHoachHoatDong.PHONG_TAI_CHINH_DUYET);
+									setTrangThaiDuyet(ETrangThaiPhongTaiChinhDuyet.DA_DUYET);
 								}}
-								disabled={record.phongTaiChinhDuyet || record?.trangThai === ETrangThaiKeHoachHoatDong.DU_THAO}
+								disabled={
+									record?.phongTaiChinhDuyet === ETrangThaiPhongTaiChinhDuyet.DU_THAO ||
+									record?.phongTaiChinhDuyet === ETrangThaiPhongTaiChinhDuyet.DA_DUYET
+								}
 								type='link'
 								icon={<CheckOutlined />}
 								className='text-success'
@@ -191,16 +172,35 @@ const KeHoachHoatDongPage = () => {
 								onClick={() => {
 									setRecord(record);
 									setVisibleDuyet(true);
-									setTrangThaiDuyet(ETrangThaiKeHoachHoatDong.DU_THAO);
+									setTrangThaiDuyet(ETrangThaiPhongTaiChinhDuyet.YEU_CAU_CHINH_SUA);
 								}}
 								tooltip='Yêu cầu chỉnh sửa'
-								disabled={record.phongTaiChinhDuyet}
+								disabled={
+									record?.phongTaiChinhDuyet === ETrangThaiPhongTaiChinhDuyet.DU_THAO ||
+									record?.phongTaiChinhDuyet === ETrangThaiPhongTaiChinhDuyet.DA_DUYET
+								}
 								type='link'
 								danger
 								icon={<RollbackOutlined />}
 							/>
+							{/* <ButtonExtend
+								disabled={
+									record?.phongTaiChinhDuyet === ETrangThaiPhongTaiChinhDuyet.DU_THAO ||
+									record?.phongTaiChinhDuyet === ETrangThaiPhongTaiChinhDuyet.DA_DUYET
+								}
+								onClick={() => {
+									setRecord(record);
+									setVisibleGhiChu(true);
+								}}
+								type='link'
+								icon={<UnorderedListOutlined />}
+								className='text-success'
+							/> */}
 							<ButtonExtend
-								disabled={record.phongTaiChinhDuyet || record?.trangThai === ETrangThaiKeHoachHoatDong.DU_THAO}
+								disabled={
+									record?.phongTaiChinhDuyet === ETrangThaiPhongTaiChinhDuyet.DU_THAO ||
+									record?.phongTaiChinhDuyet === ETrangThaiPhongTaiChinhDuyet.DA_DUYET
+								}
 								onClick={() => handleEdit(record)}
 								type='link'
 								icon={<EditOutlined />}
@@ -293,6 +293,7 @@ const KeHoachHoatDongPage = () => {
 			/>
 
 			<ModalYKienHeHoachHoatDong visibleForm={visibleYKien} setVisibleForm={setVisibleYKien} />
+			<ModalGhiChu visibleForm={visibleGhiChu} setVisibleForm={setVisibleGhiChu} onOk={() => getData()} />
 		</>
 	);
 };

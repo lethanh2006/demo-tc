@@ -80,10 +80,10 @@ const FormToChucCongViec = (props: { onOk: (val: KeHoachNam.IToChucCongViec) => 
 								{record?.caNhanPhoiHop?.map((item: any) => item?.ten).join(', ') ?? '--'}
 							</Descriptions.Item>
 							<Descriptions.Item label='Thời gian bắt đầu'>
-								{moment(record?.thoiGianBatDau).format('DD/MM/YYYY') ?? '--'}
+								{record?.thoiGianBatDau ? moment(record?.thoiGianBatDau).format('DD/MM/YYYY') : '--'}
 							</Descriptions.Item>
 							<Descriptions.Item label='Thời gian kết thúc'>
-								{moment(record?.thoiGianKetThuc).format('DD/MM/YYYY') ?? '--'}
+								{record?.thoiGianKetThuc ? moment(record?.thoiGianKetThuc).format('DD/MM/YYYY') : '--'}
 							</Descriptions.Item>
 							<Descriptions.Item label='Yêu cầu, kết quả chính cần đạt' span={2}>
 								{record?.yeuCauCanDat ?? '--'}

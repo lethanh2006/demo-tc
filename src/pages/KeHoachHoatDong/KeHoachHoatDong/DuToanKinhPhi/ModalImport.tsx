@@ -5,10 +5,15 @@ import { Button, Col, Form, Modal, Row } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
-const ModalImportDuToanKinhPhi = (props: { visible: boolean; setVisible: (val: boolean) => void }) => {
-	const { visible, setVisible } = props;
+const ModalImportDuToanKinhPhi = (props: {
+	visible: boolean;
+	setVisible: (val: boolean) => void;
+	getData: () => void;
+}) => {
+	const { visible, setVisible, getData } = props;
 	const [form] = Form.useForm();
-	const { importToChucDuToanModel, formSubmiting } = useModel('kehoachnam.dutoankinhphi');
+	const { record } = useModel('kehoachnam.kehoachhoatdong');
+	const { importToChucDuToanModel, formSubmiting, postModel } = useModel('kehoachnam.dutoankinhphi');
 
 	useEffect(() => {
 		if (!visible) resetFieldsForm(form);
@@ -18,8 +23,15 @@ const ModalImportDuToanKinhPhi = (props: { visible: boolean; setVisible: (val: b
 		values.file = values?.file?.fileList?.[0].originFileObj;
 
 		importToChucDuToanModel(values)
-			.then(() => {
+			.then((res: any) => {
 				setVisible(false);
+				// for (let i = 0; i < res?.length; i++) {
+				// 	postModel({
+				// 		keHoachHoatDongNamId: record?._id,
+				// 		...res[i],
+				// 	});
+				// }
+				// if (getData) getData();
 			})
 			.catch((err: any) => console.log(err));
 	};
