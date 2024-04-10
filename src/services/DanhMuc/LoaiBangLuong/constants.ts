@@ -19,7 +19,7 @@ export enum LoaiGiaTri {
 	LCB = 'LCB',
 	CONG_THUC_TE = 'congThucTe',
 	CONG_BASE = 'congBase',
-  HE_SO_LUONG = "luongNgachBac",
+	HE_SO_LUONG = 'luongNgachBac',
 }
 export const MapTitleLoaiGiaTri = {
 	[LoaiGiaTri.HE_SO]: 'Hệ số',
@@ -36,14 +36,20 @@ export enum ETypeView {
 	BANG_LUONG = 'Bảng lương',
 }
 
+export const MapETypeView = {
+	[ETypeView.LUONG_NGACH_BAC_PHU_CAP]: 'Lương cơ bản',
+	[ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO]: 'Làm thêm giờ',
+	[ETypeView.BANG_LUONG]: 'Bảng lương',
+};
+
 export enum ETrangThaiDuyetLuong {
 	DUYET = 'Duyệt',
 	YEU_CAU_CHINH_SUA = 'Yêu cầu chỉnh sửa',
 	CHO_DUYET = 'Chờ duyệt',
 	CHUA_GUI = 'Chưa gửi',
-  CHO_XY_LY = "Chờ xử lý",
-  DA_GUI = "Đã gửi",
-  CHO_GUI_LAI = "Chờ gửi lại",
+	CHO_XY_LY = 'Chờ xử lý',
+	DA_GUI = 'Đã gửi',
+	CHO_GUI_LAI = 'Chờ gửi lại',
 }
 
 export const MapColorETrangThaiDuyetLuong = {
@@ -52,15 +58,21 @@ export const MapColorETrangThaiDuyetLuong = {
 	[ETrangThaiDuyetLuong.DUYET]: 'green',
 	[ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA]: 'red',
 	[ETrangThaiDuyetLuong.CHUA_GUI]: 'yellow',
-  [ETrangThaiDuyetLuong.DA_GUI]: 'green',
+	[ETrangThaiDuyetLuong.DA_GUI]: 'green',
 	[ETrangThaiDuyetLuong.CHO_GUI_LAI]: 'yellow',
 };
 
-
 export enum EStepBangLuongHai {
-  PHU_CAP_AN_TRUA = 'Phụ cấp ăn trưa',
-  PHU_CAP_TANG_THEM = 'Phụ cấp tăng thêm',
-  PHU_CAP_HOC_VIEN = 'Phụ cấp học viện',
-  PHU_CAP_QUY_CHE_KHOAN = 'Phụ cấp quy chế, khoán',
-  BANG_LUONG = 'Bảng lương',
+	PHU_CAP_AN_TRUA = 'Phụ cấp ăn trưa',
+	PHU_CAP_TANG_THEM = 'Phụ cấp tăng thêm',
+	PHU_CAP_HOC_VIEN = 'Phụ cấp học viện',
+	PHU_CAP_QUY_CHE_KHOAN = 'Phụ cấp quy chế, khoán',
+	BANG_LUONG = 'Bảng lương',
 }
+export const MapEStepBangLuongHai = {
+	[EStepBangLuongHai.PHU_CAP_AN_TRUA]: 'Phụ cấp ăn trưa',
+	[EStepBangLuongHai.PHU_CAP_TANG_THEM]: 'Mức tạm ứng tiền phụ cấp tăng thêm',
+	[EStepBangLuongHai.PHU_CAP_HOC_VIEN]: 'Phụ cấp học viện',
+	[EStepBangLuongHai.PHU_CAP_QUY_CHE_KHOAN]: 'Phụ cấp quy chế, khoán',
+	[EStepBangLuongHai.BANG_LUONG]: 'Bảng thanh toán lương tăng thêm',
+};

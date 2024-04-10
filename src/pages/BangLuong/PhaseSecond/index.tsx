@@ -7,7 +7,7 @@ import PhuCapKhoan from '@/pages/BangLuong/PhuCap/PhuCapKhoan';
 import BangLuongP2 from '@/pages/BangLuong/PhaseSecond/components/BangLuong';
 import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import ViewQuyTrinh from '@/pages/BangLuong/QuyTrinh';
-import { EStepBangLuongHai } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import {EStepBangLuongHai, MapEStepBangLuongHai} from '@/services/DanhMuc/LoaiBangLuong/constants';
 import { useModel } from '@@/plugin-model/useModel';
 import { history } from 'umi';
 
@@ -38,7 +38,7 @@ const PhaseSecond = (props: { idDonVi?: string; dataBangLuong?: BangLuong.IDsDon
 				defaultActiveKey={currentStep}
 			>
 				{Object.values(EStepBangLuongHai)?.map((val) => (
-					<Tabs.TabPane tab={val} key={val} />
+					<Tabs.TabPane tab={MapEStepBangLuongHai?.[val]} key={val} />
 				))}
 			</Tabs>
 
