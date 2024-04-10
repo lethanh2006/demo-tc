@@ -8,12 +8,12 @@ import { useModel } from 'umi';
 const ModalImportDuToanKinhPhi = (props: {
 	visible: boolean;
 	setVisible: (val: boolean) => void;
-	getData: () => void;
+	onChange?: (data: any[]) => void;
+	value: any[];
 }) => {
-	const { visible, setVisible, getData } = props;
+	const { visible, setVisible, onChange, value } = props;
 	const [form] = Form.useForm();
-	const { record } = useModel('kehoachnam.kehoachhoatdong');
-	const { importToChucDuToanModel, formSubmiting, postModel } = useModel('kehoachnam.dutoankinhphi');
+	const { importToChucDuToanModel, formSubmiting } = useModel('kehoachnam.dutoankinhphi');
 
 	useEffect(() => {
 		if (!visible) resetFieldsForm(form);
@@ -24,14 +24,12 @@ const ModalImportDuToanKinhPhi = (props: {
 
 		importToChucDuToanModel(values)
 			.then((res: any) => {
+				const resnew =
+					res?.map((item: any, index: number) => {
+						return { ...item, soThuTu: index + 1 + (value?.length ?? 0) };
+					}) || [];
+				if (onChange) onChange([...(value ?? []), ...resnew]);
 				setVisible(false);
-				// for (let i = 0; i < res?.length; i++) {
-				// 	postModel({
-				// 		keHoachHoatDongNamId: record?._id,
-				// 		...res[i],
-				// 	});
-				// }
-				// if (getData) getData();
 			})
 			.catch((err: any) => console.log(err));
 	};

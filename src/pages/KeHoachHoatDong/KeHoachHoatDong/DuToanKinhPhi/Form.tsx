@@ -1,23 +1,22 @@
 import UploadFile from '@/components/Upload/UploadFile';
-import { EDonViTinh, mapDonViTinh } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { buildUpLoadMultiFile } from '@/services/uploadFile';
 import rules from '@/utils/rules';
 import { inputFormat, resetFieldsForm } from '@/utils/utils';
-import { Button, Col, Descriptions, Form, Input, InputNumber, Row, Select, Space } from 'antd';
+import { Button, Col, Descriptions, Form, Input, InputNumber, Row, Space } from 'antd';
 import { useWatch } from 'antd/lib/form/Form';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
-const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => void; getData: () => void }) => {
+const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => void }) => {
 	const [form] = Form.useForm();
-	const { onOk, getData } = props;
-	const { formSubmiting, setVisibleForm, visibleForm, record, putModel, postModel, edit, isView, setFormSubmiting } =
+	const { onOk } = props;
+	const { formSubmiting, setVisibleForm, visibleForm, record, edit, isView, setFormSubmiting } =
 		useModel('kehoachnam.dutoankinhphi');
-	const { record: recKeHoachHoatDong } = useModel('kehoachnam.kehoachhoatdong');
-	const soLuong: number = useWatch('soLuong', form);
+	const soLuongNguoi: number = useWatch('soLuongNguoi', form);
+	const soLuongNgay: number = useWatch('soLuongNgay', form);
+	const soLuongKhac: number = useWatch('soLuongKhac', form);
 	const dinhMuc: number = useWatch('dinhMuc', form);
-	const donViTinh: EDonViTinh = useWatch('donViTinh', form);
 
 	useEffect(() => {
 		if (!visibleForm) {
@@ -33,19 +32,7 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 				.catch(() => (values.tepDinhKem = null))
 				.finally(() => setFormSubmiting(false));
 		}
-		if (!recKeHoachHoatDong?._id) {
-			onOk(values);
-		} else {
-			if (edit) {
-				putModel(record?._id ?? '', values, getData)
-					.then()
-					.catch((err) => console.log(err));
-			} else {
-				postModel({ ...values, keHoachHoatDongNamId: recKeHoachHoatDong?._id }, getData)
-					.then()
-					.catch((err) => console.log(err));
-			}
-		}
+		onOk(values);
 	};
 
 	return (
@@ -56,15 +43,26 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 						<Descriptions column={{ xs: 1, sm: 1, md: 2 }}>
 							<Descriptions.Item label='Tên kế hoạch chuyên môn'>{record?.hoatDong ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Đơn vị tính'>
-								{mapDonViTinh[record?.donViTinh as EDonViTinh] ?? '--'}
+								{[
+									record?.soLuongNguoi ? 'Người' : null,
+									record?.soLuongNgay ? 'Ngày' : null,
+									record?.soLuongKhac ? record?.donViTinhKhac : null,
+								]
+									?.filter((e) => typeof e === 'string' && !!e?.trim())
+									?.join('/ ')}
 							</Descriptions.Item>
-							{record?.donViTinh === EDonViTinh.KHAC ? (
-								<Descriptions.Item label='Đơn vị tính khác'>{record?.donViTinhKhac ?? '--'}</Descriptions.Item>
-							) : null}
-							<Descriptions.Item label='Số lượng'>{record?.soLuong ?? '--'}</Descriptions.Item>
+
+							<Descriptions.Item label='Số lượng người'>{record?.soLuongNguoi ?? '--'}</Descriptions.Item>
+							<Descriptions.Item label='Số lượng ngày'>{record?.soLuongNgay ?? '--'}</Descriptions.Item>
+							<Descriptions.Item label='Số lượng khác'>{record?.soLuongKhac ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Định mức (VNĐ)'>{inputFormat(record?.dinhMuc) ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Thành tiền (VNĐ)'>
-								{inputFormat((record?.dinhMuc ?? 0) * (record?.soLuong ?? 0))}
+								{inputFormat(
+									(record?.soLuongNguoi ?? 1) *
+										(record?.soLuongNgay ?? 1) *
+										(record?.soLuongKhac ?? 1) *
+										(record?.dinhMuc ?? 0),
+								)}
 							</Descriptions.Item>
 							<Descriptions.Item label='Tiến độ hoàn thành'>{record?.tienDoHoanThanh ?? '--'}</Descriptions.Item>
 							<Descriptions.Item span={2} label='Chứng từ yêu cầu'>
@@ -91,27 +89,36 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 								<Input placeholder='Nhập hoạt động' />
 							</Form.Item>
 						</Col>
-						<Col xs={24}>
-							<Form.Item name='donViTinh' label='Đơn vị tính' rules={[...rules.required]}>
-								<Select
-									placeholder='Chọn đơn vị tính'
-									options={Object.values(EDonViTinh).map((item) => ({
-										key: item,
-										value: item,
-										label: mapDonViTinh[item],
-									}))}
+						<Col xs={24} md={12}>
+							<Form.Item name='soLuongNguoi' label='Số lượng người'>
+								<InputNumber
+									formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+									style={{ width: '100%' }}
+									placeholder='Nhập số lượng'
+									min={0}
 								/>
 							</Form.Item>
 						</Col>
-						{donViTinh === EDonViTinh.KHAC ? (
-							<Col xs={24}>
-								<Form.Item name='donViTinhKhac' label='Đơn vị tính khác' rules={[...rules.required]}>
-									<Input placeholder='Nhập đơn vị tính khác' />
-								</Form.Item>
-							</Col>
-						) : null}
+
 						<Col xs={24} md={12}>
-							<Form.Item name='soLuong' label='Số lượng' rules={[...rules.required]}>
+							<Form.Item name='soLuongNgay' label='Số lượng ngày'>
+								<InputNumber
+									formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+									style={{ width: '100%' }}
+									placeholder='Nhập số lượng'
+									min={0}
+								/>
+							</Form.Item>
+						</Col>
+
+						<Col xs={24} md={12}>
+							<Form.Item name='donViTinhKhac' label='Đơn vị tính khác'>
+								<Input placeholder='Nhập đơn vị tính khác' />
+							</Form.Item>
+						</Col>
+
+						<Col xs={24} md={12}>
+							<Form.Item name='soLuongKhac' label='Số lượng khác'>
 								<InputNumber
 									formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
 									style={{ width: '100%' }}
@@ -132,7 +139,12 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 						</Col>
 						<Col xs={24} md={12}>
 							<Form.Item label='Thành tiền (VNĐ)'>
-								<Input value={soLuong && dinhMuc ? inputFormat(soLuong * dinhMuc) : 0} disabled />
+								<Input
+									value={
+										dinhMuc ? inputFormat((soLuongNguoi ?? 1) * (soLuongNgay ?? 1) * (soLuongKhac ?? 1) * dinhMuc) : 0
+									}
+									disabled
+								/>
 							</Form.Item>
 						</Col>
 						<Col xs={24} md={12}>

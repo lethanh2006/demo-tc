@@ -12,7 +12,15 @@ import {
 	mapTrangThaiPhongTaiChinhDuyet,
 } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
-import { CheckOutlined, EditOutlined, MenuOutlined, MessageOutlined, RollbackOutlined } from '@ant-design/icons';
+import {
+	CheckOutlined,
+	DownloadOutlined,
+	EditOutlined,
+	MenuOutlined,
+	MessageOutlined,
+	RollbackOutlined,
+	UnorderedListOutlined,
+} from '@ant-design/icons';
 import { Popover, Space, Tag } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -21,6 +29,9 @@ import CardFormKeHoachHoatDong from './components/CardForm';
 import ConfirmDuyetKeHoachHoatDong from './components/ModalDuyet';
 import ModalGhiChu from './components/ModalGhiChu';
 import ModalYKienHeHoachHoatDong from './components/ModalYKien';
+import fileDownload from 'js-file-download';
+import { exportKeHoachHoatDong } from '@/services/KeHoachNam';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 
 const KeHoachHoatDongPage = () => {
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
@@ -38,7 +49,13 @@ const KeHoachHoatDongPage = () => {
 		style: { cursor: 'pointer' },
 	});
 
-	const columns: IColumn<KeHoachNam.IKeHoachHoatDong>[] = [
+	const handleExport = (rec: KeHoachNam.IKeHoachHoatDong) => {
+		exportKeHoachHoatDong(rec?._id ?? '').then((res) => {
+			fileDownload(res.data, `Hoạt động ${rec?.ten}.docx`);
+		});
+	};
+
+	const columns: IColumn<any>[] = [
 		{
 			title: 'Mã hoạt động',
 			dataIndex: 'keHoachNamId',
@@ -75,23 +92,12 @@ const KeHoachHoatDongPage = () => {
 			onCell,
 		},
 		{
-			title: 'Đơn vị đầu mối',
-			dataIndex: 'keHoachNamId',
+			title: 'Đơn vị',
+			dataIndex: 'donViDauMoi.maDonvi',
 			width: 150,
-			render: (val, rec) => rec?.keHoachNam?.donViDauMoi?.tenDonVi,
-			onCell,
-		},
-		{
-			title: 'Đơn vị phối hợp',
-			dataIndex: 'keHoachNamId',
-			width: 150,
-			render: (val, rec) => (
-				<ExpandText>
-					{[rec.keHoachNam?.donViPhoiHop?.map((e: any) => e?.tenDonVi)?.join(', '), rec?.keHoachNam?.donViPhoiHopKhac]
-						?.filter((e) => typeof e === 'string' && !!e?.trim())
-						?.join(', ')}
-				</ExpandText>
-			),
+			render: (val, rec) => rec?.donViDauMoi?.tenDonVi,
+			filterType: 'customselect',
+			filterCustomSelect: <SelectDonVi multiple />,
 			onCell,
 		},
 		{
@@ -183,19 +189,14 @@ const KeHoachHoatDongPage = () => {
 								danger
 								icon={<RollbackOutlined />}
 							/>
-							{/* <ButtonExtend
-								disabled={
-									record?.phongTaiChinhDuyet === ETrangThaiPhongTaiChinhDuyet.DU_THAO ||
-									record?.phongTaiChinhDuyet === ETrangThaiPhongTaiChinhDuyet.DA_DUYET
-								}
-								onClick={() => {
-									setRecord(record);
-									setVisibleGhiChu(true);
-								}}
+
+							<ButtonExtend
+								tooltip='Tải xuống'
 								type='link'
-								icon={<UnorderedListOutlined />}
-								className='text-success'
-							/> */}
+								onClick={() => handleExport(record)}
+								icon={<DownloadOutlined />}
+							/>
+
 							<ButtonExtend
 								disabled={
 									record?.phongTaiChinhDuyet === ETrangThaiPhongTaiChinhDuyet.DU_THAO ||
@@ -206,6 +207,16 @@ const KeHoachHoatDongPage = () => {
 								icon={<EditOutlined />}
 							/>
 
+							<ButtonExtend
+								tooltip='Ghi chú nội bộ'
+								onClick={() => {
+									setRecord(record);
+									setVisibleGhiChu(true);
+								}}
+								type='link'
+								icon={<UnorderedListOutlined />}
+								className='text-success'
+							/>
 							<ButtonExtend
 								tooltip='Danh sách ý kiến'
 								onClick={() => {
@@ -293,7 +304,7 @@ const KeHoachHoatDongPage = () => {
 			/>
 
 			<ModalYKienHeHoachHoatDong visibleForm={visibleYKien} setVisibleForm={setVisibleYKien} />
-			<ModalGhiChu visibleForm={visibleGhiChu} setVisibleForm={setVisibleGhiChu} onOk={() => getData()} />
+			<ModalGhiChu visibleForm={visibleGhiChu} setVisibleForm={setVisibleGhiChu} getData={getData} />
 		</>
 	);
 };

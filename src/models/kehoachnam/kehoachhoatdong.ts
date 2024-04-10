@@ -1,6 +1,11 @@
 import useInitModel from '@/hooks/useInitModel';
-import { duyetKeHoachHoatDong, postKeHoachHoatDong } from '@/services/KeHoachNam';
-import type { ELoaiPhongBan, ETrangThaiPhongTaiChinhDuyet } from '@/services/KeHoachNam/constants';
+import {
+	duyetKeHoachHoatDong,
+	ghiChuTaiChinh,
+	postKeHoachHoatDong,
+	putKeHoachNamHoatDong,
+} from '@/services/KeHoachNam';
+import type { ETrangThaiPhongTaiChinhDuyet } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { ipSlink } from '@/utils/ip';
 import { message } from 'antd';
@@ -32,10 +37,8 @@ export default () => {
 	const duyetKeHoachHoatDongModel = async (
 		keHoachHoatDongId: string,
 		payLoad: {
-			trangThai: ETrangThaiPhongTaiChinhDuyet;
-			loaiPhongBan: ELoaiPhongBan;
-			noiDung: string;
-			phongTaiChinhDuyet?: boolean;
+			phongTaiChinhDuyet: ETrangThaiPhongTaiChinhDuyet;
+			noiDungGopY?: string;
 		},
 		getData?: () => void,
 	): Promise<KeHoachNam.IKeHoachHoatDong> => {
@@ -65,7 +68,7 @@ export default () => {
 		setFormSubmiting(true);
 
 		try {
-			const res = await duyetKeHoachHoatDong(keHoachHoatDongId, payLoad);
+			const res = await ghiChuTaiChinh(keHoachHoatDongId, payLoad);
 			message.success('Lưu thành công');
 			if (getData) getData();
 			return res.data?.data;
@@ -75,10 +78,32 @@ export default () => {
 			setFormSubmiting(false);
 		}
 	};
+
+	const putKeHoachNamHoatDongModel = async (
+		idKeHoachHoatDong: string,
+		payLoad: any,
+		getData?: any,
+	): Promise<string[]> => {
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const res = await putKeHoachNamHoatDong(idKeHoachHoatDong, payLoad);
+			message.success('Lưu thành công');
+			if (getData) getData();
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
 	return {
 		...objInit,
 		postKeHoachHoatDongModel,
 		duyetKeHoachHoatDongModel,
 		ghiChuTaiChinhModel,
+		putKeHoachNamHoatDongModel,
 	};
 };

@@ -52,7 +52,7 @@ export const mapTrangThaiPhongTaiChinhDuyet: Record<ETrangThaiPhongTaiChinhDuyet
 	[ETrangThaiPhongTaiChinhDuyet.CHO_DUYET]: 'Chờ duyệt',
 	[ETrangThaiPhongTaiChinhDuyet.DA_DUYET]: 'Đã duyệt',
 	[ETrangThaiPhongTaiChinhDuyet.YEU_CAU_CHINH_SUA]: 'Yêu cầu chỉnh sửa',
-	[ETrangThaiPhongTaiChinhDuyet.KHONG_YEU_CAU_DUYET_DU_TOAN]: 'Không yêu cầu dự toán',
+	[ETrangThaiPhongTaiChinhDuyet.KHONG_YEU_CAU_DUYET_DU_TOAN]: 'Không YC dự toán',
 };
 
 export const colorTrangThaiPhongTaiChinhDuyet: Record<ETrangThaiPhongTaiChinhDuyet, string> = {

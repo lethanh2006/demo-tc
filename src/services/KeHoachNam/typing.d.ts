@@ -91,7 +91,28 @@ declare module KeHoachNam {
 		danhSachCongViecCuThe: IToChucCongViec[];
 		danhSachDuToanKinhPhi: IDuToanKinhPhi[];
 		thongTinGhiChuDuToan: string[];
+
+		thongTinNguoiTao: ThongTinNguoiTao;
+		donViDauMoi: TDonVi;
+		thongTinLanhDaoDonViDuyet: TThongTinLanhDaoDonViDuyet;
 	}
+
+	export type ThongTinNguoiTao = {
+		hoTen: string;
+		gioiTinh: string;
+		ngaySinh: string;
+		maDinhDanh: string;
+		nhanSuSsoId: string;
+	};
+
+	export type TThongTinLanhDaoDonViDuyet = {
+		nhanSuSsoId: string;
+		ten: string;
+		maCanBo: string;
+		maDonVi: string;
+		tenDonVi: string;
+		chucVu: string;
+	};
 
 	export interface IYKienKeHoachHoatDong {
 		_id: string;
@@ -124,16 +145,21 @@ declare module KeHoachNam {
 
 	export interface IDuToanKinhPhi {
 		_id: string;
+		soThuTu: number;
 		keHoachHoatDongNamId: string;
 		hoatDong: string;
 		donViTinh: EDonViTinh;
 		donViTinhKhac: string;
 		soLuong: number;
+		soLuongNguoi: number;
+		soLuongNgay: number;
+		soLuongKhac: number;
 		dinhMuc: number;
 		ghiChu: string;
 		tienDoHoanThanh: string;
 		tepDinhKem: string[] | null;
 		chungTuYeuCau: string;
+		info: string;
 
 		//fake data
 		index: number;

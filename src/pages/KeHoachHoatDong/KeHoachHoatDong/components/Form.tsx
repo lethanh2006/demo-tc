@@ -1,8 +1,9 @@
+import ButtonExtend from '@/components/Table/ButtonExtend';
 import TinyEditor from '@/components/TinyEditor';
 import FormItemUrlOrUpload from '@/components/Upload/FormItemUrlOrUpload';
 import { ArrowLeftOutlined, ArrowRightOutlined } from '@ant-design/icons';
-import { Button, Checkbox, Col, Form, Input, Row, Steps } from 'antd';
-import { useState } from 'react';
+import { Checkbox, Col, Divider, Form, Input, Row, Steps, message } from 'antd';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormItemYeuCauKeHoachNam from '../../KeHoachNam/YeuCauKeHoachNam/FormItemYeuCau';
 import FormItemDuToanKinhPhi from '../DuToanKinhPhi/FormItemDuToanKinhPhi';
@@ -11,15 +12,57 @@ import FormItemToChucCongViec from '../ToChucCongViec/FormItemCongViec';
 const FormKeHoachHoatDong = (props: any) => {
 	const [form] = Form.useForm();
 	const { getData } = props;
-	const { record, isView, edit, setVisibleForm } = useModel('kehoachnam.kehoachhoatdong');
+	const { record, isView, edit, setVisibleForm, formSubmiting, putKeHoachNamHoatDongModel } =
+		useModel('kehoachnam.kehoachhoatdong');
 	const { record: recDotKeHoachNam } = useModel('kehoachnam.dotkehoachnam');
 	const [currentStep, setCurrentStep] = useState(0);
+
+	useEffect(() => {
+		if (record?._id) {
+			form.setFieldsValue({
+				danhSachDuToanKinhPhi: record?.danhSachDuToanKinhPhi,
+			});
+		}
+	}, [record?._id]);
 
 	const onChangeStep = (step: number) => {
 		setCurrentStep(step);
 	};
 
-	const onFinish = async (values: any) => {};
+	const onFinish = async (values: any) => {
+		if (!values.danhSachDuToanKinhPhi?.length) {
+			return message.error('Không được để trống danh sách dự trù kinh phí');
+		}
+
+		const data = {
+			thongTinKeHoachNam: {
+				keHoachNam: {
+					...record?.keHoachNam,
+				},
+				danhSachYeuCau: record?.keHoachNam?.danhSachYeuCau,
+			},
+			keHoachNamPhongBan: false,
+			keHoachHoatDongNam: {
+				...record,
+			},
+			danhSachCongViecCuThe: record?.danhSachCongViecCuThe?.map((item: any, index: number) => ({
+				...item,
+				soThuTu: index + 1,
+			})),
+			danhSachDuToanKinhPhi: values.danhSachDuToanKinhPhi?.map((item: any, index: number) => ({
+				...item,
+				soThuTu: index + 1,
+			})),
+		};
+
+		if (edit) {
+			putKeHoachNamHoatDongModel(record?._id ?? '', data, getData)
+				.then(() => {
+					setVisibleForm(false);
+				})
+				.catch((er) => console.log(er));
+		}
+	};
 
 	return (
 		<>
@@ -35,6 +78,22 @@ const FormKeHoachHoatDong = (props: any) => {
 			</Steps>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row hidden={currentStep === 1 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
+					<Col span={24} md={12}>
+						<Form.Item label='Người lập kế hoạch'>
+							<Input value={record?.thongTinNguoiTao?.hoTen} disabled />
+						</Form.Item>
+					</Col>
+					<Col span={24} md={12}>
+						<Form.Item label='Lập kế hoạch cho đơn vị'>
+							<Input value={record?.donViDauMoi?.tenDonVi} disabled />
+						</Form.Item>
+					</Col>
+					<Col span={24} md={12}>
+						<Form.Item label='Lãnh đạo đơn vị duyệt'>
+							<Input value={record?.thongTinLanhDaoDonViDuyet?.ten} disabled />
+						</Form.Item>
+					</Col>
+					<Divider />
 					<Col span={24} md={12}>
 						<Form.Item label='Đợt kế hoạch năm'>
 							<Input value={recDotKeHoachNam?.ten} disabled />
@@ -145,36 +204,40 @@ const FormKeHoachHoatDong = (props: any) => {
 					</Col>
 				</Row>
 
-				<Form.Item hidden={currentStep === 0 || currentStep === 1}>
-					<FormItemDuToanKinhPhi disabled={isView} getData={getData} />
+				<Form.Item name='danhSachDuToanKinhPhi' hidden={currentStep === 0 || currentStep === 1}>
+					<FormItemDuToanKinhPhi disabled={isView} />
 				</Form.Item>
 
 				<Row gutter={12} style={{ marginTop: 18 }}>
 					<Col span={12} style={{ textAlign: 'right' }}>
 						{currentStep > 0 ? (
-							<Button icon={<ArrowLeftOutlined />} onClick={() => setCurrentStep((step) => step - 1)}>
+							<ButtonExtend icon={<ArrowLeftOutlined />} onClick={() => setCurrentStep((step) => step - 1)}>
 								Quay lại
-							</Button>
+							</ButtonExtend>
 						) : (
-							<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+							<ButtonExtend onClick={() => setVisibleForm(false)}>Hủy</ButtonExtend>
 						)}
 					</Col>
 					<Col span={12} style={{ textAlign: 'left' }}>
 						{(record?.keHoachNam?.maNguonKinhPhi?.length && currentStep < 2) ||
 						(!record?.keHoachNam?.maNguonKinhPhi?.length && currentStep < 1) ? (
-							<Button icon={<ArrowRightOutlined />} onClick={() => setCurrentStep((step) => step + 1)} type='primary'>
+							<ButtonExtend
+								icon={<ArrowRightOutlined />}
+								onClick={() => setCurrentStep((step) => step + 1)}
+								type='primary'
+							>
 								Tiếp theo
-							</Button>
+							</ButtonExtend>
 						) : (
 							<>
-								<Button style={{ marginRight: 12 }} onClick={() => setVisibleForm(false)}>
+								<ButtonExtend style={{ marginRight: 12 }} onClick={() => setVisibleForm(false)}>
 									Hủy
-								</Button>
-								{/* {!isView ? (
-									<Button loading={formSubmiting} htmlType='submit' type='primary' style={{ marginRight: 12 }}>
-										{!edit ? 'Thêm mới' : 'Lưu lại'}
-									</Button>
-								) : null} */}
+								</ButtonExtend>
+								{!isView ? (
+									<ButtonExtend loading={formSubmiting} htmlType='submit' type='primary' style={{ marginRight: 12 }}>
+										Lưu lại
+									</ButtonExtend>
+								) : null}
 							</>
 						)}
 					</Col>

@@ -1,4 +1,4 @@
-import { ELoaiPhongBan, ETrangThaiPhongTaiChinhDuyet } from '@/services/KeHoachNam/constants';
+import { ETrangThaiPhongTaiChinhDuyet } from '@/services/KeHoachNam/constants';
 import rules from '@/utils/rules';
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Button, Col, Form, Input, Modal, Row } from 'antd';
@@ -22,8 +22,6 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 	const onFinish = async (value: any) => {
 		await duyetKeHoachHoatDongModel(record?._id ?? '', {
 			...value,
-			loaiPhongBan: ELoaiPhongBan.PHONG_TAI_CHINH,
-			trangThai: trangThai,
 			phongTaiChinhDuyet: trangThai,
 		})
 			.then(() => {
