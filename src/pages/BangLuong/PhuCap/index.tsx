@@ -108,7 +108,7 @@ const PhuCapPage = (props: IProps) => {
 			render: (val) => `${val ? `${val} ngày` : ''}`,
 		},
 		{
-			title: 'Thành tiền',
+			title: 'Tổng tiền',
 			dataIndex: 'thanhTien',
 			width: 120,
 			hide: type !== ELoaiPhuCap.AN_TRUA,
@@ -139,7 +139,7 @@ const PhuCapPage = (props: IProps) => {
 			render: (val) => `${val}%`,
 		},
 		{
-			title: 'Số tiền',
+			title: 'Tổng tiền',
 			dataIndex: 'thanhTien',
 			width: 120,
 			hide: type !== ELoaiPhuCap.TANG_THEM,
@@ -171,7 +171,7 @@ const PhuCapPage = (props: IProps) => {
 		},
 
 		{
-			title: 'Số tiền',
+			title: 'Tổng tiền',
 			dataIndex: 'thanhTien',
 			width: 120,
 			hide: type !== ELoaiPhuCap.HOC_VIEN,
@@ -184,7 +184,7 @@ const PhuCapPage = (props: IProps) => {
 		//quy che khoan
 
 		{
-			title: 'Tổng cộng',
+			title: 'Tổng tiền',
 			dataIndex: 'thanhTien',
 			width: 120,
 			hide: type !== ELoaiPhuCap.QUY_CHE,

@@ -2,7 +2,7 @@ import { useModel } from 'umi';
 import { Button, Card, Form, Input, Modal, Select, Space, Tabs } from 'antd';
 import { useEffect, useState } from 'react';
 import rules from '@/utils/rules';
-import { ETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import { ETypeView, MapETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import BangTongHop from '@/pages/BangLuong/components/BangTongHop';
 import MyDatePicker from '@/components/MyDatePicker';
 import moment from 'moment/moment';
@@ -85,7 +85,7 @@ const BangLuongPage = () => {
 				defaultActiveKey={currentStep}
 			>
 				{Object.values(ETypeView)?.map((val) => (
-					<Tabs.TabPane tab={val} key={val} />
+					<Tabs.TabPane tab={MapETypeView?.[val]} key={val} />
 				))}
 			</Tabs>
 

@@ -270,7 +270,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Tổng cộng tiền làm ngoài giờ',
+			title: 'Tổng tiền',
 			dataIndex: 'tienOT',
 			width: 150,
 			sortable: true,
@@ -290,7 +290,7 @@ const BangTongHop = (props: IProps) => {
 		// },
 
 		{
-			title: 'Tổng số',
+			title: 'Tổng tiền',
 			dataIndex: 'tongSo',
 			sortable: true,
 			width: 150,
