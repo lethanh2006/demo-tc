@@ -1,4 +1,4 @@
-import { ETrangThaiPhongTaiChinhDuyet } from '@/services/KeHoachNam/constants';
+import { ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
 import rules from '@/utils/rules';
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Button, Col, Form, Input, Modal, Row } from 'antd';
@@ -9,7 +9,7 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 	onOk: () => void;
 	visibleForm: boolean;
 	setVisibleForm: (val: boolean) => void;
-	trangThai?: ETrangThaiPhongTaiChinhDuyet;
+	trangThai?: ETrangThaiKeHoachHoatDong;
 }) => {
 	const { onOk, visibleForm, setVisibleForm, trangThai } = props;
 	const [form] = Form.useForm();
@@ -36,7 +36,7 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 			visible={visibleForm}
 			onCancel={() => setVisibleForm(false)}
 			title={`Xác nhận ${
-				trangThai === ETrangThaiPhongTaiChinhDuyet.YEU_CAU_CHINH_SUA ? 'yêu cầu chỉnh sửa' : 'duyệt'
+				trangThai === ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA ? 'yêu cầu chỉnh sửa' : 'duyệt'
 			} dự toán`}
 			footer={null}
 			maskClosable={false}
@@ -59,12 +59,14 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 							</div>
 							<div>
 								Bạn có chắc chắn{' '}
-								{trangThai === ETrangThaiPhongTaiChinhDuyet.YEU_CAU_CHINH_SUA ? 'gửi yêu cầu chỉnh sửa' : 'muốn duyệt'}{' '}
+								{trangThai === ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA
+									? 'gửi yêu cầu chỉnh sửa'
+									: 'muốn duyệt'}{' '}
 								dự toán ?
 							</div>
 						</div>
 					</Col>
-					{trangThai === ETrangThaiPhongTaiChinhDuyet.YEU_CAU_CHINH_SUA ? (
+					{trangThai === ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA ? (
 						<Col xs={24} md={24}>
 							<Form.Item name='noiDungGopY' label='Ý kiến' rules={[...rules.required]}>
 								<Input.TextArea rows={3} placeholder='Nhập ý kiến' />

@@ -1,7 +1,7 @@
 import ExpandText from '@/components/ExpandText';
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
-import { ETrangThaiPhongTaiChinhDuyet } from '@/services/KeHoachNam/constants';
+import { ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
 import rules from '@/utils/rules';
 import { Button, Col, Form, Input, Modal, Row } from 'antd';
 import moment from 'moment';
@@ -78,8 +78,8 @@ const ModalGhiChu = (props: { getData: any; visibleForm: boolean; setVisibleForm
 				<div className='form-footer'>
 					<Button
 						disabled={
-							record?.phongTaiChinhDuyet === ETrangThaiPhongTaiChinhDuyet.DU_THAO ||
-							record?.phongTaiChinhDuyet === ETrangThaiPhongTaiChinhDuyet.DA_DUYET
+							record?.phongTaiChinhDuyet !== ETrangThaiKeHoachHoatDong.CHO_DUYET ||
+							record?.phongTaiChinhDuyet !== ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA
 						}
 						loading={formSubmiting}
 						htmlType='submit'

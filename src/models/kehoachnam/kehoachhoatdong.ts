@@ -5,7 +5,7 @@ import {
 	postKeHoachHoatDong,
 	putKeHoachNamHoatDong,
 } from '@/services/KeHoachNam';
-import type { ETrangThaiPhongTaiChinhDuyet } from '@/services/KeHoachNam/constants';
+import type { ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { ipSlink } from '@/utils/ip';
 import { message } from 'antd';
@@ -37,7 +37,7 @@ export default () => {
 	const duyetKeHoachHoatDongModel = async (
 		keHoachHoatDongId: string,
 		payLoad: {
-			phongTaiChinhDuyet: ETrangThaiPhongTaiChinhDuyet;
+			phongTaiChinhDuyet: ETrangThaiKeHoachHoatDong;
 			noiDungGopY?: string;
 		},
 		getData?: () => void,

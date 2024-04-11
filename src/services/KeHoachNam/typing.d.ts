@@ -85,8 +85,8 @@ declare module KeHoachNam {
 		ghiChu: string;
 		thongTinLanhDaoDuyet: TThongTinLanhDaoDuyet;
 		thongTinYKienYeuCauChinhSua: IYKienKeHoachHoatDong[];
-		lanhDaoDuyet: ETrangThaiLanhDaoDuyet;
-		phongTaiChinhDuyet: ETrangThaiPhongTaiChinhDuyet;
+		lanhDaoDuyet: ETrangThaiKeHoachHoatDong;
+		phongTaiChinhDuyet: ETrangThaiKeHoachHoatDong;
 
 		danhSachCongViecCuThe: IToChucCongViec[];
 		danhSachDuToanKinhPhi: IDuToanKinhPhi[];
