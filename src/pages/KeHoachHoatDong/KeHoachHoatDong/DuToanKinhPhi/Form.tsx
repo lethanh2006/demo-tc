@@ -32,7 +32,15 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 				.catch(() => (values.tepDinhKem = null))
 				.finally(() => setFormSubmiting(false));
 		}
-		onOk(values);
+
+		const data = {
+			...values,
+			soLuongKhac: values.soLuongKhac === undefined ? null : values.soLuongKhac,
+			soLuongNgay: values.soLuongNgay === undefined ? null : values.soLuongNgay,
+			soLuongNguoi: values.soLuongNguoi === undefined ? null : values.soLuongNguoi,
+		};
+
+		onOk(data as any);
 	};
 
 	return (
