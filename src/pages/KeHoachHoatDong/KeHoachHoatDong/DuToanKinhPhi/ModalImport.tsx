@@ -5,8 +5,13 @@ import { Button, Col, Form, Modal, Row } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
-const ModalImportDuToanKinhPhi = (props: { visible: boolean; setVisible: (val: boolean) => void }) => {
-	const { visible, setVisible } = props;
+const ModalImportDuToanKinhPhi = (props: {
+	visible: boolean;
+	setVisible: (val: boolean) => void;
+	onChange?: (data: any[]) => void;
+	value: any[];
+}) => {
+	const { visible, setVisible, onChange, value } = props;
 	const [form] = Form.useForm();
 	const { importToChucDuToanModel, formSubmiting } = useModel('kehoachnam.dutoankinhphi');
 
@@ -18,7 +23,12 @@ const ModalImportDuToanKinhPhi = (props: { visible: boolean; setVisible: (val: b
 		values.file = values?.file?.fileList?.[0].originFileObj;
 
 		importToChucDuToanModel(values)
-			.then(() => {
+			.then((res: any) => {
+				const resnew =
+					res?.map((item: any, index: number) => {
+						return { ...item, soThuTu: index + 1 + (value?.length ?? 0) };
+					}) || [];
+				if (onChange) onChange([...(value ?? []), ...resnew]);
 				setVisible(false);
 			})
 			.catch((err: any) => console.log(err));

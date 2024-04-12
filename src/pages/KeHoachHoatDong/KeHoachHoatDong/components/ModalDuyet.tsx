@@ -1,5 +1,6 @@
-import { ELoaiPhongBan, ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
+import { ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
 import rules from '@/utils/rules';
+import { resetFieldsForm } from '@/utils/utils';
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Button, Col, Form, Input, Modal, Row } from 'antd';
 import { useEffect } from 'react';
@@ -16,15 +17,13 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 	const { record, formSubmiting, duyetKeHoachHoatDongModel } = useModel('kehoachnam.kehoachhoatdong');
 
 	useEffect(() => {
-		if (!visibleForm) form.resetFields();
+		if (!visibleForm) resetFieldsForm(form);
 	}, [visibleForm]);
 
 	const onFinish = async (value: any) => {
 		await duyetKeHoachHoatDongModel(record?._id ?? '', {
 			...value,
-			loaiPhongBan: ELoaiPhongBan.PHONG_TAI_CHINH,
-			trangThai: trangThai,
-			phongTaiChinhDuyet: trangThai === ETrangThaiKeHoachHoatDong.PHONG_TAI_CHINH_DUYET ? true : false,
+			phongTaiChinhDuyet: trangThai,
 		})
 			.then(() => {
 				setVisibleForm(false);
@@ -37,7 +36,9 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 		<Modal
 			visible={visibleForm}
 			onCancel={() => setVisibleForm(false)}
-			title={`Xác nhận ${trangThai === ETrangThaiKeHoachHoatDong.DU_THAO ? 'yêu cầu chỉnh sửa' : 'duyệt'} dự toán`}
+			title={`Xác nhận ${
+				trangThai === ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA ? 'yêu cầu chỉnh sửa' : 'duyệt'
+			} dự toán`}
 			footer={null}
 			maskClosable={false}
 			width={600}
@@ -59,11 +60,14 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 							</div>
 							<div>
 								Bạn có chắc chắn{' '}
-								{trangThai === ETrangThaiKeHoachHoatDong.DU_THAO ? 'gửi yêu cầu chỉnh sửa' : 'muốn duyệt'} dự toán ?
+								{trangThai === ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA
+									? 'gửi yêu cầu chỉnh sửa'
+									: 'muốn duyệt'}{' '}
+								dự toán ?
 							</div>
 						</div>
 					</Col>
-					{trangThai === ETrangThaiKeHoachHoatDong.DU_THAO ? (
+					{trangThai === ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA ? (
 						<Col xs={24} md={24}>
 							<Form.Item name='noiDungGopY' label='Ý kiến' rules={[...rules.required]}>
 								<Input.TextArea rows={3} placeholder='Nhập ý kiến' />
