@@ -106,7 +106,7 @@ const FormItemDuToanKinhPhi = (props: {
 		},
 		{
 			title: 'ĐVT',
-			dataIndex: 'donViTinhKhac',
+			dataIndex: 'donViTinh',
 			align: 'center',
 			width: 120,
 			onCell,

@@ -148,7 +148,7 @@ declare module KeHoachNam {
 		soThuTu: number;
 		keHoachHoatDongNamId: string;
 		hoatDong: string;
-		donViTinh: EDonViTinh;
+		donViTinh: string;
 		donViTinhKhac: string;
 		soLuong: number;
 		soLuongNguoi: number;

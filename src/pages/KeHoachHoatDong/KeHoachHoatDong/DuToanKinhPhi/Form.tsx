@@ -42,7 +42,7 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 					<>
 						<Descriptions column={{ xs: 1, sm: 1, md: 2 }}>
 							<Descriptions.Item label='Tên kế hoạch chuyên môn'>{record?.hoatDong ?? '--'}</Descriptions.Item>
-							<Descriptions.Item label='Đơn vị tính'>{record?.donViTinhKhac ?? '--'}</Descriptions.Item>
+							<Descriptions.Item label='Đơn vị tính'>{record?.donViTinh ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Số lượng người'>{record?.soLuongNguoi ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Số lượng ngày'>{record?.soLuongNgay ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Số lượng khác'>{record?.soLuongKhac ?? '--'}</Descriptions.Item>
@@ -81,7 +81,7 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 							</Form.Item>
 						</Col>
 						<Col xs={24}>
-							<Form.Item name='donViTinhKhac' label='Đơn vị tính'>
+							<Form.Item name='donViTinh' label='Đơn vị tính'>
 								<Input placeholder='Nhập đơn vị tính' />
 							</Form.Item>
 						</Col>
