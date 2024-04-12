@@ -42,16 +42,7 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 					<>
 						<Descriptions column={{ xs: 1, sm: 1, md: 2 }}>
 							<Descriptions.Item label='Tên kế hoạch chuyên môn'>{record?.hoatDong ?? '--'}</Descriptions.Item>
-							<Descriptions.Item label='Đơn vị tính'>
-								{[
-									record?.soLuongNguoi ? 'Người' : null,
-									record?.soLuongNgay ? 'Ngày' : null,
-									record?.soLuongKhac ? record?.donViTinhKhac : null,
-								]
-									?.filter((e) => typeof e === 'string' && !!e?.trim())
-									?.join('/ ')}
-							</Descriptions.Item>
-
+							<Descriptions.Item label='Đơn vị tính'>{record?.donViTinhKhac ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Số lượng người'>{record?.soLuongNguoi ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Số lượng ngày'>{record?.soLuongNgay ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Số lượng khác'>{record?.soLuongKhac ?? '--'}</Descriptions.Item>
@@ -89,7 +80,12 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 								<Input placeholder='Nhập hoạt động' />
 							</Form.Item>
 						</Col>
-						<Col xs={24} md={12}>
+						<Col xs={24}>
+							<Form.Item name='donViTinhKhac' label='Đơn vị tính'>
+								<Input placeholder='Nhập đơn vị tính' />
+							</Form.Item>
+						</Col>
+						<Col xs={24} md={8}>
 							<Form.Item name='soLuongNguoi' label='Số lượng người'>
 								<InputNumber
 									formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
@@ -99,8 +95,7 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 								/>
 							</Form.Item>
 						</Col>
-
-						<Col xs={24} md={12}>
+						<Col xs={24} md={8}>
 							<Form.Item name='soLuongNgay' label='Số lượng ngày'>
 								<InputNumber
 									formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
@@ -110,14 +105,7 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 								/>
 							</Form.Item>
 						</Col>
-
-						<Col xs={24} md={12}>
-							<Form.Item name='donViTinhKhac' label='Đơn vị tính khác'>
-								<Input placeholder='Nhập đơn vị tính khác' />
-							</Form.Item>
-						</Col>
-
-						<Col xs={24} md={12}>
+						<Col xs={24} md={8}>
 							<Form.Item name='soLuongKhac' label='Số lượng khác'>
 								<InputNumber
 									formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}

@@ -1,5 +1,6 @@
 import { ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
 import rules from '@/utils/rules';
+import { resetFieldsForm } from '@/utils/utils';
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Button, Col, Form, Input, Modal, Row } from 'antd';
 import { useEffect } from 'react';
@@ -16,7 +17,7 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 	const { record, formSubmiting, duyetKeHoachHoatDongModel } = useModel('kehoachnam.kehoachhoatdong');
 
 	useEffect(() => {
-		if (!visibleForm) form.resetFields();
+		if (!visibleForm) resetFieldsForm(form);
 	}, [visibleForm]);
 
 	const onFinish = async (value: any) => {

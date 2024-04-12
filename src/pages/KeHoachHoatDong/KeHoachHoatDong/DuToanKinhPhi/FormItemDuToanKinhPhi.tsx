@@ -106,17 +106,9 @@ const FormItemDuToanKinhPhi = (props: {
 		},
 		{
 			title: 'ĐVT',
-			dataIndex: 'donViTinh',
+			dataIndex: 'donViTinhKhac',
 			align: 'center',
-			width: 150,
-			render: (val, rec) =>
-				[
-					rec?.soLuongNguoi ? 'Người' : null,
-					rec?.soLuongNgay ? 'Ngày' : null,
-					rec?.soLuongKhac ? rec?.donViTinhKhac : null,
-				]
-					?.filter((e) => typeof e === 'string' && !!e?.trim())
-					?.join('/ '),
+			width: 120,
 			onCell,
 		},
 		{

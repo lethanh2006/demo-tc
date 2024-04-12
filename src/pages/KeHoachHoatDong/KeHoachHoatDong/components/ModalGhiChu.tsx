@@ -1,8 +1,8 @@
 import ExpandText from '@/components/ExpandText';
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
-import { ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
 import rules from '@/utils/rules';
+import { resetFieldsForm } from '@/utils/utils';
 import { Button, Col, Form, Input, Modal, Row } from 'antd';
 import moment from 'moment';
 import { useEffect } from 'react';
@@ -12,9 +12,12 @@ const ModalGhiChu = (props: { getData: any; visibleForm: boolean; setVisibleForm
 	const { getData, visibleForm, setVisibleForm } = props;
 	const [form] = Form.useForm();
 	const { record, formSubmiting, ghiChuTaiChinhModel, setRecord } = useModel('kehoachnam.kehoachhoatdong');
+	// const isGhiChu =
+	// 	record?.phongTaiChinhDuyet === ETrangThaiKeHoachHoatDong.CHO_DUYET ||
+	// 	record?.phongTaiChinhDuyet === ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA;
 
 	useEffect(() => {
-		if (!visibleForm) form.resetFields();
+		if (!visibleForm) resetFieldsForm(form);
 	}, [visibleForm]);
 
 	const onFinish = async (value: any) => {
@@ -77,10 +80,7 @@ const ModalGhiChu = (props: { getData: any; visibleForm: boolean; setVisibleForm
 
 				<div className='form-footer'>
 					<Button
-						disabled={
-							record?.phongTaiChinhDuyet !== ETrangThaiKeHoachHoatDong.CHO_DUYET ||
-							record?.phongTaiChinhDuyet !== ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA
-						}
+						//  disabled={!isGhiChu}
 						loading={formSubmiting}
 						htmlType='submit'
 						type='primary'
