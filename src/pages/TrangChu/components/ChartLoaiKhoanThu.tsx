@@ -4,6 +4,7 @@ import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import { EOperatorType } from '@/components/Table/constant';
 import SelectNguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/Select';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
+import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import { tienVietNamRutGon } from '@/utils/utils';
 import { Card, Empty, Space, Spin } from 'antd';
 import moment from 'moment';
@@ -23,7 +24,7 @@ const ChartLoaiKhoanThu = (
 	const { getAllModel: getKhoanThu, loading: loadingKhoanThu } = useModel('thu.khoanthu');
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
 	const [paneSize, setPaneSize] = useState('35%');
-	const [danhSachMaKhoanThu, setDanhSachMaKhoanThu] = useState<string[]>([]);
+	const [mapKhoanThu, setMapKhoanThu] = useState<Record<string, KhoanThu.IRecord>>({});
 	const [dateRange, setDateRange] = useState<string[]>([
 		moment().startOf('y').toISOString(),
 		moment().endOf('y').toISOString(),
@@ -49,9 +50,10 @@ const ChartLoaiKhoanThu = (
 	}, [idDotThu, userMaKhoaSinhVien, userMaNganh, dateRange]);
 
 	useEffect(() => {
-		getKhoanThu(false, undefined, { maNguonThu: recNguonThu?.ma }).then((res) =>
-			setDanhSachMaKhoanThu(res.map((item) => item.ma)),
-		);
+		getKhoanThu(false, undefined, { maNguonThu: recNguonThu?.ma }).then((res) => {
+			const map = res.reduce((prev, cur) => Object.assign(prev, { [cur.ma]: cur }), {});
+			setMapKhoanThu(map);
+		});
 	}, [recNguonThu?.ma]);
 
 	// Ở màn thống kê đợt thu
@@ -76,7 +78,7 @@ const ChartLoaiKhoanThu = (
 
 	// Ở trang chủ
 	const dataHienThi = dataThongKe.filter(
-		(item) => item.maKhoanThu && (!recNguonThu?.ma || danhSachMaKhoanThu.includes(item.maKhoanThu)),
+		(item) => item.maKhoanThu && (!recNguonThu?.ma || Object.keys(mapKhoanThu).includes(item.maKhoanThu)),
 	);
 	return (
 		<Card
@@ -167,6 +169,12 @@ const ChartLoaiKhoanThu = (
 									],
 									legend: {
 										show: false,
+									},
+									tooltip: {
+										shared: true,
+										intersect: false,
+										inverseOrder: true,
+										x: { formatter: (xval) => mapKhoanThu?.[xval]?.name ?? xval },
 									},
 								}}
 							/>

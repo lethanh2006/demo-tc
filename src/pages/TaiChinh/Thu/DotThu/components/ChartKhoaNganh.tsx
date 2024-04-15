@@ -63,9 +63,8 @@ const ChartKhoaNganh = () => {
 									},
 								},
 							],
-							legend: {
-								show: false,
-							},
+							legend: { show: false },
+							tooltip: { shared: true, intersect: false, inverseOrder: true },
 						}}
 					/>
 				</>
