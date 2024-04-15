@@ -26,12 +26,12 @@ const FormThemMoi = () => {
 						</Form.Item>
 					</Col>
 					<Col span={12}>
-						<Form.Item label={'Họ và tên'} name={'maCanBo'}>
+						<Form.Item label={'Họ và tên'} name={'hoTen'}>
 							<Input disabled />
 						</Form.Item>
 					</Col>
 					<Col span={12}>
-						<Form.Item label={'Đơn vị'} name={'maCanBo'}>
+						<Form.Item label={'Đơn vị'} name={'tenDonVi'}>
 							<Input disabled />
 						</Form.Item>
 					</Col>
