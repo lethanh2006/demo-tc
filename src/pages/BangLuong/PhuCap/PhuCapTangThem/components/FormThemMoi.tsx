@@ -113,13 +113,13 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'mucChi'} label={'Mức chi'}>
+						<Form.Item name={'mucChi'} label={'Mức tạm ứng tiền phụ cấp tăng thêm'}>
 							<InputNumber
 								min={0}
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								disabled={edit || isView}
-								placeholder={'Mức chi'}
+								placeholder={'Mức tạm ứng tiền phụ cấp tăng thêm'}
 							/>
 						</Form.Item>
 					</Col>
@@ -146,7 +146,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'tyLe'} label={'Tỷ lệ hưởng(%)'} rules={[...rules.required]}>
+						<Form.Item name={'tyLe'} label={'Tỷ lệ hưởng (%)'} rules={[...rules.required]}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}

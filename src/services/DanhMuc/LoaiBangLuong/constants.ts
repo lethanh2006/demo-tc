@@ -39,7 +39,7 @@ export enum ETypeView {
 export const MapETypeView = {
 	[ETypeView.LUONG_NGACH_BAC_PHU_CAP]: 'Lương cơ bản',
 	[ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO]: 'Làm thêm giờ',
-	[ETypeView.BANG_LUONG]: 'Bảng lương',
+	[ETypeView.BANG_LUONG]: 'Tổng hợp',
 };
 
 export enum ETrangThaiDuyetLuong {
@@ -71,8 +71,8 @@ export enum EStepBangLuongHai {
 }
 export const MapEStepBangLuongHai = {
 	[EStepBangLuongHai.PHU_CAP_AN_TRUA]: 'Phụ cấp ăn trưa',
-	[EStepBangLuongHai.PHU_CAP_TANG_THEM]: 'Mức tạm ứng tiền phụ cấp tăng thêm',
+	[EStepBangLuongHai.PHU_CAP_TANG_THEM]: 'Phụ cấp tăng thêm',
 	[EStepBangLuongHai.PHU_CAP_HOC_VIEN]: 'Phụ cấp học viện',
 	[EStepBangLuongHai.PHU_CAP_QUY_CHE_KHOAN]: 'Phụ cấp quy chế, khoán',
-	[EStepBangLuongHai.BANG_LUONG]: 'Bảng thanh toán lương tăng thêm',
+	[EStepBangLuongHai.BANG_LUONG]: 'Tổng hợp',
 };
