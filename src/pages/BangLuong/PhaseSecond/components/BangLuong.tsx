@@ -12,10 +12,11 @@ import rules from '@/utils/rules';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import ModalExport from '@/components/Table/Export';
+import FormThemMoi from "@/pages/BangLuong/PhaseSecond/components/FormThemMoi";
 
 const BangLuongP2 = (props: { idDonVi?: string }) => {
 	const { dataBangLuong, handleDuyetBangLuongDotHai } = useModel('tochucnhansu.bangluong');
-	const { getModel, page, limit, condition, handleExportMauNganHangModel } = useModel(
+	const { getModel, page, limit, condition, handleExportMauNganHangModel ,handleView} = useModel(
 		'tochucnhansu.bangluongphasesecond',
 	);
 	const [visibleExport, setVisibleExport] = useState(false);
@@ -38,23 +39,33 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 		});
 	};
 
+  const onCell = (record: BangLuongPhaseSecond.IRecord) => ({
+    onClick: () => {
+      handleView(record)
+    },
+    style: { cursor: 'pointer' },
+  });
+
 	const columns: IColumn<BangLuongPhaseSecond.IRecord>[] = [
 		{
 			title: 'Mã cán bộ',
 			dataIndex: 'maCanBo',
 			width: 120,
+      onCell,
 			filterType: 'string',
 		},
 		{
 			title: 'Họ và tên',
 			dataIndex: 'hoTen',
 			width: 150,
+      onCell,
 			filterType: 'string',
 		},
 		{
 			title: 'Đơn vị',
 			dataIndex: 'idDonVi',
 			width: 220,
+      onCell,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectDonVi selectId multiple />,
 			render: (val, recordVal) => recordVal?.tenDonVi,
@@ -63,13 +74,15 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			title: 'Phụ cấp ăn trưa',
 			dataIndex: 'tienPhuCapAnTrua',
 			width: 120,
+      onCell,
 			align: 'right',
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Phụ cấp tăng thêm',
+			title: 'Mức tạm ứng tiền phụ cấp tăng thêm',
 			dataIndex: 'tienPhuCapTangThem',
 			width: 150,
+      onCell,
 			align: 'right',
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
@@ -77,6 +90,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			title: 'Phụ cấp học viện',
 			dataIndex: 'tienPhuCapHocVien',
 			width: 120,
+      onCell,
 			align: 'right',
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
@@ -84,6 +98,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			title: 'Phụ cấp quy chế, khoán',
 			dataIndex: 'tienPhuCapQuyCheKhoan',
 			width: 160,
+      onCell,
 			align: 'right',
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
@@ -91,6 +106,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			title: 'Tổng tiền',
 			dataIndex: 'tongTien',
 			width: 120,
+      onCell,
 			align: 'right',
 			fixed: 'right',
 			render: (val, recordVal) => `${inputFormat(val)} VND`,
@@ -273,6 +289,8 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 						)}
 					</>,
 				]}
+        Form={FormThemMoi}
+        widthDrawer={800}
 			></TableBase>
 
 			<Modal
