@@ -120,7 +120,7 @@ const PhuCapPage = (props: IProps) => {
 		//tang them
 
 		{
-			title: 'Mức chi',
+			title: 'Mức tạm ứng tiền phụ cấp tăng thêm',
 			dataIndex: 'mucChi',
 			width: 120,
 			align: 'right',
