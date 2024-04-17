@@ -65,7 +65,7 @@ const MucThuHocPhiPage = () => {
 			width: 200,
 			render: (val, rec) => `${val} - ${rec.nganh?.ten ?? ''}`,
 			filterType: 'customselect',
-			filterCustomSelect: <SelectNganhCoSo multiple />,
+			filterCustomSelect: <SelectNganhCoSo multiple selectMa />,
 		},
 		{
 			title: 'Khóa sinh viên',
@@ -73,7 +73,7 @@ const MucThuHocPhiPage = () => {
 			width: 150,
 			render: (val, rec) => rec.khoaSinhVien?.ten ?? val ?? <i>Khóa khác</i>,
 			filterType: 'customselect',
-			filterCustomSelect: <SelectKhoaSinhVien multiple />,
+			filterCustomSelect: <SelectKhoaSinhVien multiple selectMa />,
 		},
 		{
 			title: 'Mức thu cơ bản',
