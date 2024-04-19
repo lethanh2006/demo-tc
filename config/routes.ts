@@ -246,6 +246,8 @@
 		name: 'KeHoachHoatDong',
 		path: './ke-hoach-hoat-dong',
 		icon: 'OrderedListOutlined',
+    access: 'accessFilter',
+    maChucNang: 'tai-chinh|ke-hoach-hoat-dong',
 		component: './KeHoachHoatDong/KeHoachHoatDong',
 	},
 
@@ -258,6 +260,8 @@
 			{
 				path: 'xu-ly',
 				name: 'XuLy',
+        access: 'accessFilter',
+        maChucNang: 'tai-chinh|quan-ly-don|xu-ly',
 				component: './QuyTrinhDong/TiepNhanDieuPhoiQuyTrinh/TiepNhan',
 			},
 		],
