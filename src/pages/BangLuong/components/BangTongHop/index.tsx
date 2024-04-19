@@ -229,7 +229,7 @@ const BangTongHop = (props: IProps) => {
 		},
 
 		{
-			title: 'Tổng thu nhập',
+			title: 'Tổng tiền',
 			dataIndex: 'tongThuNhap',
 			width: 150,
 			align: 'right',
