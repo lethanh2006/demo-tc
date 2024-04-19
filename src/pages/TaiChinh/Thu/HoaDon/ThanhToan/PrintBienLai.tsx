@@ -11,11 +11,13 @@ import { useModel } from 'umi';
 import '../../../../../../src/components/PrintTemplate/style.less';
 import './style.less';
 
+type TData = Pick<HoaDon.IBillItem, '_id' | 'ten' | 'amountDue'>;
+
 const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 	const { record } = useModel('thu.hoadon');
-	const payList: Record<string, number> = props.payList ?? {};
-	const tongTien = _.sumBy(Object.values(payList)) ?? 0;
 	const { topupAmount } = props;
+	const dataHienThi: TData[] = props.dataHienThi ?? [];
+	const tongTien = _.sumBy(Object.values(dataHienThi?.map((i) => i.amountDue))) ?? 0;
 
 	const numberToWords = (number: number): string => {
 		const units: string[] = ['', 'Nghìn', 'Triệu', 'Tỷ'];
@@ -70,17 +72,31 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 		return result.trim();
 	};
 
-	const columns: IColumn<HoaDon.IBillItem & { index: number }>[] = [
+	const columns: IColumn<TData>[] = [
+		{
+			title: 'STT',
+			dataIndex: 'index',
+			width: 40,
+			align: 'center',
+			onCell: (rec) => ({
+				colSpan: rec._id === '-1' ? 0 : 1,
+			}),
+		},
 		{
 			title: 'Nội dung',
 			dataIndex: 'ten',
 			width: 250,
+			render: (val, rec) => (rec._id === '-1' ? <b>{val}</b> : val),
+			onCell: (rec) => ({
+				colSpan: rec._id === '-1' ? 2 : 1,
+			}),
 		},
 		{
 			title: 'Số tiền',
+			dataIndex: 'amountDue',
 			width: 80,
 			align: 'right',
-			render: (val, rec) => `${inputFormat(payList?.[rec._id])} VND`,
+			render: (val, rec) => (rec._id === '-1' ? <b>{inputFormat(val)} VND</b> : `${inputFormat(val)} VND`),
 		},
 	];
 
@@ -135,23 +151,39 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 				<div className='to-print'>
 					<i className='fw500'>Các khoản đóng góp:</i>
 					<TableStaticData
-						data={props.dataHienThi}
-						addStt
+						data={[
+							...dataHienThi,
+							{
+								_id: '-1',
+								ten: 'Tổng cộng',
+								amountDue: tongTien,
+							},
+							{
+								_id: '-1',
+								ten: 'Giảm trừ (ưu đãi)',
+								amountDue: tongTien - topupAmount,
+							},
+							{
+								_id: '-1',
+								ten: 'Còn lại',
+								amountDue: topupAmount,
+							},
+						]}
 						columns={columns}
 						size='small'
 						otherProps={{ scroll: false, pagination: false }}
 					/>
 					<Row style={{ marginTop: 8 }} gutter={[8, 0]}>
-						<Col span={12}>
+						{/* <Col span={12}>
 							<b>Tổng tiền: {inputFormat(tongTien)} VND.</b>
 						</Col>
 						<Col span={12}>
 							<b>Giảm trừ: {inputFormat(Math.max(tongTien - topupAmount, 0))} VND.</b>
-						</Col>
+						</Col> */}
 						<Col span={24}>
-							<b>
+							<span>
 								Số tiền thu: {inputFormat(topupAmount)} VND, Bằng chữ: {numberToWords(topupAmount)} Đồng./.
-							</b>
+							</span>
 						</Col>
 					</Row>
 				</div>

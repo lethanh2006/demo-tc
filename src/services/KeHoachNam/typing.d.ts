@@ -1,4 +1,4 @@
-import type { EDonViTinh, ETrangThaiKeHoachHoatDong } from './constants';
+import type { EDonViTinh, ELoaiPhongBan } from './constants';
 
 declare module KeHoachNam {
 	export interface IRecord {
@@ -49,6 +49,7 @@ declare module KeHoachNam {
 		hoTenCanBo: string;
 		noiDung: string;
 		thoiGianGuiYKien: Date;
+		loaiPhongBan: ELoaiPhongBan;
 	}
 
 	export interface IDotKeHoachNam {
@@ -76,16 +77,54 @@ declare module KeHoachNam {
 		keHoachNam?: IRecord;
 		soKeHoachHoatDong: string;
 		ten: string;
-		noiDung: string;
+		noiDungGopY: string;
 		mucTieuYeuCau: string;
 		thoiGianDiaDiemThanhPhan: string;
 		phanCongNhiemVu: string;
 		thanhPhan: string;
-		trangThai: ETrangThaiKeHoachHoatDong;
 		ghiChu: string;
 		thongTinLanhDaoDuyet: TThongTinLanhDaoDuyet;
-		lanhDaoDuyet: boolean;
-		phongTaiChinhDuyet: boolean;
+		thongTinYKienYeuCauChinhSua: IYKienKeHoachHoatDong[];
+		lanhDaoDuyet: ETrangThaiKeHoachHoatDong;
+		phongTaiChinhDuyet: ETrangThaiKeHoachHoatDong;
+
+		danhSachCongViecCuThe: IToChucCongViec[];
+		danhSachDuToanKinhPhi: IDuToanKinhPhi[];
+		thongTinGhiChuDuToan: string[];
+
+		thongTinNguoiTao: ThongTinNguoiTao;
+		donViDauMoi: TDonVi;
+		thongTinLanhDaoDonViDuyet: TThongTinLanhDaoDonViDuyet;
+	}
+
+	export type ThongTinNguoiTao = {
+		hoTen: string;
+		gioiTinh: string;
+		ngaySinh: string;
+		maDinhDanh: string;
+		nhanSuSsoId: string;
+	};
+
+	export type TThongTinLanhDaoDonViDuyet = {
+		nhanSuSsoId: string;
+		ten: string;
+		maCanBo: string;
+		maDonVi: string;
+		tenDonVi: string;
+		chucVu: string;
+	};
+
+	export interface IYKienKeHoachHoatDong {
+		_id: string;
+		keHoachHoatDongId: string;
+		noiDung: string;
+		canBoSsoId: string;
+		maCanBo: string;
+		tenCanBo: string;
+		maDonVi: string;
+		tenDonVi: string;
+		loaiPhongBan: ELoaiPhongBan;
+		thoiGianChoYKien: Date;
 	}
 
 	export interface IToChucCongViec {
@@ -106,16 +145,21 @@ declare module KeHoachNam {
 
 	export interface IDuToanKinhPhi {
 		_id: string;
+		soThuTu: number;
 		keHoachHoatDongNamId: string;
 		hoatDong: string;
-		donViTinh: EDonViTinh;
+		donViTinh: string;
 		donViTinhKhac: string;
 		soLuong: number;
+		soLuongNguoi: number;
+		soLuongNgay: number;
+		soLuongKhac: number;
 		dinhMuc: number;
 		ghiChu: string;
 		tienDoHoanThanh: string;
 		tepDinhKem: string[] | null;
 		chungTuYeuCau: string;
+		info: string;
 
 		//fake data
 		index: number;

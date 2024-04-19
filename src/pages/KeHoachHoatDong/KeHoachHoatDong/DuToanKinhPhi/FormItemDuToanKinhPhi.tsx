@@ -2,45 +2,37 @@ import ExpandText from '@/components/ExpandText';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
+import { exportDuToanKinhPhi, taiBieuMauImportDuToanKinhPhi } from '@/services/KeHoachNam';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { inputFormat } from '@/utils/utils';
-import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
-import { Modal, Popconfirm, Table } from 'antd';
-import { useEffect } from 'react';
-import { useModel } from 'umi';
-import FormToChucCongViec from './Form';
+import {
+	DeleteOutlined,
+	DownloadOutlined,
+	EditOutlined,
+	ExportOutlined,
+	ImportOutlined,
+	PlusCircleOutlined,
+} from '@ant-design/icons';
+import { Modal, Popconfirm, Space, Table } from 'antd';
+import fileDownload from 'js-file-download';
 import _ from 'lodash';
-import { EDonViTinh, mapDonViTinh } from '@/services/KeHoachNam/constants';
+import { useState } from 'react';
+import { useModel } from 'umi';
+import FormDuToanKinhPhi from './Form';
+import ModalImportDuToanKinhPhi from './ModalImport';
 
 const FormItemDuToanKinhPhi = (props: {
-	value?: KeHoachNam.IDuToanKinhPhi[];
+	value?: any[];
 	onChange?: (data: KeHoachNam.IDuToanKinhPhi[]) => void;
-	getData?: () => void;
 	disabled?: boolean;
 }) => {
 	const { record: recKeHoachHoatDong } = useModel('kehoachnam.kehoachhoatdong');
-	const {
-		handleEdit,
-		setVisibleForm,
-		visibleForm,
-		getAllModel,
-		danhSach,
-		setEdit,
-		deleteModel,
-		edit,
-		record,
-		setRecord,
-		setIsView,
-		isView,
-		handleView,
-	} = useModel('kehoachnam.dutoankinhphi');
-	const { value = [], onChange, getData: getDataExternal, disabled } = props;
-
-	const getData = () => getAllModel(undefined, undefined, { keHoachHoatDongNamId: recKeHoachHoatDong?._id });
-
-	useEffect(() => {
-		if (recKeHoachHoatDong?._id) getData();
-	}, [recKeHoachHoatDong?._id]);
+	const { handleEdit, setVisibleForm, visibleForm, setEdit, edit, record, setRecord, setIsView, isView, handleView } =
+		useModel('kehoachnam.dutoankinhphi');
+	const { value = [], onChange, disabled } = props;
+	const [loadingDowLoad, setLoadingDowLoad] = useState<boolean>(false);
+	const [visibleImport, setVisibleImport] = useState<boolean>(false);
+	const [loadingExport, setLoadingExport] = useState<boolean>(false);
 
 	const onDelete = (index: number) => {
 		const data = [...value];
@@ -66,9 +58,46 @@ const FormItemDuToanKinhPhi = (props: {
 		style: { cursor: 'pointer' },
 	});
 
+	const handleTaiBieuMau = () => {
+		setLoadingDowLoad(true);
+		taiBieuMauImportDuToanKinhPhi().then((res) => {
+			fileDownload(res.data, 'Biểu mẫu dự toán kinh phí.xlsx');
+			setLoadingDowLoad(false);
+		});
+	};
+
+	const handleExport = () => {
+		setLoadingExport(true);
+		exportDuToanKinhPhi(recKeHoachHoatDong?._id ?? '').then((res) => {
+			fileDownload(res.data, 'Danh sách dự toán kinh phí.xlsx');
+			setLoadingExport(false);
+		});
+	};
+
+	const onSortEnd = (recordTemp: KeHoachNam.IDuToanKinhPhi, newIndex: number): void => {
+		const currentIndex = value.findIndex((item, index) => recordTemp?.soThuTu - 1 === index);
+
+		if (newIndex < 0 || newIndex >= value.length) {
+			console.error('Vị trí đích không hợp lệ');
+			return;
+		}
+		const newArray = [...value];
+		const objectToMove = newArray.splice(currentIndex, 1)[0];
+		newArray.splice(newIndex, 0, objectToMove);
+
+		const arr = newArray.map((obj, ind) => {
+			const newObj = { ...obj, soThuTu: ind + 1 };
+			return newObj;
+		});
+
+		if (onChange) {
+			onChange(arr);
+		}
+	};
+
 	const columns: IColumn<KeHoachNam.IDuToanKinhPhi & { index: number }>[] = [
 		{
-			title: 'Chi tiết công việc',
+			title: 'Hoạt động',
 			dataIndex: 'hoatDong',
 			width: 180,
 			filterType: 'string',
@@ -79,24 +108,36 @@ const FormItemDuToanKinhPhi = (props: {
 			title: 'ĐVT',
 			dataIndex: 'donViTinh',
 			align: 'center',
-			width: 100,
-			filterType: 'select',
-			filterData: Object.values(EDonViTinh).map((item) => ({
-				label: mapDonViTinh[item as EDonViTinh],
-				value: item,
-			})),
-			render: (val, rec) =>
-				val === EDonViTinh.KHAC ? <>Khác ({rec?.donViTinhKhac})</> : mapDonViTinh[val as EDonViTinh],
+			width: 120,
 			onCell,
 		},
 		{
-			title: 'SL',
-			dataIndex: 'soLuong',
-			align: 'center',
-			width: 100,
-			filterType: 'number',
-			sortable: true,
-			onCell,
+			title: 'Số lượng',
+			width: 260,
+			children: [
+				{
+					title: 'Người',
+					dataIndex: 'soLuongNguoi',
+					align: 'center',
+					width: 80,
+					onCell,
+				},
+				{
+					title: 'Ngày',
+					dataIndex: 'soLuongNgay',
+					align: 'center',
+					width: 80,
+					onCell,
+				},
+				{
+					title: 'Khác',
+					dataIndex: 'soLuongKhac',
+					align: 'center',
+					width: 80,
+
+					onCell,
+				},
+			],
 		},
 		{
 			title: 'Định mức (VNĐ)',
@@ -112,7 +153,10 @@ const FormItemDuToanKinhPhi = (props: {
 			title: 'Thành tiền (VNĐ)',
 			align: 'center',
 			width: 120,
-			render: (val, rec) => inputFormat(rec.dinhMuc * rec.soLuong),
+			render: (val, rec) =>
+				rec?.dinhMuc
+					? inputFormat((rec?.soLuongNguoi ?? 1) * (rec?.soLuongNgay ?? 1) * (rec?.soLuongKhac ?? 1) * rec?.dinhMuc)
+					: 0,
 			onCell,
 		},
 		{
@@ -144,13 +188,7 @@ const FormItemDuToanKinhPhi = (props: {
 				<>
 					<ButtonExtend tooltip='Chỉnh sửa' type='link' onClick={() => handleEdit(rec)} icon={<EditOutlined />} />
 					<Popconfirm
-						onConfirm={() =>
-							recKeHoachHoatDong?._id
-								? deleteModel(rec?._id, getData).then(() => {
-										if (getDataExternal) getDataExternal();
-								  })
-								: onDelete(rec.index - 1)
-						}
+						onConfirm={() => onDelete(rec.index - 1)}
 						title='Bạn có chắc chắn muốn xóa công việc này?'
 						placement='topRight'
 					>
@@ -165,7 +203,7 @@ const FormItemDuToanKinhPhi = (props: {
 	return (
 		<>
 			<TableStaticData
-				data={recKeHoachHoatDong?._id ? danhSach : value}
+				data={value}
 				columns={columns}
 				size='small'
 				addStt
@@ -173,11 +211,14 @@ const FormItemDuToanKinhPhi = (props: {
 					pagination: false,
 					scroll: { y: 250 },
 					summary: (pageData: KeHoachNam.IDuToanKinhPhi[]) => {
-						const tongTien = _.sumBy(pageData, (item) => item.dinhMuc * item.soLuong);
+						const tongTien = _.sumBy(
+							pageData,
+							(item) => (item?.soLuongNguoi ?? 1) * (item?.soLuongNgay ?? 1) * (item?.soLuongKhac ?? 1) * item?.dinhMuc,
+						);
 						return (
 							<Table.Summary fixed>
 								<Table.Summary.Row>
-									<Table.Summary.Cell align='center' index={0} colSpan={5}>
+									<Table.Summary.Cell align='center' index={0} colSpan={8}>
 										<b>Tổng tiền</b>
 									</Table.Summary.Cell>
 									<Table.Summary.Cell align='right' index={1}>
@@ -192,22 +233,56 @@ const FormItemDuToanKinhPhi = (props: {
 					},
 				}}
 				hasTotal
+				rowSortable
+				onSortEnd={onSortEnd}
 			>
-				{!disabled ? (
-					<ButtonExtend
-						icon={<PlusCircleOutlined />}
-						onClick={() => {
-							setRecord({} as KeHoachNam.IDuToanKinhPhi);
-							setEdit(false);
-							setIsView(false);
-							setVisibleForm(true);
-						}}
-						size='small'
-						type='primary'
-					>
-						Thêm mới
-					</ButtonExtend>
-				) : null}
+				<Space wrap>
+					{!disabled ? (
+						<>
+							<ButtonExtend
+								icon={<PlusCircleOutlined />}
+								onClick={() => {
+									setRecord({} as KeHoachNam.IDuToanKinhPhi);
+									setEdit(false);
+									setIsView(false);
+									setVisibleForm(true);
+								}}
+								size='small'
+								type='primary'
+							>
+								Thêm mới
+							</ButtonExtend>
+							<ButtonExtend
+								loading={loadingDowLoad}
+								icon={<DownloadOutlined />}
+								onClick={() => handleTaiBieuMau()}
+								type='default'
+								size='small'
+							>
+								Tải biểu mẫu
+							</ButtonExtend>
+							<ButtonExtend
+								icon={<ImportOutlined />}
+								onClick={() => setVisibleImport(true)}
+								type='default'
+								size='small'
+							>
+								Nhập dữ liệu
+							</ButtonExtend>
+						</>
+					) : null}
+					{recKeHoachHoatDong?._id ? (
+						<ButtonExtend
+							loading={loadingExport}
+							icon={<ExportOutlined />}
+							onClick={() => handleExport()}
+							type='default'
+							size='small'
+						>
+							Xuất dữ liệu
+						</ButtonExtend>
+					) : null}
+				</Space>
 			</TableStaticData>
 
 			<Modal
@@ -217,14 +292,15 @@ const FormItemDuToanKinhPhi = (props: {
 				footer={null}
 				onCancel={() => setVisibleForm(false)}
 			>
-				<FormToChucCongViec
-					onOk={onAdd}
-					getData={() => {
-						getData();
-						if (getDataExternal) getDataExternal();
-					}}
-				/>
+				<FormDuToanKinhPhi onOk={onAdd} />
 			</Modal>
+
+			<ModalImportDuToanKinhPhi
+				visible={visibleImport}
+				setVisible={setVisibleImport}
+				onChange={onChange}
+				value={value}
+			/>
 		</>
 	);
 };

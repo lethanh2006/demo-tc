@@ -242,15 +242,45 @@
 	},
 
 	//Kế hoạch hoạt động
+	{
+		name: 'KeHoachHoatDong',
+		path: './ke-hoach-hoat-dong',
+		icon: 'OrderedListOutlined',
+		component: './KeHoachHoatDong/KeHoachHoatDong',
+	},
+
+	//DICH VU HANH CHINH
+	{
+		path: 'quan-ly-don',
+		name: 'QuanLyDon',
+		icon: 'OrderedListOutlined',
+		routes: [
+			{
+				path: 'xu-ly',
+				name: 'XuLy',
+				component: './QuyTrinhDong/TiepNhanDieuPhoiQuyTrinh/TiepNhan',
+			},
+		],
+	},
+
 	// {
-	// 	name: 'KeHoachHoatDong',
-	// 	path: './ke-hoach-hoat-dong',
-	// 	icon: 'OrderedListOutlined',
-	// 	component: './KeHoachHoatDong/KeHoachHoatDong',
+	// 	name: 'Quy',
+	// 	path: './quy',
+	// 	// access: 'admin',
+	// 	icon: 'BankOutlined',
+	// 	component: './TaiChinh/Quy',
+	// },
+	// {
+	// 	name: 'BaoCaoThongKe',
+	// 	path: './bao-cao-thong-ke',
+	// 	// access: 'admin',
+	// 	icon: 'FileWordOutlined',
+	// 	component: './TaiChinh/BaoCaoThongKe',
 	// },
 
+	// DANH MỤC
 	{
-		path: 'bang-luong',
+		path: 'danh-muc',
 		name: 'DanhMuc',
 		icon: 'FileDoneOutlined',
 		// component: './BangChamCong',
@@ -279,8 +309,8 @@
 			// 	component: './BangLuong/PhaseSecond',
 			// },
 			{
-				path: 'danh-muc',
-				name: 'DanhMuc',
+				path: './bang-luong',
+				name: 'BangLuong',
 				access: 'accessFilter',
 				maChucNang: 'tai-chinh|bang-luong|danh-muc',
 				component: './DanhMuc/BangLuong',

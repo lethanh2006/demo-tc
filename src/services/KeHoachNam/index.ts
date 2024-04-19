@@ -1,4 +1,5 @@
 import { ipSlink } from '@/utils/ip';
+import { buildFormData } from '@/utils/utils';
 import axios from 'axios';
 
 export async function postYeuCauKeHoachNam(payLoad: any) {
@@ -20,5 +21,40 @@ export async function postKeHoachHoatDong(payLoad: any) {
 }
 
 export async function duyetKeHoachHoatDong(keHoachHoatDongId: string, payLoad: any) {
-	return axios.post(`${ipSlink}/ke-hoach-hoat-dong-nam/${keHoachHoatDongId}/duyet`, payLoad);
+	return axios.post(`${ipSlink}/ke-hoach-hoat-dong-nam/${keHoachHoatDongId}/phong-tai-chinh/duyet`, payLoad);
+}
+
+export async function putKeHoachNamHoatDong(idKeHoachHoatDong: string, payLoad: any) {
+	return axios.put(`${ipSlink}/ke-hoach-hoat-dong-nam/${idKeHoachHoatDong}/ke-hoach-nam`, payLoad);
+}
+
+export async function ghiChuTaiChinh(keHoachHoatDongId: string, payLoad: any) {
+	return axios.post(`${ipSlink}/ke-hoach-hoat-dong-nam/${keHoachHoatDongId}/phong-tai-chinh/ghi-chu`, payLoad);
+}
+
+export async function exportKeHoachHoatDong(idKeHoachHoatDong: string) {
+	return axios.get(`${ipSlink}/ke-hoach-hoat-dong-nam/${idKeHoachHoatDong}/phong-tai-chinh/export`, {
+		responseType: 'arraybuffer',
+	});
+}
+export async function exportDuToanKinhPhi(idKeHoachHoatDong: string) {
+	return axios.get(`${ipSlink}/du-toan-kinh-phi/ke-hoach-hoat-dong/${idKeHoachHoatDong}/export`, {
+		responseType: 'arraybuffer',
+	});
+}
+
+export async function postManyDuToan(keHoachHoatDongId: string, payLoad: any) {
+	return axios.post(`${ipSlink}/du-toan-kinh-phi/many/ke-hoach-hoat-dong/${keHoachHoatDongId}`, payLoad);
+}
+
+//Dự toán kinh phí
+export async function taiBieuMauImportDuToanKinhPhi() {
+	return axios.get(`${ipSlink}/du-toan-kinh-phi/import/template/xlsx`, {
+		responseType: 'arraybuffer',
+	});
+}
+
+export async function importToChucDuToan(payload: any) {
+	const formData = buildFormData(payload);
+	return axios.post(`${ipSlink}/du-toan-kinh-phi/danh-sach-du-toan-kinh-phi`, formData);
 }

@@ -36,7 +36,10 @@ const FormThanhToan = (props: { getData: () => void }) => {
 
 	const reactToPrintContent = useCallback(() => componentRef.current, [componentRef.current]);
 
-	const reactToPrintTrigger = useCallback(() => <ButtonExtend>In biên lai</ButtonExtend>, []);
+	const reactToPrintTrigger = useCallback(
+		() => <ButtonExtend disabled={!topupAmount}>In biên lai</ButtonExtend>,
+		[topupAmount],
+	);
 
 	const getBillItems = () =>
 		recHoaDon?.identityCode && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
@@ -109,7 +112,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 		{
 			title: 'Nội dung',
 			dataIndex: 'ten',
-			width: 200,
+			width: 240,
 		},
 		{
 			title: 'Thành tiền',
@@ -141,7 +144,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 		},
 		{
 			title: 'Thanh toán',
-			width: 180,
+			width: 140,
 			align: 'right',
 			render: (val, rec) => (
 				<Form.Item noStyle name={['payList', rec?._id]}>
@@ -154,7 +157,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 						parser={inputParse}
 						style={{ width: '100%' }}
 						placeholder='Nhập số tiền'
-						addonAfter='VND'
+						// addonAfter='VND'
 					/>
 				</Form.Item>
 			),
@@ -166,15 +169,18 @@ const FormThanhToan = (props: { getData: () => void }) => {
 			<Form layout='vertical' form={form} onFinish={onFinish}>
 				<Row gutter={[12, 12]}>
 					<Col span={24} md={8}>
-						<Form.Item label='Số tiền dư trong ví sinh viên'>
-							<InputNumber value={soDuVi} disabled addonAfter='VND' formatter={inputFormat} style={{ width: '100%' }} />
+						<Form.Item label={<b className='text-success'>Số dư ví hiện tại của sinh viên (1)</b>}>
+							<InputNumber value={soDuVi} readOnly addonAfter='VND' formatter={inputFormat} style={{ width: '100%' }} />
 						</Form.Item>
 					</Col>
 				</Row>
 
 				<Row gutter={[12, 0]}>
 					<Col span={24} md={8}>
-						<Form.Item name='topupAmount' label={<b className='text-error'>Số tiền sinh viên nộp thêm</b>}>
+						<Form.Item
+							name='topupAmount'
+							label={<b className='text-error'>Số tiền sinh viên nộp thêm cho chuyên viên (2)</b>}
+						>
 							<InputNumber
 								step={1000}
 								addonAfter='VND'
@@ -229,25 +235,28 @@ const FormThanhToan = (props: { getData: () => void }) => {
 													<b>Tổng cộng</b>
 												</Table.Summary.Cell>
 												<Table.Summary.Cell align={'right'} index={1}>
-													<b> {inputFormat(totalDue ?? 0)} VND</b>
+													{inputFormat(totalDue ?? 0)} VND
 												</Table.Summary.Cell>
 												<Table.Summary.Cell align={'right'} index={2}>
-													<b>{inputFormat(totalUuDai ?? 0)} VND</b>
+													{inputFormat(totalUuDai ?? 0)} VND
 												</Table.Summary.Cell>
 												<Table.Summary.Cell align={'right'} index={3}>
-													<b>{inputFormat(totalPaid ?? 0)} VND</b>
+													{inputFormat(totalPaid ?? 0)} VND
 												</Table.Summary.Cell>
 												<Table.Summary.Cell align={'right'} index={4}>
 													<b>{inputFormat(totalRemain ?? 0)} VND</b>
 												</Table.Summary.Cell>
 												<Table.Summary.Cell align={'right'} index={5}>
-													<b>{inputFormat(totalPay ?? 0)} VND</b>
+													<b className={totalRemain === totalPay ? 'text-success' : 'text-error'}>
+														{inputFormat(totalPay ?? 0)} VND
+													</b>{' '}
+													(3)
 												</Table.Summary.Cell>
 											</Table.Summary.Row>
 
 											<Table.Summary.Row>
 												<Table.Summary.Cell index={0} colSpan={2}>
-													<b>Số tiền dư nợ sau khi thanh toán</b>
+													<b>Số dư ví sau khi thanh toán</b> (1+2-3)
 												</Table.Summary.Cell>
 												<Table.Summary.Cell align={'right'} index={1}>
 													<b> {inputFormat(totalSauThanhToan ?? 0)} VND</b>
@@ -287,11 +296,11 @@ const FormThanhToan = (props: { getData: () => void }) => {
 								<br />
 								Số tiền nộp thêm: <b className='text-success'>{inputFormat(topupAmount)} VND</b>
 								<br />
-								Số tiền thanh toán: <b className='text-error'>{inputFormat(totalPay)} VND</b>
+								Tổng thanh toán: <b className='text-error'>{inputFormat(totalPay)} VND</b>
 								<br />
-								Số dư còn lại: <b>{inputFormat(totalSauThanhToan)} VND</b>
+								Số dư ví còn lại: <b>{inputFormat(totalSauThanhToan)} VND</b>
 								<br />
-								Xác nhận thanh toán?
+								Xác nhận giao dịch thanh toán?
 							</>
 						}
 						onConfirm={() => form.submit()}
@@ -320,9 +329,8 @@ const FormThanhToan = (props: { getData: () => void }) => {
 
 			<PrintBienLai
 				ref={componentRef}
-				dataHienThi={dataHienThi}
+				dataHienThi={dataHienThi.map((item) => ({ ...item, amountDue: payList?.[item._id] ?? 0 }))}
 				transactionDate={transactionDate}
-				payList={payList}
 				topupAmount={topupAmount}
 			/>
 

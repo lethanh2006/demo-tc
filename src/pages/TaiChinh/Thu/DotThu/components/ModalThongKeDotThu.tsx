@@ -1,4 +1,4 @@
-import UuDaiUserPage from '@/pages/DanhMuc/UuDaiThanhToan/UuDaiUser';
+import UuDaiUserDotThuPage from '@/pages/DanhMuc/UuDaiThanhToan/UserDot';
 import { Button, Descriptions, Modal, Tabs } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
@@ -13,7 +13,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 	const [tabActive, setTabActive] = useState('1');
 
 	return (
-		<Modal title='Thống kê đợt thu' visible={visible} onCancel={() => setVisible(false)} footer={null} width={1000}>
+		<Modal title='Thống kê đợt thu' visible={visible} onCancel={() => setVisible(false)} footer={null} width={1100}>
 			<Descriptions column={{ xs: 1, sm: 1, md: 4, xl: 4, xxl: 4 }}>
 				<Descriptions.Item label='Tên đợt' span={2}>
 					{recordDotThu?.tenDot}
@@ -40,7 +40,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 			) : tabActive === '3' ? (
 				<GiaoDichPage idDotThu={recordDotThu?._id} />
 			) : tabActive === '4' ? (
-				<UuDaiUserPage idDotThu={recordDotThu?._id} />
+				<UuDaiUserDotThuPage />
 			) : null}
 
 			<div style={{ textAlign: 'center', marginTop: 12 }}>

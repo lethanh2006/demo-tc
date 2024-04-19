@@ -78,6 +78,12 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			filterType: 'string',
 		},
 		{
+			title: 'Lớp',
+			width: 100,
+			dataIndex: 'userLopHanhChinh',
+			filterType: 'string',
+		},
+		{
 			title: 'Đợt thu',
 			dataIndex: 'idDotThu',
 			width: 180,
