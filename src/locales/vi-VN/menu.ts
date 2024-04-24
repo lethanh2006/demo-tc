@@ -51,6 +51,8 @@ export default {
 	'menu.QuanLyDon': 'Dịch vụ hành chính',
 	'menu.QuanLyDon.XuLy': 'Xử lý',
 
+	'menu.ThongBao': 'Thông báo',
+
 	'menu.DanhMuc': 'Danh mục',
 	'menu.DanhMuc.BangLuong': 'Danh mục lương',
 	'menu.DanhMuc.CauHinh': 'Cấu hình bảng lương',

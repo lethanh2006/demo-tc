@@ -274,6 +274,16 @@
 		],
 	},
 
+	// THONG BAO
+	{
+		name: 'ThongBao',
+		path: '/thong-bao',
+		icon: 'bell',
+		component: './ThongBao',
+		// access: 'accessFilter',
+		// maChucNang: 'qldt|thong-ke-bao-cao',
+	},
+
 	// {
 	// 	name: 'Quy',
 	// 	path: './quy',
