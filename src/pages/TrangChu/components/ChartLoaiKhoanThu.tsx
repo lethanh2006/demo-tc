@@ -132,7 +132,7 @@ const ChartLoaiKhoanThu = (
 							<ColumnChart
 								height={320}
 								yLabel={['Số tiền']}
-								xAxis={dataHienThi.map((item) => item.maKhoanThu)}
+								xAxis={dataHienThi.map((item) => item.khoanThu.name)}
 								series={[
 									{
 										name: 'Đã thu',
@@ -174,7 +174,7 @@ const ChartLoaiKhoanThu = (
 										shared: true,
 										intersect: false,
 										inverseOrder: true,
-										x: { formatter: (xval) => mapKhoanThu?.[xval]?.name ?? xval },
+										// x: { formatter: (xval) => mapKhoanThu?.[xval]?.name ?? xval },
 									},
 								}}
 							/>
