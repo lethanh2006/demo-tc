@@ -13,15 +13,19 @@ import { useState } from 'react';
 import { useModel } from 'umi';
 import Modal from './components/Modal';
 import ModalThongKeDotThu from './components/ModalThongKeDotThu';
+import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 
 const TaiChinhDotThu = () => {
-	const { setRecord, getModel, page, limit, deleteModel, kichHoatDotThuModel, tatKichHoatDotThuModel, handleEdit } =
-		useModel('thu.dotthu');
+	const { record: recHocKy } = useModel('daotao.hocky');
+	const { setRecord, getModel, page, limit, deleteModel, kichHoatDotThuModel, handleEdit } = useModel('thu.dotthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
+	const condition = { maHocKy: recHocKy?.ma };
 
-	const handleKichHoat = (record: DotThu.IRecord) => kichHoatDotThuModel(record?._id, getModel);
+	const getData = () => getModel(condition);
 
-	const handleTatKichHoat = (record: DotThu.IRecord) => tatKichHoatDotThuModel(record?._id, getModel);
+	const handleKichHoat = (rec: DotThu.IRecord) => kichHoatDotThuModel(rec?._id, 'active', getData);
+
+	const handleTatKichHoat = (rec: DotThu.IRecord) => kichHoatDotThuModel(rec?._id, 'inactive', getData);
 
 	const handleReport = (record: DotThu.IRecord) => {
 		setRecord(record);
@@ -143,7 +147,7 @@ const TaiChinhDotThu = () => {
 					/>
 					<Popconfirm
 						disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-						onConfirm={() => deleteModel(record._id, getModel)}
+						onConfirm={() => deleteModel(record._id, getData)}
 						title='Bạn có chắc chắn muốn xóa đợt thu này?'
 						placement='topRight'
 					>
@@ -164,12 +168,18 @@ const TaiChinhDotThu = () => {
 		<>
 			<TableBase
 				columns={columns}
-				dependencies={[page, limit]}
+				params={condition}
+				getData={getData}
+				dependencies={[page, limit, recHocKy?.ma]}
 				modelName='thu.dotthu'
 				title='Đợt thu'
 				Form={Modal}
 				widthDrawer={800}
-			/>
+			>
+				<div style={{ marginBottom: 12 }}>
+					<FilterHocKy isSetHocKy allowClear />
+				</div>
+			</TableBase>
 
 			<ModalThongKeDotThu visible={visibleModal} setVisible={setVisibleModal} />
 		</>

@@ -1,4 +1,5 @@
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
+import SelectHocKy from '@/pages/DaoTao/HocKy/Select';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
 import { blobToBase64, resetFieldsForm } from '@/utils/utils';
@@ -68,8 +69,14 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void }) => {
 						<Input placeholder='Nhập tên đợt thu' />
 					</Form.Item>
 				</Col>
-				<Col span={24}>
-					<Form.Item name='thoiGian' label='Thời gian'>
+
+				<Col span={24} md={12}>
+					<Form.Item name='maHocKy' label='Kỳ học' rules={[...rules.required]}>
+						<SelectHocKy />
+					</Form.Item>
+				</Col>
+				<Col span={24} md={12}>
+					<Form.Item name='thoiGian' label='Thời gian thu'>
 						<MyDateRangePicker
 							showTime={{ showHour: true, showMinute: true, minuteStep: 15 }}
 							format='HH:mm DD/MM/YYYY'

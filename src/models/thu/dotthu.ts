@@ -1,49 +1,54 @@
 import useInitModel from '@/hooks/useInitModel';
-import { kichHoatDotThu, tatKichHoatDotThu, thongKeDotThuChiTiet } from '@/services/TaiChinh/Thu/DotThu';
+import { kichHoatDotThu, thongKeDotThuChiTiet } from '@/services/TaiChinh/Thu/DotThu';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import { message } from 'antd';
 import fileDownload from 'js-file-download';
 
 export default () => {
 	const objInit = useInitModel<DotThu.IRecord>('dot-thu');
-	const { setLoading, getAllModel } = objInit;
+	const { getAllModel, formSubmiting, setFormSubmiting } = objInit;
 
-	const kichHoatDotThuModel = async (idDotThu: string, getData: any) => {
-		if (!idDotThu) return;
-		setLoading(true);
-		await kichHoatDotThu(idDotThu);
-		message.success('Kích hoạt thành công');
-		getData();
-	};
+	const kichHoatDotThuModel = async (
+		idDotThu: string,
+		type: 'active' | 'inactive',
+		getData?: () => void,
+	): Promise<DotThu.IRecord> => {
+		if (!idDotThu) return Promise.reject('Invalid DotThu');
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
 
-	const tatKichHoatDotThuModel = async (idDotThu: string, getData: any) => {
-		if (!idDotThu) return;
-		setLoading(true);
-		await tatKichHoatDotThu(idDotThu);
-		message.success('Đã hủy kích hoạt');
-		getData();
+		try {
+			const res = await kichHoatDotThu(idDotThu, type);
+			message.success('Lưu thành công');
+			if (getData) getData();
+
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		}
 	};
 
 	const getDotThuKichHoatModel = async () => getAllModel(false, undefined, { kichHoat: true });
 
-	const thongKeChiTietModel = async (idDotThu: string, tenDot: string): Promise<unknown> => {
-		if (!idDotThu) return;
-		setLoading(true);
+	const thongKeChiTietModel = async (dotThuIds: string[]): Promise<unknown> => {
+		if (!dotThuIds) return;
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
 		try {
-			const res = await thongKeDotThuChiTiet(idDotThu);
-			fileDownload(res.data, `Thống kê chi tiết đợt thu ${tenDot}.xlsx`);
+			const res = await thongKeDotThuChiTiet(dotThuIds);
+			fileDownload(res.data, 'Thống kê công nợ chi tiết.xlsx');
 			return res.data;
 		} catch (er) {
 			return Promise.reject(er);
 		} finally {
-			setLoading(false);
+			setFormSubmiting(false);
 		}
 	};
 
 	return {
 		...objInit,
 		kichHoatDotThuModel,
-		tatKichHoatDotThuModel,
 		getDotThuKichHoatModel,
 		thongKeChiTietModel,
 	};

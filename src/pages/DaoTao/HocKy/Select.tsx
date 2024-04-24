@@ -20,7 +20,7 @@ const SelectHocKy = (props: {
 	const { danhSach, getAllModel, visibleForm, loading } = useModel('daotao.hocky');
 
 	useEffect(() => {
-		if (!visibleForm) getAllModel(!!isSetRecord, { ma: -1 }, condition);
+		if (!visibleForm) getAllModel(!!isSetRecord, { ma: -1 }, { ...condition, active: true });
 	}, [visibleForm, JSON.stringify(condition)]);
 
 	return (
