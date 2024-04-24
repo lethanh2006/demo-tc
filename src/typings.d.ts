@@ -54,3 +54,6 @@ declare const APP_CONFIG_TITLE_VPS: string;
 declare const APP_CONFIG_TITLE_KHAO_THI: string;
 declare const APP_CONFIG_TITLE_CORE: string;
 declare const APP_CONFIG_TITLE_CSVC: string;
+
+declare const APP_CONFIG_NGUON_THU_CO_DINH: string;
+declare const APP_CONFIG_KHOAN_THU_HOC_PHI: string;
