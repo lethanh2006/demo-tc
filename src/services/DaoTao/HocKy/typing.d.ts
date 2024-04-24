@@ -16,6 +16,7 @@ declare module HocKy {
 		isKyChinh: boolean;
 		// isToChucDangKyNhuCau: boolean;
 
+		active?: boolean;
 		// trinhDoDaoTaoId: string;
 		// trinhDoDaoTao?: TrinhDoDaoTao.IRecordCoSo;
 		// hinhThucDaoTaoId: string;

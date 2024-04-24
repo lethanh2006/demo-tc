@@ -1,3 +1,4 @@
+import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import { Select } from 'antd';
 import React, { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -11,13 +12,16 @@ const SelectDotThu = (props: {
 	disabled?: boolean;
 	isSetRecord?: boolean;
 	selectAll?: boolean;
+	condition?: Partial<Pick<DotThu.IRecord, 'maHocKy'>>;
 }) => {
-	const { value, onChange, multiple, style, allowClear, disabled, isSetRecord, selectAll } = props;
+	const { value, onChange, multiple, style, allowClear, disabled, isSetRecord, selectAll, condition } = props;
 	const { danhSach, getAllModel, loading } = useModel('thu.dotthu');
 
 	useEffect(() => {
-		getAllModel(!!isSetRecord, undefined, selectAll ? undefined : { kichHoat: true });
-	}, []);
+		const temp = condition ?? {};
+		if (!selectAll) Object.assign(temp, { kichHoat: true });
+		getAllModel(!!isSetRecord, undefined, temp);
+	}, [JSON.stringify(condition)]);
 
 	return (
 		<Select

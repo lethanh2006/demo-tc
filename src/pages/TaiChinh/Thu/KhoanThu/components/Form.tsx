@@ -1,5 +1,4 @@
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
-import { EMaKhoanThuMacDinh } from '@/services/TaiChinh/Thu/constant';
 import {
 	EDoiTuongApDung,
 	ELoaiXuatHoaDon,
@@ -13,6 +12,7 @@ import { Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select } fr
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import SelectNguonThu from '../../NguonThu/components/Select';
+import { maKhoanThuHocPhi } from '@/services/TaiChinh/Thu/constant';
 
 const FormKhoanThu = (props: any) => {
 	const [form] = Form.useForm();
@@ -57,10 +57,7 @@ const FormKhoanThu = (props: any) => {
 				<Row gutter={[12, 0]}>
 					<Col xs={24} md={12}>
 						<Form.Item name='maNguonThu' label='Nguồn thu' rules={[...rules.required]}>
-							<SelectNguonThu
-								selectMa
-								disabled={Object.values(EMaKhoanThuMacDinh).includes(record?.ma as EMaKhoanThuMacDinh)}
-							/>
+							<SelectNguonThu selectMa disabled={record?.ma === maKhoanThuHocPhi} />
 						</Form.Item>
 					</Col>
 					<Col xs={24} md={12}>

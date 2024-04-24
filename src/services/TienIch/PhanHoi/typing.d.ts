@@ -1,4 +1,4 @@
-import type { ELoaiPhanHoi } from './constant';
+import type { ELoaiPhanHoi } from '../constant';
 
 declare module PhanHoi {
 	export interface IRecord {

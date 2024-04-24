@@ -3,31 +3,29 @@ import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import ModalExport from '@/components/Table/Export';
 import { type IColumn } from '@/components/Table/typing';
+import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { CloseOutlined, EditOutlined, ExportOutlined, TableOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import { CloseOutlined, EditOutlined, ExportOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { Dropdown, Menu, Modal, Popconfirm, Tag, notification } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotThu from '../DotThu/components/Select';
 import ThongTinThanhToan from './ThanhToan/ThongTinThanhToan';
 import Form from './components/Form';
+import ModalCongNoChiTiet from './components/ModalCongNo';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
+	const { record: recHocKy } = useModel('daotao.hocky');
 	const { getModel, page, limit, handleEdit, deleteModel, record, setRecord } = useModel('thu.hoadon');
-	const {
-		record: recDotThu,
-		setRecord: setRecDotThu,
-		danhSach: danhSachDotThu,
-		thongKeChiTietModel,
-		loading,
-	} = useModel('thu.dotthu');
+	const { record: recDotThu, setRecord: setRecDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
 	const { record: recKhoa } = useModel('daotao.khoasinhvien');
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visibleExport, setVisibleExport] = useState<boolean>(false);
+	const [visibleCongNo, setVisibleCongNo] = useState<boolean>(false);
 	const [checkHoaDon, setCheckHoaDon] = useState<any>(undefined);
 	const { idDotThu: dotThuCoDinh } = props;
 
@@ -53,8 +51,6 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 		setRecord(rec);
 		setVisibleModal(true);
 	};
-
-	const onExportAll = () => recDotThu?._id && thongKeChiTietModel(recDotThu._id, recDotThu.tenDot);
 
 	const columns: IColumn<HoaDon.IRecord>[] = [
 		{
@@ -232,7 +228,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						>
 							<ButtonExtend icon={<ExportOutlined />}>Xuất dữ liệu</ButtonExtend>
 						</Dropdown>
-						<ButtonExtend icon={<TableOutlined />} disabled={!recDotThu?._id} onClick={onExportAll} loading={loading}>
+						<ButtonExtend icon={<ExportOutlined />} onClick={() => setVisibleCongNo(true)}>
 							Bảng công nợ chi tiết
 						</ButtonExtend>
 					</>,
@@ -240,15 +236,18 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			>
 				<FilterKhoaNganh notDefault>
 					{!dotThuCoDinh ? (
-						<SelectDotThu
-							value={recDotThu?._id}
-							onChange={(val: any) => {
-								setRecDotThu(danhSachDotThu.find((item) => item._id === val));
-							}}
-							style={{ width: 300 }}
-							allowClear
-							isSetRecord
-						/>
+						<FilterHocKy isSetHocKy allowClear>
+							<SelectDotThu
+								value={recDotThu?._id}
+								onChange={(val: any) => {
+									setRecDotThu(danhSachDotThu.find((item) => item._id === val));
+								}}
+								style={{ width: 300 }}
+								allowClear
+								isSetRecord
+								condition={{ maHocKy: recHocKy?.ma }}
+							/>
+						</FilterHocKy>
 					) : null}
 				</FilterKhoaNganh>
 			</TableBase>
@@ -275,6 +274,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 					xuatKhoanThuCanXuatHoaDon: checkHoaDon,
 				}}
 			/>
+
+			<ModalCongNoChiTiet visible={visibleCongNo} setVisible={setVisibleCongNo} />
 		</>
 	);
 };
