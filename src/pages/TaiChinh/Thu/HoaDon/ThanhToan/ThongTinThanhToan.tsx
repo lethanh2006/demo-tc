@@ -81,6 +81,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 							)}{' '}
 							VNĐ
 						</Descriptions.Item>
+						<Descriptions.Item label='Ghi chú'>{record?.ghiChu}</Descriptions.Item>
 					</Descriptions>
 				</Col>
 

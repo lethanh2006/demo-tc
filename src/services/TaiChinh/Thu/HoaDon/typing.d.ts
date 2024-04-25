@@ -18,6 +18,7 @@ declare module HoaDon {
 		dotThu?: DotThu.IRecord;
 		metadata?: Record;
 		moTa?: string;
+		ghiChu?: string;
 
 		ngayHetHanThanhToan: string;
 		urlBienLai?: string;
