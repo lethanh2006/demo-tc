@@ -1,7 +1,7 @@
 import { IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
 import { Button, Dropdown, Form, Input, Menu, Modal, Popconfirm, Space, Tooltip } from 'antd';
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 import TableBase from '@/components/Table';
 import { useModel } from 'umi';
 import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
@@ -12,15 +12,25 @@ import rules from '@/utils/rules';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import ModalExport from '@/components/Table/Export';
-import FormThemMoi from "@/pages/BangLuong/PhaseSecond/components/FormThemMoi";
-import TableStaticData from "@/components/Table/TableStaticData";
+import FormThemMoi from '@/pages/BangLuong/PhaseSecond/components/FormThemMoi';
+import TableStaticData from '@/components/Table/TableStaticData';
 import { isEmpty } from 'lodash';
 
 const BangLuongP2 = (props: { idDonVi?: string }) => {
 	const { dataBangLuong, handleDuyetBangLuongDotHai } = useModel('tochucnhansu.bangluong');
-	const { getModel, page, limit, condition, handleExportMauNganHangModel ,handleView,getAllModel,danhSach,loading} = useModel(
-		'tochucnhansu.bangluongphasesecond',
-	);
+	const {
+		getModel,
+		page,
+		limit,
+		condition,
+		handleExportMauNganHangModel,
+		handleView,
+		getAllModel,
+		danhSach,
+		loading,
+		visibleForm,
+		setVisibleForm,
+	} = useModel('tochucnhansu.bangluongphasesecond');
 	const [visibleExport, setVisibleExport] = useState(false);
 	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
 
@@ -32,7 +42,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 	const getData = () => {
 		// getModel({ thang: dataThang, nam: dataNam, idDonVi: props?.idDonVi??'' });
 		//@ts-ignore
-		getAllModel(undefined,undefined,{
+		getAllModel(undefined, undefined, {
 			//@ts-ignore
 			thang: +query?.thang,
 			//@ts-ignore
@@ -41,133 +51,138 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 		});
 	};
 
-  const onCell = (record: BangLuongPhaseSecond.IRecord) => ({
-    onClick: () => {
-      handleView(record)
-    },
-    style: { cursor: 'pointer' },
-  });
+	const onCell = (record: BangLuongPhaseSecond.IRecord) => ({
+		onClick: () => {
+			handleView(record);
+		},
+		style: { cursor: 'pointer' },
+	});
 
 	const columns: IColumn<BangLuongPhaseSecond.IRecord>[] = [
 		{
 			title: 'Mã cán bộ',
 			dataIndex: 'maCanBo',
 			width: 120,
-      onCell,
+			onCell,
 			filterType: 'string',
 		},
 		{
 			title: 'Họ và tên',
 			dataIndex: 'hoTen',
 			width: 150,
-      onCell,
+			onCell,
 			filterType: 'string',
 		},
 		{
 			title: 'Đơn vị',
 			dataIndex: 'idDonVi',
 			width: 220,
-      onCell,
+			onCell,
 			// filterType: 'customselect',
 			// filterCustomSelect: <SelectDonVi selectId multiple />,
-      filterType: 'select',
-      filterDropdown({ confirm, setSelectedKeys, selectedKeys }) {
-        return (
-          <div className='column-search-box' onKeyDown={(e) => e.stopPropagation()}>
-            <Space>
-              <div style={{ width: 300 }}>
-                <SelectDonVi selectId allowClear multiple value={selectedKeys as any} onChange={setSelectedKeys as any} />
-              </div>
-              <Button
-                type='primary'
-                icon={<FilterOutlined />}
-                onClick={() => {
-                  confirm();
-                }}
-              />
-            </Space>
-            <div>
-              {!isEmpty(selectedKeys) && (
-                <Button
-                  style={{ padding: 0 }}
-                  type='link'
-                  onClick={() => {
-                    setSelectedKeys([]);
-                    confirm();
-                  }}
-                >
-                  Tạo lại
-                </Button>
-              )}
-            </div>
-          </div>
-        );
-      },
+			filterType: 'select',
+			filterDropdown({ confirm, setSelectedKeys, selectedKeys }) {
+				return (
+					<div className='column-search-box' onKeyDown={(e) => e.stopPropagation()}>
+						<Space>
+							<div style={{ width: 300 }}>
+								<SelectDonVi
+									selectId
+									allowClear
+									multiple
+									value={selectedKeys as any}
+									onChange={setSelectedKeys as any}
+								/>
+							</div>
+							<Button
+								type='primary'
+								icon={<FilterOutlined />}
+								onClick={() => {
+									confirm();
+								}}
+							/>
+						</Space>
+						<div>
+							{!isEmpty(selectedKeys) && (
+								<Button
+									style={{ padding: 0 }}
+									type='link'
+									onClick={() => {
+										setSelectedKeys([]);
+										confirm();
+									}}
+								>
+									Tạo lại
+								</Button>
+							)}
+						</div>
+					</div>
+				);
+			},
 			render: (val, recordVal) => recordVal?.tenDonVi,
 		},
-    {
-      title: 'Tổng tiền',
-      dataIndex: 'tongTien',
-      width: 120,
-      onCell,
-      align: 'right',
-      sortable:true,
-      render: (val, recordVal) => `${inputFormat(val??0)} VND`,
-    },
+		{
+			title: 'Tổng tiền',
+			dataIndex: 'tongTien',
+			width: 120,
+			onCell,
+			align: 'right',
+			sortable: true,
+			render: (val, recordVal) => `${inputFormat(val ?? 0)} VND`,
+		},
 		{
 			title: 'Phụ cấp ăn trưa',
 			dataIndex: 'tienPhuCapAnTrua',
 			width: 120,
-      onCell,
+			onCell,
 			align: 'right',
-      sortable:true,
+			sortable: true,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
 			title: 'Phụ cấp tăng thêm',
 			dataIndex: 'tienPhuCapTangThem',
 			width: 150,
-      onCell,
+			onCell,
 			align: 'right',
-      sortable:true,
+			sortable: true,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
 			title: 'Phụ cấp học viện',
 			dataIndex: 'tienPhuCapHocVien',
 			width: 120,
-      onCell,
+			onCell,
 			align: 'right',
-      sortable:true,
+			sortable: true,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
 			title: 'Phụ cấp quy chế, khoán',
 			dataIndex: 'tienPhuCapQuyCheKhoan',
 			width: 160,
-      onCell,
+			onCell,
 			align: 'right',
-      sortable:true,
+			sortable: true,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
-
 	];
 
-  useEffect(()=>{
-    getData()
-  },[page, limit, condition, query])
+	useEffect(() => {
+		getData();
+	}, [page, limit, condition, query]);
 
 	return (
 		<>
 			<TableStaticData
 				columns={columns}
-        hasTotal
-        loading={loading}
+				hasTotal
+				loading={loading}
 				// modelName={'tochucnhansu.bangluongphasesecond'}
 				// buttons={{ create: false, export: false }}
 				// getData={getData}
 				// dependencies={[page, limit, condition, query]}
-        data={danhSach}
+				data={danhSach}
 				otherButtons={[
 					<>
 						<Dropdown
@@ -200,7 +215,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 											icon: <ExportOutlined />,
 											onClick: () => {
 												// message.info('Tính năng đang phát triển');
-                        //@ts-ignore
+												//@ts-ignore
 												handleExportMauNganHangModel(+query?.thang, +query?.nam);
 											},
 										},
@@ -268,29 +283,29 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 										{/*		setVisbleFormYeuCau(true);*/}
 										{/*	}}*/}
 										{/*>*/}
-											<Tooltip
-												title={
+										<Tooltip
+											title={
+												![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+													trangThaiBangLuong as ETrangThaiDuyetLuong,
+												)
+													? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+													: 'Yêu cầu chỉnh sửa'
+											}
+										>
+											<Button
+												onClick={() => {
+													setVisbleFormYeuCau(true);
+												}}
+												disabled={
 													![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 														trangThaiBangLuong as ETrangThaiDuyetLuong,
 													)
-														? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-														: 'Yêu cầu chỉnh sửa'
 												}
+												icon={<CloseOutlined />}
 											>
-												<Button
-                          onClick={()=>{
-                            setVisbleFormYeuCau(true);
-                          }}
-													disabled={
-														![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-															trangThaiBangLuong as ETrangThaiDuyetLuong,
-														)
-													}
-													icon={<CloseOutlined />}
-												>
-													Yêu cầu chỉnh sửa
-												</Button>
-											</Tooltip>
+												Yêu cầu chỉnh sửa
+											</Button>
+										</Tooltip>
 										{/*</Popconfirm>*/}
 									</>
 								) : (
@@ -336,8 +351,8 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 						)}
 					</>,
 				]}
-        Form={FormThemMoi}
-        widthDrawer={800}
+				Form={FormThemMoi}
+				widthDrawer={800}
 			></TableStaticData>
 
 			<Modal
@@ -379,9 +394,20 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				modelName={'tochucnhansu.bangluongphasesecond'}
 				onCancel={() => setVisibleExport(false)}
 				fileName={`Danh sách ${'dữ liệu'}.xlsx`}
-        //@ts-ignore
+				//@ts-ignore
 				condition={{ thang: +query?.thang, nam: +query?.nam }}
 			/>
+			<Modal
+				visible={visibleForm}
+				onCancel={() => {
+					setVisibleForm(false);
+				}}
+				footer={null}
+        bodyStyle={{ padding: 0 }}
+        width={700}
+			>
+				<FormThemMoi />
+			</Modal>
 		</>
 	);
 };
