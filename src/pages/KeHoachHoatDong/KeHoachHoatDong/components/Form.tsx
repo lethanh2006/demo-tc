@@ -2,12 +2,17 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import TinyEditor from '@/components/TinyEditor';
 import FormItemUrlOrUpload from '@/components/Upload/FormItemUrlOrUpload';
 import { ArrowLeftOutlined, ArrowRightOutlined } from '@ant-design/icons';
-import { Checkbox, Col, Divider, Form, Input, Row, Steps, message } from 'antd';
+import { Checkbox, Col, Descriptions, Divider, Form, Input, Row, Steps, Tag, message } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormItemYeuCauKeHoachNam from '../../KeHoachNam/YeuCauKeHoachNam/FormItemYeuCau';
 import FormItemDuToanKinhPhi from '../DuToanKinhPhi/FormItemDuToanKinhPhi';
 import FormItemToChucCongViec from '../ToChucCongViec/FormItemCongViec';
+import {
+	type ETrangThaiKeHoachHoatDong,
+	colorTrangThaiKeHoachHoatDong,
+	mapTrangThaiKeHoachHoatDong,
+} from '@/services/KeHoachNam/constants';
 
 const FormKeHoachHoatDong = (props: any) => {
 	const [form] = Form.useForm();
@@ -78,6 +83,13 @@ const FormKeHoachHoatDong = (props: any) => {
 			</Steps>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row hidden={currentStep === 1 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
+					<Descriptions>
+						<Descriptions.Item label='Trạng thái'>
+							<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
+								{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
+							</Tag>
+						</Descriptions.Item>
+					</Descriptions>
 					<Col span={24} md={12}>
 						<Form.Item label='Người lập kế hoạch'>
 							<Input value={record?.thongTinNguoiTao?.hoTen} disabled />
@@ -165,13 +177,18 @@ const FormKeHoachHoatDong = (props: any) => {
 					</Col>
 
 					<Col xs={24} md={24}>
-						<Form.Item>
-							<FormItemYeuCauKeHoachNam disabled={isView} getData={() => {}} />
-						</Form.Item>
+						<FormItemYeuCauKeHoachNam disabled={true} />
 					</Col>
 				</Row>
 
 				<Row hidden={currentStep === 0 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
+					<Descriptions>
+						<Descriptions.Item label='Trạng thái'>
+							<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
+								{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
+							</Tag>
+						</Descriptions.Item>
+					</Descriptions>
 					<Col span={24} md={12}>
 						<Form.Item label='Số kế hoạch'>
 							<Input value={record?.soKeHoachHoatDong} disabled />
@@ -198,9 +215,7 @@ const FormKeHoachHoatDong = (props: any) => {
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item label=' '>
-							<FormItemToChucCongViec disabled={isView || edit} getData={getData} />
-						</Form.Item>
+						<FormItemToChucCongViec disabled={isView || edit} getData={getData} />
 					</Col>
 				</Row>
 

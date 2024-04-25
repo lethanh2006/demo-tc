@@ -2,6 +2,8 @@ import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
+import { exportKeHoachHoatDong } from '@/services/KeHoachNam';
 import {
 	ELoaiPhongBan,
 	ETrangThaiKeHoachHoatDong,
@@ -18,17 +20,15 @@ import {
 	RollbackOutlined,
 	UnorderedListOutlined,
 } from '@ant-design/icons';
-import { Popover, Space, Tag } from 'antd';
+import { Modal, Popover, Space, Tag } from 'antd';
+import fileDownload from 'js-file-download';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotKeHoachNam from '../DotKeHoachNam/Select';
+import YKienNoiBoDuToanPage from './DuToanKinhPhi/YKienNoiBoDuToan';
 import CardFormKeHoachHoatDong from './components/CardForm';
 import ConfirmDuyetKeHoachHoatDong from './components/ModalDuyet';
-import ModalGhiChu from './components/ModalGhiChu';
 import ModalYKienHeHoachHoatDong from './components/ModalYKien';
-import fileDownload from 'js-file-download';
-import { exportKeHoachHoatDong } from '@/services/KeHoachNam';
-import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 
 const KeHoachHoatDongPage = () => {
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
@@ -77,7 +77,7 @@ const KeHoachHoatDongPage = () => {
 			title: 'Tên hoạt động theo Kế hoạch năm',
 			dataIndex: 'keHoachNamId',
 			width: 150,
-			render: (val, rec) => rec.keHoachNam?.noiDung,
+			render: (val, rec) => <ExpandText>{rec.keHoachNam?.noiDung}</ExpandText>,
 			onCell,
 		},
 		{
@@ -299,7 +299,17 @@ const KeHoachHoatDongPage = () => {
 			/>
 
 			<ModalYKienHeHoachHoatDong visibleForm={visibleYKien} setVisibleForm={setVisibleYKien} />
-			<ModalGhiChu visibleForm={visibleGhiChu} setVisibleForm={setVisibleGhiChu} getData={getData} />
+
+			<Modal
+				visible={visibleGhiChu}
+				onCancel={() => setVisibleGhiChu(false)}
+				title='Ghi chú nội bộ'
+				footer={null}
+				width={800}
+				destroyOnClose
+			>
+				<YKienNoiBoDuToanPage />
+			</Modal>
 		</>
 	);
 };
