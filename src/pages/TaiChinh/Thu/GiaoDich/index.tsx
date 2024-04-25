@@ -22,11 +22,11 @@ import { useState } from 'react';
 import { useModel } from 'umi';
 import ModalDoiSoatNganHang from './components/ModalDoiSoatNganHang';
 
-const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
+const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?: boolean }) => {
 	const { getModel, page, limit, filters, setFilters, deleteModel } = useModel('thu.giaodich');
 	const [visibleTraCuu, setVisibleTraCuu] = useState<boolean>(false);
 	const [kieuThanhToan, setKieuThanhToan] = useState<ETransactionType | undefined>(ETransactionType.DEPOSIT);
-	const { idDotThu, userSsoId } = props;
+	const { idDotThu, userSsoId, hideCard } = props;
 	const filterDate = filters?.find(
 		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
 	)?.values;
@@ -80,12 +80,14 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 			width: 120,
 			align: 'center',
 			filterType: 'string',
+			hide: !!userSsoId,
 		},
 		{
 			title: 'Họ tên',
 			dataIndex: 'userFullname',
 			width: 160,
 			filterType: 'string',
+			hide: !!userSsoId,
 		},
 		{
 			title: 'SĐT',
@@ -93,6 +95,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 			width: 120,
 			filterType: 'string',
 			render: (val) => val && formatPhoneNumber(val),
+			hide: !!userSsoId,
 		},
 		{
 			title: 'Nội dung',
@@ -184,7 +187,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 	return (
 		<>
 			<TableBase
-				hideCard={!!props.idDotThu}
+				hideCard={hideCard}
 				buttons={{ create: false, import: !userSsoId, export: true }}
 				columns={columns}
 				getData={getData}

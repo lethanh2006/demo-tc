@@ -6,16 +6,18 @@ import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { CloseOutlined, EditOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Card, Modal, Popconfirm, Tag } from 'antd';
+import { Modal, Popconfirm, Tabs, Tag } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
-import ThongTinThanhToan from '../ThanhToan/ThongTinThanhToan';
-import Form from '../components/Form';
+import GiaoDichPage from '../GiaoDich';
+import ThongTinThanhToan from '../HoaDon/ThanhToan/ThongTinThanhToan';
+import Form from '../HoaDon/components/Form';
 
 const CardSinhVien = () => {
 	const { record: recSinhVien } = useModel('daotao.sinhvien');
 	const { getModel, page, limit, handleEdit, deleteModel, setRecord } = useModel('thu.hoadon');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
+	const [tabActive, setTabActive] = useState('1');
 
 	const getData = () => recSinhVien?.ssoId && getModel({ userSsoId: recSinhVien?.ssoId });
 
@@ -135,31 +137,42 @@ const CardSinhVien = () => {
 	];
 
 	return (
-		<Card title='Danh sách phiếu thu' bodyStyle={{ padding: '8px 0 0' }} headStyle={{ padding: 0 }} bordered={false}>
-			<TableBase
-				columns={columns}
-				getData={getData}
-				params={{ userSsoId: recSinhVien?.ssoId }}
-				buttons={{ create: false, export: true }}
-				hideCard
-				dependencies={[page, limit, recSinhVien?.ssoId]}
-				modelName='thu.hoadon'
-				title='Phiếu thu'
-				Form={Form}
-				formProps={{ getData }}
-				widthDrawer={1100}
-			/>
+		<>
+			<Tabs activeKey={tabActive} onChange={(tab) => setTabActive(tab)}>
+				<Tabs.TabPane key='1' tab={<span style={{ fontSize: 16 }}>Danh sách phiếu thu</span>} />
+				<Tabs.TabPane key='2' tab={<span style={{ fontSize: 16 }}>Lịch sử giao dịch</span>} />
+			</Tabs>
 
-			<Modal
-				visible={visibleModal}
-				onCancel={() => setVisibleModal(false)}
-				footer={null}
-				bodyStyle={{ padding: 0 }}
-				width={1100}
-			>
-				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
-			</Modal>
-		</Card>
+			{tabActive === '1' ? (
+				<>
+					<TableBase
+						columns={columns}
+						getData={getData}
+						params={{ userSsoId: recSinhVien?.ssoId }}
+						buttons={{ create: false, export: true }}
+						hideCard
+						dependencies={[page, limit, recSinhVien?.ssoId]}
+						modelName='thu.hoadon'
+						title='Phiếu thu'
+						Form={Form}
+						formProps={{ getData }}
+						widthDrawer={1100}
+					/>
+
+					<Modal
+						visible={visibleModal}
+						onCancel={() => setVisibleModal(false)}
+						footer={null}
+						bodyStyle={{ padding: 0 }}
+						width={1100}
+					>
+						<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
+					</Modal>
+				</>
+			) : (
+				<GiaoDichPage userSsoId={recSinhVien?.ssoId} hideCard />
+			)}
+		</>
 	);
 };
 

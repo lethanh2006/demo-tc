@@ -38,7 +38,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 			) : tabActive === '2' ? (
 				<HoaDonThuPage idDotThu={recordDotThu?._id} />
 			) : tabActive === '3' ? (
-				<GiaoDichPage idDotThu={recordDotThu?._id} />
+				<GiaoDichPage idDotThu={recordDotThu?._id} hideCard />
 			) : tabActive === '4' ? (
 				<UuDaiUserDotThuPage />
 			) : null}

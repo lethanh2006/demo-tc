@@ -83,7 +83,7 @@
 			{
 				name: 'CongNoSinhVien',
 				path: './cong-no-sinh-vien',
-				component: './TaiChinh/Thu/HoaDon/SinhVien',
+				component: './TaiChinh/Thu/CongNoSinhVien',
 				access: 'accessFilter',
 				maChucNang: 'tai-chinh|thu|phieu-thu',
 			},
