@@ -29,6 +29,7 @@ declare module GiaoDich {
 		requestData: Record;
 		responseData: Record;
 
+		ghiChu?: string;
 		createdAt?: string;
 	}
 

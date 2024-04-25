@@ -238,6 +238,16 @@ const BangTongHop = (props: IProps) => {
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
+    {
+      title: 'Tổng tiền',
+      dataIndex: 'tienOT',
+      width: 150,
+      sortable: true,
+      align: 'right',
+      hide: typeView !== ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO,
+      onCell,
+      render: (val) => `${inputFormat(val ?? 0)} VND`,
+    },
 		{
 			title: 'Tổng khấu trừ BH',
 			dataIndex: 'tienKhauTru',
@@ -269,16 +279,7 @@ const BangTongHop = (props: IProps) => {
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
-		{
-			title: 'Tổng tiền',
-			dataIndex: 'tienOT',
-			width: 150,
-			sortable: true,
-			align: 'right',
-			hide: typeView !== ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO,
-			onCell,
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
-		},
+
 		// {
 		// 	title: 'Số tiền thực được thanh toán',
 		// 	dataIndex: 'luongSauOt',

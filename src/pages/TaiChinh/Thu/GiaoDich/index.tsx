@@ -1,3 +1,4 @@
+import ExpandText from '@/components/ExpandText';
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
@@ -16,17 +17,19 @@ import {
 } from '@/services/TaiChinh/constant';
 import { formatPhoneNumber, inputFormat } from '@/utils/utils';
 import { BankOutlined, CloseOutlined } from '@ant-design/icons';
-import { Button, Modal, Segmented, Space, Tag } from 'antd';
+import { Button, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
+import ConfirmHuyGiaoDich from './components/ConfirmHuy';
 import ModalDoiSoatNganHang from './components/ModalDoiSoatNganHang';
 
-const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
-	const { getModel, page, limit, filters, setFilters, deleteModel } = useModel('thu.giaodich');
+const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?: boolean }) => {
+	const { getModel, page, limit, filters, setFilters, setRecord } = useModel('thu.giaodich');
 	const [visibleTraCuu, setVisibleTraCuu] = useState<boolean>(false);
 	const [kieuThanhToan, setKieuThanhToan] = useState<ETransactionType | undefined>(ETransactionType.DEPOSIT);
-	const { idDotThu, userSsoId } = props;
+	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
+	const { idDotThu, userSsoId, hideCard } = props;
 	const filterDate = filters?.find(
 		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
 	)?.values;
@@ -46,24 +49,8 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 	};
 
 	const onDelete = (rec: GiaoDich.IRecord) => () => {
-		if (rec._id && rec.paymentType === ETransactionPaymentType.MANUAL)
-			Modal.confirm({
-				title: 'Xóa giao dịch',
-				content: (
-					<>
-						Xác nhận xóa giao dịch tạo lúc{' '}
-						<b>{moment(rec.transactionDate || rec.createdAt).format('HH:mm DD/MM/YYYY')}</b>, số tiền giao dịch:{' '}
-						<b>{inputFormat(rec.amount)} VND</b>, do <b>{rec.manualUserFullname}</b> thực hiện?
-					</>
-				),
-				okButtonProps: { danger: true },
-				okText: 'Xác nhận',
-				onOk: () =>
-					deleteModel(rec._id, () => {
-						getData();
-					}),
-				width: 600,
-			});
+		setRecord(rec);
+		setVisibleCancel(true);
 	};
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
@@ -80,12 +67,14 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 			width: 120,
 			align: 'center',
 			filterType: 'string',
+			hide: !!userSsoId,
 		},
 		{
 			title: 'Họ tên',
 			dataIndex: 'userFullname',
 			width: 160,
 			filterType: 'string',
+			hide: !!userSsoId,
 		},
 		{
 			title: 'SĐT',
@@ -93,6 +82,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 			width: 120,
 			filterType: 'string',
 			render: (val) => val && formatPhoneNumber(val),
+			hide: !!userSsoId,
 		},
 		{
 			title: 'Nội dung',
@@ -162,6 +152,12 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
+			title: 'Ghi chú',
+			dataIndex: 'ghiChu',
+			width: 120,
+			render: (val) => <ExpandText>{val}</ExpandText>,
+		},
+		{
 			title: 'Thao tác',
 			width: 60,
 			align: 'center',
@@ -184,7 +180,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 	return (
 		<>
 			<TableBase
-				hideCard={!!props.idDotThu}
+				hideCard={hideCard}
 				buttons={{ create: false, import: !userSsoId, export: true }}
 				columns={columns}
 				getData={getData}
@@ -221,6 +217,8 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 			</TableBase>
 
 			<ModalDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} />
+
+			<ConfirmHuyGiaoDich visible={visibleCancel} setVisible={setVisibleCancel} getData={getData} />
 		</>
 	);
 };

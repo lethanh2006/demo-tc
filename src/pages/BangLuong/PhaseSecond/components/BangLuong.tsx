@@ -1,11 +1,11 @@
 import { IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
-import { Button, Dropdown, Form, Input, Menu, Modal, Popconfirm, Tooltip } from 'antd';
-import { useState } from 'react';
+import { Button, Dropdown, Form, Input, Menu, Modal, Popconfirm, Space, Tooltip } from 'antd';
+import {useEffect, useState} from 'react';
 import TableBase from '@/components/Table';
 import { useModel } from 'umi';
 import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
-import { CheckOutlined, CloseOutlined, ExportOutlined } from '@ant-design/icons';
+import { CheckOutlined, CloseOutlined, ExportOutlined, FilterOutlined } from '@ant-design/icons';
 import { history } from '@@/core/history';
 import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import rules from '@/utils/rules';
@@ -13,10 +13,12 @@ import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import ModalExport from '@/components/Table/Export';
 import FormThemMoi from "@/pages/BangLuong/PhaseSecond/components/FormThemMoi";
+import TableStaticData from "@/components/Table/TableStaticData";
+import { isEmpty } from 'lodash';
 
 const BangLuongP2 = (props: { idDonVi?: string }) => {
 	const { dataBangLuong, handleDuyetBangLuongDotHai } = useModel('tochucnhansu.bangluong');
-	const { getModel, page, limit, condition, handleExportMauNganHangModel ,handleView} = useModel(
+	const { getModel, page, limit, condition, handleExportMauNganHangModel ,handleView,getAllModel,danhSach,loading} = useModel(
 		'tochucnhansu.bangluongphasesecond',
 	);
 	const [visibleExport, setVisibleExport] = useState(false);
@@ -30,7 +32,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 	const getData = () => {
 		// getModel({ thang: dataThang, nam: dataNam, idDonVi: props?.idDonVi??'' });
 		//@ts-ignore
-		getModel({
+		getAllModel(undefined,undefined,{
 			//@ts-ignore
 			thang: +query?.thang,
 			//@ts-ignore
@@ -66,24 +68,68 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			dataIndex: 'idDonVi',
 			width: 220,
       onCell,
-			filterType: 'customselect',
-			filterCustomSelect: <SelectDonVi selectId multiple />,
+			// filterType: 'customselect',
+			// filterCustomSelect: <SelectDonVi selectId multiple />,
+      filterType: 'select',
+      filterDropdown({ confirm, setSelectedKeys, selectedKeys }) {
+        return (
+          <div className='column-search-box' onKeyDown={(e) => e.stopPropagation()}>
+            <Space>
+              <div style={{ width: 300 }}>
+                <SelectDonVi selectId allowClear multiple value={selectedKeys as any} onChange={setSelectedKeys as any} />
+              </div>
+              <Button
+                type='primary'
+                icon={<FilterOutlined />}
+                onClick={() => {
+                  confirm();
+                }}
+              />
+            </Space>
+            <div>
+              {!isEmpty(selectedKeys) && (
+                <Button
+                  style={{ padding: 0 }}
+                  type='link'
+                  onClick={() => {
+                    setSelectedKeys([]);
+                    confirm();
+                  }}
+                >
+                  Tạo lại
+                </Button>
+              )}
+            </div>
+          </div>
+        );
+      },
 			render: (val, recordVal) => recordVal?.tenDonVi,
 		},
+    {
+      title: 'Tổng tiền',
+      dataIndex: 'tongTien',
+      width: 120,
+      onCell,
+      align: 'right',
+      sortable:true,
+      render: (val, recordVal) => `${inputFormat(val??0)} VND`,
+    },
 		{
 			title: 'Phụ cấp ăn trưa',
 			dataIndex: 'tienPhuCapAnTrua',
 			width: 120,
       onCell,
 			align: 'right',
+      sortable:true,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Mức tạm ứng tiền phụ cấp tăng thêm',
+			title: 'Phụ cấp tăng thêm',
 			dataIndex: 'tienPhuCapTangThem',
 			width: 150,
       onCell,
 			align: 'right',
+      sortable:true,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
@@ -92,6 +138,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			width: 120,
       onCell,
 			align: 'right',
+      sortable:true,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
@@ -100,27 +147,27 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			width: 160,
       onCell,
 			align: 'right',
+      sortable:true,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
-		{
-			title: 'Tổng tiền',
-			dataIndex: 'tongTien',
-			width: 120,
-      onCell,
-			align: 'right',
-			fixed: 'right',
-			render: (val, recordVal) => `${inputFormat(val)} VND`,
-		},
+
 	];
+
+  useEffect(()=>{
+    getData()
+  },[page, limit, condition, query])
+
 	return (
 		<>
-			<TableBase
-				hideCard
+			<TableStaticData
 				columns={columns}
-				modelName={'tochucnhansu.bangluongphasesecond'}
-				buttons={{ create: false, export: false }}
-				getData={getData}
-				dependencies={[page, limit, condition, query]}
+        hasTotal
+        loading={loading}
+				// modelName={'tochucnhansu.bangluongphasesecond'}
+				// buttons={{ create: false, export: false }}
+				// getData={getData}
+				// dependencies={[page, limit, condition, query]}
+        data={danhSach}
 				otherButtons={[
 					<>
 						<Dropdown
@@ -291,7 +338,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				]}
         Form={FormThemMoi}
         widthDrawer={800}
-			></TableBase>
+			></TableStaticData>
 
 			<Modal
 				title={'Yêu cầu chỉnh sửa'}
