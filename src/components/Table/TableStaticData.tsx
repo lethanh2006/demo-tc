@@ -11,7 +11,7 @@ import './style.less';
 import type { IColumn, TDataOption, TableStaticProps } from './typing';
 
 const TableStaticData = (props: TableStaticProps) => {
-	const { Form, showEdit, setShowEdit, addStt, data, children, hasCreate, hasTotal, rowSortable } = props;
+	const { Form, showEdit, setShowEdit, addStt, data, children, hasCreate, hasTotal, rowSortable ,otherButtons} = props;
 	const [searchText, setSearchText] = useState<string>('');
 	const [searchedColumn, setSearchedColumn] = useState();
 	const [total, setTotal] = useState<number>();
@@ -183,6 +183,7 @@ const TableStaticData = (props: TableStaticProps) => {
 							Thêm mới
 						</ButtonExtend>
 					)}
+          {otherButtons}
 				</div>
 
 				<div className='extra'>
