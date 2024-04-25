@@ -3,17 +3,19 @@ import {
 	duyetKeHoachHoatDong,
 	ghiChuTaiChinh,
 	postKeHoachHoatDong,
+	getThongKeTaiChinhKHHĐ,
 	putKeHoachNamHoatDong,
 } from '@/services/KeHoachNam';
 import type { ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { ipSlink } from '@/utils/ip';
 import { message } from 'antd';
+import { useState } from 'react';
 
 export default () => {
 	const objInit = useInitModel<KeHoachNam.IKeHoachHoatDong>('ke-hoach-hoat-dong-nam', undefined, undefined, ipSlink);
-
-	const { formSubmiting, setFormSubmiting } = objInit;
+	const [thongKeTaiChinhKHHĐ, setTTaiChinhKHHĐ] = useState<any>();
+	const { formSubmiting, setFormSubmiting, setLoading } = objInit;
 
 	const postKeHoachHoatDongModel = async (
 		payLoad: KeHoachNam.TpostKeHoachHoatDong,
@@ -99,11 +101,27 @@ export default () => {
 		}
 	};
 
+	const thongKeTaiChinhKHHĐModel = async (payload?: { condition?: any; filters?: any[] }): Promise<any> => {
+		setLoading(true);
+
+		try {
+			const res = await getThongKeTaiChinhKHHĐ(payload);
+			setTTaiChinhKHHĐ(res.data?.data);
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setLoading(false);
+		}
+	};
+
 	return {
 		...objInit,
 		postKeHoachHoatDongModel,
 		duyetKeHoachHoatDongModel,
 		ghiChuTaiChinhModel,
 		putKeHoachNamHoatDongModel,
+		thongKeTaiChinhKHHĐModel,
+		thongKeTaiChinhKHHĐ,
 	};
 };

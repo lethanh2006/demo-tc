@@ -1,3 +1,5 @@
+import type { KeHoachNam } from './typing';
+
 export enum ELoaiPhongBan {
 	LANH_DAO = 'LANH_DAO',
 	PHONG_TAI_CHINH = 'PHONG_TAI_CHINH',
@@ -44,4 +46,26 @@ export const colorTrangThaiKeHoachHoatDong: Record<ETrangThaiKeHoachHoatDong, st
 	[ETrangThaiKeHoachHoatDong.KHONG_YEU_CAU_DUYET_DU_TOAN]: 'red',
 	[ETrangThaiKeHoachHoatDong.CHO_DON_VI_DUYET]: 'pink',
 	[ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA]: 'purple',
+};
+
+export enum EYKienDuToanKinhPhi {
+	NOI_BO = 'NOI_BO',
+	CONG_KHAI = 'CONG_KHAI',
+}
+
+export const mapYKienDuToanKinhPhi: Record<EYKienDuToanKinhPhi, string> = {
+	[EYKienDuToanKinhPhi.NOI_BO]: 'Nội bộ',
+	[EYKienDuToanKinhPhi.CONG_KHAI]: 'Công khai',
+};
+
+export const colorYKienDuToanKinhPhi: Record<EYKienDuToanKinhPhi, string> = {
+	[EYKienDuToanKinhPhi.NOI_BO]: 'blue',
+	[EYKienDuToanKinhPhi.CONG_KHAI]: 'green',
+};
+
+export const fieldTThongKeDuToanKinhPhi: Record<any, keyof KeHoachNam.IThongKeTaiChinh> = {
+	[ETrangThaiKeHoachHoatDong.CHO_DUYET]: 'choDuyet',
+	[ETrangThaiKeHoachHoatDong.DA_DUYET]: 'daDuyet',
+	[ETrangThaiKeHoachHoatDong.DU_THAO]: 'duThao',
+	[ETrangThaiKeHoachHoatDong.YEU_CAU_CHINH_SUA]: 'yeuCauChinhSua',
 };

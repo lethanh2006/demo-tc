@@ -2,6 +2,7 @@ import useCheckAccess from '@/hooks/useCheckAccess';
 import { unitName } from '@/services/base/constant';
 import { Card, Col, Row } from 'antd';
 import CardThongKeChi from './components/CardThongKeChi';
+import CharThongKeKHHĐ from './components/CharThongKeKHHĐ';
 import ChartHinhThuc from './components/ChartHinhThuc';
 import ChartLoaiKhoanThu from './components/ChartLoaiKhoanThu';
 import './components/style.less';
@@ -18,7 +19,9 @@ const TrangChuPage = () => {
 					<Col span={24}>
 						<ChartHinhThuc />
 					</Col>
-
+					<Col span={24}>
+						<CharThongKeKHHĐ />
+					</Col>
 					<Col span={24}>
 						<CardThongKeChi />
 					</Col>

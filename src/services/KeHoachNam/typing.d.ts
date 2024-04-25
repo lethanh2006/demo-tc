@@ -1,4 +1,4 @@
-import type { EDonViTinh, ELoaiPhongBan } from './constants';
+import type { EDonViTinh, ELoaiPhongBan, EYKienDuToanKinhPhi } from './constants';
 
 declare module KeHoachNam {
 	export interface IRecord {
@@ -187,5 +187,31 @@ declare module KeHoachNam {
 		maCanBo: string;
 		tenCanBo: string;
 		chucVu: string;
+	};
+
+	export interface IYKienDuToanKinhPhi {
+		_id: string;
+		noiDung: string;
+		thoiGianGopY: Date;
+		tenNguoiChoGopY: string;
+		ssoIdNguoiGopY: string;
+		maCanBoNguoiGopY: string;
+		duToanKinhPhiId: string;
+		duToanKinhPhi: IDuToanKinhPhi;
+		trangThai: EYKienDuToanKinhPhi;
+	}
+
+	export interface IThongKeTaiChinh {
+		choDuyet: number;
+		daDuyet: number;
+		danhSachLinhVuc: TThongKeLinhVucTaiChinh[];
+		duThao: number;
+		yeuCauChinhSua: number;
+	}
+
+	export type TThongKeLinhVucTaiChinh = {
+		maLinhVuc: string;
+		tenLinhVuc: string;
+		tongTien: number;
 	};
 }
