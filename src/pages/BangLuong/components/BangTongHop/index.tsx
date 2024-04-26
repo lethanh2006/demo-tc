@@ -301,7 +301,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Lương và phụ cấp theo lương',
+			title: 'Lương cơ bản',
 			dataIndex: 'thucLinh',
 			sortable: true,
 			width: 150,
@@ -311,7 +311,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Tiền thưởng/Làm thêm giờ',
+			title: 'Lương làm thêm giờ',
 			dataIndex: 'tienOT',
 			width: 150,
 			sortable: true,
