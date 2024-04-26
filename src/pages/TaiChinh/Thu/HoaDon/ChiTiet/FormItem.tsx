@@ -10,6 +10,7 @@ import _ from 'lodash';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormHoaDonChiTiet from './Form';
+import ExpandText from '@/components/ExpandText';
 
 const FormItemHoaDonChiTiet = (props: {
 	value?: HoaDon.IBillItem[];
@@ -144,6 +145,13 @@ const FormItemHoaDonChiTiet = (props: {
 			render: (val: EMaTrangThaiThanhToan) =>
 				val && <Tag color={EMauTrangThaiThanhToanTable?.[val]}>{ETrangThaiThanhToan?.[val] ?? ''}</Tag>,
 			// hide: !isThanhToan,
+		},
+		{
+			title: 'Ghi chú',
+			dataIndex: 'ghiChu',
+			width: 120,
+			render: (val) => val && <ExpandText>{val}</ExpandText>,
+			hide: !isThanhToan,
 		},
 		{
 			title: 'Thao tác',

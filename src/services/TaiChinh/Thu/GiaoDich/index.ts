@@ -26,6 +26,10 @@ export async function doiSoatNganHang(file: any) {
 	});
 }
 
+export const huyGiaoDich = (transactionId: string, data: any) => {
+	return axios.delete(`${ip3}/transaction/${transactionId}`, { data });
+};
+
 // THANH TOÁN MOMO
 
 export async function getConfigMomo() {

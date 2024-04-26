@@ -7,13 +7,13 @@ import moment from 'moment';
 import { useModel } from 'umi';
 
 const ConfirmHuyGiaoDich = (props: { visible: boolean; setVisible: (val: boolean) => void; getData?: () => void }) => {
-	const { deleteModel, record, formSubmiting } = useModel('thu.giaodich');
+	const { huyGiaoDichModel, record, formSubmiting } = useModel('thu.giaodich');
 	const [form] = Form.useForm();
 	const { visible, setVisible, getData } = props;
 
 	const onFinish = (values: any) => {
 		if (record?._id) {
-			deleteModel(record._id).then(() => {
+			huyGiaoDichModel(record._id, values).then(() => {
 				if (getData) getData();
 				setVisible(false);
 			});
