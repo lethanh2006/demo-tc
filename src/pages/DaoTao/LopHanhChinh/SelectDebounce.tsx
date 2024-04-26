@@ -12,24 +12,31 @@ const SelectLopHanhChinhDebounce = (props: {
 	onChange?: any;
 	multiple?: boolean;
 	disabled?: boolean;
+	selectMa?: boolean;
+	allowClear?: boolean;
 }) => {
-	const { value, onChange, multiple, disabled } = props;
+	const { value, onChange, multiple, disabled, selectMa, allowClear } = props;
 	const { danhSach, getModel, setFilters, filters, loading } = useModel('daotao.lophanhchinh');
 
 	useEffect(() => {
+		// Nếu trong danh sách đã có 1 giá trị trong `value` rồi thì ko get lại data nữa
+		// Nhưng `có thể` bug khi lần đầu render
+		const gotData = danhSach.some((item) =>
+			Array.isArray(value)
+				? value.includes(selectMa ? item.ten : item._id)
+				: value === (selectMa ? item.ten : item._id),
+		);
 		getModel(
 			undefined,
-			!filters || !filters.length
-				? value
-					? [
-							{
-								active: true,
-								field: '_id',
-								values: Array.isArray(value) ? value : [value],
-								operator: EOperatorType.INCLUDE,
-							},
-					  ]
-					: undefined
+			(!filters || !filters.length) && value && !gotData
+				? [
+						{
+							active: true,
+							field: selectMa ? 'ten' : '_id',
+							values: Array.isArray(value) ? value : [value],
+							operator: EOperatorType.INCLUDE,
+						},
+				  ]
 				: undefined,
 			undefined,
 			1,
@@ -58,12 +65,13 @@ const SelectLopHanhChinhDebounce = (props: {
 				onSearch={(val) => searchDebounceLopHanhChinh(val)}
 				options={danhSach.map((item) => ({
 					key: item._id,
-					value: item._id,
+					value: selectMa ? item.ten : item._id,
 					label: `${item.ten}`,
 				}))}
 				showSearch
 				optionFilterProp='label'
 				placeholder='Chọn lớp hành chính (tìm kiếm theo tên)'
+				allowClear={allowClear}
 			/>
 		</div>
 	);

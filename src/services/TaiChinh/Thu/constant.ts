@@ -1,7 +1,3 @@
-export enum EMaNguonThuMacDinh {
-	DAO_TAO = '01',
-}
+export const maNguonThuCoDinh = APP_CONFIG_NGUON_THU_CO_DINH?.split(',') ?? [];
 
-export enum EMaKhoanThuMacDinh {
-	HOC_PHI = '01.01',
-}
+export const maKhoanThuHocPhi = APP_CONFIG_KHOAN_THU_HOC_PHI ?? '';

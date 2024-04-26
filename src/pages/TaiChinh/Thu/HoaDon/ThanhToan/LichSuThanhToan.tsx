@@ -1,3 +1,4 @@
+import ExpandText from '@/components/ExpandText';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
@@ -14,16 +15,18 @@ import {
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { CloseOutlined, CopyOutlined } from '@ant-design/icons';
-import { Modal, Tag } from 'antd';
+import { Tag } from 'antd';
 import moment from 'moment';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import ReactToPrint from 'react-to-print';
 import { useModel } from 'umi';
+import ConfirmHuyGiaoDich from '../../GiaoDich/components/ConfirmHuy';
 import PrintBienLai from './PrintBienLai';
 
 const LichSuThanhToan = (props: { getData?: () => void }) => {
 	const { record: recHoaDon } = useModel('thu.hoadon');
-	const { getAllModel, danhSach, loading, deleteModel, setRecord, record } = useModel('thu.giaodich');
+	const { getAllModel, danhSach, loading, setRecord, record } = useModel('thu.giaodich');
+	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
 	const { getData: getGiaoDich } = props;
 	const componentRef = useRef(null);
 
@@ -52,25 +55,8 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 	}, [recHoaDon?._id]);
 
 	const onDelete = (rec: GiaoDich.IRecord) => () => {
-		if (rec._id && rec.paymentType === ETransactionPaymentType.MANUAL)
-			Modal.confirm({
-				title: 'Xóa giao dịch',
-				content: (
-					<>
-						Xác nhận xóa giao dịch tạo lúc{' '}
-						<b>{moment(rec.transactionDate || rec.createdAt).format('HH:mm DD/MM/YYYY')}</b>, số tiền giao dịch:{' '}
-						<b>{inputFormat(rec.amount)} VND</b>, do <b>{rec.manualUserFullname}</b> thực hiện?
-					</>
-				),
-				okButtonProps: { danger: true },
-				okText: 'Xác nhận',
-				onOk: () =>
-					deleteModel(rec._id, () => {
-						getData();
-						if (getGiaoDich) getGiaoDich();
-					}),
-				width: 600,
-			});
+		setRecord(rec);
+		setVisibleCancel(true);
 	};
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
@@ -128,6 +114,12 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
+			title: 'Ghi chú',
+			dataIndex: 'ghiChu',
+			width: 120,
+			render: (val) => <ExpandText>{val}</ExpandText>,
+		},
+		{
 			title: 'Thao tác',
 			width: 60,
 			align: 'center',
@@ -182,6 +174,15 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 				dataHienThi={[{ _id: '1', ten: recHoaDon?.name, amountDue: record?.amount ?? 0 }]}
 				transactionDate={record?.transactionDate || record?.createdAt}
 				topupAmount={record?.amount ?? 0}
+			/>
+
+			<ConfirmHuyGiaoDich
+				visible={visibleCancel}
+				setVisible={setVisibleCancel}
+				getData={() => {
+					getData();
+					if (getGiaoDich) getGiaoDich();
+				}}
 			/>
 		</>
 	);

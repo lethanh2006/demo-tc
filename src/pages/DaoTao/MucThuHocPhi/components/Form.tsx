@@ -1,7 +1,7 @@
 import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
 import { titleMucThuTaiChinh } from '@/services/DaoTao/MucThuHocPhi/constant';
 import type { MucThuHocPhi } from '@/services/DaoTao/MucThuHocPhi/typing';
-import { EMaKhoanThuMacDinh } from '@/services/TaiChinh/Thu/constant';
+import { maKhoanThuHocPhi } from '@/services/TaiChinh/Thu/constant';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, InputNumber, Row } from 'antd';
@@ -76,7 +76,7 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 							label={<div className='fw500'>Mức thu cơ bản</div>}
 							rules={[...rules.required]}
 						>
-							<SelectMucThu selectMa condition={{ maKhoanThu: EMaKhoanThuMacDinh.HOC_PHI }} />
+							<SelectMucThu selectMa condition={{ maKhoanThu: maKhoanThuHocPhi }} />
 						</Form.Item>
 					</Col>
 					<Col span={24}>

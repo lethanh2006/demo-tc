@@ -1,12 +1,13 @@
 import type { KhoaNganh } from '../KhoaNganh/typing';
 import type { LopHanhChinh } from '../LopHanhChinh/typing';
 import type { NganhDaoTao } from '../Nganh/typing';
+import type { ETrangThaiHocSv } from '../constant';
 
 declare module SinhVien {
 	export interface IRecord {
 		_id: string;
 		ssoId: string;
-		trangThaiHoc?: string;
+		trangThaiHoc?: ETrangThaiHocSv;
 		anhDaiDienUrl?: string | null;
 		ma: string;
 		ten: string;

@@ -97,8 +97,8 @@ const FormChiTietThu = (props: { getData?: () => void; title?: string; [key: str
 					</Col>
 
 					<Col span={24}>
-						<Form.Item name='moTa' label='Mô tả'>
-							<Input.TextArea rows={2} placeholder='Nhập mô tả' />
+						<Form.Item name='ghiChu' label='Ghi chú'>
+							<Input.TextArea rows={2} placeholder='Nhập ghi chú' />
 						</Form.Item>
 					</Col>
 				</Row>

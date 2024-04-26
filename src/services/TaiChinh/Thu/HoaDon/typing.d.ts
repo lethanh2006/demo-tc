@@ -18,6 +18,7 @@ declare module HoaDon {
 		dotThu?: DotThu.IRecord;
 		metadata?: Record;
 		moTa?: string;
+		ghiChu?: string;
 
 		ngayHetHanThanhToan: string;
 		urlBienLai?: string;
@@ -66,6 +67,7 @@ declare module HoaDon {
 		listUserUuDai?: Partial<UuDaiThanhToan.IUuDaiUser>[];
 		status: EMaTrangThaiThanhToan;
 
+		ghiChu?: string;
 		createdAt?: string;
 	}
 

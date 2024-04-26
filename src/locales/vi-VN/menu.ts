@@ -19,6 +19,7 @@ export default {
 
 	'menu.Thu.DotThu': 'Đợt thu',
 	'menu.Thu.PhieuThu': 'Phiếu thu',
+	'menu.Thu.CongNoSinhVien': 'Công nợ sinh viên',
 	'menu.Thu.DoiSoat': 'Đối soát số dư',
 	'menu.Thu.LichSuThanhToan': 'Lịch sử giao dịch',
 
@@ -49,6 +50,8 @@ export default {
 	'menu.BangLuong.CauHinh': 'Cấu hình',
 	'menu.QuanLyDon': 'Dịch vụ hành chính',
 	'menu.QuanLyDon.XuLy': 'Xử lý',
+
+	'menu.ThongBao': 'Thông báo',
 
 	'menu.DanhMuc': 'Danh mục',
 	'menu.DanhMuc.BangLuong': 'Danh mục lương',

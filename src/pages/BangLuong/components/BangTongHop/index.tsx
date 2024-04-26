@@ -238,6 +238,16 @@ const BangTongHop = (props: IProps) => {
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
+    {
+      title: 'Tổng tiền',
+      dataIndex: 'tienOT',
+      width: 150,
+      sortable: true,
+      align: 'right',
+      hide: typeView !== ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO,
+      onCell,
+      render: (val) => `${inputFormat(val ?? 0)} VND`,
+    },
 		{
 			title: 'Tổng khấu trừ BH',
 			dataIndex: 'tienKhauTru',
@@ -269,16 +279,7 @@ const BangTongHop = (props: IProps) => {
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
-		{
-			title: 'Tổng tiền',
-			dataIndex: 'tienOT',
-			width: 150,
-			sortable: true,
-			align: 'right',
-			hide: typeView !== ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO,
-			onCell,
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
-		},
+
 		// {
 		// 	title: 'Số tiền thực được thanh toán',
 		// 	dataIndex: 'luongSauOt',
@@ -300,7 +301,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Lương và phụ cấp theo lương',
+			title: 'Lương cơ bản',
 			dataIndex: 'thucLinh',
 			sortable: true,
 			width: 150,
@@ -310,7 +311,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Tiền thưởng/Làm thêm giờ',
+			title: 'Lương làm thêm giờ',
 			dataIndex: 'tienOT',
 			width: 150,
 			sortable: true,

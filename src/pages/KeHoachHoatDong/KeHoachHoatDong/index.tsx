@@ -90,7 +90,7 @@ const KeHoachHoatDongPage = () => {
 		},
 		{
 			title: 'Đơn vị',
-			dataIndex: 'donViDauMoi.maDonvi',
+			dataIndex: 'donViDauMoi.maDonVi',
 			width: 150,
 			render: (val, rec) => rec?.donViDauMoi?.tenDonVi,
 			filterType: 'customselect',

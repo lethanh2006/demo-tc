@@ -102,6 +102,10 @@ const CardSoLuongGiaoDich = () => {
 								},
 							},
 						],
+						tooltip: {
+							shared: true,
+							intersect: false,
+						},
 					}}
 				/>
 			) : (

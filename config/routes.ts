@@ -81,6 +81,13 @@
 				maChucNang: 'tai-chinh|thu|phieu-thu',
 			},
 			{
+				name: 'CongNoSinhVien',
+				path: './cong-no-sinh-vien',
+				component: './TaiChinh/Thu/CongNoSinhVien',
+				access: 'accessFilter',
+				maChucNang: 'tai-chinh|thu|phieu-thu',
+			},
+			{
 				name: 'LichSuThanhToan',
 				path: './lich-su-thanh-toan',
 				component: './TaiChinh/Thu/GiaoDich',
@@ -246,8 +253,8 @@
 		name: 'KeHoachHoatDong',
 		path: './ke-hoach-hoat-dong',
 		icon: 'OrderedListOutlined',
-    access: 'accessFilter',
-    maChucNang: 'tai-chinh|ke-hoach-hoat-dong',
+		access: 'accessFilter',
+		maChucNang: 'tai-chinh|ke-hoach-hoat-dong',
 		component: './KeHoachHoatDong/KeHoachHoatDong',
 	},
 
@@ -260,11 +267,21 @@
 			{
 				path: 'xu-ly',
 				name: 'XuLy',
-        access: 'accessFilter',
-        maChucNang: 'tai-chinh|quan-ly-don|xu-ly',
+				access: 'accessFilter',
+				maChucNang: 'tai-chinh|quan-ly-don|xu-ly',
 				component: './QuyTrinhDong/TiepNhanDieuPhoiQuyTrinh/TiepNhan',
 			},
 		],
+	},
+
+	// THONG BAO
+	{
+		name: 'ThongBao',
+		path: '/thong-bao',
+		icon: 'bell',
+		component: './ThongBao',
+		// access: 'accessFilter',
+		// maChucNang: 'qldt|thong-ke-bao-cao',
 	},
 
 	// {
