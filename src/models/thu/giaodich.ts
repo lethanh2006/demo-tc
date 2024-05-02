@@ -3,6 +3,8 @@ import {
 	chuyenVienThanhToan,
 	getConfigMomo,
 	getSoDuViSinhVien,
+	huyGiaoDich,
+	postAcceptRefund,
 	postThongTinMomo,
 	thongKeSoLuongGiaoDich,
 	thongKeTheoHinhThucThanhToan,
@@ -109,6 +111,39 @@ export default () => {
 		}
 	};
 
+	const huyGiaoDichModel = async (
+		transactionId: string,
+		payLoad: Partial<GiaoDich.IRecord>,
+	): Promise<GiaoDich.IRecord> => {
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const res = await huyGiaoDich(transactionId, payLoad);
+			message.success('Hủy thành công');
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
+	const xacNhanHoanTienModel = async (payload: { identityCodeList: string[]; ghiChu?: string }): Promise<unknown> => {
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const res = await postAcceptRefund(payload);
+			message.success('Hoàn tiền thành công');
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
 	return {
 		...objInit,
 		getSoDuViSinhVienModel,
@@ -124,5 +159,7 @@ export default () => {
 		setMomoConfig,
 		getMomoConfigModel,
 		thanhToanMomoModel,
+		huyGiaoDichModel,
+		xacNhanHoanTienModel,
 	};
 };

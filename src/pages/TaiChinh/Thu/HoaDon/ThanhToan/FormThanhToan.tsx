@@ -8,7 +8,7 @@ import { ETransactionPaymentType } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { DownOutlined, SaveOutlined, UpOutlined } from '@ant-design/icons';
-import { Button, Col, Form, InputNumber, Popconfirm, Radio, Row, Space, Table, message } from 'antd';
+import { Button, Col, Form, Input, InputNumber, Popconfirm, Radio, Row, Space, Table, message } from 'antd';
 import _ from 'lodash';
 import moment from 'moment';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -277,6 +277,11 @@ const FormThanhToan = (props: { getData: () => void }) => {
 								placeholder='Chọn thời gian'
 								disabledDate={(cur) => moment(cur).isAfter(moment())}
 							/>
+						</Form.Item>
+					</Col>
+					<Col span={24} md={16}>
+						<Form.Item name='ghiChu' rules={[...rules.text, ...rules.length(200)]} label='Ghi chú'>
+							<Input placeholder='Nhập ghi chú' />
 						</Form.Item>
 					</Col>
 				</Row>

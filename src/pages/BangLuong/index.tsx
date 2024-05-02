@@ -114,6 +114,7 @@ const BangLuongPage = () => {
 					typeView={ETypeView.BANG_LUONG}
 					dataThangProps={dataThang}
 					dataNamProps={dataNam}
+          notHasInit
 				/>
 			)}
 

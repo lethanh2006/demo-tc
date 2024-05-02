@@ -67,6 +67,7 @@ declare module HoaDon {
 		listUserUuDai?: Partial<UuDaiThanhToan.IUuDaiUser>[];
 		status: EMaTrangThaiThanhToan;
 
+		ghiChu?: string;
 		createdAt?: string;
 	}
 
