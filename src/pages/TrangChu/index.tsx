@@ -35,9 +35,9 @@ const TrangChuPage = () => {
 
         </Row>}
         {activeTabs==='chi'&&<Row gutter={[16, 16]}>
-          <Col span={24}>
-            <CardThongKeChi />
-          </Col>
+          {/*<Col span={24}>*/}
+          {/*  <CardThongKeChi />*/}
+          {/*</Col>*/}
           <Col span={24}>
             <ChartLuong />
           </Col>
