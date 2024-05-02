@@ -1,0 +1,85 @@
+import { EOperatorType } from '@/components/Table/constant';
+import { ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
+import { Card, Col, Row, Spin } from 'antd';
+import { useEffect } from 'react';
+import { useModel } from 'umi';
+
+const StatKeHoachHoatDong = () => {
+	const { record } = useModel('kehoachnam.dotkehoachnam');
+	const { setFilters, filters } = useModel('kehoachnam.kehoachhoatdong');
+	const { thongKeTrangThaiKinhPhiModel, loading, thongKeKHHD } = useModel('kehoachnam.dutoankinhphi');
+
+	useEffect(() => {
+		if (record?._id) {
+			thongKeTrangThaiKinhPhiModel(record?._id ?? '');
+		}
+	}, [record?._id]);
+
+	const filterTrangThaiDuyet = (trangThai?: string) => {
+		const temp = [...(filters ?? [])].filter((item) => item.field !== 'phongTaiChinhDuyet');
+		if (trangThai !== 'Chưa điều phối') {
+			temp?.push({
+				active: true,
+				field: 'phongTaiChinhDuyet',
+				values:
+					trangThai === 'Đã duyệt'
+						? [ETrangThaiKeHoachHoatDong.DA_DUYET]
+						: trangThai === 'Chưa duyệt'
+						? [ETrangThaiKeHoachHoatDong.CHO_DUYET]
+						: trangThai === 'Yêu cầu chỉnh sửa'
+						? [ETrangThaiKeHoachHoatDong.YEU_CAU_CHINH_SUA, ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA]
+						: [],
+				operator: EOperatorType.INCLUDE,
+			});
+		} else {
+			temp?.push({
+				active: true,
+				field: 'thongTinChuyenVienDuyet',
+				values: [],
+				operator: EOperatorType.NULL,
+			});
+		}
+		setFilters(temp);
+	};
+
+	return (
+		<Spin spinning={loading}>
+			<Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
+				<Col style={{ cursor: 'pointer' }} span={24} md={6} onClick={() => filterTrangThaiDuyet('Chưa duyệt')}>
+					<Card className='card-stat-small'>
+						<span className='num' style={{ color: 'blue' }}>
+							{thongKeKHHD?.chuaDuyet ?? '--'}
+						</span>
+						<span>Chưa duyệt</span>
+					</Card>
+				</Col>
+				<Col style={{ cursor: 'pointer' }} span={24} md={6} onClick={() => filterTrangThaiDuyet('Đã duyệt')}>
+					<Card className='card-stat-small'>
+						<span className='num' style={{ color: 'green' }}>
+							{thongKeKHHD?.daDuyet ?? '--'}
+						</span>
+						<span>Đã duyệt</span>
+					</Card>
+				</Col>
+				<Col style={{ cursor: 'pointer' }} span={24} md={6} onClick={() => filterTrangThaiDuyet('Yêu cầu chỉnh sửa')}>
+					<Card className='card-stat-small'>
+						<span className='num' style={{ color: 'red' }}>
+							{thongKeKHHD?.yeuCauChinhSua ?? '--'}
+						</span>
+						<span>Yêu cầu chỉnh sửa</span>
+					</Card>
+				</Col>
+				<Col style={{ cursor: 'pointer' }} span={24} md={6} onClick={() => filterTrangThaiDuyet('Chưa điều phối')}>
+					<Card className='card-stat-small'>
+						<span className='num' style={{ color: 'orange' }}>
+							{thongKeKHHD?.chuaDieuPhoi ?? '--'}
+						</span>
+						<span>Chưa điều phối</span>
+					</Card>
+				</Col>
+			</Row>
+		</Spin>
+	);
+};
+
+export default StatKeHoachHoatDong;

@@ -13,7 +13,12 @@ import { message } from 'antd';
 import { useState } from 'react';
 
 export default () => {
-	const objInit = useInitModel<KeHoachNam.IKeHoachHoatDong>('ke-hoach-hoat-dong-nam', undefined, undefined, ipSlink);
+	const objInit = useInitModel<Partial<KeHoachNam.IKeHoachHoatDong>>(
+		'ke-hoach-hoat-dong-nam',
+		undefined,
+		undefined,
+		ipSlink,
+	);
 	const [thongKeTaiChinhKHHĐ, setTTaiChinhKHHĐ] = useState<any>();
 	const { formSubmiting, setFormSubmiting, setLoading } = objInit;
 

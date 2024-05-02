@@ -84,7 +84,7 @@ const YKienNoiBoDuToanPage = (props: { isYeuCauChinhSua?: boolean }) => {
 						icon={<EditOutlined />}
 					/>
 					<Popconfirm
-						onConfirm={() => deleteModel(rec?._id)}
+						onConfirm={() => deleteModel(rec?._id, getData)}
 						title='Bạn có chắc chắn muốn xóa dự toán này?'
 						placement='topRight'
 					>
@@ -98,20 +98,20 @@ const YKienNoiBoDuToanPage = (props: { isYeuCauChinhSua?: boolean }) => {
 					</Popconfirm>
 				</>
 			),
-			hide: isYeuCauChinhSua,
 		},
 	];
 
 	return (
 		<>
-			<div className='fw500'>Danh sách ý kiến dự toán</div>
+			<div className='fw500' style={{ marginBottom: 12 }}>
+				Danh sách ý kiến dự toán
+			</div>
 			<TableBase
 				getData={getData}
 				columns={columns}
 				dependencies={[page, limit, recKHHĐ?._id]}
 				Form={Form}
 				formProps={{ getData }}
-				buttons={{ create: false }}
 				modelName='kehoachnam.ykiendutoankinhphi'
 				title='Ý kiến dự toán kinh phí'
 				hideCard

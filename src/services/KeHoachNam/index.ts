@@ -48,11 +48,20 @@ export async function postManyDuToan(keHoachHoatDongId: string, payLoad: any) {
 }
 
 export async function putGhiChuDuToanKinhPhi(idDuToanKinhPhi: string, payLoad: any) {
-	return axios.put(`${ipSlink}/du-toan-kinh-phi/${idDuToanKinhPhi}/ghi-chu`, payLoad);
+	return axios.put(`${ipSlink}/du-toan-kinh-phi/${idDuToanKinhPhi}/duyet`, payLoad);
 }
 
 export async function getThongKeTaiChinhKHHĐ(payload?: { condition?: any; filters?: any[] }) {
 	return axios.get(`${ipSlink}/ke-hoach-hoat-dong-nam/thong-ke/tai-chinh`, { params: payload });
+}
+
+export async function dieuPhoiLanhLaoDuyet(idKHHĐ: string, payLoad: any) {
+	return axios.put(`${ipSlink}/du-toan-kinh-phi/ke-hoach-hoat-dong/${idKHHĐ}/dieu-phoi`, payLoad);
+}
+
+//Thống kê trạng thái dự toán theo đợt kế hoạch năm
+export async function thongKeTrangThaiKinhPhi(idDot: string) {
+	return axios.get(`${ipSlink}/du-toan-kinh-phi/dot/${idDot}/thong-ke`);
 }
 
 //Dự toán kinh phí

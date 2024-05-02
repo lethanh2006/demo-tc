@@ -69,3 +69,17 @@ export const fieldTThongKeDuToanKinhPhi: Record<any, keyof KeHoachNam.IThongKeTa
 	[ETrangThaiKeHoachHoatDong.DU_THAO]: 'duThao',
 	[ETrangThaiKeHoachHoatDong.YEU_CAU_CHINH_SUA]: 'yeuCauChinhSua',
 };
+
+export enum EDoiTuongKinhPhi {
+	SINH_VIEN = 'SINH_VIEN',
+	GIANG_VIEN = 'GIANG_VIEN',
+	CAN_BO = 'CAN_BO',
+	KHAC = 'KHAC',
+}
+
+export const mapDoiTuongKinhPhi: Record<EDoiTuongKinhPhi, string> = {
+	[EDoiTuongKinhPhi.SINH_VIEN]: 'Sinh viên',
+	[EDoiTuongKinhPhi.GIANG_VIEN]: 'Giảng viên',
+	[EDoiTuongKinhPhi.CAN_BO]: 'Cán bộ',
+	[EDoiTuongKinhPhi.KHAC]: 'Khác',
+};

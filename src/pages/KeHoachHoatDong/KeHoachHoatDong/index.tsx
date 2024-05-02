@@ -1,8 +1,10 @@
 import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
+import { EOperatorType } from '@/components/Table/constant';
 import { type IColumn } from '@/components/Table/typing';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
+import SelectAllNhanSu from '@/pages/ToChucNhanSu/NhanSu/SelectAllNhanSu';
 import { exportKeHoachHoatDong } from '@/services/KeHoachNam';
 import {
 	ELoaiPhongBan,
@@ -18,28 +20,57 @@ import {
 	MenuOutlined,
 	MessageOutlined,
 	RollbackOutlined,
+	SendOutlined,
 	UnorderedListOutlined,
 } from '@ant-design/icons';
 import { Modal, Popover, Space, Tag } from 'antd';
 import fileDownload from 'js-file-download';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotKeHoachNam from '../DotKeHoachNam/Select';
 import YKienNoiBoDuToanPage from './DuToanKinhPhi/YKienNoiBoDuToan';
 import CardFormKeHoachHoatDong from './components/CardForm';
 import ConfirmDuyetKeHoachHoatDong from './components/ModalDuyet';
+import ModalGuiLanhDaoDuyet from './components/ModalGuiLanhDao';
 import ModalYKienHeHoachHoatDong from './components/ModalYKien';
+import StatKeHoachHoatDong from './components/Stat';
 
 const KeHoachHoatDongPage = () => {
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
 	const { getModel, page, limit, handleView, handleEdit, setRecord } = useModel('kehoachnam.kehoachhoatdong');
+	const { thongKeTrangThaiKinhPhiModel } = useModel('kehoachnam.dutoankinhphi');
+	const { getThongTinCaNhan, dataUser } = useModel('tochucnhansu.nhansu');
 	const [visibleDuyet, setVisibleDuyet] = useState<boolean>(false);
 	const [trangThaiDuyet, setTrangThaiDuyet] = useState<ETrangThaiKeHoachHoatDong>();
 	const [visibleYKien, setVisibleYKien] = useState<boolean>(false);
 	const [visibleGhiChu, setVisibleGhiChu] = useState<boolean>(false);
+	const [visibleGuiDuyet, setVisibleGuiDuyet] = useState<boolean>(false);
+	const filter = [
+		{
+			active: true,
+			field: 'thongTinChuyenVienDuyet.ssoId',
+			operator: EOperatorType.INCLUDE,
+			values: [dataUser?.ssoId],
+		},
+	];
+
+	useEffect(() => {
+		getThongTinCaNhan();
+	}, []);
 
 	const getData = () =>
-		getModel(undefined, undefined, undefined, undefined, undefined, `dot/${recDotKeHoachNam?._id}/phong-tai-chinh`);
+		recDotKeHoachNam?._id &&
+		dataUser?.ssoId &&
+		getModel(
+			undefined,
+			dataUser?.donViViTri?.capChucVu === 'Trưởng' || dataUser?.donViViTri?.capChucVu === 'Phó'
+				? undefined
+				: (filter as any),
+			undefined,
+			undefined,
+			undefined,
+			`dot/${recDotKeHoachNam?._id}/phong-tai-chinh`,
+		);
 
 	const onCell = (record: KeHoachNam.IKeHoachHoatDong) => ({
 		onClick: () => handleView(record),
@@ -96,6 +127,15 @@ const KeHoachHoatDongPage = () => {
 			filterType: 'customselect',
 			filterCustomSelect: <SelectDonVi multiple />,
 			onCell,
+		},
+		{
+			title: 'Chuyên viên TC',
+			dataIndex: 'thongTinChuyenVienDuyet.ssoId',
+			align: 'center',
+			width: 150,
+			render: (val, rec) => rec?.thongTinChuyenVienDuyet?.hoTen,
+			filterType: 'customselect',
+			filterCustomSelect: <SelectAllNhanSu condition={{ maDonViChinh: '08' }} multiple />,
 		},
 		{
 			title: 'Thời gian',
@@ -187,6 +227,17 @@ const KeHoachHoatDongPage = () => {
 								/>
 
 								<ButtonExtend
+									disabled={record?.phongTaiChinhDuyet === ETrangThaiKeHoachHoatDong.DA_DUYET}
+									onClick={() => {
+										setRecord(record);
+										setVisibleGuiDuyet(true);
+									}}
+									tooltip='Gửi lãnh đạo duyệt'
+									type='link'
+									icon={<SendOutlined />}
+								/>
+
+								<ButtonExtend
 									tooltip='Tải xuống'
 									type='link'
 									onClick={() => handleExport(record)}
@@ -274,7 +325,7 @@ const KeHoachHoatDongPage = () => {
 				getData={getData}
 				columns={columns}
 				params={{ idDotXayDungKeHoachNam: recDotKeHoachNam?._id }}
-				dependencies={[page, limit, recDotKeHoachNam?._id]}
+				dependencies={[page, limit, recDotKeHoachNam?._id, dataUser?.ssoId]}
 				Form={CardFormKeHoachHoatDong}
 				formProps={{ getData }}
 				widthDrawer={1000}
@@ -282,20 +333,28 @@ const KeHoachHoatDongPage = () => {
 				modelName='kehoachnam.kehoachhoatdong'
 				title='Kế hoạch hoạt động'
 			>
-				<Space wrap style={{ marginBottom: 12 }}>
-					<SelectDotKeHoachNam
-						isSetRecord
-						style={{ width: 250 }}
-						value={recDotKeHoachNam?._id}
-						onChange={(val) => setRecDotKeKhoachNam(danhSach.find((item) => item._id === val))}
-					/>
-				</Space>
+				<>
+					<Space wrap style={{ marginBottom: 12 }}>
+						<SelectDotKeHoachNam
+							isSetRecord
+							style={{ width: 250 }}
+							value={recDotKeHoachNam?._id}
+							onChange={(val) => setRecDotKeKhoachNam(danhSach.find((item) => item._id === val))}
+						/>
+					</Space>
+					{dataUser?.donViViTri?.capChucVu === 'Trưởng' || dataUser?.donViViTri?.capChucVu === 'Phó' ? (
+						<StatKeHoachHoatDong />
+					) : null}
+				</>
 			</TableBase>
 			<ConfirmDuyetKeHoachHoatDong
 				visibleForm={visibleDuyet}
 				setVisibleForm={setVisibleDuyet}
 				trangThai={trangThaiDuyet}
-				onOk={() => getData()}
+				onOk={() => {
+					getData();
+					thongKeTrangThaiKinhPhiModel(recDotKeHoachNam?._id ?? '');
+				}}
 			/>
 
 			<ModalYKienHeHoachHoatDong visibleForm={visibleYKien} setVisibleForm={setVisibleYKien} />
@@ -310,6 +369,14 @@ const KeHoachHoatDongPage = () => {
 			>
 				<YKienNoiBoDuToanPage />
 			</Modal>
+			<ModalGuiLanhDaoDuyet
+				visibleForm={visibleGuiDuyet}
+				setVisibleForm={setVisibleGuiDuyet}
+				onOk={() => {
+					getData();
+					thongKeTrangThaiKinhPhiModel(recDotKeHoachNam?._id ?? '');
+				}}
+			/>
 		</>
 	);
 };

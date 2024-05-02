@@ -3,6 +3,7 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import { exportDuToanKinhPhi, taiBieuMauImportDuToanKinhPhi } from '@/services/KeHoachNam';
+import { EDoiTuongKinhPhi, mapDoiTuongKinhPhi } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { inputFormat } from '@/utils/utils';
 import {
@@ -21,8 +22,8 @@ import _ from 'lodash';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import FormDuToanKinhPhi from './Form';
-import ModalGhiChu from './ModalGhiChu';
-import ModalImportDuToanKinhPhi from './ModalImport';
+import ModalGhiChu from './components/ModalGhiChu';
+import ModalImportDuToanKinhPhi from './components/ModalImport';
 
 const FormItemDuToanKinhPhi = (props: {
 	value?: any[];
@@ -99,7 +100,7 @@ const FormItemDuToanKinhPhi = (props: {
 		}
 	};
 
-	const columns: IColumn<KeHoachNam.IDuToanKinhPhi & { index: number }>[] = [
+	const columns: IColumn<any & { index: number }>[] = [
 		{
 			title: 'Hoạt động',
 			dataIndex: 'hoatDong',
@@ -164,6 +165,18 @@ const FormItemDuToanKinhPhi = (props: {
 			onCell,
 		},
 		{
+			title: 'Đối tượng',
+			dataIndex: 'doiTuongThi',
+			width: 120,
+			render: (val, rec) => mapDoiTuongKinhPhi[val as EDoiTuongKinhPhi],
+			filterType: 'select',
+			filterData: Object.values(EDoiTuongKinhPhi).map((item) => ({
+				label: mapDoiTuongKinhPhi[item],
+				value: item,
+			})),
+			onCell,
+		},
+		{
 			title: 'Tiến độ hoàn thành',
 			dataIndex: 'tienDoHoanThanh',
 			width: 120,
@@ -193,6 +206,25 @@ const FormItemDuToanKinhPhi = (props: {
 					placement='left'
 					content={
 						<>
+							{/* <ButtonExtend
+								tooltip='Duyệt'
+								type='link'
+								className='text-success'
+								// onClick={() => {
+								// 	setRecord(rec);
+								// 	setVisibleGhiChu(true);
+								// }}
+								icon={<CheckOutlined />}
+							/>
+							<ButtonExtend
+								tooltip='Gửi'
+								type='link'
+								onClick={() => {
+									setRecord(rec);
+									setVisibleDonVi(true);
+								}}
+								icon={<SendOutlined />}
+							/> */}
 							<ButtonExtend
 								tooltip='Ghi chú nội bộ'
 								type='link'
@@ -222,6 +254,9 @@ const FormItemDuToanKinhPhi = (props: {
 
 	return (
 		<>
+			{/* <div style={{ marginBottom: 12 }}>
+				<StatDuToanKinhPhi />
+			</div> */}
 			<TableStaticData
 				data={value}
 				columns={columns}
