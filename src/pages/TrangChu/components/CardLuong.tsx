@@ -166,6 +166,7 @@ const ChartLuong = (
 						value: val,
 						label: `Tháng ${val}`,
 					}))}
+					style={{ width: 150 }}
 				/>
 				<MyDatePicker
 					value={moment().set({ year: dataNam })}
@@ -202,7 +203,7 @@ const ChartLuong = (
 							height={320}
 							otherOptions={{ legend: { position: 'bottom', show: true } }}
 							formatY={tienVietNam}
-              colors={['#27AE60', '#BA4A00', '#3498DB']}
+							colors={['#27AE60', '#BA4A00', '#3498DB']}
 						/>
 					</Pane>
 
@@ -259,7 +260,7 @@ const ChartLuong = (
 									shared: true,
 									intersect: false,
 									inverseOrder: true,
-									// x: { formatter: (xval) => mapKhoanThu?.[xval]?.name ?? xval },
+									y: { formatter: (val) => tienVietNam(val) },
 								},
 							}}
 						/>
@@ -291,7 +292,7 @@ const ChartLuong = (
 							height={320}
 							otherOptions={{ legend: { position: 'bottom', show: true } }}
 							formatY={tienVietNam}
-              colors={['#27AE60', '#BA4A00', '#3498DB', '#E67E22']}
+							colors={['#27AE60', '#BA4A00', '#3498DB', '#E67E22']}
 						/>
 					</Pane>
 
@@ -325,7 +326,7 @@ const ChartLuong = (
 									// color: 'orange',
 								},
 							]}
-              colors={['#27AE60', '#BA4A00', '#3498DB', '#E67E22']}
+							colors={['#27AE60', '#BA4A00', '#3498DB', '#E67E22']}
 							otherOptions={{
 								chart: {
 									stacked: true,
@@ -353,7 +354,7 @@ const ChartLuong = (
 									shared: true,
 									intersect: false,
 									inverseOrder: true,
-									// x: { formatter: (xval) => mapKhoanThu?.[xval]?.name ?? xval },
+									y: { formatter: (val) => tienVietNam(val) },
 								},
 							}}
 						/>
