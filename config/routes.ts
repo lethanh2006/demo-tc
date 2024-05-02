@@ -87,20 +87,35 @@
 				access: 'accessFilter',
 				maChucNang: 'tai-chinh|thu|phieu-thu',
 			},
+
 			{
-				name: 'LichSuThanhToan',
-				path: './lich-su-thanh-toan',
-				component: './TaiChinh/Thu/GiaoDich',
-				access: 'accessFilter',
-				maChucNang: 'tai-chinh|thu|lich-su-thanh-toan',
+				name: 'GiaoDich',
+				path: './giao-dich',
+				routes: [
+					{
+						name: 'LichSuThanhToan',
+						path: './lich-su-thanh-toan',
+						component: './TaiChinh/Thu/GiaoDich',
+						access: 'accessFilter',
+						maChucNang: 'tai-chinh|thu|lich-su-thanh-toan',
+					},
+					{
+						name: 'HoanTien',
+						path: './hoan-tien',
+						component: './TaiChinh/Thu/GiaoDich/HoanTien.tsx',
+						access: 'accessFilter',
+						maChucNang: 'tai-chinh|thu|lich-su-thanh-toan',
+					},
+					{
+						name: 'DoiSoat',
+						path: './doi-soat',
+						component: './TaiChinh/Thu/DoiSoat',
+						access: 'accessFilter',
+						maChucNang: 'tai-chinh|thu|doi-soat',
+					},
+				],
 			},
-			{
-				name: 'DoiSoat',
-				path: './doi-soat',
-				component: './TaiChinh/Thu/DoiSoat',
-				access: 'accessFilter',
-				maChucNang: 'tai-chinh|thu|doi-soat',
-			},
+
 			{
 				name: 'UuDaiThanhToan',
 				path: './uu-dai-thanh-toan',
