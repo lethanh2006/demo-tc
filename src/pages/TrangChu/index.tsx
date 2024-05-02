@@ -2,39 +2,31 @@ import useCheckAccess from '@/hooks/useCheckAccess';
 import { unitName } from '@/services/base/constant';
 import { Card, Col, Row, Segmented } from 'antd';
 import { useState } from 'react';
-import { useMediaQuery } from 'react-responsive';
-import SplitPane from 'react-split-pane';
-import Pane from 'react-split-pane/lib/Pane';
 import ChartLuong from './components/CardLuong';
-import CardThongKeChi from './components/CardThongKeChi';
+import CharThongKeKHHĐ from './components/CharThongKeKHHĐ';
 import ChartHinhThuc from './components/ChartHinhThuc';
 import ChartLoaiKhoanThu from './components/ChartLoaiKhoanThu';
 import './components/style.less';
-import CharThongKeKHHĐ from './components/CharThongKeKHHĐ';
 
 const TrangChuPage = () => {
 	const accessTrangChu = useCheckAccess('tai-chinh|trang-chu');
 	const [activeTabs, setActiveTabs] = useState<string>('thu');
-	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
-	const [paneSize, setPaneSize] = useState('66%');
-
-	const handlePaneSizeChange = (size: any) => setPaneSize(size[0]);
 
 	if (accessTrangChu)
 		return (
 			<>
 				<Segmented
 					style={{ marginBottom: 12 }}
-					onChange={(val) => {
-						setActiveTabs(val as string);
-					}}
+					onChange={(val) => setActiveTabs(val as string)}
 					value={activeTabs}
 					options={[
 						{ value: 'thu', label: 'Thu' },
 						{ value: 'chi', label: 'Chi' },
+						{ value: 'khhd', label: 'Kế hoạch HĐ' },
 					]}
 				/>
-				{activeTabs === 'thu' && (
+
+				{activeTabs === 'thu' ? (
 					<Row gutter={[16, 16]}>
 						<Col span={24}>
 							<ChartLoaiKhoanThu />
@@ -43,32 +35,26 @@ const TrangChuPage = () => {
 							<ChartHinhThuc />
 						</Col>
 					</Row>
-				)}
-				{activeTabs === 'chi' && (
+				) : activeTabs === 'chi' ? (
 					<Row gutter={[16, 16]}>
-						<Col span={24}>
-							<CardThongKeChi />
-						</Col>
 						<Col span={24}>
 							<ChartLuong />
 						</Col>
 					</Row>
-				)}
+				) : activeTabs === 'khhd' ? (
+					<CharThongKeKHHĐ />
+				) : null}
+			</>
+		);
 
-				<CharThongKeKHHĐ />
-			</>
-		);
-	else
-		return (
-			<>
-				<Card bodyStyle={{ height: '100%' }}>
-					<div className='home-welcome'>
-						<h1 className='title'>PHÂN HỆ TÀI CHÍNH</h1>
-						<h2 className='sub-title'>HỆ THỐNG CHUYỂN ĐỔI SỐ - {unitName.toUpperCase()}</h2>
-					</div>
-				</Card>
-			</>
-		);
+	return (
+		<Card bodyStyle={{ height: '100%' }}>
+			<div className='home-welcome'>
+				<h1 className='title'>PHÂN HỆ TÀI CHÍNH</h1>
+				<h2 className='sub-title'>HỆ THỐNG PHẦN MỀM CHỈ ĐẠO, ĐIỀU HÀNH - {unitName.toUpperCase()}</h2>
+			</div>
+		</Card>
+	);
 };
 
 export default TrangChuPage;

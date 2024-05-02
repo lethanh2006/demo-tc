@@ -1,5 +1,5 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
-import { tienVietNamRutGon } from '@/utils/utils';
+import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
 import { Segmented, Spin } from 'antd';
 import _ from 'lodash';
 import { useState } from 'react';
@@ -64,7 +64,12 @@ const ChartKhoaNganh = () => {
 								},
 							],
 							legend: { show: false },
-							tooltip: { shared: true, intersect: false, inverseOrder: true },
+							tooltip: {
+								shared: true,
+								intersect: false,
+								inverseOrder: true,
+								y: { formatter: (val) => tienVietNam(val) },
+							},
 						}}
 					/>
 				</>

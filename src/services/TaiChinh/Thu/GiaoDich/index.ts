@@ -45,3 +45,9 @@ export async function postThongTinMomo(payload: { identityCode: string; redirect
 export async function postAcceptRefund(payload: { identityCodeList: string[]; ghiChu?: string }) {
 	return axios.post(`${ip3}/transaction/accept/refund`, payload);
 }
+
+// THANH TOÁN TỰ ĐỘNG
+
+export async function postThanhToanFull(payload: { billIdentityCode: string[] }) {
+	return axios.post(`${ip3}/transaction/generate/internal/full`, payload);
+}
