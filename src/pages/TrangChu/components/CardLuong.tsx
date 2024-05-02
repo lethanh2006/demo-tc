@@ -237,7 +237,7 @@ const ChartLuong = (
 										stacked: true,
 									},
 									yaxis: {
-										labels: { formatter: (val) => tienVietNam(val, '') },
+										labels: { formatter: (val) => tienVietNam(val) },
 									},
 									plotOptions: { bar: { columnWidth: '20%' } },
 									responsive: [
@@ -333,7 +333,7 @@ const ChartLuong = (
 										stacked: true,
 									},
 									yaxis: {
-										labels: { formatter: (val) => tienVietNam(val, '') },
+										labels: { formatter: (val) => tienVietNam(val) },
 									},
 									plotOptions: { bar: { columnWidth: '20%' } },
 									responsive: [
