@@ -1,18 +1,20 @@
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import TinyEditor from '@/components/TinyEditor';
 import FormItemUrlOrUpload from '@/components/Upload/FormItemUrlOrUpload';
+import {
+	colorTrangThaiKeHoachHoatDong,
+	mapTrangThaiKeHoachHoatDong,
+	type ETrangThaiKeHoachHoatDong,
+} from '@/services/KeHoachNam/constants';
 import { ArrowLeftOutlined, ArrowRightOutlined } from '@ant-design/icons';
-import { Checkbox, Col, Descriptions, Divider, Form, Input, Row, Steps, Tag, message } from 'antd';
+import { Checkbox, Col, Descriptions, Divider, Form, Input, InputNumber, Row, Steps, Tag, message } from 'antd';
+import { useWatch } from 'antd/lib/form/Form';
+import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormItemYeuCauKeHoachNam from '../../KeHoachNam/YeuCauKeHoachNam/FormItemYeuCau';
 import FormItemDuToanKinhPhi from '../DuToanKinhPhi/FormItemDuToanKinhPhi';
 import FormItemToChucCongViec from '../ToChucCongViec/FormItemCongViec';
-import {
-	type ETrangThaiKeHoachHoatDong,
-	colorTrangThaiKeHoachHoatDong,
-	mapTrangThaiKeHoachHoatDong,
-} from '@/services/KeHoachNam/constants';
 
 const FormKeHoachHoatDong = (props: any) => {
 	const [form] = Form.useForm();
@@ -21,14 +23,27 @@ const FormKeHoachHoatDong = (props: any) => {
 		useModel('kehoachnam.kehoachhoatdong');
 	const { record: recDotKeHoachNam } = useModel('kehoachnam.dotkehoachnam');
 	const [currentStep, setCurrentStep] = useState(0);
+	const danhSachDuToanKinhPhi = useWatch('danhSachDuToanKinhPhi', form);
+
+	const tongTien = _.sumBy(
+		danhSachDuToanKinhPhi,
+		(item: any) => (item?.soLuongNguoi ?? 1) * (item?.soLuongNgay ?? 1) * (item?.soLuongKhac ?? 1) * item?.dinhMuc,
+	);
 
 	useEffect(() => {
 		if (record?._id) {
+			const initialValues = record.thongTinPhanBoNguonKinhPhi?.map((item) => ({
+				maNguonKinhPhi: item?.maNguonKinhPhi,
+				tenNguonKinhPhi: item?.tenNguonKinhPhi,
+				kinhPhiPhanBo: item?.kinhPhiPhanBo,
+			}));
+
 			form.setFieldsValue({
 				danhSachDuToanKinhPhi: record?.danhSachDuToanKinhPhi,
+				thongTinPhanBoNguonKinhPhi: initialValues,
 			});
 		}
-	}, [record?._id]);
+	}, [JSON.stringify(record)]);
 
 	const onChangeStep = (step: number) => {
 		setCurrentStep(step);
@@ -37,6 +52,14 @@ const FormKeHoachHoatDong = (props: any) => {
 	const onFinish = async (values: any) => {
 		if (!values.danhSachDuToanKinhPhi?.length) {
 			return message.error('Không được để trống danh sách dự trù kinh phí');
+		}
+
+		const sumKinhPhiPhanBo = values?.thongTinPhanBoNguonKinhPhi?.reduce((acc: number, item: any) => {
+			return acc + (item?.kinhPhiPhanBo || 0);
+		}, 0);
+
+		if (sumKinhPhiPhanBo !== tongTien) {
+			return message.error('Tổng số tiền phân bổ phải bằng tổng tiền dự toán kinh phí.');
 		}
 
 		const data = {
@@ -49,6 +72,7 @@ const FormKeHoachHoatDong = (props: any) => {
 			keHoachNamPhongBan: false,
 			keHoachHoatDongNam: {
 				...record,
+				thongTinPhanBoNguonKinhPhi: values.thongTinPhanBoNguonKinhPhi,
 			},
 			danhSachCongViecCuThe: record?.danhSachCongViecCuThe?.map((item: any, index: number) => ({
 				...item,
@@ -219,9 +243,45 @@ const FormKeHoachHoatDong = (props: any) => {
 					</Col>
 				</Row>
 
-				<Form.Item name='danhSachDuToanKinhPhi' hidden={currentStep === 0 || currentStep === 1}>
-					<FormItemDuToanKinhPhi disabled={isView} />
-				</Form.Item>
+				<Row gutter={[12, 0]} hidden={currentStep === 0 || currentStep === 1}>
+					<Col span={24}>
+						<Form.Item name='danhSachDuToanKinhPhi'>
+							<FormItemDuToanKinhPhi disabled={isView} />
+						</Form.Item>
+					</Col>
+
+					<Col span={24}>
+						<div className='fw500' style={{ marginBottom: 12 }}>
+							Phân bổ nguồn kinh phí
+						</div>
+						<Row gutter={[12, 0]}>
+							{record?.keHoachNam?.nguonKinhPhi?.map((item, index) => (
+								<>
+									<Col xs={24} md={12}>
+										<Form.Item name={['thongTinPhanBoNguonKinhPhi', index, 'kinhPhiPhanBo']} label={item?.ten}>
+											<InputNumber
+												formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+												min={0}
+												style={{ width: '100%' }}
+												placeholder={`Nhập dự toán ${item?.ten}`}
+											/>
+										</Form.Item>
+										<Form.Item
+											initialValue={item?.ma}
+											name={['thongTinPhanBoNguonKinhPhi', index, 'maNguonKinhPhi']}
+											hidden
+										/>
+										<Form.Item
+											initialValue={item?.ten}
+											name={['thongTinPhanBoNguonKinhPhi', index, 'tenNguonKinhPhi']}
+											hidden
+										/>
+									</Col>
+								</>
+							))}
+						</Row>
+					</Col>
+				</Row>
 
 				<Row gutter={12} style={{ marginTop: 18 }}>
 					<Col span={12} style={{ textAlign: 'right' }}>

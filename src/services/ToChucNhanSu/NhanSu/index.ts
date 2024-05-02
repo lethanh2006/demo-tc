@@ -1,0 +1,6 @@
+import { ipNhanSu } from '@/utils/ip';
+import axios from 'axios';
+
+export async function getThongTinNhanSu() {
+	return axios.get(`${ipNhanSu}/thong-tin-nhan-su/me`);
+}

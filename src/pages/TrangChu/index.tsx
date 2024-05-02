@@ -2,15 +2,24 @@ import useCheckAccess from '@/hooks/useCheckAccess';
 import { unitName } from '@/services/base/constant';
 import { Card, Col, Row, Segmented } from 'antd';
 import { useState } from 'react';
+import { useMediaQuery } from 'react-responsive';
+import SplitPane from 'react-split-pane';
+import Pane from 'react-split-pane/lib/Pane';
 import ChartLuong from './components/CardLuong';
 import CardThongKeChi from './components/CardThongKeChi';
 import ChartHinhThuc from './components/ChartHinhThuc';
 import ChartLoaiKhoanThu from './components/ChartLoaiKhoanThu';
 import './components/style.less';
+import CharThongKeKHHĐ from './components/CharThongKeKHHĐ';
 
 const TrangChuPage = () => {
 	const accessTrangChu = useCheckAccess('tai-chinh|trang-chu');
 	const [activeTabs, setActiveTabs] = useState<string>('thu');
+	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
+	const [paneSize, setPaneSize] = useState('66%');
+
+	const handlePaneSizeChange = (size: any) => setPaneSize(size[0]);
+
 	if (accessTrangChu)
 		return (
 			<>
@@ -38,8 +47,16 @@ const TrangChuPage = () => {
 				{activeTabs === 'chi' && (
 					<Row gutter={[16, 16]}>
 						<Col span={24}>
-							<CardThongKeChi />
+							<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
+								<Pane initialSize={paneSize} minSize='50%'>
+									<CharThongKeKHHĐ />
+								</Pane>
+								<Pane minSize='300px'>
+									<CardThongKeChi />
+								</Pane>
+							</SplitPane>
 						</Col>
+
 						<Col span={24}>
 							<ChartLuong />
 						</Col>

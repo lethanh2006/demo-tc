@@ -1,4 +1,4 @@
-import type { EDonViTinh, ELoaiPhongBan, EYKienDuToanKinhPhi } from './constants';
+import type { EDoiTuongKinhPhi, ELoaiPhongBan, EYKienDuToanKinhPhi } from './constants';
 
 declare module KeHoachNam {
 	export interface IRecord {
@@ -95,7 +95,15 @@ declare module KeHoachNam {
 		thongTinNguoiTao: ThongTinNguoiTao;
 		donViDauMoi: TDonVi;
 		thongTinLanhDaoDonViDuyet: TThongTinLanhDaoDonViDuyet;
+		thongTinPhanBoNguonKinhPhi: TPhanBoKinhPhi[];
+		thongTinChuyenVienDuyet: TThongTinChuyenVienDuyet;
 	}
+
+	export type TPhanBoKinhPhi = {
+		maNguonKinhPhi: string;
+		tenNguonKinhPhi: string;
+		kinhPhiPhanBo: number;
+	};
 
 	export type ThongTinNguoiTao = {
 		hoTen: string;
@@ -160,10 +168,19 @@ declare module KeHoachNam {
 		tepDinhKem: string[] | null;
 		chungTuYeuCau: string;
 		info: string;
+		doiTuongThi: EDoiTuongKinhPhi;
+		thongTinChuyenVienDuyet: TThongTinChuyenVienDuyet;
 
 		//fake data
 		index: number;
 	}
+
+	export type TThongTinChuyenVienDuyet = {
+		ssoId: string;
+		hoTen: string;
+		maCanBo: string;
+		thoiGianDuyet: Date;
+	};
 
 	export type TCaNhanPhoiHop = {
 		nhanSuSsoId: string;
@@ -204,9 +221,16 @@ declare module KeHoachNam {
 	export interface IThongKeTaiChinh {
 		choDuyet: number;
 		daDuyet: number;
-		danhSachLinhVuc: TThongKeLinhVucTaiChinh[];
 		duThao: number;
 		yeuCauChinhSua: number;
+		danhSachLinhVuc: TThongKeLinhVucTaiChinh[];
+		danhSachNguonKinhPhi: TThongKeNguonKinhPhi[];
+		thongKeTheoDoiTuong: {
+			chiCanBo: number;
+			chiGiangVien: number;
+			chiKhac: number;
+			chiSinhVien: number;
+		};
 	}
 
 	export type TThongKeLinhVucTaiChinh = {
@@ -214,4 +238,17 @@ declare module KeHoachNam {
 		tenLinhVuc: string;
 		tongTien: number;
 	};
+
+	export type TThongKeNguonKinhPhi = {
+		ma: string;
+		soTien: number;
+		ten: string;
+	};
+
+	export interface IThongKeKeHoachHoatDong {
+		chuaDieuPhoi: number;
+		chuaDuyet: number;
+		daDuyet: number;
+		yeuCauChinhSua: number;
+	}
 }
