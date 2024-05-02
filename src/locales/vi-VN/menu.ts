@@ -38,8 +38,6 @@ export default {
 	'menu.Quy': 'Thông tin quỹ',
 	'menu.BaoCaoThongKe': 'Báo cáo thống kê',
 
-	'menu.KeHoachHoatDong': 'Kế hoạch hoạt động',
-
 	'menu.BangLuong': 'Bảng lương',
 	'menu.BangLuong.PhaseSecond': 'Bảng lương (đợt 2)',
 	'menu.BangLuong.BangLuong': 'Bảng lương (đợt 1)',

@@ -263,16 +263,6 @@
 		],
 	},
 
-	//Kế hoạch hoạt động
-	{
-		name: 'KeHoachHoatDong',
-		path: './ke-hoach-hoat-dong',
-		icon: 'OrderedListOutlined',
-		access: 'accessFilter',
-		maChucNang: 'tai-chinh|ke-hoach-hoat-dong',
-		component: './KeHoachHoatDong/KeHoachHoatDong',
-	},
-
 	//DICH VU HANH CHINH
 	{
 		path: 'quan-ly-don',
