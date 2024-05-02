@@ -5,7 +5,7 @@ import { EOperatorType } from '@/components/Table/constant';
 import SelectNguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/Select';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
-import { tienVietNamRutGon } from '@/utils/utils';
+import {tienVietNam, tienVietNamRutGon} from '@/utils/utils';
 import { Card, Empty, Select, Space, Spin } from 'antd';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
@@ -203,7 +203,7 @@ const ChartLuong = (
 								yLabel={['Số tiền']}
 								height={320}
 								otherOptions={{ legend: { position: 'bottom', show: dataHienThi.length <= 5 } }}
-								formatY={tienVietNamRutGon}
+								formatY={tienVietNam}
 							/>
 						</Pane>
 
@@ -237,7 +237,7 @@ const ChartLuong = (
 										stacked: true,
 									},
 									yaxis: {
-										labels: { formatter: (val) => tienVietNamRutGon(val, '') },
+										labels: { formatter: (val) => tienVietNam(val, '') },
 									},
 									plotOptions: { bar: { columnWidth: '20%' } },
 									responsive: [
@@ -293,7 +293,7 @@ const ChartLuong = (
 								yLabel={['Số tiền']}
 								height={320}
 								otherOptions={{ legend: { position: 'bottom', show: dataHienThi.length <= 5 } }}
-								formatY={tienVietNamRutGon}
+								formatY={tienVietNam}
 							/>
 						</Pane>
 
@@ -333,7 +333,7 @@ const ChartLuong = (
 										stacked: true,
 									},
 									yaxis: {
-										labels: { formatter: (val) => tienVietNamRutGon(val, '') },
+										labels: { formatter: (val) => tienVietNam(val, '') },
 									},
 									plotOptions: { bar: { columnWidth: '20%' } },
 									responsive: [
