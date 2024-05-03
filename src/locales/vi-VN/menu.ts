@@ -20,8 +20,10 @@ export default {
 	'menu.Thu.DotThu': 'Đợt thu',
 	'menu.Thu.PhieuThu': 'Phiếu thu',
 	'menu.Thu.CongNoSinhVien': 'Công nợ sinh viên',
-	'menu.Thu.DoiSoat': 'Đối soát số dư',
-	'menu.Thu.LichSuThanhToan': 'Lịch sử giao dịch',
+	'menu.Thu.GiaoDich': 'Giao dịch',
+	'menu.Thu.GiaoDich.DoiSoat': 'Đối soát số dư',
+	'menu.Thu.GiaoDich.HoanTien': 'Hoàn trả',
+	'menu.Thu.GiaoDich.LichSuThanhToan': 'Lịch sử giao dịch',
 
 	'menu.Chi': 'Thông tin chi',
 	'menu.Chi.MucChi': 'Mức chi',
@@ -35,8 +37,6 @@ export default {
 
 	'menu.Quy': 'Thông tin quỹ',
 	'menu.BaoCaoThongKe': 'Báo cáo thống kê',
-
-	'menu.KeHoachHoatDong': 'Kế hoạch hoạt động',
 
 	'menu.BangLuong': 'Bảng lương',
 	'menu.BangLuong.PhaseSecond': 'Bảng lương (đợt 2)',

@@ -4,6 +4,8 @@ import {
 	getConfigMomo,
 	getSoDuViSinhVien,
 	huyGiaoDich,
+	postAcceptRefund,
+	postThanhToanFull,
 	postThongTinMomo,
 	thongKeSoLuongGiaoDich,
 	thongKeTheoHinhThucThanhToan,
@@ -128,6 +130,36 @@ export default () => {
 		}
 	};
 
+	const xacNhanHoanTienModel = async (payload: { identityCodeList: string[]; ghiChu?: string }): Promise<unknown> => {
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const res = await postAcceptRefund(payload);
+			message.success('Hoàn tiền thành công');
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
+	const thanhToanTuDongModel = async (payload: { billIdentityCode: string[] }): Promise<unknown> => {
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const res = await postThanhToanFull(payload);
+			message.success('Cập nhật thành công');
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
 	return {
 		...objInit,
 		getSoDuViSinhVienModel,
@@ -144,5 +176,7 @@ export default () => {
 		getMomoConfigModel,
 		thanhToanMomoModel,
 		huyGiaoDichModel,
+		xacNhanHoanTienModel,
+		thanhToanTuDongModel,
 	};
 };

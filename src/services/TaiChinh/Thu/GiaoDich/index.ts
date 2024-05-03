@@ -39,3 +39,15 @@ export async function getConfigMomo() {
 export async function postThongTinMomo(payload: { identityCode: string; redirectUrl: string }) {
 	return axios.post(`${ip3}/momo/payment-url`, { ...payload, requestType: 'captureWallet' });
 }
+
+// CHẤP NHẬN HOÀN TRẢ
+
+export async function postAcceptRefund(payload: { identityCodeList: string[]; ghiChu?: string }) {
+	return axios.post(`${ip3}/transaction/accept/refund`, payload);
+}
+
+// THANH TOÁN TỰ ĐỘNG
+
+export async function postThanhToanFull(payload: { billIdentityCode: string[] }) {
+	return axios.post(`${ip3}/transaction/generate/internal/full`, payload);
+}

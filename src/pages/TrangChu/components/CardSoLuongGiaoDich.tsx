@@ -80,7 +80,6 @@ const CardSoLuongGiaoDich = () => {
 			{dataHienThi.length ? (
 				<ColumnChart
 					yLabel={['Số tiền']}
-					formatY={(val) => tienVietNam(val ?? 0)}
 					xAxis={dataHienThi?.map((item) => item.title ?? '')}
 					yAxis={[dataHienThi?.map((item) => item.totalAmount ?? 0)]}
 					showTotal
@@ -105,6 +104,7 @@ const CardSoLuongGiaoDich = () => {
 						tooltip: {
 							shared: true,
 							intersect: false,
+							y: { formatter: (val) => tienVietNam(val) },
 						},
 					}}
 				/>

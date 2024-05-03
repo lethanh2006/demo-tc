@@ -72,7 +72,7 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void }) => {
 
 				<Col span={24} md={12}>
 					<Form.Item name='maHocKy' label='Kỳ học' rules={[...rules.required]}>
-						<SelectHocKy />
+						<SelectHocKy selectMa />
 					</Form.Item>
 				</Col>
 				<Col span={24} md={12}>
