@@ -90,7 +90,7 @@ const FormThemMoi = () => {
 				if (!isNaN(item.giaTri) && item.giaTri) {
 					formulaString += item.giaTri + ' ';
 				} else {
-					if (item.loaiGiaTri) {
+					if (item.loaiGiaTri&&!item.maDanhMuc) {
 						formulaString += item.loaiGiaTri + ' ';
 					} else {
 						formulaString += item.maDanhMuc + ' ';
