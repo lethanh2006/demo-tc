@@ -5,7 +5,7 @@ import { EOperatorType } from '@/components/Table/constant';
 import SelectNguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/Select';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
-import { tienVietNamRutGon } from '@/utils/utils';
+import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
 import { Card, Empty, Space, Spin } from 'antd';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
@@ -175,6 +175,7 @@ const ChartLoaiKhoanThu = (
 										intersect: false,
 										inverseOrder: true,
 										// x: { formatter: (xval) => mapKhoanThu?.[xval]?.name ?? xval },
+										y: { formatter: (val) => tienVietNam(val) },
 									},
 								}}
 							/>
