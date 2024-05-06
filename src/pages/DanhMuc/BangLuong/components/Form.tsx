@@ -90,7 +90,7 @@ const FormThemMoi = () => {
 				if (!isNaN(item.giaTri) && item.giaTri) {
 					formulaString += item.giaTri + ' ';
 				} else {
-					if (item.loaiGiaTri&&!item.maDanhMuc) {
+					if (item.loaiGiaTri && !item.maDanhMuc) {
 						formulaString += item.loaiGiaTri + ' ';
 					} else {
 						formulaString += item.maDanhMuc + ' ';
@@ -331,7 +331,7 @@ const FormThemMoi = () => {
 									</Form.Item>
 								</Col>
 								<Col span={12}>
-									<Form.Item name={'ma'} label={'Mã'} rules={[...rules.required]}>
+									<Form.Item name={'ma'} label={'Mã'} rules={[...rules.required, ...rules.notTiengViet]}>
 										<Input placeholder={'Mã phụ cấp'} disabled={isView} />
 									</Form.Item>
 								</Col>

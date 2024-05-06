@@ -227,6 +227,12 @@ const rules = {
 			message: 'Bao gồm 9 hoặc 12 chữ số',
 		},
 	],
+	notTiengViet: [
+		{
+			pattern: new RegExp('[A-Z]|[a-z]/g'),
+			message: 'Không được sử dụng tiếng việt',
+		},
+	],
 	length: (len) => [
 		{
 			max: len,
