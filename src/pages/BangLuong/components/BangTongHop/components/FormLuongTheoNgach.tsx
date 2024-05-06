@@ -63,7 +63,7 @@ const FormBangLuong = (props: { idDonVi?: string,[key: string]: any }) => {
 	}, [record, visibleForm]);
 
 	return (
-		<Card title={'Lương theo ngạch bậc, phụ cấp'}>
+		<Card title={'Lương cơ sở'}>
 			<Form onFinish={onFinish} id={'FormLuongTheoNgach'} layout={'vertical'} form={form}>
 				<Row gutter={[12, 0]}>
 					<Col span={12} sm={24} lg={12}>
@@ -126,7 +126,7 @@ const FormBangLuong = (props: { idDonVi?: string,[key: string]: any }) => {
 
 									<Col span={12}>
 										<Form.Item
-											label={'Số tiền'}
+											label={'Thành tiền'}
 											tooltip={{
 												title: <div>{val?.congThuc}</div>,
 												icon: <InfoCircleOutlined />,
@@ -137,7 +137,7 @@ const FormBangLuong = (props: { idDonVi?: string,[key: string]: any }) => {
 												parser={inputParse}
 												formatter={inputFormat}
 												style={{ width: '100%' }}
-												placeholder={'Số tiền'}
+												placeholder={'Thành tiền'}
 												value={val?.tongTien}
 											/>
 										</Form.Item>

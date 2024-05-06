@@ -38,7 +38,7 @@ const CauHinhPhuCap = () => {
 								parser={inputParse}
 								style={{ width: '100%' }}
 								min={0}
-								placeholder={'Nhập lương cơ bản'}
+								placeholder={'Nhập Lương cơ sở'}
 							/>
 						</Form.Item>
 					</Col>

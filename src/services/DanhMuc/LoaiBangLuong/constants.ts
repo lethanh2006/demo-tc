@@ -24,7 +24,7 @@ export enum LoaiGiaTri {
 export const MapTitleLoaiGiaTri = {
 	[LoaiGiaTri.HE_SO]: 'Hệ số',
 	[LoaiGiaTri.TY_LE]: 'Tỷ lệ',
-	[LoaiGiaTri.LCB]: 'Lương cơ bản',
+	[LoaiGiaTri.LCB]: 'Lương cơ sở',
 	[LoaiGiaTri.CONG_THUC_TE]: 'Công thực tế',
 	[LoaiGiaTri.CONG_BASE]: 'Công cơ bản',
 	[LoaiGiaTri.HE_SO_LUONG]: 'Lương ngạch bậc',
@@ -37,7 +37,7 @@ export enum ETypeView {
 }
 
 export const MapETypeView = {
-	[ETypeView.LUONG_NGACH_BAC_PHU_CAP]: 'Lương cơ bản',
+	[ETypeView.LUONG_NGACH_BAC_PHU_CAP]: 'Lương cơ sở',
 	[ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO]: 'Làm thêm giờ',
 	[ETypeView.BANG_LUONG]: 'Tổng hợp',
 };

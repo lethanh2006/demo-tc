@@ -177,9 +177,9 @@ const ChartLuong = (
 					}}
 				/>
 			</Space>
-			<Divider style={{ marginTop: 24 }}>Lương cơ bản và làm thêm giờ</Divider>
+			<Divider style={{ marginTop: 24 }}>Lương cơ sở và làm thêm giờ</Divider>
 			{/*<div style={{fontSize:18,fontWeight:600,marginBottom:8}}>*/}
-			{/*  Thanh toán lương cơ bản và làm thêm giờ*/}
+			{/*  Thanh toán Lương cơ sở và làm thêm giờ*/}
 			{/*</div>*/}
 
 			<Spin spinning={loading}>
@@ -190,7 +190,7 @@ const ChartLuong = (
 						</div>
 						<DonutChart
 							showTotal
-							xAxis={['Lương cơ bản', 'Làm thêm giờ', 'Tiền PC và trợ cấp khác']}
+							xAxis={['Lương cơ sở', 'Làm thêm giờ', 'Tiền PC và trợ cấp khác']}
 							yAxis={[
 								[
 									dataThongKeByThang?.luongCoBan ?? 0,
@@ -216,7 +216,7 @@ const ChartLuong = (
 							xAxis={[...dataHienThiNam]}
 							series={[
 								{
-									name: 'Lương cơ bản',
+									name: 'Lương cơ sở',
 									data: dataLuongCoBan,
 									// color: 'var(--ant-success-color)',
 								},

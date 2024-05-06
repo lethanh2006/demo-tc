@@ -174,13 +174,13 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'thanhTien'} label={'Số tiền'}>
+						<Form.Item name={'thanhTien'} label={'Tổng tiền'}>
 							<InputNumber
 								disabled={true}
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
-								placeholder={'Số tiền'}
+								placeholder={'Tổng tiền'}
 							/>
 						</Form.Item>
 					</Col>

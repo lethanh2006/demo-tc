@@ -78,6 +78,16 @@ const PhuCapPage = (props: IProps) => {
 		},
 
 		//Phu cap an trua
+    {
+      title: 'Tổng tiền',
+      dataIndex: 'thanhTien',
+      width: 120,
+      hide: type !== ELoaiPhuCap.AN_TRUA,
+      align: 'right',
+      sortable: true,
+      onCell,
+      render: (val) => `${inputFormat(val ?? 0)} VND`,
+    },
 		{
 			title: 'Định mức',
 			dataIndex: 'dinhMuc',
@@ -107,18 +117,18 @@ const PhuCapPage = (props: IProps) => {
 			onCell,
 			render: (val) => `${val ? `${val} ngày` : ''}`,
 		},
-		{
-			title: 'Tổng tiền',
-			dataIndex: 'thanhTien',
-			width: 120,
-			hide: type !== ELoaiPhuCap.AN_TRUA,
-			align: 'right',
-			sortable: true,
-			onCell,
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
-		},
-		//tang them
 
+		//tang them
+    {
+      title: 'Tổng tiền',
+      dataIndex: 'thanhTien',
+      width: 120,
+      hide: type !== ELoaiPhuCap.TANG_THEM,
+      align: 'right',
+      sortable: true,
+      onCell,
+      render: (val) => `${inputFormat(val ?? 0)} VND`,
+    },
 		{
 			title: 'Mức tạm ứng tiền phụ cấp tăng thêm',
 			dataIndex: 'mucChi',
@@ -138,20 +148,21 @@ const PhuCapPage = (props: IProps) => {
 			onCell,
 			render: (val) => `${val}%`,
 		},
-		{
-			title: 'Tổng tiền',
-			dataIndex: 'thanhTien',
-			width: 120,
-			hide: type !== ELoaiPhuCap.TANG_THEM,
-			align: 'right',
-			sortable: true,
-			onCell,
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
-		},
+
 		//hoc vien
+    {
+      title: 'Tổng tiền',
+      dataIndex: 'thanhTien',
+      width: 120,
+      hide: type !== ELoaiPhuCap.HOC_VIEN,
+      align: 'right',
+      sortable: true,
+      onCell,
+      render: (val) => `${inputFormat(val ?? 0)} VND`,
+    },
 
 		{
-			title: 'PC Học viện(Tỷ lệ)',
+			title: 'Phụ cấp Học viện',
 			dataIndex: 'tyLe',
 			width: 150,
 			hide: type !== ELoaiPhuCap.HOC_VIEN,
@@ -170,16 +181,6 @@ const PhuCapPage = (props: IProps) => {
 			render: (val) => inputFormat(val ?? 0),
 		},
 
-		{
-			title: 'Tổng tiền',
-			dataIndex: 'thanhTien',
-			width: 120,
-			hide: type !== ELoaiPhuCap.HOC_VIEN,
-			align: 'right',
-			sortable: true,
-			onCell,
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
-		},
 
 		//quy che khoan
 
