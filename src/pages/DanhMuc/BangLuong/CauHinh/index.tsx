@@ -51,13 +51,13 @@ const CauHinh = () => {
 							<Form onFinish={onFinish} layout={'vertical'} form={form}>
 								<Row gutter={[12, 12]}>
 									<Col span={8}>
-										<Form.Item name={SettingKey.LUONG_CO_BAN} label={'Lương cơ bản'} rules={[...rules.required]}>
+										<Form.Item name={SettingKey.LUONG_CO_BAN} label={'Lương cơ sở'} rules={[...rules.required]}>
 											<InputNumber
 												formatter={inputFormat}
 												parser={inputParse}
 												style={{ width: '100%' }}
 												min={0}
-												placeholder={'Nhập lương cơ bản'}
+												placeholder={'Nhập Lương cơ sở'}
 											/>
 										</Form.Item>
 									</Col>{' '}

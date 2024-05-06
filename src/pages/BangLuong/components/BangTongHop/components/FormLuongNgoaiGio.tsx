@@ -157,7 +157,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 						</Form.Item>
 					</Col>
 					<Col span={12} sm={24} lg={12}>
-						<Form.Item name={'luongBaseThang'} label={'Tiền lương tháng (1)'}>
+						<Form.Item name={'luongBaseThang'} label={'Tiền lương tháng'}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
@@ -168,7 +168,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 						</Form.Item>
 					</Col>
 					<Col span={12} sm={24} lg={12}>
-						<Form.Item name={'luongNgayCongBase'} label={'Mức lương ngày (2)'}>
+						<Form.Item name={'luongNgayCongBase'} label={'Mức lương ngày'}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
@@ -179,7 +179,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 						</Form.Item>
 					</Col>
 					<Col span={12} sm={24} lg={12}>
-						<Form.Item name={'luongGioCongBase'} label={'Mức lương giờ (3)'}>
+						<Form.Item name={'luongGioCongBase'} label={'Mức lương giờ'}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
@@ -222,7 +222,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 								<Divider orientation={'left'}>{val?.loai}</Divider>
 								<Row gutter={[12, 0]}>
 									<Col span={12} sm={24} lg={12}>
-										<Form.Item name={`soGio|${val?.loai}`} label={'Số giờ (4)'}>
+										<Form.Item name={`soGio|${val?.loai}`} label={'Số giờ'}>
 											<InputNumber style={{ width: '100%' }} placeholder={'Số giờ'} disabled={isView} />
 										</Form.Item>
 									</Col>

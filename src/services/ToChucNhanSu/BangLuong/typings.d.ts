@@ -91,7 +91,7 @@ declare module BangLuong {
 	}
 	export interface IChiTietLuong {
 		tenPhuCapLuong: string; //'Lương ngạch bậc/Hợp đồng';
-		congThuc: string; //'Hệ số lương * LCB * ngày công thực tế/ngày công base';
+		congThuc: string; //'Hệ số lương * Lương cơ sở * ngày công thực tế/ngày công base';
 		heSo: number;
 		tyLe: number;
 		soThuTu: number;

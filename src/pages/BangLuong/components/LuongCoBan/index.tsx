@@ -4,7 +4,7 @@ import { Card } from 'antd';
 
 const LuongCoBan = () => {
 	return (
-		<Card title={'Lương cơ bản'}>
+		<Card title={'Lương cơ sở'}>
 			<BangTongHop typeView={ETypeView.LUONG_NGACH_BAC_PHU_CAP} notHasInit={true} />
 		</Card>
 	);
