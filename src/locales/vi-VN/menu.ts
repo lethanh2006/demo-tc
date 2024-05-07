@@ -27,6 +27,7 @@ export default {
 
 	'menu.Chi': 'Thông tin chi',
 	'menu.Chi.MucChi': 'Mức chi',
+	'menu.Chi.PhanCongChuyenVienKHHĐ': 'Phân công kế hoạch năm',
 	'menu.Chi.DuyetDuTooan': 'Duyệt dự toán KHHĐ',
 	'menu.Chi.DotChi': 'Đợt chi',
 	'menu.Chi.ChiTietChi': 'Chi tiết chi',

@@ -2,12 +2,29 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import TinyEditor from '@/components/TinyEditor';
 import FormItemUrlOrUpload from '@/components/Upload/FormItemUrlOrUpload';
 import {
+	EDoiTuongKinhPhi,
+	ETrangThaiDieuPhoiPhongTaiChinh,
 	colorTrangThaiKeHoachHoatDong,
+	mapDoiTuongKinhPhi,
 	mapTrangThaiKeHoachHoatDong,
 	type ETrangThaiKeHoachHoatDong,
 } from '@/services/KeHoachNam/constants';
 import { ArrowLeftOutlined, ArrowRightOutlined } from '@ant-design/icons';
-import { Checkbox, Col, Descriptions, Divider, Form, Input, InputNumber, Row, Steps, Tag, message } from 'antd';
+import {
+	Checkbox,
+	Col,
+	Descriptions,
+	Divider,
+	Form,
+	Input,
+	InputNumber,
+	Popconfirm,
+	Row,
+	Select,
+	Steps,
+	Tag,
+	message,
+} from 'antd';
 import { useWatch } from 'antd/lib/form/Form';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
@@ -19,10 +36,12 @@ import FormItemToChucCongViec from '../ToChucCongViec/FormItemCongViec';
 const FormKeHoachHoatDong = (props: any) => {
 	const [form] = Form.useForm();
 	const { getData } = props;
-	const { record, isView, edit, setVisibleForm, formSubmiting, putKeHoachNamHoatDongModel } =
+	const { record, isView, edit, setVisibleForm, formSubmiting, putKeHoachNamHoatDongModel, xacNhanXuLyKHHĐModel } =
 		useModel('kehoachnam.kehoachhoatdong');
 	const { record: recDotKeHoachNam } = useModel('kehoachnam.dotkehoachnam');
+	const { dataChucVuNhanSu } = useModel('tochucnhansu.nhansu');
 	const [currentStep, setCurrentStep] = useState(0);
+	const isTruongPhoPhong = dataChucVuNhanSu?.isBanGiamDoc || dataChucVuNhanSu?.isTruongPhongPhoPhong;
 	const danhSachDuToanKinhPhi = useWatch('danhSachDuToanKinhPhi', form);
 
 	const tongTien = _.sumBy(
@@ -32,15 +51,16 @@ const FormKeHoachHoatDong = (props: any) => {
 
 	useEffect(() => {
 		if (record?._id) {
-			const initialValues = record.thongTinPhanBoNguonKinhPhi?.map((item) => ({
-				maNguonKinhPhi: item?.maNguonKinhPhi,
-				tenNguonKinhPhi: item?.tenNguonKinhPhi,
-				kinhPhiPhanBo: item?.kinhPhiPhanBo,
+			const initialValues = record?.keHoachNam?.nguonKinhPhi?.map((item, index) => ({
+				maNguonKinhPhi: item?.ma,
+				tenNguonKinhPhi: item?.ten,
+				kinhPhiPhanBo: record.thongTinPhanBoNguonKinhPhi?.[index]?.kinhPhiPhanBo,
 			}));
 
 			form.setFieldsValue({
 				danhSachDuToanKinhPhi: record?.danhSachDuToanKinhPhi,
 				thongTinPhanBoNguonKinhPhi: initialValues,
+				doiTuongChi: record?.doiTuongChi,
 			});
 		}
 	}, [JSON.stringify(record)]);
@@ -73,6 +93,7 @@ const FormKeHoachHoatDong = (props: any) => {
 			keHoachHoatDongNam: {
 				...record,
 				thongTinPhanBoNguonKinhPhi: values.thongTinPhanBoNguonKinhPhi,
+				doiTuongChi: values.doiTuongChi,
 			},
 			danhSachCongViecCuThe: record?.danhSachCongViecCuThe?.map((item: any, index: number) => ({
 				...item,
@@ -108,7 +129,7 @@ const FormKeHoachHoatDong = (props: any) => {
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row hidden={currentStep === 1 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Descriptions>
-						<Descriptions.Item label='Trạng thái'>
+						<Descriptions.Item label='Trạng thái kế hoạch hoạt động'>
 							<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
 								{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
 							</Tag>
@@ -116,7 +137,7 @@ const FormKeHoachHoatDong = (props: any) => {
 					</Descriptions>
 					<Col span={24} md={12}>
 						<Form.Item label='Người lập kế hoạch'>
-							<Input value={record?.thongTinNguoiTao?.hoTen} disabled />
+							<Input value={record?.thongTinNguoiTao?.ten} disabled />
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
@@ -207,7 +228,7 @@ const FormKeHoachHoatDong = (props: any) => {
 
 				<Row hidden={currentStep === 0 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Descriptions>
-						<Descriptions.Item label='Trạng thái'>
+						<Descriptions.Item label='Trạng thái kế hoạch hoạt động'>
 							<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
 								{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
 							</Tag>
@@ -250,10 +271,21 @@ const FormKeHoachHoatDong = (props: any) => {
 						</Form.Item>
 					</Col>
 
+					<Col xs={24} md={12}>
+						<Form.Item label='Đối tượng chi' name='doiTuongChi'>
+							<Select
+								disabled={isView}
+								placeholder='Chọn đối tượng'
+								options={Object.values(EDoiTuongKinhPhi).map((item) => ({
+									label: mapDoiTuongKinhPhi[item],
+									value: item,
+								}))}
+							/>
+						</Form.Item>
+					</Col>
+
 					<Col span={24}>
-						<div className='fw500' style={{ marginBottom: 12 }}>
-							Phân bổ nguồn kinh phí
-						</div>
+						<div className='fw500'>Phân bổ nguồn kinh phí</div>
 						<Row gutter={[12, 0]}>
 							{record?.keHoachNam?.nguonKinhPhi?.map((item, index) => (
 								<>
@@ -264,6 +296,7 @@ const FormKeHoachHoatDong = (props: any) => {
 												min={0}
 												style={{ width: '100%' }}
 												placeholder={`Nhập dự toán ${item?.ten}`}
+												disabled={isView}
 											/>
 										</Form.Item>
 										<Form.Item
@@ -309,9 +342,33 @@ const FormKeHoachHoatDong = (props: any) => {
 									Hủy
 								</ButtonExtend>
 								{!isView ? (
-									<ButtonExtend loading={formSubmiting} htmlType='submit' type='primary' style={{ marginRight: 12 }}>
-										Lưu lại
-									</ButtonExtend>
+									<>
+										<ButtonExtend loading={formSubmiting} htmlType='submit' type='primary' style={{ marginRight: 12 }}>
+											Lưu lại
+										</ButtonExtend>
+										{!isTruongPhoPhong ? (
+											<Popconfirm
+												title='Xác nhận đã xử lý dự toán kinh phí'
+												onConfirm={() =>
+													xacNhanXuLyKHHĐModel(
+														record?._id ?? '',
+														{ trangThaiDieuPhoiPhongTaiChinh: ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY },
+														getData,
+													)
+														.then()
+														.catch((err) => console.log(err))
+												}
+											>
+												<ButtonExtend
+													disabled={record?.trangThaiDieuPhoiPhongTaiChinh === ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY}
+													className='text-success'
+													style={{ marginRight: 12 }}
+												>
+													Xử lý
+												</ButtonExtend>
+											</Popconfirm>
+										) : null}
+									</>
 								) : null}
 							</>
 						)}

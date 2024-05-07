@@ -1,12 +1,13 @@
 import useInitModel from '@/hooks/useInitModel';
 import {
 	duyetKeHoachHoatDong,
+	getThongKeTaiChinhKHHĐ,
 	ghiChuTaiChinh,
 	postKeHoachHoatDong,
-	getThongKeTaiChinhKHHĐ,
 	putKeHoachNamHoatDong,
+	xacNhanXuLyKHHĐ,
 } from '@/services/KeHoachNam';
-import type { ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
+import type { ETrangThaiDieuPhoiPhongTaiChinh, ETrangThaiKeHoachHoatDong } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { ipSlink } from '@/utils/ip';
 import { message } from 'antd';
@@ -21,6 +22,7 @@ export default () => {
 	);
 	const [thongKeTaiChinhKHHĐ, setTTaiChinhKHHĐ] = useState<any>();
 	const { formSubmiting, setFormSubmiting, setLoading } = objInit;
+	const [visibleGuiChuyenVien, setVisibleGuiChuyenVien] = useState<boolean>(false);
 
 	const postKeHoachHoatDongModel = async (
 		payLoad: KeHoachNam.TpostKeHoachHoatDong,
@@ -120,13 +122,31 @@ export default () => {
 		}
 	};
 
+	const xacNhanXuLyKHHĐModel = async (
+		idKHHĐ: string,
+		payLoad: { trangThaiDieuPhoiPhongTaiChinh: ETrangThaiDieuPhoiPhongTaiChinh },
+		getData?: () => void,
+	): Promise<any> => {
+		try {
+			const res = await xacNhanXuLyKHHĐ(idKHHĐ, payLoad);
+			if (getData) getData();
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+		}
+	};
+
 	return {
 		...objInit,
+		visibleGuiChuyenVien,
+		setVisibleGuiChuyenVien,
 		postKeHoachHoatDongModel,
 		duyetKeHoachHoatDongModel,
 		ghiChuTaiChinhModel,
 		putKeHoachNamHoatDongModel,
 		thongKeTaiChinhKHHĐModel,
 		thongKeTaiChinhKHHĐ,
+		xacNhanXuLyKHHĐModel,
 	};
 };

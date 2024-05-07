@@ -1,10 +1,9 @@
 import UploadFile from '@/components/Upload/UploadFile';
-import { EDoiTuongKinhPhi, mapDoiTuongKinhPhi } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { buildUpLoadMultiFile } from '@/services/uploadFile';
 import rules from '@/utils/rules';
 import { inputFormat, resetFieldsForm } from '@/utils/utils';
-import { Button, Col, Descriptions, Form, Input, InputNumber, Row, Select, Space } from 'antd';
+import { Button, Col, Descriptions, Form, Input, InputNumber, Row, Space } from 'antd';
 import { useWatch } from 'antd/lib/form/Form';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -69,9 +68,6 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 										(record?.soLuongKhac ?? 1) *
 										(record?.dinhMuc ?? 0),
 								)}
-							</Descriptions.Item>
-							<Descriptions.Item label='Đối tượng'>
-								{mapDoiTuongKinhPhi[record?.doiTuongThi as EDoiTuongKinhPhi] ?? '--'}
 							</Descriptions.Item>
 							<Descriptions.Item label='Tiến độ hoàn thành'>{record?.tienDoHoanThanh ?? '--'}</Descriptions.Item>
 							<Descriptions.Item span={2} label='Chứng từ yêu cầu'>
@@ -150,17 +146,6 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 										dinhMuc ? inputFormat((soLuongNguoi ?? 1) * (soLuongNgay ?? 1) * (soLuongKhac ?? 1) * dinhMuc) : 0
 									}
 									disabled
-								/>
-							</Form.Item>
-						</Col>
-						<Col xs={24} md={12}>
-							<Form.Item label='Đối tượng' name='doiTuongThi'>
-								<Select
-									placeholder='Chọn đối tượng'
-									options={Object.values(EDoiTuongKinhPhi).map((item) => ({
-										label: mapDoiTuongKinhPhi[item],
-										value: item,
-									}))}
 								/>
 							</Form.Item>
 						</Col>

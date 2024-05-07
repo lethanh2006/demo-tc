@@ -3,7 +3,6 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import { exportDuToanKinhPhi, taiBieuMauImportDuToanKinhPhi } from '@/services/KeHoachNam';
-import { EDoiTuongKinhPhi, mapDoiTuongKinhPhi } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { inputFormat } from '@/utils/utils';
 import {
@@ -11,10 +10,10 @@ import {
 	DownloadOutlined,
 	EditOutlined,
 	ExportOutlined,
-	FormOutlined,
 	ImportOutlined,
 	MenuOutlined,
 	PlusCircleOutlined,
+	UnorderedListOutlined,
 } from '@ant-design/icons';
 import { Modal, Popconfirm, Popover, Space, Table } from 'antd';
 import fileDownload from 'js-file-download';
@@ -30,7 +29,7 @@ const FormItemDuToanKinhPhi = (props: {
 	onChange?: (data: KeHoachNam.IDuToanKinhPhi[]) => void;
 	disabled?: boolean;
 }) => {
-	const { record: recKeHoachHoatDong } = useModel('kehoachnam.kehoachhoatdong');
+	const { record: recKeHoachHoatDong, isView: isViewKHHĐ } = useModel('kehoachnam.kehoachhoatdong');
 	const { handleEdit, setVisibleForm, visibleForm, setEdit, edit, record, setRecord, setIsView, isView, handleView } =
 		useModel('kehoachnam.dutoankinhphi');
 	const { value = [], onChange, disabled } = props;
@@ -165,18 +164,6 @@ const FormItemDuToanKinhPhi = (props: {
 			onCell,
 		},
 		{
-			title: 'Đối tượng',
-			dataIndex: 'doiTuongThi',
-			width: 120,
-			render: (val, rec) => mapDoiTuongKinhPhi[val as EDoiTuongKinhPhi],
-			filterType: 'select',
-			filterData: Object.values(EDoiTuongKinhPhi).map((item) => ({
-				label: mapDoiTuongKinhPhi[item],
-				value: item,
-			})),
-			onCell,
-		},
-		{
 			title: 'Tiến độ hoàn thành',
 			dataIndex: 'tienDoHoanThanh',
 			width: 120,
@@ -201,62 +188,52 @@ const FormItemDuToanKinhPhi = (props: {
 			align: 'center',
 			width: 60,
 			fixed: 'right',
-			render: (val, rec) => (
-				<Popover
-					placement='left'
-					content={
-						<>
-							{/* <ButtonExtend
-								tooltip='Duyệt'
-								type='link'
-								className='text-success'
-								// onClick={() => {
-								// 	setRecord(rec);
-								// 	setVisibleGhiChu(true);
-								// }}
-								icon={<CheckOutlined />}
-							/>
-							<ButtonExtend
-								tooltip='Gửi'
-								type='link'
-								onClick={() => {
-									setRecord(rec);
-									setVisibleDonVi(true);
-								}}
-								icon={<SendOutlined />}
-							/> */}
-							<ButtonExtend
-								tooltip='Ghi chú nội bộ'
-								type='link'
-								onClick={() => {
-									setRecord(rec);
-									setVisibleGhiChu(true);
-								}}
-								icon={<FormOutlined />}
-							/>
-							<ButtonExtend tooltip='Chỉnh sửa' type='link' onClick={() => handleEdit(rec)} icon={<EditOutlined />} />
-							<Popconfirm
-								onConfirm={() => onDelete(rec.index - 1)}
-								title='Bạn có chắc chắn muốn xóa dự toán này?'
-								placement='topRight'
-							>
-								<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
-							</Popconfirm>
-						</>
-					}
-				>
-					<ButtonExtend type='link' icon={<MenuOutlined />} />
-				</Popover>
-			),
-			hide: disabled,
+			render: (val, rec) =>
+				isViewKHHĐ ? (
+					<ButtonExtend
+						tooltip='Ghi chú nội bộ'
+						type='link'
+						onClick={() => {
+							setRecord(rec);
+							setVisibleGhiChu(true);
+						}}
+						icon={<UnorderedListOutlined />}
+						className='text-success'
+					/>
+				) : (
+					<Popover
+						placement='left'
+						content={
+							<>
+								<ButtonExtend
+									tooltip='Ghi chú nội bộ'
+									type='link'
+									onClick={() => {
+										setRecord(rec);
+										setVisibleGhiChu(true);
+									}}
+									icon={<UnorderedListOutlined />}
+									className='text-success'
+								/>
+								<ButtonExtend tooltip='Chỉnh sửa' type='link' onClick={() => handleEdit(rec)} icon={<EditOutlined />} />
+								<Popconfirm
+									onConfirm={() => onDelete(rec.index - 1)}
+									title='Bạn có chắc chắn muốn xóa dự toán này?'
+									placement='topRight'
+								>
+									<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+								</Popconfirm>
+							</>
+						}
+					>
+						<ButtonExtend type='link' icon={<MenuOutlined />} />
+					</Popover>
+				),
 		},
 	];
 
 	return (
 		<>
-			{/* <div style={{ marginBottom: 12 }}>
-				<StatDuToanKinhPhi />
-			</div> */}
 			<TableStaticData
 				data={value}
 				columns={columns}

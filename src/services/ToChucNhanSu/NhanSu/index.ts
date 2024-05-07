@@ -4,3 +4,7 @@ import axios from 'axios';
 export async function getThongTinNhanSu() {
 	return axios.get(`${ipNhanSu}/thong-tin-nhan-su/me`);
 }
+
+export async function getChucVuNhanSu() {
+	return axios.get(`${ipNhanSu}/thong-tin-nhan-su/lich-tuan/chuc-vu`);
+}

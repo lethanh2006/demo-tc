@@ -59,6 +59,10 @@ export async function dieuPhoiLanhLaoDuyet(idKHHĐ: string, payLoad: any) {
 	return axios.put(`${ipSlink}/du-toan-kinh-phi/ke-hoach-hoat-dong/${idKHHĐ}/dieu-phoi`, payLoad);
 }
 
+export async function xacNhanXuLyKHHĐ(idKHHĐ: string, payLoad: any) {
+	return axios.put(`${ipSlink}/du-toan-kinh-phi/ke-hoach-hoat-dong/${idKHHĐ}/xac-nhan`, payLoad);
+}
+
 //Thống kê trạng thái dự toán theo đợt kế hoạch năm
 export async function thongKeTrangThaiKinhPhi(idDot: string) {
 	return axios.get(`${ipSlink}/du-toan-kinh-phi/dot/${idDot}/thong-ke`);
@@ -74,4 +78,8 @@ export async function taiBieuMauImportDuToanKinhPhi() {
 export async function importToChucDuToan(payload: any) {
 	const formData = buildFormData(payload);
 	return axios.post(`${ipSlink}/du-toan-kinh-phi/danh-sach-du-toan-kinh-phi`, formData);
+}
+
+export async function thongKeKeHoachNamTungNam(nam: number) {
+	return axios.get(`${ipSlink}/ke-hoach-nam/thong-ke/ke-hoach-hoat-dong/nam/${nam}`);
 }

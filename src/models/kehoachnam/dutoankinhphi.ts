@@ -6,6 +6,7 @@ import {
 	putGhiChuDuToanKinhPhi,
 	thongKeTrangThaiKinhPhi,
 } from '@/services/KeHoachNam';
+import type { ETrangThaiDieuPhoiPhongTaiChinh } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { ipSlink } from '@/utils/ip';
 import { message } from 'antd';
@@ -88,6 +89,7 @@ export default () => {
 		idKHHĐ: string,
 		payLoad: {
 			thongTinChuyenVienDuyet: KeHoachNam.TThongTinChuyenVienDuyet;
+			trangThaiDieuPhoiPhongTaiChinh: ETrangThaiDieuPhoiPhongTaiChinh;
 		},
 		getData?: any,
 	): Promise<string[]> => {
