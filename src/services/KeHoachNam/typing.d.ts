@@ -1,4 +1,10 @@
-import type { EDoiTuongKinhPhi, ELoaiPhongBan, EYKienDuToanKinhPhi } from './constants';
+import type {
+	EDoiTuongKinhPhi,
+	ELoaiPhongBan,
+	ETrangThaiDieuPhoiPhongTaiChinh,
+	ETrangThaiKeHoachHoatDong,
+	EYKienDuToanKinhPhi,
+} from './constants';
 
 declare module KeHoachNam {
 	export interface IRecord {
@@ -29,6 +35,7 @@ declare module KeHoachNam {
 		url: url;
 
 		keHoachNamPhongBan?: boolean;
+		thongTinChuyenVienDuyet: TThongTinChuyenVienDuyet;
 	}
 
 	export interface IYeuCauKeHoachNam {
@@ -70,6 +77,13 @@ declare module KeHoachNam {
 		tenDonVi: string;
 	};
 
+	export interface IThongKeKeHoachNamTungNam {
+		keHoachNam: number;
+		keHoachNamCoKeHoachHoatDong: number;
+		keHoachNamChuaCoKeHoachHoatDong: number;
+		keHoachNamCoDuTruKinhPhi: number;
+	}
+
 	export interface IKeHoachHoatDong {
 		_id: string;
 		dotKeHoachNamId: string;
@@ -92,11 +106,13 @@ declare module KeHoachNam {
 		danhSachDuToanKinhPhi: IDuToanKinhPhi[];
 		thongTinGhiChuDuToan: string[];
 
+		doiTuongChi: EDoiTuongKinhPhi;
 		thongTinNguoiTao: ThongTinNguoiTao;
 		donViDauMoi: TDonVi;
 		thongTinLanhDaoDonViDuyet: TThongTinLanhDaoDonViDuyet;
 		thongTinPhanBoNguonKinhPhi: TPhanBoKinhPhi[];
 		thongTinChuyenVienDuyet: TThongTinChuyenVienDuyet;
+		trangThaiDieuPhoiPhongTaiChinh: ETrangThaiDieuPhoiPhongTaiChinh;
 	}
 
 	export type TPhanBoKinhPhi = {
@@ -106,11 +122,12 @@ declare module KeHoachNam {
 	};
 
 	export type ThongTinNguoiTao = {
-		hoTen: string;
-		gioiTinh: string;
-		ngaySinh: string;
-		maDinhDanh: string;
+		maCanBo: string;
+		maDonVi: string;
 		nhanSuSsoId: string;
+		ten: string;
+		tenDonVi: string;
+		_id: string;
 	};
 
 	export type TThongTinLanhDaoDonViDuyet = {
@@ -168,8 +185,6 @@ declare module KeHoachNam {
 		tepDinhKem: string[] | null;
 		chungTuYeuCau: string;
 		info: string;
-		doiTuongThi: EDoiTuongKinhPhi;
-		thongTinChuyenVienDuyet: TThongTinChuyenVienDuyet;
 
 		//fake data
 		index: number;
@@ -180,6 +195,7 @@ declare module KeHoachNam {
 		hoTen: string;
 		maCanBo: string;
 		thoiGianDuyet: Date;
+		read: boolean;
 	};
 
 	export type TCaNhanPhoiHop = {

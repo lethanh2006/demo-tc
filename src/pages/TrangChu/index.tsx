@@ -1,11 +1,12 @@
 import useCheckAccess from '@/hooks/useCheckAccess';
 import { unitName } from '@/services/base/constant';
 import { Card, Col, Row, Segmented } from 'antd';
+import { useState } from 'react';
 import ChartLuong from './components/CardLuong';
+import CharThongKeKHHĐ from './components/CharThongKeKHHĐ';
 import ChartHinhThuc from './components/ChartHinhThuc';
 import ChartLoaiKhoanThu from './components/ChartLoaiKhoanThu';
 import './components/style.less';
-import { useState } from 'react';
 
 const TrangChuPage = () => {
 	const accessTrangChu = useCheckAccess('tai-chinh|trang-chu');
@@ -37,7 +38,7 @@ const TrangChuPage = () => {
 				{activeTabs === 'chi' && (
 					<Row gutter={[16, 16]}>
 						<Col span={24}>
-							<CardThongKeChi />
+							<CharThongKeKHHĐ />
 						</Col>
 						<Col span={24}>
 							<ChartLuong />

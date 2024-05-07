@@ -9,14 +9,10 @@ const StatKeHoachHoatDong = () => {
 	const { setFilters, filters } = useModel('kehoachnam.kehoachhoatdong');
 	const { thongKeTrangThaiKinhPhiModel, loading, thongKeKHHD } = useModel('kehoachnam.dutoankinhphi');
 
-	useEffect(() => {
-		if (record?._id) {
-			thongKeTrangThaiKinhPhiModel(record?._id ?? '');
-		}
-	}, [record?._id]);
-
 	const filterTrangThaiDuyet = (trangThai?: string) => {
-		const temp = [...(filters ?? [])].filter((item) => item.field !== 'phongTaiChinhDuyet');
+		const temp = [...(filters ?? [])].filter(
+			(item) => item.field !== 'phongTaiChinhDuyet' && item.field !== 'thongTinChuyenVienDuyet',
+		);
 		if (trangThai !== 'Chưa điều phối') {
 			temp?.push({
 				active: true,
@@ -41,6 +37,13 @@ const StatKeHoachHoatDong = () => {
 		}
 		setFilters(temp);
 	};
+
+	useEffect(() => {
+		if (record?._id) {
+			thongKeTrangThaiKinhPhiModel(record?._id ?? '');
+		}
+		filterTrangThaiDuyet('Chưa duyệt');
+	}, [record?._id]);
 
 	return (
 		<Spin spinning={loading}>
