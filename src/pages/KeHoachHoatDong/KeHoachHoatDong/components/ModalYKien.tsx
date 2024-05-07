@@ -50,6 +50,7 @@ const ModalYKienHeHoachHoatDong = (props: { visibleForm: boolean; setVisibleForm
 			onCancel={() => setVisibleForm(false)}
 			width={800}
 			footer={null}
+			destroyOnClose
 		>
 			<TableBase
 				getData={getData}

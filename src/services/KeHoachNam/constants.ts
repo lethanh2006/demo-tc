@@ -1,3 +1,5 @@
+import type { KeHoachNam } from './typing';
+
 export enum ELoaiPhongBan {
 	LANH_DAO = 'LANH_DAO',
 	PHONG_TAI_CHINH = 'PHONG_TAI_CHINH',
@@ -44,4 +46,81 @@ export const colorTrangThaiKeHoachHoatDong: Record<ETrangThaiKeHoachHoatDong, st
 	[ETrangThaiKeHoachHoatDong.KHONG_YEU_CAU_DUYET_DU_TOAN]: 'red',
 	[ETrangThaiKeHoachHoatDong.CHO_DON_VI_DUYET]: 'pink',
 	[ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA]: 'purple',
+};
+
+export enum EYKienDuToanKinhPhi {
+	NOI_BO = 'NOI_BO',
+	CONG_KHAI = 'CONG_KHAI',
+}
+
+export const mapYKienDuToanKinhPhi: Record<EYKienDuToanKinhPhi, string> = {
+	[EYKienDuToanKinhPhi.NOI_BO]: 'Nội bộ',
+	[EYKienDuToanKinhPhi.CONG_KHAI]: 'Công khai',
+};
+
+export const colorYKienDuToanKinhPhi: Record<EYKienDuToanKinhPhi, string> = {
+	[EYKienDuToanKinhPhi.NOI_BO]: 'blue',
+	[EYKienDuToanKinhPhi.CONG_KHAI]: 'green',
+};
+
+export const fieldTThongKeDuToanKinhPhi: Record<any, keyof KeHoachNam.IThongKeTaiChinh> = {
+	[ETrangThaiKeHoachHoatDong.CHO_DUYET]: 'choDuyet',
+	[ETrangThaiKeHoachHoatDong.DA_DUYET]: 'daDuyet',
+	[ETrangThaiKeHoachHoatDong.DU_THAO]: 'duThao',
+	[ETrangThaiKeHoachHoatDong.YEU_CAU_CHINH_SUA]: 'yeuCauChinhSua',
+};
+
+export enum EDoiTuongKinhPhi {
+	SINH_VIEN = 'SINH_VIEN',
+	GIANG_VIEN = 'GIANG_VIEN',
+	CAN_BO = 'CAN_BO',
+	KHAC = 'KHAC',
+}
+
+export const mapDoiTuongKinhPhi: Record<EDoiTuongKinhPhi, string> = {
+	[EDoiTuongKinhPhi.SINH_VIEN]: 'Sinh viên',
+	[EDoiTuongKinhPhi.GIANG_VIEN]: 'Giảng viên',
+	[EDoiTuongKinhPhi.CAN_BO]: 'Cán bộ',
+	[EDoiTuongKinhPhi.KHAC]: 'Khác',
+};
+
+export enum ETrangThaiDieuPhoiPhongTaiChinh {
+	CHUA_XU_LY = 'CHUA_XU_LY',
+	DA_XU_LY = 'DA_XU_LY',
+	YEU_CAU_CHINH_SUA = 'YEU_CAU_CHINH_SUA',
+}
+
+export const mapTrangThaiDieuPhoiPhongTaiChinh: Record<ETrangThaiDieuPhoiPhongTaiChinh, string> = {
+	[ETrangThaiDieuPhoiPhongTaiChinh.CHUA_XU_LY]: 'Chưa xử lý',
+	[ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY]: 'Đã xử lý',
+	[ETrangThaiDieuPhoiPhongTaiChinh.YEU_CAU_CHINH_SUA]: 'Yêu cầu chỉnh sửa',
+};
+
+export const colorTrangThaiDieuPhoiPhongTaiChinh: Record<ETrangThaiDieuPhoiPhongTaiChinh, string> = {
+	[ETrangThaiDieuPhoiPhongTaiChinh.CHUA_XU_LY]: 'blue',
+	[ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY]: 'green',
+	[ETrangThaiDieuPhoiPhongTaiChinh.YEU_CAU_CHINH_SUA]: 'orange',
+};
+
+//Thống kê
+//Kế hoạch năm
+export enum EThongKeKeHoachNam {
+	KE_HOACH_NAM = 'Tổng số',
+	KE_HOACH_NAM_CO_KE_HOACH_HOAT_DONG = 'Đã xây dựng KHHĐ',
+	KE_HOACH_NAM_CHUA_CO_KE_HOACH_HOAT_DONG = 'Chưa xây dựng KHHĐ',
+	KE_HOACH_NAM_CO_DU_TRU_KINH_PHI = 'Có nguồn kinh phí',
+}
+
+export const colorThongKeKeHoachNam: Record<EThongKeKeHoachNam, string> = {
+	[EThongKeKeHoachNam.KE_HOACH_NAM]: 'blue',
+	[EThongKeKeHoachNam.KE_HOACH_NAM_CO_KE_HOACH_HOAT_DONG]: 'orange',
+	[EThongKeKeHoachNam.KE_HOACH_NAM_CHUA_CO_KE_HOACH_HOAT_DONG]: 'red',
+	[EThongKeKeHoachNam.KE_HOACH_NAM_CO_DU_TRU_KINH_PHI]: 'green',
+};
+
+export const fieldThongKeKeHoachNam: Record<EThongKeKeHoachNam, keyof KeHoachNam.IThongKeKeHoachNamTungNam> = {
+	[EThongKeKeHoachNam.KE_HOACH_NAM]: 'keHoachNam',
+	[EThongKeKeHoachNam.KE_HOACH_NAM_CO_KE_HOACH_HOAT_DONG]: 'keHoachNamCoKeHoachHoatDong',
+	[EThongKeKeHoachNam.KE_HOACH_NAM_CHUA_CO_KE_HOACH_HOAT_DONG]: 'keHoachNamChuaCoKeHoachHoatDong',
+	[EThongKeKeHoachNam.KE_HOACH_NAM_CO_DU_TRU_KINH_PHI]: 'keHoachNamCoDuTruKinhPhi',
 };

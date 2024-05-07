@@ -1,4 +1,10 @@
-import type { EDonViTinh, ELoaiPhongBan } from './constants';
+import type {
+	EDoiTuongKinhPhi,
+	ELoaiPhongBan,
+	ETrangThaiDieuPhoiPhongTaiChinh,
+	ETrangThaiKeHoachHoatDong,
+	EYKienDuToanKinhPhi,
+} from './constants';
 
 declare module KeHoachNam {
 	export interface IRecord {
@@ -29,6 +35,7 @@ declare module KeHoachNam {
 		url: url;
 
 		keHoachNamPhongBan?: boolean;
+		thongTinChuyenVienDuyet: TThongTinChuyenVienDuyet;
 	}
 
 	export interface IYeuCauKeHoachNam {
@@ -70,6 +77,13 @@ declare module KeHoachNam {
 		tenDonVi: string;
 	};
 
+	export interface IThongKeKeHoachNamTungNam {
+		keHoachNam: number;
+		keHoachNamCoKeHoachHoatDong: number;
+		keHoachNamChuaCoKeHoachHoatDong: number;
+		keHoachNamCoDuTruKinhPhi: number;
+	}
+
 	export interface IKeHoachHoatDong {
 		_id: string;
 		dotKeHoachNamId: string;
@@ -92,17 +106,28 @@ declare module KeHoachNam {
 		danhSachDuToanKinhPhi: IDuToanKinhPhi[];
 		thongTinGhiChuDuToan: string[];
 
+		doiTuongChi: EDoiTuongKinhPhi;
 		thongTinNguoiTao: ThongTinNguoiTao;
 		donViDauMoi: TDonVi;
 		thongTinLanhDaoDonViDuyet: TThongTinLanhDaoDonViDuyet;
+		thongTinPhanBoNguonKinhPhi: TPhanBoKinhPhi[];
+		thongTinChuyenVienDuyet: TThongTinChuyenVienDuyet;
+		trangThaiDieuPhoiPhongTaiChinh: ETrangThaiDieuPhoiPhongTaiChinh;
 	}
 
+	export type TPhanBoKinhPhi = {
+		maNguonKinhPhi: string;
+		tenNguonKinhPhi: string;
+		kinhPhiPhanBo: number;
+	};
+
 	export type ThongTinNguoiTao = {
-		hoTen: string;
-		gioiTinh: string;
-		ngaySinh: string;
-		maDinhDanh: string;
+		maCanBo: string;
+		maDonVi: string;
 		nhanSuSsoId: string;
+		ten: string;
+		tenDonVi: string;
+		_id: string;
 	};
 
 	export type TThongTinLanhDaoDonViDuyet = {
@@ -165,6 +190,14 @@ declare module KeHoachNam {
 		index: number;
 	}
 
+	export type TThongTinChuyenVienDuyet = {
+		ssoId: string;
+		hoTen: string;
+		maCanBo: string;
+		thoiGianDuyet: Date;
+		read: boolean;
+	};
+
 	export type TCaNhanPhoiHop = {
 		nhanSuSsoId: string;
 		ten: string;
@@ -188,4 +221,50 @@ declare module KeHoachNam {
 		tenCanBo: string;
 		chucVu: string;
 	};
+
+	export interface IYKienDuToanKinhPhi {
+		_id: string;
+		noiDung: string;
+		thoiGianGopY: Date;
+		tenNguoiChoGopY: string;
+		ssoIdNguoiGopY: string;
+		maCanBoNguoiGopY: string;
+		duToanKinhPhiId: string;
+		duToanKinhPhi: IDuToanKinhPhi;
+		trangThai: EYKienDuToanKinhPhi;
+	}
+
+	export interface IThongKeTaiChinh {
+		choDuyet: number;
+		daDuyet: number;
+		duThao: number;
+		yeuCauChinhSua: number;
+		danhSachLinhVuc: TThongKeLinhVucTaiChinh[];
+		danhSachNguonKinhPhi: TThongKeNguonKinhPhi[];
+		thongKeTheoDoiTuong: {
+			chiCanBo: number;
+			chiGiangVien: number;
+			chiKhac: number;
+			chiSinhVien: number;
+		};
+	}
+
+	export type TThongKeLinhVucTaiChinh = {
+		maLinhVuc: string;
+		tenLinhVuc: string;
+		tongTien: number;
+	};
+
+	export type TThongKeNguonKinhPhi = {
+		ma: string;
+		soTien: number;
+		ten: string;
+	};
+
+	export interface IThongKeKeHoachHoatDong {
+		chuaDieuPhoi: number;
+		chuaDuyet: number;
+		daDuyet: number;
+		yeuCauChinhSua: number;
+	}
 }

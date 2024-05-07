@@ -235,6 +235,14 @@
 				],
 			},
 			{
+				name: 'PhanCongChuyenVienKHHĐ',
+				path: './phan-cong-chuyen-vien',
+				access: 'accessFilter',
+				maChucNang: 'tai-chinh|chi|duyet-du-toan',
+				// access: 'admin',
+				component: './KeHoachHoatDong/PhanCongChuyenVien',
+			},
+			{
 				name: 'DuyetDuTooan',
 				path: './duyet-du-toan',
 				access: 'accessFilter',
