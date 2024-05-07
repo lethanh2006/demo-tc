@@ -259,7 +259,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Thực lĩnh',
+			title: 'Số tiền thực nhận được thanh toán',
 			dataIndex: 'thucLinh',
 			width: 150,
 			align: 'right',
