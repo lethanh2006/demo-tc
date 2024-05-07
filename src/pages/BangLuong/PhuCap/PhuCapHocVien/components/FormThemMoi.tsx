@@ -182,10 +182,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'soThangDuocHuong'} label={'Số tháng được hưởng(6)'} tooltip={{
-              title: <div>Số ngày làm việc thực tế (trong bảng chấm công) / 22 (làm tròn đến 1 chữ số thập phân)</div>,
-              icon: <InfoCircleOutlined />,
-            }}>
+						<Form.Item name={'soThangDuocHuong'} label={'Số tháng được hưởng(6)'} >
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
