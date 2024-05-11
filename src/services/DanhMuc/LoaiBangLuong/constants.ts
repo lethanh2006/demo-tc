@@ -16,7 +16,7 @@ export enum LoaiToanTu {
 export enum LoaiGiaTri {
 	HE_SO = 'heSo',
 	TY_LE = 'tyLe',
-	LCB = 'LCB',
+	LCB = 'LCS',
 	CONG_THUC_TE = 'congThucTe',
 	CONG_BASE = 'congBase',
 	HE_SO_LUONG = 'luongNgachBac',
