@@ -3,6 +3,7 @@ import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { EOperatorType } from '@/components/Table/constant';
 import { type IColumn } from '@/components/Table/typing';
+import useCheckAccess from '@/hooks/useCheckAccess';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 import SelectAllNhanSu from '@/pages/ToChucNhanSu/NhanSu/SelectAllNhanSu';
 import { exportKeHoachHoatDong } from '@/services/KeHoachNam';
@@ -45,7 +46,7 @@ const KeHoachHoatDongPage = () => {
 	const { getModel, page, limit, handleView, handleEdit, setRecord, setVisibleGuiChuyenVien } =
 		useModel('kehoachnam.kehoachhoatdong');
 	const { thongKeTrangThaiKinhPhiModel } = useModel('kehoachnam.dutoankinhphi');
-	const { getThongTinCaNhan, dataUser, getChucVuNhanSuModel, dataChucVuNhanSu } = useModel('tochucnhansu.nhansu');
+	const { getThongTinCaNhan, dataUser } = useModel('tochucnhansu.nhansu');
 	const [visibleDuyet, setVisibleDuyet] = useState<boolean>(false);
 	const [trangThaiDuyet, setTrangThaiDuyet] = useState<ETrangThaiKeHoachHoatDong>();
 	const [visibleYKien, setVisibleYKien] = useState<boolean>(false);
@@ -53,7 +54,7 @@ const KeHoachHoatDongPage = () => {
 	const [activeTab, setActiveTab] = useState<ETrangThaiDieuPhoiPhongTaiChinh>(
 		ETrangThaiDieuPhoiPhongTaiChinh.CHUA_XU_LY,
 	);
-	const isTruongPhoPhong = dataChucVuNhanSu?.isBanGiamDoc || dataChucVuNhanSu?.isTruongPhongPhoPhong;
+	const isTruongPhoPhong = useCheckAccess('tai-chinh|ke-hoach-hoat-dong|phan-chuyen-vien');
 	const conditon = {
 		trangThaiDieuPhoiPhongTaiChinh: activeTab,
 	};
@@ -68,7 +69,6 @@ const KeHoachHoatDongPage = () => {
 
 	useEffect(() => {
 		getThongTinCaNhan();
-		getChucVuNhanSuModel();
 	}, []);
 
 	const getData = () =>

@@ -238,7 +238,7 @@
 				name: 'PhanCongChuyenVienKHHĐ',
 				path: './phan-cong-chuyen-vien',
 				access: 'accessFilter',
-				maChucNang: 'tai-chinh|chi|duyet-du-toan',
+				maChucNang: 'tai-chinh|ke-hoach-hoat-dong|phan-chuyen-vien',
 				// access: 'admin',
 				component: './KeHoachHoatDong/PhanCongChuyenVien',
 			},

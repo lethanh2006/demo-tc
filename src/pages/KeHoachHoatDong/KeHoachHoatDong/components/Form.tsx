@@ -32,6 +32,8 @@ import { useModel } from 'umi';
 import FormItemYeuCauKeHoachNam from '../../KeHoachNam/YeuCauKeHoachNam/FormItemYeuCau';
 import FormItemDuToanKinhPhi from '../DuToanKinhPhi/FormItemDuToanKinhPhi';
 import FormItemToChucCongViec from '../ToChucCongViec/FormItemCongViec';
+import useCheckAccess from '@/hooks/useCheckAccess';
+import rules from '@/utils/rules';
 
 const FormKeHoachHoatDong = (props: any) => {
 	const [form] = Form.useForm();
@@ -39,9 +41,8 @@ const FormKeHoachHoatDong = (props: any) => {
 	const { record, isView, edit, setVisibleForm, formSubmiting, putKeHoachNamHoatDongModel, xacNhanXuLyKHHĐModel } =
 		useModel('kehoachnam.kehoachhoatdong');
 	const { record: recDotKeHoachNam } = useModel('kehoachnam.dotkehoachnam');
-	const { dataChucVuNhanSu } = useModel('tochucnhansu.nhansu');
 	const [currentStep, setCurrentStep] = useState(0);
-	const isTruongPhoPhong = dataChucVuNhanSu?.isBanGiamDoc || dataChucVuNhanSu?.isTruongPhongPhoPhong;
+	const isTruongPhoPhong = useCheckAccess('tai-chinh|ke-hoach-hoat-dong|phan-chuyen-vien');
 	const danhSachDuToanKinhPhi = useWatch('danhSachDuToanKinhPhi', form);
 
 	const tongTien = _.sumBy(
@@ -272,7 +273,7 @@ const FormKeHoachHoatDong = (props: any) => {
 					</Col>
 
 					<Col xs={24} md={12}>
-						<Form.Item label='Đối tượng chi' name='doiTuongChi'>
+						<Form.Item label='Đối tượng chi' name='doiTuongChi' rules={[...rules.required]}>
 							<Select
 								disabled={isView}
 								placeholder='Chọn đối tượng'
