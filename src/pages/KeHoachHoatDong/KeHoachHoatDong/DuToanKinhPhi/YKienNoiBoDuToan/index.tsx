@@ -2,6 +2,7 @@ import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import type { IColumn } from '@/components/Table/typing';
+import useCheckAccess from '@/hooks/useCheckAccess';
 import {
 	ETrangThaiDieuPhoiPhongTaiChinh,
 	EYKienDuToanKinhPhi,
@@ -19,8 +20,7 @@ const YKienNoiBoDuToanPage = (props: { isYeuCauChinhSua?: boolean }) => {
 	const { isYeuCauChinhSua } = props;
 	const { record: recKHHĐ } = useModel('kehoachnam.kehoachhoatdong');
 	const { page, limit, handleEdit, deleteModel, getModel } = useModel('kehoachnam.ykiendutoankinhphi');
-	const { dataChucVuNhanSu } = useModel('tochucnhansu.nhansu');
-	const isTruongPhoPhong = dataChucVuNhanSu?.isBanGiamDoc || dataChucVuNhanSu?.isTruongPhongPhoPhong;
+	const isTruongPhoPhong = useCheckAccess('tai-chinh|ke-hoach-hoat-dong|phan-chuyen-vien');
 	const disabledThaoTac =
 		!isTruongPhoPhong && recKHHĐ?.trangThaiDieuPhoiPhongTaiChinh === ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY;
 	const condition = {
