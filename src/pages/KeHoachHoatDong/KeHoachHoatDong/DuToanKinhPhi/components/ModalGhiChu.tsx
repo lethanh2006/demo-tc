@@ -1,6 +1,7 @@
 import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import type { IColumn } from '@/components/Table/typing';
+import useCheckAccess from '@/hooks/useCheckAccess';
 import {
 	ETrangThaiDieuPhoiPhongTaiChinh,
 	colorYKienDuToanKinhPhi,
@@ -21,8 +22,7 @@ const ModalGhiChu = (props: { visibleForm: boolean; setVisibleForm: (val: boolea
 	const { record: recKHHĐ } = useModel('kehoachnam.kehoachhoatdong');
 	const { record, formSubmiting, putGhiChuDuToanKinhPhiModel } = useModel('kehoachnam.dutoankinhphi');
 	const { page, limit, getModel } = useModel('kehoachnam.ykiendutoankinhphi');
-	const { dataChucVuNhanSu } = useModel('tochucnhansu.nhansu');
-	const isTruongPhoPhong = dataChucVuNhanSu?.isBanGiamDoc || dataChucVuNhanSu?.isTruongPhongPhoPhong;
+	const isTruongPhoPhong = useCheckAccess('tai-chinh|ke-hoach-hoat-dong|phan-chuyen-vien');
 	const disabledGhiChu =
 		!isTruongPhoPhong && recKHHĐ?.trangThaiDieuPhoiPhongTaiChinh === ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY;
 
