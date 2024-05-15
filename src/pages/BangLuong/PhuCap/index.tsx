@@ -2,7 +2,7 @@ import { IColumn } from '@/components/Table/typing';
 import { Dropdown, Form, InputNumber, Menu, Modal, Popconfirm } from 'antd';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { EditOutlined, ExportOutlined, PlayCircleOutlined } from '@ant-design/icons';
-import { useModel, history } from 'umi';
+import { history, useModel } from 'umi';
 import TableBase from '@/components/Table';
 import { useState } from 'react';
 import { inputFormat } from '@/utils/utils';
@@ -12,6 +12,10 @@ import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 import rules from '@/utils/rules';
 import ModalExport from '@/components/Table/Export';
 import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import FormWaiting from '@/components/Loading/FormWaiting';
+import { handleExportMauNganHang } from '@/services/ToChucNhanSu/BangLuong/PhuCap/phucap';
+import fileDownload from 'js-file-download';
+import moment from 'moment';
 
 interface IProps {
 	modalName: any;
@@ -78,16 +82,16 @@ const PhuCapPage = (props: IProps) => {
 		},
 
 		//Phu cap an trua
-    {
-      title: 'Tổng tiền',
-      dataIndex: 'thanhTien',
-      width: 120,
-      hide: type !== ELoaiPhuCap.AN_TRUA,
-      align: 'right',
-      sortable: true,
-      onCell,
-      render: (val) => `${inputFormat(val ?? 0)} VND`,
-    },
+		{
+			title: 'Tổng tiền',
+			dataIndex: 'thanhTien',
+			width: 120,
+			hide: type !== ELoaiPhuCap.AN_TRUA,
+			align: 'right',
+			sortable: true,
+			onCell,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
+		},
 		{
 			title: 'Định mức',
 			dataIndex: 'dinhMuc',
@@ -119,16 +123,16 @@ const PhuCapPage = (props: IProps) => {
 		},
 
 		//tang them
-    {
-      title: 'Tổng tiền',
-      dataIndex: 'thanhTien',
-      width: 120,
-      hide: type !== ELoaiPhuCap.TANG_THEM,
-      align: 'right',
-      sortable: true,
-      onCell,
-      render: (val) => `${inputFormat(val ?? 0)} VND`,
-    },
+		{
+			title: 'Tổng tiền',
+			dataIndex: 'thanhTien',
+			width: 120,
+			hide: type !== ELoaiPhuCap.TANG_THEM,
+			align: 'right',
+			sortable: true,
+			onCell,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
+		},
 		{
 			title: 'Mức tạm ứng tiền phụ cấp tăng thêm',
 			dataIndex: 'mucChi',
@@ -150,16 +154,16 @@ const PhuCapPage = (props: IProps) => {
 		},
 
 		//hoc vien
-    {
-      title: 'Tổng tiền',
-      dataIndex: 'thanhTien',
-      width: 120,
-      hide: type !== ELoaiPhuCap.HOC_VIEN,
-      align: 'right',
-      sortable: true,
-      onCell,
-      render: (val) => `${inputFormat(val ?? 0)} VND`,
-    },
+		{
+			title: 'Tổng tiền',
+			dataIndex: 'thanhTien',
+			width: 120,
+			hide: type !== ELoaiPhuCap.HOC_VIEN,
+			align: 'right',
+			sortable: true,
+			onCell,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
+		},
 
 		{
 			title: 'Phụ cấp Học viện',
@@ -180,7 +184,6 @@ const PhuCapPage = (props: IProps) => {
 			onCell,
 			render: (val) => inputFormat(val ?? 0),
 		},
-
 
 		//quy che khoan
 
@@ -217,10 +220,14 @@ const PhuCapPage = (props: IProps) => {
 							)
 						}
 						// disabled={rec.active}
-						tooltip={(!dataBangLuong?.quyenSuaDotHai ||
-              ![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
-                trangThaiBangLuong as ETrangThaiDuyetLuong,
-              )) ? 'Bảng lương đã được duyệt hoặc không có quyền thao tác' : 'Chỉnh sửa'}
+						tooltip={
+							!dataBangLuong?.quyenSuaDotHai ||
+							![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+								trangThaiBangLuong as ETrangThaiDuyetLuong,
+							)
+								? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+								: 'Chỉnh sửa'
+						}
 						onClick={() => {
 							handleEdit(rec);
 						}}
@@ -249,6 +256,40 @@ const PhuCapPage = (props: IProps) => {
 			),
 		},
 	];
+
+	const handleExportBasic = async () => {
+		try {
+			if (type === ELoaiPhuCap.AN_TRUA) {
+				FormWaiting('Hệ thống đang xuất mẫu');
+				const res = await handleExportMauNganHang(
+					'phu-cap-an-trua-v2',
+					+(query?.thang ?? 0),
+					+(query?.nam ?? moment().year()),
+				);
+				if (res) {
+					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
+				}
+				return;
+			}
+			if (type === ELoaiPhuCap.HOC_VIEN) {
+				FormWaiting('Hệ thống đang xuất mẫu');
+				const res = await handleExportMauNganHang(
+					'phu-cap-hoc-vien-v2',
+					+(query?.thang ?? 0),
+					+(query?.nam ?? moment().year()),
+				);
+				if (res) {
+					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
+				}
+				return;
+			}
+			setVisibleExport(true);
+		} catch (e) {
+		} finally {
+			Modal.destroyAll();
+		}
+	};
+
 	return (
 		<>
 			<TableBase
@@ -283,7 +324,7 @@ const PhuCapPage = (props: IProps) => {
 											key: '2',
 											icon: <ExportOutlined />,
 											onClick: () => {
-												setVisibleExport(true);
+												handleExportBasic();
 											},
 										},
 										// {
