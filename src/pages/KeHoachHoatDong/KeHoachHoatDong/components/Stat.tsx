@@ -23,17 +23,25 @@ const StatKeHoachHoatDong = () => {
 						: trangThai === 'Chưa duyệt'
 						? [ETrangThaiKeHoachHoatDong.CHO_DUYET]
 						: trangThai === 'Yêu cầu chỉnh sửa'
-						? [ETrangThaiKeHoachHoatDong.YEU_CAU_CHINH_SUA, ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA]
+						? [ETrangThaiKeHoachHoatDong.YEU_CAU_CHINH_SUA]
 						: [],
 				operator: EOperatorType.INCLUDE,
 			});
 		} else {
-			temp?.push({
-				active: true,
-				field: 'thongTinChuyenVienDuyet',
-				values: [],
-				operator: EOperatorType.NULL,
-			});
+			temp?.push(
+				{
+					active: true,
+					field: 'thongTinChuyenVienDuyet',
+					values: [],
+					operator: EOperatorType.NULL,
+				},
+				{
+					active: true,
+					field: 'phongTaiChinhDuyet',
+					values: [ETrangThaiKeHoachHoatDong.CHO_DUYET],
+					operator: EOperatorType.INCLUDE,
+				},
+			);
 		}
 		setFilters(temp);
 	};
