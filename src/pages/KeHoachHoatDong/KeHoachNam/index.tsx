@@ -1,15 +1,16 @@
 import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
+import { EOperatorType } from '@/components/Table/constant';
 import { type IColumn } from '@/components/Table/typing';
+import SelectLinhVucChiTiet from '@/pages/DanhMuc/LinhVuc/SelectLinhVucChiTiet';
+import SelectLinhVucChung from '@/pages/DanhMuc/LinhVuc/SelectLinhVucChung';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
+import SelectAllNhanSu from '@/pages/ToChucNhanSu/NhanSu/SelectAllNhanSu';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { UserOutlined } from '@ant-design/icons';
 import { Card, Space } from 'antd';
 import { useModel } from 'umi';
-
-import { EOperatorType } from '@/components/Table/constant';
-import SelectAllNhanSu from '@/pages/ToChucNhanSu/NhanSu/SelectAllNhanSu';
 import SelectDotKeHoachNam from '../DotKeHoachNam/Select';
 import ModalGuiChuyenVien from '../KeHoachHoatDong/components/ModalChuyenVien';
 import Form from './components/Form';
@@ -48,6 +49,7 @@ const KeHoachNamPage = () => {
 			title: 'Mã hoạt động',
 			dataIndex: 'maHoatDong',
 			width: 120,
+			filterType: 'string',
 			render: (val, rec) =>
 				[
 					recDotKeHoachNam?.nam,
@@ -62,8 +64,8 @@ const KeHoachNamPage = () => {
 			dataIndex: 'maLinhVucChung',
 			width: 120,
 			render: (val, rec) => rec?.linhVucChung?.ten,
-			// filterType: 'customselect',
-			// filterCustomSelect: <SelectLinhVucChung multiple selectMa />,
+			filterType: 'customselect',
+			filterCustomSelect: <SelectLinhVucChung multiple selectMa />,
 			onCell,
 		},
 		{
@@ -71,8 +73,8 @@ const KeHoachNamPage = () => {
 			dataIndex: 'maLinhVucChiTiet',
 			width: 180,
 			render: (val, rec) => rec?.linhVucChiTiet?.ten,
-			// filterType: 'customselect',
-			// filterCustomSelect: <SelectLinhVucChiTiet multiple selectMa />,
+			filterType: 'customselect',
+			filterCustomSelect: <SelectLinhVucChiTiet multiple selectMa />,
 			onCell,
 		},
 		{
