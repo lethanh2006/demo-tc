@@ -42,7 +42,7 @@ const BangLuongPage = () => {
 				<>
 					<Space style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 						<Space style={{ alignItems: 'center' }}>
-							<div>Thanh toán lương cơ bản và làm thêm giờ</div>
+							<div>Thanh toán Lương cơ bản và làm thêm giờ</div>
 						</Space>
 						<Space>
 							<Select

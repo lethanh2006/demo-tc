@@ -33,8 +33,8 @@ export default {
 	'menu.Chi.ChiTietChi': 'Chi tiết chi',
 	'menu.Chi.LuongCoBan': 'Lương cơ bản',
 	'menu.Chi.ThanhToanLamThemGio': 'Làm thêm giờ',
-	'menu.Chi.LuongTangThem': 'Thanh toán lương tăng thêm',
-	'menu.Chi.BangLuong': 'Thanh toán lương cơ bản và làm thêm giờ',
+	'menu.Chi.LuongTangThem': 'Thanh toán lương 2',
+	'menu.Chi.BangLuong': 'Thanh toán Lương cơ bản và làm thêm giờ',
 
 	'menu.Quy': 'Thông tin quỹ',
 	'menu.BaoCaoThongKe': 'Báo cáo thống kê',

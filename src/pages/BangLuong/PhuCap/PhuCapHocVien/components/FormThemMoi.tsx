@@ -6,11 +6,13 @@ import { AutoCompleteCanBo } from '@/pages/ToChucNhanSu/NhanSu/Select';
 import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import moment from 'moment';
 import { SettingKey } from '@/services/Setting/constants';
+import { InfoCircleOutlined } from '@ant-design/icons';
+import _ from "lodash";
 
-const FormThemMoi = (props:{getData?:()=>void}) => {
+const FormThemMoi = (props: { getData?: () => void }) => {
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
-  const {getData}=props
-	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel } = useModel(
+	const { getData } = props;
+	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel, formSubmiting } = useModel(
 		'tochucnhansu.phucap.phucaphocvien',
 	);
 	const [luongCoBan, setLuongCoBan] = useState<number>(0);
@@ -31,19 +33,19 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 		});
 	};
 
-	const onFinish = async (values: any) => {
+	const onFinish = _.debounce(async (values: any) => {
 		try {
 			delete values?.canBo;
 			const payload = { ...values };
 			if (edit) {
-				putModel(record?._id ?? '', { ...payload },getData);
+				putModel(record?._id ?? '', { ...payload }, getData);
 			} else {
-				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 },getData);
+				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 }, getData);
 			}
 		} catch (e) {
 			console.log(e);
 		}
-	};
+	},200);
 
 	// useEffect(() => {
 	// 	if (heSoLuong || heSoPhuCap) {
@@ -103,7 +105,7 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 					</Col>
 					<Divider orientation={'left'}>Lương ngạch bậc</Divider>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'heSoLuong'} label={'Hệ số(1)'}>
+						<Form.Item name={'heSoLuong'} label={'Hệ số (1)'}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
@@ -114,7 +116,14 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'luongHeSo'} label={'Số tiền(2=1*LCB)'}>
+						<Form.Item
+							name={'luongHeSo'}
+							label={'Thành tiền (2)'}
+							tooltip={{
+								title: <div>Hệ số * Lương cơ sở</div>,
+								icon: <InfoCircleOutlined />,
+							}}
+						>
 							<InputNumber
 								disabled={true}
 								style={{ width: '100%' }}
@@ -122,13 +131,13 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 								// parser={inputParse}
 								min={0}
 								step={0.1}
-								placeholder={'Số tiền'}
+								placeholder={'Thành tiền'}
 							/>
 						</Form.Item>
 					</Col>
 					<Divider orientation={'left'}>Phụ cấp chức vụ</Divider>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'heSoPhuCap'} label={'Hệ số(3)'}>
+						<Form.Item name={'heSoPhuCap'} label={'Hệ số (3)'}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
@@ -139,7 +148,14 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'tienPhuCap'} label={'Số tiền(4=3*LCB)'}>
+						<Form.Item
+							name={'tienPhuCap'}
+							label={'Thành tiền (4)'}
+							tooltip={{
+								title: <div>Hệ số * Lương cơ sở</div>,
+								icon: <InfoCircleOutlined />,
+							}}
+						>
 							<InputNumber
 								disabled={true}
 								style={{ width: '100%' }}
@@ -147,13 +163,13 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 								// parser={inputParse}
 								min={0}
 								step={0.1}
-								placeholder={'Số tiền'}
+								placeholder={'Thành tiền'}
 							/>
 						</Form.Item>
 					</Col>
 
 					<Col sm={24} xl={12}>
-						<Form.Item name={'tyLe'} label={'PC Học viện(Tỷ lệ)(5)'}>
+						<Form.Item name={'tyLe'} label={'Phụ cấp Học viện(Tỷ lệ)(5)'}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
@@ -162,7 +178,7 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 								min={0}
 								max={100}
 								step={0.1}
-								placeholder={'PC Học viện(Tỷ lệ)(%)'}
+								placeholder={'phụ cấp Học viện(Tỷ lệ)(%)'}
 							/>
 						</Form.Item>
 					</Col>
@@ -181,13 +197,20 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'thanhTien'} label={'Số tiền((2+4)*5*6)'}>
+						<Form.Item
+							name={'thanhTien'}
+							label={'Tổng tiền'}
+							tooltip={{
+								title: <div>(Lương ngạch bậc + Phụ cấp chức vụ) * Phụ cấp học viện * Số tháng được hưởng</div>,
+								icon: <InfoCircleOutlined />,
+							}}
+						>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
-								placeholder={'Số tiền'}
+								placeholder={'Thành tiền'}
 							/>
 						</Form.Item>
 					</Col>
@@ -200,7 +223,13 @@ const FormThemMoi = (props:{getData?:()=>void}) => {
 			</Form>
 			<div style={{ textAlign: 'center', marginTop: 24 }}>
 				{!isView && (
-					<Button form='FormPCAnTrua' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
+					<Button
+						disabled={formSubmiting}
+						form='FormPCAnTrua'
+						style={{ marginRight: 8 }}
+						htmlType='submit'
+						type='primary'
+					>
 						{!edit ? 'Thêm mới ' : 'Lưu lại'}
 					</Button>
 				)}

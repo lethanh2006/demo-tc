@@ -41,7 +41,7 @@ const FormThemMoi = () => {
 						</Form.Item>
 					</Col>
 					<Col span={12}>
-						<Form.Item label={'Mức tạm ứng tiền phụ cấp tăng thêm'} name={'tienPhuCapTangThem'}>
+						<Form.Item label={'Phụ cấp tăng thêm'} name={'tienPhuCapTangThem'}>
 							<InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled />
 						</Form.Item>
 					</Col>

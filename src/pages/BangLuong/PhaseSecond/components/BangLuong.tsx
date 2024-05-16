@@ -35,7 +35,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
 
 	const trangThaiBangLuong =
-		dataBangLuong?.duyetLanHai?.find((item) => item?.buoc === dataBangLuong?.buocHienTai)?.trangThaiDuyet ??
+		dataBangLuong?.duyetLanHai?.find((item) => item?.buoc === dataBangLuong?.buocHienTaiDotHai)?.trangThaiDuyet ??
 		ETrangThaiDuyetLuong.CHO_XY_LY;
 
 	const query = history?.location?.query;
