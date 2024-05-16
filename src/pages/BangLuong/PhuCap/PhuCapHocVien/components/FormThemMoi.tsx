@@ -7,6 +7,7 @@ import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import moment from 'moment';
 import { SettingKey } from '@/services/Setting/constants';
 import { InfoCircleOutlined } from '@ant-design/icons';
+import _ from "lodash";
 
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
@@ -32,7 +33,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 		});
 	};
 
-	const onFinish = async (values: any) => {
+	const onFinish = _.debounce(async (values: any) => {
 		try {
 			delete values?.canBo;
 			const payload = { ...values };
@@ -44,7 +45,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 		} catch (e) {
 			console.log(e);
 		}
-	};
+	},200);
 
 	// useEffect(() => {
 	// 	if (heSoLuong || heSoPhuCap) {

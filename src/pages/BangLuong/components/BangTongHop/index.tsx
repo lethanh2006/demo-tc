@@ -301,7 +301,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Lương cơ sở',
+			title: 'Lương cơ bản',
 			dataIndex: 'thucLinh',
 			sortable: true,
 			width: 150,

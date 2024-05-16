@@ -9,6 +9,7 @@ import { SelectHeSoHieuQua } from '@/pages/ToChucNhanSu/HeSoDanhGiaKQCongViec/Se
 import { TablePhuCapTangThem } from './TablePhuCapTangThem';
 import { DienBienPhuCapTangThem } from '@/services/ToChucNhanSu/PhuCap/DienBienPhuCapTangThem/typing';
 import rules from '@/utils/rules';
+import _ from 'lodash';
 
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const { getData } = props;
@@ -44,7 +45,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 		// });
 	};
 
-	const onFinish = async (values: any) => {
+	const onFinish = _.debounce(async (values: any) => {
 		try {
 			delete values?.canBo;
 			const payload = { ...values };
@@ -56,7 +57,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 		} catch (e) {
 			console.log(e);
 		}
-	};
+	}, 200);
 
 	useEffect(() => {
 		if (tyLe && mucChi) {
