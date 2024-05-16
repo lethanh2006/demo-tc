@@ -26,6 +26,9 @@ declare module HoaDon {
 		billItems?: IBillItem[];
 
 		xuatKhoanThuCanXuatHoaDon?: boolean;
+
+		// FAKE trong khi tất toán hóa đơn
+		wallet?: number;
 	}
 
 	interface IKhachHang {

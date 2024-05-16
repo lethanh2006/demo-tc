@@ -107,9 +107,10 @@ const ModalTuDongThanhToan = (props: {
 		},
 		{
 			title: 'Số dư ví',
+			dataIndex: 'wallet',
 			width: 120,
 			align: 'right',
-			render: (val, rec) => `${inputFormat(0)} VND`,
+			render: (val) => `${inputFormat(val)} VND`,
 		},
 	];
 
