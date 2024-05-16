@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
 import { ELoaiLamThemGio } from '@/services/ToChucNhanSu/BangLuong/constants';
-import { last } from 'lodash';
+import _, { last } from 'lodash';
 import type { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import { InfoCircleOutlined } from '@ant-design/icons';
 
@@ -50,7 +50,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 		return thongTin;
 	}
 
-	const onFinish = async (value: any) => {
+	const onFinish = _.debounce(async (value: any) => {
 		try {
 			const payload = {
 				...record,
@@ -60,7 +60,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 		} catch (e) {
 			console.log(e);
 		}
-	};
+	},200);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);

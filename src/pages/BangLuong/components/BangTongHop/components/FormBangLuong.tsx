@@ -1,10 +1,13 @@
 import { Button, Card, Col, Divider, Form, Input, InputNumber, Row, Typography } from 'antd';
-import { useEffect } from 'react';
+import {useEffect, useState} from 'react';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
+import _ from 'lodash';
 
 const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any; [key: string]: any }) => {
-	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel,formSubmiting } = useModel('tochucnhansu.bangluong');
+	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel, formSubmiting, setFormSubmiting } =
+		useModel('tochucnhansu.bangluong');
+  const [loading,setLoading]=useState<boolean>(false)
 	const [form] = Form.useForm();
 	const isHasSoTienCong = !!record?.soTienCongLaoDongTheoHopDong;
 	const luongSauOt = Form.useWatch('luongSauOt', form);
@@ -22,13 +25,18 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 		// getModel();
 	};
 
-	const onFinish = async (value: any) => {
+	const onFinish = _.debounce(async (value: any) => {
 		try {
-			putModel(record?._id ?? '', { ...record, ...value }, getData);
+			if (loading) return;
+			setLoading(true);
+			 putModel(record?._id ?? '', { ...record, ...value }, getData).then(()=>{
+         setLoading(false)
+       });
 		} catch (e) {
 			console.log(e);
+		} finally {
 		}
-	};
+	},200);
 
 	useEffect(() => {
 		if (edit) {
@@ -207,7 +215,13 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 				</Form>
 				<div style={{ textAlign: 'center', marginTop: 24 }}>
 					{!isView && (
-						<Button disabled={formSubmiting} form='FormBangLuong' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
+						<Button
+							disabled={formSubmiting}
+							form='FormBangLuong'
+							style={{ marginRight: 8 }}
+							htmlType='submit'
+							type='primary'
+						>
 							{!edit ? 'Thêm mới ' : 'Lưu lại'}
 						</Button>
 					)}

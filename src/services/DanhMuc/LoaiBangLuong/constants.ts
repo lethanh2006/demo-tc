@@ -37,7 +37,7 @@ export enum ETypeView {
 }
 
 export const MapETypeView = {
-	[ETypeView.LUONG_NGACH_BAC_PHU_CAP]: 'Lương cơ sở',
+	[ETypeView.LUONG_NGACH_BAC_PHU_CAP]: 'Lương cơ bản',
 	[ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO]: 'Làm thêm giờ',
 	[ETypeView.BANG_LUONG]: 'Tổng hợp',
 };

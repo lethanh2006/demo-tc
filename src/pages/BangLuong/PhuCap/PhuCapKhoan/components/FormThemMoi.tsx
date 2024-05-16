@@ -7,6 +7,7 @@ import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import { SettingKey } from '@/services/Setting/constants';
 import moment from 'moment';
 import { TablePhuCapKhoan } from './TablePhuCapKhoan';
+import _ from "lodash";
 
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const { getData } = props;
@@ -26,7 +27,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 		});
 	};
 
-	const onFinish = async (values: any) => {
+	const onFinish = _.debounce(async (values: any) => {
 		try {
 			delete values?.canBo;
 			const payload = { ...values };
@@ -38,7 +39,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 		} catch (e) {
 			console.log(e);
 		}
-	};
+	},200);
 
 	useEffect(() => {
 		if (tyLe && dinhMuc) {
