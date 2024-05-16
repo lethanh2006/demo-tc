@@ -4,7 +4,7 @@ import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
 
 const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any; [key: string]: any }) => {
-	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel } = useModel('tochucnhansu.bangluong');
+	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel,formSubmiting } = useModel('tochucnhansu.bangluong');
 	const [form] = Form.useForm();
 	const isHasSoTienCong = !!record?.soTienCongLaoDongTheoHopDong;
 	const luongSauOt = Form.useWatch('luongSauOt', form);
@@ -207,7 +207,7 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 				</Form>
 				<div style={{ textAlign: 'center', marginTop: 24 }}>
 					{!isView && (
-						<Button form='FormBangLuong' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
+						<Button disabled={formSubmiting} form='FormBangLuong' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
 							{!edit ? 'Thêm mới ' : 'Lưu lại'}
 						</Button>
 					)}
