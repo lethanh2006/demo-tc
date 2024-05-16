@@ -7,11 +7,12 @@ import { AutoCompleteCanBo } from '@/pages/ToChucNhanSu/NhanSu/Select';
 import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import { SettingKey } from '@/services/Setting/constants';
 import moment from 'moment';
+import _ from "lodash";
 
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const { getData } = props;
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
-	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel } = useModel(
+	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel, formSubmiting } = useModel(
 		'tochucnhansu.phucap.phucapantrua',
 	);
 
@@ -26,7 +27,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 		});
 	};
 
-	const onFinish = async (values: any) => {
+	const onFinish = _.debounce(async (values: any) => {
 		try {
 			delete values?.canBo;
 			const payload = { ...values };
@@ -38,7 +39,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 		} catch (e) {
 			console.log(e);
 		}
-	};
+	},200);
 
 	// useEffect(() => {
 	// 	if (tyLe && dinhMuc) {
@@ -145,13 +146,13 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'thanhTien'} label={'Thành tiền'}>
+						<Form.Item name={'thanhTien'} label={'Tổng tiền'}>
 							<InputNumber
 								disabled={true}
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
-								placeholder={'Thành tiền'}
+								placeholder={'Tổng tiền'}
 							/>
 						</Form.Item>
 					</Col>
@@ -164,7 +165,13 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 			</Form>
 			<div style={{ textAlign: 'center', marginTop: 24 }}>
 				{!isView && (
-					<Button form='FormPCAnTrua' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
+					<Button
+						disabled={formSubmiting}
+						form='FormPCAnTrua'
+						style={{ marginRight: 8 }}
+						htmlType='submit'
+						type='primary'
+					>
 						{!edit ? 'Thêm mới ' : 'Lưu lại'}
 					</Button>
 				)}

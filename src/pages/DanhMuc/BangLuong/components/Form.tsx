@@ -90,7 +90,7 @@ const FormThemMoi = () => {
 				if (!isNaN(item.giaTri) && item.giaTri) {
 					formulaString += item.giaTri + ' ';
 				} else {
-					if (item.loaiGiaTri&&!item.maDanhMuc) {
+					if (item.loaiGiaTri && !item.maDanhMuc) {
 						formulaString += item.loaiGiaTri + ' ';
 					} else {
 						formulaString += item.maDanhMuc + ' ';
@@ -331,7 +331,7 @@ const FormThemMoi = () => {
 									</Form.Item>
 								</Col>
 								<Col span={12}>
-									<Form.Item name={'ma'} label={'Mã'} rules={[...rules.required]}>
+									<Form.Item name={'ma'} label={'Mã'} rules={[...rules.required, ...rules.notTiengViet]}>
 										<Input placeholder={'Mã phụ cấp'} disabled={isView} />
 									</Form.Item>
 								</Col>
@@ -474,7 +474,7 @@ const FormThemMoi = () => {
 											title: (
 												<div>
 													Sử dụng bảng ký hiệu và các toán tử + , - , * , / , ( , ) để cấu hình công thức. VD: heSo *
-													lcb thể hiện lấy hệ số của phụ cấp nhân với lương cơ bản
+													lcb thể hiện lấy hệ số của phụ cấp nhân với Lương cơ sở
 												</div>
 											),
 											icon: <InfoCircleOutlined />,
@@ -512,7 +512,7 @@ const FormThemMoi = () => {
 							/>
 							{/*<div style={{ marginTop: 12 }}>*/}
 							{/*	<Typography.Text>*/}
-							{/*		(Ký hiệu trong công thức: heSo:Hệ số, lcb:Lương cơ bản, tyLe:Tỷ lệ, congThucTe:Công thực tế,*/}
+							{/*		(Ký hiệu trong công thức: heSo:Hệ số, lcb:Lương cơ sở, tyLe:Tỷ lệ, congThucTe:Công thực tế,*/}
 							{/*		congBase:Công cơ bản)*/}
 							{/*	</Typography.Text>*/}
 							{/*</div>*/}

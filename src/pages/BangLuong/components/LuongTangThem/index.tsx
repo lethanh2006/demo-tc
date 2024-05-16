@@ -34,6 +34,7 @@ const LuongTangThem = () => {
 						<div>Thanh toán lương tăng thêm</div>
 						<Space>
 							<Select
+                style={{ width: 120 }}
                 //@ts-ignore
 								value={+query?.thang}
 								onChange={(value) => {

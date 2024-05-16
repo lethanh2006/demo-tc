@@ -3,12 +3,12 @@ import { useEffect } from 'react';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
 import { ELoaiLamThemGio } from '@/services/ToChucNhanSu/BangLuong/constants';
-import { last } from 'lodash';
+import _, { last } from 'lodash';
 import type { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import { InfoCircleOutlined } from '@ant-design/icons';
 
 const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?: any; [key: string]: any }) => {
-	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel } = useModel('tochucnhansu.bangluong');
+	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel,formSubmiting } = useModel('tochucnhansu.bangluong');
 
 	const [form] = Form.useForm();
 
@@ -50,7 +50,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 		return thongTin;
 	}
 
-	const onFinish = async (value: any) => {
+	const onFinish = _.debounce(async (value: any) => {
 		try {
 			const payload = {
 				...record,
@@ -60,7 +60,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 		} catch (e) {
 			console.log(e);
 		}
-	};
+	},200);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -157,7 +157,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 						</Form.Item>
 					</Col>
 					<Col span={12} sm={24} lg={12}>
-						<Form.Item name={'luongBaseThang'} label={'Tiền lương tháng (1)'}>
+						<Form.Item name={'luongBaseThang'} label={'Tiền lương tháng'}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
@@ -168,7 +168,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 						</Form.Item>
 					</Col>
 					<Col span={12} sm={24} lg={12}>
-						<Form.Item name={'luongNgayCongBase'} label={'Mức lương ngày (2)'}>
+						<Form.Item name={'luongNgayCongBase'} label={'Mức lương ngày'}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
@@ -179,7 +179,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 						</Form.Item>
 					</Col>
 					<Col span={12} sm={24} lg={12}>
-						<Form.Item name={'luongGioCongBase'} label={'Mức lương giờ (3)'}>
+						<Form.Item name={'luongGioCongBase'} label={'Mức lương giờ'}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
@@ -222,7 +222,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 								<Divider orientation={'left'}>{val?.loai}</Divider>
 								<Row gutter={[12, 0]}>
 									<Col span={12} sm={24} lg={12}>
-										<Form.Item name={`soGio|${val?.loai}`} label={'Số giờ (4)'}>
+										<Form.Item name={`soGio|${val?.loai}`} label={'Số giờ'}>
 											<InputNumber style={{ width: '100%' }} placeholder={'Số giờ'} disabled={isView} />
 										</Form.Item>
 									</Col>
@@ -252,7 +252,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 			</Form>
 			<div style={{ textAlign: 'center', marginTop: 24 }}>
 				{!isView && (
-					<Button form='FormLuongTheoNgach' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
+					<Button disabled={formSubmiting} form='FormLuongTheoNgach' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
 						{!edit ? 'Thêm mới ' : 'Lưu lại'}
 					</Button>
 				)}

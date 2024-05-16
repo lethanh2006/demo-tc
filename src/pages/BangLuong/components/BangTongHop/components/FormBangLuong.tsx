@@ -1,10 +1,13 @@
 import { Button, Card, Col, Divider, Form, Input, InputNumber, Row, Typography } from 'antd';
-import { useEffect } from 'react';
+import {useEffect, useState} from 'react';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
+import _ from 'lodash';
 
 const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any; [key: string]: any }) => {
-	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel } = useModel('tochucnhansu.bangluong');
+	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel, formSubmiting, setFormSubmiting } =
+		useModel('tochucnhansu.bangluong');
+  const [loading,setLoading]=useState<boolean>(false)
 	const [form] = Form.useForm();
 	const isHasSoTienCong = !!record?.soTienCongLaoDongTheoHopDong;
 	const luongSauOt = Form.useWatch('luongSauOt', form);
@@ -22,13 +25,18 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 		// getModel();
 	};
 
-	const onFinish = async (value: any) => {
+	const onFinish = _.debounce(async (value: any) => {
 		try {
-			putModel(record?._id ?? '', { ...record, ...value }, getData);
+			if (loading) return;
+			setLoading(true);
+			 putModel(record?._id ?? '', { ...record, ...value }, getData).then(()=>{
+         setLoading(false)
+       });
 		} catch (e) {
 			console.log(e);
+		} finally {
 		}
-	};
+	},200);
 
 	useEffect(() => {
 		if (edit) {
@@ -100,13 +108,13 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 							</Form.Item>
 						</Col>
 						<Col span={12} sm={24} lg={12}>
-							<Form.Item name={'tongSo'} label={'Tổng số (1=3+4+5+6+7+8+9)'}>
+							<Form.Item name={'tongSo'} label={'Tổng tiền (1=3+4+5+6+7+8+9)'}>
 								<InputNumber
 									disabled
 									style={{ width: '100%' }}
 									formatter={inputFormat}
 									parser={inputParse}
-									placeholder={'Tổng số'}
+									placeholder={'Tổng tiền'}
 								/>
 							</Form.Item>
 						</Col>
@@ -166,13 +174,13 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 							</Form.Item>
 						</Col>
 						<Col span={12} sm={24} lg={12}>
-							<Form.Item name={'tienPhuCapKhac'} label={'Tiền PC và trợ cấp khác (7)'}>
+							<Form.Item name={'tienPhuCapKhac'} label={'Tiền phụ cấp và trợ cấp khác (7)'}>
 								<InputNumber
 									disabled
 									style={{ width: '100%' }}
 									formatter={inputFormat}
 									parser={inputParse}
-									placeholder={'Tiền PC và trợ cấp khác'}
+									placeholder={'Tiền phụ cấp và trợ cấp khác'}
 								/>
 							</Form.Item>
 						</Col>
@@ -207,7 +215,13 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 				</Form>
 				<div style={{ textAlign: 'center', marginTop: 24 }}>
 					{!isView && (
-						<Button form='FormBangLuong' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
+						<Button
+							disabled={formSubmiting}
+							form='FormBangLuong'
+							style={{ marginRight: 8 }}
+							htmlType='submit'
+							type='primary'
+						>
 							{!edit ? 'Thêm mới ' : 'Lưu lại'}
 						</Button>
 					)}

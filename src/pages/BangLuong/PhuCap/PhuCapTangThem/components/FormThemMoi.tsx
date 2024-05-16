@@ -9,11 +9,12 @@ import { SelectHeSoHieuQua } from '@/pages/ToChucNhanSu/HeSoDanhGiaKQCongViec/Se
 import { TablePhuCapTangThem } from './TablePhuCapTangThem';
 import { DienBienPhuCapTangThem } from '@/services/ToChucNhanSu/PhuCap/DienBienPhuCapTangThem/typing';
 import rules from '@/utils/rules';
+import _ from 'lodash';
 
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const { getData } = props;
 	const { settingMap } = useModel('danhmuc.loaibangluong');
-	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel } = useModel(
+	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel, formSubmiting } = useModel(
 		'tochucnhansu.phucap.phucaptangthem',
 	);
 	const { getAllModel } = useModel('tochucnhansu.phucaptangthem.dienbienphucaptangthem');
@@ -26,7 +27,9 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 	const soThangDuocHuong = Form.useWatch('soThangDuocHuong', form);
 
 	const tongHeSoPhuCap =
-    (record?.phuCap&&record?.phuCap?.length > 0) ? record?.phuCap?.reduce((total, item) => total + (item.heSo || 0), 0) : 0;
+		record?.phuCap && record?.phuCap?.length > 0
+			? record?.phuCap?.reduce((total, item) => total + (item.heSo || 0), 0)
+			: 0;
 
 	// const tongHeSoPhuCap = record?.tongHeSo;
 
@@ -42,7 +45,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 		// });
 	};
 
-	const onFinish = async (values: any) => {
+	const onFinish = _.debounce(async (values: any) => {
 		try {
 			delete values?.canBo;
 			const payload = { ...values };
@@ -54,7 +57,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 		} catch (e) {
 			console.log(e);
 		}
-	};
+	}, 200);
 
 	useEffect(() => {
 		if (tyLe && mucChi) {
@@ -174,13 +177,13 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'thanhTien'} label={'Số tiền'}>
+						<Form.Item name={'thanhTien'} label={'Tổng tiền'}>
 							<InputNumber
 								disabled={true}
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
-								placeholder={'Số tiền'}
+								placeholder={'Tổng tiền'}
 							/>
 						</Form.Item>
 					</Col>
@@ -193,7 +196,13 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 			</Form>
 			<div style={{ textAlign: 'center', marginTop: 24 }}>
 				{!isView && (
-					<Button form='FormPCAnTrua' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
+					<Button
+						disabled={formSubmiting}
+						form='FormPCAnTrua'
+						style={{ marginRight: 8 }}
+						htmlType='submit'
+						type='primary'
+					>
 						{!edit ? 'Thêm mới ' : 'Lưu lại'}
 					</Button>
 				)}

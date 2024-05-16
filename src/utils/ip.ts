@@ -4,11 +4,11 @@ const ipRoot = APP_CONFIG_IP_ROOT; // ip dev
 
 // Ip Chính => Mặc định dùng trong các useInitModel
 const ip3 = ipRoot + 'tai-chinh-api-v2'; // ip dev
-//const ip3 = 'http://192.168.1.51:3002';
+// const ip3 = 'http://192.168.1.186:3002';
 
 // Ip khác
-const ipTaiChinh = ipRoot + 'ph-tc';
-// const ipTaiChinh = 'http://192.168.1.51:3002';
+// const ipTaiChinh = ipRoot + 'ph-tc';
+const ipTaiChinh = 'http://192.168.1.186:3002';
 const ipDaoTao = ipRoot + 'qldt';
 const ipCore = ipRoot + 'core';
 const ipNhanSu = ipRoot + 'tcns'; // ip dev
