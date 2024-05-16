@@ -8,7 +8,7 @@ import type { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import { InfoCircleOutlined } from '@ant-design/icons';
 
 const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?: any; [key: string]: any }) => {
-	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel } = useModel('tochucnhansu.bangluong');
+	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel,formSubmiting } = useModel('tochucnhansu.bangluong');
 
 	const [form] = Form.useForm();
 
@@ -252,7 +252,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 			</Form>
 			<div style={{ textAlign: 'center', marginTop: 24 }}>
 				{!isView && (
-					<Button form='FormLuongTheoNgach' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
+					<Button disabled={formSubmiting} form='FormLuongTheoNgach' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
 						{!edit ? 'Thêm mới ' : 'Lưu lại'}
 					</Button>
 				)}

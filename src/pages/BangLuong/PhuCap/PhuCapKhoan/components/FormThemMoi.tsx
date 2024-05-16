@@ -11,7 +11,7 @@ import { TablePhuCapKhoan } from './TablePhuCapKhoan';
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const { getData } = props;
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
-	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel } = useModel(
+	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel,formSubmiting } = useModel(
 		'tochucnhansu.phucap.phucapkhoan',
 	);
 
@@ -109,7 +109,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 			</Form>
 			<div style={{ textAlign: 'center', marginTop: 24 }}>
 				{!isView && (
-					<Button form='FormPCAnTrua' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
+					<Button disabled={formSubmiting} form='FormPCAnTrua' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
 						{!edit ? 'Thêm mới ' : 'Lưu lại'}
 					</Button>
 				)}

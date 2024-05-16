@@ -11,7 +11,7 @@ import { InfoCircleOutlined } from '@ant-design/icons';
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
 	const { getData } = props;
-	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel } = useModel(
+	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel, formSubmiting } = useModel(
 		'tochucnhansu.phucap.phucaphocvien',
 	);
 	const [luongCoBan, setLuongCoBan] = useState<number>(0);
@@ -182,7 +182,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'soThangDuocHuong'} label={'Số tháng được hưởng(6)'} >
+						<Form.Item name={'soThangDuocHuong'} label={'Số tháng được hưởng(6)'}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
@@ -222,7 +222,13 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 			</Form>
 			<div style={{ textAlign: 'center', marginTop: 24 }}>
 				{!isView && (
-					<Button form='FormPCAnTrua' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
+					<Button
+						disabled={formSubmiting}
+						form='FormPCAnTrua'
+						style={{ marginRight: 8 }}
+						htmlType='submit'
+						type='primary'
+					>
 						{!edit ? 'Thêm mới ' : 'Lưu lại'}
 					</Button>
 				)}
