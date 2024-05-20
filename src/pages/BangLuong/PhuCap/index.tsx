@@ -283,6 +283,29 @@ const PhuCapPage = (props: IProps) => {
 				}
 				return;
 			}
+      if (type === ELoaiPhuCap.QUY_CHE) {
+        FormWaiting('Hệ thống đang xuất mẫu');
+        const res = await handleExportMauNganHang(
+          'phu-cap-quy-che-khoan-v2',
+          +(query?.thang ?? 0),
+          +(query?.nam ?? moment().year()),
+        );
+        if (res) {
+          fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
+        }
+        return;
+      }	if (type === ELoaiPhuCap.TANG_THEM) {
+        FormWaiting('Hệ thống đang xuất mẫu');
+        const res = await handleExportMauNganHang(
+          'phu-cap-tang-them-v2',
+          +(query?.thang ?? 0),
+          +(query?.nam ?? moment().year()),
+        );
+        if (res) {
+          fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
+        }
+        return;
+      }
 			setVisibleExport(true);
 		} catch (e) {
 		} finally {
