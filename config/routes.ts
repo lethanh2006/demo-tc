@@ -376,13 +376,6 @@
 			// 	],
 			// },
 			{
-				path: 'cau-hinh',
-				name: 'CauHinh',
-				access: 'accessFilter',
-				maChucNang: 'tai-chinh|bang-luong|cau-hinh',
-				component: './DanhMuc/BangLuong/CauHinh',
-			},
-			{
 				name: 'NguonThu',
 				path: './nguon-thu',
 				access: 'accessFilter',
@@ -409,6 +402,27 @@
 				access: 'accessFilter',
 				maChucNang: 'tai-chinh|bang-luong|khoan-chi',
 				component: './TaiChinh/Chi/KhoanChi',
+			},
+		],
+	},
+
+	// CẤU HÌNH HỆ THỐNG
+	{
+		name: 'CauHinh',
+		path: './cau-hinh',
+		icon: 'control',
+		routes: [
+			{
+				path: './bang-luong',
+				name: 'BangLuong',
+				access: 'accessFilter',
+				maChucNang: 'tai-chinh|bang-luong|cau-hinh',
+				component: './DanhMuc/BangLuong/CauHinh',
+			},
+			{
+				path: './thanh-toan',
+				name: 'ThanhToan',
+				component: './TaiChinh/Thu/CaiDat',
 			},
 		],
 	},

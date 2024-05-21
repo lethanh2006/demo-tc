@@ -1,11 +1,13 @@
-import { unitName } from '@/services/base/constant';
+import { ESettingKey, unitName } from '@/services/base/constant';
 import { removeVietnameseTones } from '@/utils/utils';
 import { Col, Modal, Row, Space } from 'antd';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
 
 const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) => {
 	const { visible, onOk } = props;
 	const { record } = useModel('thu.giaodich');
+	const { getByKeyModel, settings } = useModel('tienich.caidat');
 	const { initialState } = useModel('@@initialState');
 	const isPhanHieu = record?.userCode.includes('P'); //danhSachLopHc.some((item) => item.doiTuong === EDoiTuongLopHanhChinh.PH);
 	const userFullname =
@@ -18,6 +20,12 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 		`${userCode ?? ''} ${userFullname ?? ''} ${record?.name ?? 'Nộp tiền'}`,
 	).toUpperCase();
 	const unitInfo = removeVietnameseTones(unitName).toUpperCase();
+
+	useEffect(() => {
+		getByKeyModel(ESettingKey.THONG_TIN_THANH_TOAN)
+			.then()
+			.catch((er) => console.log(er));
+	}, []);
 
 	const renderLopThuong = () => (
 		<Row gutter={[12, 12]}>
@@ -34,17 +42,25 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 				<p>
 					2. SỬ DỤNG ỨNG DỤNG SMARTBANKING CỦA NGÂN HÀNG HOẶC QUẦY GIAO DỊCH:
 					<br />
-					Thí sinh thực hiện thanh toán theo hướng dẫn chi tiết tại{' '}
-					<a
-						target='_blank'
-						href='https://xettuyen.hvpnvn.edu.vn/api/file/64d502982f7f8d0cac246178/hd_thanhtoan.pdf'
-						rel='noreferrer'
-					>
-						đây
-					</a>
-					<br />
+					{settings[ESettingKey.THONG_TIN_THANH_TOAN].urlHuongDanThanhToan ? (
+						<>
+							Thí sinh thực hiện thanh toán theo hướng dẫn chi tiết{' '}
+							<a
+								target='_blank'
+								href={settings[ESettingKey.THONG_TIN_THANH_TOAN].urlHuongDanThanhToan}
+								rel='noreferrer'
+							>
+								tại đây
+							</a>
+							<br />
+						</>
+					) : null}
 					Mã thanh toán của thí sinh là: <b>{record?.identityCode}</b> <br />
-					Số tài khoản với thí sinh chuyển khoản 24/7: <b>v100098{record?.identityCode}</b>
+					Số tài khoản với thí sinh chuyển khoản 24/7:{' '}
+					<b>
+						{settings[ESettingKey.THONG_TIN_THANH_TOAN].tienToTaiKhoan}
+						{record?.identityCode}
+					</b>
 				</p>
 				<p>
 					<b>
@@ -69,7 +85,9 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 					</b>
 					<img
 						style={{ maxWidth: '100%' }}
-						src={`https://img.vietqr.io/image/970405-v100098${record?.identityCode}-compact2.png?amount=${record?.amount}&addInfo=${addInfo}&accountName=${unitInfo}`}
+						src={`https://img.vietqr.io/image/${settings[ESettingKey.THONG_TIN_THANH_TOAN].maNganHang}-${
+							settings[ESettingKey.THONG_TIN_THANH_TOAN].tienToTaiKhoan
+						}${record?.identityCode}-compact2.png?amount=${record?.amount}&addInfo=${addInfo}&accountName=${unitInfo}`}
 					/>
 					<i>Thí sinh quét mã QR bằng Ứng dụng ngân hàng để thanh toán</i>
 				</Space>
