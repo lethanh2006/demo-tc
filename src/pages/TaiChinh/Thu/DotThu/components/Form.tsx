@@ -3,7 +3,7 @@ import SelectHocKy from '@/pages/DaoTao/HocKy/Select';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
 import { blobToBase64, resetFieldsForm } from '@/utils/utils';
-import { Button, Col, Form, Input, Row } from 'antd';
+import { Button, Checkbox, Col, Form, Input, Row } from 'antd';
 import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -114,6 +114,12 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void }) => {
 				<Col span={24}>
 					<Form.Item name='danhSachMaMucThu' label='Mức thu'>
 						<SelectMucThu multiple selectMa filters={{ khoanThus: danhSachMaKhoanThu }} hasCreate={false} allowClear />
+					</Form.Item>
+				</Col>
+
+				<Col span={24}>
+					<Form.Item name='suDungVi' label='' valuePropName='checked'>
+						<Checkbox>Cho phép sinh viên sử dụng số dư ví để thanh toán?</Checkbox>
 					</Form.Item>
 				</Col>
 			</Row>
