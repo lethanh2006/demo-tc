@@ -21,6 +21,7 @@ declare module DotThu {
 		nguonThuDotThuList?: IUuDaiDot[];
 
 		kichHoat: boolean; // true;
+		suDungVi: boolean;
 		metadata?: Record<string, any>;
 	}
 
