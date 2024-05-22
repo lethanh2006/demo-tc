@@ -234,6 +234,25 @@
 					},
 				],
 			},
+      {
+        path: './quyet-toan-luong-tang-them',
+        name: 'QuyetToan',
+        // access: 'accessFilter',
+        // maChucNang: 'tai-chinh|chi|luong-tang-them',
+        // component: './BangLuong/PhaseSecond',
+        routes: [
+          {
+            path: './',
+            component: './BangLuong/QuyetToan',
+            hideInMenu: true,
+          },
+          {
+            path: './:id',
+            hideInMenu: true,
+            component: './BangLuong/$id.tsx',
+          },
+        ],
+      },
 			{
 				name: 'DuyetDuTooan',
 				path: './duyet-du-toan',
