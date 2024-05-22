@@ -77,7 +77,7 @@ const DanhSachQuyetToan = () => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Số đã hưởng',
+			title: 'Số tiền đã hưởng',
 			dataIndex: 'soDaHuong',
 			width: 120,
 			align: 'right',
@@ -86,7 +86,7 @@ const DanhSachQuyetToan = () => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Còn lại',
+			title: 'Còn tiền lại',
 			dataIndex: 'conLai',
 			width: 120,
 			align: 'right',
