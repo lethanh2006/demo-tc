@@ -18,6 +18,7 @@ const FormDanhSachLuongTangThem = (props: IProps) => {
 	const heSoDanhGia = Form.useWatch('heSoDanhGia', form);
 	const tyLe = Form.useWatch('tyLe', form);
 	const mucChi = Form.useWatch('mucChi', form);
+	const soThangDuocHuong = Form.useWatch('soThangDuocHuong', form);
 
 	const tongHeSo = record?.phuCap?.reduce(
 		(accumulator: any, currentValue: { heSo: any }) => accumulator + currentValue?.heSo,
@@ -60,7 +61,7 @@ const FormDanhSachLuongTangThem = (props: IProps) => {
 
 	useEffect(() => {
 		form.setFieldsValue({
-			thanhTien: Math.round(mucChi * (tongHeSo + heSoDanhGia) * (tyLe / 100)),
+			thanhTien: Math.round(mucChi * (tongHeSo + heSoDanhGia) * soThangDuocHuong * (tyLe / 100)),
 		});
 	}, [heSoDanhGia, tyLe, tongHeSo]);
 
@@ -110,10 +111,22 @@ const FormDanhSachLuongTangThem = (props: IProps) => {
 					</Col>
 					<Col span={12}>
 						<Form.Item
+							name={'soThangDuocHuong'}
+							label={'Số tháng hưởng'}
+							tooltip={{
+								title: <div>Mức chi * Tổng các hệ số * tỷ lệ hưởng</div>,
+								icon: <InfoCircleOutlined />,
+							}}
+						>
+							<InputNumber disabled formatter={inputFormat} style={{ width: '100%' }} placeholder={'Số tiền'} />
+						</Form.Item>
+					</Col>
+					<Col span={12}>
+						<Form.Item
 							name={'thanhTien'}
 							label={'Số tiền'}
 							tooltip={{
-								title: <div>Mức chi * Tổng các hệ số * tỷ lệ hưởng</div>,
+								title: <div>Mức chi * Tổng các hệ số * Tỷ lệ hưởng * Số tháng được hưởng</div>,
 								icon: <InfoCircleOutlined />,
 							}}
 						>
