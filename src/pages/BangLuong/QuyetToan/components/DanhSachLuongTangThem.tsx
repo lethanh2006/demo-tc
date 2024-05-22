@@ -71,6 +71,7 @@ const DanhSachLuongTangThem = (props: IProps) => {
 				<>
 					<ButtonExtend
 						onClick={() => {
+              setIsView(false)
 							setEdit(true);
 							setRecord(rec);
 							setVisibleForm(true);
