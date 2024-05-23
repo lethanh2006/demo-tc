@@ -8,9 +8,9 @@ import MyDatePicker from '@/components/MyDatePicker';
 import DanhSachQuyetToan from '@/pages/BangLuong/QuyetToan/components/DanhSachQuyetToan';
 
 const QuyetToan = () => {
-  //@ts-ignore
+	//@ts-ignore
 	const [dataThang, setDataThang] = useState(moment().month());
-  //@ts-ignore
+	//@ts-ignore
 	const [dataNam, setDataNam] = useState(moment().year());
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
 	const query = history?.location?.query;
@@ -49,7 +49,7 @@ const QuyetToan = () => {
 							{/*	}))}*/}
 							{/*/>*/}
 							<MyDatePicker
-								value={moment().set({ year: dataNam })}
+								value={moment().set({ year: +(query?.nam ?? dataNam) })}
 								pickerStyle={'year'}
 								format={'YYYY'}
 								onChange={(val) => {

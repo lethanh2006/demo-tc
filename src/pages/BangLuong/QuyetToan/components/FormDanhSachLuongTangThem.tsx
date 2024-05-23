@@ -113,10 +113,6 @@ const FormDanhSachLuongTangThem = (props: IProps) => {
 						<Form.Item
 							name={'soThangDuocHuong'}
 							label={'Số tháng hưởng'}
-							tooltip={{
-								title: <div>Mức chi * Tổng các hệ số * tỷ lệ hưởng</div>,
-								icon: <InfoCircleOutlined />,
-							}}
 						>
 							<InputNumber disabled formatter={inputFormat} style={{ width: '100%' }} placeholder={'Số tiền'} />
 						</Form.Item>
