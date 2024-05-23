@@ -29,7 +29,7 @@ const TaiChinhDotThu = () => {
 	const handleTatKichHoat = (rec: DotThu.IRecord) => kichHoatDotThuModel(rec?._id, 'inactive', getData);
 
 	const handleSoDuVi = (rec: DotThu.IRecord, suDungVi: boolean) =>
-		rec._id && putModel(rec._id, { suDungVi }).catch((er) => console.log(er));
+		rec._id && putModel(rec._id, { suDungVi }, getData).catch((er) => console.log(er));
 
 	const handleReport = (record: DotThu.IRecord) => {
 		setRecord(record);

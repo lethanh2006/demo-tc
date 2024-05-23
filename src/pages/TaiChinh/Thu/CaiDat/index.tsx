@@ -52,7 +52,7 @@ const CauHinhThongTinThanhToanPage = () => {
 								accept='.pdf'
 								field='urlHuongDanThanhToan'
 								label='Hướng dẫn thanh toán'
-								initValue={settings[ESettingKey.THONG_TIN_THANH_TOAN].urlHuongDanThanhToan}
+								initValue={settings[ESettingKey.THONG_TIN_THANH_TOAN]?.urlHuongDanThanhToan}
 							/>
 						</Col>
 					</Row>
