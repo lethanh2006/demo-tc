@@ -21,9 +21,17 @@ import formWaiting from '@/components/Loading/FormWaiting';
 import moment from 'moment';
 
 const DanhSachQuyetToan = () => {
-	const { getModel, handleEdit, handleView, handleDuyetBangQuyetToan, handleGetQuyTrinh, dataTrangThai } = useModel(
-		'tochucnhansu.phucaptangthem.quyettoan',
-	);
+	const {
+		getModel,
+		handleEdit,
+		handleView,
+		handleDuyetBangQuyetToan,
+		handleGetQuyTrinh,
+		dataTrangThai,
+		page,
+		limit,
+		condition,
+	} = useModel('tochucnhansu.phucaptangthem.quyettoan');
 	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
 	const trangThaiBangLuong =
 		dataTrangThai?.duyetTruyLinh?.find((item) => item?.buoc === dataTrangThai?.buocHienTai)?.trangThaiDuyet ??
@@ -33,7 +41,7 @@ const DanhSachQuyetToan = () => {
 	const [visibleInit, setVisibleInit] = useState<boolean>(false);
 
 	const getData = () => {
-		getModel();
+		getModel({ nam: +(query?.nam ?? moment().year()) });
 	};
 
 	const onCell = (rec: QuyetToan.IRecord) => ({
@@ -79,14 +87,14 @@ const DanhSachQuyetToan = () => {
 		{
 			title: 'Số tiền đã hưởng',
 			dataIndex: 'soDaHuong',
-			width: 120,
+			width: 150,
 			align: 'right',
 			sortable: true,
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Còn tiền lại',
+			title: 'Số tiền còn lại',
 			dataIndex: 'conLai',
 			width: 120,
 			align: 'right',
@@ -99,7 +107,6 @@ const DanhSachQuyetToan = () => {
 			dataIndex: 'ghiChu',
 			width: 150,
 			align: 'left',
-			sortable: true,
 			onCell,
 			render: (val) => <ExpandText>{val}</ExpandText>,
 		},
@@ -187,6 +194,7 @@ const DanhSachQuyetToan = () => {
 			<TableBase
 				hideCard
 				getData={getData}
+				dependencies={[query, page, limit, condition]}
 				modelName={'tochucnhansu.phucaptangthem.quyettoan'}
 				columns={columns}
 				buttons={{ create: false }}
