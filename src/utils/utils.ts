@@ -485,9 +485,8 @@ export function removeVietnameseTones(str: string, removeSpecial: boolean = fals
 }
 
 export const toISOString = (date: moment.MomentInput) => {
-  if (date) {
-    return moment(date).startOf('day').toISOString();
-  }
-  return undefined;
+	if (date) {
+		return moment(date).startOf('day').toISOString();
+	}
+	return undefined;
 };
-
