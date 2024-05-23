@@ -80,7 +80,7 @@ const FormQuyetToan = (props: { getData?: () => void }) => {
 					</Col>
 					<Col span={24}>
 						<Form.Item label={'Lương tăng thêm'} name={'thongTinPhuCapTangThem'}>
-							<DanhSachLuongTangThem form={form} disabled={isView} />
+							<DanhSachLuongTangThem formProps={form} disabled={isView} />
 						</Form.Item>
 					</Col>
 					<Col span={12}>

@@ -2,7 +2,8 @@ import { Button, Card, Col, Form, FormInstance, Input, InputNumber, Row } from '
 import { useEffect } from 'react';
 import { inputFormat } from '@/utils/utils';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import rules from '@/utils/rules';
+import { SelectHeSoHieuQua } from '@/pages/ToChucNhanSu/HeSoDanhGiaKQCongViec/Select';
+import rules from "@/utils/rules";
 interface IProps {
 	formProps: FormInstance;
 	setVisibleForm: (val: boolean) => void;
@@ -75,8 +76,25 @@ const FormDanhSachLuongTangThem = (props: IProps) => {
 						</Form.Item>
 					</Col>
 					<Col span={12}>
-						<Form.Item name={'heSoDanhGia'} label={'Hệ số đánh giá kết quả làm việc'} rules={[...rules.required]}>
-							<InputNumber disabled={isView} style={{ width: '100%' }} placeholder={'Hệ số'} min={0} />
+						{/*<Form.Item name={'heSoDanhGia'} label={'Hệ số đánh giá kết quả làm việc'} rules={[...rules.required]}>*/}
+						{/*	<InputNumber disabled={isView} style={{ width: '100%' }} placeholder={'Hệ số'} min={0} />*/}
+						{/*</Form.Item>*/}
+						<Form.Item name={'tenHeSoDanhGia'} hidden />
+						<Form.Item name={'heSoDanhGia'} hidden />
+						<Form.Item name={'heSoDanhGiaId'} label={'Hệ số đánh giá kết quả công việc'} rules={[...rules.required]}>
+							<SelectHeSoHieuQua
+								disabled={isView}
+								onChange={(value, option) => {
+									const rawData: HeSoDanhGiaHieuQuaCongViec.IRecord =
+										option?.rawData as HeSoDanhGiaHieuQuaCongViec.IRecord;
+									if (rawData) {
+										form.setFieldsValue({
+											tenHeSoDanhGia: rawData?.ten,
+											heSoDanhGia: rawData?.heSo,
+										});
+									}
+								}}
+							/>
 						</Form.Item>
 					</Col>
 					{record?.phuCap?.map((val: any) => {
@@ -110,10 +128,7 @@ const FormDanhSachLuongTangThem = (props: IProps) => {
 						</Form.Item>
 					</Col>
 					<Col span={12}>
-						<Form.Item
-							name={'soThangDuocHuong'}
-							label={'Số tháng hưởng'}
-						>
+						<Form.Item name={'soThangDuocHuong'} label={'Số tháng hưởng'}>
 							<InputNumber disabled formatter={inputFormat} style={{ width: '100%' }} placeholder={'Số tiền'} />
 						</Form.Item>
 					</Col>
