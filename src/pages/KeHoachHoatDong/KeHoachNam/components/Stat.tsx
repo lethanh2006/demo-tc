@@ -6,13 +6,11 @@ import { useModel } from 'umi';
 
 const StatKeHoachNam = () => {
 	const { record } = useModel('kehoachnam.dotkehoachnam');
-	const { thongKeKeHoachTungNamModel, thongKeKeHoachTungNam, loading, getAllModel, filters, setFilters } =
-		useModel('kehoachnam.kehoachnam');
+	const { loading, getAllModel, filters, setFilters } = useModel('kehoachnam.kehoachnam');
 	const [danhSachAll, setDanhSachAll] = useState<KeHoachNam.IRecord[]>([]);
 
 	useEffect(() => {
 		if (record?._id) {
-			thongKeKeHoachTungNamModel(record?.nam ?? 0);
 			getAllModel(
 				undefined,
 				undefined,
@@ -52,7 +50,7 @@ const StatKeHoachNam = () => {
 				<Col style={{ cursor: 'pointer' }} span={24} md={8} onClick={() => filterTrangThaiDuyet('Tổng số')}>
 					<Card className='card-stat-small'>
 						<span className='num' style={{ color: 'blue' }}>
-							{thongKeKeHoachTungNam?.keHoachNam}
+							{danhSachAll?.filter((item) => item?.maNguonKinhPhi?.length !== 0)?.length ?? 0}
 						</span>
 						<span>Tổng số</span>
 					</Card>
@@ -60,7 +58,11 @@ const StatKeHoachNam = () => {
 				<Col style={{ cursor: 'pointer' }} span={24} md={8} onClick={() => filterTrangThaiDuyet('Đã phân công')}>
 					<Card className='card-stat-small'>
 						<span className='num' style={{ color: 'green' }}>
-							{danhSachAll?.filter((item) => item?.thongTinChuyenVienDuyet?.ssoId).length}
+							{
+								danhSachAll
+									?.filter((item) => item?.maNguonKinhPhi?.length !== 0)
+									?.filter((item) => item?.thongTinChuyenVienDuyet?.ssoId).length
+							}
 						</span>
 						<span>Đã phân công</span>
 					</Card>
@@ -68,7 +70,11 @@ const StatKeHoachNam = () => {
 				<Col style={{ cursor: 'pointer' }} span={24} md={8} onClick={() => filterTrangThaiDuyet('Chưa phân công')}>
 					<Card className='card-stat-small'>
 						<span className='num' style={{ color: 'orange' }}>
-							{danhSachAll?.filter((item) => !item?.thongTinChuyenVienDuyet?.ssoId).length}
+							{
+								danhSachAll
+									?.filter((item) => item?.maNguonKinhPhi?.length !== 0)
+									?.filter((item) => !item?.thongTinChuyenVienDuyet?.ssoId).length
+							}
 						</span>
 						<span>Chưa phân công</span>
 					</Card>
