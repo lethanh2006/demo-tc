@@ -161,7 +161,7 @@ const DanhSachQuyetToan = () => {
 	const handleDownloadMauModel = async (url: any, type?: '09' | 'nh' | 'coBan') => {
 		try {
 			formWaiting('Hệ thống đang xử lý');
-			const res = await handleDownloadMau(url);
+			const res = await handleDownloadMau(url, { condition: { nam: +(query?.nam ?? moment().year()) } });
 			if (res) {
 				fileDownload(
 					res?.data,

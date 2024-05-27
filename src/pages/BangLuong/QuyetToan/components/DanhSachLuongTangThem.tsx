@@ -125,7 +125,6 @@ const DanhSachLuongTangThem = (props: IProps) => {
 					form={form}
 					layout={'vertical'}
 					onFinish={(val: any) => {
-            console.log('val',val)
 						const data = formProps.getFieldValue('thongTinPhuCapTangThem') ?? [];
 						for (const object of data) {
 							object.heSoDanhGia = val?.heSoDanhGia;
@@ -144,9 +143,6 @@ const DanhSachLuongTangThem = (props: IProps) => {
 						setVisibleInit(false);
 					}}
 				>
-					{/*<Form.Item name={'heSo'} label='Hệ số đánh giá kết quả làm việc' rules={[...rules.required]}>*/}
-					{/*	<InputNumber placeholder='Hệ số' style={{ width: '100%' }} formatter={inputFormat} parser={inputParse} />*/}
-					{/*</Form.Item>*/}
 					<Form.Item name={'tenHeSoDanhGia'} hidden />
 					<Form.Item name={'heSoDanhGia'} hidden />
 					<Form.Item name={'heSoDanhGiaId'} label={'Hệ số đánh giá kết quả công việc'}>
@@ -155,8 +151,6 @@ const DanhSachLuongTangThem = (props: IProps) => {
 							onChange={(vals, option) => {
 								const rawData: HeSoDanhGiaHieuQuaCongViec.IRecord =
 									option?.rawData as HeSoDanhGiaHieuQuaCongViec.IRecord;
-
-								console.log('raaa', rawData);
 								if (rawData) {
 									form.setFieldsValue({
 										tenHeSoDanhGia: rawData?.ten,
