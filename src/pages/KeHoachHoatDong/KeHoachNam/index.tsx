@@ -33,6 +33,12 @@ const KeHoachNamPage = () => {
 					values: [true as any],
 					operator: EOperatorType.NOT_EQUAL,
 				},
+				{
+					active: true,
+					field: 'maNguonKinhPhi',
+					values: [[] as any],
+					operator: EOperatorType.NOT_EQUAL,
+				},
 			],
 			{
 				thuTuHoatDong: 1,
