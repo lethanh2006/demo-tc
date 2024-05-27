@@ -150,7 +150,6 @@ const DanhSachLuongTangThem = (props: IProps) => {
 					<Form.Item name={'heSoDanhGia'} hidden />
 					<Form.Item name={'heSoDanhGiaId'} label={'Hệ số đánh giá kết quả công việc'} rules={[...rules.required]}>
 						<SelectHeSoHieuQua
-							disabled={isView}
 							onChange={(vals, option) => {
 								const rawData: HeSoDanhGiaHieuQuaCongViec.IRecord =
 									option?.rawData as HeSoDanhGiaHieuQuaCongViec.IRecord;
