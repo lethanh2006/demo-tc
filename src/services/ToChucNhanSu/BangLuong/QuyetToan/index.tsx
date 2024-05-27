@@ -15,6 +15,6 @@ export async function updateTrangThaiQuyetToan(nam: any, payload: any) {
 	});
 }
 
-export async function handleDownloadMau(url: string) {
-	return axios.get(`${ipTaiChinh}/bang-luong/export/${url}`, { responseType: 'arraybuffer' });
+export async function handleDownloadMau(url: string, payload: any) {
+	return axios.get(`${ipTaiChinh}/bang-luong/export/${url}`, { responseType: 'arraybuffer', params: { ...payload } });
 }
