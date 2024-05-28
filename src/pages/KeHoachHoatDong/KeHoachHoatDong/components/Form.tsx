@@ -1,6 +1,7 @@
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import TinyEditor from '@/components/TinyEditor';
 import FormItemUrlOrUpload from '@/components/Upload/FormItemUrlOrUpload';
+import useCheckAccess from '@/hooks/useCheckAccess';
 import {
 	EDoiTuongKinhPhi,
 	ETrangThaiDieuPhoiPhongTaiChinh,
@@ -9,6 +10,7 @@ import {
 	mapTrangThaiKeHoachHoatDong,
 	type ETrangThaiKeHoachHoatDong,
 } from '@/services/KeHoachNam/constants';
+import rules from '@/utils/rules';
 import { ArrowLeftOutlined, ArrowRightOutlined } from '@ant-design/icons';
 import {
 	Checkbox,
@@ -32,8 +34,6 @@ import { useModel } from 'umi';
 import FormItemYeuCauKeHoachNam from '../../KeHoachNam/YeuCauKeHoachNam/FormItemYeuCau';
 import FormItemDuToanKinhPhi from '../DuToanKinhPhi/FormItemDuToanKinhPhi';
 import FormItemToChucCongViec from '../ToChucCongViec/FormItemCongViec';
-import useCheckAccess from '@/hooks/useCheckAccess';
-import rules from '@/utils/rules';
 
 const FormKeHoachHoatDong = (props: any) => {
 	const [form] = Form.useForm();
@@ -266,6 +266,13 @@ const FormKeHoachHoatDong = (props: any) => {
 				</Row>
 
 				<Row gutter={[12, 0]} hidden={currentStep === 0 || currentStep === 1}>
+					<Descriptions>
+						<Descriptions.Item label='Trạng thái dự toán kinh phí'>
+							<Tag color={colorTrangThaiKeHoachHoatDong[record?.phongTaiChinhDuyet as ETrangThaiKeHoachHoatDong]}>
+								{mapTrangThaiKeHoachHoatDong[record?.phongTaiChinhDuyet as ETrangThaiKeHoachHoatDong]}
+							</Tag>
+						</Descriptions.Item>
+					</Descriptions>
 					<Col span={24}>
 						<Form.Item name='danhSachDuToanKinhPhi'>
 							<FormItemDuToanKinhPhi disabled={isView} />
