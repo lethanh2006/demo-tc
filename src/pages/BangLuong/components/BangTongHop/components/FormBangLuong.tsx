@@ -176,7 +176,7 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 						<Col span={12} sm={24} lg={12}>
 							<Form.Item name={'tienPhuCapKhac'} label={'Tiền phụ cấp và trợ cấp khác (7)'}>
 								<InputNumber
-									disabled
+                  disabled={isView}
 									style={{ width: '100%' }}
 									formatter={inputFormat}
 									parser={inputParse}
