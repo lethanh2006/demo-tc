@@ -50,7 +50,7 @@ const FormUuDaiDotThu = (props: { title?: string; getData?: () => void; [key: st
 
 					<Col xs={24}>
 						<Form.Item name='danhSach' label='Danh sách ưu đãi áp dụng' rules={[...rules.required]}>
-							<SelectUuDai multiple />
+							<SelectUuDai multiple selectMa />
 						</Form.Item>
 					</Col>
 				</Row>
