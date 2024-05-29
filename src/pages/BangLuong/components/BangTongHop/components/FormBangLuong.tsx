@@ -103,7 +103,7 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 							</Form.Item>
 						</Col>
 						<Col span={12} sm={24} lg={12}>
-							<Form.Item name={'tongSo'} label={'Tổng số (1=3+4+5+6+7+8+9)'}>
+							<Form.Item name={'tongSo'} label={'Tổng số (1=3+4+5+6+7+8+9+10)'}>
 								<InputNumber
 									disabled
 									style={{ width: '100%' }}
@@ -202,7 +202,7 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 							</Form.Item>
 						</Col>
 						<Col span={12} sm={24} lg={12}>
-							<Form.Item name={'truyLinh'} label={'Tiền truy lĩnh'}>
+							<Form.Item name={'truyLinh'} label={'Tiền truy lĩnh (10)'}>
 								<InputNumber
 									disabled={isView}
 									style={{ width: '100%' }}
