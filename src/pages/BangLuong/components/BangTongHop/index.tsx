@@ -330,6 +330,16 @@ const BangTongHop = (props: IProps) => {
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
+    {
+      title: 'Tiền truy lĩnh',
+      dataIndex: 'truyLinh',
+      sortable: true,
+      width: 150,
+      align: 'right',
+      hide: typeView !== ETypeView.BANG_LUONG,
+      onCell,
+      render: (val) => `${inputFormat(val ?? 0)} VND`,
+    },
 		{
 			title: 'Ghi chú',
 			dataIndex: 'ghiChu',

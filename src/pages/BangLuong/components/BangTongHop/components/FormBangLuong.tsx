@@ -1,5 +1,5 @@
 import { Button, Card, Col, Divider, Form, Input, InputNumber, Row, Typography } from 'antd';
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
 import _ from 'lodash';
@@ -7,7 +7,7 @@ import _ from 'lodash';
 const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any; [key: string]: any }) => {
 	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel, formSubmiting, setFormSubmiting } =
 		useModel('tochucnhansu.bangluong');
-  const [loading,setLoading]=useState<boolean>(false)
+	const [loading, setLoading] = useState<boolean>(false);
 	const [form] = Form.useForm();
 	const isHasSoTienCong = !!record?.soTienCongLaoDongTheoHopDong;
 	const luongSauOt = Form.useWatch('luongSauOt', form);
@@ -18,6 +18,7 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 	const tienPhuCapKhac = Form.useWatch('tienPhuCapKhac', form);
 	const tienKhoan = Form.useWatch('tienKhoan', form);
 	const tienHocBong = Form.useWatch('tienHocBong', form);
+	const truyLinh = Form.useWatch('truyLinh', form);
 
 	const getData = () => {
 		// @ts-ignore
@@ -29,14 +30,14 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 		try {
 			if (loading) return;
 			setLoading(true);
-			 putModel(record?._id ?? '', { ...record, ...value }, getData).then(()=>{
-         setLoading(false)
-       });
+			putModel(record?._id ?? '', { ...record, ...value }, getData).then(() => {
+				setLoading(false);
+			});
 		} catch (e) {
 			console.log(e);
 		} finally {
 		}
-	},200);
+	}, 200);
 
 	useEffect(() => {
 		if (edit) {
@@ -49,7 +50,8 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 					(tienThuong ?? 0) +
 					(tienPhuCapKhac ?? 0) +
 					(tienKhoan ?? 0) +
-					(tienHocBong ?? 0),
+					(tienHocBong ?? 0) +
+					(truyLinh ?? 0),
 			});
 		}
 	}, [
@@ -61,6 +63,7 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 		tienPhuCapKhac,
 		tienKhoan,
 		tienHocBong,
+		truyLinh,
 		edit,
 	]);
 
@@ -108,7 +111,7 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 							</Form.Item>
 						</Col>
 						<Col span={12} sm={24} lg={12}>
-							<Form.Item name={'tongSo'} label={'Tổng tiền (1=3+4+5+6+7+8+9)'}>
+							<Form.Item name={'tongSo'} label={'Tổng số (1=3+4+5+6+7+8+9+10)'}>
 								<InputNumber
 									disabled
 									style={{ width: '100%' }}
@@ -176,7 +179,7 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 						<Col span={12} sm={24} lg={12}>
 							<Form.Item name={'tienPhuCapKhac'} label={'Tiền phụ cấp và trợ cấp khác (7)'}>
 								<InputNumber
-                  disabled={isView}
+									disabled={isView}
 									style={{ width: '100%' }}
 									formatter={inputFormat}
 									parser={inputParse}
@@ -203,6 +206,17 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 									formatter={inputFormat}
 									parser={inputParse}
 									placeholder={'Tiền học bổng'}
+								/>
+							</Form.Item>
+						</Col>
+						<Col span={12} sm={24} lg={12}>
+							<Form.Item name={'truyLinh'} label={'Tiền truy lĩnh (10)'}>
+								<InputNumber
+									disabled={isView}
+									style={{ width: '100%' }}
+									formatter={inputFormat}
+									parser={inputParse}
+									placeholder={'Tiền truy lĩnh'}
 								/>
 							</Form.Item>
 						</Col>
