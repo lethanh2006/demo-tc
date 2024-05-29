@@ -4,27 +4,28 @@ import MyDatePicker from '@/components/MyDatePicker';
 import moment from 'moment/moment';
 import { useEffect, useState } from 'react';
 import { history } from 'umi';
-import {SettingKey} from "@/services/Setting/constants";
-import {useModel} from "@@/plugin-model/useModel";
+import { SettingKey } from '@/services/Setting/constants';
+import { useModel } from '@@/plugin-model/useModel';
 
 const LuongTangThem = () => {
+  //@ts-ignore
 	const [dataThang, setDataThang] = useState(moment().month());
+  //@ts-ignore
 	const [dataNam, setDataNam] = useState(moment().year());
-  const { fetchSettingMapModel, settingMap, } = useModel('danhmuc.loaibangluong');
-  const query=history?.location?.query
+	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
+	const query = history?.location?.query;
 	useEffect(() => {
-    fetchSettingMapModel(SettingKey.NGAY_QUYET_TOAN).then(() => {
-   const ngayQuyetToan=settingMap?.NGAY_QUYET_TOAN?.value??1;
+		fetchSettingMapModel(SettingKey.NGAY_QUYET_TOAN).then(() => {
+			const ngayQuyetToan = settingMap?.NGAY_QUYET_TOAN?.value ?? 1;
 
-   //nếu ngày hiện tại nhỏ hơn nagyf quyêết toán thì lấy tháng -1
-   if (moment().date()<ngayQuyetToan){
-     history.push(`/chi/luong-tang-them?thang=${dataThang}&nam=${dataNam}`);
-   }else {
-     history.push(`/chi/luong-tang-them?thang=${dataThang+1}&nam=${dataNam}`);
-   }
-    });
-
-	}, [dataThang,dataNam]);
+			//nếu ngày hiện tại nhỏ hơn nagyf quyêết toán thì lấy tháng -1
+			if (moment().date() < ngayQuyetToan) {
+				history.push(`/chi/luong-tang-them?thang=${dataThang}&nam=${dataNam}`);
+			} else {
+				history.push(`/chi/luong-tang-them?thang=${dataThang + 1}&nam=${dataNam}`);
+			}
+		});
+	}, [dataThang, dataNam]);
 
 	return (
 		<Card
@@ -34,10 +35,11 @@ const LuongTangThem = () => {
 						<div>Thanh toán lương tăng thêm</div>
 						<Space>
 							<Select
-                //@ts-ignore
+								style={{ width: 120 }}
+								//@ts-ignore
 								value={+query?.thang}
 								onChange={(value) => {
-                  history.push(`/chi/luong-tang-them?thang=${value}&nam=${dataNam}`);
+									history.push(`/chi/luong-tang-them?thang=${value}&nam=${dataNam}`);
 								}}
 								placeholder={'Chọn tháng'}
 								options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
@@ -46,13 +48,13 @@ const LuongTangThem = () => {
 								}))}
 							/>
 							<MyDatePicker
-								value={moment().set({ year: dataNam })}
+								value={moment().set({ year: +(query?.nam ?? dataNam) })}
 								pickerStyle={'year'}
 								format={'YYYY'}
 								onChange={(val) => {
 									const year = moment(val).year();
 
-                  history.push(`/chi/luong-tang-them?thang=${query?.thang}&nam=${year}`);
+									history.push(`/chi/luong-tang-them?thang=${query?.thang}&nam=${year}`);
 								}}
 							/>
 						</Space>

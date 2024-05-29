@@ -47,6 +47,27 @@ export async function postManyDuToan(keHoachHoatDongId: string, payLoad: any) {
 	return axios.post(`${ipSlink}/du-toan-kinh-phi/many/ke-hoach-hoat-dong/${keHoachHoatDongId}`, payLoad);
 }
 
+export async function putGhiChuDuToanKinhPhi(idDuToanKinhPhi: string, payLoad: any) {
+	return axios.put(`${ipSlink}/du-toan-kinh-phi/${idDuToanKinhPhi}/duyet`, payLoad);
+}
+
+export async function getThongKeTaiChinhKHHĐ(payload?: { condition?: any; filters?: any[] }) {
+	return axios.get(`${ipSlink}/ke-hoach-hoat-dong-nam/thong-ke/tai-chinh`, { params: payload });
+}
+
+export async function dieuPhoiLanhLaoDuyet(idKHHĐ: string, payLoad: any) {
+	return axios.put(`${ipSlink}/du-toan-kinh-phi/ke-hoach-hoat-dong/${idKHHĐ}/dieu-phoi`, payLoad);
+}
+
+export async function xacNhanXuLyKHHĐ(idKHHĐ: string, payLoad: any) {
+	return axios.put(`${ipSlink}/du-toan-kinh-phi/ke-hoach-hoat-dong/${idKHHĐ}/xac-nhan`, payLoad);
+}
+
+//Thống kê trạng thái dự toán theo đợt kế hoạch năm
+export async function thongKeTrangThaiKinhPhi(idDot: string) {
+	return axios.get(`${ipSlink}/du-toan-kinh-phi/dot/${idDot}/thong-ke`);
+}
+
 //Dự toán kinh phí
 export async function taiBieuMauImportDuToanKinhPhi() {
 	return axios.get(`${ipSlink}/du-toan-kinh-phi/import/template/xlsx`, {
@@ -57,4 +78,8 @@ export async function taiBieuMauImportDuToanKinhPhi() {
 export async function importToChucDuToan(payload: any) {
 	const formData = buildFormData(payload);
 	return axios.post(`${ipSlink}/du-toan-kinh-phi/danh-sach-du-toan-kinh-phi`, formData);
+}
+
+export async function thongKeKeHoachNamTungNam(nam: number) {
+	return axios.get(`${ipSlink}/ke-hoach-nam/thong-ke/ke-hoach-hoat-dong/nam/${nam}`);
 }

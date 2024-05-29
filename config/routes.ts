@@ -83,24 +83,39 @@
 			{
 				name: 'CongNoSinhVien',
 				path: './cong-no-sinh-vien',
-				component: './TaiChinh/Thu/HoaDon/SinhVien',
+				component: './TaiChinh/Thu/CongNoSinhVien',
 				access: 'accessFilter',
 				maChucNang: 'tai-chinh|thu|phieu-thu',
 			},
+
 			{
-				name: 'LichSuThanhToan',
-				path: './lich-su-thanh-toan',
-				component: './TaiChinh/Thu/GiaoDich',
-				access: 'accessFilter',
-				maChucNang: 'tai-chinh|thu|lich-su-thanh-toan',
+				name: 'GiaoDich',
+				path: './giao-dich',
+				routes: [
+					{
+						name: 'LichSuThanhToan',
+						path: './lich-su-thanh-toan',
+						component: './TaiChinh/Thu/GiaoDich',
+						access: 'accessFilter',
+						maChucNang: 'tai-chinh|thu|lich-su-thanh-toan',
+					},
+					{
+						name: 'HoanTien',
+						path: './hoan-tien',
+						component: './TaiChinh/Thu/GiaoDich/HoanTien.tsx',
+						access: 'accessFilter',
+						maChucNang: 'tai-chinh|thu|lich-su-thanh-toan',
+					},
+					{
+						name: 'DoiSoat',
+						path: './doi-soat',
+						component: './TaiChinh/Thu/DoiSoat',
+						access: 'accessFilter',
+						maChucNang: 'tai-chinh|thu|doi-soat',
+					},
+				],
 			},
-			{
-				name: 'DoiSoat',
-				path: './doi-soat',
-				component: './TaiChinh/Thu/DoiSoat',
-				access: 'accessFilter',
-				maChucNang: 'tai-chinh|thu|doi-soat',
-			},
+
 			{
 				name: 'UuDaiThanhToan',
 				path: './uu-dai-thanh-toan',
@@ -219,6 +234,33 @@
 					},
 				],
 			},
+      // {
+      //   path: './quyet-toan-luong-tang-them',
+      //   name: 'QuyetToan',
+      //   // access: 'accessFilter',
+      //   // maChucNang: 'tai-chinh|chi|luong-tang-them',
+      //   // component: './BangLuong/PhaseSecond',
+      //   routes: [
+      //     {
+      //       path: './',
+      //       component: './BangLuong/QuyetToan',
+      //       hideInMenu: true,
+      //     },
+      //     {
+      //       path: './:id',
+      //       hideInMenu: true,
+      //       component: './BangLuong/$id.tsx',
+      //     },
+      //   ],
+      // },
+			{
+				name: 'PhanCongChuyenVienKHHĐ',
+				path: './phan-cong-chuyen-vien',
+				access: 'accessFilter',
+				maChucNang: 'tai-chinh|ke-hoach-hoat-dong|phan-chuyen-vien',
+				// access: 'admin',
+				component: './KeHoachHoatDong/PhanCongChuyenVien',
+			},
 			{
 				name: 'DuyetDuTooan',
 				path: './duyet-du-toan',
@@ -246,16 +288,6 @@
 			// 	component: './TaiChinh/Chi/ChiTietChi',
 			// },
 		],
-	},
-
-	//Kế hoạch hoạt động
-	{
-		name: 'KeHoachHoatDong',
-		path: './ke-hoach-hoat-dong',
-		icon: 'OrderedListOutlined',
-		access: 'accessFilter',
-		maChucNang: 'tai-chinh|ke-hoach-hoat-dong',
-		component: './KeHoachHoatDong/KeHoachHoatDong',
 	},
 
 	//DICH VU HANH CHINH
@@ -363,13 +395,6 @@
 			// 	],
 			// },
 			{
-				path: 'cau-hinh',
-				name: 'CauHinh',
-				access: 'accessFilter',
-				maChucNang: 'tai-chinh|bang-luong|cau-hinh',
-				component: './DanhMuc/BangLuong/CauHinh',
-			},
-			{
 				name: 'NguonThu',
 				path: './nguon-thu',
 				access: 'accessFilter',
@@ -396,6 +421,27 @@
 				access: 'accessFilter',
 				maChucNang: 'tai-chinh|bang-luong|khoan-chi',
 				component: './TaiChinh/Chi/KhoanChi',
+			},
+		],
+	},
+
+	// CẤU HÌNH HỆ THỐNG
+	{
+		name: 'CauHinh',
+		path: './cau-hinh',
+		icon: 'control',
+		routes: [
+			{
+				path: './bang-luong',
+				name: 'BangLuong',
+				access: 'accessFilter',
+				maChucNang: 'tai-chinh|bang-luong|cau-hinh',
+				component: './DanhMuc/BangLuong/CauHinh',
+			},
+			{
+				path: './thanh-toan',
+				name: 'ThanhToan',
+				component: './TaiChinh/Thu/CaiDat',
 			},
 		],
 	},

@@ -1,3 +1,4 @@
+import ExpandText from '@/components/ExpandText';
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
@@ -15,23 +16,29 @@ import {
 	transactionType,
 } from '@/services/TaiChinh/constant';
 import { formatPhoneNumber, inputFormat } from '@/utils/utils';
-import { BankOutlined, CloseOutlined } from '@ant-design/icons';
-import { Button, Modal, Segmented, Space, Tag } from 'antd';
+import { BankOutlined, CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import { Button, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
+import ConfirmHuyGiaoDich from './components/ConfirmHuy';
+import ModalAcceptRefund from './components/ModalAcceptRefund';
 import ModalDoiSoatNganHang from './components/ModalDoiSoatNganHang';
 
-const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
-	const { getModel, page, limit, filters, setFilters, deleteModel } = useModel('thu.giaodich');
+const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?: boolean; isHoanTien?: boolean }) => {
+	const { getModel, page, limit, filters, setFilters, setRecord, setSelectedIds, selectedIds } =
+		useModel('thu.giaodich');
 	const [visibleTraCuu, setVisibleTraCuu] = useState<boolean>(false);
 	const [kieuThanhToan, setKieuThanhToan] = useState<ETransactionType | undefined>(ETransactionType.DEPOSIT);
-	const { idDotThu, userSsoId } = props;
+	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
+	const [visibleAccept, setVisibleAccept] = useState<boolean>(false);
+	const { idDotThu, userSsoId, hideCard, isHoanTien } = props;
 	const filterDate = filters?.find(
 		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
 	)?.values;
+	const condition = { type: isHoanTien ? ETransactionType.REFUND : kieuThanhToan, idDotThu, userSsoId };
 
-	const getData = () => getModel({ type: kieuThanhToan, idDotThu, userSsoId });
+	const getData = () => getModel(condition);
 
 	const onChangeDate = (val: any) => {
 		const temp: TFilter<GiaoDich.IRecord>[] = [...(filters ?? [])].filter((item) => item.field !== 'transactionDate');
@@ -46,24 +53,13 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 	};
 
 	const onDelete = (rec: GiaoDich.IRecord) => () => {
-		if (rec._id && rec.paymentType === ETransactionPaymentType.MANUAL)
-			Modal.confirm({
-				title: 'Xóa giao dịch',
-				content: (
-					<>
-						Xác nhận xóa giao dịch tạo lúc{' '}
-						<b>{moment(rec.transactionDate || rec.createdAt).format('HH:mm DD/MM/YYYY')}</b>, số tiền giao dịch:{' '}
-						<b>{inputFormat(rec.amount)} VND</b>, do <b>{rec.manualUserFullname}</b> thực hiện?
-					</>
-				),
-				okButtonProps: { danger: true },
-				okText: 'Xác nhận',
-				onOk: () =>
-					deleteModel(rec._id, () => {
-						getData();
-					}),
-				width: 600,
-			});
+		setRecord(rec);
+		setVisibleCancel(true);
+	};
+
+	const onAcceptRefund = (rec: GiaoDich.IRecord) => () => {
+		setSelectedIds([rec.identityCode]);
+		setVisibleAccept(true);
 	};
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
@@ -80,12 +76,14 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 			width: 120,
 			align: 'center',
 			filterType: 'string',
+			hide: !!userSsoId,
 		},
 		{
 			title: 'Họ tên',
 			dataIndex: 'userFullname',
 			width: 160,
 			filterType: 'string',
+			hide: !!userSsoId,
 		},
 		{
 			title: 'SĐT',
@@ -93,6 +91,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 			width: 120,
 			filterType: 'string',
 			render: (val) => val && formatPhoneNumber(val),
+			hide: !!userSsoId,
 		},
 		{
 			title: 'Nội dung',
@@ -162,6 +161,12 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
+			title: 'Ghi chú',
+			dataIndex: 'ghiChu',
+			width: 120,
+			render: (val) => <ExpandText>{val}</ExpandText>,
+		},
+		{
 			title: 'Thao tác',
 			width: 60,
 			align: 'center',
@@ -176,25 +181,47 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 						type='link'
 						onClick={onDelete(rec)}
 					/>
+				) : rec.type === ETransactionType.REFUND ? (
+					<ButtonExtend
+						disabled={rec.status !== ETransactionStatus.PENDING}
+						icon={<CheckOutlined />}
+						tooltip='Chấp nhận'
+						className='btn-success'
+						type='link'
+						onClick={onAcceptRefund(rec)}
+					/>
 				) : null,
-			hide: !!kieuThanhToan && kieuThanhToan !== ETransactionType.DEPOSIT,
+			hide: kieuThanhToan === ETransactionType.INTERNAL,
 		},
 	];
 
 	return (
 		<>
 			<TableBase
-				hideCard={!!props.idDotThu}
-				buttons={{ create: false, import: !userSsoId, export: true }}
+				hideCard={hideCard}
+				buttons={{ create: false, import: !userSsoId && !isHoanTien, export: true }}
 				columns={columns}
 				getData={getData}
-				params={{ type: kieuThanhToan, idDotThu, userSsoId }}
+				params={condition}
 				dependencies={[page, limit, kieuThanhToan, idDotThu, userSsoId]}
 				modelName='thu.giaodich'
 				modelImportName='thu.giaodichimport'
-				title='Lịch sử giao dịch'
+				title={`Lịch sử giao dịch${isHoanTien ? ' hoàn trả' : ''}`}
 				otherButtons={
-					!userSsoId
+					isHoanTien
+						? [
+								<Button
+									icon={<CheckOutlined />}
+									onClick={() => setVisibleAccept(true)}
+									key='accept'
+									type='primary'
+									disabled={!selectedIds?.length}
+									className='btn-success'
+								>
+									Hoàn trả ({selectedIds?.length ?? 0})
+								</Button>,
+						  ]
+						: !userSsoId
 						? [
 								<Button icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)} key='doi-soat'>
 									Đối soát ngân hàng
@@ -202,25 +229,43 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string }) => {
 						  ]
 						: undefined
 				}
+				otherProps={{ rowKey: (rec: GiaoDich.IRecord) => rec.identityCode }}
+				rowSelection={isHoanTien}
+				detailRow={{
+					getCheckboxProps: (rec: GiaoDich.IRecord) => ({ disabled: rec.status !== ETransactionStatus.PENDING }),
+				}}
 			>
-				<Space wrap style={{ marginBottom: 12 }}>
-					<span>Thời gian giao dịch thành công</span>
-					<MyDateRangePicker value={filterDate as any} onChange={(val: any) => onChangeDate(val)} allowClear />
-					<Segmented
-						value={kieuThanhToan || '1'}
-						onChange={(val) => setKieuThanhToan(val === '1' ? undefined : (val as ETransactionType))}
-						options={[
-							...[ETransactionType.DEPOSIT, ETransactionType.INTERNAL, ETransactionType.REFUND].map((item) => ({
-								value: item,
-								label: transactionType[item],
-							})),
-							{ value: '1', label: 'Tất cả giao dịch' },
-						]}
-					/>
-				</Space>
+				{!isHoanTien ? (
+					<Space wrap style={{ marginBottom: 12 }}>
+						<span>Thời gian giao dịch thành công</span>
+						<MyDateRangePicker value={filterDate as any} onChange={(val: any) => onChangeDate(val)} allowClear />
+						<Segmented
+							value={kieuThanhToan || '1'}
+							onChange={(val) => setKieuThanhToan(val === '1' ? undefined : (val as ETransactionType))}
+							options={[
+								...[ETransactionType.DEPOSIT, ETransactionType.INTERNAL, ETransactionType.REFUND].map((item) => ({
+									value: item,
+									label: transactionType[item],
+								})),
+								{ value: '1', label: 'Tất cả giao dịch' },
+							]}
+						/>
+					</Space>
+				) : null}
 			</TableBase>
 
 			<ModalDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} />
+
+			<ConfirmHuyGiaoDich visible={visibleCancel} setVisible={setVisibleCancel} getData={getData} />
+
+			<ModalAcceptRefund
+				visible={visibleAccept}
+				setVisible={setVisibleAccept}
+				getData={() => {
+					getData();
+					setSelectedIds([]);
+				}}
+			/>
 		</>
 	);
 };

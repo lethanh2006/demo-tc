@@ -11,28 +11,32 @@ import {
 	EditOutlined,
 	ExportOutlined,
 	ImportOutlined,
+	MenuOutlined,
 	PlusCircleOutlined,
+	UnorderedListOutlined,
 } from '@ant-design/icons';
-import { Modal, Popconfirm, Space, Table } from 'antd';
+import { Modal, Popconfirm, Popover, Space, Table } from 'antd';
 import fileDownload from 'js-file-download';
 import _ from 'lodash';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import FormDuToanKinhPhi from './Form';
-import ModalImportDuToanKinhPhi from './ModalImport';
+import ModalGhiChu from './components/ModalGhiChu';
+import ModalImportDuToanKinhPhi from './components/ModalImport';
 
 const FormItemDuToanKinhPhi = (props: {
 	value?: any[];
 	onChange?: (data: KeHoachNam.IDuToanKinhPhi[]) => void;
 	disabled?: boolean;
 }) => {
-	const { record: recKeHoachHoatDong } = useModel('kehoachnam.kehoachhoatdong');
+	const { record: recKeHoachHoatDong, isView: isViewKHHĐ } = useModel('kehoachnam.kehoachhoatdong');
 	const { handleEdit, setVisibleForm, visibleForm, setEdit, edit, record, setRecord, setIsView, isView, handleView } =
 		useModel('kehoachnam.dutoankinhphi');
 	const { value = [], onChange, disabled } = props;
 	const [loadingDowLoad, setLoadingDowLoad] = useState<boolean>(false);
 	const [visibleImport, setVisibleImport] = useState<boolean>(false);
 	const [loadingExport, setLoadingExport] = useState<boolean>(false);
+	const [visibleGhiChu, setVisibleGhiChu] = useState<boolean>(false);
 
 	const onDelete = (index: number) => {
 		const data = [...value];
@@ -95,7 +99,7 @@ const FormItemDuToanKinhPhi = (props: {
 		}
 	};
 
-	const columns: IColumn<KeHoachNam.IDuToanKinhPhi & { index: number }>[] = [
+	const columns: IColumn<any & { index: number }>[] = [
 		{
 			title: 'Hoạt động',
 			dataIndex: 'hoatDong',
@@ -182,21 +186,49 @@ const FormItemDuToanKinhPhi = (props: {
 		{
 			title: 'Thao tác',
 			align: 'center',
-			width: 90,
+			width: 60,
 			fixed: 'right',
-			render: (val, rec) => (
-				<>
-					<ButtonExtend tooltip='Chỉnh sửa' type='link' onClick={() => handleEdit(rec)} icon={<EditOutlined />} />
-					<Popconfirm
-						onConfirm={() => onDelete(rec.index - 1)}
-						title='Bạn có chắc chắn muốn xóa công việc này?'
-						placement='topRight'
+			render: (val, rec) =>
+				isViewKHHĐ ? (
+					<ButtonExtend
+						tooltip='Ghi chú nội bộ'
+						type='link'
+						onClick={() => {
+							setRecord(rec);
+							setVisibleGhiChu(true);
+						}}
+						icon={<UnorderedListOutlined />}
+						className='text-success'
+					/>
+				) : (
+					<Popover
+						placement='left'
+						content={
+							<>
+								<ButtonExtend
+									tooltip='Ghi chú nội bộ'
+									type='link'
+									onClick={() => {
+										setRecord(rec);
+										setVisibleGhiChu(true);
+									}}
+									icon={<UnorderedListOutlined />}
+									className='text-success'
+								/>
+								<ButtonExtend tooltip='Chỉnh sửa' type='link' onClick={() => handleEdit(rec)} icon={<EditOutlined />} />
+								<Popconfirm
+									onConfirm={() => onDelete(rec.index - 1)}
+									title='Bạn có chắc chắn muốn xóa dự toán này?'
+									placement='topRight'
+								>
+									<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+								</Popconfirm>
+							</>
+						}
 					>
-						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
-					</Popconfirm>
-				</>
-			),
-			hide: disabled,
+						<ButtonExtend type='link' icon={<MenuOutlined />} />
+					</Popover>
+				),
 		},
 	];
 
@@ -219,11 +251,9 @@ const FormItemDuToanKinhPhi = (props: {
 							<Table.Summary fixed>
 								<Table.Summary.Row>
 									<Table.Summary.Cell align='center' index={0} colSpan={8}>
-										<b>Tổng tiền</b>
+										<b>Tổng tiền: {inputFormat(tongTien ?? 0)} VNĐ</b>
 									</Table.Summary.Cell>
-									<Table.Summary.Cell align='right' index={1}>
-										<b> {inputFormat(tongTien ?? 0)} VND</b>
-									</Table.Summary.Cell>
+									<Table.Summary.Cell index={1} />
 									<Table.Summary.Cell index={2} />
 									<Table.Summary.Cell index={3} />
 									<Table.Summary.Cell index={4} />
@@ -301,6 +331,8 @@ const FormItemDuToanKinhPhi = (props: {
 				onChange={onChange}
 				value={value}
 			/>
+
+			<ModalGhiChu visibleForm={visibleGhiChu} setVisibleForm={setVisibleGhiChu} />
 		</>
 	);
 };

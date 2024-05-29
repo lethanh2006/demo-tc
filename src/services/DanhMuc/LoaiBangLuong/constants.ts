@@ -16,7 +16,7 @@ export enum LoaiToanTu {
 export enum LoaiGiaTri {
 	HE_SO = 'heSo',
 	TY_LE = 'tyLe',
-	LCB = 'LCB',
+	LCB = 'LCS',
 	CONG_THUC_TE = 'congThucTe',
 	CONG_BASE = 'congBase',
 	HE_SO_LUONG = 'luongNgachBac',
@@ -24,7 +24,7 @@ export enum LoaiGiaTri {
 export const MapTitleLoaiGiaTri = {
 	[LoaiGiaTri.HE_SO]: 'Hệ số',
 	[LoaiGiaTri.TY_LE]: 'Tỷ lệ',
-	[LoaiGiaTri.LCB]: 'Lương cơ bản',
+	[LoaiGiaTri.LCB]: 'Lương cơ sở',
 	[LoaiGiaTri.CONG_THUC_TE]: 'Công thực tế',
 	[LoaiGiaTri.CONG_BASE]: 'Công cơ bản',
 	[LoaiGiaTri.HE_SO_LUONG]: 'Lương ngạch bậc',

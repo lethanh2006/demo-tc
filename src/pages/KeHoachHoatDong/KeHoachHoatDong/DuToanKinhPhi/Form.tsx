@@ -38,6 +38,12 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 			soLuongKhac: values.soLuongKhac === undefined ? null : values.soLuongKhac,
 			soLuongNgay: values.soLuongNgay === undefined ? null : values.soLuongNgay,
 			soLuongNguoi: values.soLuongNguoi === undefined ? null : values.soLuongNguoi,
+			thongTinChuyenVienDuyet: {
+				ssoId: record?.thongTinChuyenVienDuyet?.ssoId,
+				maCanBo: record?.thongTinChuyenVienDuyet?.maCanBo,
+				hoTen: record?.thongTinChuyenVienDuyet?.hoTen,
+				thoiGianDuyet: record?.thongTinChuyenVienDuyet?.thoiGianDuyet,
+			},
 		};
 
 		onOk(data as any);

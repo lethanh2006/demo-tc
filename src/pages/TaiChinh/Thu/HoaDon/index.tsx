@@ -8,7 +8,13 @@ import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { CloseOutlined, EditOutlined, ExportOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import {
+	CloseOutlined,
+	EditOutlined,
+	ExportOutlined,
+	IssuesCloseOutlined,
+	UnorderedListOutlined,
+} from '@ant-design/icons';
 import { Dropdown, Menu, Modal, Popconfirm, Tag, notification } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
@@ -16,6 +22,7 @@ import SelectDotThu from '../DotThu/components/Select';
 import ThongTinThanhToan from './ThanhToan/ThongTinThanhToan';
 import Form from './components/Form';
 import ModalCongNoChiTiet from './components/ModalCongNo';
+import ModalTuDongThanhToan from './components/ModalTuDong';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { record: recHocKy } = useModel('daotao.hocky');
@@ -26,6 +33,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visibleExport, setVisibleExport] = useState<boolean>(false);
 	const [visibleCongNo, setVisibleCongNo] = useState<boolean>(false);
+	const [visibleTuDong, setVisibleTuDong] = useState<boolean>(false);
 	const [checkHoaDon, setCheckHoaDon] = useState<any>(undefined);
 	const { idDotThu: dotThuCoDinh } = props;
 
@@ -83,7 +91,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			title: 'Đợt thu',
 			dataIndex: 'idDotThu',
 			width: 180,
-			render: (val, rec) => rec.dotThu?.tenDot,
+			render: (val, rec) => <ExpandText>{rec.dotThu?.tenDot}</ExpandText>,
 			hide: !!dotThuCoDinh || !!recDotThu?._id,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectDotThu multiple />,
@@ -93,9 +101,11 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			width: 280,
 			render: (val, rec) => (
 				<ExpandText>
-					{rec?.billItems?.map((item) => (
-						<div key={item._id}>- {item.ten ?? item?.tenKhoanThu}</div>
-					))}
+					{rec?.billItems
+						?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
+						?.map((item) => (
+							<div key={item._id}>- {item.ten ?? item?.tenKhoanThu}</div>
+						))}
 				</ExpandText>
 			),
 		},
@@ -203,35 +213,48 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				formProps={{ getData }}
 				widthDrawer={1100}
 				otherButtons={[
-					<>
-						<Dropdown
-							overlay={
-								<Menu>
-									<Menu.Item
-										onClick={() => {
-											setCheckHoaDon(true);
-											setVisibleExport(true);
-										}}
-									>
-										Xuất hóa đơn
-									</Menu.Item>
-									<Menu.Item
-										onClick={() => {
-											setCheckHoaDon(undefined);
-											setVisibleExport(true);
-										}}
-									>
-										Toàn bộ dữ liệu
-									</Menu.Item>
-								</Menu>
-							}
-						>
-							<ButtonExtend icon={<ExportOutlined />}>Xuất dữ liệu</ButtonExtend>
-						</Dropdown>
-						<ButtonExtend icon={<ExportOutlined />} onClick={() => setVisibleCongNo(true)}>
-							Bảng công nợ chi tiết
-						</ButtonExtend>
-					</>,
+					<Dropdown
+						overlay={
+							<Menu>
+								<Menu.Item
+									onClick={() => {
+										setCheckHoaDon(true);
+										setVisibleExport(true);
+									}}
+								>
+									Xuất hóa đơn
+								</Menu.Item>
+								<Menu.Item
+									onClick={() => {
+										setCheckHoaDon(undefined);
+										setVisibleExport(true);
+									}}
+								>
+									Toàn bộ dữ liệu
+								</Menu.Item>
+							</Menu>
+						}
+						key='1'
+					>
+						<ButtonExtend icon={<ExportOutlined />}>Xuất dữ liệu</ButtonExtend>
+					</Dropdown>,
+					<ButtonExtend key='2' icon={<ExportOutlined />} onClick={() => setVisibleCongNo(true)}>
+						Bảng công nợ chi tiết
+					</ButtonExtend>,
+					<ButtonExtend
+						key='3'
+						icon={<IssuesCloseOutlined />}
+						onClick={() => setVisibleTuDong(true)}
+						disabled={!recDotThu?._id}
+						className='btn-success'
+						tooltip={
+							!recDotThu?._id
+								? 'Chưa chọn đợt thu'
+								: 'Xem phiếu thu, số dư sinh viên và tự động thanh toán theo đợt thu'
+						}
+					>
+						Tất toán công nợ
+					</ButtonExtend>,
 				]}
 			>
 				<FilterKhoaNganh notDefault>
@@ -276,6 +299,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			/>
 
 			<ModalCongNoChiTiet visible={visibleCongNo} setVisible={setVisibleCongNo} />
+
+			<ModalTuDongThanhToan visible={visibleTuDong} setVisible={setVisibleTuDong} getData={getData} />
 		</>
 	);
 };

@@ -1,8 +1,34 @@
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import TinyEditor from '@/components/TinyEditor';
 import FormItemUrlOrUpload from '@/components/Upload/FormItemUrlOrUpload';
+import useCheckAccess from '@/hooks/useCheckAccess';
+import {
+	EDoiTuongKinhPhi,
+	ETrangThaiDieuPhoiPhongTaiChinh,
+	colorTrangThaiKeHoachHoatDong,
+	mapDoiTuongKinhPhi,
+	mapTrangThaiKeHoachHoatDong,
+	type ETrangThaiKeHoachHoatDong,
+} from '@/services/KeHoachNam/constants';
+import rules from '@/utils/rules';
 import { ArrowLeftOutlined, ArrowRightOutlined } from '@ant-design/icons';
-import { Checkbox, Col, Divider, Form, Input, Row, Steps, message } from 'antd';
+import {
+	Checkbox,
+	Col,
+	Descriptions,
+	Divider,
+	Form,
+	Input,
+	InputNumber,
+	Popconfirm,
+	Row,
+	Select,
+	Steps,
+	Tag,
+	message,
+} from 'antd';
+import { useWatch } from 'antd/lib/form/Form';
+import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormItemYeuCauKeHoachNam from '../../KeHoachNam/YeuCauKeHoachNam/FormItemYeuCau';
@@ -12,18 +38,33 @@ import FormItemToChucCongViec from '../ToChucCongViec/FormItemCongViec';
 const FormKeHoachHoatDong = (props: any) => {
 	const [form] = Form.useForm();
 	const { getData } = props;
-	const { record, isView, edit, setVisibleForm, formSubmiting, putKeHoachNamHoatDongModel } =
+	const { record, isView, edit, setVisibleForm, formSubmiting, putKeHoachNamHoatDongModel, xacNhanXuLyKHHĐModel } =
 		useModel('kehoachnam.kehoachhoatdong');
 	const { record: recDotKeHoachNam } = useModel('kehoachnam.dotkehoachnam');
 	const [currentStep, setCurrentStep] = useState(0);
+	const isTruongPhoPhong = useCheckAccess('tai-chinh|ke-hoach-hoat-dong|phan-chuyen-vien');
+	const danhSachDuToanKinhPhi = useWatch('danhSachDuToanKinhPhi', form);
+
+	const tongTien = _.sumBy(
+		danhSachDuToanKinhPhi,
+		(item: any) => (item?.soLuongNguoi ?? 1) * (item?.soLuongNgay ?? 1) * (item?.soLuongKhac ?? 1) * item?.dinhMuc,
+	);
 
 	useEffect(() => {
 		if (record?._id) {
+			const initialValues = record?.keHoachNam?.nguonKinhPhi?.map((item, index) => ({
+				maNguonKinhPhi: item?.ma,
+				tenNguonKinhPhi: item?.ten,
+				kinhPhiPhanBo: record.thongTinPhanBoNguonKinhPhi?.[index]?.kinhPhiPhanBo,
+			}));
+
 			form.setFieldsValue({
 				danhSachDuToanKinhPhi: record?.danhSachDuToanKinhPhi,
+				thongTinPhanBoNguonKinhPhi: initialValues,
+				doiTuongChi: record?.doiTuongChi,
 			});
 		}
-	}, [record?._id]);
+	}, [JSON.stringify(record)]);
 
 	const onChangeStep = (step: number) => {
 		setCurrentStep(step);
@@ -32,6 +73,14 @@ const FormKeHoachHoatDong = (props: any) => {
 	const onFinish = async (values: any) => {
 		if (!values.danhSachDuToanKinhPhi?.length) {
 			return message.error('Không được để trống danh sách dự trù kinh phí');
+		}
+
+		const sumKinhPhiPhanBo = values?.thongTinPhanBoNguonKinhPhi?.reduce((acc: number, item: any) => {
+			return acc + (item?.kinhPhiPhanBo || 0);
+		}, 0);
+
+		if (sumKinhPhiPhanBo !== tongTien) {
+			return message.error('Tổng số tiền phân bổ phải bằng tổng tiền dự toán kinh phí.');
 		}
 
 		const data = {
@@ -44,6 +93,8 @@ const FormKeHoachHoatDong = (props: any) => {
 			keHoachNamPhongBan: false,
 			keHoachHoatDongNam: {
 				...record,
+				thongTinPhanBoNguonKinhPhi: values.thongTinPhanBoNguonKinhPhi,
+				doiTuongChi: values.doiTuongChi,
 			},
 			danhSachCongViecCuThe: record?.danhSachCongViecCuThe?.map((item: any, index: number) => ({
 				...item,
@@ -78,9 +129,16 @@ const FormKeHoachHoatDong = (props: any) => {
 			</Steps>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row hidden={currentStep === 1 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
+					<Descriptions>
+						<Descriptions.Item label='Trạng thái kế hoạch hoạt động'>
+							<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
+								{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
+							</Tag>
+						</Descriptions.Item>
+					</Descriptions>
 					<Col span={24} md={12}>
 						<Form.Item label='Người lập kế hoạch'>
-							<Input value={record?.thongTinNguoiTao?.hoTen} disabled />
+							<Input value={record?.thongTinNguoiTao?.ten} disabled />
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
@@ -165,13 +223,18 @@ const FormKeHoachHoatDong = (props: any) => {
 					</Col>
 
 					<Col xs={24} md={24}>
-						<Form.Item>
-							<FormItemYeuCauKeHoachNam disabled={isView} getData={() => {}} />
-						</Form.Item>
+						<FormItemYeuCauKeHoachNam disabled={true} />
 					</Col>
 				</Row>
 
 				<Row hidden={currentStep === 0 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
+					<Descriptions>
+						<Descriptions.Item label='Trạng thái kế hoạch hoạt động'>
+							<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
+								{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
+							</Tag>
+						</Descriptions.Item>
+					</Descriptions>
 					<Col span={24} md={12}>
 						<Form.Item label='Số kế hoạch'>
 							<Input value={record?.soKeHoachHoatDong} disabled />
@@ -198,15 +261,68 @@ const FormKeHoachHoatDong = (props: any) => {
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item label=' '>
-							<FormItemToChucCongViec disabled={isView || edit} getData={getData} />
-						</Form.Item>
+						<FormItemToChucCongViec disabled={isView || edit} getData={getData} />
 					</Col>
 				</Row>
 
-				<Form.Item name='danhSachDuToanKinhPhi' hidden={currentStep === 0 || currentStep === 1}>
-					<FormItemDuToanKinhPhi disabled={isView} />
-				</Form.Item>
+				<Row gutter={[12, 0]} hidden={currentStep === 0 || currentStep === 1}>
+					<Descriptions>
+						<Descriptions.Item label='Trạng thái dự toán kinh phí'>
+							<Tag color={colorTrangThaiKeHoachHoatDong[record?.phongTaiChinhDuyet as ETrangThaiKeHoachHoatDong]}>
+								{mapTrangThaiKeHoachHoatDong[record?.phongTaiChinhDuyet as ETrangThaiKeHoachHoatDong]}
+							</Tag>
+						</Descriptions.Item>
+					</Descriptions>
+					<Col span={24}>
+						<Form.Item name='danhSachDuToanKinhPhi'>
+							<FormItemDuToanKinhPhi disabled={isView} />
+						</Form.Item>
+					</Col>
+
+					<Col xs={24} md={12}>
+						<Form.Item label='Đối tượng chi' name='doiTuongChi' rules={[...rules.required]}>
+							<Select
+								disabled={isView}
+								placeholder='Chọn đối tượng'
+								options={Object.values(EDoiTuongKinhPhi).map((item) => ({
+									label: mapDoiTuongKinhPhi[item],
+									value: item,
+								}))}
+							/>
+						</Form.Item>
+					</Col>
+
+					<Col span={24}>
+						<div className='fw500'>Phân bổ nguồn kinh phí</div>
+						<Row gutter={[12, 0]}>
+							{record?.keHoachNam?.nguonKinhPhi?.map((item, index) => (
+								<>
+									<Col xs={24} md={12}>
+										<Form.Item name={['thongTinPhanBoNguonKinhPhi', index, 'kinhPhiPhanBo']} label={item?.ten}>
+											<InputNumber
+												formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+												min={0}
+												style={{ width: '100%' }}
+												placeholder={`Nhập dự toán ${item?.ten}`}
+												disabled={isView}
+											/>
+										</Form.Item>
+										<Form.Item
+											initialValue={item?.ma}
+											name={['thongTinPhanBoNguonKinhPhi', index, 'maNguonKinhPhi']}
+											hidden
+										/>
+										<Form.Item
+											initialValue={item?.ten}
+											name={['thongTinPhanBoNguonKinhPhi', index, 'tenNguonKinhPhi']}
+											hidden
+										/>
+									</Col>
+								</>
+							))}
+						</Row>
+					</Col>
+				</Row>
 
 				<Row gutter={12} style={{ marginTop: 18 }}>
 					<Col span={12} style={{ textAlign: 'right' }}>
@@ -234,9 +350,33 @@ const FormKeHoachHoatDong = (props: any) => {
 									Hủy
 								</ButtonExtend>
 								{!isView ? (
-									<ButtonExtend loading={formSubmiting} htmlType='submit' type='primary' style={{ marginRight: 12 }}>
-										Lưu lại
-									</ButtonExtend>
+									<>
+										<ButtonExtend loading={formSubmiting} htmlType='submit' type='primary' style={{ marginRight: 12 }}>
+											Lưu lại
+										</ButtonExtend>
+										{!isTruongPhoPhong ? (
+											<Popconfirm
+												title='Xác nhận đã xử lý dự toán kinh phí'
+												onConfirm={() =>
+													xacNhanXuLyKHHĐModel(
+														record?._id ?? '',
+														{ trangThaiDieuPhoiPhongTaiChinh: ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY },
+														getData,
+													)
+														.then()
+														.catch((err) => console.log(err))
+												}
+											>
+												<ButtonExtend
+													disabled={record?.trangThaiDieuPhoiPhongTaiChinh === ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY}
+													className='text-success'
+													style={{ marginRight: 12 }}
+												>
+													Xử lý
+												</ButtonExtend>
+											</Popconfirm>
+										) : null}
+									</>
 								) : null}
 							</>
 						)}

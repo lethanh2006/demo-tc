@@ -5,6 +5,7 @@ import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Button, Col, Form, Input, Modal, Row } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
+import YKienNoiBoDuToanPage from '../DuToanKinhPhi/YKienNoiBoDuToan';
 
 const ConfirmDuyetKeHoachHoatDong = (props: {
 	onOk: () => void;
@@ -40,8 +41,8 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 				trangThai === ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA ? 'yêu cầu chỉnh sửa' : 'duyệt'
 			} dự toán`}
 			footer={null}
-			maskClosable={false}
-			width={600}
+			width={700}
+			destroyOnClose
 		>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]}>
@@ -68,11 +69,16 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 						</div>
 					</Col>
 					{trangThai === ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA ? (
-						<Col xs={24} md={24}>
-							<Form.Item name='noiDungGopY' label='Ý kiến' rules={[...rules.required]}>
-								<Input.TextArea rows={3} placeholder='Nhập ý kiến' />
-							</Form.Item>
-						</Col>
+						<>
+							<Col xs={24} md={24}>
+								<Form.Item name='noiDungGopY' label='Ý kiến' rules={[...rules.required]}>
+									<Input.TextArea rows={3} placeholder='Nhập ý kiến' />
+								</Form.Item>
+							</Col>
+							<Col xs={24} md={24}>
+								<YKienNoiBoDuToanPage isYeuCauChinhSua />
+							</Col>
+						</>
 					) : null}
 				</Row>
 

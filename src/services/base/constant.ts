@@ -79,8 +79,14 @@ export const AppModules: Record<EModuleKey, Login.TModule> = {
 		title: APP_CONFIG_TITLE_CSVC,
 		clientId: `${APP_CONFIG_PREFIX_OF_KEYCLOAK_CLIENT_ID}csvc`,
 		url: APP_CONFIG_URL_CSVC,
-		icon: EModuleKey.KT + '.svg',
+		icon: EModuleKey.CSVC + '.svg',
 	},
+};
+
+export const moduleThuVien: Partial<Login.TModule> = {
+	title: APP_CONFIG_TITLE_THU_VIEN,
+	url: APP_CONFIG_URL_THU_VIEN,
+	icon: 'thu-vien.svg',
 };
 
 /** Đường link landing page */
@@ -100,3 +106,8 @@ export const unitPrefix = APP_CONFIG_TIEN_TO_TRUONG;
 
 /** Tên tiếng anh của trường */
 export const tenTruongVietTatTiengAnh = APP_CONFIG_TEN_TRUONG_VIET_TAT_TIENG_ANH;
+
+/** Cài đặt hệ thống */
+export enum ESettingKey {
+	THONG_TIN_THANH_TOAN = 'THONG_TIN_THANH_TOAN',
+}

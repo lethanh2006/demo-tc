@@ -7,7 +7,7 @@ import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { currencyFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, PieChartOutlined } from '@ant-design/icons';
-import { Popconfirm, Switch, Tag } from 'antd';
+import { Checkbox, Popconfirm, Switch, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -17,7 +17,8 @@ import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 
 const TaiChinhDotThu = () => {
 	const { record: recHocKy } = useModel('daotao.hocky');
-	const { setRecord, getModel, page, limit, deleteModel, kichHoatDotThuModel, handleEdit } = useModel('thu.dotthu');
+	const { setRecord, getModel, page, limit, deleteModel, kichHoatDotThuModel, handleEdit, putModel } =
+		useModel('thu.dotthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const condition = { maHocKy: recHocKy?.ma };
 
@@ -26,6 +27,9 @@ const TaiChinhDotThu = () => {
 	const handleKichHoat = (rec: DotThu.IRecord) => kichHoatDotThuModel(rec?._id, 'active', getData);
 
 	const handleTatKichHoat = (rec: DotThu.IRecord) => kichHoatDotThuModel(rec?._id, 'inactive', getData);
+
+	const handleSoDuVi = (rec: DotThu.IRecord, suDungVi: boolean) =>
+		rec._id && putModel(rec._id, { suDungVi }, getData).catch((er) => console.log(er));
 
 	const handleReport = (record: DotThu.IRecord) => {
 		setRecord(record);
@@ -123,6 +127,13 @@ const TaiChinhDotThu = () => {
 					onChange={() => (!record?.kichHoat ? handleKichHoat(record) : handleTatKichHoat(record))}
 				/>
 			),
+		},
+		{
+			title: 'Được sử dụng ví',
+			dataIndex: 'suDungVi',
+			align: 'center',
+			width: 80,
+			render: (val, rec) => <Checkbox checked={val} onChange={(i) => handleSoDuVi(rec, i.target.checked)} />,
 		},
 		{
 			title: 'Thao tác',

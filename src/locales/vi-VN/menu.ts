@@ -20,23 +20,25 @@ export default {
 	'menu.Thu.DotThu': 'Đợt thu',
 	'menu.Thu.PhieuThu': 'Phiếu thu',
 	'menu.Thu.CongNoSinhVien': 'Công nợ sinh viên',
-	'menu.Thu.DoiSoat': 'Đối soát số dư',
-	'menu.Thu.LichSuThanhToan': 'Lịch sử giao dịch',
+	'menu.Thu.GiaoDich': 'Giao dịch',
+	'menu.Thu.GiaoDich.DoiSoat': 'Đối soát số dư',
+	'menu.Thu.GiaoDich.HoanTien': 'Hoàn trả',
+	'menu.Thu.GiaoDich.LichSuThanhToan': 'Lịch sử giao dịch',
 
 	'menu.Chi': 'Thông tin chi',
 	'menu.Chi.MucChi': 'Mức chi',
+	'menu.Chi.PhanCongChuyenVienKHHĐ': 'Phân công kế hoạch năm',
 	'menu.Chi.DuyetDuTooan': 'Duyệt dự toán KHHĐ',
 	'menu.Chi.DotChi': 'Đợt chi',
 	'menu.Chi.ChiTietChi': 'Chi tiết chi',
 	'menu.Chi.LuongCoBan': 'Lương cơ bản',
 	'menu.Chi.ThanhToanLamThemGio': 'Làm thêm giờ',
-	'menu.Chi.LuongTangThem': 'Thanh toán lương tăng thêm',
-	'menu.Chi.BangLuong': 'Thanh toán lương cơ bản và làm thêm giờ',
+	'menu.Chi.LuongTangThem': 'Thanh toán lương 2',
+	'menu.Chi.QuyetToan': 'Quyết toán lương tăng thêm',
+	'menu.Chi.BangLuong': 'Thanh toán Lương cơ bản và làm thêm giờ',
 
 	'menu.Quy': 'Thông tin quỹ',
 	'menu.BaoCaoThongKe': 'Báo cáo thống kê',
-
-	'menu.KeHoachHoatDong': 'Kế hoạch hoạt động',
 
 	'menu.BangLuong': 'Bảng lương',
 	'menu.BangLuong.PhaseSecond': 'Bảng lương (đợt 2)',
@@ -55,9 +57,12 @@ export default {
 
 	'menu.DanhMuc': 'Danh mục',
 	'menu.DanhMuc.BangLuong': 'Danh mục lương',
-	'menu.DanhMuc.CauHinh': 'Cấu hình bảng lương',
 	'menu.DanhMuc.NguonThu': 'Nguồn thu',
 	'menu.DanhMuc.KhoanThu': 'Loại khoản thu',
 	'menu.DanhMuc.NguonChi': 'Nguồn chi',
 	'menu.DanhMuc.KhoanChi': 'Khoản chi',
+
+	'menu.CauHinh': 'Cấu hình hệ thống',
+	'menu.CauHinh.BangLuong': 'Bảng lương',
+	'menu.CauHinh.ThanhToan': 'Thông tin thanh toán',
 };

@@ -18,6 +18,7 @@ declare module HoaDon {
 		dotThu?: DotThu.IRecord;
 		metadata?: Record;
 		moTa?: string;
+		ghiChu?: string;
 
 		ngayHetHanThanhToan: string;
 		urlBienLai?: string;
@@ -25,6 +26,9 @@ declare module HoaDon {
 		billItems?: IBillItem[];
 
 		xuatKhoanThuCanXuatHoaDon?: boolean;
+
+		// FAKE trong khi tất toán hóa đơn
+		wallet?: number;
 	}
 
 	interface IKhachHang {
@@ -66,6 +70,7 @@ declare module HoaDon {
 		listUserUuDai?: Partial<UuDaiThanhToan.IUuDaiUser>[];
 		status: EMaTrangThaiThanhToan;
 
+		ghiChu?: string;
 		createdAt?: string;
 	}
 
