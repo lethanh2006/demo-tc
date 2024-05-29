@@ -1,5 +1,4 @@
-
-import {  Select } from 'antd';
+import { Select } from 'antd';
 import { type CSSProperties, useEffect } from 'react';
 import { useModel } from 'umi';
 import { type BaseOptionType } from 'antd/lib/select';
@@ -14,9 +13,7 @@ export const SelectHeSoHieuQua = (props: {
 	style?: CSSProperties;
 }) => {
 	const { value, onChange, multiple, disabled, placeholder, style, allowClear } = props;
-	const { danhSach, getAllModel, visibleForm } = useModel(
-		'tochucnhansu.hesodanhgiahieuquacongviec',
-	);
+	const { danhSach, getAllModel, visibleForm } = useModel('tochucnhansu.hesodanhgiahieuquacongviec');
 
 	useEffect(() => {
 		if (!visibleForm) getAllModel();
@@ -33,7 +30,7 @@ export const SelectHeSoHieuQua = (props: {
 			options={danhSach.map((item) => ({
 				key: item._id,
 				value: item._id,
-				label: item.ten,
+				label: `${item.ten} (Hệ số: ${item?.heSo})`,
 				rawData: item,
 			}))}
 			showSearch
