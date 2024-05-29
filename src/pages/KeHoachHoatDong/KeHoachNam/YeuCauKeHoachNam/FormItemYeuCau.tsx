@@ -8,13 +8,8 @@ import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormYeuCauKeHoachNam from './Form';
 
-const FormItemYeuCauKeHoachNam = (props: {
-	value?: any;
-	onChange?: (data: any) => void;
-	getData: any;
-	disabled?: boolean;
-}) => {
-	const { value = [], onChange, getData: getDataKeHoach, disabled } = props;
+const FormItemYeuCauKeHoachNam = (props: { value?: any; onChange?: (data: any) => void; disabled?: boolean }) => {
+	const { value = [], onChange, disabled } = props;
 	const { record: recKeHoachNam } = useModel('kehoachnam.kehoachnam');
 	const { visibleForm, setVisibleForm, handleEdit, getModel, danhSach, deleteModel, setEdit, setRecord, loading } =
 		useModel('kehoachnam.yeucaukehoachnam');
@@ -121,7 +116,6 @@ const FormItemYeuCauKeHoachNam = (props: {
 					setRecYeuCau={setRecYeuCau}
 					getData={() => {
 						getData();
-						getDataKeHoach();
 					}}
 				/>
 			</Modal>

@@ -27,6 +27,7 @@ export default {
 
 	'menu.Chi': 'Thông tin chi',
 	'menu.Chi.MucChi': 'Mức chi',
+	'menu.Chi.PhanCongChuyenVienKHHĐ': 'Phân công kế hoạch năm',
 	'menu.Chi.DuyetDuTooan': 'Duyệt dự toán KHHĐ',
 	'menu.Chi.DotChi': 'Đợt chi',
 	'menu.Chi.ChiTietChi': 'Chi tiết chi',
@@ -56,9 +57,12 @@ export default {
 
 	'menu.DanhMuc': 'Danh mục',
 	'menu.DanhMuc.BangLuong': 'Danh mục lương',
-	'menu.DanhMuc.CauHinh': 'Cấu hình bảng lương',
 	'menu.DanhMuc.NguonThu': 'Nguồn thu',
 	'menu.DanhMuc.KhoanThu': 'Loại khoản thu',
 	'menu.DanhMuc.NguonChi': 'Nguồn chi',
 	'menu.DanhMuc.KhoanChi': 'Khoản chi',
+
+	'menu.CauHinh': 'Cấu hình hệ thống',
+	'menu.CauHinh.BangLuong': 'Bảng lương',
+	'menu.CauHinh.ThanhToan': 'Thông tin thanh toán',
 };

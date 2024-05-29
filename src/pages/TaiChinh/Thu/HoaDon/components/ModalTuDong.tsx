@@ -6,6 +6,7 @@ import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan
 import { inputFormat } from '@/utils/utils';
 import { BellOutlined, CheckOutlined, IssuesCloseOutlined } from '@ant-design/icons';
 import { Button, Modal, Popconfirm, Space, Tag } from 'antd';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 const ModalTuDongThanhToan = (props: {
@@ -13,10 +14,22 @@ const ModalTuDongThanhToan = (props: {
 	setVisible: (val: boolean) => void;
 	getData?: () => void;
 }) => {
-	const { record } = useModel('thu.dotthu');
-	const { selectedIds, setSelectedIds } = useModel('thu.hoadon');
+	const { record: recDot } = useModel('thu.dotthu');
+	const { selectedIds, setSelectedIds, getAllModel, loading } = useModel('thu.hoadon');
 	const { formSubmiting, thanhToanTuDongModel } = useModel('thu.giaodich');
+	const [danhSach, setDanhSach] = useState<HoaDon.IRecord[]>([]);
 	const { visible, setVisible, getData } = props;
+
+	const getDataInternal = () =>
+		recDot?._id &&
+		visible &&
+		getAllModel(undefined, undefined, { idDotThu: recDot._id }, undefined, 'unfinished/many', false).then((res) =>
+			setDanhSach(res),
+		);
+
+	useEffect(() => {
+		getDataInternal();
+	}, [recDot?._id, visible]);
 
 	const onCancel = () => {
 		setSelectedIds([]);
@@ -94,9 +107,10 @@ const ModalTuDongThanhToan = (props: {
 		},
 		{
 			title: 'Số dư ví',
+			dataIndex: 'wallet',
 			width: 120,
 			align: 'right',
-			render: (val, rec) => `${inputFormat(0)} VND`,
+			render: (val) => `${inputFormat(val)} VND`,
 		},
 	];
 
@@ -106,15 +120,16 @@ const ModalTuDongThanhToan = (props: {
 				Danh sách phiếu thu kèm số dư ví hiện tại của sinh viên
 			</div>
 			<div style={{ marginBottom: 12 }}>
-				Đợt thu: <span className='fw500'>{record?.tenDot ?? '--'}</span>
+				Đợt thu: <span className='fw500'>{recDot?.tenDot ?? '--'}</span>
 			</div>
 
 			<TableStaticData
 				columns={columns}
-				data={[]}
+				data={danhSach}
 				addStt
 				size='small'
 				hasTotal
+				loading={loading}
 				otherProps={{
 					rowKey: (rec: HoaDon.IRecord) => rec.identityCode,
 					rowSelection: {

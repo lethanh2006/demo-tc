@@ -3,6 +3,7 @@ import { unitName } from '@/services/base/constant';
 import { Card, Col, Row, Segmented } from 'antd';
 import { useState } from 'react';
 import ChartLuong from './components/CardLuong';
+import CharThongKeKHHĐ from './components/CharThongKeKHHĐ';
 import ChartHinhThuc from './components/ChartHinhThuc';
 import ChartLoaiKhoanThu from './components/ChartLoaiKhoanThu';
 import './components/style.less';
@@ -10,21 +11,21 @@ import './components/style.less';
 const TrangChuPage = () => {
 	const accessTrangChu = useCheckAccess('tai-chinh|trang-chu');
 	const [activeTabs, setActiveTabs] = useState<string>('thu');
-
 	if (accessTrangChu)
 		return (
 			<>
 				<Segmented
 					style={{ marginBottom: 12 }}
-					onChange={(val) => setActiveTabs(val as string)}
+					onChange={(val) => {
+						setActiveTabs(val as string);
+					}}
 					value={activeTabs}
 					options={[
 						{ value: 'thu', label: 'Thu' },
 						{ value: 'chi', label: 'Chi' },
 					]}
 				/>
-
-				{activeTabs === 'thu' ? (
+				{activeTabs === 'thu' && (
 					<Row gutter={[16, 16]}>
 						<Col span={24}>
 							<ChartLoaiKhoanThu />
@@ -33,13 +34,17 @@ const TrangChuPage = () => {
 							<ChartHinhThuc />
 						</Col>
 					</Row>
-				) : activeTabs === 'chi' ? (
+				)}
+				{activeTabs === 'chi' && (
 					<Row gutter={[16, 16]}>
+						<Col span={24}>
+							<CharThongKeKHHĐ />
+						</Col>
 						<Col span={24}>
 							<ChartLuong />
 						</Col>
 					</Row>
-				) : null}
+				)}
 			</>
 		);
 
