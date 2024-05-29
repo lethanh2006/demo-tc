@@ -97,22 +97,9 @@ const KeHoachHoatDongPage = () => {
 	const columns: IColumn<any>[] = [
 		{
 			title: 'Mã hoạt động',
-			dataIndex: 'keHoachNamId',
 			width: 120,
 			render: (val, rec) =>
-				rec?.keHoachNam?.keHoachNamPhongBan ? (
-					<>
-						NB
-						{[
-							recDotKeHoachNam?.nam,
-							rec?.keHoachNam?.maLinhVucChung,
-							rec?.keHoachNam?.donViDauMoi?.maDonVi,
-							`${rec?.keHoachNam?.thuTuHoatDong}`.padStart(3, '0'),
-						].join('')}
-					</>
-				) : (
-					rec?.keHoachNam?.maHoatDong
-				),
+				rec?.keHoachNam?.keHoachNamPhongBan ? <>NB{rec?.keHoachNam?.maHoatDong}</> : rec?.keHoachNam?.maHoatDong,
 			onCell,
 		},
 		{

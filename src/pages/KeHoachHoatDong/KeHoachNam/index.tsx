@@ -33,6 +33,12 @@ const KeHoachNamPage = () => {
 					values: [true as any],
 					operator: EOperatorType.NOT_EQUAL,
 				},
+				{
+					active: true,
+					field: 'maNguonKinhPhi',
+					values: [[] as any],
+					operator: EOperatorType.NOT_EQUAL,
+				},
 			],
 			{
 				thuTuHoatDong: 1,
@@ -50,13 +56,6 @@ const KeHoachNamPage = () => {
 			dataIndex: 'maHoatDong',
 			width: 120,
 			filterType: 'string',
-			render: (val, rec) =>
-				[
-					recDotKeHoachNam?.nam,
-					rec?.maLinhVucChung,
-					rec?.donViDauMoi?.maDonVi,
-					`${rec?.thuTuHoatDong}`.padStart(3, '0'),
-				].join(''),
 			onCell,
 		},
 		{
