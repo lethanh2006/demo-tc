@@ -151,7 +151,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 					<Col sm={24} xl={12}>
 						<Form.Item name={'tyLe'} label={'Tỷ lệ hưởng (%)'} rules={[...rules.required]}>
 							<InputNumber
-								disabled
+								disabled={isView}
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								// parser={inputParse}
