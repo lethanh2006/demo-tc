@@ -297,7 +297,7 @@
 		icon: 'OrderedListOutlined',
 		routes: [
 			{
-				path: 'xu-ly',
+				path: 'xu-ly-don',
 				name: 'XuLy',
 				access: 'accessFilter',
 				maChucNang: 'tai-chinh|quan-ly-don|xu-ly',
