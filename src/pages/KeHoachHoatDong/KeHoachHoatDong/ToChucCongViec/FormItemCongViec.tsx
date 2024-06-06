@@ -97,9 +97,9 @@ const FormItemToChucCongViec = (props: {
 		},
 		{
 			title: 'Yêu cầu, kết quả chính cần đạt',
-			dataIndex: 'yeuCauCanDat',
+			dataIndex: 'thongTinYeuCauCanDat',
 			width: 150,
-			render: (val, rec) => <ExpandText>{val}</ExpandText>,
+			render: (val, rec) => <ExpandText>{val?.map((item: any) => item?.yeuCauCanDat).join(', ')}</ExpandText>,
 			filterType: 'string',
 			onCell,
 		},

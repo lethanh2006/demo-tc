@@ -98,8 +98,7 @@ const KeHoachHoatDongPage = () => {
 		{
 			title: 'Mã hoạt động',
 			width: 120,
-			render: (val, rec) =>
-				rec?.keHoachNam?.keHoachNamPhongBan ? <>NB{rec?.keHoachNam?.maHoatDong}</> : rec?.keHoachNam?.maHoatDong,
+			render: (val, rec) => rec?.keHoachNam?.maHoatDong,
 			onCell,
 		},
 		{
