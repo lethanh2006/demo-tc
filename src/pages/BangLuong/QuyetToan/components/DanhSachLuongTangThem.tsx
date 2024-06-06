@@ -9,6 +9,7 @@ import { Button, Form, FormInstance, Modal } from 'antd';
 import { useState } from 'react';
 import { SelectHeSoHieuQua } from '@/pages/ToChucNhanSu/HeSoDanhGiaKQCongViec/Select';
 import { useForm } from 'antd/es/form/Form';
+import rules from '@/utils/rules';
 
 interface IProps {
 	value?: any;
@@ -125,7 +126,6 @@ const DanhSachLuongTangThem = (props: IProps) => {
 					form={form}
 					layout={'vertical'}
 					onFinish={(val: any) => {
-            console.log('val',val)
 						const data = formProps.getFieldValue('thongTinPhuCapTangThem') ?? [];
 						for (const object of data) {
 							object.heSoDanhGia = val?.heSoDanhGia;
@@ -134,7 +134,9 @@ const DanhSachLuongTangThem = (props: IProps) => {
 								(accumulator: any, currentValue: { heSo: any }) => accumulator + currentValue?.heSo,
 								0,
 							);
-							object.thanhTien = Math.round(object?.mucChi * (tongHeSo + val?.heSoDanhGia) * (object?.tyLe / 100));
+							object.thanhTien = Math.round(
+								object?.mucChi * (tongHeSo + val?.heSoDanhGia) * (object?.tyLe / 100) * object?.soThangDuocHuong,
+							);
 						}
 
 						formProps.setFieldsValue({
@@ -144,19 +146,13 @@ const DanhSachLuongTangThem = (props: IProps) => {
 						setVisibleInit(false);
 					}}
 				>
-					{/*<Form.Item name={'heSo'} label='Hệ số đánh giá kết quả làm việc' rules={[...rules.required]}>*/}
-					{/*	<InputNumber placeholder='Hệ số' style={{ width: '100%' }} formatter={inputFormat} parser={inputParse} />*/}
-					{/*</Form.Item>*/}
 					<Form.Item name={'tenHeSoDanhGia'} hidden />
 					<Form.Item name={'heSoDanhGia'} hidden />
-					<Form.Item name={'heSoDanhGiaId'} label={'Hệ số đánh giá kết quả công việc'}>
+					<Form.Item name={'heSoDanhGiaId'} label={'Hệ số đánh giá kết quả công việc'} rules={[...rules.required]}>
 						<SelectHeSoHieuQua
-							disabled={isView}
 							onChange={(vals, option) => {
 								const rawData: HeSoDanhGiaHieuQuaCongViec.IRecord =
 									option?.rawData as HeSoDanhGiaHieuQuaCongViec.IRecord;
-
-								console.log('raaa', rawData);
 								if (rawData) {
 									form.setFieldsValue({
 										tenHeSoDanhGia: rawData?.ten,
