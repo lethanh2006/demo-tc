@@ -124,3 +124,13 @@ export const fieldThongKeKeHoachNam: Record<EThongKeKeHoachNam, keyof KeHoachNam
 	[EThongKeKeHoachNam.KE_HOACH_NAM_CHUA_CO_KE_HOACH_HOAT_DONG]: 'keHoachNamChuaCoKeHoachHoatDong',
 	[EThongKeKeHoachNam.KE_HOACH_NAM_CO_DU_TRU_KINH_PHI]: 'keHoachNamCoDuTruKinhPhi',
 };
+
+export enum ETrangThaiMucDoHoanThanh {
+	DA_HOAN_THANH = 'DA_HOAN_THANH',
+	KHONG_HOAN_THANH = 'KHONG_HOAN_THANH',
+}
+
+export const mapTrangThaiMucDoHoanThanh: Record<ETrangThaiMucDoHoanThanh, string> = {
+	[ETrangThaiMucDoHoanThanh.DA_HOAN_THANH]: 'Đã hoàn thành',
+	[ETrangThaiMucDoHoanThanh.KHONG_HOAN_THANH]: 'Không hoàn thành',
+};

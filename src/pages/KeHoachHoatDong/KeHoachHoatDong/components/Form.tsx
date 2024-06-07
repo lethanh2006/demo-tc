@@ -129,13 +129,17 @@ const FormKeHoachHoatDong = (props: any) => {
 			</Steps>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row hidden={currentStep === 1 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
-					<Descriptions>
-						<Descriptions.Item label='Trạng thái kế hoạch hoạt động'>
-							<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
-								{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
-							</Tag>
-						</Descriptions.Item>
-					</Descriptions>
+					{record?.lanhDaoDuyet ? (
+						<Col span={24} md={24}>
+							<Descriptions>
+								<Descriptions.Item label='Trạng thái kế hoạch hoạt động'>
+									<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
+										{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
+									</Tag>
+								</Descriptions.Item>
+							</Descriptions>
+						</Col>
+					) : null}
 					<Col span={24} md={12}>
 						<Form.Item label='Người lập kế hoạch'>
 							<Input value={record?.thongTinNguoiTao?.ten} disabled />
@@ -228,13 +232,17 @@ const FormKeHoachHoatDong = (props: any) => {
 				</Row>
 
 				<Row hidden={currentStep === 0 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
-					<Descriptions>
-						<Descriptions.Item label='Trạng thái kế hoạch hoạt động'>
-							<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
-								{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
-							</Tag>
-						</Descriptions.Item>
-					</Descriptions>
+					{record?.lanhDaoDuyet ? (
+						<Col span={24} md={24}>
+							<Descriptions>
+								<Descriptions.Item label='Trạng thái kế hoạch hoạt động'>
+									<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
+										{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
+									</Tag>
+								</Descriptions.Item>
+							</Descriptions>
+						</Col>
+					) : null}
 					<Col span={24} md={12}>
 						<Form.Item label='Số kế hoạch'>
 							<Input value={record?.soKeHoachHoatDong} disabled />
@@ -266,13 +274,17 @@ const FormKeHoachHoatDong = (props: any) => {
 				</Row>
 
 				<Row gutter={[12, 0]} hidden={currentStep === 0 || currentStep === 1}>
-					<Descriptions>
-						<Descriptions.Item label='Trạng thái dự toán kinh phí'>
-							<Tag color={colorTrangThaiKeHoachHoatDong[record?.phongTaiChinhDuyet as ETrangThaiKeHoachHoatDong]}>
-								{mapTrangThaiKeHoachHoatDong[record?.phongTaiChinhDuyet as ETrangThaiKeHoachHoatDong]}
-							</Tag>
-						</Descriptions.Item>
-					</Descriptions>
+					{record?.phongTaiChinhDuyet ? (
+						<Col xs={24} md={24}>
+							<Descriptions>
+								<Descriptions.Item label='Trạng thái dự toán kinh phí'>
+									<Tag color={colorTrangThaiKeHoachHoatDong[record?.phongTaiChinhDuyet as ETrangThaiKeHoachHoatDong]}>
+										{mapTrangThaiKeHoachHoatDong[record?.phongTaiChinhDuyet as ETrangThaiKeHoachHoatDong]}
+									</Tag>
+								</Descriptions.Item>
+							</Descriptions>
+						</Col>
+					) : null}
 					<Col span={24}>
 						<Form.Item name='danhSachDuToanKinhPhi'>
 							<FormItemDuToanKinhPhi disabled={isView} />

@@ -5,6 +5,7 @@ import MyDatePicker from '@/components/MyDatePicker';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
+import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button, Col, Descriptions, Form, Input, Row } from 'antd';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
@@ -86,7 +87,7 @@ const FormToChucCongViec = (props: { onOk: (val: KeHoachNam.IToChucCongViec) => 
 								{record?.thoiGianKetThuc ? moment(record?.thoiGianKetThuc).format('DD/MM/YYYY') : '--'}
 							</Descriptions.Item>
 							<Descriptions.Item label='Yêu cầu, kết quả chính cần đạt' span={2}>
-								{record?.yeuCauCanDat ?? '--'}
+								{record?.thongTinYeuCauCanDat?.map((item) => item?.yeuCauCanDat).join(', ') ?? '--'}
 							</Descriptions.Item>
 						</Descriptions>
 					</>
@@ -188,9 +189,50 @@ const FormToChucCongViec = (props: { onOk: (val: KeHoachNam.IToChucCongViec) => 
 							</Form.Item>
 						</Col>
 						<Col xs={24}>
-							<Form.Item name='yeuCauCanDat' label='Yêu cầu, kết quả chính cần đạt' rules={[...rules.required]}>
-								<Input.TextArea placeholder='Nhập yêu cầu , kết quả chính cần đạt' rows={3} />
-							</Form.Item>
+							<div className='fw500' style={{ marginBottom: 8 }}>
+								Yêu cầu, kết quả chính cần đạt
+							</div>
+							<Form.List
+								name='thongTinYeuCauCanDat'
+								rules={[
+									{
+										validator: async (_, yeuCauCanDat) => {
+											if (!yeuCauCanDat || yeuCauCanDat.length < 1) {
+												return Promise.reject(new Error('Ít nhất một yêu cầu kết quả'));
+											}
+										},
+									},
+								]}
+							>
+								{(fields, { add, remove }, { errors }) => (
+									<>
+										{fields.map((field, index) => (
+											<Row gutter={[12, 12]} key={field.key}>
+												<Col span={21}>
+													<Form.Item name={[index, 'yeuCauCanDat']} rules={[...rules.required]}>
+														<Input disabled={isView} placeholder='Nhập yêu cầu, kết quả cần đạt' />
+													</Form.Item>
+												</Col>
+												<Col span={3}>
+													<Button
+														disabled={isView}
+														danger
+														type='link'
+														title='Xóa yêu cầu'
+														icon={<DeleteOutlined />}
+														onClick={() => remove(field.name)}
+													/>
+												</Col>
+												<Form.ErrorList errors={errors} />
+											</Row>
+										))}
+										<Form.ErrorList errors={errors} />
+										<Button disabled={isView} onClick={() => add()} icon={<PlusOutlined />} size='small' type='default'>
+											Thêm yêu cầu
+										</Button>
+									</>
+								)}
+							</Form.List>
 						</Col>
 					</>
 				)}
