@@ -1,6 +1,6 @@
 import { Button, Card, Col, Divider, Form, Input, InputNumber, Row } from 'antd';
 import { useModel } from 'umi';
-import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
+import {inputFormat, inputFormatLamTron, inputParse, resetFieldsForm} from '@/utils/utils';
 import { useEffect, useState } from 'react';
 import { AutoCompleteCanBo } from '@/pages/ToChucNhanSu/NhanSu/Select';
 import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
@@ -187,7 +187,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
-								formatter={inputFormat}
+								formatter={inputFormatLamTron}
 								// parser={inputParse}
 								min={0}
 								max={100}

@@ -370,6 +370,12 @@ export const decodeHtmlEntities = (str: string): string => {
 export const inputFormat = (value?: number): string => `${value}`.replace(/(?=(\d{3})+(?!\d))\B/g, ',');
 
 /**
+ * Number to currency format
+ * @param number value
+ */
+export const inputFormatLamTron = (value?: number): string => `${Number.parseFloat(value)?.toFixed(2)}`.replace(/(?=(\d{3})+(?!\d))\B/g, ',');
+
+/**
  * Input value to number
  * @param string value
  */
