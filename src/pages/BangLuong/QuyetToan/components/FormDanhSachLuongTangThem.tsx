@@ -1,6 +1,6 @@
 import { Button, Card, Col, Form, FormInstance, Input, InputNumber, Row } from 'antd';
 import { useEffect } from 'react';
-import { inputFormat } from '@/utils/utils';
+import { inputFormat, inputFormatLamTron } from '@/utils/utils';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { SelectHeSoHieuQua } from '@/pages/ToChucNhanSu/HeSoDanhGiaKQCongViec/Select';
 import rules from "@/utils/rules";
@@ -129,7 +129,7 @@ const FormDanhSachLuongTangThem = (props: IProps) => {
 					</Col>
 					<Col span={12}>
 						<Form.Item name={'soThangDuocHuong'} label={'Số tháng hưởng'}>
-							<InputNumber disabled formatter={inputFormat} style={{ width: '100%' }} placeholder={'Số tiền'} />
+							<InputNumber disabled formatter={inputFormatLamTron} style={{ width: '100%' }} placeholder={'Số tiền'} />
 						</Form.Item>
 					</Col>
 					<Col span={12}>

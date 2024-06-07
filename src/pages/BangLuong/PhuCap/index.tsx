@@ -5,7 +5,7 @@ import { EditOutlined, ExportOutlined, PlayCircleOutlined } from '@ant-design/ic
 import { history, useModel } from 'umi';
 import TableBase from '@/components/Table';
 import { useState } from 'react';
-import { inputFormat } from '@/utils/utils';
+import {inputFormat, inputFormatLamTron} from '@/utils/utils';
 import ExpandText from '@/components/ExpandText';
 import { ELoaiPhuCap } from '@/services/ToChucNhanSu/BangLuong/constants';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
@@ -182,7 +182,7 @@ const PhuCapPage = (props: IProps) => {
 			align: 'center',
 			hide: type !== ELoaiPhuCap.HOC_VIEN,
 			onCell,
-			render: (val) => inputFormat(val ?? 0),
+			render: (val) => inputFormatLamTron(val ?? 0),
 		},
 
 		//quy che khoan
