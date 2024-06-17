@@ -4,6 +4,7 @@ const ipRoot = APP_CONFIG_IP_ROOT; // ip dev
 
 // Ip Chính => Mặc định dùng trong các useInitModel
 const ip3 = ipRoot + 'tai-chinh-api-v2'; // ip dev
+// const ip3 = 'http://localhost:3000';
 // const ip3 = 'http://192.168.1.48:3002';
 
 // Ip khác
@@ -31,8 +32,21 @@ const sentryDSN = APP_CONFIG_SENTRY_DSN;
 const oneSignalClient = APP_CONFIG_ONE_SIGNAL_ID;
 
 export {
-	currentRole, ip3, ipCore, ipDaoTao, ipNhanSu, ipNotif,
-	ipSlink, ipTaiChinh, keycloakAuthEndpoint, keycloakAuthority, keycloakClientID, keycloakTokenEndpoint,
-	keycloakUserInfoEndpoint, oneSignalClient, oneSignalRole, resourceServerClientId, sentryDSN
+	ip3,
+	ipTaiChinh,
+	ipDaoTao,
+	ipNotif,
+	ipSlink,
+	currentRole,
+	oneSignalRole,
+	keycloakClientID,
+	resourceServerClientId,
+	keycloakAuthEndpoint,
+	keycloakTokenEndpoint,
+	keycloakUserInfoEndpoint,
+	keycloakAuthority,
+	ipNhanSu,
+	ipCore,
+	sentryDSN,
+	oneSignalClient,
 };
-

@@ -11,7 +11,7 @@ export async function thongKeDotThuChiTiet(
 		thoiGianKetThuc?: Date
 	}
 ) {
-	return axios.post(`${ip3}/dot-thu/thong-ke/bill/dot/export`, dto, { responseType: 'arraybuffer' });
+	return axios.post(`${ip3}/bill/thong-ke/bill/dot/export`, dto, { responseType: 'arraybuffer' });
 }
 
 export async function thongKeKhoanThuChiTiet(
@@ -21,6 +21,6 @@ export async function thongKeKhoanThuChiTiet(
 		thoiGianKetThuc?: Date
 	}
 ) {
-	return axios.post(`${ip3}/dot-thu/thong-ke/bill/dot/export`, dto, { responseType: 'arraybuffer' });
+	return axios.post(`${ip3}/bill/thong-ke/bill/dot/export`, dto, { responseType: 'arraybuffer' });
 }
 
