@@ -14,5 +14,5 @@ export async function thongKeKhoanThuChiTiet(dto: {
 	thoiGianBatDau: string;
 	thoiGianKetThuc?: string;
 }) {
-	return axios.post(`${ip3}/bill/thong-ke/bill/dot/export`, dto, { responseType: 'arraybuffer' });
+	return axios.post(`${ip3}/bill/thong-ke/bill/khoan/export`, dto, { responseType: 'arraybuffer' });
 }
