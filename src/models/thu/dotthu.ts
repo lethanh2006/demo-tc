@@ -1,6 +1,7 @@
 import useInitModel from '@/hooks/useInitModel';
-import { kichHoatDotThu, thongKeDotThuChiTiet } from '@/services/TaiChinh/Thu/DotThu';
+import { kichHoatDotThu, thongKeDotThuChiTiet, thongKeKhoanThuChiTiet } from '@/services/TaiChinh/Thu/DotThu';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
+import { getFilenameHeader } from '@/utils/utils';
 import { message } from 'antd';
 import fileDownload from 'js-file-download';
 
@@ -30,14 +31,40 @@ export default () => {
 
 	const getDotThuKichHoatModel = async () => getAllModel(false, undefined, { kichHoat: true });
 
-	const thongKeChiTietModel = async (dotThuIds: string[]): Promise<unknown> => {
+	const thongKeDotThuChiTietModel = async (dto: { dotThuIds: string[], thoiGianKetThuc?: Date }): Promise<unknown> => {
+		const { dotThuIds } = dto;
 		if (!dotThuIds) return;
 		if (formSubmiting) return Promise.reject('form submiting');
 		setFormSubmiting(true);
 
 		try {
-			const res = await thongKeDotThuChiTiet(dotThuIds);
-			fileDownload(res.data, 'Thống kê công nợ chi tiết.xlsx');
+			const res = await thongKeDotThuChiTiet({ dotThuIds });
+			fileDownload(res.data, getFilenameHeader(res));
+			return res.data;
+		} catch (er) {
+			return Promise.reject(er);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
+	const thongKeKhoanThuChiTietModel = async (dto: {
+		maKhoanThuList: string[];
+		thoiGianBatDau: Date,
+		thoiGianKetThuc?: Date
+	}): Promise<unknown> => {
+		const { maKhoanThuList } = dto;
+		if (!maKhoanThuList) {
+			return;
+		}
+		if (formSubmiting) {
+			return Promise.reject('form submiting');
+		}
+		setFormSubmiting(true);
+
+		try {
+			const res = await thongKeKhoanThuChiTiet(dto);
+			fileDownload(res.data, getFilenameHeader(res));
 			return res.data;
 		} catch (er) {
 			return Promise.reject(er);
@@ -50,6 +77,7 @@ export default () => {
 		...objInit,
 		kichHoatDotThuModel,
 		getDotThuKichHoatModel,
-		thongKeChiTietModel,
+		thongKeKhoanThuChiTietModel,
+		thongKeDotThuChiTietModel,
 	};
 };

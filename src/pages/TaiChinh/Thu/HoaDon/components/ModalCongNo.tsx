@@ -8,7 +8,7 @@ import { useModel } from 'umi';
 
 const ModalCongNoChiTiet = (props: { visible: boolean; setVisible: (val: boolean) => void }) => {
 	const { record: recHocKy } = useModel('daotao.hocky');
-	const { danhSach, selectedIds, setSelectedIds, thongKeChiTietModel, formSubmiting } = useModel('thu.dotthu');
+	const { danhSach, selectedIds, setSelectedIds, thongKeDotThuChiTietModel, formSubmiting } = useModel('thu.dotthu');
 	const { visible, setVisible } = props;
 
 	useEffect(() => {
@@ -24,7 +24,7 @@ const ModalCongNoChiTiet = (props: { visible: boolean; setVisible: (val: boolean
 
 	const onExport = () => {
 		if (selectedIds?.length)
-			thongKeChiTietModel(selectedIds)
+			thongKeDotThuChiTietModel({ dotThuIds: selectedIds })
 				.then(() => onCancel())
 				.catch((er) => console.log(er));
 	};
