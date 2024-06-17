@@ -29,7 +29,7 @@ import {
 	SendOutlined,
 	UnorderedListOutlined,
 } from '@ant-design/icons';
-import { Modal, Popover, Space, Tabs, Tag } from 'antd';
+import { Modal, Popconfirm, Popover, Space, Tabs, Tag } from 'antd';
 import fileDownload from 'js-file-download';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
@@ -43,7 +43,7 @@ import StatKeHoachHoatDong from './components/Stat';
 
 const KeHoachHoatDongPage = () => {
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
-	const { getModel, page, limit, handleView, handleEdit, setRecord, setVisibleGuiChuyenVien } =
+	const { getModel, page, limit, handleView, handleEdit, setRecord, setVisibleGuiChuyenVien, xacNhanXuLyKHHĐModel } =
 		useModel('kehoachnam.kehoachhoatdong');
 	const { thongKeTrangThaiKinhPhiModel } = useModel('kehoachnam.dutoankinhphi');
 	const { getThongTinCaNhan, dataUser } = useModel('tochucnhansu.nhansu');
@@ -73,7 +73,6 @@ const KeHoachHoatDongPage = () => {
 
 	const getData = () =>
 		recDotKeHoachNam?._id &&
-		dataUser?.ssoId &&
 		getModel(
 			isTruongPhoPhong ? undefined : conditon,
 			isTruongPhoPhong ? undefined : (filter as any),
@@ -92,6 +91,16 @@ const KeHoachHoatDongPage = () => {
 		exportKeHoachHoatDong(rec?._id ?? '').then((res) => {
 			fileDownload(res.data, `Hoạt động ${rec?.ten}.docx`);
 		});
+	};
+
+	const handleXuLyDuToan = (rec: KeHoachNam.IKeHoachHoatDong) => {
+		xacNhanXuLyKHHĐModel(
+			rec?._id ?? '',
+			{ trangThaiDieuPhoiPhongTaiChinh: ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY },
+			getData,
+		)
+			.then()
+			.catch((err) => console.log(err));
 	};
 
 	const columns: IColumn<any>[] = [
@@ -249,7 +258,24 @@ const KeHoachHoatDongPage = () => {
 											icon={<SendOutlined />}
 										/>
 									</>
-								) : null}
+								) : (
+									<Popconfirm
+										onConfirm={() => handleXuLyDuToan(record)}
+										title='Bạn có chắc chắn xác nhận xử lý dự toán?'
+										placement='topRight'
+									>
+										<ButtonExtend
+											disabled={
+												record?.trangThaiDieuPhoiPhongTaiChinh === ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY ||
+												record?.phongTaiChinhDuyet === ETrangThaiKeHoachHoatDong.DA_DUYET
+											}
+											tooltip='Xác nhận xử lý'
+											type='link'
+											className='text-success'
+											icon={<CheckOutlined />}
+										/>
+									</Popconfirm>
+								)}
 
 								<ButtonExtend
 									tooltip='Tải xuống'
