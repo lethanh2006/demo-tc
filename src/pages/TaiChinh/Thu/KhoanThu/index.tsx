@@ -1,6 +1,7 @@
 import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
+import { maKhoanThuHocPhi } from '@/services/TaiChinh/Thu/constant';
 import { ELoaiXuatHoaDon, EMaLoaiTinhThueKhoanThu } from '@/services/TaiChinh/constant';
 import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { Button, Modal, Popconfirm, Tooltip } from 'antd';
@@ -9,13 +10,10 @@ import { useModel } from 'umi';
 import MucThuPage from '../MucThu';
 import SelectNguonThu from '../NguonThu/components/Select';
 import Form from './components/Form';
-import ModalImportKhoanThu from './components/ModalImportKhoanThu';
-import { maKhoanThuHocPhi } from '@/services/TaiChinh/Thu/constant';
 
 const KhoanThuPage = () => {
 	const { setRecord, getModel, record, page, limit, deleteModel, handleEdit } = useModel('thu.khoanthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
-	const [visibleImport, setVisibleImport] = useState(false);
 
 	useEffect(() => {
 		return () => {
@@ -120,8 +118,6 @@ const KhoanThuPage = () => {
 			>
 				<MucThuPage maKhoanThu={record?.ma} />
 			</Modal>
-
-			<ModalImportKhoanThu visible={visibleImport} setVisible={setVisibleImport} />
 		</>
 	);
 };

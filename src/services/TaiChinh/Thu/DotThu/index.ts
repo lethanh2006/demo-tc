@@ -5,22 +5,14 @@ export async function kichHoatDotThu(id: string, type: 'active' | 'inactive') {
 	return axios.put(`${ip3}/dot-thu/${id}/${type}`);
 }
 
-export async function thongKeDotThuChiTiet(
-	dto: {
-		dotThuIds: string[],
-		thoiGianKetThuc?: Date
-	}
-) {
+export async function thongKeDotThuChiTiet(dto: { dotThuIds: string[]; thoiGianKetThuc?: string }) {
 	return axios.post(`${ip3}/bill/thong-ke/bill/dot/export`, dto, { responseType: 'arraybuffer' });
 }
 
-export async function thongKeKhoanThuChiTiet(
-	dto: {
-		maKhoanThuList: string[];
-		thoiGianBatDau: Date,
-		thoiGianKetThuc?: Date
-	}
-) {
+export async function thongKeKhoanThuChiTiet(dto: {
+	maKhoanThuList: string[];
+	thoiGianBatDau: string;
+	thoiGianKetThuc?: string;
+}) {
 	return axios.post(`${ip3}/bill/thong-ke/bill/dot/export`, dto, { responseType: 'arraybuffer' });
 }
-
