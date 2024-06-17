@@ -1,10 +1,8 @@
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import TinyEditor from '@/components/TinyEditor';
 import FormItemUrlOrUpload from '@/components/Upload/FormItemUrlOrUpload';
-import useCheckAccess from '@/hooks/useCheckAccess';
 import {
 	EDoiTuongKinhPhi,
-	ETrangThaiDieuPhoiPhongTaiChinh,
 	colorTrangThaiKeHoachHoatDong,
 	mapDoiTuongKinhPhi,
 	mapTrangThaiKeHoachHoatDong,
@@ -12,21 +10,7 @@ import {
 } from '@/services/KeHoachNam/constants';
 import rules from '@/utils/rules';
 import { ArrowLeftOutlined, ArrowRightOutlined } from '@ant-design/icons';
-import {
-	Checkbox,
-	Col,
-	Descriptions,
-	Divider,
-	Form,
-	Input,
-	InputNumber,
-	Popconfirm,
-	Row,
-	Select,
-	Steps,
-	Tag,
-	message,
-} from 'antd';
+import { Checkbox, Col, Descriptions, Divider, Form, Input, InputNumber, Row, Select, Steps, Tag, message } from 'antd';
 import { useWatch } from 'antd/lib/form/Form';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
@@ -38,11 +22,10 @@ import FormItemToChucCongViec from '../ToChucCongViec/FormItemCongViec';
 const FormKeHoachHoatDong = (props: any) => {
 	const [form] = Form.useForm();
 	const { getData } = props;
-	const { record, isView, edit, setVisibleForm, formSubmiting, putKeHoachNamHoatDongModel, xacNhanXuLyKHHĐModel } =
+	const { record, isView, edit, setVisibleForm, formSubmiting, putKeHoachNamHoatDongModel } =
 		useModel('kehoachnam.kehoachhoatdong');
 	const { record: recDotKeHoachNam } = useModel('kehoachnam.dotkehoachnam');
 	const [currentStep, setCurrentStep] = useState(0);
-	const isTruongPhoPhong = useCheckAccess('tai-chinh|ke-hoach-hoat-dong|phan-chuyen-vien');
 	const danhSachDuToanKinhPhi = useWatch('danhSachDuToanKinhPhi', form);
 
 	const tongTien = _.sumBy(
@@ -366,28 +349,6 @@ const FormKeHoachHoatDong = (props: any) => {
 										<ButtonExtend loading={formSubmiting} htmlType='submit' type='primary' style={{ marginRight: 12 }}>
 											Lưu lại
 										</ButtonExtend>
-										{!isTruongPhoPhong ? (
-											<Popconfirm
-												title='Xác nhận đã xử lý dự toán kinh phí'
-												onConfirm={() =>
-													xacNhanXuLyKHHĐModel(
-														record?._id ?? '',
-														{ trangThaiDieuPhoiPhongTaiChinh: ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY },
-														getData,
-													)
-														.then()
-														.catch((err) => console.log(err))
-												}
-											>
-												<ButtonExtend
-													disabled={record?.trangThaiDieuPhoiPhongTaiChinh === ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY}
-													className='text-success'
-													style={{ marginRight: 12 }}
-												>
-													Xử lý
-												</ButtonExtend>
-											</Popconfirm>
-										) : null}
 									</>
 								) : null}
 							</>
