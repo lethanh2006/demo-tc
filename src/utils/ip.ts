@@ -31,21 +31,8 @@ const sentryDSN = APP_CONFIG_SENTRY_DSN;
 const oneSignalClient = APP_CONFIG_ONE_SIGNAL_ID;
 
 export {
-	ip3,
-	ipTaiChinh,
-	ipDaoTao,
-	ipNotif,
-	ipSlink,
-	currentRole,
-	oneSignalRole,
-	keycloakClientID,
-	resourceServerClientId,
-	keycloakAuthEndpoint,
-	keycloakTokenEndpoint,
-	keycloakUserInfoEndpoint,
-	keycloakAuthority,
-	ipNhanSu,
-	ipCore,
-	sentryDSN,
-	oneSignalClient,
+	currentRole, ip3, ipCore, ipDaoTao, ipNhanSu, ipNotif,
+	ipSlink, ipTaiChinh, keycloakAuthEndpoint, keycloakAuthority, keycloakClientID, keycloakTokenEndpoint,
+	keycloakUserInfoEndpoint, oneSignalClient, oneSignalRole, resourceServerClientId, sentryDSN
 };
+
