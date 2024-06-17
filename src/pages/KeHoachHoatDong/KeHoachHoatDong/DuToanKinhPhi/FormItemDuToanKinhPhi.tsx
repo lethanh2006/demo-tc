@@ -159,7 +159,9 @@ const FormItemDuToanKinhPhi = (props: {
 			width: 120,
 			render: (val, rec) =>
 				rec?.dinhMuc
-					? inputFormat((rec?.soLuongNguoi ?? 1) * (rec?.soLuongNgay ?? 1) * (rec?.soLuongKhac ?? 1) * rec?.dinhMuc)
+					? inputFormat(
+							_.round((rec?.soLuongNguoi ?? 1) * (rec?.soLuongNgay ?? 1) * (rec?.soLuongKhac ?? 1) * rec?.dinhMuc),
+					  )
 					: 0,
 			onCell,
 		},
@@ -251,7 +253,7 @@ const FormItemDuToanKinhPhi = (props: {
 							<Table.Summary fixed>
 								<Table.Summary.Row>
 									<Table.Summary.Cell align='center' index={0} colSpan={8}>
-										<b>Tổng tiền: {inputFormat(tongTien ?? 0)} VNĐ</b>
+										<b>Tổng tiền: {inputFormat(_.round(tongTien) ?? 0)} VNĐ</b>
 									</Table.Summary.Cell>
 									<Table.Summary.Cell index={1} />
 									<Table.Summary.Cell index={2} />
