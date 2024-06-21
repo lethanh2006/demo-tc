@@ -1,14 +1,17 @@
 import TableBase from '@/components/Table';
+import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import { EReceiverType } from '@/services/ThongBao/constant';
 import { type ThongBao } from '@/services/ThongBao/typing';
 import { EVaiTroBieuMau } from '@/services/TienIch/constant';
-import { Checkbox, Col, Empty, Row, Spin } from 'antd';
+import { ImportOutlined } from '@ant-design/icons';
+import { Checkbox, Col, Empty, Row } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import GroupTagUsers from './GroupTagUsers';
+import ModalImport from './ModalImport';
 
 const TableSelectUser = (props: {
 	type: EVaiTroBieuMau;
@@ -20,9 +23,9 @@ const TableSelectUser = (props: {
 }) => {
 	const { selectedUsers = [], setSelectedUsers, danhSachDoiTuong, readOnly, type, receiverType } = props;
 	const { page, limit } = useModel(type === EVaiTroBieuMau.SINH_VIEN ? 'thongbao.sinhvien' : 'thongbao.nhansu');
-	const { getCanBoChuChotModel, getAllCanBoModel, danhSachAllNhanSu, danhSachCanBo, loading } =
-		useModel('thongbao.nhansu');
+	const { getCanBoChuChotModel, danhSachCanBo, loading } = useModel('thongbao.nhansu');
 	const [checked, setChecked] = useState<boolean>(false);
+	const [visibleImport, setVisibleImport] = useState<boolean>(false);
 
 	const allCanBoInSelected = danhSachCanBo.length
 		? danhSachCanBo.every((canBo) => selectedUsers.some((user) => user.code === canBo.code))
@@ -30,7 +33,6 @@ const TableSelectUser = (props: {
 
 	useEffect(() => {
 		getCanBoChuChotModel();
-		getAllCanBoModel();
 	}, []);
 
 	const handleCheckBox = (check: boolean) => {
@@ -60,7 +62,7 @@ const TableSelectUser = (props: {
 	}, [allCanBoInSelected]);
 
 	const onChange = (keys?: string[], rows?: ThongBao.IUser[]) => {
-		const arr = [...danhSachAllNhanSu];
+		const arr = [...selectedUsers, ...(rows ?? [])]?.filter((item) => item !== undefined);
 		const obj = arr?.filter((item) => {
 			return keys?.includes(item.code);
 		});
@@ -71,7 +73,7 @@ const TableSelectUser = (props: {
 				vaiTro: type,
 			})) ?? [];
 
-		if (setSelectedUsers) setSelectedUsers(type === EVaiTroBieuMau.SINH_VIEN ? selected : obj);
+		if (setSelectedUsers) setSelectedUsers(type === EVaiTroBieuMau.SINH_VIEN ? selected : _.uniqBy(obj, 'code'));
 	};
 
 	const onCell = (recordVal: ThongBao.IUser) => ({
@@ -115,7 +117,7 @@ const TableSelectUser = (props: {
 	];
 
 	return (
-		<Spin spinning={loading}>
+		<>
 			{readOnly ? (
 				<TableStaticData hasTotal size='small' addStt columns={columns} data={selectedUsers} />
 			) : (
@@ -137,15 +139,29 @@ const TableSelectUser = (props: {
 									preserveSelectedRowKeys: true,
 								},
 							}}
-							otherButtons={
-								type === EVaiTroBieuMau.NHAN_VIEN && receiverType === EReceiverType.All
-									? [
-											<Checkbox key='check' checked={checked} onChange={(e) => handleCheckBox(e.target.checked)}>
-												Cán bộ chủ chốt
-											</Checkbox>,
-									  ]
-									: undefined
-							}
+							otherButtons={[
+								type === EVaiTroBieuMau.NHAN_VIEN && receiverType === EReceiverType.All ? (
+									<Checkbox
+										key='check'
+										disabled={loading}
+										checked={checked}
+										onChange={(e) => handleCheckBox(e.target.checked)}
+									>
+										Cán bộ chủ chốt
+									</Checkbox>
+								) : (
+									<></>
+								),
+								<ButtonExtend
+									key='import'
+									icon={<ImportOutlined />}
+									onClick={() => setVisibleImport(true)}
+									type='default'
+									size='small'
+								>
+									Nhập dữ liệu
+								</ButtonExtend>,
+							]}
 						/>
 					</Col>
 					<Col span={24} md={12}>
@@ -159,7 +175,14 @@ const TableSelectUser = (props: {
 					</Col>
 				</Row>
 			)}
-		</Spin>
+			<ModalImport
+				visible={visibleImport}
+				setVisible={setVisibleImport}
+				setSelectedUsers={setSelectedUsers}
+				selectedUsers={selectedUsers}
+				role={type}
+			/>
+		</>
 	);
 };
 
