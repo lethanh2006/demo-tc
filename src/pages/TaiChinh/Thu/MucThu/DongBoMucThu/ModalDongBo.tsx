@@ -47,7 +47,7 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 			onCancel={() => setVisible(false)}
 			footer={null}
 		>
-			<div style={{ width: 250, marginBottom: 12 }}>
+			<div style={{ width: 200, marginBottom: 12 }}>
 				<SelectNamHocMucThu
 					value={selectNamHoc?.ma}
 					onChange={(val) => setSelectNamHoc(danhSachNamHoc.find((item) => item.ma === val))}
