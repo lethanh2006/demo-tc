@@ -5,7 +5,7 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import { EOperatorType } from '@/components/Table/constant';
 import { type IColumn } from '@/components/Table/typing';
 import { type ThongBao } from '@/services/ThongBao/typing';
-import { DeleteOutlined, EditOutlined, EyeOutlined, LeftOutlined, RightOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EyeOutlined, LeftOutlined, RightOutlined } from '@ant-design/icons';
 import { Button, Modal, Popconfirm, Segmented, Space, Tabs } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
@@ -15,8 +15,7 @@ import TableReceiverThongBao from './ViewThongBao/TableReceiver';
 import Form from './components/Form';
 
 const ThongBaoPage = () => {
-	const { page, limit, setRecord, record, getModel, deleteModel, setSortTime, handleEdit } =
-		useModel('thongbao.thongbao');
+	const { page, limit, setRecord, record, getModel, deleteModel, setSortTime } = useModel('thongbao.thongbao');
 	const [visibleView, setVisibleView] = useState<boolean>(false);
 	const [visibleNguoiNhan, setVisibleNguoiNhan] = useState<boolean>(false);
 	const [type, setType] = useState<string>('MONTH');
@@ -109,19 +108,19 @@ const ThongBaoPage = () => {
 		{
 			title: 'Thao tác',
 			align: 'center',
-			width: 120,
+			width: 90,
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
 					<ButtonExtend tooltip='Xem chi tiết' onClick={() => handleView(rec)} type='link' icon={<EyeOutlined />} />
 
-					<ButtonExtend
+					{/* <ButtonExtend
 						tooltip='Chỉnh sửa'
 						disabled={activeKey === 'tu_dong'}
 						onClick={() => handleEdit(rec)}
 						type='link'
 						icon={<EditOutlined />}
-					/>
+					/> */}
 
 					<Popconfirm
 						disabled={activeKey === 'tu_dong'}
