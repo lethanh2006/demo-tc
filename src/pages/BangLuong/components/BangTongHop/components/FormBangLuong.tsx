@@ -214,8 +214,8 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 								<InputNumber
 									disabled={isView}
 									style={{ width: '100%' }}
-									formatter={inputFormat}
-									parser={inputParse}
+									// formatter={inputFormat}
+									// parser={inputParse}
 									placeholder={'Tiền truy lĩnh'}
 								/>
 							</Form.Item>
