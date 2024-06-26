@@ -4,11 +4,11 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
-import { ETransactionPaymentType } from '@/services/TaiChinh/constant';
+import { ETransactionPaymentType, transactionPaymentLabel } from '@/services/TaiChinh/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { DownOutlined, SaveOutlined, UpOutlined } from '@ant-design/icons';
-import { Button, Col, Form, Input, InputNumber, Popconfirm, Radio, Row, Space, Table, message } from 'antd';
+import { Button, Col, Form, Input, InputNumber, Popconfirm, Radio, Row, Select, Space, Table, message } from 'antd';
 import _ from 'lodash';
 import moment from 'moment';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -71,7 +71,12 @@ const FormThanhToan = (props: { getData: () => void }) => {
 		if (!visibleThanhToan) resetFieldsForm(form);
 		else {
 			if (recHoaDon?.userSsoId) getSoDuViSinhVienModel(recHoaDon?.userSsoId).then((wallet) => onNop(0, wallet));
-			form.setFieldsValue({ typePay: -1, transactionDate: moment().toISOString(), topupAmount: 0 });
+			form.setFieldsValue({
+				typePay: -1,
+				transactionDate: moment().toISOString(),
+				topupAmount: 0,
+				paymentType: ETransactionPaymentType.MANUAL,
+			});
 		}
 	}, [recHoaDon?.userSsoId, visibleThanhToan]);
 
@@ -94,7 +99,6 @@ const FormThanhToan = (props: { getData: () => void }) => {
 		const data: GiaoDich.TChuyenVienThanhToan = {
 			...values,
 			billIdentityCode: recHoaDon?.identityCode,
-			paymentType: ETransactionPaymentType.MANUAL,
 			transactionBillItems,
 		};
 
@@ -270,6 +274,18 @@ const FormThanhToan = (props: { getData: () => void }) => {
 					</Col>
 
 					<Col span={24} md={8}>
+						<Form.Item name='paymentType' rules={[...rules.required]} label='Phương thức thanh toán'>
+							<Select
+								options={[ETransactionPaymentType.MANUAL, ETransactionPaymentType.BANK].map((item) => ({
+									key: item,
+									value: item,
+									label: transactionPaymentLabel[item],
+								}))}
+								placeholder='Chọn phương thức thanh toán'
+							/>
+						</Form.Item>
+					</Col>
+					<Col span={24} md={8}>
 						<Form.Item name='transactionDate' rules={[...rules.required]} label='Thời gian thanh toán'>
 							<MyDatePicker
 								showTime
@@ -279,7 +295,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 							/>
 						</Form.Item>
 					</Col>
-					<Col span={24} md={16}>
+					<Col span={24} md={8}>
 						<Form.Item name='ghiChu' rules={[...rules.text, ...rules.length(200)]} label='Ghi chú'>
 							<Input placeholder='Nhập ghi chú' />
 						</Form.Item>

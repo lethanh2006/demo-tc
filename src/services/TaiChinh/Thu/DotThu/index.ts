@@ -1,10 +1,18 @@
-import { ip3 } from '@/utils/ip';
 import axios from '@/utils/axios';
+import { ip3 } from '@/utils/ip';
 
 export async function kichHoatDotThu(id: string, type: 'active' | 'inactive') {
 	return axios.put(`${ip3}/dot-thu/${id}/${type}`);
 }
 
-export async function thongKeDotThuChiTiet(dotThuIds: string[]) {
-	return axios.post(`${ip3}/dot-thu/thong-ke/bill/export`, { dotThuIds }, { responseType: 'arraybuffer' });
+export async function thongKeDotThuChiTiet(dto: { dotThuIds: string[]; thoiGianKetThuc?: string }) {
+	return axios.post(`${ip3}/bill/thong-ke/bill/dot/export`, dto, { responseType: 'arraybuffer' });
+}
+
+export async function thongKeKhoanThuChiTiet(dto: {
+	maKhoanThuList: string[];
+	thoiGianBatDau: string;
+	thoiGianKetThuc?: string;
+}) {
+	return axios.post(`${ip3}/bill/thong-ke/bill/khoan/export`, dto, { responseType: 'arraybuffer' });
 }

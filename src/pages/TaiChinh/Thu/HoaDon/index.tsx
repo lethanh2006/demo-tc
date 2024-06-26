@@ -23,6 +23,7 @@ import ThongTinThanhToan from './ThanhToan/ThongTinThanhToan';
 import Form from './components/Form';
 import ModalCongNoChiTiet from './components/ModalCongNo';
 import ModalTuDongThanhToan from './components/ModalTuDong';
+import ModalThongKeChiTietKhoanThu from '../KhoanThu/components/ModalThongKe';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { record: recHocKy } = useModel('daotao.hocky');
@@ -34,6 +35,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const [visibleExport, setVisibleExport] = useState<boolean>(false);
 	const [visibleCongNo, setVisibleCongNo] = useState<boolean>(false);
 	const [visibleTuDong, setVisibleTuDong] = useState<boolean>(false);
+	const [visibleKhoanThu, setVisibleKhoanThu] = useState<boolean>(false);
 	const [checkHoaDon, setCheckHoaDon] = useState<any>(undefined);
 	const { idDotThu: dotThuCoDinh } = props;
 
@@ -241,6 +243,9 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 					<ButtonExtend key='2' icon={<ExportOutlined />} onClick={() => setVisibleCongNo(true)}>
 						Bảng công nợ chi tiết
 					</ButtonExtend>,
+					<ButtonExtend key='5' icon={<ExportOutlined />} onClick={() => setVisibleKhoanThu(true)}>
+						Thống kê theo loại khoản thu
+					</ButtonExtend>,
 					<ButtonExtend
 						key='3'
 						icon={<IssuesCloseOutlined />}
@@ -301,6 +306,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			<ModalCongNoChiTiet visible={visibleCongNo} setVisible={setVisibleCongNo} />
 
 			<ModalTuDongThanhToan visible={visibleTuDong} setVisible={setVisibleTuDong} getData={getData} />
+
+			<ModalThongKeChiTietKhoanThu visible={visibleKhoanThu} setVisible={setVisibleKhoanThu} />
 		</>
 	);
 };

@@ -5,6 +5,7 @@ import rules from '@/utils/rules';
 import { inputFormat, resetFieldsForm } from '@/utils/utils';
 import { Button, Col, Descriptions, Form, Input, InputNumber, Row, Space } from 'antd';
 import { useWatch } from 'antd/lib/form/Form';
+import _ from 'lodash';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
@@ -38,12 +39,6 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 			soLuongKhac: values.soLuongKhac === undefined ? null : values.soLuongKhac,
 			soLuongNgay: values.soLuongNgay === undefined ? null : values.soLuongNgay,
 			soLuongNguoi: values.soLuongNguoi === undefined ? null : values.soLuongNguoi,
-			thongTinChuyenVienDuyet: {
-				ssoId: record?.thongTinChuyenVienDuyet?.ssoId,
-				maCanBo: record?.thongTinChuyenVienDuyet?.maCanBo,
-				hoTen: record?.thongTinChuyenVienDuyet?.hoTen,
-				thoiGianDuyet: record?.thongTinChuyenVienDuyet?.thoiGianDuyet,
-			},
 		};
 
 		onOk(data as any);
@@ -90,7 +85,7 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 				) : (
 					<>
 						<Col xs={24}>
-							<Form.Item name='hoatDong' label='Hoạt động' rules={[...rules.required]}>
+							<Form.Item name='hoatDong' label='Hoạt động' rules={[...rules.required, ...rules.text]}>
 								<Input placeholder='Nhập hoạt động' />
 							</Form.Item>
 						</Col>
@@ -143,7 +138,9 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 							<Form.Item label='Thành tiền (VNĐ)'>
 								<Input
 									value={
-										dinhMuc ? inputFormat((soLuongNguoi ?? 1) * (soLuongNgay ?? 1) * (soLuongKhac ?? 1) * dinhMuc) : 0
+										dinhMuc
+											? inputFormat(_.round((soLuongNguoi ?? 1) * (soLuongNgay ?? 1) * (soLuongKhac ?? 1) * dinhMuc))
+											: 0
 									}
 									disabled
 								/>

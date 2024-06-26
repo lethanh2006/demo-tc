@@ -163,10 +163,17 @@ declare module KeHoachNam {
 		thoiGianBatDau: string;
 		thoiGianKetThuc: string;
 		yeuCauCanDat: string;
+		thongTinYeuCauCanDat: TThongTinYeuCauCanDat[];
 
 		//fake data
 		index: number;
 	}
+
+	export type TThongTinYeuCauCanDat = {
+		_id: string;
+		yeuCauCanDat: string;
+		mucDoHoanThanh: ETrangThaiMucDoHoanThanh;
+	};
 
 	export interface IDuToanKinhPhi {
 		_id: string;

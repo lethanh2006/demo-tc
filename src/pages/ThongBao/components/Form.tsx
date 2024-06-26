@@ -152,7 +152,9 @@ const FormThongBao = (props: any) => {
 						<Form.Item name={['filter', 'roles']} label='Vai trò' rules={[...rules.required]}>
 							<GroupTagVaiTro
 								onChange={(arr) => {
-									setActiveKey(arr?.[0]);
+									setActiveKey(
+										arr?.length === 2 && loaiNguoiDung === EReceiverType.All ? EVaiTroBieuMau.SINH_VIEN : arr?.[0],
+									);
 									if (!arr.includes(EVaiTroBieuMau.SINH_VIEN)) setDanhSachSinhVien([]);
 									if (!arr.includes(EVaiTroBieuMau.NHAN_VIEN)) setDanhSachNhanSu([]);
 								}}

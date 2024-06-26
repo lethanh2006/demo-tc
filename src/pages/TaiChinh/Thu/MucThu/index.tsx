@@ -47,7 +47,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 		{
 			title: 'Mã',
 			dataIndex: 'ma',
-			width: 100,
+			width: 120,
 			filterType: 'string',
 		},
 		{

@@ -1,14 +1,16 @@
+import MyDatePicker from '@/components/MyDatePicker';
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import { Button, Modal } from 'antd';
 import moment from 'moment';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
 const ModalCongNoChiTiet = (props: { visible: boolean; setVisible: (val: boolean) => void }) => {
 	const { record: recHocKy } = useModel('daotao.hocky');
-	const { danhSach, selectedIds, setSelectedIds, thongKeChiTietModel, formSubmiting } = useModel('thu.dotthu');
+	const { danhSach, selectedIds, setSelectedIds, thongKeDotThuChiTietModel, formSubmiting } = useModel('thu.dotthu');
+	const [ketThuc, setKetThuc] = useState<string>();
 	const { visible, setVisible } = props;
 
 	useEffect(() => {
@@ -24,7 +26,7 @@ const ModalCongNoChiTiet = (props: { visible: boolean; setVisible: (val: boolean
 
 	const onExport = () => {
 		if (selectedIds?.length)
-			thongKeChiTietModel(selectedIds)
+			thongKeDotThuChiTietModel({ dotThuIds: selectedIds, thoiGianKetThuc: ketThuc })
 				.then(() => onCancel())
 				.catch((er) => console.log(er));
 	};
@@ -56,6 +58,16 @@ const ModalCongNoChiTiet = (props: { visible: boolean; setVisible: (val: boolean
 		<Modal visible={visible} onCancel={onCancel} title='Xuất bảng công nợ chi tiết' width={800} footer={null}>
 			<div style={{ marginBottom: 12 }}>
 				Kỳ học: <span className='fw500'>{recHocKy?.ten ?? '--'}</span>
+			</div>
+			<div style={{ marginBottom: 12 }}>
+				Thống kê tính đến thời điểm{' '}
+				<MyDatePicker
+					value={ketThuc as any}
+					onChange={(val) => setKetThuc(val as any)}
+					format='HH:mm DD/MM/YYYY'
+					showTime={{ showHour: true, showMinute: true }}
+					style={{ width: 200 }}
+				/>
 			</div>
 
 			<div className='fw500' style={{ marginBottom: 8 }}>

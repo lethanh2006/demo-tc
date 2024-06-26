@@ -1,10 +1,8 @@
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import TinyEditor from '@/components/TinyEditor';
 import FormItemUrlOrUpload from '@/components/Upload/FormItemUrlOrUpload';
-import useCheckAccess from '@/hooks/useCheckAccess';
 import {
 	EDoiTuongKinhPhi,
-	ETrangThaiDieuPhoiPhongTaiChinh,
 	colorTrangThaiKeHoachHoatDong,
 	mapDoiTuongKinhPhi,
 	mapTrangThaiKeHoachHoatDong,
@@ -12,21 +10,7 @@ import {
 } from '@/services/KeHoachNam/constants';
 import rules from '@/utils/rules';
 import { ArrowLeftOutlined, ArrowRightOutlined } from '@ant-design/icons';
-import {
-	Checkbox,
-	Col,
-	Descriptions,
-	Divider,
-	Form,
-	Input,
-	InputNumber,
-	Popconfirm,
-	Row,
-	Select,
-	Steps,
-	Tag,
-	message,
-} from 'antd';
+import { Checkbox, Col, Descriptions, Divider, Form, Input, InputNumber, Row, Select, Steps, Tag, message } from 'antd';
 import { useWatch } from 'antd/lib/form/Form';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
@@ -38,11 +22,10 @@ import FormItemToChucCongViec from '../ToChucCongViec/FormItemCongViec';
 const FormKeHoachHoatDong = (props: any) => {
 	const [form] = Form.useForm();
 	const { getData } = props;
-	const { record, isView, edit, setVisibleForm, formSubmiting, putKeHoachNamHoatDongModel, xacNhanXuLyKHHĐModel } =
+	const { record, isView, edit, setVisibleForm, formSubmiting, putKeHoachNamHoatDongModel } =
 		useModel('kehoachnam.kehoachhoatdong');
 	const { record: recDotKeHoachNam } = useModel('kehoachnam.dotkehoachnam');
 	const [currentStep, setCurrentStep] = useState(0);
-	const isTruongPhoPhong = useCheckAccess('tai-chinh|ke-hoach-hoat-dong|phan-chuyen-vien');
 	const danhSachDuToanKinhPhi = useWatch('danhSachDuToanKinhPhi', form);
 
 	const tongTien = _.sumBy(
@@ -129,13 +112,17 @@ const FormKeHoachHoatDong = (props: any) => {
 			</Steps>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row hidden={currentStep === 1 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
-					<Descriptions>
-						<Descriptions.Item label='Trạng thái kế hoạch hoạt động'>
-							<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
-								{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
-							</Tag>
-						</Descriptions.Item>
-					</Descriptions>
+					{record?.lanhDaoDuyet ? (
+						<Col span={24} md={24}>
+							<Descriptions>
+								<Descriptions.Item label='Trạng thái kế hoạch hoạt động'>
+									<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
+										{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
+									</Tag>
+								</Descriptions.Item>
+							</Descriptions>
+						</Col>
+					) : null}
 					<Col span={24} md={12}>
 						<Form.Item label='Người lập kế hoạch'>
 							<Input value={record?.thongTinNguoiTao?.ten} disabled />
@@ -228,13 +215,17 @@ const FormKeHoachHoatDong = (props: any) => {
 				</Row>
 
 				<Row hidden={currentStep === 0 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
-					<Descriptions>
-						<Descriptions.Item label='Trạng thái kế hoạch hoạt động'>
-							<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
-								{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
-							</Tag>
-						</Descriptions.Item>
-					</Descriptions>
+					{record?.lanhDaoDuyet ? (
+						<Col span={24} md={24}>
+							<Descriptions>
+								<Descriptions.Item label='Trạng thái kế hoạch hoạt động'>
+									<Tag color={colorTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}>
+										{mapTrangThaiKeHoachHoatDong[record?.lanhDaoDuyet as ETrangThaiKeHoachHoatDong]}
+									</Tag>
+								</Descriptions.Item>
+							</Descriptions>
+						</Col>
+					) : null}
 					<Col span={24} md={12}>
 						<Form.Item label='Số kế hoạch'>
 							<Input value={record?.soKeHoachHoatDong} disabled />
@@ -266,13 +257,17 @@ const FormKeHoachHoatDong = (props: any) => {
 				</Row>
 
 				<Row gutter={[12, 0]} hidden={currentStep === 0 || currentStep === 1}>
-					<Descriptions>
-						<Descriptions.Item label='Trạng thái dự toán kinh phí'>
-							<Tag color={colorTrangThaiKeHoachHoatDong[record?.phongTaiChinhDuyet as ETrangThaiKeHoachHoatDong]}>
-								{mapTrangThaiKeHoachHoatDong[record?.phongTaiChinhDuyet as ETrangThaiKeHoachHoatDong]}
-							</Tag>
-						</Descriptions.Item>
-					</Descriptions>
+					{record?.phongTaiChinhDuyet ? (
+						<Col xs={24} md={24}>
+							<Descriptions>
+								<Descriptions.Item label='Trạng thái dự toán kinh phí'>
+									<Tag color={colorTrangThaiKeHoachHoatDong[record?.phongTaiChinhDuyet as ETrangThaiKeHoachHoatDong]}>
+										{mapTrangThaiKeHoachHoatDong[record?.phongTaiChinhDuyet as ETrangThaiKeHoachHoatDong]}
+									</Tag>
+								</Descriptions.Item>
+							</Descriptions>
+						</Col>
+					) : null}
 					<Col span={24}>
 						<Form.Item name='danhSachDuToanKinhPhi'>
 							<FormItemDuToanKinhPhi disabled={isView} />
@@ -354,28 +349,6 @@ const FormKeHoachHoatDong = (props: any) => {
 										<ButtonExtend loading={formSubmiting} htmlType='submit' type='primary' style={{ marginRight: 12 }}>
 											Lưu lại
 										</ButtonExtend>
-										{!isTruongPhoPhong ? (
-											<Popconfirm
-												title='Xác nhận đã xử lý dự toán kinh phí'
-												onConfirm={() =>
-													xacNhanXuLyKHHĐModel(
-														record?._id ?? '',
-														{ trangThaiDieuPhoiPhongTaiChinh: ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY },
-														getData,
-													)
-														.then()
-														.catch((err) => console.log(err))
-												}
-											>
-												<ButtonExtend
-													disabled={record?.trangThaiDieuPhoiPhongTaiChinh === ETrangThaiDieuPhoiPhongTaiChinh.DA_XU_LY}
-													className='text-success'
-													style={{ marginRight: 12 }}
-												>
-													Xử lý
-												</ButtonExtend>
-											</Popconfirm>
-										) : null}
 									</>
 								) : null}
 							</>

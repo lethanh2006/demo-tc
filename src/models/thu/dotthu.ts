@@ -1,6 +1,7 @@
 import useInitModel from '@/hooks/useInitModel';
 import { kichHoatDotThu, thongKeDotThuChiTiet } from '@/services/TaiChinh/Thu/DotThu';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
+import { getFilenameHeader } from '@/utils/utils';
 import { message } from 'antd';
 import fileDownload from 'js-file-download';
 
@@ -30,14 +31,17 @@ export default () => {
 
 	const getDotThuKichHoatModel = async () => getAllModel(false, undefined, { kichHoat: true });
 
-	const thongKeChiTietModel = async (dotThuIds: string[]): Promise<unknown> => {
-		if (!dotThuIds) return;
+	const thongKeDotThuChiTietModel = async (dto: {
+		dotThuIds: string[];
+		thoiGianKetThuc?: string;
+	}): Promise<unknown> => {
+		if (!dto.dotThuIds) return;
 		if (formSubmiting) return Promise.reject('form submiting');
 		setFormSubmiting(true);
 
 		try {
-			const res = await thongKeDotThuChiTiet(dotThuIds);
-			fileDownload(res.data, 'Thống kê công nợ chi tiết.xlsx');
+			const res = await thongKeDotThuChiTiet(dto);
+			fileDownload(res.data, getFilenameHeader(res));
 			return res.data;
 		} catch (er) {
 			return Promise.reject(er);
@@ -50,6 +54,6 @@ export default () => {
 		...objInit,
 		kichHoatDotThuModel,
 		getDotThuKichHoatModel,
-		thongKeChiTietModel,
+		thongKeDotThuChiTietModel,
 	};
 };
