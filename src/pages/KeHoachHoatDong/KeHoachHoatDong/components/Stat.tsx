@@ -11,7 +11,7 @@ const StatKeHoachHoatDong = () => {
 
 	const filterTrangThaiDuyet = (trangThai?: string) => {
 		const temp = [...(filters ?? [])].filter(
-			(item) => item.field !== 'phongTaiChinhDuyet' && item.field !== 'thongTinChuyenVienDuyet',
+			(item) => item.field !== 'phongTaiChinhDuyet' && item.field !== ('thongTinChuyenVienDuyet.ssoId' as any),
 		);
 		if (trangThai !== 'Chưa điều phối') {
 			temp?.push({
@@ -31,7 +31,7 @@ const StatKeHoachHoatDong = () => {
 			temp?.push(
 				{
 					active: true,
-					field: 'thongTinChuyenVienDuyet',
+					field: 'thongTinChuyenVienDuyet.ssoId' as any,
 					values: [],
 					operator: EOperatorType.NULL,
 				},
