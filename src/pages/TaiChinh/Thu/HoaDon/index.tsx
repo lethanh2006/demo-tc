@@ -165,7 +165,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						onClick={() => handleEdit(rec)}
 						type='link'
 						icon={<EditOutlined />}
-						disabled={[EMaTrangThaiThanhToan.DONG, EMaTrangThaiThanhToan.DA_THANH_TOAN_DU].includes(rec.status)}
+						disabled={[EMaTrangThaiThanhToan.DONG].includes(rec.status)}
 					/>
 					<Popconfirm
 						onConfirm={() => deleteModel(rec._id, getData)}
