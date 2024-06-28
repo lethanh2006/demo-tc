@@ -29,3 +29,7 @@ export const exportThongKeDotThu = (condition?: any) => {
 export const thongKeKhoaNganhDotThu = (condition?: any) => {
 	return axios.get(`${ip3}/bill/thong-ke/khoa-nganh`, { params: { condition } });
 };
+
+export const huyHoaDon = (billId: string, data: any) => {
+	return axios.delete(`${ip3}/bill/${billId}`, { data });
+};
