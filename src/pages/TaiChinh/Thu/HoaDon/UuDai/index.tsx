@@ -3,8 +3,8 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { EMaTrangThaiThanhToan } from '@/services/TaiChinh/constant';
-import { PlusCircleOutlined } from '@ant-design/icons';
-import { Button, Modal } from 'antd';
+import { DeleteOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { Button, Modal, Popconfirm } from 'antd';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
@@ -60,25 +60,24 @@ const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getDa
 			width: 120,
 			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
 		},
-		// TODO: Xóa ưu đãi hóa đơn
-		// {
-		// 	title: 'Thao tác',
-		// 	align: 'center',
-		// 	width: 60,
-		// 	fixed: 'right',
-		// 	render: (val, rec) => (
-		// 		<>
-		// 			<Popconfirm
-		// 				// onConfirm={() => deleteModel(rec._id)}
-		// 				title='Bạn có chắc chắn muốn xóa ưu đãi này?'
-		// 				placement='topRight'
-		// 			>
-		// 				<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
-		// 			</Popconfirm>
-		// 		</>
-		// 	),
-		// 	hide: recHoaDon?.status === EMaTrangThaiThanhToan.DONG,
-		// },
+		{
+			title: 'Thao tác',
+			align: 'center',
+			width: 60,
+			fixed: 'right',
+			render: (val, rec) => (
+				<>
+					<Popconfirm
+						// onConfirm={() => deleteModel(rec._id)}
+						title='Bạn có chắc chắn muốn xóa ưu đãi này?'
+						placement='topRight'
+					>
+						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+					</Popconfirm>
+				</>
+			),
+			hide: recHoaDon?.status === EMaTrangThaiThanhToan.DONG,
+		},
 	];
 
 	return (

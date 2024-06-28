@@ -11,13 +11,13 @@ import SelectKhoanThu from '../../KhoanThu/components/Select';
 import SelectMucThu from '../../MucThu/components/Select';
 import SelectNguonThu from '../../NguonThu/components/Select';
 
-const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void }) => {
+const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData?: () => void }) => {
 	const [form] = Form.useForm();
 	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm, setRecord, setEdit } =
 		useModel('thu.dotthu');
 	const danhSachMaNguonThu = Form.useWatch('danhSachMaNguonThu', form);
 	const danhSachMaKhoanThu = Form.useWatch('danhSachMaKhoanThu', form);
-	const { afterAddNew } = props;
+	const { afterAddNew, getData } = props;
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -48,11 +48,11 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void }) => {
 		};
 
 		if (edit) {
-			putModel(record?._id ?? '', payload, undefined, undefined, false)
+			putModel(record?._id ?? '', payload, getData, undefined, false)
 				.then()
 				.catch((er) => console.log(er));
 		} else
-			postModel(payload, undefined, false)
+			postModel(payload, getData, false)
 				.then((rec) => {
 					setRecord(rec);
 					setEdit(true);
