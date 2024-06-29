@@ -30,8 +30,7 @@ const FormItemHoaDonChiTiet = (props: {
 		setSelectedIds,
 		loading,
 	} = useModel('thu.hoadonchitiet');
-	const { onChange, isThanhToan, getData: getBills } = props;
-	const value = props.value ?? [];
+	const { onChange, isThanhToan, getData: getBills, value = [] } = props;
 
 	/** Get Bill Items and Auto select all  */
 	const getBillItems = () =>
@@ -83,7 +82,9 @@ const FormItemHoaDonChiTiet = (props: {
 				.catch((err) => console.log(err));
 		} else {
 			const data = [...value, dataHoaDon];
-			if (onChange) onChange(data);
+			if (onChange) {
+				onChange(data);
+			}
 			setVisibleForm(false);
 		}
 	};

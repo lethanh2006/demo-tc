@@ -3,32 +3,43 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { EMaTrangThaiThanhToan } from '@/services/TaiChinh/constant';
-import { DeleteOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { DeleteOutlined } from '@ant-design/icons';
 import { Button, Modal, Popconfirm } from 'antd';
 import moment from 'moment';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
-import ModalUuDaiHoaDon from './Modal';
+import ApDungUuDaiHoaDon from './ApDung';
 
 const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getData?: () => void }) => {
 	const { record: recHoaDon } = useModel('thu.hoadon');
 	const { getAllModel } = useModel('thu.hoadonchitiet');
-	const { danhSach, getUuDaiHoaDonModel, deleteModel } = useModel('danhmuc.uudaiuserbill');
+	const { danhSach, getUuDaiHoaDonModel, deleteModel, loading } = useModel('danhmuc.uudaiuserbill');
+	const { getUuDaiByHoaDonModel, setSelectedIds } = useModel('danhmuc.uudaiuser');
 	const { visible, onCancel } = props;
-	const [visibleForm, setVisibleForm] = useState<boolean>(false);
 
 	const getHoaDonChiTiet = () =>
 		recHoaDon?._id && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
 
+	const getData = () => getUuDaiHoaDonModel(recHoaDon?.identityCode);
+
+	const getUuDaiKhaDung = () => visible && recHoaDon?._id && getUuDaiByHoaDonModel(recHoaDon._id);
+
 	const getDataHoaDon = () => {
 		getHoaDonChiTiet();
+		getData();
+		getUuDaiKhaDung();
 		if (props.getData) props.getData();
 	};
 
-	const getData = () => getUuDaiHoaDonModel(recHoaDon?.identityCode);
+	useEffect(() => {
+		if (!visible) setSelectedIds([]);
+	}, [visible]);
 
 	useEffect(() => {
-		if (visible) getData();
+		if (visible) {
+			getData();
+			getUuDaiKhaDung();
+		}
 	}, [recHoaDon?.identityCode, visible]);
 
 	const columns: IColumn<UuDaiThanhToan.IUuDaiUserBill>[] = [
@@ -82,28 +93,25 @@ const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getDa
 
 	return (
 		<>
-			<Modal visible={visible} onCancel={() => onCancel()} width={1000} title='Danh sách ưu đãi áp dụng' footer={null}>
-				<TableStaticData columns={columns} data={danhSach} size='small' addStt>
-					{recHoaDon?.status !== EMaTrangThaiThanhToan.DONG ? (
-						<ButtonExtend icon={<PlusCircleOutlined />} type='primary' onClick={() => setVisibleForm(true)}>
-							Thêm mới
-						</ButtonExtend>
-					) : null}
-				</TableStaticData>
+			<Modal visible={visible} onCancel={() => onCancel()} width={1000} title='Ưu đãi áp dụng' footer={null}>
+				<TableStaticData columns={columns} data={danhSach} size='small' addStt loading={loading} />
 
-				<div className='form-footer'>
-					<Button onClick={() => onCancel()}>Đóng</Button>
-				</div>
+				{recHoaDon?.status !== EMaTrangThaiThanhToan.DONG ? (
+					<>
+						<ApDungUuDaiHoaDon
+							onCancel={onCancel}
+							getData={() => {
+								getHoaDonChiTiet();
+								if (props.getData) props.getData();
+							}}
+						/>
+					</>
+				) : (
+					<div className='form-footer'>
+						<Button onClick={() => onCancel()}>Đóng</Button>
+					</div>
+				)}
 			</Modal>
-
-			<ModalUuDaiHoaDon
-				visible={visibleForm}
-				setVisible={setVisibleForm}
-				getData={() => {
-					getDataHoaDon();
-					onCancel();
-				}}
-			/>
 		</>
 	);
 };
