@@ -13,7 +13,7 @@ import ModalUuDaiHoaDon from './Modal';
 const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getData?: () => void }) => {
 	const { record: recHoaDon } = useModel('thu.hoadon');
 	const { getAllModel } = useModel('thu.hoadonchitiet');
-	const { danhSachUuDaiHoaDon, getUuDaiHoaDonModel } = useModel('danhmuc.uudai');
+	const { danhSach, getUuDaiHoaDonModel, deleteModel } = useModel('danhmuc.uudaiuserbill');
 	const { visible, onCancel } = props;
 	const [visibleForm, setVisibleForm] = useState<boolean>(false);
 
@@ -68,7 +68,7 @@ const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getDa
 			render: (val, rec) => (
 				<>
 					<Popconfirm
-						// onConfirm={() => deleteModel(rec._id)}
+						onConfirm={() => deleteModel(rec._id, getDataHoaDon)}
 						title='Bạn có chắc chắn muốn xóa ưu đãi này?'
 						placement='topRight'
 					>
@@ -83,7 +83,7 @@ const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getDa
 	return (
 		<>
 			<Modal visible={visible} onCancel={() => onCancel()} width={1000} title='Danh sách ưu đãi áp dụng' footer={null}>
-				<TableStaticData columns={columns} data={danhSachUuDaiHoaDon} size='small' addStt>
+				<TableStaticData columns={columns} data={danhSach} size='small' addStt>
 					{recHoaDon?.status !== EMaTrangThaiThanhToan.DONG ? (
 						<ButtonExtend icon={<PlusCircleOutlined />} type='primary' onClick={() => setVisibleForm(true)}>
 							Thêm mới
