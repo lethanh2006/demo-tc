@@ -9,8 +9,8 @@ export const getSoDuViSinhVien = (ssoId: string) => {
 	return axios.get(`${ip3}/transaction/wallet/sinh-vien/${ssoId}`);
 };
 
-export const chuyenVienThanhToan = (payLoad: any) => {
-	return axios.post(`${ip3}/transaction/admin/user`, payLoad);
+export const chuyenVienThanhToan = (payLoad: any, asUser?: boolean) => {
+	return axios.post(`${ip3}/transaction/admin${asUser ? '/user' : ''}`, payLoad);
 };
 
 export const thongKeSoLuongGiaoDich = (type: 'ngay' | 'thang' | 'nam', payload: any) => {

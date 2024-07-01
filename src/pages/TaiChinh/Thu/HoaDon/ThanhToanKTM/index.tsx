@@ -34,7 +34,7 @@ const ThanhToanKTMModal = (props: {
 			topupAmount: amount,
 		};
 
-		chuyenVienThanhToanModel(data)
+		chuyenVienThanhToanModel(data, true)
 			.then((rec) => {
 				if (rec?.giaoDichTopup?.paymentType === ETransactionPaymentType.BANK) {
 					setRecord(rec.giaoDichTopup);

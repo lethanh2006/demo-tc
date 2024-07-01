@@ -39,12 +39,13 @@ export default () => {
 
 	const chuyenVienThanhToanModel = async (
 		payLoad: Partial<GiaoDich.TChuyenVienThanhToan>,
+		asUser?: boolean,
 	): Promise<GiaoDich.TThanhToanResponse> => {
 		if (formSubmiting) return Promise.reject('form submiting');
 		setFormSubmiting(true);
 
 		try {
-			const res = await chuyenVienThanhToan(payLoad);
+			const res = await chuyenVienThanhToan(payLoad, asUser);
 			message.success('Lưu thành công');
 			return res.data?.data;
 		} catch (err) {
