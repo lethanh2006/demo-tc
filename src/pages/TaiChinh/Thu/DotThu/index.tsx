@@ -185,6 +185,7 @@ const TaiChinhDotThu = () => {
 				modelName='thu.dotthu'
 				title='Đợt thu'
 				Form={Modal}
+				formProps={{ getData }}
 				widthDrawer={800}
 			>
 				<div style={{ marginBottom: 12 }}>

@@ -2,10 +2,12 @@ import useInitModel from '@/hooks/useInitModel';
 import {
 	applyDiscountManual,
 	exportThongKeDotThu,
+	huyHoaDon,
 	thongKeDotThu,
 	thongKeKhoaNganhDotThu,
 } from '@/services/TaiChinh/Thu/HoaDon';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
+import { message } from 'antd';
 import fileDownload from 'js-file-download';
 import { useState } from 'react';
 
@@ -68,6 +70,21 @@ export default () => {
 		}
 	};
 
+	const dongHoaDonModel = async (billId: string, payLoad: Partial<HoaDon.IRecord>): Promise<HoaDon.IRecord> => {
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const res = await huyHoaDon(billId, payLoad);
+			message.success('Đóng thành công');
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
 	return {
 		...objInit,
 		thongKeDotThuModel,
@@ -76,5 +93,6 @@ export default () => {
 		thongKeKhoaNganhDotThuModel,
 		exportThongKeDotThuModel,
 		dataKhoaNganhDotThu,
+		dongHoaDonModel,
 	};
 };

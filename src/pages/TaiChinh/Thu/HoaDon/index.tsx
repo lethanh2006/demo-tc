@@ -15,19 +15,20 @@ import {
 	IssuesCloseOutlined,
 	UnorderedListOutlined,
 } from '@ant-design/icons';
-import { Dropdown, Menu, Modal, Popconfirm, Tag, notification } from 'antd';
+import { Dropdown, Menu, Modal, Tag, notification } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotThu from '../DotThu/components/Select';
+import ModalThongKeChiTietKhoanThu from '../KhoanThu/components/ModalThongKe';
 import ThongTinThanhToan from './ThanhToan/ThongTinThanhToan';
+import ConfirmHuyHoaDon from './components/ConfirmHuy';
 import Form from './components/Form';
 import ModalCongNoChiTiet from './components/ModalCongNo';
 import ModalTuDongThanhToan from './components/ModalTuDong';
-import ModalThongKeChiTietKhoanThu from '../KhoanThu/components/ModalThongKe';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { record: recHocKy } = useModel('daotao.hocky');
-	const { getModel, page, limit, handleEdit, deleteModel, record, setRecord } = useModel('thu.hoadon');
+	const { getModel, page, limit, handleEdit, record, setRecord } = useModel('thu.hoadon');
 	const { record: recDotThu, setRecord: setRecDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
 	const { record: recKhoa } = useModel('daotao.khoasinhvien');
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
@@ -37,6 +38,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const [visibleTuDong, setVisibleTuDong] = useState<boolean>(false);
 	const [visibleKhoanThu, setVisibleKhoanThu] = useState<boolean>(false);
 	const [checkHoaDon, setCheckHoaDon] = useState<any>(undefined);
+	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
 	const { idDotThu: dotThuCoDinh } = props;
 
 	// Callback from MOMO
@@ -60,6 +62,11 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const handleDetail = (rec: HoaDon.IRecord) => {
 		setRecord(rec);
 		setVisibleModal(true);
+	};
+
+	const onDelete = (rec: HoaDon.IRecord) => () => {
+		setRecord(rec);
+		setVisibleCancel(true);
 	};
 
 	const columns: IColumn<HoaDon.IRecord>[] = [
@@ -165,32 +172,17 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						onClick={() => handleEdit(rec)}
 						type='link'
 						icon={<EditOutlined />}
-						disabled={[EMaTrangThaiThanhToan.DONG, EMaTrangThaiThanhToan.DA_THANH_TOAN_DU].includes(rec.status)}
+						disabled={[EMaTrangThaiThanhToan.DONG].includes(rec.status)}
 					/>
-					<Popconfirm
-						onConfirm={() => deleteModel(rec._id, getData)}
-						overlayStyle={{ maxWidth: 400 }}
-						placement='topRight'
-						title={
-							<>
-								Bạn có chắc chắn muốn đóng phiếu thu này?
-								<br />
-								Lưu ý: Nếu phiếu thu đã thanh toán (đủ hoặc một phần), thì số tiền thanh toán sẽ được <b>
-									Hoàn trả
-								</b>{' '}
-								lại
-							</>
-						}
+
+					<ButtonExtend
+						tooltip='Đóng'
+						danger
+						type='link'
+						icon={<CloseOutlined />}
 						disabled={rec.status === EMaTrangThaiThanhToan.DONG}
-					>
-						<ButtonExtend
-							tooltip='Đóng'
-							danger
-							type='link'
-							icon={<CloseOutlined />}
-							disabled={rec.status === EMaTrangThaiThanhToan.DONG}
-						/>
-					</Popconfirm>
+						onClick={onDelete(rec)}
+					/>
 				</>
 			),
 		},
@@ -308,6 +300,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			<ModalTuDongThanhToan visible={visibleTuDong} setVisible={setVisibleTuDong} getData={getData} />
 
 			<ModalThongKeChiTietKhoanThu visible={visibleKhoanThu} setVisible={setVisibleKhoanThu} />
+
+			<ConfirmHuyHoaDon visible={visibleCancel} setVisible={setVisibleCancel} getData={getData} />
 		</>
 	);
 };

@@ -10,7 +10,7 @@ export const getSoDuViSinhVien = (ssoId: string) => {
 };
 
 export const chuyenVienThanhToan = (payLoad: any) => {
-	return axios.post(`${ip3}/transaction/admin`, payLoad);
+	return axios.post(`${ip3}/transaction/admin/user`, payLoad);
 };
 
 export const thongKeSoLuongGiaoDich = (type: 'ngay' | 'thang' | 'nam', payload: any) => {

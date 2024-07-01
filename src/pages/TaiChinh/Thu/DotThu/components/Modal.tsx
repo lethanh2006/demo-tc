@@ -4,7 +4,7 @@ import { useModel } from 'umi';
 import UuDaiDotThuPage from '../UuDaiDot';
 import FormDotThu from './Form';
 
-const ModalDotThu = (props: { title?: string; [key: string]: any }) => {
+const ModalDotThu = (props: { title?: string; getData?: () => void; [key: string]: any }) => {
 	const { record, edit, setVisibleForm } = useModel('thu.dotthu');
 	const title = props?.title ?? '';
 	const [currentStep, setCurrentStep] = useState(0);
@@ -30,7 +30,7 @@ const ModalDotThu = (props: { title?: string; [key: string]: any }) => {
 			</Steps>
 
 			{currentStep === 0 ? (
-				<FormDotThu afterAddNew={() => setCurrentStep(1)} />
+				<FormDotThu afterAddNew={() => setCurrentStep(1)} getData={props.getData} />
 			) : currentStep === 1 ? (
 				<UuDaiDotThuPage />
 			) : null}
