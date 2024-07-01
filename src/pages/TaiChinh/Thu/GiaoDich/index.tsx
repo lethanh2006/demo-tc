@@ -172,7 +172,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			align: 'center',
 			fixed: 'right',
 			render: (val, rec) =>
-				rec.paymentType === ETransactionPaymentType.MANUAL ? (
+				rec.type === ETransactionType.DEPOSIT && rec.isManual ? (
 					<ButtonExtend
 						disabled={rec.status === ETransactionStatus.CANCEL}
 						icon={<CloseOutlined />}

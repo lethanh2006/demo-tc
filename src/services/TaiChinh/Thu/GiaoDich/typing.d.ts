@@ -22,6 +22,7 @@ declare module GiaoDich {
 		toAccount: ETransactionSourceType;
 		amount: number;
 		type: ETransactionType;
+		isManual: boolean;
 
 		transactionId: string;
 		transactionDate: string;

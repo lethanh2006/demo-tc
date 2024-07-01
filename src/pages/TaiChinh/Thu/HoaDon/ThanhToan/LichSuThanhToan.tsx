@@ -6,12 +6,12 @@ import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import {
 	ETransactionPaymentType,
 	ETransactionStatus,
+	ETransactionType,
 	colorTransactionStatus,
 	colorTransactionType,
 	transactionPaymentLabel,
 	transactionStatus,
 	transactionType,
-	type ETransactionType,
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { CloseOutlined, CopyOutlined } from '@ant-design/icons';
@@ -125,7 +125,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 			align: 'center',
 			fixed: 'right',
 			render: (val, rec) =>
-				rec.paymentType === ETransactionPaymentType.MANUAL ? (
+				rec.type === ETransactionType.DEPOSIT && rec.isManual ? (
 					<ButtonExtend
 						disabled={rec.status === ETransactionStatus.CANCEL}
 						icon={<CloseOutlined />}
