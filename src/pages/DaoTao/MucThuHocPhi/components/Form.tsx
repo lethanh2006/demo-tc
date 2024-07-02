@@ -18,7 +18,8 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 	const { record: recNamHoc } = useModel('daotao.namhoc');
 	const { danhSach: danhSachMucThu } = useModel('thu.mucthu');
 	const { title } = props;
-	const maMucThuCoBan = Form.useWatch('maMucThuCoBan', form);
+	const maMucThuCoBan: string = Form.useWatch('maMucThuCoBan', form);
+	const maNamHoc: string = Form.useWatch('maNamHoc', form);
 
 	const getData = () => props.getData && props.getData();
 
@@ -76,7 +77,7 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 							label={<div className='fw500'>Mức thu cơ bản</div>}
 							rules={[...rules.required]}
 						>
-							<SelectMucThu selectMa condition={{ maKhoanThu: maKhoanThuHocPhi }} />
+							<SelectMucThu selectMa condition={{ maKhoanThu: maKhoanThuHocPhi, namHoc: maNamHoc }} />
 						</Form.Item>
 					</Col>
 					<Col span={24}>

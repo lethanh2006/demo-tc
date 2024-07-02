@@ -31,7 +31,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 	const [visibleImport, setVisibleImport] = useState<boolean>(false);
 	const [viewDongBo, setViewDongBo] = useState<boolean>(false);
 
-	const getData = () => getModel({ namHoc: recNamHoc?.ma, maKhoanThu });
+	const getData = () => recNamHoc?.ma && getModel({ namHoc: recNamHoc?.ma, maKhoanThu });
 
 	const handleKichHoat = (record: MucThu.IRecord) => kichHoatMucThuModel(record?._id, getData);
 

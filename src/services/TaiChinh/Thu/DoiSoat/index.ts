@@ -6,3 +6,11 @@ export async function exportBalance() {
 		responseType: 'arraybuffer',
 	});
 }
+
+export async function hoanTienSinhVien(payLoad: any) {
+	return axios.post(`${ip3}/transaction/admin/withdraw/user`, payLoad);
+}
+
+export async function hoanTienManySinhVien(payLoad: any) {
+	return axios.post(`${ip3}/transaction/admin/withdraw/many`, payLoad);
+}
