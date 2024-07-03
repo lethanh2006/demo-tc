@@ -414,7 +414,7 @@ const KeHoachHoatDongPage = () => {
 				onCancel={() => setVisibleGhiChu(false)}
 				title='Ghi chú nội bộ'
 				footer={null}
-				width={800}
+				width={1000}
 				destroyOnClose
 			>
 				<YKienNoiBoDuToanPage />
