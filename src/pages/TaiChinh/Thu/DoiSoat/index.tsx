@@ -1,15 +1,55 @@
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
+import { EOperatorType } from '@/components/Table/constant';
 import { type IColumn } from '@/components/Table/typing';
+import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
 import { inputFormat } from '@/utils/utils';
-import { ExportOutlined, EyeOutlined } from '@ant-design/icons';
-import { Modal } from 'antd';
+import { CheckOutlined, ExportOutlined, EyeOutlined } from '@ant-design/icons';
+import { Card, Modal } from 'antd';
+import { useState } from 'react';
 import { useModel } from 'umi';
 import GiaoDichPage from '../GiaoDich';
+import ConfirmGachSoDu from './components/ConfirmGachSoDu';
 
 const DoiSoatThanhToanPage = () => {
-	const { page, limit, loading, exportDoiSoatModel, handleView, record, visibleForm, setVisibleForm } =
-		useModel('thu.doisoat');
+	const {
+		getModel,
+		page,
+		limit,
+		loading,
+		exportDoiSoatModel,
+		handleView,
+		record,
+		setRecord,
+		visibleForm,
+		setVisibleForm,
+		selectedIds,
+		setSelectedIds,
+	} = useModel('thu.doisoat');
+	const [visibleHoanTien, setVisibleHoanTien] = useState<boolean>(false);
+	const { record: recKhoa } = useModel('daotao.khoasinhvien');
+	const { record: recNganh } = useModel('daotao.nganhdaotao');
+
+	const getData = () => {
+		getModel(undefined, [
+			recKhoa?.ma
+				? {
+						active: true,
+						field: 'userMaKhoaSinhVien',
+						operator: EOperatorType.INCLUDE,
+						values: [recKhoa?.ma],
+				  }
+				: (false as any),
+			recNganh?.ma
+				? {
+						active: true,
+						field: 'userMaNganh',
+						operator: EOperatorType.INCLUDE,
+						values: [recNganh?.ma],
+				  }
+				: (false as any),
+		]);
+	};
 
 	const columns: IColumn<DoiSoatThanhToan.IBalance>[] = [
 		{
@@ -53,32 +93,69 @@ const DoiSoatThanhToanPage = () => {
 		},
 		{
 			title: 'Thao tác',
-			width: 60,
+			width: 90,
 			align: 'center',
 			fixed: 'right',
 			render: (val, rec) => (
-				<ButtonExtend onClick={() => handleView(rec)} type='link' icon={<EyeOutlined />} tooltip='Lịch sử giao dịch' />
+				<>
+					<ButtonExtend
+						className='btn-success'
+						disabled={rec?.balance === 0}
+						onClick={() => {
+							setSelectedIds([]);
+							setRecord(rec);
+							setVisibleHoanTien(true);
+						}}
+						type='link'
+						icon={<CheckOutlined />}
+						tooltip='Gạch số dư'
+					/>
+
+					<ButtonExtend
+						onClick={() => handleView(rec)}
+						type='link'
+						icon={<EyeOutlined />}
+						tooltip='Lịch sử giao dịch'
+					/>
+				</>
 			),
 		},
 	];
 
 	return (
-		<>
+		<Card title='Đối soát số dư'>
+			<FilterKhoaNganh notDefault={true} />
+
 			<TableBase
+				getData={getData}
 				columns={columns}
-				dependencies={[page, limit]}
+				dependencies={[page, limit, recKhoa?.ma, recNganh?.ma]}
 				buttons={{ create: false }}
 				modelName='thu.doisoat'
 				title='Đối soát số dư'
+				rowSelection
+				hideCard
+				otherProps={{ getData, rowKey: (rec: DoiSoatThanhToan.IBalance) => rec?.userSsoId }}
+				detailRow={{ getCheckboxProps: (rec: DoiSoatThanhToan.IBalance) => ({ disabled: rec?.balance === 0 }) }}
 				otherButtons={[
 					<ButtonExtend
+						key='export'
 						icon={<ExportOutlined />}
-						key='expot'
 						notHideText
 						onClick={() => exportDoiSoatModel()}
 						loading={loading}
 					>
 						Xuất dữ liệu
+					</ButtonExtend>,
+					<ButtonExtend
+						key='so_du'
+						className='btn-success'
+						disabled={!selectedIds?.length}
+						type='primary'
+						icon={<CheckOutlined />}
+						onClick={() => setVisibleHoanTien(true)}
+					>
+						Gạch số dư {!!selectedIds?.length && `(${selectedIds?.length})`}
 					</ButtonExtend>,
 				]}
 			/>
@@ -95,7 +172,9 @@ const DoiSoatThanhToanPage = () => {
 					<GiaoDichPage userSsoId={record?.userSsoId} />
 				</Modal>
 			) : null}
-		</>
+
+			<ConfirmGachSoDu visibleForm={visibleHoanTien} setVisibleForm={setVisibleHoanTien} getData={getData} />
+		</Card>
 	);
 };
 
