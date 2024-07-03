@@ -92,7 +92,7 @@ const ModalGhiChu = (props: { visibleForm: boolean; setVisibleForm: (val: boolea
 			title='Ghi chú nội bộ dự toán kinh phí'
 			footer={null}
 			maskClosable={false}
-			width={800}
+			width={900}
 			destroyOnClose
 		>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
