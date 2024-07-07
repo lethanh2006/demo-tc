@@ -243,7 +243,12 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 							value={kieuThanhToan || '1'}
 							onChange={(val) => setKieuThanhToan(val === '1' ? undefined : (val as ETransactionType))}
 							options={[
-								...[ETransactionType.DEPOSIT, ETransactionType.INTERNAL, ETransactionType.REFUND].map((item) => ({
+								...[
+									ETransactionType.DEPOSIT,
+									ETransactionType.INTERNAL,
+									ETransactionType.REFUND,
+									ETransactionType.WITHDRAW,
+								].map((item) => ({
 									value: item,
 									label: transactionType[item],
 								})),

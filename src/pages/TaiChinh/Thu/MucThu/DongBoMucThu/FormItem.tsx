@@ -4,12 +4,13 @@ import { type IColumn } from '@/components/Table/typing';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
-import { InputNumber, Modal } from 'antd';
+import { Input, InputNumber, Modal } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import FormItem from '../components/Form';
 
 const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (data: MucThu.IRecord[]) => void }) => {
+	const { record: recNamHoc } = useModel('daotao.namhoc');
 	const { loading } = useModel('thu.mucthu');
 	const { value = [], onChange } = props;
 	const [viewMucThuDongDo, setViewMucThuDongDo] = useState<boolean>(false);
@@ -34,11 +35,33 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (dat
 		}
 	};
 
+	const onChangeMa = (index: number, ma: string) => {
+		const data = [...value];
+		if (data.length && index >= 0 && index < data.length && onChange) {
+			data[index].ma = ma;
+			onChange(data);
+		}
+	};
+
 	const columns: IColumn<MucThu.IRecord & { index: number }>[] = [
 		{
 			title: 'Mã',
 			dataIndex: 'ma',
-			width: 100,
+			width: 120,
+			render: (val, rec) => {
+				const removeFirstTwoNumbers = (str: any) => {
+					return /^\d{2}_/.test(str) ? str.substring(3) : /^\d{2}/.test(str) ? str.substring(2) : str;
+				};
+				return (
+					<Input
+						placeholder='Nhập mã'
+						style={{ width: '100%' }}
+						prefix={`${recNamHoc?.ma.slice(-2)}_`}
+						value={removeFirstTwoNumbers(value?.[rec.index - 1].ma)}
+						onChange={(ma: any) => onChangeMa(rec.index - 1, ma?.target?.value)}
+					/>
+				);
+			},
 		},
 		{
 			title: 'Tên mức thu',
@@ -90,7 +113,6 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (dat
 			<div className='fw500' style={{ marginBottom: 8 }}>
 				Danh sách mức thu
 			</div>
-
 			<TableStaticData loading={loading} columns={columns} data={value ?? []} addStt size='small' hasTotal>
 				<ButtonExtend icon={<PlusOutlined />} onClick={() => setViewMucThuDongDo(true)} size='small' type='primary'>
 					Thêm mới

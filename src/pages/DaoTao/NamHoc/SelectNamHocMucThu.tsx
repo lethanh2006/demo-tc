@@ -11,8 +11,9 @@ const SelectNamHocMucThu = (props: {
 	allowClear?: boolean;
 	style?: React.CSSProperties;
 	selectMa?: boolean;
+	placeholder?: string;
 }) => {
-	const { value, onChange, multiple, allowClear, style, selectMa } = props;
+	const { value, onChange, multiple, allowClear, style, selectMa, placeholder } = props;
 	const { record, danhSach } = useModel('daotao.namhoc');
 
 	return (
@@ -30,7 +31,7 @@ const SelectNamHocMucThu = (props: {
 				}))}
 			showSearch
 			optionFilterProp='label'
-			placeholder='Chọn năm học'
+			placeholder={`${placeholder ? placeholder : 'Chọn năm học'}`}
 			style={{ width: '100%', ...style }}
 			showArrow
 		/>

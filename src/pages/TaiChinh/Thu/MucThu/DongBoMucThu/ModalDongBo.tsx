@@ -1,6 +1,6 @@
 import SelectNamHocMucThu from '@/pages/DaoTao/NamHoc/SelectNamHocMucThu';
 import { resetFieldsForm } from '@/utils/utils';
-import { Button, Col, Empty, Form, Modal, Row } from 'antd';
+import { Button, Col, Empty, Form, Modal, Row, Space, message } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormItemDongBoMucThu from './FormItem';
@@ -31,29 +31,54 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 	}, [selectNamHoc?.ma]);
 
 	const onFinish = (val: any) => {
-		dongBoMucThuModel(recNamHoc?.ma ?? '', val.mucThuList)
-			.then(() => {
-				getData();
-				setVisible(false);
-			})
-			.catch((er) => console.log(er));
+		//xóa ký tự nếu là số
+		const removeFirstTwoNumbers = (str: any) => {
+			return /^\d{2}_/.test(str) ? str.substring(3) : /^\d{2}/.test(str) ? str.substring(2) : str;
+		};
+
+		const updatedMucThuList = val.mucThuList.map((item: any) => {
+			const { _id, ...rest } = item;
+			const newMa = `${recNamHoc?.ma.slice(-2)}_${removeFirstTwoNumbers(item.ma)}`;
+			return {
+				...rest,
+				ma: newMa,
+			};
+		});
+
+		//check trùng mã
+		const maValues = updatedMucThuList.map((item: any) => item.ma);
+		const hasDuplicates = maValues.some((item: any, index: number) => maValues.indexOf(item) !== index);
+
+		if (hasDuplicates) {
+			return message.error('Đang có mã trùng nhau, vui lòng kiểm tra lại!');
+		} else {
+			return dongBoMucThuModel(recNamHoc?.ma ?? '', updatedMucThuList)
+				.then(() => {
+					getData();
+					setVisible(false);
+				})
+				.catch((er) => console.log(er));
+		}
 	};
 
 	return (
 		<Modal
-			title='Đồng bộ dữ liệu mức thu'
+			title={`Đồng bộ dữ liệu mức thu ${recNamHoc?.ten}`}
 			visible={visible}
 			width={1000}
 			onCancel={() => setVisible(false)}
 			footer={null}
 		>
-			<div style={{ width: 200, marginBottom: 12 }}>
+			<Space wrap style={{ marginBottom: 12 }}>
+				Đồng bộ mức thu năm học:{' '}
 				<SelectNamHocMucThu
+					style={{ width: 200 }}
 					value={selectNamHoc?.ma}
 					onChange={(val) => setSelectNamHoc(danhSachNamHoc.find((item) => item.ma === val))}
 					selectMa
+					placeholder='Chọn năm học nguồn'
 				/>
-			</div>
+			</Space>
 
 			{selectNamHoc?._id ? (
 				<Form form={form} layout='vertical' onFinish={onFinish}>
@@ -64,9 +89,9 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 							</Form.Item>
 						</Col>
 
-						<Col span={24}>
+						{/* <Col span={24}>
 							<i style={{ color: 'red' }}>Lưu ý: Khi đồng bộ, mức thu hiện tại sẽ bị thay thế bằng mức thu mới</i>
-						</Col>
+						</Col> */}
 					</Row>
 
 					<div className='form-footer'>
