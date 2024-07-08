@@ -1,4 +1,5 @@
 import SelectNamHocMucThu from '@/pages/DaoTao/NamHoc/SelectNamHocMucThu';
+import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Col, Empty, Form, Modal, Row, Space, message } from 'antd';
 import { useEffect, useState } from 'react';
@@ -12,6 +13,10 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 	const { record: recNamHoc, danhSach: danhSachNamHoc } = useModel('daotao.namhoc');
 	const [selectNamHoc, setSelectNamHoc] = useState<NamHoc.IRecord>();
 
+	const removeFirstTwoNumbers = (str: any) => {
+		return /^\d{2}_/.test(str) ? str.substring(3) : /^\d{2}/.test(str) ? str.substring(2) : str;
+	};
+
 	useEffect(() => {
 		if (!visible) {
 			resetFieldsForm(form);
@@ -24,21 +29,21 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 			setLoading(true);
 			getAllService({ condition: { namHoc: selectNamHoc.ma } })
 				.then((res) => {
-					form.setFieldsValue({ mucThuList: res.data?.data ?? [] });
+					const mucThuList = (res.data?.data ?? []).map(({ _id, khoanThu, ...mucThu }: MucThu.IRecord) => ({
+						...mucThu,
+						ma: removeFirstTwoNumbers(mucThu.ma),
+					}));
+
+					form.setFieldsValue({ mucThuList });
 				})
 				.finally(() => setLoading(false));
 		}
 	}, [selectNamHoc?.ma]);
 
 	const onFinish = (val: any) => {
-		//xóa ký tự nếu là số
-		const removeFirstTwoNumbers = (str: any) => {
-			return /^\d{2}_/.test(str) ? str.substring(3) : /^\d{2}/.test(str) ? str.substring(2) : str;
-		};
-
 		const updatedMucThuList = val.mucThuList.map((item: any) => {
 			const { _id, ...rest } = item;
-			const newMa = `${recNamHoc?.ma.slice(-2)}_${removeFirstTwoNumbers(item.ma)}`;
+			const newMa = `${recNamHoc?.ma.slice(-2)}_${item.ma}`;
 			return {
 				...rest,
 				ma: newMa,

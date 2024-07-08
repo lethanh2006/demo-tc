@@ -15,12 +15,12 @@ declare module MucThu {
 		moTa?: string;
 		namHoc: string;
 		metaData?: any;
-		mucThu?: number[];
+		mucThu?: number;
 
-		donViHanhChinh?: string;
-		vaiTro?: string;
-		hocHam?: string;
-		hocVi?: string;
+		// donViHanhChinh?: string;
+		// vaiTro?: string;
+		// hocHam?: string;
+		// hocVi?: string;
 	}
 
 	export interface IDataImport {
