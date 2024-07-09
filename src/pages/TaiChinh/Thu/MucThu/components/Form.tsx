@@ -50,7 +50,7 @@ const FormItem = (props: {
 		if (!visibleForm) resetFieldsForm(form);
 		else if (record?._id) form.setFieldsValue(record);
 		setDonViTienTe(record?.currency ?? ECurrency.VND);
-	}, [record?._id, visibleForm]);
+	}, [record?._id, props.visible, visibleModel]);
 
 	const onFinish = async (values: MucThu.IRecord) => {
 		const payload: MucThu.IRecord = {
@@ -68,10 +68,13 @@ const FormItem = (props: {
 				putModel(record?.ma ?? '', payload, getData)
 					.then()
 					.catch((er) => console.log(er));
-			} else
+			} else {
+				const newMa = `${recNamHoc?.ma.slice(-2)}_${values.ma}`;
+				payload.ma = newMa;
 				postModel(payload, getData)
 					.then()
 					.catch((er) => console.log(er));
+			}
 		}
 	};
 
@@ -145,13 +148,13 @@ const FormItem = (props: {
 		<Form onFinish={onFinish} form={form} layout='vertical'>
 			<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 				<Col md={24}>
-					<Form.Item hidden={isDongBo} label='Năm học' rules={[...rules.required]}>
+					<Form.Item label='Năm học' rules={[...rules.required]}>
 						<Input value={recNamHoc?.ten} disabled />
 					</Form.Item>
 				</Col>
 				<Col md={12}>
-					<Form.Item name='ma' label='Mã mức thu' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
-						<Input placeholder='Nhập mã mức thu' disabled={edit} />
+					<Form.Item name='ma' label='Mã mức thu' rules={[...rules.required, ...rules.text, ...rules.length(50)]}>
+						<Input placeholder='Nhập mã mức thu' disabled={edit} prefix={edit ? '' : `${recNamHoc?.ma.slice(-2)}_`} />
 					</Form.Item>
 				</Col>
 				<Col md={12}>

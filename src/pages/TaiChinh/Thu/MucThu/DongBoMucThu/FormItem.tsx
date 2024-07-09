@@ -11,7 +11,7 @@ import FormItem from '../components/Form';
 
 const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (data: MucThu.IRecord[]) => void }) => {
 	const { record: recNamHoc } = useModel('daotao.namhoc');
-	const { loading } = useModel('thu.mucthu');
+	const { loading, setEdit, setRecord } = useModel('thu.mucthu');
 	const { value = [], onChange } = props;
 	const [viewMucThuDongDo, setViewMucThuDongDo] = useState<boolean>(false);
 
@@ -22,7 +22,7 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (dat
 	};
 
 	const onAdd = (rec: MucThu.IRecord) => {
-		const data = [...value, rec];
+		const data = [rec, ...value];
 		if (onChange) onChange(data);
 		setViewMucThuDongDo(false);
 	};
@@ -49,15 +49,12 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (dat
 			dataIndex: 'ma',
 			width: 120,
 			render: (val, rec) => {
-				const removeFirstTwoNumbers = (str: any) => {
-					return /^\d{2}_/.test(str) ? str.substring(3) : /^\d{2}/.test(str) ? str.substring(2) : str;
-				};
 				return (
 					<Input
 						placeholder='Nhập mã'
 						style={{ width: '100%' }}
 						prefix={`${recNamHoc?.ma.slice(-2)}_`}
-						value={removeFirstTwoNumbers(value?.[rec.index - 1].ma)}
+						value={value?.[rec.index - 1].ma}
 						onChange={(ma: any) => onChangeMa(rec.index - 1, ma?.target?.value)}
 					/>
 				);
@@ -114,7 +111,16 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (dat
 				Danh sách mức thu
 			</div>
 			<TableStaticData loading={loading} columns={columns} data={value ?? []} addStt size='small' hasTotal>
-				<ButtonExtend icon={<PlusOutlined />} onClick={() => setViewMucThuDongDo(true)} size='small' type='primary'>
+				<ButtonExtend
+					icon={<PlusOutlined />}
+					onClick={() => {
+						setRecord(undefined);
+						setEdit(false);
+						setViewMucThuDongDo(true);
+					}}
+					size='small'
+					type='primary'
+				>
 					Thêm mới
 				</ButtonExtend>
 			</TableStaticData>
@@ -123,8 +129,8 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (dat
 				visible={viewMucThuDongDo}
 				onCancel={() => setViewMucThuDongDo(false)}
 				footer={null}
-				title='Thêm mới'
-				width={600}
+				title='Thêm mới mức thu'
+				width={800}
 				maskClosable={false}
 			>
 				<FormItem onOk={onAdd} isDongBo visible={viewMucThuDongDo} setVisible={setViewMucThuDongDo} />

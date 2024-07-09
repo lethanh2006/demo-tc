@@ -7,7 +7,7 @@ import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { currencyFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, PieChartOutlined } from '@ant-design/icons';
-import { Checkbox, Popconfirm, Switch, Tag } from 'antd';
+import { Checkbox, message, Popconfirm, Switch, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -24,7 +24,10 @@ const TaiChinhDotThu = () => {
 
 	const getData = () => getModel(condition);
 
-	const handleKichHoat = (rec: DotThu.IRecord) => kichHoatDotThuModel(rec?._id, 'active', getData);
+	const handleKichHoat = (rec: DotThu.IRecord) => {
+		if (rec.thoiGianBatDau && rec.thoiGianKetThuc) kichHoatDotThuModel(rec?._id, 'active', getData);
+		else message.error('Chưa cấu hình thời gian thu');
+	};
 
 	const handleTatKichHoat = (rec: DotThu.IRecord) => kichHoatDotThuModel(rec?._id, 'inactive', getData);
 
@@ -157,7 +160,6 @@ const TaiChinhDotThu = () => {
 						icon={<EditOutlined />}
 					/>
 					<Popconfirm
-						disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
 						onConfirm={() => deleteModel(record._id, getData)}
 						title='Bạn có chắc chắn muốn xóa đợt thu này?'
 						placement='topRight'
@@ -167,7 +169,7 @@ const TaiChinhDotThu = () => {
 							danger
 							type='link'
 							icon={<DeleteOutlined />}
-							disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+							disabled={!!record.thoiGianBatDau && moment().isAfter(record.thoiGianBatDau)}
 						/>
 					</Popconfirm>
 				</>

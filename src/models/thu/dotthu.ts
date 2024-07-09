@@ -26,6 +26,8 @@ export default () => {
 			return res.data?.data;
 		} catch (err) {
 			return Promise.reject(err);
+		} finally {
+			setFormSubmiting(false);
 		}
 	};
 
