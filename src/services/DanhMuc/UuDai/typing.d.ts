@@ -13,8 +13,8 @@ declare module UuDaiThanhToan {
 		khoanThuApDung?: KhoanThu.IRecord;
 		phanTramUuDai: number;
 
-		tuDong: boolean;
-		mucPhiApDung: number;
+		// tuDong: boolean;
+		// mucPhiApDung: number;
 		active: boolean;
 	}
 
