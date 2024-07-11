@@ -1,6 +1,6 @@
 import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/Select';
 import rules from '@/utils/rules';
-import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
+import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, InputNumber, Row, Switch } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -74,12 +74,12 @@ const FormUuDaiThanhToan = (props: any) => {
 							<Switch />
 						</Form.Item>
 					</Col>
-					<Col span={24} md={12}>
+					{/* <Col span={24} md={12}>
 						<Form.Item name='tuDong' label='Tự động thêm ưu đãi khi sinh viên nộp tiền' valuePropName='checked'>
 							<Switch />
 						</Form.Item>
-					</Col>
-					{!!tuDong ? (
+					</Col> */}
+					{/* {!!tuDong ? (
 						<Col span={24} md={12}>
 							<Form.Item
 								name='mucPhiApDung'
@@ -97,7 +97,7 @@ const FormUuDaiThanhToan = (props: any) => {
 								/>
 							</Form.Item>
 						</Col>
-					) : null}
+					) : null} */}
 				</Row>
 
 				<div className='form-footer'>

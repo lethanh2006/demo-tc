@@ -6,7 +6,7 @@ import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
 import { ETrangThaiDuyetMucHocPhi, titleMucThuTaiChinh } from '@/services/DaoTao/MucThuHocPhi/constant';
 import type { MucThuHocPhi } from '@/services/DaoTao/MucThuHocPhi/typing';
 import { inputFormat } from '@/utils/utils';
-import { DeleteOutlined, EditOutlined, RetweetOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons';
 import { Popconfirm } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -14,6 +14,7 @@ import SelectKhoaSinhVien from '../KhoaSinhVien/Select';
 import SelectNganhCoSo from '../Nganh/Select';
 import ConfirmKhoiTao from './components/ConfirmKhoiTao';
 import FormMucThuHocPhi from './components/Form';
+import ModalCauHinhThuTruocHP from './components/ModalThuTruocHP';
 
 const MucThuHocPhiPage = () => {
 	const {
@@ -36,7 +37,9 @@ const MucThuHocPhiPage = () => {
 		setRecord: setNamHoc,
 		getAllModel: getModelNamHoc,
 	} = useModel('daotao.namhoc');
+	const { getOneModel } = useModel('thu.dotthutruochocphi');
 	const [viewKhoiTao, setViewKhoiTao] = useState<boolean>(false);
+	const [visibleDotThu, setVisibleDotThu] = useState<boolean>(false);
 
 	const getData = () =>
 		recNamHoc?.ma && getModel({ maKhoaSinhVien: recKhoa?.ma, maNganh: recNganh?.ma, maNamHoc: recNamHoc?.ma });
@@ -151,6 +154,18 @@ const MucThuHocPhiPage = () => {
 						>
 							Cập nhật mức thu
 						</ButtonExtend>
+						<ButtonExtend
+							onClick={() => {
+								getOneModel({ maNamHoc: recNamHoc?.ma }).then(() => setVisibleDotThu(true));
+							}}
+							icon={<PlusOutlined />}
+							loading={formSubmiting}
+							type='primary'
+							key='update'
+							notHideText
+						>
+							Cấu hình thu trước HP
+						</ButtonExtend>
 					</>,
 				]}
 			>
@@ -165,6 +180,7 @@ const MucThuHocPhiPage = () => {
 			</TableBase>
 
 			<ConfirmKhoiTao visibleForm={viewKhoiTao} setVisibleForm={setViewKhoiTao} onOk={() => getData()} />
+			<ModalCauHinhThuTruocHP visibleForm={visibleDotThu} setVisibleForm={setVisibleDotThu} />
 		</>
 	);
 };
