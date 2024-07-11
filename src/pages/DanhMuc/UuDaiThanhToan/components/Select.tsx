@@ -1,3 +1,4 @@
+import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { Select } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -16,13 +17,25 @@ const SelectUuDai = (props: {
 	selectMa?: boolean;
 	style?: React.CSSProperties;
 	isSetRecord?: boolean;
+	condition?: Partial<UuDaiThanhToan.IRecord>;
 }) => {
-	const { value, onChange, multiple, allowClear, placeholder, disabled, hasDefault, selectMa, style, isSetRecord } =
-		props;
+	const {
+		value,
+		onChange,
+		multiple,
+		allowClear,
+		placeholder,
+		disabled,
+		hasDefault,
+		selectMa,
+		style,
+		isSetRecord,
+		condition,
+	} = props;
 	const { danhSach, getAllModel, loading } = useModel('danhmuc.uudai');
 
 	useEffect(() => {
-		getAllModel(isSetRecord).then((data) => {
+		getAllModel(isSetRecord, undefined, condition).then((data) => {
 			// Nếu chưa chọn giá trị và (sau khi thêm mới hoặc data chỉ có 1 phần tử)
 			// Thì chọn phần tử đầu tiên
 			if (hasDefault && data.length === 1 && !!onChange) onChange(selectMa ? data[0].ma : data[0]._id);
