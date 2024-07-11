@@ -42,7 +42,6 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 			...record,
 			...val,
 			fileBase64,
-			kichHoat: true,
 			thoiGianBatDau: thoiGian?.[0] || null,
 			thoiGianKetThuc: thoiGian?.[1] || null,
 		};
