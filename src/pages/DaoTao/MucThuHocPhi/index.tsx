@@ -6,7 +6,7 @@ import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
 import { ETrangThaiDuyetMucHocPhi, titleMucThuTaiChinh } from '@/services/DaoTao/MucThuHocPhi/constant';
 import type { MucThuHocPhi } from '@/services/DaoTao/MucThuHocPhi/typing';
 import { inputFormat } from '@/utils/utils';
-import { DeleteOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, SettingOutlined } from '@ant-design/icons';
 import { Popconfirm } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -158,13 +158,12 @@ const MucThuHocPhiPage = () => {
 							onClick={() => {
 								getOneModel({ maNamHoc: recNamHoc?.ma }).then(() => setVisibleDotThu(true));
 							}}
-							icon={<PlusOutlined />}
+							icon={<SettingOutlined />}
 							loading={formSubmiting}
-							type='primary'
-							key='update'
+							key='setting'
 							notHideText
 						>
-							Cấu hình thu trước HP
+							Cấu hình nộp trước học phí
 						</ButtonExtend>
 					</>,
 				]}
