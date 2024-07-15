@@ -1,10 +1,11 @@
 import MyDatePicker from '@/components/MyDatePicker';
 import SelectUuDai from '@/pages/DanhMuc/UuDaiThanhToan/components/Select';
 import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/Select';
+import { unitPrefix } from '@/services/base/constant';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
-import { InfoCircleOutlined } from '@ant-design/icons';
-import { Button, Col, Form, Input, InputNumber, Modal, Row } from 'antd';
+import { QuestionCircleOutlined } from '@ant-design/icons';
+import { Button, Col, Form, Input, InputNumber, Modal, Row, Tooltip } from 'antd';
 import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -12,7 +13,6 @@ import { useModel } from 'umi';
 const ModalCauHinhThuTruocHP = (props: { visibleForm: boolean; setVisibleForm: (val: boolean) => void }) => {
 	const [form] = Form.useForm();
 	const { formSubmiting, record, putModel, postModel } = useModel('thu.dotthutruochocphi');
-
 	const { record: recNamHoc } = useModel('daotao.namhoc');
 	const { visibleForm, setVisibleForm } = props;
 	const thoiGianBatDau: Date = Form.useWatch('thoiGianBatDau', form);
@@ -42,10 +42,15 @@ const ModalCauHinhThuTruocHP = (props: { visibleForm: boolean; setVisibleForm: (
 		<Modal
 			visible={visibleForm}
 			onCancel={() => setVisibleForm(false)}
-			title='Cầu hình tạo đợt thu trước học phí'
+			title='Cấu hình ưu đãi nộp trước học phí'
 			footer={null}
 			width={600}
 		>
+			<div style={{ marginBottom: 18 }}>
+				Sinh viên nộp học phí 1 lần cho cả năm học, tương đương với học phí cho số tín chỉ nhất định sẽ được{' '}
+				{unitPrefix} miễn giảm học phí trên tổng số tiền nộp
+			</div>
+
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
@@ -54,7 +59,7 @@ const ModalCauHinhThuTruocHP = (props: { visibleForm: boolean; setVisibleForm: (
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item name='maKhoanThu' label='Khoản thu' rules={[...rules.required]}>
+						<Form.Item name='maKhoanThu' label='Loại khoản thu' rules={[...rules.required]}>
 							<SelectKhoanThu
 								selectMa
 								onChange={() => {
@@ -71,18 +76,16 @@ const ModalCauHinhThuTruocHP = (props: { visibleForm: boolean; setVisibleForm: (
 					<Col span={24}>
 						<Form.Item
 							name='soLanToiDaApDung'
-							label='Số lần áp dụng'
+							label='Số lần áp dụng ưu đãi'
+							tooltip='Tương ứng với số Đợt thu áp dụng ưu đãi. Giới hạn áp dụng trong phạm vi năm học hiện tại'
 							rules={[...rules.required, ...rules.number(undefined, 1)]}
 						>
-							<InputNumber style={{ width: '100%' }} placeholder='Nhập số lần áp dụng ưu đãi' />
+							<InputNumber min={1} step={1} style={{ width: '100%' }} placeholder='Nhập số lần áp dụng ưu đãi' />
 						</Form.Item>
 					</Col>
 					<Col span={24}>
 						<Form.Item
-							tooltip={{
-								title: <div>Số tín tối thiểu đăng ký để được nhận ưu đãi</div>,
-								icon: <InfoCircleOutlined />,
-							}}
+							tooltip='Số tín chỉ sinh viên phải nộp trước để được nhận ưu đãi. Số tiền sinh viên phải nộp dựa trên số tín chỉ nộp trước và định mức tín chỉ theo ngành'
 							name='soTinChiNhanUuDai'
 							label='Số tín chỉ'
 							rules={[...rules.required, ...rules.number(undefined, 1)]}
@@ -92,7 +95,12 @@ const ModalCauHinhThuTruocHP = (props: { visibleForm: boolean; setVisibleForm: (
 					</Col>
 
 					<Col span={24}>
-						<div className='fw500'>Thời gian thanh toán để được nhận ưu đãi</div>
+						<div className='fw500'>
+							Thời gian nộp trước để được nhận ưu đãi{' '}
+							<Tooltip title='Sinh viên chỉ nhận được ưu đãi nếu nộp trước học phí trong khoảng thời gian này'>
+								<QuestionCircleOutlined />
+							</Tooltip>
+						</div>
 					</Col>
 
 					<Col span={24} md={12}>

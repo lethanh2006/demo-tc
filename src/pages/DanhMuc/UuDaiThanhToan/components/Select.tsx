@@ -40,7 +40,7 @@ const SelectUuDai = (props: {
 			// Thì chọn phần tử đầu tiên
 			if (hasDefault && data.length === 1 && !!onChange) onChange(selectMa ? data[0].ma : data[0]._id);
 		});
-	}, []);
+	}, [JSON.stringify(condition)]);
 
 	return (
 		<Select

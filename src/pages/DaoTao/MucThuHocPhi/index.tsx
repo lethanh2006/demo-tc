@@ -37,7 +37,7 @@ const MucThuHocPhiPage = () => {
 		setRecord: setNamHoc,
 		getAllModel: getModelNamHoc,
 	} = useModel('daotao.namhoc');
-	const { getOneModel } = useModel('thu.dotthutruochocphi');
+	const { getOneModel: getNopTruocHp, loading } = useModel('thu.dotthutruochocphi');
 	const [viewKhoiTao, setViewKhoiTao] = useState<boolean>(false);
 	const [visibleDotThu, setVisibleDotThu] = useState<boolean>(false);
 
@@ -156,10 +156,10 @@ const MucThuHocPhiPage = () => {
 						</ButtonExtend>
 						<ButtonExtend
 							onClick={() => {
-								getOneModel({ maNamHoc: recNamHoc?.ma }).then(() => setVisibleDotThu(true));
+								getNopTruocHp({ maNamHoc: recNamHoc?.ma }).then(() => setVisibleDotThu(true));
 							}}
 							icon={<SettingOutlined />}
-							loading={formSubmiting}
+							loading={loading}
 							key='setting'
 							notHideText
 						>
@@ -179,6 +179,7 @@ const MucThuHocPhiPage = () => {
 			</TableBase>
 
 			<ConfirmKhoiTao visibleForm={viewKhoiTao} setVisibleForm={setViewKhoiTao} onOk={() => getData()} />
+
 			<ModalCauHinhThuTruocHP visibleForm={visibleDotThu} setVisibleForm={setVisibleDotThu} />
 		</>
 	);
