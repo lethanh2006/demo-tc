@@ -82,12 +82,6 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 			render: (val) => `${inputFormat(val)} VND`,
 		},
 		{
-			title: 'Hình thức',
-			dataIndex: 'paymentType',
-			width: 140,
-			render: (val: ETransactionPaymentType) => transactionPaymentLabel?.[val as ETransactionPaymentType] ?? '',
-		},
-		{
 			title: 'Trạng thái',
 			dataIndex: 'status',
 			width: 140,
@@ -96,7 +90,12 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 				<Tag color={colorTransactionStatus[val]}>{transactionStatus[val] ?? ''}</Tag>
 			),
 		},
-		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
+		{
+			title: 'Hình thức',
+			dataIndex: 'paymentType',
+			width: 140,
+			render: (val: ETransactionPaymentType) => transactionPaymentLabel?.[val as ETransactionPaymentType] ?? '',
+		},
 		{
 			title: 'Thực hiện',
 			dataIndex: 'createdAt',
@@ -119,6 +118,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 			width: 120,
 			render: (val) => <ExpandText>{val}</ExpandText>,
 		},
+		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
 		{
 			title: 'Thao tác',
 			width: 60,

@@ -15,7 +15,7 @@ import {
 	transactionStatus,
 	transactionType,
 } from '@/services/TaiChinh/constant';
-import { formatPhoneNumber, inputFormat } from '@/utils/utils';
+import { inputFormat } from '@/utils/utils';
 import { BankOutlined, CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { Button, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
@@ -85,20 +85,14 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			filterType: 'string',
 			hide: !!userSsoId,
 		},
-		{
-			title: 'SĐT',
-			dataIndex: 'userPhone',
-			width: 120,
-			filterType: 'string',
-			render: (val) => val && formatPhoneNumber(val),
-			hide: !!userSsoId,
-		},
-		{
-			title: 'Nội dung',
-			dataIndex: 'name',
-			width: 220,
-			filterType: 'string',
-		},
+		// {
+		// 	title: 'SĐT',
+		// 	dataIndex: 'userPhone',
+		// 	width: 120,
+		// 	filterType: 'string',
+		// 	render: (val) => val && formatPhoneNumber(val),
+		// 	hide: !!userSsoId,
+		// },
 		{
 			title: 'Phân loại',
 			dataIndex: 'type',
@@ -117,17 +111,6 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			render: (val) => `${inputFormat(val)} VND`,
 		},
 		{
-			title: 'Hình thức',
-			dataIndex: 'paymentType',
-			width: 120,
-			filterType: 'select',
-			filterData: Object.values(ETransactionPaymentType)?.map((val) => ({
-				label: transactionPaymentLabel[val],
-				value: val,
-			})),
-			render: (val: ETransactionPaymentType) => transactionPaymentLabel[val] ?? '',
-		},
-		{
 			title: 'Trạng thái',
 			dataIndex: 'status',
 			width: 140,
@@ -141,7 +124,23 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 				<Tag color={colorTransactionStatus[val]}>{transactionStatus[val] ?? ''}</Tag>
 			),
 		},
-		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
+		{
+			title: 'Hình thức',
+			dataIndex: 'paymentType',
+			width: 120,
+			filterType: 'select',
+			filterData: Object.values(ETransactionPaymentType)?.map((val) => ({
+				label: transactionPaymentLabel[val],
+				value: val,
+			})),
+			render: (val: ETransactionPaymentType) => transactionPaymentLabel[val] ?? '',
+		},
+		{
+			title: 'Nội dung',
+			dataIndex: 'name',
+			width: 220,
+			filterType: 'string',
+		},
 		{
 			title: 'Thực hiện',
 			dataIndex: 'createdAt',
@@ -166,6 +165,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			width: 120,
 			render: (val) => <ExpandText>{val}</ExpandText>,
 		},
+		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
 		{
 			title: 'Thao tác',
 			width: 60,
