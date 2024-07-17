@@ -91,34 +91,6 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			filterType: 'string',
 		},
 		{
-			title: 'Lớp',
-			width: 100,
-			dataIndex: 'userLopHanhChinh',
-			filterType: 'string',
-		},
-		{
-			title: 'Đợt thu',
-			dataIndex: 'idDotThu',
-			width: 180,
-			render: (val, rec) => <ExpandText>{rec.dotThu?.tenDot}</ExpandText>,
-			hide: !!dotThuCoDinh || !!recDotThu?._id,
-			filterType: 'customselect',
-			filterCustomSelect: <SelectDotThu multiple />,
-		},
-		{
-			title: 'Loại khoản thu',
-			width: 280,
-			render: (val, rec) => (
-				<ExpandText>
-					{rec?.billItems
-						?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
-						?.map((item) => (
-							<div key={item._id}>- {item.ten ?? item?.tenKhoanThu}</div>
-						))}
-				</ExpandText>
-			),
-		},
-		{
 			title: 'Trạng thái',
 			dataIndex: 'status',
 			align: 'center',
@@ -152,6 +124,34 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 					?.reduce((acc, item) => acc + (item.amountPaid || 0), 0);
 				return `${inputFormat(totalAmountDue ?? 0)} VND`;
 			},
+		},
+		{
+			title: 'Đợt thu',
+			dataIndex: 'idDotThu',
+			width: 180,
+			render: (val, rec) => <ExpandText>{rec.dotThu?.tenDot}</ExpandText>,
+			hide: !!dotThuCoDinh || !!recDotThu?._id,
+			filterType: 'customselect',
+			filterCustomSelect: <SelectDotThu multiple />,
+		},
+		{
+			title: 'Loại khoản thu',
+			width: 280,
+			render: (val, rec) => (
+				<ExpandText>
+					{rec?.billItems
+						?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
+						?.map((item) => (
+							<div key={item._id}>- {item.ten ?? item?.tenKhoanThu}</div>
+						))}
+				</ExpandText>
+			),
+		},
+		{
+			title: 'Lớp',
+			width: 100,
+			dataIndex: 'userLopHanhChinh',
+			filterType: 'string',
 		},
 		{
 			title: 'Thao tác',
