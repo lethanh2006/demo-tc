@@ -106,7 +106,7 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 	// }
 
 	useEffect(() => {
-		if (khauTru && record?.tienKhauTru && record?.tongThuNhap) {
+		if (khauTru!==undefined && record?.tienKhauTru && record?.tongThuNhap) {
 			const dataLuong = [...dataChiTietLuong];
 			const tienKhauTruCount = Math.round(((record?.tienKhauTru ?? 0) * khauTru) / (record?.khauTru ?? 1));
 			const thucLinh = (record?.tongThuNhap ?? 0) - tienKhauTruCount;
