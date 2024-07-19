@@ -106,10 +106,18 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 	// }
 
 	useEffect(() => {
-		if (khauTru!==undefined && record?.tienKhauTru && record?.tongThuNhap) {
+		if (edit && khauTru !== undefined && record?.tienKhauTru && record?.tongThuNhap) {
 			const dataLuong = [...dataChiTietLuong];
-			const tienKhauTruCount = Math.round(((record?.tienKhauTru ?? 0) * khauTru) / (record?.khauTru ?? 1));
+			console.log('record?.khauTru ', record?.khauTru);
+			console.log('khauTru ', khauTru);
+			console.log('record?.tienKhauTru ', record?.tienKhauTru);
+			const tienKhauTruCount = Math.round(
+				((record?.tienKhauTru ?? 0) * khauTru) / (record?.khauTru === 0 ? 1 : record?.khauTru ?? 1),
+			);
 			const thucLinh = (record?.tongThuNhap ?? 0) - tienKhauTruCount;
+
+			console.log('tienKhauTruCount', tienKhauTruCount);
+			console.log('thucLinh', thucLinh);
 			dataLuong?.forEach((value) => {
 				if (value?.tenPhuCapLuong === 'Tổng khấu trừ') {
 					// value.tongTien = Math.round((value?.tongTien * khauTru) / (record?.khauTru ?? 1));
