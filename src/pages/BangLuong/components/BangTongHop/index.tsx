@@ -238,16 +238,16 @@ const BangTongHop = (props: IProps) => {
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
-    {
-      title: 'Tổng tiền',
-      dataIndex: 'tienOT',
-      width: 150,
-      sortable: true,
-      align: 'right',
-      hide: typeView !== ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO,
-      onCell,
-      render: (val) => `${inputFormat(val ?? 0)} VND`,
-    },
+		{
+			title: 'Tổng tiền',
+			dataIndex: 'tienOT',
+			width: 150,
+			sortable: true,
+			align: 'right',
+			hide: typeView !== ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO,
+			onCell,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
+		},
 		{
 			title: 'Tổng khấu trừ',
 			dataIndex: 'tienKhauTru',
@@ -330,16 +330,16 @@ const BangTongHop = (props: IProps) => {
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
-    {
-      title: 'Tiền truy lĩnh',
-      dataIndex: 'truyLinh',
-      sortable: true,
-      width: 150,
-      align: 'right',
-      hide: typeView !== ETypeView.BANG_LUONG,
-      onCell,
-      render: (val) => `${inputFormat(val ?? 0)} VND`,
-    },
+		{
+			title: 'Tiền truy lĩnh',
+			dataIndex: 'truyLinh',
+			sortable: true,
+			width: 150,
+			align: 'right',
+			hide: typeView !== ETypeView.BANG_LUONG,
+			onCell,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
+		},
 		{
 			title: 'Ghi chú',
 			dataIndex: 'ghiChu',
@@ -395,15 +395,43 @@ const BangTongHop = (props: IProps) => {
 							</Tooltip>
 						</>
 					) : (
-						<Tooltip title='Xem chi tiết'>
-							<Button
-								onClick={() => {
-									handleView(record);
-								}}
-								type='link'
-								icon={<EyeOutlined />}
-							/>
-						</Tooltip>
+						<>
+							<Tooltip title='Xem chi tiết'>
+								<Button
+									onClick={() => {
+										handleView(record);
+									}}
+									type='link'
+									icon={<EyeOutlined />}
+								/>
+							</Tooltip>
+							<Tooltip
+								title={
+									!dataBangLuong?.quyenSua ||
+									![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+										trangThaiBangLuong as ETrangThaiDuyetLuong,
+									)
+										? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+										: 'Chỉnh sửa'
+								}
+							>
+								<Button
+									disabled={
+										!dataBangLuong?.quyenSua ||
+										![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+											trangThaiBangLuong as ETrangThaiDuyetLuong,
+										)
+									}
+									onClick={() => {
+										// setRecordChamCong(record);
+										// setVisibleModalChamCong(true);
+										handleEdit(record);
+									}}
+									type='link'
+									icon={<EditOutlined />}
+								/>
+							</Tooltip>
+						</>
 					)}
 				</>
 			),

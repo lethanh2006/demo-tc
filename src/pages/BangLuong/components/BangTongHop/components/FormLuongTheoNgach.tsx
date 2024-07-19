@@ -1,13 +1,20 @@
 import { Button, Card, Col, Divider, Form, Input, InputNumber, Row } from 'antd';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
 import { InfoCircleOutlined } from '@ant-design/icons';
+import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
+import _ from 'lodash';
 
-const FormBangLuong = (props: { idDonVi?: string; [key: string]: any }) => {
-	const { visibleForm, setVisibleForm, record, edit, isView } = useModel('tochucnhansu.bangluong');
+const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any; [key: string]: any }) => {
+	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel } = useModel('tochucnhansu.bangluong');
 	const luongCoBan = 1490000;
 	const [form] = Form.useForm();
+	const [dataChiTietLuong, setDataChiTietLuong] = useState<BangLuong.IChiTietLuong[]>([]);
+
+	const khauTru = Form.useWatch('khauTru', form);
+	const tienKhauTru = Form.useWatch('tienKhauTru', form);
+	const tongThuNhap = Form.useWatch('tongThuNhap', form);
 
 	const luongNganh = Form.useWatch('luongNgach', form);
 	const pcChucVu = Form.useWatch('pcChucVu', form);
@@ -25,12 +32,32 @@ const FormBangLuong = (props: { idDonVi?: string; [key: string]: any }) => {
 	const tienPcUuDai = Form.useWatch('tienPcUuDai', form);
 	const tienPcDocHai = Form.useWatch('tienPcDocHai', form);
 
-	const onFinish = async (value: any) => {
+	const getData = () => {
+		// @ts-ignore
+		getModel({ idDonVi: props?.idDonVi, thang: props?.dataThang, nam: props?.dataNam });
+		// getModel();
+	};
+
+	// const onFinish = async (value: any) => {
+	// 	try {
+	//
+	// 	} catch (e) {
+	// 		console.log(e);
+	// 	}
+	// };
+
+	const onFinish = _.debounce(async (value: any) => {
 		try {
+			const payload = {
+				...record,
+				khauTru: value?.khauTru,
+				chiTietLuong: dataChiTietLuong,
+			};
+			putModel(record?._id ?? '', { ...payload }, getData);
 		} catch (e) {
 			console.log(e);
 		}
-	};
+	}, 200);
 
 	useEffect(() => {
 		if (luongNganh) form.setFieldsValue({ tienLuongNgach: luongNganh * luongCoBan });
@@ -41,6 +68,7 @@ const FormBangLuong = (props: { idDonVi?: string; [key: string]: any }) => {
 		if (pcUuDai) form.setFieldsValue({ tienPcUuDai: pcUuDai * luongCoBan });
 		if (pcDocHai) form.setFieldsValue({ tienPcDocHai: pcDocHai * luongCoBan });
 	}, [luongNganh, pcChucVu, pcThamNien, pcTrachNhiem, pcDangUy, pcUuDai, pcDocHai]);
+
 	useEffect(() => {
 		form.setFieldsValue({
 			tongThuNhap:
@@ -56,6 +84,54 @@ const FormBangLuong = (props: { idDonVi?: string; [key: string]: any }) => {
 			tongKhauTruBH: (tienLuongNgach + tienPcChucVu + tienPcThamNien) * 0.05,
 		});
 	}, [tienLuongNgach, tienPcDocHai, tienPcUuDai, tienPcTrachNhiem, tienPcChucVu, tienPcDangUy, tienPcThamNien]);
+
+	// if (update.khauTru && update.khauTru !== Number(khauTru)) {
+	//   update.chiTietLuong.forEach((a) => {
+	//     update.tienKhauTru = Math.round(
+	//       (update.tienKhauTru * update.khauTru) /
+	//       (Number(khauTru) || 1),
+	//     );
+	//     update.thucLinh = Math.round(
+	//       update.tongThuNhap - update.tienKhauTru,
+	//     );
+	//     if (a.tenPhuCapLuong === "Tổng khấu trừ") {
+	//       a.tongTien = Math.round(
+	//         (a.tongTien * update.khauTru) / (Number(khauTru) || 1),
+	//       );
+	//     }
+	//     if (a.tenPhuCapLuong === "Số tiền thực nhận được thanh toán") {
+	//       a.tongTien = update.thucLinh;
+	//     }
+	//   });
+	// }
+
+	useEffect(() => {
+		if (khauTru && record?.tienKhauTru && record?.tongThuNhap) {
+			const dataLuong = [...dataChiTietLuong];
+			const tienKhauTruCount = Math.round(((record?.tienKhauTru ?? 0) * khauTru) / (record?.khauTru ?? 1));
+			const thucLinh = (record?.tongThuNhap ?? 0) - tienKhauTruCount;
+			dataLuong?.forEach((value) => {
+				if (value?.tenPhuCapLuong === 'Tổng khấu trừ') {
+					// value.tongTien = Math.round((value?.tongTien * khauTru) / (record?.khauTru ?? 1));
+					value.tongTien = tienKhauTruCount;
+				}
+				if (value?.tenPhuCapLuong === 'Số tiền thực nhận được thanh toán') {
+					value.tongTien = thucLinh;
+				}
+			});
+			setDataChiTietLuong(dataLuong);
+			// form.setFieldsValue({
+			// 	tienKhauTru: tienKhauTruCount,
+			// 	thucLinh: tongThuNhap - tienKhauTruCount,
+			// });
+		}
+	}, [khauTru]);
+
+	useEffect(() => {
+		if (record?.chiTietLuong) {
+			setDataChiTietLuong(record?.chiTietLuong);
+		}
+	}, [record]);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -81,7 +157,7 @@ const FormBangLuong = (props: { idDonVi?: string; [key: string]: any }) => {
 							<Input disabled placeholder={'Đơn vị'} />
 						</Form.Item>
 					</Col>
-					{record?.chiTietLuong?.map((val, index) => {
+					{dataChiTietLuong?.map((val, index) => {
 						if (val?.dacBiet && index !== 0) {
 							return (
 								<>
@@ -146,42 +222,55 @@ const FormBangLuong = (props: { idDonVi?: string; [key: string]: any }) => {
 							);
 						}
 					})}
+					{/*<Col span={12}>*/}
+					{/*	<Form.Item label={'Tổng tiền'} name={'tongThuNhap'}>*/}
+					{/*		<InputNumber*/}
+					{/*			disabled*/}
+					{/*			parser={inputParse}*/}
+					{/*			formatter={inputFormat}*/}
+					{/*			style={{ width: '100%' }}*/}
+					{/*			placeholder={'Tổng tiền'}*/}
+					{/*		/>*/}
+					{/*	</Form.Item>*/}
+					{/*</Col>*/}
+					<Divider orientation={'left'}>Khấu trừ</Divider>
+					<Col span={12}>
+						<Form.Item label={'Khấu trừ (%)'} name={'khauTru'}>
+							<InputNumber
+								disabled={isView}
+								// parser={inputParse}
+								// formatter={inputFormat}
+								min={0}
+								max={100}
+								style={{ width: '100%' }}
+								placeholder={'Khấu trừ'}
+							/>
+						</Form.Item>
+					</Col>
+					{/*<Col span={12}>*/}
+					{/*	<Form.Item label={'Tổng khấu trừ'} name={'tienKhauTru'}>*/}
+					{/*		<InputNumber*/}
+					{/*			disabled*/}
+					{/*			parser={inputParse}*/}
+					{/*			formatter={inputFormat}*/}
+					{/*			style={{ width: '100%' }}*/}
+					{/*			placeholder={'Tổng khấu trừ'}*/}
+					{/*		/>*/}
+					{/*	</Form.Item>*/}
+					{/*</Col>*/}
+
+					{/*<Col span={12}>*/}
+					{/*	<Form.Item label={'Số tiền thực nhận được thanh toán'} name={'tongSo'}>*/}
+					{/*		<InputNumber*/}
+					{/*			disabled*/}
+					{/*			parser={inputParse}*/}
+					{/*			formatter={inputFormat}*/}
+					{/*			style={{ width: '100%' }}*/}
+					{/*			placeholder={'Số tiền thực nhận được thanh toán'}*/}
+					{/*		/>*/}
+					{/*	</Form.Item>*/}
+					{/*</Col>*/}
 				</Row>
-				{/*<Row gutter={[12, 0]}>*/}
-				{/*	<Col span={12} sm={24} lg={12}>*/}
-				{/*		<Form.Item name={'tongThuNhap'} label={'Tổng thu nhập'}>*/}
-				{/*			<InputNumber*/}
-				{/*        disabled*/}
-				{/*				style={{ width: '100%' }}*/}
-				{/*				parser={inputParse}*/}
-				{/*				formatter={inputFormat}*/}
-				{/*				placeholder={'Tổng thu nhập'}*/}
-				{/*			/>*/}
-				{/*		</Form.Item>*/}
-				{/*	</Col>*/}
-				{/*	<Col span={12} sm={24} lg={12}>*/}
-				{/*		<Form.Item name={'tienKhauTru'} label={'Tổng khấu trừ'}>*/}
-				{/*			<InputNumber*/}
-				{/*        disabled*/}
-				{/*				style={{ width: '100%' }}*/}
-				{/*				parser={inputParse}*/}
-				{/*				formatter={inputFormat}*/}
-				{/*				placeholder={'Tổng khấu trừ'}*/}
-				{/*			/>*/}
-				{/*		</Form.Item>*/}
-				{/*	</Col>*/}
-				{/*	<Col span={12} sm={24} lg={12}>*/}
-				{/*		<Form.Item name={'thucLinh'} label={'Thực lĩnh'}>*/}
-				{/*			<InputNumber*/}
-				{/*        disabled*/}
-				{/*				style={{ width: '100%' }}*/}
-				{/*				parser={inputParse}*/}
-				{/*				formatter={inputFormat}*/}
-				{/*				placeholder={'Thưc lĩnh'}*/}
-				{/*			/>*/}
-				{/*		</Form.Item>*/}
-				{/*	</Col>*/}
-				{/*</Row>*/}
 			</Form>
 			<div style={{ textAlign: 'center', marginTop: 24 }}>
 				{!isView && (
