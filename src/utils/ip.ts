@@ -9,7 +9,7 @@ const ip3 = ipRoot + 'tai-chinh-api-v2'; // ip dev
 
 // Ip khác
 const ipTaiChinh = ipRoot + 'ph-tc';
-// const ipTaiChinh = 'http://192.168.1.48:3002';const ipTaiChinh = 'http://192.168.1.48:3002';
+// const ipTaiChinh = 'http://192.168.1.48:3002';
 const ipDaoTao = ipRoot + 'qldt';
 const ipCore = ipRoot + 'core';
 const ipNhanSu = ipRoot + 'tcns'; // ip dev
