@@ -105,23 +105,102 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 	//   });
 	// }
 
+	// if (update.khauTru && update.khauTru !== Number(khauTru)) {
+	//   const ngayCongBase = ObjectUtil.layDanhSachNgay(
+	//     update.thang,
+	//     update.nam,
+	//   );
+	//   const tienKhauTru = this.tinhTongTienKhauTru(update.chiTietLuong);
+	//   update.tienKhauTru =
+	//     (tienKhauTru *
+	//       (update.soCongHuongTheoThoiGian -
+	//         update.soCongDiNuocNgoai +
+	//         update.soCongDiNuocNgoai * 0.4)) /
+	//     ngayCongBase;
+	//   update.thucLinh = Math.round(
+	//     update.tongThuNhap - update.tienKhauTru,
+	//   );
+	//
+	//   update.chiTietLuong.forEach((a) => {
+	//     if (a.tenPhuCapLuong === "Tổng khấu trừ") {
+	//       a.tongTien = update.tienKhauTru;
+	//     }
+	//     if (a.tenPhuCapLuong === "Số tiền thực nhận được thanh toán") {
+	//       a.tongTien = update.thucLinh;
+	//     }
+	//   });
+	// }
+
+	const tinhTongTienNhanDuoc = (dataLuong: BangLuong.IChiTietLuong[]) => {
+		let tong = 0;
+
+		// Lặp qua mảng và tính tổng của thuộc tính tienNhanDuoc
+		dataLuong?.forEach((item) => {
+			if (item.tongTien) {
+				tong += item.tongTien || 0;
+			}
+		});
+
+		return tong;
+	};
+
+	const tinhTongTienKhauTru = (dataLuong: BangLuong.IChiTietLuong[]) => {
+		try {
+			let tong = 0;
+			dataLuong?.forEach((item) => {
+				if (item.tongTien && item.khauTru) {
+					tong += item.tongTien || 0;
+				}
+			});
+
+			return tong;
+		} catch (e) {
+			return 0;
+			console.log(e);
+		}
+	};
+
+	const calNgayCongBase = (thang: number, nam: number) => {
+		const ngayTrongThang = new Date(nam, thang, 0).getDate();
+		const danhSachNgay = [];
+
+		for (let ngay = 1; ngay <= ngayTrongThang; ngay++) {
+			const ngayHienTai = new Date(nam, thang - 1, ngay);
+			const thu = ngayHienTai.getDay();
+			if (thu !== 6 && thu !== 0) {
+				danhSachNgay.push(ngayHienTai);
+			}
+		}
+
+		return danhSachNgay?.length;
+	};
+
 	useEffect(() => {
 		if (edit && khauTru !== undefined && record?.tienKhauTru && record?.tongThuNhap) {
 			const dataLuong = [...dataChiTietLuong];
-			console.log('record?.khauTru ', record?.khauTru);
-			console.log('khauTru ', khauTru);
-			console.log('record?.tienKhauTru ', record?.tienKhauTru);
-			const tienKhauTruCount = Math.round(
-				((record?.tienKhauTru ?? 0) * khauTru) / (record?.khauTru === 0 ? 1 : record?.khauTru ?? 1),
-			);
-			const thucLinh = (record?.tongThuNhap ?? 0) - tienKhauTruCount;
+			// const tienKhauTruCount = Math.round(
+			// 	((record?.tienKhauTru ?? 0) * khauTru) / (record?.khauTru === 0 ? 1 : record?.khauTru ?? 1),
+			// );
 
-			console.log('tienKhauTruCount', tienKhauTruCount);
-			console.log('thucLinh', thucLinh);
+			const ngayCongBase = calNgayCongBase(+props?.dataThang, +props?.dataNam);
+			const tienKhauTruCount = tinhTongTienKhauTru(dataLuong);
+			const tienKhauTruCount2 = Math.round(
+				(0.01 *
+					(tienKhauTruCount *
+						khauTru *
+						(record?.soCongHuongTheoThoiGian - record?.soCongDiNuocNgoai + record?.soCongDiNuocNgoai * 0.4))) /
+					ngayCongBase,
+			);
+			const thucLinh = (record?.tongThuNhap ?? 0) - tienKhauTruCount2;
+
+			const tienNhanDuoc = Math.round(
+				tinhTongTienNhanDuoc(dataLuong) * ((record?.soCongHuongTheoThoiGian || 0) / ngayCongBase),
+			);
+
 			dataLuong?.forEach((value) => {
 				if (value?.tenPhuCapLuong === 'Tổng khấu trừ') {
 					// value.tongTien = Math.round((value?.tongTien * khauTru) / (record?.khauTru ?? 1));
-					value.tongTien = tienKhauTruCount;
+					value.tongTien = tienKhauTruCount2;
 				}
 				if (value?.tenPhuCapLuong === 'Số tiền thực nhận được thanh toán') {
 					value.tongTien = thucLinh;

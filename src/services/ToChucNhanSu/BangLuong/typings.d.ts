@@ -59,6 +59,7 @@ declare module BangLuong {
 		soGioiLamThemNgayThuong: number;
 		tongSoGioLamThemTrongThang: number;
 		soCongHuongTheoThoiGian: number;
+    soCongDiNuocNgoai: number;
 		soCongNghiKhongLuong: number;
 		soCongHuongBHXH: number;
 		tienLuong: number;
