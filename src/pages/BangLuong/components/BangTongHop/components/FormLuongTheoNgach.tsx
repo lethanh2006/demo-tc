@@ -176,7 +176,7 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 	};
 
 	useEffect(() => {
-		if (edit && khauTru !== undefined && record?.tienKhauTru!==undefined && record?.tongThuNhap) {
+		if (edit && khauTru !== undefined && record?.tienKhauTru !== undefined && record?.tongThuNhap) {
 			const dataLuong = [...dataChiTietLuong];
 			// const tienKhauTruCount = Math.round(
 			// 	((record?.tienKhauTru ?? 0) * khauTru) / (record?.khauTru === 0 ? 1 : record?.khauTru ?? 1),
@@ -216,7 +216,7 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 
 	useEffect(() => {
 		if (record?.chiTietLuong) {
-			setDataChiTietLuong(record?.chiTietLuong);
+			setDataChiTietLuong(record?.chiTietLuong?.map((item) => ({ ...item, tongTien: Math.round(item?.tongTien) })));
 		}
 	}, [record]);
 
