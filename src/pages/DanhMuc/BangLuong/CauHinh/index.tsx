@@ -1,4 +1,4 @@
-import { Button, Card, Col, Collapse, Form, InputNumber, Row, Spin } from 'antd';
+import {Button, Card, Col, Collapse, Form, InputNumber, message, Row, Spin} from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import rules from '@/utils/rules';
@@ -16,6 +16,9 @@ const CauHinh = () => {
 		fetchSettingMapModel(SettingKey.LUONG_CO_BAN).then(() => {
 			form.setFieldsValue({ [SettingKey.LUONG_CO_BAN]: settingMap?.LUONG_CO_BAN?.value });
 		});
+		fetchSettingMapModel(SettingKey.LUONG_CO_BAN_2).then(() => {
+			form.setFieldsValue({ [SettingKey.LUONG_CO_BAN_2]: settingMap?.LUONG_CO_BAN_2?.value });
+		});
 		fetchSettingMapModel(SettingKey.KHAU_TRU).then(() => {
 			form.setFieldsValue({ [SettingKey.KHAU_TRU]: settingMap?.KHAU_TRU?.value });
 		});
@@ -26,11 +29,43 @@ const CauHinh = () => {
 
 	const onFinish = async (value: any) => {
 		try {
-			await updateSettingModel({ key: SettingKey.LUONG_CO_BAN, value: value?.[SettingKey.LUONG_CO_BAN] });
-			await updateSettingModel({ key: SettingKey.KHAU_TRU, value: value?.[SettingKey.KHAU_TRU] });
-			await updateSettingModel({ key: SettingKey.NGAY_QUYET_TOAN, value: value?.[SettingKey.NGAY_QUYET_TOAN] });
-
-			getData();
+			await Promise.all([
+				updateSettingModel({
+					key: SettingKey.LUONG_CO_BAN,
+					value: value?.[SettingKey.LUONG_CO_BAN],
+					noNotif: true,
+				}),
+				updateSettingModel({
+					key: SettingKey.LUONG_CO_BAN_2,
+					value: value?.[SettingKey.LUONG_CO_BAN_2],
+					noNotif: true,
+				}),
+				updateSettingModel({ key: SettingKey.KHAU_TRU, value: value?.[SettingKey.KHAU_TRU], noNotif: true }),
+				updateSettingModel({
+					key: SettingKey.NGAY_QUYET_TOAN,
+					value: value?.[SettingKey.NGAY_QUYET_TOAN],
+					noNotif: true,
+				}),
+			]).then(() => {
+        message.success('Lưu thành công');
+				getData();
+			});
+			// await updateSettingModel({
+			// 	key: SettingKey.LUONG_CO_BAN,
+			// 	value: value?.[SettingKey.LUONG_CO_BAN],
+			// 	noNotif: true,
+			// });
+			// await updateSettingModel({
+			// 	key: SettingKey.LUONG_CO_BAN_2,
+			// 	value: value?.[SettingKey.LUONG_CO_BAN_2],
+			// 	noNotif: true,
+			// });
+			// await updateSettingModel({ key: SettingKey.KHAU_TRU, value: value?.[SettingKey.KHAU_TRU], noNotif: true });
+			// await updateSettingModel({
+			// 	key: SettingKey.NGAY_QUYET_TOAN,
+			// 	value: value?.[SettingKey.NGAY_QUYET_TOAN],
+			// 	noNotif: true,
+			// });
 		} catch (e) {
 			console.log(e);
 		}
@@ -50,7 +85,7 @@ const CauHinh = () => {
 						<Panel header='Thông tin lương' key='1'>
 							<Form onFinish={onFinish} layout={'vertical'} form={form}>
 								<Row gutter={[12, 12]}>
-									<Col span={8}>
+									<Col span={6}>
 										<Form.Item name={SettingKey.LUONG_CO_BAN} label={'Lương cơ sở'} rules={[...rules.required]}>
 											<InputNumber
 												formatter={inputFormat}
@@ -60,8 +95,19 @@ const CauHinh = () => {
 												placeholder={'Nhập Lương cơ sở'}
 											/>
 										</Form.Item>
-									</Col>{' '}
-									<Col span={8}>
+									</Col>
+									<Col span={6}>
+										<Form.Item name={SettingKey.LUONG_CO_BAN_2} label={'Lương cơ sở 2'} rules={[...rules.required]}>
+											<InputNumber
+												formatter={inputFormat}
+												parser={inputParse}
+												style={{ width: '100%' }}
+												min={0}
+												placeholder={'Nhập Lương cơ sở 2'}
+											/>
+										</Form.Item>
+									</Col>
+									<Col span={6}>
 										<Form.Item name={SettingKey.KHAU_TRU} label={'Khấu trừ(%)'} rules={[...rules.required]}>
 											<InputNumber
 												// formatter={inputFormat}
@@ -73,7 +119,7 @@ const CauHinh = () => {
 											/>
 										</Form.Item>
 									</Col>
-									<Col span={8}>
+									<Col span={6}>
 										<Form.Item name={SettingKey.NGAY_QUYET_TOAN} label={'Ngày quyết toán'} rules={[...rules.required]}>
 											<InputNumber
 												// formatter={inputFormat}
