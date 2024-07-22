@@ -368,7 +368,7 @@ const KeHoachHoatDongPage = () => {
 				dependencies={[page, limit, recDotKeHoachNam?._id, dataUser?.ssoId, activeTab]}
 				Form={CardFormKeHoachHoatDong}
 				formProps={{ getData }}
-				widthDrawer={1000}
+				widthDrawer={1200}
 				buttons={{ create: false }}
 				modelName='kehoachnam.kehoachhoatdong'
 				title='Kế hoạch hoạt động'
