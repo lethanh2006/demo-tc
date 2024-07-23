@@ -138,7 +138,7 @@ const FormKhoanThu = (props: any) => {
 							/>
 						</Form.Item>
 					</Col>
-					<Col span={24}>
+					{/* <Col span={24}>
 						<Form.Item name='thuocTinhLoc' label='Đối tượng áp dụng'>
 							<Select
 								mode='multiple'
@@ -151,7 +151,7 @@ const FormKhoanThu = (props: any) => {
 								showArrow
 							/>
 						</Form.Item>
-					</Col>
+					</Col> */}
 				</Row>
 
 				<div className='form-footer'>
