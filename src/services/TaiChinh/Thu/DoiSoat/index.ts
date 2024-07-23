@@ -14,3 +14,9 @@ export async function hoanTienSinhVien(payLoad: any) {
 export async function hoanTienManySinhVien(payLoad: any) {
 	return axios.post(`${ip3}/transaction/admin/withdraw/many`, payLoad);
 }
+
+export async function importSoDuSinhVien(payload: { file: Blob }) {
+	const form = new FormData();
+	form.append('file', payload.file);
+	return axios.post(`${ip3}/transaction/admin/withdraw/user/import`, form);
+}
