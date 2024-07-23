@@ -1,5 +1,10 @@
 import useInitModel from '@/hooks/useInitModel';
-import { exportBalance, hoanTienManySinhVien, hoanTienSinhVien } from '@/services/TaiChinh/Thu/DoiSoat';
+import {
+	exportBalance,
+	hoanTienManySinhVien,
+	hoanTienSinhVien,
+	importSoDuSinhVien,
+} from '@/services/TaiChinh/Thu/DoiSoat';
 import { message } from 'antd';
 import fileDownload from 'js-file-download';
 
@@ -61,10 +66,27 @@ export default () => {
 		}
 	};
 
+	const importSoDuSinhVienModel = async (payload: { file: Blob }) => {
+		if (formSubmiting) return;
+		setFormSubmiting(true);
+
+		try {
+			const res = await importSoDuSinhVien(payload);
+			message.success('Import thành công');
+
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
 	return {
 		...objInit,
 		exportDoiSoatModel,
 		hoanTienSinhVienModel,
 		hoanTienManySinhVienModel,
+		importSoDuSinhVienModel,
 	};
 };

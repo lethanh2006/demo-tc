@@ -4,12 +4,13 @@ import { EOperatorType } from '@/components/Table/constant';
 import { type IColumn } from '@/components/Table/typing';
 import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
 import { inputFormat } from '@/utils/utils';
-import { CheckOutlined, ExportOutlined, EyeOutlined } from '@ant-design/icons';
+import { CheckOutlined, ExportOutlined, EyeOutlined, ImportOutlined } from '@ant-design/icons';
 import { Card, Modal } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import GiaoDichPage from '../GiaoDich';
 import ConfirmGachSoDu from './components/ConfirmGachSoDu';
+import ModalImportSoDu from './components/ModalImportSoDu';
 
 const DoiSoatThanhToanPage = () => {
 	const {
@@ -27,6 +28,7 @@ const DoiSoatThanhToanPage = () => {
 		setSelectedIds,
 	} = useModel('thu.doisoat');
 	const [visibleHoanTien, setVisibleHoanTien] = useState<boolean>(false);
+	const [visibleImport, setVisibleImport] = useState<boolean>(false);
 	const { record: recKhoa } = useModel('daotao.khoasinhvien');
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
 
@@ -147,6 +149,9 @@ const DoiSoatThanhToanPage = () => {
 					>
 						Xuất dữ liệu
 					</ButtonExtend>,
+					<ButtonExtend key='import' icon={<ImportOutlined />} notHideText onClick={() => setVisibleImport(true)}>
+						Nhập dữ liệu
+					</ButtonExtend>,
 					<ButtonExtend
 						key='so_du'
 						className='btn-success'
@@ -174,6 +179,14 @@ const DoiSoatThanhToanPage = () => {
 			) : null}
 
 			<ConfirmGachSoDu visibleForm={visibleHoanTien} setVisibleForm={setVisibleHoanTien} getData={getData} />
+			<ModalImportSoDu
+				visible={visibleImport}
+				onCancel={() => setVisibleImport(false)}
+				onOk={() => {
+					getData();
+					setVisibleImport(false);
+				}}
+			/>
 		</Card>
 	);
 };
