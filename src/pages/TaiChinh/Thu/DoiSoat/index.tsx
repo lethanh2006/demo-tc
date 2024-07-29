@@ -67,20 +67,8 @@ const DoiSoatThanhToanPage = () => {
 			filterType: 'string',
 		},
 		{
-			title: 'Lớp hành chính',
+			title: 'Lớp',
 			dataIndex: 'userLopHanhChinh',
-			width: 120,
-			filterType: 'string',
-		},
-		{
-			title: 'Khóa',
-			dataIndex: 'userMaKhoaSinhVien',
-			width: 120,
-			filterType: 'string',
-		},
-		{
-			title: 'Ngành',
-			dataIndex: 'userMaNganh',
 			width: 120,
 			filterType: 'string',
 		},
@@ -92,6 +80,18 @@ const DoiSoatThanhToanPage = () => {
 			sortable: true,
 			filterType: 'number',
 			render: (val) => val && `${inputFormat(val)} VND`,
+		},
+		{
+			title: 'Khóa',
+			dataIndex: 'userMaKhoaSinhVien',
+			width: 120,
+			filterType: 'string',
+		},
+		{
+			title: 'Ngành',
+			dataIndex: 'userMaNganh',
+			width: 160,
+			filterType: 'string',
 		},
 		{
 			title: 'Thao tác',
@@ -150,7 +150,7 @@ const DoiSoatThanhToanPage = () => {
 						Xuất dữ liệu
 					</ButtonExtend>,
 					<ButtonExtend key='import' icon={<ImportOutlined />} notHideText onClick={() => setVisibleImport(true)}>
-						Nhập dữ liệu
+						Gạch số dư hàng loạt
 					</ButtonExtend>,
 					<ButtonExtend
 						key='so_du'
@@ -179,6 +179,7 @@ const DoiSoatThanhToanPage = () => {
 			) : null}
 
 			<ConfirmGachSoDu visibleForm={visibleHoanTien} setVisibleForm={setVisibleHoanTien} getData={getData} />
+
 			<ModalImportSoDu
 				visible={visibleImport}
 				onCancel={() => setVisibleImport(false)}

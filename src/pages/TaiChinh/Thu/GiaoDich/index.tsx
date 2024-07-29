@@ -134,6 +134,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 				value: val,
 			})),
 			render: (val: ETransactionPaymentType) => transactionPaymentLabel[val] ?? '',
+			hide: isHoanTien,
 		},
 		{
 			title: 'Nội dung',
@@ -162,7 +163,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		{
 			title: 'Ghi chú',
 			dataIndex: 'ghiChu',
-			width: 120,
+			width: 140,
 			render: (val) => <ExpandText>{val}</ExpandText>,
 		},
 		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
