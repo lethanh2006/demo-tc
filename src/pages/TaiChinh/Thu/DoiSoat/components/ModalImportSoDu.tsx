@@ -31,6 +31,7 @@ const ModalImportSoDu = (props: { visible: boolean; onCancel: () => void; onOk: 
 			onCancel={onCancel}
 			footer={null}
 			maskClosable={false}
+			width={600}
 		>
 			<div className='fw500' style={{ marginBottom: 12 }}>
 				Thực hiện rút tiền, gạch số dư cho sinh viên theo danh sách. Tải tập tin mẫu, lựa chọn sinh viên cần rút tiền và
