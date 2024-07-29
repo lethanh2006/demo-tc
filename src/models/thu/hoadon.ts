@@ -3,6 +3,7 @@ import {
 	applyDiscountManual,
 	exportThongKeDotThu,
 	huyHoaDon,
+	importCloseBill,
 	thongKeDotThu,
 	thongKeKhoaNganhDotThu,
 } from '@/services/TaiChinh/Thu/HoaDon';
@@ -85,6 +86,21 @@ export default () => {
 		}
 	};
 
+	const importCloseBillModel = async (payload: any, getData?: () => void): Promise<any> => {
+		if (formSubmiting) return Promise.reject('form submitting');
+		setFormSubmiting(true);
+		try {
+			const response = await importCloseBill(payload);
+
+			if (getData) getData();
+			return response?.data?.data;
+		} catch (error) {
+			return Promise.reject(error);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
 	return {
 		...objInit,
 		thongKeDotThuModel,
@@ -94,5 +110,6 @@ export default () => {
 		exportThongKeDotThuModel,
 		dataKhoaNganhDotThu,
 		dongHoaDonModel,
+		importCloseBillModel,
 	};
 };

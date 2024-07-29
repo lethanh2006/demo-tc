@@ -1,5 +1,6 @@
 import axios from '@/utils/axios';
 import { ip3 } from '@/utils/ip';
+import { buildFormData } from '@/utils/utils';
 
 export const thongKeTheoKhoanThu = (condition?: any, filters?: any) => {
 	return axios.get(`${ip3}/bill-item/thong-ke/khoan-thu`, { params: { condition, filters } });
@@ -31,5 +32,17 @@ export const thongKeKhoaNganhDotThu = (condition?: any) => {
 };
 
 export const huyHoaDon = (billId: string, data: any) => {
-	return axios.delete(`${ip3}/bill/${billId}`, { data });
+	return axios.put(`${ip3}/bill/${billId}/close`, data);
+};
+
+//Đóng phiếu thu
+export const exportBieuMauCloseBill = () => {
+	return axios.get(`${ip3}/bill/export/template/close`, {
+		responseType: 'arraybuffer',
+	});
+};
+
+export const importCloseBill = (payload: any) => {
+	const formData = buildFormData(payload);
+	return axios.put(`${ip3}/bill/import/close/danh-sach`, formData);
 };
