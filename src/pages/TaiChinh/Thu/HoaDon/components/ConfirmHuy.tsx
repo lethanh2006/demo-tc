@@ -1,12 +1,18 @@
 import rules from '@/utils/rules';
+import { resetFieldsForm } from '@/utils/utils';
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Button, Form, Input, Modal } from 'antd';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
 
 const ConfirmHuyHoaDon = (props: { visible: boolean; setVisible: (val: boolean) => void; getData?: () => void }) => {
 	const { dongHoaDonModel, record, formSubmiting } = useModel('thu.hoadon');
 	const [form] = Form.useForm();
 	const { visible, setVisible, getData } = props;
+
+	useEffect(() => {
+		if (!visible) resetFieldsForm(form);
+	}, [record?._id, visible]);
 
 	const onFinish = (values: any) => {
 		if (record?._id) {

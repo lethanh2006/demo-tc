@@ -12,6 +12,7 @@ import {
 	CloseOutlined,
 	EditOutlined,
 	ExportOutlined,
+	ImportOutlined,
 	IssuesCloseOutlined,
 	UnorderedListOutlined,
 } from '@ant-design/icons';
@@ -25,6 +26,7 @@ import ConfirmHuyHoaDon from './components/ConfirmHuy';
 import Form from './components/Form';
 import ModalCongNoChiTiet from './components/ModalCongNo';
 import ModalTuDongThanhToan from './components/ModalTuDong';
+import ImportCloseBill from './components/ImportPhieuThuDong';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { record: recHocKy } = useModel('daotao.hocky');
@@ -39,6 +41,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const [visibleKhoanThu, setVisibleKhoanThu] = useState<boolean>(false);
 	const [checkHoaDon, setCheckHoaDon] = useState<any>(undefined);
 	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
+	const [visibleCloseBill, setVisibleCloseBill] = useState<boolean>(false);
 	const { idDotThu: dotThuCoDinh } = props;
 
 	// Callback from MOMO
@@ -252,6 +255,10 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 					>
 						Tất toán công nợ
 					</ButtonExtend>,
+
+					<ButtonExtend key='6' icon={<ImportOutlined />} onClick={() => setVisibleCloseBill(true)}>
+						Nhập phiếu thu đóng
+					</ButtonExtend>,
 				]}
 			>
 				<FilterKhoaNganh notDefault>
@@ -302,6 +309,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			<ModalThongKeChiTietKhoanThu visible={visibleKhoanThu} setVisible={setVisibleKhoanThu} />
 
 			<ConfirmHuyHoaDon visible={visibleCancel} setVisible={setVisibleCancel} getData={getData} />
+
+			<ImportCloseBill visible={visibleCloseBill} setVisible={setVisibleCloseBill} getData={getData} />
 		</>
 	);
 };
