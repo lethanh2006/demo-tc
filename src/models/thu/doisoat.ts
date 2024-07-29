@@ -72,7 +72,7 @@ export default () => {
 
 		try {
 			const res = await importSoDuSinhVien(payload);
-			message.success('Import thành công');
+			message.success('Cập nhật thành công');
 
 			return res.data?.data;
 		} catch (err) {

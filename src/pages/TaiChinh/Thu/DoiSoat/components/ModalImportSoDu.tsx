@@ -26,12 +26,17 @@ const ModalImportSoDu = (props: { visible: boolean; onCancel: () => void; onOk: 
 
 	return (
 		<Modal
-			title='Nhập đối soát số dư sinh viên'
+			title='Nhập danh sách sinh viên rút tiền'
 			visible={visible}
 			onCancel={onCancel}
 			footer={null}
 			maskClosable={false}
 		>
+			<div className='fw500' style={{ marginBottom: 12 }}>
+				Thực hiện rút tiền, gạch số dư cho sinh viên theo danh sách. Tải tập tin mẫu, lựa chọn sinh viên cần rút tiền và
+				nhập số tiền cần rút cho từng sinh viên.
+			</div>
+
 			<Form form={form} layout='vertical' onFinish={onFinish}>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
