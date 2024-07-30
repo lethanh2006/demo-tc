@@ -5,7 +5,7 @@ export const thongKeTheoHinhThucThanhToan = (payload?: { condition?: any; filter
 	return axios.get(`${ip3}/transaction/thong-ke/hinh-thuc-thanh-toan`, { params: payload });
 };
 
-export const getSoDuViSinhVien = (ssoId: string, idDotThu: string) => {
+export const getSoDuViSinhVien = (ssoId: string, idDotThu?: string) => {
 	return axios.get(`${ip3}/transaction/wallet/sinh-vien/${ssoId}/dot-thu/${idDotThu}`);
 };
 

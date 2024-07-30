@@ -24,7 +24,7 @@ export default () => {
 	const [momoConfig, setMomoConfig] = useState<GiaoDich.TMomoConfig>();
 	const { setLoading, setFormSubmiting, formSubmiting } = objInit;
 
-	const getSoDuViSinhVienModel = async (ssoId: string, idDotThu: string): Promise<number> => {
+	const getSoDuViSinhVienModel = async (ssoId: string, idDotThu?: string): Promise<number> => {
 		setLoading(true);
 		try {
 			const res = await getSoDuViSinhVien(ssoId, idDotThu);
