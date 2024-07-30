@@ -23,6 +23,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 		useModel('thu.hoadonchitiet');
 	const { getSoDuViSinhVienModel, soDuVi, chuyenVienThanhToanModel } = useModel('thu.giaodich');
 	const { record: recHoaDon } = useModel('thu.hoadon');
+	const { record: recDotThu } = useModel('thu.dotthu');
 	const [form] = Form.useForm();
 	const dataHienThi = danhSach.filter((item) => selectedIds?.includes(item._id)) ?? [];
 	const payList: Record<string, number> = Form.useWatch('payList', form);
@@ -70,7 +71,8 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	useEffect(() => {
 		if (!visibleThanhToan) resetFieldsForm(form);
 		else {
-			if (recHoaDon?.userSsoId) getSoDuViSinhVienModel(recHoaDon?.userSsoId).then((wallet) => onNop(0, wallet));
+			if (recHoaDon?.userSsoId && recDotThu?._id)
+				getSoDuViSinhVienModel(recHoaDon?.userSsoId, recDotThu?._id).then((wallet) => onNop(0, wallet));
 			form.setFieldsValue({
 				typePay: -1,
 				transactionDate: moment().toISOString(),
@@ -171,13 +173,21 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	return (
 		<>
 			<Form layout='vertical' form={form} onFinish={onFinish}>
-				<Row gutter={[12, 12]}>
-					<Col span={24} md={8}>
-						<Form.Item label={<b className='text-success'>Số dư ví hiện tại của sinh viên (1)</b>}>
-							<InputNumber value={soDuVi} readOnly addonAfter='VND' formatter={inputFormat} style={{ width: '100%' }} />
-						</Form.Item>
-					</Col>
-				</Row>
+				{!!recDotThu?._id ? (
+					<Row gutter={[12, 12]}>
+						<Col span={24} md={8}>
+							<Form.Item label={<b className='text-success'>Số dư ví khả dụng (1)</b>}>
+								<InputNumber
+									value={soDuVi}
+									readOnly
+									addonAfter='VND'
+									formatter={inputFormat}
+									style={{ width: '100%' }}
+								/>
+							</Form.Item>
+						</Col>
+					</Row>
+				) : null}
 
 				<Row gutter={[12, 0]}>
 					<Col span={24} md={8}>

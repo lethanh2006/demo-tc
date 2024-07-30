@@ -229,20 +229,17 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 								>
 									Toàn bộ dữ liệu
 								</Menu.Item>
+								<Menu.Item onClick={() => setVisibleCongNo(true)}>Bảng công nợ chi tiết</Menu.Item>
+								<Menu.Item onClick={() => setVisibleKhoanThu(true)}>Thống kê theo loại khoản thu</Menu.Item>
 							</Menu>
 						}
 						key='1'
 					>
 						<ButtonExtend icon={<ExportOutlined />}>Xuất dữ liệu</ButtonExtend>
 					</Dropdown>,
-					<ButtonExtend key='2' icon={<ExportOutlined />} onClick={() => setVisibleCongNo(true)}>
-						Bảng công nợ chi tiết
-					</ButtonExtend>,
-					<ButtonExtend key='5' icon={<ExportOutlined />} onClick={() => setVisibleKhoanThu(true)}>
-						Thống kê theo loại khoản thu
-					</ButtonExtend>,
+
 					<ButtonExtend
-						key='3'
+						key='2'
 						icon={<IssuesCloseOutlined />}
 						onClick={() => setVisibleTuDong(true)}
 						disabled={!recDotThu?._id}
@@ -256,7 +253,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						Tất toán công nợ
 					</ButtonExtend>,
 
-					<ButtonExtend key='6' icon={<ImportOutlined />} onClick={() => setVisibleCloseBill(true)}>
+					<ButtonExtend key='3' icon={<ImportOutlined />} onClick={() => setVisibleCloseBill(true)}>
 						Nhập phiếu thu đóng
 					</ButtonExtend>,
 				]}
@@ -270,7 +267,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 									setRecDotThu(danhSachDotThu.find((item) => item._id === val));
 								}}
 								style={{ width: 300 }}
-								allowClear
+								// allowClear
 								isSetRecord
 								condition={{ maHocKy: recHocKy?.ma }}
 							/>
