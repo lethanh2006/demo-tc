@@ -46,7 +46,7 @@ const ModalImportSoDu = (props: { visible: boolean; onCancel: () => void; onOk: 
 						</Form.Item>
 					</Col>
 
-					<Col span={24} style={{ textAlign: 'center', margin: '8px auto 12px', maxWidth: 400 }}>
+					<Col span={24} style={{ textAlign: 'center', margin: '8px auto 12px' }}>
 						<i>Sử dụng tập dữ liệu mẫu để việc xử lý được thực hiện nhanh chóng và chính xác</i>
 						<br />
 						<Button icon={<DownloadOutlined />} type='link' onClick={() => exportDoiSoatModel()}>

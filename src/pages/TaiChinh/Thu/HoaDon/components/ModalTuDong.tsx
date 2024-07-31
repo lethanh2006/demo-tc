@@ -4,7 +4,7 @@ import type { IColumn } from '@/components/Table/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { BellOutlined, CheckOutlined } from '@ant-design/icons';
+import { CheckOutlined } from '@ant-design/icons';
 import { Button, Modal, Popconfirm, Space, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
@@ -121,9 +121,7 @@ const ModalTuDongThanhToan = (props: {
 
 	return (
 		<Modal visible={visible} onCancel={onCancel} title='Thanh toán công nợ' width={1000} footer={null}>
-			<div className='fw500' style={{ marginBottom: 12 }}>
-				Danh sách phiếu thu kèm số dư ví hiện tại của sinh viên
-			</div>
+			<div style={{ marginBottom: 8 }}>Danh sách phiếu thu kèm số dư ví khả dụng của sinh viên</div>
 			<div style={{ marginBottom: 12 }}>
 				Đợt thu: <span className='fw500'>{recDot?.tenDot ?? '--'}</span>
 			</div>
@@ -146,11 +144,11 @@ const ModalTuDongThanhToan = (props: {
 				}}
 			>
 				<Space wrap>
-					<Popconfirm title='Gửi thông báo nhắc thanh toán cho sinh viên?' onConfirm={handleThongBao}>
+					{/* <Popconfirm title='Gửi thông báo nhắc thanh toán cho sinh viên?' onConfirm={handleThongBao}>
 						<ButtonExtend disabled={!danhSach?.length} loading={formSubmiting} icon={<BellOutlined />}>
 							Thông báo
 						</ButtonExtend>
-					</Popconfirm>
+					</Popconfirm> */}
 					<Popconfirm
 						title={`Xác nhận thanh toán cho ${selectedIds?.length ?? 0} sinh viên?`}
 						onConfirm={handleThanhToan}

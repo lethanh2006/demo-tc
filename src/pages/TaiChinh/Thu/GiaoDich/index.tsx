@@ -24,6 +24,7 @@ import { useModel } from 'umi';
 import ConfirmHuyGiaoDich from './components/ConfirmHuy';
 import ModalAcceptRefund from './components/ModalAcceptRefund';
 import ModalDoiSoatNganHang from './components/ModalDoiSoatNganHang';
+import Form from './components/Form';
 
 const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?: boolean; isHoanTien?: boolean }) => {
 	const { getModel, page, limit, filters, setFilters, setRecord, setSelectedIds, selectedIds } =
@@ -200,10 +201,12 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		<>
 			<TableBase
 				hideCard={hideCard}
-				buttons={{ create: false, import: !userSsoId && !isHoanTien, export: true }}
+				buttons={{ create: !userSsoId && !isHoanTien, import: !userSsoId && !isHoanTien, export: true }}
 				columns={columns}
 				getData={getData}
 				params={condition}
+				Form={Form}
+				formProps={{ idDotThu }}
 				dependencies={[page, limit, kieuThanhToan, idDotThu, userSsoId]}
 				modelName='thu.giaodich'
 				modelImportName='thu.giaodichimport'
