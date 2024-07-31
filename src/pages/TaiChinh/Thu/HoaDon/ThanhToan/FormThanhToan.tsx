@@ -23,7 +23,6 @@ const FormThanhToan = (props: { getData: () => void }) => {
 		useModel('thu.hoadonchitiet');
 	const { getSoDuViSinhVienModel, soDuVi, chuyenVienThanhToanModel } = useModel('thu.giaodich');
 	const { record: recHoaDon } = useModel('thu.hoadon');
-	const { record: recDotThu } = useModel('thu.dotthu');
 	const [form] = Form.useForm();
 	const dataHienThi = danhSach.filter((item) => selectedIds?.includes(item._id)) ?? [];
 	const payList: Record<string, number> = Form.useWatch('payList', form);
@@ -71,8 +70,8 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	useEffect(() => {
 		if (!visibleThanhToan) resetFieldsForm(form);
 		else {
-			if (recHoaDon?.userSsoId && recDotThu?._id)
-				getSoDuViSinhVienModel(recHoaDon?.userSsoId, recDotThu?._id).then((wallet) => onNop(0, wallet));
+			if (recHoaDon?.userSsoId && recHoaDon.idDotThu)
+				getSoDuViSinhVienModel(recHoaDon?.userSsoId, recHoaDon.idDotThu).then((wallet) => onNop(0, wallet));
 			form.setFieldsValue({
 				typePay: -1,
 				transactionDate: moment().toISOString(),
@@ -173,10 +172,10 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	return (
 		<>
 			<Form layout='vertical' form={form} onFinish={onFinish}>
-				{!!recDotThu?._id ? (
+				{!!recHoaDon?.idDotThu ? (
 					<Row gutter={[12, 12]}>
 						<Col span={24} md={8}>
-							<Form.Item label={<b className='text-success'>Số dư ví khả dụng (1)</b>}>
+							<Form.Item label={<b className='text-success'>Số dư ví sinh viên khả dụng (1)</b>}>
 								<InputNumber
 									value={soDuVi}
 									readOnly
@@ -268,14 +267,16 @@ const FormThanhToan = (props: { getData: () => void }) => {
 												</Table.Summary.Cell>
 											</Table.Summary.Row>
 
-											<Table.Summary.Row>
-												<Table.Summary.Cell index={0} colSpan={2}>
-													<b>Số dư ví sau khi thanh toán</b> (1+2-3)
-												</Table.Summary.Cell>
-												<Table.Summary.Cell align={'right'} index={1}>
-													<b> {inputFormat(totalSauThanhToan ?? 0)} VND</b>
-												</Table.Summary.Cell>
-											</Table.Summary.Row>
+											{!!recHoaDon?.idDotThu ? (
+												<Table.Summary.Row>
+													<Table.Summary.Cell index={0} colSpan={2}>
+														<b>Số dư ví sau khi thanh toán</b> (1+2-3)
+													</Table.Summary.Cell>
+													<Table.Summary.Cell align={'right'} index={1}>
+														<b> {inputFormat(totalSauThanhToan ?? 0)} VND</b>
+													</Table.Summary.Cell>
+												</Table.Summary.Row>
+											) : null}
 										</>
 									);
 								},
