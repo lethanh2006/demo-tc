@@ -4,6 +4,7 @@ import {
 	hoanTienManySinhVien,
 	hoanTienSinhVien,
 	importSoDuSinhVien,
+	kemTraSoSuSinhVien,
 } from '@/services/TaiChinh/Thu/DoiSoat';
 import { message } from 'antd';
 import fileDownload from 'js-file-download';
@@ -82,11 +83,25 @@ export default () => {
 		}
 	};
 
+	const kemTraSoSuSinhVienModel = async (payload: { file: Blob }) => {
+		if (formSubmiting) return;
+		setFormSubmiting(true);
+		try {
+			const res = await kemTraSoSuSinhVien(payload);
+			fileDownload(res.data, 'Số dư sinh viên.xlsx');
+		} catch (error) {
+			console.log(error);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
 	return {
 		...objInit,
 		exportDoiSoatModel,
 		hoanTienSinhVienModel,
 		hoanTienManySinhVienModel,
 		importSoDuSinhVienModel,
+		kemTraSoSuSinhVienModel,
 	};
 };

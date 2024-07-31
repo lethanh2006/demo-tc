@@ -20,3 +20,11 @@ export async function importSoDuSinhVien(payload: { file: Blob }) {
 	form.append('file', payload.file);
 	return axios.post(`${ip3}/transaction/admin/withdraw/user/import`, form);
 }
+
+export async function kemTraSoSuSinhVien(payload: { file: Blob }) {
+	const form = new FormData();
+	form.append('file', payload.file);
+	return axios.post(`${ip3}/transaction/export/balance/file`, form, {
+		responseType: 'arraybuffer',
+	});
+}
