@@ -4,7 +4,7 @@ import type { IColumn } from '@/components/Table/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { BellOutlined, CheckOutlined, IssuesCloseOutlined } from '@ant-design/icons';
+import { BellOutlined, CheckOutlined } from '@ant-design/icons';
 import { Button, Modal, Popconfirm, Space, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
@@ -23,9 +23,14 @@ const ModalTuDongThanhToan = (props: {
 	const getDataInternal = () =>
 		recDot?._id &&
 		visible &&
-		getAllModel(undefined, undefined, { idDotThu: recDot._id }, undefined, 'unfinished/many', false).then((res) =>
-			setDanhSach(res),
-		);
+		getAllModel(
+			undefined,
+			undefined,
+			{ idDotThu: recDot._id },
+			undefined,
+			`unfinished/many/dot-thu/${recDot?._id}`,
+			false,
+		).then((res) => setDanhSach(res));
 
 	useEffect(() => {
 		getDataInternal();
@@ -48,7 +53,7 @@ const ModalTuDongThanhToan = (props: {
 				.catch((er) => console.log(er));
 	};
 
-	const handleThanhToanAll = () => {};
+	// const handleThanhToanAll = () => {};
 
 	const columns: IColumn<HoaDon.IRecord>[] = [
 		{
@@ -142,7 +147,7 @@ const ModalTuDongThanhToan = (props: {
 			>
 				<Space wrap>
 					<Popconfirm title='Gửi thông báo nhắc thanh toán cho sinh viên?' onConfirm={handleThongBao}>
-						<ButtonExtend loading={formSubmiting} icon={<BellOutlined />}>
+						<ButtonExtend disabled={!danhSach?.length} loading={formSubmiting} icon={<BellOutlined />}>
 							Thông báo
 						</ButtonExtend>
 					</Popconfirm>
@@ -159,14 +164,14 @@ const ModalTuDongThanhToan = (props: {
 							Thanh toán ({selectedIds?.length ?? 0})
 						</ButtonExtend>
 					</Popconfirm>
-					<Popconfirm
+					{/* <Popconfirm
 						title={`Xác nhận thanh toán cho toàn bộ ${selectedIds?.length ?? 0} sinh viên?`}
 						onConfirm={handleThanhToanAll}
 					>
 						<ButtonExtend loading={formSubmiting} icon={<IssuesCloseOutlined />} className='btn-success' type='primary'>
 							Thanh toán tất cả
 						</ButtonExtend>
-					</Popconfirm>
+					</Popconfirm> */}
 				</Space>
 			</TableStaticData>
 
