@@ -4,13 +4,14 @@ import { EOperatorType } from '@/components/Table/constant';
 import { type IColumn } from '@/components/Table/typing';
 import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
 import { inputFormat } from '@/utils/utils';
-import { CheckOutlined, ExportOutlined, EyeOutlined, ImportOutlined } from '@ant-design/icons';
+import { CheckOutlined, ExportOutlined, EyeOutlined, ImportOutlined, SearchOutlined } from '@ant-design/icons';
 import { Card, Modal } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import GiaoDichPage from '../GiaoDich';
 import ConfirmGachSoDu from './components/ConfirmGachSoDu';
 import ModalImportSoDu from './components/ModalImportSoDu';
+import ModalKiemTraSoDu from './components/ModalKiemTraSoDu';
 
 const DoiSoatThanhToanPage = () => {
 	const {
@@ -29,6 +30,7 @@ const DoiSoatThanhToanPage = () => {
 	} = useModel('thu.doisoat');
 	const [visibleHoanTien, setVisibleHoanTien] = useState<boolean>(false);
 	const [visibleImport, setVisibleImport] = useState<boolean>(false);
+	const [visibleKiemTra, setVisibleKiemTra] = useState<boolean>(false);
 	const { record: recKhoa } = useModel('daotao.khoasinhvien');
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
 
@@ -162,6 +164,9 @@ const DoiSoatThanhToanPage = () => {
 					>
 						Gạch số dư {!!selectedIds?.length && `(${selectedIds?.length})`}
 					</ButtonExtend>,
+					<ButtonExtend key='kiem_tra' icon={<SearchOutlined />} onClick={() => setVisibleKiemTra(true)}>
+						Kiểm tra số dư
+					</ButtonExtend>,
 				]}
 			/>
 
@@ -186,6 +191,15 @@ const DoiSoatThanhToanPage = () => {
 				onOk={() => {
 					getData();
 					setVisibleImport(false);
+				}}
+			/>
+
+			<ModalKiemTraSoDu
+				visible={visibleKiemTra}
+				onCancel={() => setVisibleKiemTra(false)}
+				onOk={() => {
+					getData();
+					setVisibleKiemTra(false);
 				}}
 			/>
 		</Card>
