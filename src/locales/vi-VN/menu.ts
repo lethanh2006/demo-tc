@@ -61,6 +61,8 @@ export default {
 	'menu.DanhMuc.KhoanThu': 'Loại khoản thu',
 	'menu.DanhMuc.NguonChi': 'Nguồn chi',
 	'menu.DanhMuc.KhoanChi': 'Khoản chi',
+	'menu.DanhMuc.KhoanChi.KhoanChi': 'Khoản chi',
+	'menu.DanhMuc.KhoanChi.KeHoachHoatDong': 'Kế hoạch hoạt động',
 
 	'menu.CauHinh': 'Cấu hình hệ thống',
 	'menu.CauHinh.BangLuong': 'Bảng lương',

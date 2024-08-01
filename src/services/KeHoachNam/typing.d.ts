@@ -177,9 +177,11 @@ declare module KeHoachNam {
 
 	export interface IDuToanKinhPhi {
 		_id: string;
+		idThongTinChiKeHoachHoatDong: string | null;
+		thongTinChiKeHoachHoatDong?: IDanhSachChi;
 		soThuTu: number;
 		keHoachHoatDongNamId: string;
-		hoatDong: string;
+		hoatDong: string | null;
 		donViTinh: string;
 		donViTinhKhac: string;
 		soLuong: number;
@@ -195,6 +197,7 @@ declare module KeHoachNam {
 
 		//fake data
 		index: number;
+		idChi: string;
 	}
 
 	export type TThongTinChuyenVienDuyet = {
@@ -273,5 +276,27 @@ declare module KeHoachNam {
 		chuaDuyet: number;
 		daDuyet: number;
 		yeuCauChinhSua: number;
+	}
+
+	//Chi kế hoạch hoạt động
+	export interface IChiKeHoachHoatDong {
+		_id: string;
+		tenKeHoach: string;
+		danhSachChi: IDanhSachChi[];
+	}
+
+	export interface IDanhSachChi {
+		_id: string;
+		index: number;
+		chiKeHoachHoatDongId: string;
+		chiKeHoachHoatDong: IChiKeHoachHoatDong;
+		mucChi: string;
+		trinhDo: string;
+		hinhThuc: string;
+		tinhChat: string;
+		doiTuong: string;
+		donVi: string;
+		dinhMuc: number;
+		ghiChu: string;
 	}
 }
