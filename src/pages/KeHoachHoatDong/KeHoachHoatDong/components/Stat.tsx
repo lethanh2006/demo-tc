@@ -51,7 +51,7 @@ const StatKeHoachHoatDong = () => {
 			thongKeTrangThaiKinhPhiModel(record?._id ?? '');
 		}
 		filterTrangThaiDuyet('Chưa duyệt');
-	}, [record?._id]);
+	}, [record]);
 
 	return (
 		<Spin spinning={loading}>

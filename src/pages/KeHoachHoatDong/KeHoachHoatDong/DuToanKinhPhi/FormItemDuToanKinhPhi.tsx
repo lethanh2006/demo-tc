@@ -99,13 +99,24 @@ const FormItemDuToanKinhPhi = (props: {
 		}
 	};
 
-	const columns: IColumn<any & { index: number }>[] = [
+	const columns: IColumn<KeHoachNam.IDuToanKinhPhi & { index: number }>[] = [
 		{
 			title: 'Hoạt động',
-			dataIndex: 'hoatDong',
+			dataIndex: 'idThongTinChiKeHoachHoatDong',
 			width: 180,
-			filterType: 'string',
-			render: (val, rec) => <ExpandText>{val}</ExpandText>,
+			render: (val, rec) =>
+				!!rec?.idThongTinChiKeHoachHoatDong ? (
+					<ExpandText>{rec?.thongTinChiKeHoachHoatDong?.chiKeHoachHoatDong?.tenKeHoach}</ExpandText>
+				) : (
+					<ExpandText>{rec?.hoatDong}</ExpandText>
+				),
+			onCell,
+		},
+		{
+			title: 'Mức chi',
+			dataIndex: 'idThongTinChiKeHoachHoatDong',
+			width: 150,
+			render: (val, rec) => <ExpandText>{rec?.thongTinChiKeHoachHoatDong?.mucChi}</ExpandText>,
 			onCell,
 		},
 		{

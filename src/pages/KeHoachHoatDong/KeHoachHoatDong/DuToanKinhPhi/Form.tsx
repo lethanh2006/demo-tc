@@ -3,17 +3,20 @@ import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { buildUpLoadMultiFile } from '@/services/uploadFile';
 import rules from '@/utils/rules';
 import { inputFormat, resetFieldsForm } from '@/utils/utils';
-import { Button, Col, Descriptions, Form, Input, InputNumber, Row, Space } from 'antd';
+import { Button, Checkbox, Col, Descriptions, Form, Input, InputNumber, Row, Space } from 'antd';
 import { useWatch } from 'antd/lib/form/Form';
 import _ from 'lodash';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
+import ThongTinChi from './ThongTinChi';
 
 const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => void }) => {
 	const [form] = Form.useForm();
 	const { onOk } = props;
 	const { formSubmiting, setVisibleForm, visibleForm, record, edit, isView, setFormSubmiting } =
 		useModel('kehoachnam.dutoankinhphi');
+	const { record: recMucChi, danhSach: danhSachMucChi } = useModel('kehoachnam.danhsachchi');
+	const [checkBox, setCheckBox] = useState<boolean>(false);
 	const soLuongNguoi: number = useWatch('soLuongNguoi', form);
 	const soLuongNgay: number = useWatch('soLuongNgay', form);
 	const soLuongKhac: number = useWatch('soLuongKhac', form);
@@ -21,8 +24,15 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 
 	useEffect(() => {
 		if (!visibleForm) {
+			setCheckBox(false);
 			resetFieldsForm(form);
-		} else if (edit && record?.index) form.setFieldsValue(record);
+		} else if (edit && record?.index) {
+			setCheckBox(record?.hoatDong === null ? true : false);
+			form.setFieldsValue({
+				...record,
+				idChi: danhSachMucChi?.find((item) => item?._id === record?.idThongTinChiKeHoachHoatDong)?.chiKeHoachHoatDongId,
+			});
+		}
 	}, [visibleForm, record?.index]);
 
 	const onFinish = async (values: KeHoachNam.IDuToanKinhPhi) => {
@@ -33,6 +43,10 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 				.catch(() => (values.tepDinhKem = null))
 				.finally(() => setFormSubmiting(false));
 		}
+
+		values.hoatDong = checkBox === false ? values.hoatDong : null;
+		values.idThongTinChiKeHoachHoatDong = checkBox === true ? values.idThongTinChiKeHoachHoatDong : null;
+		values.thongTinChiKeHoachHoatDong = recMucChi;
 
 		const data = {
 			...values,
@@ -50,7 +64,15 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 				{isView ? (
 					<>
 						<Descriptions column={{ xs: 1, sm: 1, md: 2 }}>
-							<Descriptions.Item label='Tên kế hoạch chuyên môn'>{record?.hoatDong ?? '--'}</Descriptions.Item>
+							<Descriptions.Item label='Hoạt động' span={24}>
+								{!!record?.idThongTinChiKeHoachHoatDong
+									? danhSachMucChi?.find((item) => item?._id === record?.idThongTinChiKeHoachHoatDong)
+											?.chiKeHoachHoatDong?.tenKeHoach
+									: record?.hoatDong}
+							</Descriptions.Item>
+							<Descriptions.Item label='Mức chi' span={24}>
+								{danhSachMucChi?.find((item) => item?._id === record?.idThongTinChiKeHoachHoatDong)?.mucChi ?? '--'}
+							</Descriptions.Item>
 							<Descriptions.Item label='Đơn vị tính'>{record?.donViTinh ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Số lượng người'>{record?.soLuongNguoi ?? '--'}</Descriptions.Item>
 							<Descriptions.Item label='Số lượng ngày'>{record?.soLuongNgay ?? '--'}</Descriptions.Item>
@@ -84,11 +106,22 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 					</>
 				) : (
 					<>
-						<Col xs={24}>
-							<Form.Item name='hoatDong' label='Hoạt động' rules={[...rules.required, ...rules.text]}>
-								<Input placeholder='Nhập hoạt động' />
-							</Form.Item>
+						<Col span={24}>
+							<Checkbox checked={checkBox} onChange={(val) => setCheckBox(val.target.checked)}>
+								Phụ lục số 05 (quy chế chi tiêu nội bộ)
+							</Checkbox>
 						</Col>
+
+						{!checkBox ? (
+							<Col xs={24}>
+								<Form.Item name='hoatDong' label='Hoạt động' rules={[...rules.required, ...rules.text]}>
+									<Input placeholder='Nhập hoạt động' />
+								</Form.Item>
+							</Col>
+						) : (
+							<ThongTinChi form={form} />
+						)}
+
 						<Col xs={24}>
 							<Form.Item name='donViTinh' label='Đơn vị tính'>
 								<Input placeholder='Nhập đơn vị tính' />
@@ -127,6 +160,7 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 						<Col xs={24} md={12}>
 							<Form.Item name='dinhMuc' label='Định mức (VNĐ)' rules={[...rules.required]}>
 								<InputNumber
+									disabled={checkBox === true}
 									formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
 									style={{ width: '100%' }}
 									placeholder='Nhập định mức'
