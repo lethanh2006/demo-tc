@@ -102,13 +102,13 @@ const FormItemDuToanKinhPhi = (props: {
 	const columns: IColumn<KeHoachNam.IDuToanKinhPhi & { index: number }>[] = [
 		{
 			title: 'Hoạt động',
-			dataIndex: 'idThongTinChiKeHoachHoatDong',
+			dataIndex: 'hoatDong',
 			width: 180,
 			render: (val, rec) =>
 				!!rec?.idThongTinChiKeHoachHoatDong ? (
 					<ExpandText>{rec?.thongTinChiKeHoachHoatDong?.chiKeHoachHoatDong?.tenKeHoach}</ExpandText>
 				) : (
-					<ExpandText>{rec?.hoatDong}</ExpandText>
+					<ExpandText>{val}</ExpandText>
 				),
 			onCell,
 		},
