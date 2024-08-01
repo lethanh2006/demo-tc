@@ -3,7 +3,7 @@ import { doiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
 import rules from '@/utils/rules';
 import { genExcelFile, resetFieldsForm } from '@/utils/utils';
 import { DownloadOutlined } from '@ant-design/icons';
-import { Button, Form, Modal, Spin } from 'antd';
+import { Button, Col, Form, Modal, Row, Spin } from 'antd';
 import fileDownload from 'js-file-download';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
@@ -44,25 +44,23 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 		>
 			<Spin spinning={loading}>
 				<Form form={form} layout='vertical' onFinish={onFinish}>
-					<Form.Item name={'file'} rules={[...rules.fileRequired, ...rules.required]}>
-						<UploadFile
-							drag
-							otherProps={{
-								accept: '.xls, .xlsx',
-								maxCount: 1,
-								multiple: false,
-								showUploadList: { showDownloadIcon: false },
-							}}
-						/>
-					</Form.Item>
-					<div>
-						Tải biểu mẫu:{' '}
-						<a onClick={() => onDownloadTemplate()} href='#!'>
-							<DownloadOutlined /> Tải xuống
-						</a>
-					</div>
+					<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+						<Col span={24}>
+							<Form.Item name='file' label='Tập tin' rules={[...rules.fileRequired]}>
+								<UploadFile drag />
+							</Form.Item>
+						</Col>
 
-					<div className='form-footer' style={{ marginTop: 18 }}>
+						<Col span={24} style={{ textAlign: 'center', margin: '8px auto 12px' }}>
+							<i>Sử dụng tập dữ liệu mẫu để việc xử lý được thực hiện nhanh chóng và chính xác</i>
+							<br />
+							<Button icon={<DownloadOutlined />} type='link' onClick={() => onDownloadTemplate()}>
+								Tải tập tin mẫu
+							</Button>
+						</Col>
+					</Row>
+
+					<div className='form-footer'>
 						<Button type='primary' htmlType='submit'>
 							Xác nhận
 						</Button>
