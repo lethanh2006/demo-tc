@@ -50,7 +50,6 @@ const KeHoachHoatDongPage = () => {
 		setEdit,
 		setIsView,
 		setVisibleForm,
-		handleView,
 		setRecord,
 		setVisibleGuiChuyenVien,
 		xacNhanXuLyKHHĐModel,
@@ -94,7 +93,15 @@ const KeHoachHoatDongPage = () => {
 		);
 
 	const onCell = (record: KeHoachNam.IKeHoachHoatDong) => ({
-		onClick: () => handleView(record),
+		onClick: () => {
+			getByIdModel(record?._id, true)
+				.then(() => {
+					setEdit(false);
+					setIsView(true);
+					setVisibleForm(true);
+				})
+				.catch((err) => console.log(err));
+		},
 		style: { cursor: 'pointer' },
 	});
 
