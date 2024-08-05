@@ -267,7 +267,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 									setRecDotThu(danhSachDotThu.find((item) => item._id === val));
 								}}
 								style={{ width: 300 }}
-								// allowClear
+								allowClear
 								isSetRecord
 								condition={{ maHocKy: recHocKy?.ma }}
 							/>
