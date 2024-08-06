@@ -1,23 +1,22 @@
-import FormWaiting from '@/components/Loading/FormWaiting';
 import MyDatePicker from '@/components/MyDatePicker';
 import TinyEditor from '@/components/TinyEditor';
 import UploadFile from '@/components/Upload/UploadFile';
+import SelectKhoaSinhVien from '@/pages/DaoTao/KhoaSinhVien/Select';
+import SelectLopHanhChinhDebounce from '@/pages/DaoTao/LopHanhChinh/SelectDebounce';
+import SelectLopHocPhanDebounce from '@/pages/DaoTao/LopHocPhan/SelectDebounce';
+import SelectNganhCoSo from '@/pages/DaoTao/Nganh/Select';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
-import { EReceiverType, LoaiDoiTuongThongBao } from '@/services/ThongBao/constant';
+import { EReceiverType, ESourceTypeNotification, LoaiDoiTuongThongBao } from '@/services/ThongBao/constant';
 import { type ThongBao } from '@/services/ThongBao/typing';
 import { EVaiTroBieuMau, TenVaiTroBieuMau } from '@/services/TienIch/constant';
 import { buildUpLoadFile, buildUpLoadMultiFile } from '@/services/uploadFile';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
-import { Button, Card, Col, Form, Input, Modal, Row, Segmented, Select, Tabs, message } from 'antd';
+import { Button, Card, Col, Form, Input, Row, Segmented, Select, Tabs, message } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
-import TableSelectUser from './TableSelect';
 import GroupTagVaiTro from './GroupTagVaiTro';
-import SelectKhoaSinhVien from '@/pages/DaoTao/KhoaSinhVien/Select';
-import SelectLopHanhChinhDebounce from '@/pages/DaoTao/LopHanhChinh/SelectDebounce';
-import SelectLopHocPhanDebounce from '@/pages/DaoTao/LopHocPhan/SelectDebounce';
-import SelectNganhCoSo from '@/pages/DaoTao/Nganh/Select';
+import TableSelectUser from './TableSelect';
 
 const FormThongBao = (props: any) => {
 	const [form] = Form.useForm();
@@ -51,13 +50,6 @@ const FormThongBao = (props: any) => {
 		if (formSubmiting) return;
 		setFormSubmiting(true);
 		try {
-			FormWaiting('Đang xử lý dữ liệu');
-			const imageUrl = await buildUpLoadFile(values, 'imageUrl');
-			const taiLieuDinhKem = await buildUpLoadMultiFile(values, 'taiLieuDinhKem');
-			values.imageUrl = imageUrl;
-			values.taiLieuDinhKem = taiLieuDinhKem;
-			setFormSubmiting(false);
-
 			if (receiverType !== EReceiverType.All) values.filter[`id${receiverType}`] = values.danhSachDoiTuong;
 			delete values.danhSachDoiTuong;
 			if (loaiNguoiDung === EReceiverType.User) {
@@ -71,9 +63,17 @@ const FormThongBao = (props: any) => {
 					message.warn('Vui lòng chọn người nhận');
 					return;
 				}
+
+				const imageUrl = await buildUpLoadFile(values, 'imageUrl');
+				const taiLieuDinhKem = await buildUpLoadMultiFile(values, 'taiLieuDinhKem');
+				values.imageUrl = imageUrl;
+				values.taiLieuDinhKem = taiLieuDinhKem;
+				setFormSubmiting(false);
+
 				// delete values.filter;
 			}
 			values.notificationInternal = false;
+			values.sourceType = ESourceTypeNotification.TAI_CHINH;
 			delete values.loaiNguoiDung;
 
 			if (edit) {
@@ -94,7 +94,6 @@ const FormThongBao = (props: any) => {
 			console.log(er);
 		} finally {
 			setFormSubmiting(false);
-			Modal.destroyAll();
 		}
 	};
 

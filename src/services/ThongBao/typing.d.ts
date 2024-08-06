@@ -35,6 +35,38 @@ declare module ThongBao {
 		metadata?: TNotificationSource;
 	}
 
+	export interface IUser {
+		ssoId: string;
+		code: string;
+		// firstname: string;
+		// lastname: string;
+		fullname: string;
+		username: string;
+		email: string;
+		email365: string;
+		maKhoaSinhVien: string;
+		maNganh: string;
+		vaiTro?: EVaiTroBieuMau;
+		tenLopHanhChinh?: string;
+		trangThaiSinhVien?: string;
+		tenKhoaSinhVien?: string;
+		tenNganh?: string;
+
+		danToc?: string;
+		maDonVi?: string;
+		tenDonVi?: string;
+		idDonVi?: string;
+		trangThaiLamViec?: string;
+		gioiTinh?: string;
+	}
+
+	export type TReceiver = {
+		ssoId: string;
+		username: string;
+		fullname: string;
+		read?: boolean;
+	};
+
 	export type TNotificationSource = {
 		entityId?: string;
 		entitySource?: ENotificationSource;
