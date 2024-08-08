@@ -63,15 +63,14 @@ const FormThongBao = (props: any) => {
 					message.warn('Vui lòng chọn người nhận');
 					return;
 				}
-
-				const imageUrl = await buildUpLoadFile(values, 'imageUrl');
-				const taiLieuDinhKem = await buildUpLoadMultiFile(values, 'taiLieuDinhKem');
-				values.imageUrl = imageUrl;
-				values.taiLieuDinhKem = taiLieuDinhKem;
-				setFormSubmiting(false);
-
-				// delete values.filter;
 			}
+			// delete values.filter;
+			const imageUrl = await buildUpLoadFile(values, 'imageUrl');
+			const taiLieuDinhKem = await buildUpLoadMultiFile(values, 'taiLieuDinhKem');
+			values.imageUrl = imageUrl;
+			values.taiLieuDinhKem = taiLieuDinhKem;
+			setFormSubmiting(false);
+
 			values.notificationInternal = false;
 			values.sourceType = ESourceTypeNotification.TAI_CHINH;
 			delete values.loaiNguoiDung;
