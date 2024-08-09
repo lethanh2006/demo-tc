@@ -43,8 +43,18 @@ import StatKeHoachHoatDong from './components/Stat';
 
 const KeHoachHoatDongPage = () => {
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
-	const { getModel, page, limit, handleView, handleEdit, setRecord, setVisibleGuiChuyenVien, xacNhanXuLyKHHĐModel } =
-		useModel('kehoachnam.kehoachhoatdong');
+	const {
+		getModel,
+		page,
+		limit,
+		setEdit,
+		setIsView,
+		setVisibleForm,
+		setRecord,
+		setVisibleGuiChuyenVien,
+		xacNhanXuLyKHHĐModel,
+		getByIdModel,
+	} = useModel('kehoachnam.kehoachhoatdong');
 	const { thongKeTrangThaiKinhPhiModel } = useModel('kehoachnam.dutoankinhphi');
 	const { getThongTinCaNhan, dataUser } = useModel('tochucnhansu.nhansu');
 	const [visibleDuyet, setVisibleDuyet] = useState<boolean>(false);
@@ -83,7 +93,15 @@ const KeHoachHoatDongPage = () => {
 		);
 
 	const onCell = (record: KeHoachNam.IKeHoachHoatDong) => ({
-		onClick: () => handleView(record),
+		onClick: () => {
+			getByIdModel(record?._id, true)
+				.then(() => {
+					setEdit(false);
+					setIsView(true);
+					setVisibleForm(true);
+				})
+				.catch((err) => console.log(err));
+		},
 		style: { cursor: 'pointer' },
 	});
 
@@ -287,7 +305,15 @@ const KeHoachHoatDongPage = () => {
 								<ButtonExtend
 									tooltip='Chỉnh sửa'
 									disabled={!isChinhSua}
-									onClick={() => handleEdit(record)}
+									onClick={() => {
+										getByIdModel(record?._id, true)
+											.then(() => {
+												setEdit(true);
+												setIsView(false);
+												setVisibleForm(true);
+											})
+											.catch((err) => console.log(err));
+									}}
 									type='link'
 									icon={<EditOutlined />}
 								/>

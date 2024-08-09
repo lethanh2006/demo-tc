@@ -20,13 +20,15 @@ export const LoaiDoiTuongThongBao: Partial<Record<EReceiverType, string>> = {
 };
 
 export enum ESourceTypeNotification {
-	SLINK = 'Slink',
-	TAI_CHINH = 'Tài chính',
+	SLINK = 'SLINK',
+	TAI_CHINH = 'TAI_CHINH',
 	QLDT = 'QLDT',
-	VPS = 'Văn phòng số',
-	CTSV = 'Công tác sinh viên',
+	VPS = 'VAN_PHONG_SO',
+	CTSV = 'CONG_TAC_SINH_VIEN',
 	TCNS = 'TCNS',
-	KHAO_THI = 'Khảo thí',
+	KHAO_THI = 'KHAO_THI',
+	NOTIFICATION = 'NOTIFICATION',
+	PORTAL = 'PORTAL',
 }
 
 /** Danh mục tất cả các loại thông báo */

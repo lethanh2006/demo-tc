@@ -150,18 +150,19 @@ const ChartLoaiKhoanThu = (
 								otherOptions={{
 									chart: {
 										stacked: true,
+										stackType: '100%',
 									},
 									yaxis: {
 										labels: { formatter: (val) => tienVietNamRutGon(val, '') },
 									},
-									plotOptions: { bar: { columnWidth: '20%' } },
+									plotOptions: { bar: { columnWidth: '10%' } },
 									responsive: [
 										{
 											breakpoint: 1600,
 											options: {
 												plotOptions: {
 													bar: {
-														columnWidth: '40%',
+														columnWidth: '20%',
 													},
 												},
 											},

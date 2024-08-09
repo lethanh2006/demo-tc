@@ -194,14 +194,7 @@ const DoiSoatThanhToanPage = () => {
 				}}
 			/>
 
-			<ModalKiemTraSoDu
-				visible={visibleKiemTra}
-				onCancel={() => setVisibleKiemTra(false)}
-				onOk={() => {
-					getData();
-					setVisibleKiemTra(false);
-				}}
-			/>
+			<ModalKiemTraSoDu visible={visibleKiemTra} onCancel={() => setVisibleKiemTra(false)} />
 		</Card>
 	);
 };

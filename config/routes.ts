@@ -234,25 +234,25 @@
 					},
 				],
 			},
-      {
-        path: './quyet-toan-luong-tang-them',
-        name: 'QuyetToan',
-        // access: 'accessFilter',
-        // maChucNang: 'tai-chinh|chi|luong-tang-them',
-        // component: './BangLuong/PhaseSecond',
-        routes: [
-          {
-            path: './',
-            component: './BangLuong/QuyetToan',
-            hideInMenu: true,
-          },
-          {
-            path: './:id',
-            hideInMenu: true,
-            component: './BangLuong/$id.tsx',
-          },
-        ],
-      },
+			{
+				path: './quyet-toan-luong-tang-them',
+				name: 'QuyetToan',
+				// access: 'accessFilter',
+				// maChucNang: 'tai-chinh|chi|luong-tang-them',
+				// component: './BangLuong/PhaseSecond',
+				routes: [
+					{
+						path: './',
+						component: './BangLuong/QuyetToan',
+						hideInMenu: true,
+					},
+					{
+						path: './:id',
+						hideInMenu: true,
+						component: './BangLuong/$id.tsx',
+					},
+				],
+			},
 			{
 				name: 'PhanCongChuyenVienKHHĐ',
 				path: './phan-cong-chuyen-vien',
@@ -418,9 +418,20 @@
 			{
 				name: 'KhoanChi',
 				path: './khoan-chi',
-				access: 'accessFilter',
-				maChucNang: 'tai-chinh|bang-luong|khoan-chi',
-				component: './TaiChinh/Chi/KhoanChi',
+				routes: [
+					{
+						name: 'KhoanChi',
+						path: './khoan-chi',
+						access: 'accessFilter',
+						maChucNang: 'tai-chinh|bang-luong|khoan-chi',
+						component: './TaiChinh/Chi/KhoanChi',
+					},
+					{
+						name: 'KeHoachHoatDong',
+						path: './ke-hoach-hoat-dong',
+						component: './TaiChinh/Chi/KeHoachHoatDong',
+					},
+				],
 			},
 		],
 	},

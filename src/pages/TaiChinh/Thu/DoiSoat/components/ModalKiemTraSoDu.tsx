@@ -1,6 +1,7 @@
 import UploadFile from '@/components/Upload/UploadFile';
 import rules from '@/utils/rules';
-import { resetFieldsForm } from '@/utils/utils';
+import { genExcelFile, resetFieldsForm } from '@/utils/utils';
+import { DownloadOutlined } from '@ant-design/icons';
 import { Button, Col, Form, Modal, Row } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -13,6 +14,10 @@ const ModalKiemTraSoDu = (props: { visible: boolean; onCancel: () => void }) => 
 	useEffect(() => {
 		if (!visible) resetFieldsForm(form);
 	}, [visible]);
+
+	const onExportTemplate = () => {
+		genExcelFile([['Mã sinh viên']], 'Biểu mẫu kiểm tra số dư.xlsx');
+	};
 
 	const onFinish = (values: any) => {
 		const file = values.file.fileList?.[0]?.originFileObj;
@@ -37,6 +42,14 @@ const ModalKiemTraSoDu = (props: { visible: boolean; onCancel: () => void }) => 
 						<Form.Item name='file' label='Tập tin' rules={[...rules.fileRequired]}>
 							<UploadFile drag />
 						</Form.Item>
+					</Col>
+
+					<Col span={24} style={{ textAlign: 'center', margin: '8px auto 12px' }}>
+						<i>Sử dụng tập dữ liệu mẫu để việc xử lý được thực hiện nhanh chóng và chính xác</i>
+						<br />
+						<Button icon={<DownloadOutlined />} type='link' onClick={() => onExportTemplate()}>
+							Tải tập tin mẫu
+						</Button>
 					</Col>
 				</Row>
 
