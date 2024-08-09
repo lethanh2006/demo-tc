@@ -25,6 +25,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 	const mucChi = Form.useWatch('mucChi', form);
 	const heSoDanhGia = Form.useWatch('heSoDanhGia', form);
 	const soThangDuocHuong = Form.useWatch('soThangDuocHuong', form);
+	const truyLinh = Form.useWatch('truyLinh', form);
 
 	const tongHeSoPhuCap =
 		record?.phuCap && record?.phuCap?.length > 0
@@ -62,10 +63,10 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 	useEffect(() => {
 		if (tyLe && mucChi) {
 			form.setFieldsValue({
-				thanhTien: Math.round((mucChi * (tongHeSoPhuCap + heSoDanhGia) * tyLe * soThangDuocHuong) / 100),
+				thanhTien: Math.round((mucChi * (tongHeSoPhuCap + heSoDanhGia) * tyLe * soThangDuocHuong) / 100 + truyLinh),
 			});
 		}
-	}, [tyLe, mucChi, soThangDuocHuong, heSoDanhGia]);
+	}, [tyLe, mucChi, soThangDuocHuong, heSoDanhGia, truyLinh, record]);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -82,6 +83,14 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 	useEffect(() => {
 		getAllPhuCap();
 	}, []);
+
+	// useEffect(() => {
+	//   if (truyLinh !== undefined) {
+	//     form.setFieldsValue({
+	//       thanhTien: (record?.thanhTien??0) - record?.truyLinh + truyLinh,
+	//     });
+	//   }
+	// }, [truyLinh,record]);
 
 	return (
 		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
@@ -175,6 +184,17 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 								max={100}
 								step={0.1}
 								placeholder={'Số tháng được hưởng'}
+							/>
+						</Form.Item>
+					</Col>
+					<Col sm={24} xl={12}>
+						<Form.Item name={'truyLinh'} label={'Truy lĩnh'}>
+							<InputNumber
+								disabled={isView}
+								style={{ width: '100%' }}
+								formatter={inputFormat}
+								parser={inputParse}
+								placeholder={'Truy lĩnh'}
 							/>
 						</Form.Item>
 					</Col>

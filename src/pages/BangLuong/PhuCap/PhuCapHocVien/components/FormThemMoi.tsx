@@ -1,13 +1,13 @@
 import { Button, Card, Col, Divider, Form, Input, InputNumber, Row } from 'antd';
 import { useModel } from 'umi';
-import {inputFormat, inputFormatLamTron, inputParse, resetFieldsForm} from '@/utils/utils';
+import { inputFormat, inputFormatLamTron, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useEffect, useState } from 'react';
 import { AutoCompleteCanBo } from '@/pages/ToChucNhanSu/NhanSu/Select';
 import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import moment from 'moment';
 import { SettingKey } from '@/services/Setting/constants';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import _ from "lodash";
+import _ from 'lodash';
 
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
@@ -25,6 +25,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 	const tienPhuCap = Form.useWatch('tienPhuCap', form);
 	const soThangDuocHuong = Form.useWatch('soThangDuocHuong', form);
 	const tyLe = Form.useWatch('tyLe', form);
+	const truyLinh = Form.useWatch('truyLinh', form);
 
 	const getDataDinhMuc = () => {
 		fetchSettingMapModel(SettingKey.LUONG_CO_BAN).then(() => {
@@ -45,7 +46,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 		} catch (e) {
 			console.log(e);
 		}
-	},200);
+	}, 200);
 
 	// useEffect(() => {
 	// 	if (heSoLuong || heSoPhuCap) {
@@ -68,6 +69,14 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 		if (!settingMap?.LUONG_CO_BAN?.value) getDataDinhMuc();
 		else setLuongCoBan(settingMap?.LUONG_CO_BAN?.value);
 	}, [edit, isView, visibleForm]);
+
+	useEffect(() => {
+		if (truyLinh !== undefined) {
+			form.setFieldsValue({
+				thanhTien: Math.round((record?.thanhTien??0) - record?.truyLinh + truyLinh),
+			});
+		}
+	}, [truyLinh,record]);
 
 	return (
 		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
@@ -193,6 +202,17 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 								max={100}
 								step={0.1}
 								placeholder={'Số tháng được hưởng'}
+							/>
+						</Form.Item>
+					</Col>
+					<Col sm={24} xl={12}>
+						<Form.Item name={'truyLinh'} label={'Truy lĩnh'}>
+							<InputNumber
+								disabled={isView}
+								style={{ width: '100%' }}
+								formatter={inputFormat}
+								parser={inputParse}
+								placeholder={'Truy lĩnh'}
 							/>
 						</Form.Item>
 					</Col>

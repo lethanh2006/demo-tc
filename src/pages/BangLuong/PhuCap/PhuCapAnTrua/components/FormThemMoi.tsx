@@ -7,7 +7,7 @@ import { AutoCompleteCanBo } from '@/pages/ToChucNhanSu/NhanSu/Select';
 import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import { SettingKey } from '@/services/Setting/constants';
 import moment from 'moment';
-import _ from "lodash";
+import _ from 'lodash';
 
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const { getData } = props;
@@ -20,6 +20,8 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 
 	const tyLe = Form.useWatch('tyLe', form);
 	const dinhMuc = Form.useWatch('dinhMuc', form);
+	const truyLinh = Form.useWatch('truyLinh', form);
+	const thanhTien = Form.useWatch('thanhTien', form);
 
 	const getDataDinhMuc = () => {
 		fetchSettingMapModel(SettingKey.PHU_CAP_AN_TRUA).then(() => {
@@ -39,7 +41,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 		} catch (e) {
 			console.log(e);
 		}
-	},200);
+	}, 200);
 
 	// useEffect(() => {
 	// 	if (tyLe && dinhMuc) {
@@ -58,6 +60,14 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 			else form.setFieldsValue({ dinhMuc: settingMap?.PHU_CAP_AN_TRUA?.value?.dinhMuc });
 		}
 	}, [edit, isView, visibleForm]);
+
+	useEffect(() => {
+		if (truyLinh !== undefined) {
+			form.setFieldsValue({
+        thanhTien: Math.round((record?.thanhTien??0) - record?.truyLinh + truyLinh),
+			});
+		}
+	}, [truyLinh,record]);
 
 	return (
 		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
@@ -146,9 +156,20 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'thanhTien'} label={'Tổng tiền'}>
+						<Form.Item name={'truyLinh'} label={'Truy lĩnh'}>
 							<InputNumber
 								disabled={isView}
+								style={{ width: '100%' }}
+								formatter={inputFormat}
+								parser={inputParse}
+								placeholder={'Truy lĩnh'}
+							/>
+						</Form.Item>
+					</Col>
+					<Col sm={24} xl={12}>
+						<Form.Item name={'thanhTien'} label={'Tổng tiền'}>
+							<InputNumber
+								disabled={isView || record?.thanhTien !== undefined}
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
