@@ -63,9 +63,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 	useEffect(() => {
 		if (tyLe && mucChi) {
 			form.setFieldsValue({
-				thanhTien: Math.round(
-					(mucChi * (tongHeSoPhuCap + heSoDanhGia) * tyLe * soThangDuocHuong) / 100 - record?.truyLinh + truyLinh,
-				),
+				thanhTien: Math.round((mucChi * (tongHeSoPhuCap + heSoDanhGia) * tyLe * soThangDuocHuong) / 100 + truyLinh),
 			});
 		}
 	}, [tyLe, mucChi, soThangDuocHuong, heSoDanhGia, truyLinh, record]);
