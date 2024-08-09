@@ -1,5 +1,5 @@
 import { type EVaiTroBieuMau } from '../TienIch/constant';
-import type { ENotificationSource, ESourceTypeNotification } from './constant';
+import type { ENotificationSource, ESourceTypeNotification, NotificationType } from './constant';
 import { type EReceiverType } from './constant';
 
 declare module ThongBao {
@@ -8,6 +8,7 @@ declare module ThongBao {
 		title: string;
 		senderName: string;
 		sender?: string;
+		type?: NotificationType;
 		description?: string;
 		content?: string;
 		imageUrl?: string;
