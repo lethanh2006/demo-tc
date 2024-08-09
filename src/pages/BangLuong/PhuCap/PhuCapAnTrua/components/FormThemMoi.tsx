@@ -64,7 +64,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 	useEffect(() => {
 		if (truyLinh !== undefined) {
 			form.setFieldsValue({
-        thanhTien: (record?.thanhTien??0) - record?.truyLinh + truyLinh,
+        thanhTien: Math.round((record?.thanhTien??0) - record?.truyLinh + truyLinh),
 			});
 		}
 	}, [truyLinh,record]);
