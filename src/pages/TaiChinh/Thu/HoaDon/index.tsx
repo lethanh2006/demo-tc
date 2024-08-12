@@ -253,8 +253,13 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						Tất toán công nợ
 					</ButtonExtend>,
 
-					<ButtonExtend key='3' icon={<ImportOutlined />} onClick={() => setVisibleCloseBill(true)}>
-						Nhập phiếu thu đóng
+					<ButtonExtend
+						key='3'
+						icon={<ImportOutlined />}
+						onClick={() => setVisibleCloseBill(true)}
+						title='Đóng phiếu thu theo danh sách'
+					>
+						Đóng phiếu thu
 					</ButtonExtend>,
 				]}
 			>
