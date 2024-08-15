@@ -27,9 +27,14 @@ declare module UuDaiThanhToan {
 		userCode: string;
 		userFullname: string;
 
+		maNamHoc: string;
+		tongTienUuDai: number;
+		soLanApDungToiDa: number;
+
+		idDotThuTruocHocPhi?: string;
 		daSuDung: boolean;
 		thoiGianSuDung?: string;
-		idTransaction?: string;
+		transactionId?: string;
 		idDotThu?: string;
 		dotThu?: DotThu.IRecord;
 

@@ -1,8 +1,8 @@
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import type { IColumn } from '@/components/Table/typing';
-import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/Select';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
+import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined } from '@ant-design/icons';
 import { Popconfirm, Space } from 'antd';
 import moment from 'moment';
@@ -60,6 +60,26 @@ const UuDaiUserPage = (props: { idDotThu?: string }) => {
 			render: (val) => val && moment(val).format('DD/MM/YYYY'),
 		},
 		{
+			title: 'Năm học áp dụng',
+			dataIndex: 'maNamHoc',
+			align: 'center',
+			width: 120,
+			filterType: 'string',
+		},
+		{
+			title: 'Số lần áp dụng',
+			dataIndex: 'soLanApDungToiDa',
+			align: 'center',
+			width: 80,
+		},
+		{
+			title: 'Tổng tiền ưu đãi tối đa',
+			dataIndex: 'tongTienUuDai',
+			align: 'right',
+			width: 140,
+			render: (val) => val && `${inputFormat(val ?? 0)} VND`,
+		},
+		{
 			title: 'Sử dụng',
 			dataIndex: 'thoiGianSuDung',
 			align: 'center',
@@ -69,15 +89,6 @@ const UuDaiUserPage = (props: { idDotThu?: string }) => {
 			render: (val, rec) =>
 				val ? moment(val).format('HH:mm DD/MM/YYYY') : rec.daSuDung ? 'Đã sử dụng' : <i>Chưa sử dụng</i>,
 		},
-		// {
-		// 	title: 'Đợt thu',
-		// 	dataIndex: 'idDotThu',
-		// 	width: 160,
-		// 	filterType: 'customselect',
-		// 	filterCustomSelect: <SelectDotThu multiple allowClear />,
-		// 	render: (val, rec) => rec.dotThu?.tenDot ?? '',
-		// 	hide: !!idDotThu,
-		// },
 		{
 			title: 'Thao tác',
 			align: 'center',
