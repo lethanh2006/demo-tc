@@ -128,7 +128,7 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 						<div>
 							<div style={{ textAlign: 'left' }}>
 								<span>
-									Mã sinh viên: <b>{record?.userCode ?? ''}</b>
+									Mã sinh viên/CCCD: <b>{record?.userCode ?? ''}</b>
 								</span>
 								<br />
 								<span>

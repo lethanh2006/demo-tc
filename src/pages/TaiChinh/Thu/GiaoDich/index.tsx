@@ -79,7 +79,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			filterType: 'string',
 		},
 		{
-			title: 'Mã SV',
+			title: 'Mã SV/CCCD',
 			dataIndex: 'userCode',
 			width: 120,
 			align: 'center',
@@ -135,7 +135,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		{
 			title: 'Hình thức',
 			dataIndex: 'paymentType',
-			width: 120,
+			width: 140,
 			filterType: 'select',
 			filterData: Object.values(ETransactionPaymentType)?.map((val) => ({
 				label: transactionPaymentLabel[val],
