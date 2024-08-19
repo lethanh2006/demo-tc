@@ -6,7 +6,12 @@ import SelectLopHanhChinhDebounce from '@/pages/DaoTao/LopHanhChinh/SelectDeboun
 import SelectLopHocPhanDebounce from '@/pages/DaoTao/LopHocPhan/SelectDebounce';
 import SelectNganhCoSo from '@/pages/DaoTao/Nganh/Select';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
-import { EReceiverType, ESourceTypeNotification, LoaiDoiTuongThongBao } from '@/services/ThongBao/constant';
+import {
+	EReceiverType,
+	ESourceTypeNotification,
+	LoaiDoiTuongThongBao,
+	NotificationType,
+} from '@/services/ThongBao/constant';
 import { type ThongBao } from '@/services/ThongBao/typing';
 import { EVaiTroBieuMau, TenVaiTroBieuMau } from '@/services/TienIch/constant';
 import { buildUpLoadFile, buildUpLoadMultiFile } from '@/services/uploadFile';
@@ -72,6 +77,7 @@ const FormThongBao = (props: any) => {
 			setFormSubmiting(false);
 
 			values.notificationInternal = false;
+			values.type = NotificationType.ONESIGNAL;
 			values.sourceType = ESourceTypeNotification.TAI_CHINH;
 			delete values.loaiNguoiDung;
 

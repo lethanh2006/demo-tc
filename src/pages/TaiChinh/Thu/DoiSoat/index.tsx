@@ -57,7 +57,7 @@ const DoiSoatThanhToanPage = () => {
 
 	const columns: IColumn<DoiSoatThanhToan.IBalance>[] = [
 		{
-			title: 'Mã SV',
+			title: 'Mã SV/CCCD',
 			dataIndex: 'userCode',
 			width: 120,
 			filterType: 'string',

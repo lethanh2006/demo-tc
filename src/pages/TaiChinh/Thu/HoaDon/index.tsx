@@ -78,11 +78,11 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			dataIndex: 'identityCode',
 			align: 'center',
 			filterType: 'string',
-			width: 120,
+			width: 130,
 		},
 		{
-			title: 'Mã SV',
-			width: 120,
+			title: 'Mã SV/CCCD',
+			width: 130,
 			dataIndex: 'userCode',
 			align: 'center',
 			filterType: 'string',
@@ -154,6 +154,12 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			title: 'Lớp',
 			width: 100,
 			dataIndex: 'userLopHanhChinh',
+			filterType: 'string',
+		},
+		{
+			title: 'Mã ngành',
+			width: 120,
+			dataIndex: 'userMaNganh',
 			filterType: 'string',
 		},
 		{
@@ -253,8 +259,13 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						Tất toán công nợ
 					</ButtonExtend>,
 
-					<ButtonExtend key='3' icon={<ImportOutlined />} onClick={() => setVisibleCloseBill(true)}>
-						Nhập phiếu thu đóng
+					<ButtonExtend
+						key='3'
+						icon={<ImportOutlined />}
+						onClick={() => setVisibleCloseBill(true)}
+						title='Đóng phiếu thu theo danh sách'
+					>
+						Đóng phiếu thu
 					</ButtonExtend>,
 				]}
 			>

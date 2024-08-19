@@ -16,15 +16,16 @@ import {
 	transactionType,
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { BankOutlined, CheckOutlined, CloseOutlined } from '@ant-design/icons';
+import { BankOutlined, CheckOutlined, CloseOutlined, DollarOutlined } from '@ant-design/icons';
 import { Button, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import ConfirmHuyGiaoDich from './components/ConfirmHuy';
+import Form from './components/Form';
 import ModalAcceptRefund from './components/ModalAcceptRefund';
 import ModalDoiSoatNganHang from './components/ModalDoiSoatNganHang';
-import Form from './components/Form';
+import ModalThanhToanNganHang from '../HoaDon/ThanhToanKTM/ModalThanhToanNganHang';
 
 const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?: boolean; isHoanTien?: boolean }) => {
 	const { getModel, page, limit, filters, setFilters, setRecord, setSelectedIds, selectedIds } =
@@ -33,6 +34,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 	const [kieuThanhToan, setKieuThanhToan] = useState<ETransactionType | undefined>(ETransactionType.DEPOSIT);
 	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
 	const [visibleAccept, setVisibleAccept] = useState<boolean>(false);
+	const [visibleThanhToan, setVisibleThanhToan] = useState<boolean>(false);
 	const { idDotThu, userSsoId, hideCard, isHoanTien } = props;
 	const filterDate = filters?.find(
 		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
@@ -63,6 +65,11 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		setVisibleAccept(true);
 	};
 
+	const onPay = (rec: GiaoDich.IRecord) => () => {
+		setRecord(rec);
+		setVisibleThanhToan(true);
+	};
+
 	const columns: IColumn<GiaoDich.IRecord>[] = [
 		{
 			title: 'Mã GD',
@@ -72,7 +79,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			filterType: 'string',
 		},
 		{
-			title: 'Mã SV',
+			title: 'Mã SV/CCCD',
 			dataIndex: 'userCode',
 			width: 120,
 			align: 'center',
@@ -128,7 +135,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		{
 			title: 'Hình thức',
 			dataIndex: 'paymentType',
-			width: 120,
+			width: 140,
 			filterType: 'select',
 			filterData: Object.values(ETransactionPaymentType)?.map((val) => ({
 				label: transactionPaymentLabel[val],
@@ -183,6 +190,15 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 						type='link'
 						onClick={onDelete(rec)}
 					/>
+				) : rec.type === ETransactionType.DEPOSIT ? (
+					<ButtonExtend
+						disabled={rec.status !== ETransactionStatus.PENDING}
+						icon={<DollarOutlined />}
+						tooltip='Thanh toán KTM'
+						className='btn-success'
+						type='link'
+						onClick={onPay(rec)}
+					/>
 				) : rec.type === ETransactionType.REFUND ? (
 					<ButtonExtend
 						disabled={rec.status !== ETransactionStatus.PENDING}
@@ -193,7 +209,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 						onClick={onAcceptRefund(rec)}
 					/>
 				) : null,
-			hide: kieuThanhToan === ETransactionType.INTERNAL,
+			hide: kieuThanhToan === ETransactionType.INTERNAL || kieuThanhToan === ETransactionType.WITHDRAW,
 		},
 	];
 
@@ -273,6 +289,14 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 				getData={() => {
 					getData();
 					setSelectedIds([]);
+				}}
+			/>
+
+			<ModalThanhToanNganHang
+				visible={visibleThanhToan}
+				onOk={() => {
+					getData();
+					setVisibleThanhToan(false);
 				}}
 			/>
 		</>

@@ -31,6 +31,11 @@ export enum ESourceTypeNotification {
 	PORTAL = 'PORTAL',
 }
 
+export enum NotificationType {
+	ONESIGNAL = 'OneSignalService',
+	EMAIL = 'Email',
+}
+
 /** Danh mục tất cả các loại thông báo */
 export enum ENotificationSource {
 	LOP_HANH_CHINH = 'LOP_HANH_CHINH',
