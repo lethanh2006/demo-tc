@@ -48,6 +48,8 @@ const DetailThongKe = ({
 		} else {
 			combinedArr.push({
 				...item1,
+				luong1: item1?.tongSo,
+				luong2: 0,
 				tongLuongMotVaHai: item1?.tongSo ?? 0,
 			});
 		}
@@ -59,6 +61,8 @@ const DetailThongKe = ({
 		if (!existsInArr1) {
 			combinedArr.push({
 				...item2,
+				luong1: 0,
+				luong2: item2.tongTien,
 				tongLuongMotVaHai: item2.tongTien,
 			});
 		}
@@ -206,7 +210,7 @@ const DetailThongKe = ({
 	return (
 		<Card
 			title={
-				<div style={{display:'flex',justifyContent:'space-between'}}>
+				<div style={{ display: 'flex', justifyContent: 'space-between' }}>
 					<Space style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 						<Space style={{ alignItems: 'center' }}>
 							<div>
@@ -248,9 +252,21 @@ const DetailThongKe = ({
 						<ColumnChart
 							height={320}
 							yLabel={['VND']}
-							yAxis={[combinedArr?.map((val) => val?.tongLuongMotVaHai)]}
+							// yAxis={[combinedArr?.map((val) => val?.tongLuongMotVaHai)]}
 							xAxis={combinedArr?.map((val) => `Tháng ${val?.thang}`)}
 							colors={['#27AE60', '#BA4A00', '#3498DB']}
+							series={[
+								{
+									name: 'Lương 1',
+									data: combinedArr.map((item) => item.luong1),
+									color: 'var(--ant-success-color)',
+								},
+								{
+									name: 'Lương 2',
+									data: combinedArr.map((item) => item?.luong2),
+									color: 'var(--ant-error-color)',
+								},
+							]}
 							otherOptions={{
 								chart: {
 									stacked: true,
@@ -282,93 +298,93 @@ const DetailThongKe = ({
 								},
 							}}
 						/>
-						<div style={{ textAlign: 'center', fontWeight: 'bold' }}>Tổng lương</div>
+						{/*<div style={{ textAlign: 'center', fontWeight: 'bold' }}>Tổng lương</div>*/}
 					</div>
 				</Col>
-				<Col span={12}>
-					<div>
-						<ColumnChart
-							height={320}
-							yLabel={['VND']}
-							yAxis={[dataLuong1?.map((val) => val?.tongSo)]}
-							xAxis={dataLuong1?.map((val) => `Tháng ${val?.thang}`)}
-							colors={['#BA4A00', '#BA4A00', '#3498DB']}
-							otherOptions={{
-								chart: {
-									stacked: true,
-								},
-								yaxis: {
-									labels: { formatter: (val) => tienVietNamRutGon(val, '') },
-								},
-								plotOptions: { bar: { columnWidth: '20%' } },
-								responsive: [
-									{
-										breakpoint: 1600,
-										options: {
-											plotOptions: {
-												bar: {
-													columnWidth: '40%',
-												},
-											},
-										},
-									},
-								],
-								legend: {
-									show: false,
-								},
-								tooltip: {
-									shared: true,
-									intersect: false,
-									inverseOrder: true,
-									y: { formatter: (val) => tienVietNam(val) },
-								},
-							}}
-						/>
-						<div style={{ textAlign: 'center', fontWeight: 'bold' }}>Lương 1</div>
-					</div>
-				</Col>
-				<Col span={12}>
-					<div>
-						<ColumnChart
-							height={320}
-							yLabel={['VND']}
-							yAxis={[dataLuong2?.map((val) => val?.tongTien)]}
-							xAxis={dataLuong2?.map((val) => `Tháng ${val?.thang}`)}
-							colors={['#3498DB', '#BA4A00', '#27AE60']}
-							otherOptions={{
-								chart: {
-									stacked: true,
-								},
-								yaxis: {
-									labels: { formatter: (val) => tienVietNamRutGon(val, '') },
-								},
-								plotOptions: { bar: { columnWidth: '20%' } },
-								responsive: [
-									{
-										breakpoint: 1600,
-										options: {
-											plotOptions: {
-												bar: {
-													columnWidth: '40%',
-												},
-											},
-										},
-									},
-								],
-								legend: {
-									show: false,
-								},
-								tooltip: {
-									shared: true,
-									intersect: false,
-									inverseOrder: true,
-									y: { formatter: (val) => tienVietNam(val) },
-								},
-							}}
-						/>
-						<div style={{ textAlign: 'center', fontWeight: 'bold' }}>Lương 2</div>
-					</div>
-				</Col>
+				{/*<Col span={12}>*/}
+				{/*	<div>*/}
+				{/*		<ColumnChart*/}
+				{/*			height={320}*/}
+				{/*			yLabel={['VND']}*/}
+				{/*			yAxis={[dataLuong1?.map((val) => val?.tongSo)]}*/}
+				{/*			xAxis={dataLuong1?.map((val) => `Tháng ${val?.thang}`)}*/}
+				{/*			colors={['#BA4A00', '#BA4A00', '#3498DB']}*/}
+				{/*			otherOptions={{*/}
+				{/*				chart: {*/}
+				{/*					stacked: true,*/}
+				{/*				},*/}
+				{/*				yaxis: {*/}
+				{/*					labels: { formatter: (val) => tienVietNamRutGon(val, '') },*/}
+				{/*				},*/}
+				{/*				plotOptions: { bar: { columnWidth: '20%' } },*/}
+				{/*				responsive: [*/}
+				{/*					{*/}
+				{/*						breakpoint: 1600,*/}
+				{/*						options: {*/}
+				{/*							plotOptions: {*/}
+				{/*								bar: {*/}
+				{/*									columnWidth: '40%',*/}
+				{/*								},*/}
+				{/*							},*/}
+				{/*						},*/}
+				{/*					},*/}
+				{/*				],*/}
+				{/*				legend: {*/}
+				{/*					show: false,*/}
+				{/*				},*/}
+				{/*				tooltip: {*/}
+				{/*					shared: true,*/}
+				{/*					intersect: false,*/}
+				{/*					inverseOrder: true,*/}
+				{/*					y: { formatter: (val) => tienVietNam(val) },*/}
+				{/*				},*/}
+				{/*			}}*/}
+				{/*		/>*/}
+				{/*		<div style={{ textAlign: 'center', fontWeight: 'bold' }}>Lương 1</div>*/}
+				{/*	</div>*/}
+				{/*</Col>*/}
+				{/*<Col span={12}>*/}
+				{/*	<div>*/}
+				{/*		<ColumnChart*/}
+				{/*			height={320}*/}
+				{/*			yLabel={['VND']}*/}
+				{/*			yAxis={[dataLuong2?.map((val) => val?.tongTien)]}*/}
+				{/*			xAxis={dataLuong2?.map((val) => `Tháng ${val?.thang}`)}*/}
+				{/*			colors={['#3498DB', '#BA4A00', '#27AE60']}*/}
+				{/*			otherOptions={{*/}
+				{/*				chart: {*/}
+				{/*					stacked: true,*/}
+				{/*				},*/}
+				{/*				yaxis: {*/}
+				{/*					labels: { formatter: (val) => tienVietNamRutGon(val, '') },*/}
+				{/*				},*/}
+				{/*				plotOptions: { bar: { columnWidth: '20%' } },*/}
+				{/*				responsive: [*/}
+				{/*					{*/}
+				{/*						breakpoint: 1600,*/}
+				{/*						options: {*/}
+				{/*							plotOptions: {*/}
+				{/*								bar: {*/}
+				{/*									columnWidth: '40%',*/}
+				{/*								},*/}
+				{/*							},*/}
+				{/*						},*/}
+				{/*					},*/}
+				{/*				],*/}
+				{/*				legend: {*/}
+				{/*					show: false,*/}
+				{/*				},*/}
+				{/*				tooltip: {*/}
+				{/*					shared: true,*/}
+				{/*					intersect: false,*/}
+				{/*					inverseOrder: true,*/}
+				{/*					y: { formatter: (val) => tienVietNam(val) },*/}
+				{/*				},*/}
+				{/*			}}*/}
+				{/*		/>*/}
+				{/*		<div style={{ textAlign: 'center', fontWeight: 'bold' }}>Lương 2</div>*/}
+				{/*	</div>*/}
+				{/*</Col>*/}
 			</Row>
 
 			<div>
