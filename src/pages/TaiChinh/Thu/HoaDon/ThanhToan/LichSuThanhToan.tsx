@@ -14,19 +14,21 @@ import {
 	transactionType,
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { CloseOutlined, CopyOutlined } from '@ant-design/icons';
+import { CloseOutlined, CopyOutlined, DollarOutlined } from '@ant-design/icons';
 import { Tag } from 'antd';
 import moment from 'moment';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ReactToPrint from 'react-to-print';
 import { useModel } from 'umi';
 import ConfirmHuyGiaoDich from '../../GiaoDich/components/ConfirmHuy';
+import ModalThanhToanNganHang from '../ThanhToanKTM/ModalThanhToanNganHang';
 import PrintBienLai from './PrintBienLai';
 
 const LichSuThanhToan = (props: { getData?: () => void }) => {
 	const { record: recHoaDon } = useModel('thu.hoadon');
 	const { getAllModel, danhSach, loading, setRecord, record } = useModel('thu.giaodich');
 	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
+	const [visibleThanhToan, setVisibleThanhToan] = useState<boolean>(false);
 	const { getData: getGiaoDich } = props;
 	const componentRef = useRef(null);
 
@@ -57,6 +59,11 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 	const onDelete = (rec: GiaoDich.IRecord) => () => {
 		setRecord(rec);
 		setVisibleCancel(true);
+	};
+
+	const onPay = (rec: GiaoDich.IRecord) => () => {
+		setRecord(rec);
+		setVisibleThanhToan(true);
 	};
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
@@ -134,6 +141,15 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 						type='link'
 						onClick={onDelete(rec)}
 					/>
+				) : rec.type === ETransactionType.DEPOSIT ? (
+					<ButtonExtend
+						disabled={rec.status !== ETransactionStatus.PENDING}
+						icon={<DollarOutlined />}
+						tooltip='Thanh toán KTM'
+						className='btn-success'
+						type='link'
+						onClick={onPay(rec)}
+					/>
 				) : null,
 		},
 	];
@@ -182,6 +198,14 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 				getData={() => {
 					getData();
 					if (getGiaoDich) getGiaoDich();
+				}}
+			/>
+
+			<ModalThanhToanNganHang
+				visible={visibleThanhToan}
+				onOk={() => {
+					getData();
+					setVisibleThanhToan(false);
 				}}
 			/>
 		</>
