@@ -15,3 +15,7 @@ export async function checkQuyenGiamDoc() {
 export async function getDetailData( thang: any, nam: any) {
   return axios.get(`${ipTaiChinh}/bang-luong/trang-thai-luong/${thang}/${nam}`);
 }
+
+export async function getThongTinLuong(nam: number, payload?: any) {
+  return axios.get(`${ipTaiChinh}/bang-luong/list-thang-duyet/${nam}`, { params: { ...payload } });
+}
