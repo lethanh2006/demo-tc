@@ -39,8 +39,11 @@ export type TableNhanSuRecord = Pick<ThongTinNhanSu.IRecord, '_id' | 'maCanBo' |
 const TongHopChiTiet = () => {
 	const [dataNhaSu, setDataNhanSu] = useState<TableNhanSuRecord[]>([]);
 
+  const [loading,setLoading]=useState<boolean>(false)
+
 	const getThongTinNhanSuModel = async () => {
 		try {
+      setLoading(true)
 			const res = await getAllNhanSu();
 			if (res) {
 				setDataNhanSu(res?.data?.data);
@@ -68,6 +71,9 @@ const TongHopChiTiet = () => {
 		} catch (e) {
 			console.log(e);
 		}
+    finally {
+      setLoading(false)
+    }
 	};
 
 	const onCell = (rec: TableNhanSuRecord) => ({
@@ -222,7 +228,7 @@ const TongHopChiTiet = () => {
 
 	return (
 		<Card title='Danh sách nhân sự'>
-			<TableStaticData addStt hasTotal data={dataNhaSu} columns={columns} />
+			<TableStaticData loading={loading} addStt hasTotal data={dataNhaSu} columns={columns} />
 		</Card>
 	);
 };
