@@ -1,4 +1,4 @@
-import { history, useModel } from 'umi';
+import { useModel } from 'umi';
 import { Button, Card, Col, Row, Space, Table, Tabs } from 'antd';
 import { LeftOutlined } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
@@ -35,7 +35,7 @@ const DetailThongKe = ({
 	const [namSelect, setNamSelect] = useState<number>(moment().year());
 
 	// const [currentStep, setCurrenStep] = useState<number>(0);
-	const query = history?.location?.query;
+	// const query = history?.location?.query;
 
 	const getData = async () => {
 		try {

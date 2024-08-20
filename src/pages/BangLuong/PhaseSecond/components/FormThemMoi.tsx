@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { useModel } from '@@/plugin-model/useModel';
-import { inputFormat, resetFieldsForm } from '@/utils/utils';
+import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
+import phucapantrua from '@/models/tochucnhansu/phucap/phucapantrua';
 
 interface IProps {
 	getData?: () => void;
@@ -13,6 +14,13 @@ const FormThemMoi = (props: IProps) => {
 	);
 
 	const [form] = Form.useForm();
+
+	const tienPhuCapAnTrua = Form.useWatch('tienPhuCapAnTrua', form);
+	const tienPhuCapTangThem = Form.useWatch('tienPhuCapTangThem', form);
+	const tienPhuCapHocVien = Form.useWatch('tienPhuCapHocVien', form);
+	const tienPhuCapQuyCheKhoan = Form.useWatch('tienPhuCapQuyCheKhoan', form);
+	const thuNhapKhac = Form.useWatch('thuNhapKhac', form);
+	const thueTNCN = Form.useWatch('thueTNCN', form);
 
 	const onFinish = async (values: any) => {
 		try {
@@ -35,6 +43,20 @@ const FormThemMoi = (props: IProps) => {
 			console.log(e);
 		}
 	};
+
+	useEffect(() => {
+		if (thueTNCN !== undefined) {
+			form.setFieldsValue({
+				tongTien:
+					(tienPhuCapAnTrua ?? 0) +
+					(tienPhuCapTangThem ?? 0) +
+					(tienPhuCapHocVien ?? 0) +
+					(tienPhuCapQuyCheKhoan ?? 0) -
+					(thueTNCN ?? 0),
+			});
+		}
+	}, [tienPhuCapAnTrua, tienPhuCapTangThem, tienPhuCapHocVien, tienPhuCapQuyCheKhoan, thueTNCN]);
+
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -86,7 +108,7 @@ const FormThemMoi = (props: IProps) => {
 					</Col>
 					<Col span={12}>
 						<Form.Item label={'Tổng tiền'} name={'tongTien'}>
-							<InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled />
+							<InputNumber style={{ width: '100%' }} formatter={inputFormat} parser={inputParse} disabled />
 						</Form.Item>
 					</Col>
 					<Col span={12}>
