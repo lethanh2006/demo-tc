@@ -11,6 +11,7 @@ import _ from 'lodash';
 import ColumnChart from '@/components/Chart/ColumnChart';
 import MyDatePicker from '@/components/MyDatePicker';
 import moment from 'moment';
+import { getThongTinLuong } from '@/services/DanhMuc/LoaiBangLuong';
 
 // const { Step } = Steps;
 const DetailThongKe = ({
@@ -26,11 +27,30 @@ const DetailThongKe = ({
 
 	const [dataLuong1, setDataLuong1] = useState<BangLuong.Record[]>([]);
 	const [dataLuong2, setDataLuong2] = useState<BangLuongPhaseSecond.IRecord[]>([]);
+	const [dataAccept, setDataAccept] = useState<{
+		bangLuong1: number[];
+		bangLuong2: number[];
+	}>();
 
 	const [namSelect, setNamSelect] = useState<number>(moment().year());
 
 	// const [currentStep, setCurrenStep] = useState<number>(0);
 	const query = history?.location?.query;
+
+	const getData = async () => {
+		try {
+			const res = await getThongTinLuong(namSelect);
+			if (res) {
+				const data: {
+					bangLuong1: number[];
+					bangLuong2: number[];
+				} = res?.data?.data;
+				setDataAccept(data);
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	};
 
 	const combinedArr: any[] = [];
 
@@ -197,15 +217,33 @@ const DetailThongKe = ({
 	];
 
 	useEffect(() => {
-		getAllBangLuong(undefined, { thang: 1 }, { ssoId: id, nam: namSelect }).then((res) => {
-			setDataLuong1(res);
-		});
-		getAllBangLuong2(undefined, { thang: 1 }, { ssoId: id, nam: namSelect }).then((res) => {
-			setDataLuong2(res);
-		});
+		if (namSelect) getData();
+	}, [namSelect]);
 
+	useEffect(() => {
+		if (dataAccept) {
+			getAllBangLuong(
+				undefined,
+				{ thang: 1 },
+				{ ssoId: id, nam: namSelect, thang: { $in: [...dataAccept?.bangLuong1] } },
+			).then((res) => {
+				setDataLuong1(res);
+			});
+			getAllBangLuong2(
+				undefined,
+				{ thang: 1 },
+				{ ssoId: id, nam: namSelect, thang: { $in: [...dataAccept?.bangLuong2] } },
+			).then((res) => {
+				setDataLuong2(res);
+			});
+		}
+
+		// getOneNhanSu({ ssoId: id });
+	}, [id, namSelect, dataAccept]);
+
+	useEffect(() => {
 		getOneNhanSu({ ssoId: id });
-	}, [id, namSelect]);
+	}, [id]);
 
 	return (
 		<Card
