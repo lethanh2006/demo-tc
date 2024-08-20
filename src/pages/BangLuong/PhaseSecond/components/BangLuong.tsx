@@ -2,10 +2,16 @@ import { IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
 import { Button, Dropdown, Form, Input, Menu, Modal, Popconfirm, Space, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
-import TableBase from '@/components/Table';
 import { useModel } from 'umi';
 import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
-import { CheckOutlined, CloseOutlined, ExportOutlined, FilterOutlined } from '@ant-design/icons';
+import {
+	CheckOutlined,
+	CloseOutlined,
+	EditOutlined,
+	ExportOutlined,
+	FilterOutlined,
+	ImportOutlined,
+} from '@ant-design/icons';
 import { history } from '@@/core/history';
 import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import rules from '@/utils/rules';
@@ -19,7 +25,6 @@ import { isEmpty } from 'lodash';
 const BangLuongP2 = (props: { idDonVi?: string }) => {
 	const { dataBangLuong, handleDuyetBangLuongDotHai } = useModel('tochucnhansu.bangluong');
 	const {
-		getModel,
 		page,
 		limit,
 		condition,
@@ -30,6 +35,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 		loading,
 		visibleForm,
 		setVisibleForm,
+		handleEdit,
 	} = useModel('tochucnhansu.bangluongphasesecond');
 	const [visibleExport, setVisibleExport] = useState(false);
 	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
@@ -124,7 +130,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 		{
 			title: 'Tổng tiền',
 			dataIndex: 'tongTien',
-			width: 120,
+			width: 160,
 			onCell,
 			align: 'right',
 			sortable: true,
@@ -133,7 +139,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 		{
 			title: 'Phụ cấp ăn trưa',
 			dataIndex: 'tienPhuCapAnTrua',
-			width: 120,
+			width: 160,
 			onCell,
 			align: 'right',
 			sortable: true,
@@ -142,7 +148,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 		{
 			title: 'Phụ cấp tăng thêm',
 			dataIndex: 'tienPhuCapTangThem',
-			width: 150,
+			width: 160,
 			onCell,
 			align: 'right',
 			sortable: true,
@@ -151,7 +157,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 		{
 			title: 'Phụ cấp học viện',
 			dataIndex: 'tienPhuCapHocVien',
-			width: 120,
+			width: 160,
 			onCell,
 			align: 'right',
 			sortable: true,
@@ -166,11 +172,69 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			sortable: true,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
+		{
+			title: 'Thu nhập khác',
+			dataIndex: 'thuNhapKhac',
+			width: 160,
+			onCell,
+			align: 'right',
+			sortable: true,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
+		},
+		{
+			title: 'Thuế TNCN',
+			dataIndex: 'thueTNCN',
+			width: 160,
+			onCell,
+			align: 'right',
+			sortable: true,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
+		},
+		{
+			title: 'Thao tác',
+			align: 'center',
+			width: 90,
+			fixed: 'right',
+			render: (val, rec) => (
+				<>
+					<ButtonExtend
+						disabled={
+							!dataBangLuong?.quyenSuaDotHai ||
+							![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+								trangThaiBangLuong as ETrangThaiDuyetLuong,
+							)
+						}
+						// disabled={rec.active}
+						tooltip={
+							!dataBangLuong?.quyenSuaDotHai ||
+							![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+								trangThaiBangLuong as ETrangThaiDuyetLuong,
+							)
+								? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
+								: 'Chỉnh sửa'
+						}
+						onClick={() => {
+							handleEdit(rec);
+						}}
+						type='link'
+						icon={<EditOutlined />}
+					/>
+				</>
+			),
+		},
 	];
 
 	useEffect(() => {
 		getData();
 	}, [page, limit, condition, query]);
+
+	const FormThemMoiNew = (
+		<FormThemMoi
+			getData={() => {
+				getData();
+			}}
+		/>
+	);
 
 	return (
 		<>
@@ -182,9 +246,14 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				// buttons={{ create: false, export: false }}
 				// getData={getData}
 				// dependencies={[page, limit, condition, query]}
+
 				data={danhSach}
 				otherButtons={[
 					<>
+						<ButtonExtend icon={<ImportOutlined />} onClick={() => {}}>
+							Nhập dữ liệu
+						</ButtonExtend>
+
 						<Dropdown
 							overlay={
 								<Menu
@@ -351,7 +420,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 						)}
 					</>,
 				]}
-				Form={FormThemMoi}
+				Form={FormThemMoiNew as any}
 				widthDrawer={800}
 			></TableStaticData>
 
@@ -403,10 +472,10 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 					setVisibleForm(false);
 				}}
 				footer={null}
-        bodyStyle={{ padding: 0 }}
-        width={700}
+				bodyStyle={{ padding: 0 }}
+				width={700}
 			>
-				<FormThemMoi />
+				<FormThemMoi  getData={getData}/>
 			</Modal>
 		</>
 	);

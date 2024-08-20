@@ -160,6 +160,24 @@
 			// 	// access: 'admin',
 			// 	component: './TaiChinh/Chi/MucChi',
 			// },
+      {
+        name: 'TongHopLuong',
+        path: './tong-hop',
+        // access: 'accessFilter',
+        // maChucNang: 'tai-chinh|chi|luong-co-ban',
+        routes: [
+          {
+            path: './',
+            component: './BangLuong/TongHopChiTiet',
+            hideInMenu: true,
+          },
+          {
+            path: './:id',
+            hideInMenu: true,
+            component: './BangLuong/TongHopChiTiet/$id.tsx',
+          },
+        ],
+      },
 			{
 				name: 'LuongCoBan',
 				path: './luong-co-ban',

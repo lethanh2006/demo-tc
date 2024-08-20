@@ -26,6 +26,8 @@ declare module ThongTinNhanSu {
 		biDanh: string;
 		email: string;
 		nganh: string;
+    cccd: string;
+    loai: string;
 		trinhDoDaoTao: string | null;
 		donViLamViec: string | null;
 		viTriChucDanh: string | null;

@@ -3,9 +3,38 @@ import { useModel } from '@@/plugin-model/useModel';
 import { inputFormat, resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
 
-const FormThemMoi = () => {
-	const { record, visibleForm, setVisibleForm, isView, edit } = useModel('tochucnhansu.bangluongphasesecond');
+interface IProps {
+	getData?: () => void;
+}
+
+const FormThemMoi = (props: IProps) => {
+	const { record, visibleForm, setVisibleForm, isView, edit, putModel, postModel } = useModel(
+		'tochucnhansu.bangluongphasesecond',
+	);
+
 	const [form] = Form.useForm();
+
+	const onFinish = async (values: any) => {
+		try {
+			if (edit) {
+				putModel(
+					record?._id ?? '',
+					{
+						...values,
+					},
+					() => {
+						if (props?.getData) props?.getData();
+					},
+				);
+			} else {
+				postModel({ ...values }, () => {
+					if (props?.getData) props?.getData();
+				});
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	};
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -18,7 +47,7 @@ const FormThemMoi = () => {
 				record?.nam ? `năm ${record?.nam}` : ''
 			}`}
 		>
-			<Form form={form} layout={'vertical'}>
+			<Form form={form} layout={'vertical'} onFinish={onFinish}>
 				<Row gutter={[12, 0]}>
 					<Col span={12}>
 						<Form.Item label={'Mã cán bộ'} name={'maCanBo'}>
@@ -58,6 +87,16 @@ const FormThemMoi = () => {
 					<Col span={12}>
 						<Form.Item label={'Tổng tiền'} name={'tongTien'}>
 							<InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled />
+						</Form.Item>
+					</Col>
+					<Col span={12}>
+						<Form.Item label={'Thu nhập khác'} name={'thuNhapKhac'}>
+							<InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled={isView} />
+						</Form.Item>
+					</Col>
+					<Col span={12}>
+						<Form.Item label={'Thuế TNCN'} name={'thueTNCN'}>
+							<InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled={isView} />
 						</Form.Item>
 					</Col>
 				</Row>
