@@ -9,6 +9,8 @@ import { inputFormat, tienVietNam, tienVietNamRutGon } from '@/utils/utils';
 import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
 import _ from 'lodash';
 import ColumnChart from '@/components/Chart/ColumnChart';
+import MyDatePicker from '@/components/MyDatePicker';
+import moment from 'moment';
 
 // const { Step } = Steps;
 const DetailThongKe = ({
@@ -24,6 +26,8 @@ const DetailThongKe = ({
 
 	const [dataLuong1, setDataLuong1] = useState<BangLuong.Record[]>([]);
 	const [dataLuong2, setDataLuong2] = useState<BangLuongPhaseSecond.IRecord[]>([]);
+
+	const [namSelect, setNamSelect] = useState<number>(moment().year());
 
 	// const [currentStep, setCurrenStep] = useState<number>(0);
 	const query = history?.location?.query;
@@ -189,20 +193,20 @@ const DetailThongKe = ({
 	];
 
 	useEffect(() => {
-		getAllBangLuong(undefined, { thang: 1 }, { ssoId: id }).then((res) => {
+		getAllBangLuong(undefined, { thang: 1 }, { ssoId: id, nam: namSelect }).then((res) => {
 			setDataLuong1(res);
 		});
-		getAllBangLuong2(undefined, { thang: 1 }, { ssoId: id }).then((res) => {
+		getAllBangLuong2(undefined, { thang: 1 }, { ssoId: id, nam: namSelect }).then((res) => {
 			setDataLuong2(res);
 		});
 
 		getOneNhanSu({ ssoId: id });
-	}, [id]);
+	}, [id, namSelect]);
 
 	return (
 		<Card
 			title={
-				<>
+				<div style={{display:'flex',justifyContent:'space-between'}}>
 					<Space style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 						<Space style={{ alignItems: 'center' }}>
 							<div>
@@ -222,44 +226,22 @@ const DetailThongKe = ({
 							</div>
 						</Space>
 					</Space>
-				</>
+					<div>
+						<MyDatePicker
+							style={{ width: 120 }}
+							//@ts-ignore
+							value={moment().set({ year: namSelect })}
+							pickerStyle={'year'}
+							format={'YYYY'}
+							onChange={(val) => {
+								const year = moment(val).year();
+								setNamSelect(year);
+							}}
+						/>
+					</div>
+				</div>
 			}
 		>
-			{/*<Descriptions>*/}
-			{/*	<Descriptions.Item label='Đơn vị'>{dataBangLuong?.ten}</Descriptions.Item>*/}
-			{/*	<Descriptions.Item label='Thời gian'>*/}
-			{/*		Tháng {dataBangLuong?.thang}/{dataBangLuong?.nam}*/}
-			{/*	</Descriptions.Item>*/}
-			{/*	<Descriptions.Item label='Trạng thái'>*/}
-			{/*		<Tag*/}
-			{/*			color={*/}
-			{/*				MapColorETrangThaiDuyetLuong?.[*/}
-			{/*					(query?.type === ELoaiBangLuong.LUONG_CO_BAN*/}
-			{/*						? dataBangLuong?.trangThaiDuyet*/}
-			{/*						: query?.type === ELoaiBangLuong.LAM_THEM_GIO*/}
-			{/*						? dataBangLuong?.trangThaiDuyetLamThem*/}
-			{/*						: dataBangLuong?.trangThaiDuyetDotHai) as ETrangThaiDuyetLuong*/}
-			{/*				]*/}
-			{/*			}*/}
-			{/*		>*/}
-			{/*			{query?.type === ELoaiBangLuong.LUONG_CO_BAN*/}
-			{/*				? dataBangLuong?.trangThaiDuyet*/}
-			{/*				: query?.type === ELoaiBangLuong.LAM_THEM_GIO*/}
-			{/*				? dataBangLuong?.trangThaiDuyetLamThem*/}
-			{/*				: dataBangLuong?.trangThaiDuyetDotHai}*/}
-			{/*		</Tag>*/}
-			{/*	</Descriptions.Item>*/}
-			{/*	{dataGhiChu && trangThaiBangLuong === ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA && (*/}
-			{/*		<Descriptions.Item label='Lý do' span={24}>*/}
-			{/*			{query?.type === ELoaiBangLuong.LUONG_CO_BAN*/}
-			{/*				? dataBangLuong?.ghiChu*/}
-			{/*				: query?.type === ELoaiBangLuong.LAM_THEM_GIO*/}
-			{/*				? dataBangLuong?.ghiChuLamThemGio*/}
-			{/*				: dataBangLuong?.ghiChuLuongDotHai}*/}
-			{/*		</Descriptions.Item>*/}
-			{/*	)}*/}
-			{/*</Descriptions>*/}
-
 			<Row gutter={[12, 12]}>
 				<Col span={24}>
 					<div>
