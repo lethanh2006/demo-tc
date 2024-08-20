@@ -253,6 +253,12 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				otherButtons={[
 					<>
 						<ButtonExtend
+							disabled={
+								!dataBangLuong?.quyenSuaDotHai ||
+								![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
+									trangThaiBangLuong as ETrangThaiDuyetLuong,
+								)
+							}
 							icon={<ImportOutlined />}
 							onClick={() => {
 								setVisibleImport(true);
