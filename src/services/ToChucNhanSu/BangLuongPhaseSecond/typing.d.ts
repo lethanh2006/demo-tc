@@ -68,6 +68,9 @@ declare module BangLuongPhaseSecond {
 		tienPhuCapQuyCheKhoan: number;
 		tienPhuCapTangThem: number;
 		tongTien: number;
+		thuNhapKhac: number;
+		thueTNCN: number;
+		tongTien: number;
 
 		[k: string]: any;
 	}

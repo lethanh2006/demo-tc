@@ -65,6 +65,8 @@ declare module BangLuong {
 		tienLuong: number;
 		luongBaseThang: number;
 		tienOT: number;
+    tienPhuCapKhac: number;
+		truyLinh: number;
 		luongSauOt: number;
 		chiTietLuong: IChiTietLuong[];
 		trangThaiDuyet: string;

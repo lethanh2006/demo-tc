@@ -26,6 +26,7 @@ export default {
 	'menu.Thu.GiaoDich.LichSuThanhToan': 'Lịch sử giao dịch',
 
 	'menu.Chi': 'Thông tin chi',
+	'menu.Chi.TongHopLuong': 'Tổng hợp',
 	'menu.Chi.MucChi': 'Mức chi',
 	'menu.Chi.PhanCongChuyenVienKHHĐ': 'Phân công kế hoạch năm',
 	'menu.Chi.DuyetDuTooan': 'Duyệt dự toán KHHĐ',
