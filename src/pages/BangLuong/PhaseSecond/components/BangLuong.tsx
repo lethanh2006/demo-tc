@@ -1,7 +1,7 @@
 import { IColumn } from '@/components/Table/typing';
 import { inputFormat } from '@/utils/utils';
 import { Button, Dropdown, Form, Input, Menu, Modal, Popconfirm, Space, Tooltip } from 'antd';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
 import {
@@ -21,6 +21,7 @@ import ModalExport from '@/components/Table/Export';
 import FormThemMoi from '@/pages/BangLuong/PhaseSecond/components/FormThemMoi';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { isEmpty } from 'lodash';
+import ModalImport from '@/components/Table/Import';
 
 const BangLuongP2 = (props: { idDonVi?: string }) => {
 	const { dataBangLuong, handleDuyetBangLuongDotHai } = useModel('tochucnhansu.bangluong');
@@ -38,6 +39,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 		handleEdit,
 	} = useModel('tochucnhansu.bangluongphasesecond');
 	const [visibleExport, setVisibleExport] = useState(false);
+	const [visibleImport, setVisibleImport] = useState(false);
 	const [visibleFormYeuCau, setVisbleFormYeuCau] = useState<boolean>(false);
 
 	const trangThaiBangLuong =
@@ -250,7 +252,12 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				data={danhSach}
 				otherButtons={[
 					<>
-						<ButtonExtend icon={<ImportOutlined />} onClick={() => {}}>
+						<ButtonExtend
+							icon={<ImportOutlined />}
+							onClick={() => {
+								setVisibleImport(true);
+							}}
+						>
 							Nhập dữ liệu
 						</ButtonExtend>
 
@@ -466,6 +473,13 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				//@ts-ignore
 				condition={{ thang: +query?.thang, nam: +query?.nam }}
 			/>
+			<ModalImport
+				visible={visibleImport}
+				modelName={'tochucnhansu.bangluongphasesecond'}
+				onCancel={() => setVisibleImport(false)}
+				onOk={() => getData()}
+				titleTemplate={`Biểu mẫu .xlsx`}
+			/>
 			<Modal
 				visible={visibleForm}
 				onCancel={() => {
@@ -475,7 +489,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				bodyStyle={{ padding: 0 }}
 				width={700}
 			>
-				<FormThemMoi  getData={getData}/>
+				<FormThemMoi getData={getData} />
 			</Modal>
 		</>
 	);
