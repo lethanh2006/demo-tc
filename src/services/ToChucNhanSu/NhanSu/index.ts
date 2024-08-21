@@ -13,3 +13,7 @@ export async function getAllNhanSu() {
   return axios.get(`${ipNhanSu}/thong-tin-nhan-su/sap-xep-nhan-su`);
 }
 
+export async function getAllNhanSuDuocTinhLuong() {
+  return axios.get(`${ipNhanSu}/don-vi-can-bo-vi-tri/danh-sach-luong`);
+}
+
