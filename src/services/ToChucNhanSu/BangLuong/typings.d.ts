@@ -52,7 +52,7 @@ declare module BangLuong {
 		tenDonVi: string;
 		idDonVi: string;
 		nam: number;
-		thang: number;
+		thang: number|any;
 		soGioiLamThemBuoiDem: number;
 		soGioiLamThemNgayCuoiTuan: number;
 		soGioiLamThemNgayLe: number;
@@ -65,6 +65,8 @@ declare module BangLuong {
 		tienLuong: number;
 		luongBaseThang: number;
 		tienOT: number;
+    tienPhuCapKhac: number;
+		truyLinh: number;
 		luongSauOt: number;
 		chiTietLuong: IChiTietLuong[];
 		trangThaiDuyet: string;

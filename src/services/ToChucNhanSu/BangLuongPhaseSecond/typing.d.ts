@@ -12,7 +12,7 @@ declare module BangLuongPhaseSecond {
 		tenDonVi: string;
 		idDonVi: string;
 		nam: number;
-		thang: number;
+    thang: number|any;
 		ghiChu: string;
 		isKhoiTao: boolean;
 		createdAt: string;
@@ -67,6 +67,9 @@ declare module BangLuongPhaseSecond {
 		tienPhuCapHocVien: number;
 		tienPhuCapQuyCheKhoan: number;
 		tienPhuCapTangThem: number;
+		tongTien: number;
+		thuNhapKhac: number;
+		thueTNCN: number;
 		tongTien: number;
 
 		[k: string]: any;

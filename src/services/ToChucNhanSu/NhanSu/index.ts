@@ -8,3 +8,8 @@ export async function getThongTinNhanSu() {
 export async function getChucVuNhanSu() {
 	return axios.get(`${ipNhanSu}/thong-tin-nhan-su/lich-tuan/chuc-vu`);
 }
+
+export async function getAllNhanSu() {
+  return axios.get(`${ipNhanSu}/thong-tin-nhan-su/sap-xep-nhan-su`);
+}
+

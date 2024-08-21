@@ -1,11 +1,62 @@
 import { useEffect } from 'react';
 import { useModel } from '@@/plugin-model/useModel';
-import { inputFormat, resetFieldsForm } from '@/utils/utils';
+import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
+import phucapantrua from '@/models/tochucnhansu/phucap/phucapantrua';
 
-const FormThemMoi = () => {
-	const { record, visibleForm, setVisibleForm, isView, edit } = useModel('tochucnhansu.bangluongphasesecond');
+interface IProps {
+	getData?: () => void;
+}
+
+const FormThemMoi = (props: IProps) => {
+	const { record, visibleForm, setVisibleForm, isView, edit, putModel, postModel } = useModel(
+		'tochucnhansu.bangluongphasesecond',
+	);
+
 	const [form] = Form.useForm();
+
+	const tienPhuCapAnTrua = Form.useWatch('tienPhuCapAnTrua', form);
+	const tienPhuCapTangThem = Form.useWatch('tienPhuCapTangThem', form);
+	const tienPhuCapHocVien = Form.useWatch('tienPhuCapHocVien', form);
+	const tienPhuCapQuyCheKhoan = Form.useWatch('tienPhuCapQuyCheKhoan', form);
+	const thuNhapKhac = Form.useWatch('thuNhapKhac', form);
+	const thueTNCN = Form.useWatch('thueTNCN', form);
+
+	const onFinish = async (values: any) => {
+		try {
+			if (edit) {
+				putModel(
+					record?._id ?? '',
+					{
+						...values,
+					},
+					() => {
+						if (props?.getData) props?.getData();
+					},
+				);
+			} else {
+				postModel({ ...values }, () => {
+					if (props?.getData) props?.getData();
+				});
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	};
+
+	useEffect(() => {
+		if (thueTNCN !== undefined) {
+			form.setFieldsValue({
+				tongTien:
+					(tienPhuCapAnTrua ?? 0) +
+					(tienPhuCapTangThem ?? 0) +
+					(tienPhuCapHocVien ?? 0) +
+					(tienPhuCapQuyCheKhoan ?? 0) -
+					(thueTNCN ?? 0),
+			});
+		}
+	}, [tienPhuCapAnTrua, tienPhuCapTangThem, tienPhuCapHocVien, tienPhuCapQuyCheKhoan, thueTNCN]);
+
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -18,7 +69,7 @@ const FormThemMoi = () => {
 				record?.nam ? `năm ${record?.nam}` : ''
 			}`}
 		>
-			<Form form={form} layout={'vertical'}>
+			<Form form={form} layout={'vertical'} onFinish={onFinish}>
 				<Row gutter={[12, 0]}>
 					<Col span={12}>
 						<Form.Item label={'Mã cán bộ'} name={'maCanBo'}>
@@ -57,7 +108,17 @@ const FormThemMoi = () => {
 					</Col>
 					<Col span={12}>
 						<Form.Item label={'Tổng tiền'} name={'tongTien'}>
-							<InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled />
+							<InputNumber style={{ width: '100%' }} formatter={inputFormat} parser={inputParse} disabled />
+						</Form.Item>
+					</Col>
+					<Col span={12}>
+						<Form.Item label={'Thu nhập khác'} name={'thuNhapKhac'}>
+							<InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled={isView} />
+						</Form.Item>
+					</Col>
+					<Col span={12}>
+						<Form.Item label={'Thuế TNCN'} name={'thueTNCN'}>
+							<InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled={isView} />
 						</Form.Item>
 					</Col>
 				</Row>
