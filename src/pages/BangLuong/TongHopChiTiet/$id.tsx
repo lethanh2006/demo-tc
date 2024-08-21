@@ -88,6 +88,8 @@ const DetailThongKe = ({
 		}
 	});
 
+  combinedArr.sort((a, b) => a?.thang - b?.thang);
+
 	const columns: IColumn<BangLuong.Record>[] = [
 		{
 			title: 'Tháng',
