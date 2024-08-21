@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
-import { getAllNhanSu } from '@/services/ToChucNhanSu/NhanSu';
+import {getAllNhanSu, getAllNhanSuDuocTinhLuong} from '@/services/ToChucNhanSu/NhanSu';
 import { Button, Card, Space, Tag, Tooltip } from 'antd';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { IColumn } from '@/components/Table/typing';
@@ -44,7 +44,7 @@ const TongHopChiTiet = () => {
 	const getThongTinNhanSuModel = async () => {
 		try {
       setLoading(true)
-			const res = await getAllNhanSu();
+			const res = await getAllNhanSuDuocTinhLuong();
 			if (res) {
 				setDataNhanSu(res?.data?.data);
 				const records = res.data.data?.map((item: ThongTinNhanSu.IRecord) => {
