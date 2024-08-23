@@ -24,14 +24,14 @@ export default () => {
 	const [dataQuyTrinh, setDataQuyTrinh] = useState<KhaiBaoQuyTrinh.IRecord>();
 	const [loaiTinhTrangDon, setLoaiTinhTrangDon] = useState<ELoaiTinhTrangDon>(ELoaiTinhTrangDon.TAT_CA);
 	const [maBuoc, setMaBuoc] = useState<string>();
-	const [reloadModal, setReloadModal] = useState<boolean>(false);
+
 	//lay id quy trinh selected trong dieu phoi va xu ly don quy trinh
 	const [quyTrinhSelect, setQuyTrinhSelect] = useState<QuyTrinh.IRecord>();
 	const getDataKhaiBaoUser = async () => getModel(undefined, undefined, undefined, undefined, undefined, 'user/page');
 	const getQuyTrinhChuyenVienModel = async (loaiXuLyDon: string, otherQuery?: any) => {
 		try {
 			setLoading(true);
-			await getModel(
+			getModel(
 				undefined,
 				undefined,
 				undefined,
@@ -46,6 +46,7 @@ export default () => {
 			);
 		} catch (e) {
 			console.log(e);
+		} finally {
 			setLoading(false);
 		}
 	};
@@ -105,6 +106,6 @@ export default () => {
 		quyTrinhSelect,
 		setQuyTrinhSelect,
 		maBuoc,
-		setMaBuoc,reloadModal,setReloadModal
+		setMaBuoc,
 	};
 };

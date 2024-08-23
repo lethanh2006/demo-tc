@@ -1,5 +1,5 @@
 import axios from '@/utils/axios';
-import { ipSlink } from '@/utils/ip';
+import {  ipSlink } from '@/utils/ip';
 
 export async function getQuyTrinhChuyenVien(
 	loaiXuLyDon: string,

@@ -31,5 +31,4 @@ export const MapCurrentRoles = {
   [EModuleKey.TCNS]: EPhanHe.TCNS,
   [EModuleKey.CONG_CAN_BO]: EPhanHe.CONG_CAN_BO,
   [EModuleKey.QLKH]: EPhanHe.QUAN_LY_KHOA_HOC,
-  [EModuleKey.TC]: EPhanHe.TAI_CHINH,
 };

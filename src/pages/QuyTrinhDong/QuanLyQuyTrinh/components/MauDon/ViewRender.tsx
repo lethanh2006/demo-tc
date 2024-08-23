@@ -1,11 +1,15 @@
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
+
 import { Modal, Tag } from 'antd';
 import moment from 'moment';
-import {useMemo, useState} from 'react';
+import { useState } from 'react';
 import FormTable from './FormTable';
 import type { LoaiHinh } from '@/services/QuyTrinhDong/LoaiHinh/typing';
-import { EKieuDuLieu } from '@/services/QuyTrinhDong/LoaiHinh/constants';
+import { EKieuDuLieu, ETextDisplay } from '@/services/QuyTrinhDong/LoaiHinh/constants';
+import { currencyFormat } from '@/utils/utils';
+import SelectNhanSuDebounce from '@/pages/QuyTrinhDong/NhanSu/SelectNhanSuDebounce';
+import SelectSinhVienDebounce from '@/pages/QuyTrinhDong/SinhVien/Select';
 
 const ViewRender = (props: {
 	cauHinh: LoaiHinh.TruongThongTin | LoaiHinh.Cot;
@@ -15,6 +19,7 @@ const ViewRender = (props: {
 	// const { danhSach } = useModel('quanlykhoahoc.danhmuc.chung');
 	// const { danhSach: danhSachLoaiHinh } = useModel('quanlykhoahoc.loaihinhnckh');
 	const { cauHinh, recordSanPham, isCot } = props;
+
 	const [visibleFormTable, setVisibleFormTable] = useState<boolean>(false);
 	const [editFormTable, setEditFormTable] = useState<boolean>(false);
 	const [isView, setIsView] = useState<boolean>(false);
@@ -33,10 +38,21 @@ const ViewRender = (props: {
 
 	const recordSanPhamFinal = isCot ? recordSanPham : recordSanPham?.thongTinKhaiBao;
 	const valueFinal = isCot ? recordSanPhamFinal?.[cauHinh.ma] : recordSanPhamFinal?.[cauHinh.ma]?.value;
-
 	switch (cauHinh.kieuDuLieu) {
 		case EKieuDuLieu.TEXT:
-			value = <div>{valueFinal}</div>;
+			value =
+				cauHinh.textDisplay === ETextDisplay.TEXT_EDITOR ? (
+					<div dangerouslySetInnerHTML={{ __html: valueFinal }} />
+				) : (
+					<div>{valueFinal}</div>
+				);
+			break;
+
+		case EKieuDuLieu.CAN_BO:
+			value = <SelectNhanSuDebounce value={valueFinal} isView />;
+			break;
+		case EKieuDuLieu.SINH_VIEN:
+			value = <SelectSinhVienDebounce value={valueFinal} isView />;
 			break;
 
 		case EKieuDuLieu.BOOLEAN:
@@ -49,7 +65,11 @@ const ViewRender = (props: {
 			break;
 		case EKieuDuLieu.NUMBER:
 			value = valueFinal ? (
-				<div>{(value = cauHinh.laDangMang ? valueFinal?.map((item: number) => item)?.join(', ') : valueFinal)}</div>
+				<div>
+					{currencyFormat(
+						(value = cauHinh.laDangMang ? valueFinal?.map((item: number) => item)?.join(', ') : valueFinal),
+					)}
+				</div>
 			) : (
 				<div />
 			);
@@ -65,15 +85,17 @@ const ViewRender = (props: {
 			break;
 		case EKieuDuLieu.DATE:
 			value = <div>{moment(valueFinal).format('DD/MM/YYYY')}</div>;
+			// value = <div>{valueFinal}</div>;
 			break;
 		case EKieuDuLieu.MONTH:
 			value = <div>{moment(valueFinal).format('MM/YYYY')}</div>;
+			// value = <div>{valueFinal}</div>;
 			break;
 		case EKieuDuLieu.FILE:
 			value = (
 				<div>
-					{recordSanPhamFinal[cauHinh.ma] &&
-						recordSanPhamFinal[cauHinh.ma].map &&
+					{valueFinal &&
+						valueFinal.map &&
 						valueFinal?.map((item: string) => (
 							<Tag color={'red'} key={cauHinh.ma}>
 								<a href={item} target='_blank' rel='noreferrer'>

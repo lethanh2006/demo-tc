@@ -1,27 +1,37 @@
-import QuanLyHoiDong from '@/pages/QuyTrinhDong/QuanLyQuyTrinh/HoiDong';
-import DotKhaiBao from '@/pages/QuyTrinhDong/QuanLyQuyTrinh/components/DotKhaiBao';
+import { getCountDonChuaXuLy } from '@/services/QuyTrinhDong/ThongKe/thongke';
 import { MapCurrentRoles } from '@/services/QuyTrinhDong/TiepNhanDeuPhoi/constants';
+import { getQuyTrinhLinhVuc } from '@/services/QuyTrinhDong/quytrinh';
 import type { QuyTrinh } from '@/services/QuyTrinhDong/typings';
 import { currentRole } from '@/utils/ip';
 import { useModel } from '@@/plugin-model/useModel';
-import { ClockCircleOutlined, DownOutlined, FileAddOutlined, TeamOutlined } from '@ant-design/icons';
+import { DownOutlined, FileAddOutlined, FolderOutlined } from '@ant-design/icons';
 import type { TreeProps } from 'antd';
-import { Button, Input, Modal, Popover, Tooltip, Tree } from 'antd';
+import { Input, Tree } from 'antd';
 import { type DataNode } from 'antd/lib/tree';
+import { nanoid } from 'nanoid';
 import { useEffect, useMemo, useState } from 'react';
 import Highlighter from 'react-highlight-words';
 const DanhSachQuyTrinh = (props: { type: string }) => {
-	const { dataQuyTrinh, getDataByChuyenVien, setRecord } = useModel('quytrinh.quanlyquytrinh');
+	const { dataQuyTrinh, getDataByChuyenVien } = useModel('quytrinh.quanlyquytrinh');
 	const { setQuyTrinhSelect, setMaBuoc } = useModel('quytrinh.khaibaoquytrinh');
 	const [selectedKey, setselectedKeys] = useState<any>([]);
 	const [checkedKey, setCheckedKey] = useState<any>([]);
 	const [expandedKeys, setExpandedKeys] = useState<any>([]);
 	const [autoExpandParent, setAutoExpandParent] = useState(true);
-	const [treeData, setTreeData] = useState<{ key: React.Key; title: string | React.ReactNode }[]>([]);
+	const [treeData, setTreeData] = useState<{ key: React.Key; title: string }[]>([]);
 	const [searchValue, setSearchValue] = useState('');
-	const [settingMode, setSettingMode] = useState<'HoiDong' | 'Dot'>('Dot');
-	const [visibleSetting, setVisibleSetting] = useState<boolean>(false);
+	const [dataLinhVuc, setDataLinhVuc] = useState<any>();
 	const [includeSearch, setIncludeSearch] = useState<string>('');
+
+	const [countDonChuaXuLy, setCountDonChuaXuLy] = useState<
+		{ quyTrinh: string; quyTrinhId: string; soLuongCanXuLy: number }[]
+	>([]);
+
+	const getCountDonCanXuLy = async () => {
+		const res = await getCountDonChuaXuLy();
+		setCountDonChuaXuLy(res?.data?.data ?? []);
+	};
+
 	const onExpand: TreeProps['onExpand'] = (expandKeys) => {
 		setExpandedKeys(expandKeys);
 		setAutoExpandParent(false);
@@ -29,23 +39,13 @@ const DanhSachQuyTrinh = (props: { type: string }) => {
 	const onSelect: TreeProps['onSelect'] = (selectedKeys) => {
 		const isBuoc = selectedKeys?.[0]?.toString()?.includes('buoc||');
 		setselectedKeys(selectedKeys);
-		const quyTrinhTemp = dataQuyTrinh?.find((val) => val?._id === selectedKeys?.[0]);
-		if (quyTrinhTemp) {
-			setQuyTrinhSelect(quyTrinhTemp);
-			setRecord(quyTrinhTemp);
-		}
+		if (dataQuyTrinh?.find((val) => val?._id === selectedKeys?.[0]))
+			setQuyTrinhSelect(dataQuyTrinh?.find((val) => val?._id === selectedKeys?.[0]));
 		setMaBuoc(isBuoc ? selectedKeys?.[0]?.toString()?.replace('buoc||', '') : undefined);
 	};
 	const onCheck: TreeProps['onCheck'] = (checkedKeys: any, info) => {
 		setCheckedKey(checkedKeys);
 	};
-
-	const onOpenSetting = (mode: 'HoiDong' | 'Dot', recordQuyTrinh: QuyTrinh.IRecord) => {
-		setVisibleSetting(true);
-		setSettingMode(mode);
-		setRecord(recordQuyTrinh);
-	};
-
 	const searchTreeData = useMemo(() => {
 		const loop = (data: DataNode[]): DataNode[] =>
 			data.map((item) => {
@@ -70,47 +70,56 @@ const DanhSachQuyTrinh = (props: { type: string }) => {
 			});
 		return loop(treeData);
 	}, [searchValue]);
-
-	const convertList = (dataQuyTrinhRes: QuyTrinh.IRecord[]) => {
-		const arrQuyTrinh = [...dataQuyTrinhRes];
-
-		const arr = arrQuyTrinh?.map((item) => {
+	const getDataLinhVuc = async () => {
+		try {
+			const res = await getQuyTrinhLinhVuc();
+			if (res) {
+				setDataLinhVuc(res?.data?.data ?? []);
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	};
+	const convertList = (dataLinhVucRes: any, dataQuyTrinhRes: QuyTrinh.IRecord[]) => {
+		const arrLinhVuc = dataLinhVucRes?.map((val: any) => {
 			return {
-				title: (
-					<Popover
-						placement='right'
-						content={
-							<>
-								<Tooltip title='Mốc thời gian'>
-									<Button onClick={() => onOpenSetting('Dot', item)} size='small' type='link'>
-										<ClockCircleOutlined />
-									</Button>
-								</Tooltip>
-								<Tooltip title='Danh sách hội đồng'>
-									<Button onClick={() => onOpenSetting('HoiDong', item)} size='small' type='link'>
-										<TeamOutlined />
-									</Button>
-								</Tooltip>
-							</>
-						}
-					>
-						{item.ten}
-					</Popover>
-				),
-				key: item._id,
-				icon: <FileAddOutlined />,
-				children: item?.danhSachBuocXuLy?.map((ele) => {
-					return {
-						title: ele.ten,
-						key: `buoc||${ele.ma}`,
-						icon: <FileAddOutlined />,
-					};
-				}),
+				ten: val,
+				id: nanoid(),
 			};
 		});
+		const arrQuyTrinh = [...dataQuyTrinhRes];
 
-		setTreeData(arr);
-		setExpandedKeys([arr?.[0]?.key]);
+		const arr = arrLinhVuc?.map((item: any) => {
+			return {
+				title: item?.ten,
+				key: item?.id,
+				icon: <FolderOutlined />,
+				children: arrQuyTrinh
+					?.filter((item2) => item2?.linhVuc === item?.ten && item2.active)
+					?.map((item3, index: number) => {
+						const count = countDonChuaXuLy?.find((ele) => ele.quyTrinhId === item3._id)?.soLuongCanXuLy ?? 0;
+						return {
+							title: (
+								<div>
+									{index + 1}. {item3?.ten} <b style={{ color: count > 0 ? 'red' : 'black' }}>({count})</b>
+								</div>
+							),
+							key: item3._id,
+							icon: <FileAddOutlined />,
+							children: item3?.danhSachBuocXuLy?.map((ele) => {
+								return {
+									title: ele.ten,
+									key: `buoc||${ele.ma}`,
+									icon: <FileAddOutlined />,
+								};
+							}),
+						};
+					}),
+			};
+		});
+		const dataFinal = arr?.filter((item: { children: string | any[] }) => item?.children?.length > 0);
+		setTreeData(dataFinal);
+		setExpandedKeys([dataFinal?.[0]?.key]);
 	};
 	const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const { value } = e.target;
@@ -124,26 +133,29 @@ const DanhSachQuyTrinh = (props: { type: string }) => {
 	};
 	useEffect(() => {
 		if (props?.type) {
-			// getDataLinhVuc();
+			getDataLinhVuc();
 			getDataByChuyenVien(props?.type, MapCurrentRoles?.[currentRole]);
 		}
 	}, [props?.type]);
 
 	useEffect(() => {
-		if (dataQuyTrinh?.length > 0 && dataQuyTrinh?.length > 0) {
-			convertList(dataQuyTrinh);
+		if (dataLinhVuc?.length > 0) {
+			convertList(dataLinhVuc, dataQuyTrinh);
 			setselectedKeys([dataQuyTrinh?.[0]?._id]);
 			setQuyTrinhSelect(dataQuyTrinh?.[0]);
-			setRecord(dataQuyTrinh?.[0]);
 		}
-	}, [dataQuyTrinh]);
+	}, [dataQuyTrinh, dataLinhVuc]);
+
+	useEffect(() => {
+		getCountDonCanXuLy();
+	}, []);
 
 	return (
 		<>
 			<Input.Search
 				value={includeSearch}
 				style={{ marginBottom: 8 }}
-				placeholder='Tìm kiếm mẫu đơn'
+				placeholder='Tìm kiếm quy trình'
 				onChange={onChange}
 				allowClear
 			/>
@@ -160,15 +172,6 @@ const DanhSachQuyTrinh = (props: { type: string }) => {
 				autoExpandParent={autoExpandParent}
 				style={{ height: 'calc(100vh - 90px)', overflowY: 'scroll' }}
 			/>
-			<Modal
-				bodyStyle={{ padding: 0 }}
-				width={1000}
-				visible={visibleSetting}
-				onCancel={() => setVisibleSetting(false)}
-				footer={<Button onClick={() => setVisibleSetting(false)}>Đóng</Button>}
-			>
-				{settingMode === 'HoiDong' ? <QuanLyHoiDong hasFilterDot /> : <DotKhaiBao />}
-			</Modal>
 		</>
 	);
 };

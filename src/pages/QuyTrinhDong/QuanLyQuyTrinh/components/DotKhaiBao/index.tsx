@@ -1,14 +1,14 @@
-import { useModel } from '@@/plugin-model/useModel';
+import { useModel } from 'umi';
 import TableBase from '@/components/Table';
 import type { IColumn } from '@/components/Table/typing';
 import { Button, message, Modal, Popconfirm, Switch, Tooltip } from 'antd';
+import type { DotQuyTrinh } from '@/services/QuyTrinhDong/DotQuyTrinh/typing';
 import { DeleteOutlined, EditOutlined, TeamOutlined } from '@ant-design/icons';
+import FormDotQuyTrinh from '@/pages/QuyTrinhDong/QuanLyQuyTrinh/components/DotKhaiBao/components/Form';
 import moment from 'moment';
+import { activeDot } from '@/services/QuyTrinhDong/DotQuyTrinh/dotquytrinh';
 import { useState } from 'react';
 import QuanLyHoiDong from '../../HoiDong';
-import type { DotQuyTrinh } from '@/services/QuyTrinhDong/DotQuyTrinh/typing';
-import { activeDot } from '@/services/QuyTrinhDong/DotQuyTrinh/dotquytrinh';
-import FormDotQuyTrinh from './components/Form';
 
 const DotKhaiBao = () => {
 	const { getModel, page, limit, condition, setRecord, deleteModel, setEdit, setVisibleForm } =
@@ -114,7 +114,7 @@ const DotKhaiBao = () => {
 	return (
 		<>
 			<TableBase
-				title='Quản lý đợt'
+				hideCard
 				modelName={'quytrinh.dotquytrinh'}
 				columns={columns}
 				dependencies={[page, limit, condition]}

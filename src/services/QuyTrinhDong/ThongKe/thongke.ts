@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {ipSlink} from '@/utils/ip';
+import { ip3, ipSlink } from '@/utils/ip';
 
 export const thongKeDon = (
 	loaiXuLyDon: string,
@@ -22,3 +22,12 @@ export const getDataThongKeExcel = (payload?: { thongKeQuyTrinhDongIds?: string[
 
 export const thongKeDonTheoBuoc = (idQuyTrinh: string) =>
 	axios.get(`${ipSlink}/thong-ke-quy-trinh-dong/general/quy-trinh/${idQuyTrinh}`);
+
+export const getCountDonChuaXuLy = () => axios.get(`${ipSlink}/thong-ke-quy-trinh-dong/count/don-chua-xu-ly`);
+
+export const thongKeLuotGiaiQuyetDon = (maHocKy: string) =>
+	axios.get(`${ipSlink}/thong-ke-quy-trinh-dong/thong-ke-luot-giai-quyet-sv/hoc-ky/${maHocKy}/raw`);
+export const exportThongKeLuotGiaiQuyetDon = (maHocKy: string) =>
+	axios.get(`${ipSlink}/thong-ke-quy-trinh-dong/thong-ke-luot-giai-quyet-sv/hoc-ky/${maHocKy}`, {
+		responseType: 'arraybuffer',
+	});

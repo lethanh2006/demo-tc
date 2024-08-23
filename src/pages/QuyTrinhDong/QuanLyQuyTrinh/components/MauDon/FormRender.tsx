@@ -1,23 +1,43 @@
 import MyDatePicker from '@/components/MyDatePicker';
+import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import UploadFile from '@/components/Upload/UploadFile';
-import rules from '@/utils/rules';
-import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
-import type { FormInstance } from 'antd';
-import { Button, Col, Form, Input, InputNumber, Modal, Popconfirm, Radio, Select, Space, Tooltip } from 'antd';
-import { useMemo, useState } from 'react';
-import { useModel } from 'umi';
-import FormTable from './FormTable';
-import ViewRender from './ViewRender';
-import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
-import type { LoaiHinh } from '@/services/QuyTrinhDong/LoaiHinh/typing';
+
+import { EOperatorType } from '@/components/Table/constant';
+import TinyEditor from '@/components/TinyEditor';
 import {
 	EKieuDuLieu,
 	ELoaiThoiGianThucHien,
 	ELoaiTruongThongTinTinh,
+	ETextDisplay,
 } from '@/services/QuyTrinhDong/LoaiHinh/constants';
+import type { LoaiHinh } from '@/services/QuyTrinhDong/LoaiHinh/typing';
+import { LoaiDefaultValue } from '@/services/QuyTrinhDong/constant';
+import rules from '@/utils/rules';
+import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import type { FormInstance } from 'antd';
+import {
+	AutoComplete,
+	Button,
+	Col,
+	Form,
+	Input,
+	InputNumber,
+	Modal,
+	Popconfirm,
+	Radio,
+	Select,
+	Space,
+	Tooltip,
+} from 'antd';
 import _ from 'lodash';
+import { useEffect, useMemo, useState } from 'react';
+import { useModel } from 'umi';
+import FormTable from './FormTable';
+import ViewRender from './ViewRender';
+import SelectNhanSuDebounce from '@/pages/QuyTrinhDong/NhanSu/SelectNhanSuDebounce';
+import SelectSinhVienDebounce from '@/pages/QuyTrinhDong/SinhVien/Select';
 
 const FormRender = (props: {
 	cauHinh: LoaiHinh.TruongThongTin | LoaiHinh.Cot;
@@ -25,15 +45,17 @@ const FormRender = (props: {
 	form?: FormInstance;
 	danhSachCauHinh?: LoaiHinh.Cot[];
 }) => {
-	const { cauHinh } = props;
+	const { cauHinh, form } = props;
 	const [visibleFormTable, setVisibleFormTable] = useState<boolean>(false);
 	const [editFormTable, setEditFormTable] = useState<boolean>(false);
 	const [recordTable, setRecordTable] = useState<any>({});
+
 	const { danhSach } = useModel('quytrinh.danhmuc');
 	const { record: recordLoaiHinh } = useModel('quytrinh.loaihinh');
-	const { danhSach: danhSachNhanSu } = useModel('hosonhansu.thongtinnhansu');
 	const { recordQuyTrinhForm, setRecordQuyTrinhForm } = useModel('quytrinh.quanlyquytrinh');
-	const { dataQuyTrinh: recordDonQuyTrinh } = useModel('quytrinh.khaibaoquytrinh');
+	const { dataQuyTrinh, editFormKhaiBao } = useModel('quytrinh.khaibaoquytrinh');
+	const { danhSach: danhSachNhanSu, getModel: getCanBo } = useModel('tochucnhansu.nhansu');
+	const { danhSach: danhSachSinhVien, getModel: getSinhVien } = useModel('sinhvien.sinhvien');
 	let component = <div />;
 	let rule: any[] = [...rules.required];
 
@@ -45,42 +67,129 @@ const FormRender = (props: {
 
 	const listCauHinhPhuThuocDuLieu = cauHinhLoaiHinh?.filter((item) => item.layDuLieuTu === cauHinh.ma);
 
-	const onChangeNhanSu: any = (val: string) => {
+	const onChangeNhanSu: any = async (val: string, type: 'SV' | 'CB') => {
 		if (!val) return;
-		const recNhanSu: any = danhSachNhanSu.find((item) => item.ssoId === val);
+		let recNhanSu: any =
+			type === 'CB'
+				? danhSachNhanSu.find((item) => item.ssoId === val)
+				: danhSachSinhVien.find((item) => item.ssoId === val);
+		if (!recNhanSu) {
+			const getData: any = type === 'CB' ? getCanBo : getSinhVien;
+			const danhSachTemp: any[] = await getData(
+				undefined,
+				[
+					{
+						active: true,
+						field: 'ssoId',
+						values: Array.isArray(val) ? val : [val],
+						operator: EOperatorType.INCLUDE,
+					},
+				],
+				undefined,
+				1,
+				20,
+			);
+			recNhanSu = danhSachTemp.find((item) => item.ssoId === val);
+		}
 		if (props.form && listCauHinhPhuThuocDuLieu?.length) {
 			const objDuLieuPhuThuoc: any = {};
 			listCauHinhPhuThuocDuLieu.map((item) => {
-				objDuLieuPhuThuoc[item.ma] = item.truongLayDuLieu
-					? _.get(recNhanSu, item.truongLayDuLieu, undefined)
-					: recNhanSu;
+				if (item.truongLayDuLieu.includes('||')) {
+					let value: any;
+					const arrKey = item.truongLayDuLieu.split('||');
+					arrKey.map((ele) => {
+						const valueTemp = _.get(recNhanSu, ele, undefined);
+						if (!value && valueTemp) {
+							value = valueTemp;
+						}
+					});
+					objDuLieuPhuThuoc[item.ma] = value;
+				} else {
+					objDuLieuPhuThuoc[item.ma] = item.truongLayDuLieu
+						? _.get(recNhanSu, item.truongLayDuLieu, undefined)
+						: recNhanSu;
+				}
 			});
 			props.form.setFieldsValue(objDuLieuPhuThuoc);
 		}
 	};
 
+	// const handleRenderDefaultValue = async (type: LoaiDefaultValue) => {
+	// 	try {
+	// 		const res = await getDataDefault(type);
+	// 		if (res) {
+	// 			if (form) {
+	// 				form.setFieldsValue({
+	// 					...form.getFieldsValue(),
+	// 					[cauHinh.kieuDuLieu !== EKieuDuLieu.TABLE ? cauHinh.ma : `table||${cauHinh.ma}`]: res?.data?.data?.value,
+	// 				});
+	// 			}
+	// 		}
+	// 	} catch (e) {
+	// 		console.log(e);
+	// 	} finally {
+	// 	}
+	// };
+
+	useEffect(() => {
+		if (cauHinh && cauHinh?.loaiDefaultValue) {
+			if (!form) return;
+			if (cauHinh?.loaiDefaultValue === LoaiDefaultValue.CUSTOM) {
+				form.setFieldsValue({
+					...form.getFieldsValue(),
+					[cauHinh.kieuDuLieu !== EKieuDuLieu.TABLE ? cauHinh.ma : `table||${cauHinh.ma}`]: cauHinh?.customDefaultValue,
+				});
+			} else if (cauHinh?.loaiDefaultValue === LoaiDefaultValue.LAY_TU_KHAI_BAO && !editFormKhaiBao) {
+				const khaiBao = dataQuyTrinh?.danhSachKhaiBao.find((item) => item.ma === cauHinh.maFormLayDefaultValue)
+					?.thongTinKhaiBao?.[cauHinh.maFieldLayDefaultValue]?.value;
+				if (cauHinh.kieuDuLieu !== EKieuDuLieu.TABLE) {
+					// const isDate = cauHinh.kieuDuLieu === EKieuDuLieu.DATE;
+					// const isMonth = cauHinh.kieuDuLieu === EKieuDuLieu.MONTH;
+					form.setFieldsValue({
+						[cauHinh.ma]:
+							// isDate || isMonth ? khaiBao?.split('/')?.reverse()?.join('-') :
+							khaiBao,
+					});
+				} else {
+					setRecordQuyTrinhForm({
+						...(recordQuyTrinhForm || {}),
+						thongTinKhaiBao: {
+							...(recordQuyTrinhForm?.thongTinKhaiBao ?? {}),
+							[cauHinh.ma]: khaiBao,
+						},
+					});
+				}
+			}
+		}
+	}, [cauHinh.ma]);
 	switch (cauHinh.kieuDuLieu) {
 		case EKieuDuLieu.TEXT:
-			if (cauHinh.textarea) {
-				component = <Input.TextArea placeholder={cauHinh.ten} />;
+			if (cauHinh.textDisplay === ETextDisplay.TEXT_AREA) {
+				component = <Input.TextArea disabled={cauHinh?.readonly} placeholder={cauHinh.ten} />;
+			} else if (cauHinh.textDisplay === ETextDisplay.TEXT_EDITOR) {
+				component = <TinyEditor height={300} disabled={cauHinh?.readonly} />;
 			} else
 				component = cauHinh.laDangMang ? (
-					<Select placeholder={cauHinh.ten} mode='tags' />
+					<Select disabled={cauHinh?.readonly} placeholder={cauHinh.ten} mode='tags' />
 				) : (
-					<Input placeholder={cauHinh.ten} />
+					<Input disabled={cauHinh?.readonly} placeholder={cauHinh.ten} />
 				);
 			rule = [...(cauHinh.laDangMang ? [] : rules.text), ...(cauHinh.batBuoc ? rules.required : [])];
 			break;
 
 		case EKieuDuLieu.CAN_BO:
 			rule = [...(cauHinh.batBuoc ? rules.required : [])];
-			// component = <SelectNhanSuDebounce onChange={onChangeNhanSu} />;
-			component = <></>;
+			component = <SelectNhanSuDebounce onChange={(val) => onChangeNhanSu(val, 'CB')} />;
+			break;
+		case EKieuDuLieu.SINH_VIEN:
+			rule = [...(cauHinh.batBuoc ? rules.required : [])];
+			component = <SelectSinhVienDebounce onChange={(val) => onChangeNhanSu(val, 'SV')} />;
 			break;
 
 		case EKieuDuLieu.BOOLEAN:
 			component = (
 				<Radio.Group
+					disabled={cauHinh?.readonly}
 					options={[
 						{ value: true, label: 'Có' },
 						{ value: false, label: 'Không' },
@@ -91,23 +200,37 @@ const FormRender = (props: {
 			break;
 
 		case EKieuDuLieu.DANHMUC:
-			component = (
-				<Select
-					mode={cauHinh.laDangMang ? 'multiple' : undefined}
-					allowClear
-					placeholder='Chọn giá trị'
-					options={danhSach
-						.find((item) => item.maDanhMuc === cauHinh.maDanhMuc)
-						?.danhSachGiaTri.map((item: any) => ({ value: item.value, label: item.value }))}
-				/>
-			);
+			if (cauHinh.laDangMang) {
+				component = (
+					<Select
+						mode={'multiple'}
+						allowClear
+						placeholder='Chọn giá trị'
+						options={danhSach
+							.find((item) => item.maDanhMuc === cauHinh.maDanhMuc)
+							?.danhSachGiaTri.map((item: { value: string }) => ({ value: item.value, label: item.value }))}
+					/>
+				);
+			} else {
+				component = (
+					<AutoComplete
+						allowClear
+						placeholder='Chọn giá trị'
+						options={danhSach
+							.find((item) => item.maDanhMuc === cauHinh.maDanhMuc)
+							?.danhSachGiaTri.map((item: { value: string }) => ({ value: item.value, label: item.value }))}
+					/>
+				);
+			}
+
 			rule = [...(cauHinh.batBuoc ? rules.required : [])];
 			break;
 		case EKieuDuLieu.NUMBER:
 			component = cauHinh.laDangMang ? (
-				<Select mode='tags' placeholder={cauHinh.ten} />
+				<Select disabled={cauHinh?.readonly} mode='tags' placeholder={cauHinh.ten} />
 			) : (
 				<InputNumber
+					disabled={cauHinh?.readonly}
 					formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
 					style={{ width: '100%' }}
 					placeholder='Nhập giá trị'
@@ -120,9 +243,9 @@ const FormRender = (props: {
 			break;
 		case EKieuDuLieu.DECIMAL:
 			component = cauHinh.laDangMang ? (
-				<Select mode='tags' placeholder={cauHinh.ten} />
+				<Select disabled={cauHinh?.readonly} mode='tags' placeholder={cauHinh.ten} />
 			) : (
-				<InputNumber style={{ width: '100%' }} placeholder='Nhập giá trị' />
+				<InputNumber disabled={cauHinh?.readonly} style={{ width: '100%' }} placeholder='Nhập giá trị' />
 			);
 			rule = [
 				...(cauHinh.laDangMang ? rules.arrNumber(1000000000, 0) : []),
@@ -131,15 +254,41 @@ const FormRender = (props: {
 			break;
 
 		case EKieuDuLieu.HOUR:
-			component = <MyDatePicker style={{ width: '100%' }} allowClear format={'DD/MM/YYYY HH:mm'} showTime />;
+			component = (
+				<MyDatePicker
+					disabled={cauHinh?.readonly}
+					style={{ width: '100%' }}
+					allowClear
+					format={'DD/MM/YYYY HH:mm'}
+					showTime
+				/>
+			);
 			rule = [...(cauHinh.batBuoc ? rules.required : [])];
 			break;
 		case EKieuDuLieu.DATE:
-			component = <MyDatePicker style={{ width: '100%' }} allowClear format={'DD/MM/YYYY'} />;
+			component = (
+				<MyDatePicker
+					placeholder={cauHinh.ten}
+					disabled={cauHinh?.readonly}
+					style={{ width: '100%' }}
+					allowClear
+					format={'DD/MM/YYYY'}
+				/>
+			);
 			rule = [...(cauHinh.batBuoc ? rules.required : [])];
 			break;
 		case EKieuDuLieu.MONTH:
-			component = <MyDatePicker style={{ width: '100%' }} allowClear format={'MM/YYYY'} picker='month' />;
+			component = (
+				<MyDatePicker
+					placeholder={cauHinh.ten}
+					disabled={cauHinh?.readonly}
+					style={{ width: '100%' }}
+					allowClear
+					format={'MM/YYYY'}
+					picker='month'
+					pickerStyle={'month'}
+				/>
+			);
 			rule = [...(cauHinh.batBuoc ? rules.required : [])];
 			break;
 
@@ -149,7 +298,7 @@ const FormRender = (props: {
 				<UploadFile
 					maxCount={cauHinh.laDangMang ? 5 : 1}
 					otherProps={{
-						accept: '.docx, .pdf',
+						accept: '.docx, .pdf, .png, .jpg, .jpeg',
 						showUploadList: { showDownloadIcon: false },
 					}}
 				/>
@@ -183,6 +332,7 @@ const FormRender = (props: {
 					<>
 						<Tooltip title='Chỉnh sửa'>
 							<Button
+								disabled={cauHinh?.readonly}
 								size='small'
 								onClick={() => {
 									setVisibleFormTable(true);
@@ -196,6 +346,7 @@ const FormRender = (props: {
 
 						<Tooltip title='Xóa'>
 							<Popconfirm
+								disabled={cauHinh?.readonly}
 								onConfirm={() => {
 									if (recordQuyTrinhForm) {
 										setRecordQuyTrinhForm({
@@ -212,7 +363,7 @@ const FormRender = (props: {
 								title='Bạn có chắc chắn muốn xóa lớp này khỏi danh sách đăng ký sinh viên?'
 								placement='topRight'
 							>
-								<Button size='small' danger type='link' icon={<DeleteOutlined />} />
+								<Button disabled={cauHinh?.readonly} size='small' danger type='link' icon={<DeleteOutlined />} />
 							</Popconfirm>
 						</Tooltip>
 					</>
@@ -236,6 +387,7 @@ const FormRender = (props: {
 				<>
 					<Space wrap>
 						<Button
+							disabled={cauHinh?.readonly}
 							size='small'
 							type='primary'
 							icon={<PlusCircleOutlined />}
@@ -301,17 +453,25 @@ const FormRender = (props: {
 	return checkTruongThongTinLienQuan ? (
 		<>
 			<Col xs={24} sm={24} md={cauHinh?.colspan}>
-				<Form.Item
-					name={cauHinh.kieuDuLieu !== EKieuDuLieu.TABLE ? cauHinh.ma : `table||${cauHinh.ma}`}
-					label={cauHinh.ten}
-					rules={rule}
-					initialValue={
-						recordDonQuyTrinh?.danhSachKhaiBao?.find((item) => item.ma === cauHinh?.maFormLayDefaultValue)
-							?.thongTinKhaiBao?.[cauHinh?.maFieldLayDefaultValue]
-					}
-				>
-					{component}
-				</Form.Item>
+				{cauHinh.kieuDuLieu === EKieuDuLieu.DOAN_VAN_BAN ? (
+					<>
+						{cauHinh.customDefaultValue ? (
+							<div dangerouslySetInnerHTML={{ __html: cauHinh.customDefaultValue }} />
+						) : (
+							<div>{cauHinh.ten}</div>
+						)}
+					</>
+				) : (
+					<Form.Item
+						extra={cauHinh?.ghiChu ? <div>{cauHinh.ghiChu}</div> : null}
+						name={cauHinh.kieuDuLieu !== EKieuDuLieu.TABLE ? cauHinh.ma : `table||${cauHinh.ma}`}
+						label={cauHinh.ten}
+						rules={cauHinh?.readonly ? [] : rule}
+						style={cauHinh.kieuDuLieu === EKieuDuLieu.TABLE ? { flexDirection: 'row' } : {}}
+					>
+						{component}
+					</Form.Item>
+				)}
 			</Col>
 			{truongThongTinTinh && truongThongTinTinh.loaiTruongThongTinTinh === ELoaiTruongThongTinTinh.VAI_TRO && (
 				<Col xs={24} sm={24} md={truongThongTinTinh?.colspan ? +truongThongTinTinh.colspan : undefined}>
