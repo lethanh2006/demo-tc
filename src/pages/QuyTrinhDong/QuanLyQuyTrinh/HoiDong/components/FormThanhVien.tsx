@@ -1,11 +1,12 @@
-import { ELoaiThanhVien, EVaiTroHoiDong } from '@/services/QuyTrinhDong/HoiDong/constant';
-import type { HoiDong } from '@/services/QuyTrinhDong/HoiDong/typings';
+import SelectNhanSuDebounce from '@/pages/ToChucNhanSu/NhanSu/Select';
+import { ELoaiThanhVien, EVaiTroHoiDong } from '@/services/QuyTrinh/HoiDong/constant';
+import type { HoiDong } from '@/services/QuyTrinh/HoiDong/typings';
+import { EHocHam, EHocVi } from '@/services/QuyTrinh/constant';
 import rules from '@/utils/rules';
 import { Button, Card, Col, Form, Input, Row, Select, message } from 'antd';
 import { nanoid } from 'nanoid';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
-import {EHocHam, EHocVi} from "@/services/QuyTrinhDong/constant";
 
 const FormThanhVien = (props: { onCancel: any; record?: HoiDong.ThanhVienHoiDong; edit: boolean }) => {
 	const [form] = Form.useForm();
@@ -20,7 +21,7 @@ const FormThanhVien = (props: { onCancel: any; record?: HoiDong.ThanhVienHoiDong
 	const [maDonVi, setMaDonVi] = useState<string>(record?.maDonVi ?? '');
 	const [maDinhDanh, setMaDinhDanh] = useState<string>(record?.ma ?? '');
 
-	// const { danhSach } = useModel('tochucnhansu.nhansu');
+	const { danhSach } = useModel('tochucnhansu.nhansu');
 
 	useEffect(() => {
 		if (record && edit) {
@@ -79,23 +80,23 @@ const FormThanhVien = (props: { onCancel: any; record?: HoiDong.ThanhVienHoiDong
 				{loai === ELoaiThanhVien.TRONG_HE_THONG ? (
 					<>
 						<Form.Item name={['ssoId']} label='Họ và tên' rules={[...rules.required]}>
-							{/*<SelectNhanSuDebounce*/}
-							{/*	// recNhanSu={record}*/}
-							{/*	onChange={(val: string) => {*/}
-							{/*		if (!val) return;*/}
-							{/*		const recNhanSu = danhSach.find((item) => item.ssoId === val);*/}
-							{/*		setMaDinhDanh(recNhanSu?.maCanBo ?? '');*/}
-							{/*		setHoVaTen(`${recNhanSu?.hoDem ?? ''} ${recNhanSu?.ten ?? ''}`);*/}
-							{/*		setMaDonVi(recNhanSu?.donViChinh?.maDonVi ?? '');*/}
-							{/*		form.setFieldsValue({*/}
-							{/*			email: recNhanSu?.email ?? '',*/}
-							{/*			donVi: recNhanSu?.donViChinh?.ten ?? '',*/}
-							{/*			soDienThoai: recNhanSu?.sdtCaNhan ?? '',*/}
-							{/*			hocHam: recNhanSu?.danhSachHocHam?.[0]?.danhHieu || recNhanSu?.hocHam,*/}
-							{/*			hocVi: recNhanSu?.hocVi || recNhanSu?.chatLuongNhanSu,*/}
-							{/*		});*/}
-							{/*	}}*/}
-							{/*/>*/}
+							<SelectNhanSuDebounce
+								// recNhanSu={record}
+								onChange={(val) => {
+									if (!val) return;
+									const recNhanSu = danhSach.find((item) => item.ssoId === val);
+									setMaDinhDanh(recNhanSu?.maCanBo ?? '');
+									setHoVaTen(`${recNhanSu?.hoDem ?? ''} ${recNhanSu?.ten ?? ''}`);
+									setMaDonVi(recNhanSu?.donViChinh?.maDonVi ?? '');
+									form.setFieldsValue({
+										email: recNhanSu?.email ?? '',
+										donVi: recNhanSu?.donViChinh?.ten ?? '',
+										soDienThoai: recNhanSu?.sdtCaNhan ?? '',
+										hocHam: recNhanSu?.danhSachHocHam?.[0]?.danhHieu || recNhanSu?.hocHam,
+										hocVi: recNhanSu?.hocVi || recNhanSu?.chatLuongNhanSu,
+									});
+								}}
+							/>
 						</Form.Item>
 					</>
 				) : (

@@ -1,8 +1,8 @@
 import useInitModel from '@/hooks/useInitModel';
 import { getQuyTrinhChuyenVien } from '@/services/QuyTrinhDong/TiepNhanDeuPhoi/donquytrinh';
 import type { KhaiBaoQuyTrinh } from '@/services/QuyTrinhDong/TiepNhanDeuPhoi/typing';
+import { ipSlink } from '@/utils/ip';
 import { useState } from 'react';
-import {ipSlink} from "@/utils/ip";
 
 export default () => {
 	const objInit = useInitModel<KhaiBaoQuyTrinh.IRecord>('don-quy-trinh-dong',undefined,undefined,ipSlink);

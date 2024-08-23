@@ -5,7 +5,7 @@ interface DataSoLuongDon {
 	sum: number;
 }
 
-const BlockSoLuongDon = (props: { title: string; data: DataSoLuongDon[]; reload?: boolean }) => {
+const BlockSoLuongDon = (props: { title: string; data: DataSoLuongDon[] }) => {
 	const color = ['blue', 'green', 'yellow', 'red', 'pink'];
 
 	const { title, data } = props;

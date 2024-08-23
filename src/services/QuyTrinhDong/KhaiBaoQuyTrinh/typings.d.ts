@@ -10,7 +10,6 @@ declare module KhaiBaoQuyTrinh {
 		dotQuyTrinhId: string;
 		createdAt: string;
 		nguoiKhaiBao: {
-			donVi: string;
 			ssoId: string;
 			ten: string;
 			ma: string;
@@ -28,6 +27,7 @@ declare module KhaiBaoQuyTrinh {
 		ngayHenTraKetQua?: string;
 		thoiGianTraKetQua?: string;
 		hoTenNguoiTraKetQua?: string;
+		idHoaDon: string;
 		[key: string]: any;
 	}
 	export interface IDanhSachForm {
@@ -46,6 +46,7 @@ declare module KhaiBaoQuyTrinh {
 		ma: string;
 		maFormKhaiBao: string;
 		maFormTiepNhan: string;
+		thongTinTiepNhan: any;
 		ghiChu: string;
 		maBoPhanXuLy: string;
 		trangThaiTiepNhan: string;
@@ -55,6 +56,7 @@ declare module KhaiBaoQuyTrinh {
 		daDienThongTin: boolean;
 		laBuocHienTai: boolean;
 		danhSachMaBoPhanXuLy: string[];
+		danhSachThanhVienXuLy: IThanhVienXuLy[];
 		laBuocCuoi: boolean;
 		laBuocHienTai: boolean;
 	}

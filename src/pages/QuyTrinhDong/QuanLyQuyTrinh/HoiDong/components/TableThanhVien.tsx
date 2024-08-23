@@ -1,7 +1,7 @@
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
+import type { HoiDong } from '@/services/QuyTrinh/HoiDong/typings';
 
-import type { HoiDong } from '@/services/QuyTrinhDong/HoiDong/typings';
 import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { Button, Divider, Modal, Popconfirm, Space, Tooltip } from 'antd';
 import { useCallback, useState } from 'react';

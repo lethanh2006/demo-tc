@@ -1,29 +1,24 @@
 import TableBase from '@/components/Table';
 import type { IColumn } from '@/components/Table/typing';
-import type { HoiDong } from '@/services/QuyTrinhDong/HoiDong/typings';
+import type { HoiDong } from '@/services/QuyTrinh/HoiDong/typings';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Modal, Popconfirm, Tooltip } from 'antd';
 import moment from 'moment';
-import { useCallback, useState } from 'react';
 import { useModel } from 'umi';
 import FormHoiDong from './components/Form';
 import TableThanhVien from './components/TableThanhVien';
-import SelectDotKhaiBao from '../components/DotKhaiBao/Select';
+import { useCallback, useState } from 'react';
 
-const QuanLyHoiDong = (props: { hasFilterDot?: boolean; hideCard?: boolean }) => {
+const QuanLyHoiDong = () => {
 	const { getModel, page, limit, condition, deleteModel, setRecord, setEdit, setVisibleForm } =
 		useModel('quytrinh.hoidong');
 	const { record: recordQuyTrinh } = useModel('quytrinh.quanlyquytrinh');
-	const { quyTrinhSelect, maBuoc } = useModel('quytrinh.khaibaoquytrinh');
+
 	const [visibleViewThanhVien, setVisibleViewThanhVien] = useState<boolean>(false);
-	const [dotQuyTrinhId, setDotQuyTrinhId] = useState<string>();
+
 	const onCancelViewThanhVien = useCallback(() => {
 		setVisibleViewThanhVien(false);
 	}, []);
-
-	const getData = () => {
-		getModel({ dotQuyTrinhId, maBuoc, quyTrinhId: quyTrinhSelect?._id });
-	};
 
 	const columns: IColumn<HoiDong.IRecord>[] = [
 		{
@@ -98,30 +93,12 @@ const QuanLyHoiDong = (props: { hasFilterDot?: boolean; hideCard?: boolean }) =>
 	return (
 		<>
 			<TableBase
-				otherProps={{ size: 'small' }}
-				otherButtons={[
-					<>
-						{props.hasFilterDot && (
-							<SelectDotKhaiBao
-								allowClear
-								placeholder='Lọc theo đợt'
-								size={'small'}
-								style={{ width: 170 }}
-								idQuyTrinh={quyTrinhSelect?._id ?? ''}
-								onChange={(val: any) => {
-									setDotQuyTrinhId(val);
-								}}
-							/>
-						)}
-					</>,
-				]}
-				hideCard={props.hideCard}
 				title={'Danh sách hội đồng'}
 				modelName={'quytrinh.hoidong'}
 				columns={columns}
-				dependencies={[page, limit, condition, dotQuyTrinhId, maBuoc, quyTrinhSelect?._id]}
+				dependencies={[page, limit, condition]}
 				Form={FormHoiDong}
-				getData={getData}
+				getData={getModel}
 				widthDrawer={1000}
 				destroyModal
 			/>

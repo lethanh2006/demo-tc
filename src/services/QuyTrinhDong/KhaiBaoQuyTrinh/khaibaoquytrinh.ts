@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { ipSlink } from '@/utils/ip';
+import {  ipSlink } from '@/utils/ip';
 import type { ELoaiTinhTrangDon } from '@/services/QuyTrinhDong/constant';
 
 const url = 'don-quy-trinh-dong';

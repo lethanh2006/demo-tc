@@ -1,12 +1,12 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
-import { MapColorTrangThaiTiepNhanDon, TrangThaiTiepNhanDon } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/constants';
-import { thongKeDonTheoBuoc } from '@/services/QuyTrinhDong/ThongKe/thongke';
 import { inputFormat } from '@/utils/utils';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import vi from '@/components/Chart/vi.json';
+import { MapColorTrangThaiTiepNhanDon, TrangThaiTiepNhanDon } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/constants';
+import { thongKeDonTheoBuoc } from '@/services/QuyTrinhDong/ThongKe/thongke';
 
-const BlockSoLuongDonTheoBuoc = (props: { reload?: boolean }) => {
+const BlockSoLuongDonTheoBuoc = () => {
 	const { quyTrinhSelect } = useModel('quytrinh.khaibaoquytrinh');
 
 	const [data, setData] = useState<{ name: string; data: number[] }[]>([]);
@@ -34,7 +34,7 @@ const BlockSoLuongDonTheoBuoc = (props: { reload?: boolean }) => {
 
 	useEffect(() => {
 		getData();
-	}, [quyTrinhSelect?._id,props?.reload]);
+	}, [quyTrinhSelect?._id]);
 
 	return (
 		<ColumnChart
