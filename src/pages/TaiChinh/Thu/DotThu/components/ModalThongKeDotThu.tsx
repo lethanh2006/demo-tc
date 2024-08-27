@@ -1,3 +1,4 @@
+import useCheckAccess from '@/hooks/useCheckAccess';
 import UuDaiUserDotThuPage from '@/pages/DanhMuc/UuDaiThanhToan/UserDot';
 import { Button, Descriptions, Modal, Tabs } from 'antd';
 import moment from 'moment';
@@ -10,7 +11,9 @@ import TabTongQuanDotThu from './TabTongQuan';
 const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) => any }) => {
 	const { visible, setVisible } = props;
 	const { record: recordDotThu } = useModel('thu.dotthu');
-	const [tabActive, setTabActive] = useState('1');
+	// TODO: update mã phân quyền
+	const allowTongQuan = useCheckAccess('tai-chinh|trang-chu');
+	const [tabActive, setTabActive] = useState(allowTongQuan ? '1' : '2');
 
 	return (
 		<Modal title='Thống kê đợt thu' visible={visible} onCancel={() => setVisible(false)} footer={null} width={1100}>
@@ -27,7 +30,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 			</Descriptions>
 
 			<Tabs activeKey={tabActive} onChange={(tab) => setTabActive(tab)}>
-				<Tabs.TabPane key='1' tab='Tổng quan' />
+				{allowTongQuan ? <Tabs.TabPane key='1' tab='Tổng quan' /> : null}
 				<Tabs.TabPane key='2' tab='Phiếu thu' />
 				<Tabs.TabPane key='4' tab='SV hưởng ưu đãi' />
 				<Tabs.TabPane key='3' tab='Lịch sử giao dịch' />
