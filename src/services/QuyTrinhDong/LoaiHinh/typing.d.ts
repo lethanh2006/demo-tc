@@ -10,8 +10,8 @@ import type {
 
 declare module LoaiHinh {
 	export interface Cot {
-		maFormLayDefaultValue: string;
 		maFieldLayDefaultValue: string;
+		maFormLayDefaultValue: string;
 		layDuLieuTu: string;
 		truongLayDuLieu: string;
 		ten: string;
@@ -30,11 +30,13 @@ declare module LoaiHinh {
 		readonly: boolean;
 		loaiDefaultValue: string;
 		customDefaultValue: string;
+		ghiChu: string;
+		textDisplay: ETextDisplay;
 	}
 
 	export interface TruongThongTin {
-		maFormLayDefaultValue: string;
 		maFieldLayDefaultValue: string;
+		maFormLayDefaultValue: string;
 		layDuLieuTu: string;
 		truongLayDuLieu: string;
 		ten: string;
@@ -54,6 +56,8 @@ declare module LoaiHinh {
 		readonly: boolean;
 		loaiDefaultValue: string;
 		customDefaultValue: string;
+		ghiChu: string;
+		textDisplay: ETextDisplay;
 	}
 
 	export interface TieuChi {

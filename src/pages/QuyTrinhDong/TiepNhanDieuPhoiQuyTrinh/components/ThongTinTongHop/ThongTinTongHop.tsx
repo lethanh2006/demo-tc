@@ -1,6 +1,6 @@
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
-import DanhSachQuyTrinh from '@/pages/QuyTrinhDong/TiepNhanDieuPhoiQuyTrinh/components/ThongTinTongHop/DanhSachQuyTrinh';
+
 import { chiTietDonQuaHan, thongKeDon, thongKeDonQuaHan } from '@/services/QuyTrinhDong/ThongKe/thongke';
 import { useModel } from '@@/plugin-model/useModel';
 import { Button, Card, Col, Modal, Row, Spin } from 'antd';
@@ -11,7 +11,8 @@ import SplitPane from 'react-split-pane';
 import Pane from 'react-split-pane/lib/Pane';
 import BlockSoLuongDon from './BlockSoLuongDon';
 import BlockSoLuongDonTheoBuoc from './BlockSoLuongDonTheoBuoc';
-interface DataSoLuongDon {
+import DanhSachQuyTrinh from './DanhSachQuyTrinh';
+export interface DataSoLuongDon {
 	_id: string;
 	sum: number;
 }
@@ -22,7 +23,7 @@ interface IProps {
 
 const ThongTinTongHop = (props: IProps) => {
 	const { type } = props;
-	const { quyTrinhSelect, maBuoc, reloadModal } = useModel('quytrinh.khaibaoquytrinh');
+	const { quyTrinhSelect, maBuoc } = useModel('quytrinh.khaibaoquytrinh');
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
 	const [paneSize, setPaneSize] = useState('25%');
 	const [donHomNay, setDonHomNay] = useState<DataSoLuongDon[]>();
@@ -37,6 +38,7 @@ const ThongTinTongHop = (props: IProps) => {
 	const handlePaneSizeChange = (size: any) => {
 		setPaneSize(size[0]);
 	};
+
 	const getDonHomNay = async (mode: 'day' | 'week' | 'month', quyTrinhId?: string) => {
 		const res = await thongKeDon(type, {
 			startDate: moment().startOf(mode).toISOString(),
@@ -94,11 +96,12 @@ const ThongTinTongHop = (props: IProps) => {
 			getDonHomNay('week', quyTrinhSelect?._id);
 			getDonHomNay('month', quyTrinhSelect?._id);
 		}
-	}, [quyTrinhSelect, reloadModal]);
+	}, [quyTrinhSelect]);
 
 	useEffect(() => {
 		getTongSoDonQuaHan(typeBuoc);
 	}, [typeBuoc]);
+
 	const columns: IColumn<any>[] = [
 		{
 			title: 'Tên đơn',
@@ -203,7 +206,7 @@ const ThongTinTongHop = (props: IProps) => {
 		<>
 			<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
 				<Pane initialSize={paneSize} minSize='10%'>
-					<Card title={'Danh sách mẫu đơn'}>
+					<Card title={'Danh sách dịch vụ'}>
 						<DanhSachQuyTrinh type={type} />
 					</Card>
 				</Pane>
@@ -215,19 +218,22 @@ const ThongTinTongHop = (props: IProps) => {
 									<>
 										<Col span={24}>
 											<Row gutter={[12, 12]}>
-												<Col xs={24} md={12}>
-													<BlockSoLuongDon title='Tổng số' data={tongSoDon || []} reload={reloadModal} />
+												<Col xs={24} md={12} lg={12} xl={6} xxl={6}>
+													<BlockSoLuongDon title='Tổng số đơn' data={tongSoDon || []} />
 												</Col>
-												<Col xs={24} md={12}>
-													<BlockSoLuongDon title='Số lượng hôm nay' data={donHomNay || []} reload={reloadModal} />
+												<Col xs={24} md={12} lg={12} xl={6} xxl={6}>
+													<BlockSoLuongDon title='Số lượng đơn hôm nay' data={donHomNay || []} />
 												</Col>
-												<Col xs={24}>
-													<BlockSoLuongDonTheoBuoc reload={reloadModal} />
+												<Col xs={24} md={12} lg={12} xl={6} xxl={6}>
+													<BlockSoLuongDon title='Số lượng đơn tuần này' data={donTuanNay || []} />
+												</Col>
+												<Col xs={24} md={12} lg={12} xl={6} xxl={6}>
+													<BlockSoLuongDon title='Số lượng đơn tháng này' data={donThangNay || []} />
 												</Col>
 											</Row>
 										</Col>
 										{/* <Col xs={24} md={24}>
-											<Card title={'Quá hạn xử lý'}>
+											<Card title={'Đơn quá hạn xử lý'}>
 												<Tabs
 													onChange={(val: any) => {
 														setTypeBuoc(val);
@@ -244,7 +250,7 @@ const ThongTinTongHop = (props: IProps) => {
 												title={
 													<div style={{ display: 'flex', justifyContent: 'space-between' }}>
 														<div>Số lượng đơn theo từng dịch vụ</div>
-
+														
 													</div>
 												}
 											>
@@ -253,12 +259,11 @@ const ThongTinTongHop = (props: IProps) => {
 													showTotal={true}
 													xAxis={
 														tongSoDon?.map((item) => {
-															// @ts-ignore
+														
 															return item?._id;
 														}) as string[]
 													}
 													height={300}
-													// yAxis={[[111], [12], [1]]}
 													yAxis={[
 														tongSoDon?.map((item) => {
 															// @ts-ignore
@@ -269,6 +274,9 @@ const ThongTinTongHop = (props: IProps) => {
 												/>
 											</Card>
 										</Col> */}
+										<Col xs={24}>
+											<BlockSoLuongDonTheoBuoc />
+										</Col>
 									</>
 								)}
 								<Col span={24}>{props?.children}</Col>

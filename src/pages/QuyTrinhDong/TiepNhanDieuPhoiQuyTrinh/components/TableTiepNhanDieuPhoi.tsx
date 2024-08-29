@@ -1,30 +1,30 @@
 import TableBase from '@/components/Table';
 import type { IColumn } from '@/components/Table/typing';
+import { useModel } from '@@/plugin-model/useModel';
+import { CheckOutlined, DollarCircleOutlined, ExportOutlined, EyeOutlined } from '@ant-design/icons';
+import { Button, DatePicker, Dropdown, Menu, Modal, Select, Tabs, Tag, Tooltip } from 'antd';
+import { useEffect, useState } from 'react';
 import View from '@/pages/QuyTrinhDong/QuanLyQuyTrinh/ViewQuyTrinh/components/View';
 import SelectDotKhaiBao from '@/pages/QuyTrinhDong/QuanLyQuyTrinh/components/DotKhaiBao/Select';
 import FormTiepNhanNhieuDon from '@/pages/QuyTrinhDong/TiepNhanDieuPhoiQuyTrinh/components/FormTiepNhanNhieuDon';
 import { ELoaiDanhMucChung } from '@/services/QuyTrinhDong/DanhMuc/constants';
-import {
-	MapColorTrangThaiTiepNhan,
-	TrangThaiTiepNhan,
-	TrangThaiTiepNhanDon,
-} from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/constants';
+import { TrangThaiTiepNhan } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/constants';
+import { MapColorTrangThaiTiepNhan, TrangThaiTiepNhanDon } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/constants';
 import type { KhaiBaoQuyTrinh } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/typings';
 import { ELoaiTinhTrangDon } from '@/services/QuyTrinhDong/constant';
-import { toISOString } from '@/utils/utils';
-import { useModel } from '@@/plugin-model/useModel';
-import { CheckOutlined, ExportOutlined, EyeOutlined } from '@ant-design/icons';
-import { Button, DatePicker, Dropdown, Menu, Modal, Select, Tabs, Tag, Tooltip } from 'antd';
+import type { EMaTrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import { EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import moment from 'moment';
-import { useEffect, useState } from 'react';
-import QuanLyHoiDong from '../../QuanLyQuyTrinh/HoiDong';
+import { toISOString } from '@/utils/utils';
+import _ from 'lodash';
+import ThongTinThanhToan from '../../ThanhToan/ThongTinThanhToan';
 
 interface IProps {
 	type: 'dieu_phoi' | 'tiep_nhan';
 	title?: string;
 }
 const TableTiepNhanDieuPhoi = (props: IProps) => {
-	const { type } = props;
+	const { type, title } = props;
 	const {
 		getQuyTrinhChuyenVienModel,
 		page,
@@ -49,7 +49,13 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 	} = useModel('quytrinh.khaibaoquytrinh');
 
 	const { getAllModel: getAllDanhMucChung } = useModel('quytrinh.danhmuc');
-	// const { record: recordChiTietThu, getChiTietThuByIdentityCodeModel } = useModel('taichinh.chitietthu');
+	const { record: recordChiTietThu, getByIdModel } = useModel('quytrinh.taichinh.hoadon');
+	const {
+		visibleForm: visibleModalSinhVien,
+		setVisibleForm: setVisibleModalSinhVien,
+		getAllModel,
+	} = useModel('quytrinh.sinhvien.sinhvien');
+
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
 	useEffect(() => {
@@ -59,6 +65,7 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 
 	const [visibleTiepNhanNhieuDon, setVisibleTiepNhanNhieuDon] = useState<boolean>(false);
 	const [dotQuyTrinhId, setDotQuyTrinhId] = useState<string>();
+
 	const [trangThaiTiepNhan, settrangThaiTiepNhan] = useState<string>();
 	const isTabTraKetQua = condition?.daTraKetQua !== null && condition?.daTraKetQua !== undefined;
 
@@ -90,23 +97,17 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 		style: { cursor: 'pointer' },
 	});
 	const columns: IColumn<KhaiBaoQuyTrinh.IRecord>[] = [
+		// {
+		// 	title: 'Tên quy trình',
+		// 	dataIndex: 'quyTrinh',
+		// 	width: 150,
+		// 	render: (val, recordVal) => {
+		// 		return recordVal?.quyTrinh?.ten;
+		// 	},
+		// 	onCell,
+		// },
 		{
-			title: 'Đơn',
-			dataIndex: 'quyTrinh',
-			width: 150,
-			render: (val, recordVal) => {
-				return recordVal?.quyTrinh?.ten;
-			},
-			onCell,
-		},
-		{
-			title: 'Chi tiết',
-			dataIndex: 'moTa',
-			width: 250,
-			onCell,
-		},
-		{
-			title: 'Họ tên',
+			title: 'Họ và tên',
 			dataIndex: 'nguoiKhaiBao.ten',
 			width: 150,
 			filterType: 'string',
@@ -114,9 +115,30 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 			render: (val, recordVal) => {
 				return (
 					<div>
-						{recordVal?.nguoiKhaiBao?.ten} ({recordVal?.nguoiKhaiBao?.donVi})
+						{recordVal?.nguoiKhaiBao?.ten ? recordVal?.nguoiKhaiBao?.ten : recordVal.moTa}
+						<Button
+							onClick={async () => {
+								await getAllModel(true, undefined, { ssoId: recordVal?.nguoiKhaiBao?.ssoId });
+								setVisibleModalSinhVien(true);
+							}}
+							style={{ padding: 0 }}
+							type='link'
+						>
+							Chi tiết
+						</Button>
 					</div>
 				);
+			},
+			// onCell,
+		},
+		{
+			title: 'Mã sinh viên',
+			dataIndex: 'nguoiKhaiBao.ma',
+			width: 120,
+			filterType: 'string',
+			align: 'center',
+			render: (val, recordVal) => {
+				return recordVal?.nguoiKhaiBao?.ma ? recordVal?.nguoiKhaiBao?.ma : 'Không có dữ liệu';
 			},
 			onCell,
 		},
@@ -125,7 +147,6 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 			dataIndex: 'quyTrinh',
 			width: 180,
 			align: 'center',
-			hide: maBuoc ? true : false,
 			render: (val, recordVal) => {
 				const buocHienTai = recordVal?.danhSachBuocXuLy?.[recordVal?.danhSachBuocXuLy?.length - 1];
 				return (
@@ -155,18 +176,18 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 			),
 			onCell,
 		},
-		// {
-		// 	title: 'Trạng thái thanh toán',
-		// 	dataIndex: 'trangThaiThanhToan',
-		// 	width: 200,
-		// 	align: 'center',
-		// 	render: (val: EMaTrangThaiThanhToan) => (
-		// 		<Tag color={EMauTrangThaiThanhToanTable?.[val] ?? 'gray'}>
-		// 			{val ? ETrangThaiThanhToan[val] : 'Dịch vụ không tính phí'}
-		// 		</Tag>
-		// 	),
-		// 	onCell,
-		// },
+		{
+			title: 'Trạng thái thanh toán',
+			dataIndex: 'trangThaiThanhToan',
+			width: 200,
+			align: 'center',
+			render: (val: EMaTrangThaiThanhToan) => (
+				<Tag color={EMauTrangThaiThanhToanTable?.[val] ?? 'gray'}>
+					{val ? ETrangThaiThanhToan[val] : 'Dịch vụ không tính phí'}
+				</Tag>
+			),
+			onCell,
+		},
 		// {
 		// 	title: 'Ngày khai',
 		// 	dataIndex: 'createdAt',
@@ -216,10 +237,23 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 				const formKhai = recordVal?.quyTrinh?.danhSachFormKhaiBao?.find(
 					(item) => item.ma === buocHienTai?.maFormKhaiBao,
 				);
+				const buocDaTiepNhan = recordVal?.danhSachBuocXuLy?.find(
+					(item) => item?.maFormTiepNhan && item?.thongTinTiepNhan,
+				);
 				const formTiepNhan = recordVal?.quyTrinh?.danhSachFormTiepNhan?.find(
+					(item) => item.ma === buocDaTiepNhan?.maFormTiepNhan,
+				);
+				const formTiepNhanBuocHienTai = recordVal?.quyTrinh?.danhSachFormTiepNhan?.find(
 					(item) => item.ma === buocHienTai?.maFormTiepNhan,
 				);
-
+				const buocFinal =
+					buocHienTai?.thongTinTiepNhan && _.isEmpty(buocHienTai.thongTinTiepNhan) !== true
+						? buocHienTai
+						: buocDaTiepNhan;
+				const formFinal =
+					buocHienTai.thongTinTiepNhan && _.isEmpty(buocHienTai.thongTinTiepNhan) !== true
+						? formTiepNhanBuocHienTai
+						: formTiepNhan;
 				return (
 					<>
 						<Tooltip title='Xem chi tiết'>
@@ -234,18 +268,18 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 								icon={<EyeOutlined />}
 							/>
 						</Tooltip>
-						{/*{recordVal.identityCode && (*/}
-						{/*	<Tooltip title={<div style={{ maxWidth: 100 }}>Thông tin thanh toán</div>}>*/}
-						{/*		<Button*/}
-						{/*			onClick={() => {*/}
-						{/*				getChiTietThuByIdentityCodeModel(recordVal.identityCode);*/}
-						{/*				setVisibleModal(true);*/}
-						{/*			}}*/}
-						{/*			type='link'*/}
-						{/*			icon={<DollarCircleOutlined />}*/}
-						{/*		/>*/}
-						{/*	</Tooltip>*/}
-						{/*)}*/}
+						{recordVal.idHoaDon && (
+							<Tooltip title={<div style={{ maxWidth: 100 }}>Thông tin thanh toán</div>}>
+								<Button
+									onClick={() => {
+										getByIdModel(recordVal.idHoaDon);
+										setVisibleModal(true);
+									}}
+									type='link'
+									icon={<DollarCircleOutlined />}
+								/>
+							</Tooltip>
+						)}
 						{(formKhai?.fileId || formTiepNhan?.fileId) && (
 							<Tooltip title='Xuất mẫu đơn'>
 								<Dropdown
@@ -254,13 +288,11 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 											onClick={(val) => {
 												if (val.key === 'MAU_DON')
 													exportMauDonTheoBuocModel(recordVal._id, buocHienTai.ma, formKhai?.ten ?? '');
-												else exportMauTraKetQuaTheoBuocModel(recordVal._id, buocHienTai.ma, formTiepNhan?.ten ?? '');
+												else exportMauTraKetQuaTheoBuocModel(recordVal._id, buocFinal?.ma ?? '', formFinal?.ten ?? '');
 											}}
 										>
 											{formKhai?.fileId && <Menu.Item key={'MAU_DON'}>Mẫu đơn</Menu.Item>}
-											{formTiepNhan?.fileId && buocHienTai?.trangThaiTiepNhan === TrangThaiTiepNhan.DA_DUYET && (
-												<Menu.Item key={'MAU_TRA_KET_QUA'}>Mẫu trả kết quả</Menu.Item>
-											)}
+											{formFinal?.fileId && <Menu.Item key={'MAU_TRA_KET_QUA'}>Mẫu trả kết quả</Menu.Item>}
 										</Menu>
 									}
 									placement='bottomLeft'
@@ -269,18 +301,20 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 								</Dropdown>
 							</Tooltip>
 						)}
-						{buocHienTai?.laBuocCuoi && recordVal?.daTraKetQua === false && (
-							<Tooltip title={<div style={{ maxWidth: 100 }}>Trả kết quả</div>}>
-								<Button
-									loading={loading}
-									onClick={() => {
-										traKetQuaModel(recordVal._id, getData);
-									}}
-									type='link'
-									icon={<CheckOutlined />}
-								/>
-							</Tooltip>
-						)}
+						{buocHienTai?.laBuocCuoi &&
+							recordVal?.daTraKetQua === false &&
+							buocHienTai?.trangThaiTiepNhan === TrangThaiTiepNhan.DA_DUYET && (
+								<Tooltip title={<div style={{ maxWidth: 100 }}>Trả kết quả</div>}>
+									<Button
+										loading={loading}
+										onClick={() => {
+											traKetQuaModel(recordVal._id, getData);
+										}}
+										type='link'
+										icon={<CheckOutlined />}
+									/>
+								</Tooltip>
+							)}
 					</>
 				);
 			},
@@ -295,119 +329,138 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 	}, []);
 	return (
 		<>
-			<Tabs
-				style={{ marginTop: -16 }}
-				onChange={(val: any) => {
-					setLoaiTinhTrangDon(val as ELoaiTinhTrangDon);
-					setCondition({
-						...condition,
-						danhSachBuocXuLy: [ELoaiTinhTrangDon.CAN_XU_LY, ELoaiTinhTrangDon.TAT_CA].includes(val)
-							? undefined
-							: { $elemMatch: { laBuocCuoi: true, trangThaiTiepNhan: TrangThaiTiepNhan.DA_DUYET } },
-						daTraKetQua: [ELoaiTinhTrangDon.CAN_XU_LY, ELoaiTinhTrangDon.TAT_CA].includes(val)
-							? undefined
-							: val === ELoaiTinhTrangDon.DA_TRA_KET_QUA,
-					});
-				}}
+			<TableBase
+				hideCard
+				otherProps={{ size: 'small' }}
+				title={
+					<div style={{ display: 'flex', justifyContent: 'space-between' }}>
+						<div>{title}</div>
+						<div>
+							{type === 'tiep_nhan' && (
+								<Button
+									size='small'
+									type={'primary'}
+									onClick={() => {
+										setVisibleTiepNhanNhieuDon(true);
+									}}
+								>
+									Tiếp nhận nhiều đơn
+								</Button>
+							)}
+						</div>
+					</div>
+				}
+				modelName={'quytrinh.khaibaoquytrinh'}
+				columns={columns}
+				getData={getData}
+				dependencies={[
+					page,
+					limit,
+					condition,
+					loaiTinhTrangDon,
+					quyTrinhSelect?._id,
+					maBuoc,
+					dotQuyTrinhId,
+					trangThaiTiepNhan,
+				]}
+				destroyModal
+				buttons={{ create: false }}
+				otherButtons={[
+					<>
+						{/*<SelectQuyTrinhChuyenVien*/}
+						{/*	style={{ width: 250 }}*/}
+						{/*	allowClear*/}
+						{/*	onChange={(val: any) => {*/}
+						{/*		const obj = dataQuyTrinh?.find((item) => item?._id === val);*/}
+						{/*		setCurentQuyTrinhSelect(obj);*/}
+						{/*	}}*/}
+						{/*	loaiXuLyDon={type}*/}
+						{/*/>*/}
+						<SelectDotKhaiBao
+							size={'small'}
+							style={{ width: 170 }}
+							idQuyTrinh={quyTrinhSelect?._id ?? ''}
+							onChange={(val: any) => {
+								setDotQuyTrinhId(val);
+							}}
+						/>
+						{/* <Select
+              size={'small'}
+							placeholder={'Chọn bước'}
+							style={{ width: 220 }}
+							allowClear
+							onChange={(val) => {
+								setMaBuoc(val?.toString());
+							}}
+							notFoundContent={quyTrinhSelect?.danhSachBuocXuLy ? 'Không có dữ liệu' : 'Vui lòng chọn quy trình trước'}
+							options={quyTrinhSelect?.danhSachBuocXuLy?.map((val) => {
+								return {
+									value: val?.ma,
+									label: val?.ten,
+								};
+							})}
+						/> */}
+						<Select
+							size={'small'}
+							placeholder={'Chọn trạng thái'}
+							style={{ width: 220 }}
+							allowClear
+							onChange={(val) => {
+								settrangThaiTiepNhan(val);
+							}}
+							options={Object.values(TrangThaiTiepNhanDon)?.map((val) => {
+								return {
+									value: val,
+									label: val,
+								};
+							})}
+						/>
+						<DatePicker.RangePicker
+							size={'small'}
+							allowClear
+							onChange={(val) => {
+								setCondition({
+									...condition,
+									createdAt: val
+										? {
+												$gte: toISOString(val[0]),
+												$lte: toISOString(val[1]),
+										  }
+										: undefined,
+								});
+							}}
+							format={'DD/MM/YYYY'}
+							placeholder={['Từ ngày', 'đến ngày']}
+						/>
+					</>,
+				]}
 			>
-				{Object.values(ELoaiTinhTrangDon)
-					.filter((item) => item !== ELoaiTinhTrangDon.CHUA_TRA_KET_QUA && item !== ELoaiTinhTrangDon.DA_TRA_KET_QUA)
-					?.map((val) => (
+				<Tabs
+					style={{ marginTop: -16 }}
+					onChange={(val: any) => {
+						setLoaiTinhTrangDon(val as ELoaiTinhTrangDon);
+						setCondition({
+							...condition,
+							danhSachBuocXuLy: [ELoaiTinhTrangDon.CAN_XU_LY, ELoaiTinhTrangDon.TAT_CA].includes(val)
+								? undefined
+								: { $elemMatch: { laBuocCuoi: true, trangThaiTiepNhan: TrangThaiTiepNhan.DA_DUYET } },
+							daTraKetQua: [ELoaiTinhTrangDon.CAN_XU_LY, ELoaiTinhTrangDon.TAT_CA].includes(val)
+								? undefined
+								: val === ELoaiTinhTrangDon.DA_TRA_KET_QUA,
+						});
+					}}
+				>
+					{Object.values(ELoaiTinhTrangDon)?.map((val) => (
 						<Tabs.TabPane tab={val} key={val} />
 					))}
-			</Tabs>
-			{loaiTinhTrangDon !== 'Hội đồng' ? (
-				<TableBase
-					hideCard
-					otherProps={{ size: 'small' }}
-					// title={
-					// 	<div style={{ display: 'flex', justifyContent: 'space-between' }}>
-					// 		<div>{title}</div>
-					// 		<div>
-					// 			{type === 'tiep_nhan' && (
-					// 				<Button
-					// 					size='small'
-					// 					type={'primary'}
-					// 					onClick={() => {
-					// 						setVisibleTiepNhanNhieuDon(true);
-					// 					}}
-					// 				>
-					// 					Tiếp nhận nhiều đơn
-					// 				</Button>
-					// 			)}
-					// 		</div>
-					// 	</div>
-					// }
-					modelName={'quytrinh.khaibaoquytrinh'}
-					columns={columns}
-					getData={getData}
-					dependencies={[
-						page,
-						limit,
-						condition,
-						loaiTinhTrangDon,
-						quyTrinhSelect?._id,
-						maBuoc,
-						dotQuyTrinhId,
-						trangThaiTiepNhan,
-					]}
-					destroyModal
-					buttons={{ create: false }}
-					otherButtons={[
-						<>
-							<SelectDotKhaiBao
-								placeholder='Lọc theo đợt'
-								size={'small'}
-								style={{ width: 170 }}
-								idQuyTrinh={quyTrinhSelect?._id ?? ''}
-								onChange={(val: any) => {
-									setDotQuyTrinhId(val);
-								}}
-							/>
-							<Select
-								size={'small'}
-								placeholder={'Lọc theo trạng thái'}
-								style={{ width: 220 }}
-								allowClear
-								onChange={(val) => {
-									settrangThaiTiepNhan(val);
-								}}
-								options={Object.values(TrangThaiTiepNhanDon)?.map((val) => {
-									return {
-										value: val,
-										label: val,
-									};
-								})}
-							/>
-							<DatePicker.RangePicker
-								style={{ maxHeight: 24 }}
-								size={'small'}
-								allowClear
-								onChange={(val) => {
-									setCondition({
-										...condition,
-										createdAt: val
-											? {
-													$gte: toISOString(val[0]),
-													$lte: toISOString(val[1]),
-											  }
-											: undefined,
-									});
-								}}
-								format={'DD/MM/YYYY'}
-								placeholder={['Từ ngày', 'đến ngày']}
-							/>
-						</>,
-					]}
-				/>
-			) : (
-				<QuanLyHoiDong hasFilterDot hideCard />
-			)}
+				</Tabs>
+			</TableBase>
 			<Modal
+				zIndex={100}
 				title={record?.quyTrinh?.ten}
 				visible={visibleForm}
 				onCancel={() => setVisibleForm(false)}
-				width={1000}
+				width={1200}
 				footer={null}
 			>
 				{current && (
@@ -436,16 +489,26 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 				/>
 			</Modal>
 
-			{/*<Modal*/}
-			{/*	visible={visibleModal}*/}
-			{/*	onCancel={() => setVisibleModal(false)}*/}
-			{/*	footer={null}*/}
-			{/*	bodyStyle={{ padding: 0 }}*/}
-			{/*	width={1000}*/}
-			{/*	destroyOnClose*/}
-			{/*>*/}
-			{/*	{recordChiTietThu?._id ? <ThongTinThanhToan setVisible={setVisibleModal} /> : null}*/}
-			{/*</Modal>*/}
+			<Modal
+				visible={visibleModal}
+				onCancel={() => setVisibleModal(false)}
+				footer={null}
+				bodyStyle={{ padding: 0 }}
+				width={1000}
+				destroyOnClose
+			>
+				{recordChiTietThu?._id ? <ThongTinThanhToan setVisible={setVisibleModal} /> : null}
+			</Modal>
+			<Modal
+				footer={false}
+				bodyStyle={{ padding: 0 }}
+				width={1200}
+				visible={visibleModalSinhVien}
+				onCancel={() => setVisibleModalSinhVien(false)}
+				zIndex={101}
+			>
+				{/*<ModalSinhVien />*/}
+			</Modal>
 		</>
 	);
 };

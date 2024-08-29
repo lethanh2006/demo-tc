@@ -1,8 +1,8 @@
 import { useModel } from 'umi';
 import { useEffect, useState } from 'react';
-import {getDonByUserId} from "@/services/QuyTrinhDong/KhaiBaoQuyTrinh/khaibaoquytrinh";
-import View from "@/pages/QuyTrinhDong/QuanLyQuyTrinh/ViewQuyTrinh/components/View";
+import { getDonByUserId } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/khaibaoquytrinh';
 import FormQuyTrinh from './components/Form';
+import View from './components/View';
 
 const QuyTrinhView = ({
 	match: {

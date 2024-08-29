@@ -36,7 +36,6 @@ export enum EHocVi {
 export enum ELoaiTinhTrangDon {
 	TAT_CA = 'Tất cả',
 	CAN_XU_LY = 'Cần xử lý',
-	HOI_DONG = 'Hội đồng',
 	CHUA_TRA_KET_QUA = 'Chưa trả kết quả',
 	DA_TRA_KET_QUA = 'Đã trả kết quả',
 }
@@ -124,7 +123,6 @@ export enum EPhanHe {
 	QUAN_LY_KHOA_HOC = 'QUAN_LY_KHOA_HOC',
 	TCNS = 'TCNS',
 	QLDT = 'QLDT',
-	TAI_CHINH = 'TAI_CHINH',
 }
 export const MapKeyPhanHe: any = {
 	[EPhanHe.VWA_CONNECT]: 'Cổng học viên',
@@ -134,7 +132,6 @@ export const MapKeyPhanHe: any = {
 	[EPhanHe.QUAN_LY_KHOA_HOC]: 'Quản lý khoa học',
 	[EPhanHe.TCNS]: 'Tổ chức nhân sự',
 	[EPhanHe.QLDT]: 'Quản lý đào tạo',
-	[EPhanHe.TAI_CHINH]: 'Tài chính',
 };
 export enum ENguonDot {
 	TU_TAO = 'Tự tạo',

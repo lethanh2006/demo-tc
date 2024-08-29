@@ -5,26 +5,22 @@ import { useEffect } from 'react';
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import TableThanhVien from './TableThanhVien';
 import moment from 'moment';
-import SelectDotKhaiBao from '../../components/DotKhaiBao/Select';
 
 const FormHoiDong = () => {
 	const [form] = Form.useForm();
 	const { record, edit, postModel, putModel, setVisibleForm, loading } = useModel('quytrinh.hoidong');
 	const { record: recordDot } = useModel('quytrinh.dotquytrinh');
 	const { record: recordQuyTrinh } = useModel('quytrinh.quanlyquytrinh');
-	const { maBuoc, quyTrinhSelect } = useModel('quytrinh.khaibaoquytrinh');
-	const { danhSach: danhSachDot } = useModel('quytrinh.dotkhaibao');
 	const onFinish = async (values: any) => {
 		try {
 			const payload = {
 				...record,
 				...values,
-				maBuoc: values?.maBuoc ?? maBuoc,
 				startDate: values?.thoiGian?.[0],
 				endDate: values?.thoiGian?.[1],
 				thoiGian: undefined,
 				quyTrinhId: recordQuyTrinh?._id,
-				dotQuyTrinhId: values?.dotQuyTrinhId || recordDot?._id || danhSachDot?.[0]?._id,
+				dotQuyTrinhId: recordDot?._id,
 			};
 			if (edit) {
 				putModel(record?._id ?? '', payload);
@@ -50,28 +46,19 @@ const FormHoiDong = () => {
 								<Input placeholder={'Nhập tên hội đồng'} autoFocus />
 							</Form.Item>
 						</Col>
-						<Col span={24}>
+						<Col span={12}>
 							<Form.Item label={'Thời gian diễn ra'} name={'thoiGian'} rules={[...rules.required]}>
 								<MyDateRangePicker showTime format={'HH:mm DD/MM/YYYY'} />
 							</Form.Item>
 						</Col>
-						{!maBuoc && (
-							<Col span={24}>
-								<Form.Item label={'Bước xử lý'} name={'maBuoc'} rules={[...rules.required]}>
-									<Select
-										placeholder='Chọn bước xử lý'
-										options={recordQuyTrinh?.danhSachBuocXuLy?.map((item) => ({ value: item.ma, label: item.ten }))}
-									/>
-								</Form.Item>
-							</Col>
-						)}
-						{!recordDot?._id && danhSachDot.length > 1 && (
-							<Col span={24}>
-								<Form.Item label={'Đợt'} name={'dotQuyTrinhId'} rules={[...rules.required]}>
-									<SelectDotKhaiBao allowClear placeholder='Lọc theo đợt' idQuyTrinh={quyTrinhSelect?._id ?? ''} />
-								</Form.Item>
-							</Col>
-						)}
+						<Col span={12}>
+							<Form.Item label={'Bước xử lý'} name={'maBuoc'} rules={[...rules.required]}>
+								<Select
+									placeholder='Chọn bước xử lý'
+									options={recordQuyTrinh?.danhSachBuocXuLy?.map((item) => ({ value: item.ma, label: item.ten }))}
+								/>
+							</Form.Item>
+						</Col>
 						<Col span={24}>
 							<div className='ant-descriptions-title' style={{ marginBottom: 12 }}>
 								Danh sách thành viên

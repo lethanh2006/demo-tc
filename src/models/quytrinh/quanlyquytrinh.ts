@@ -10,11 +10,10 @@ import {
 import type { QuyTrinh } from '@/services/QuyTrinhDong/typings';
 import { message } from 'antd';
 import { useState } from 'react';
-import { ipSlink } from '@/utils/ip';
 
 export default () => {
-	const objInit = useInitModel<QuyTrinh.IRecord>('quy-trinh-dong',undefined,undefined,ipSlink);
-	const { getModel, setDanhSach, setRecord, setLoading } = objInit;
+	const objInit = useInitModel<QuyTrinh.IRecord>('quy-trinh-dong');
+	const { getModel, setDanhSach, setLoading } = objInit;
 	const [current, setCurrent] = useState<number>(0);
 	const [dataSending, setDataSending] = useState<QuyTrinh.IRecord>();
 
@@ -108,14 +107,19 @@ export default () => {
 	const getDataByChuyenVien = async (loaiXuLyDon: string, currentRoles: string) => {
 		const res = await getQuyTrinhChuyenVien(loaiXuLyDon, currentRoles);
 		if (res) {
-			setDataQuyTrinh(res?.data?.data);
+			setDataQuyTrinh(res?.data?.data?.sort((a: { order: number }, b: { order: number }) => b.order - a.order));
 		}
 	};
 
 	const getAllQuyTrinhChiuTrachNhiemModel = async (payload?: { condition?: any; filters?: string[] }) => {
 		const res = await getAllQuyTrinhChiuTrachNhiem(payload);
+
 		setDanhSach(res?.data?.data ?? []);
-		setRecord(res?.data?.data?.[0]);
+		// setRecord(
+		// 	res?.data?.data?.filter((item: { phanHe: string | EPhanHe[] }) =>
+		// 		item.phanHe.includes(EPhanHe.CONG_TAC_SINH_VIEN),
+		// 	)?.[0],
+		// );
 	};
 
 	return {
