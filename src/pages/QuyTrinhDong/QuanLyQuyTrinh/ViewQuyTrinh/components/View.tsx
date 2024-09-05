@@ -55,7 +55,7 @@ const View = (props: Iprops) => {
 	const { setRecordQuyTrinhForm, recordQuyTrinhForm } = useModel('quytrinh.quanlyquytrinh');
 	const [visibleViewDetailDot, setVisibleViewDetailDot] = useState<boolean>(false);
 	const { danhSach: danhSachDanhMuc } = useModel('quytrinh.danhmuc');
-	const { getAllModel, setVisibleForm: setVisibleModalSinhVien, loading } = useModel('daotaov2.sinhvien.sinhvien');
+	const { getAllModel, setVisibleForm: setVisibleModalSinhVien, loading } = useModel('quytrinh.sinhvien.sinhvien');
 	const { initialState } = useModel('@@initialState');
 
 	// const { setRecord: setRecordSanPham } = useModel('quanlykhoahoc.sanphamnckh');
