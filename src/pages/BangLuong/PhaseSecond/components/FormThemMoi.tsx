@@ -60,7 +60,11 @@ const FormThemMoi = (props: IProps) => {
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
-		else if (record) form.setFieldsValue({ ...record, canBo: record?.maCanBo });
+		else if (record) form.setFieldsValue({
+			...record,
+			canBo: record?.maCanBo,
+			tongPhuCap: (record?.tongTien ?? 0) + (record?.thueTNCN ?? 0),
+		});
 	}, [record, visibleForm]);
 
 	return (
@@ -107,7 +111,7 @@ const FormThemMoi = (props: IProps) => {
 						</Form.Item>
 					</Col>
 					<Col span={12}>
-						<Form.Item label={'Tổng tiền'} name={'tongTien'}>
+						<Form.Item label={'Thực lĩnh'} name={'tongTien'}>
 							<InputNumber style={{ width: '100%' }} formatter={inputFormat} parser={inputParse} disabled />
 						</Form.Item>
 					</Col>
@@ -121,6 +125,12 @@ const FormThemMoi = (props: IProps) => {
 							<InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled={isView} />
 						</Form.Item>
 					</Col>
+          {isView&&<Col span={12}>
+            <Form.Item label={'Tổng tiền phụ cấp'} name={'tongPhuCap'}>
+              <InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled={isView} />
+            </Form.Item>
+          </Col>}
+
 				</Row>
 				<div style={{ textAlign: 'center', marginTop: 24 }}>
 					{!isView && (
