@@ -130,13 +130,22 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			render: (val, recordVal) => recordVal?.tenDonVi,
 		},
 		{
-			title: 'Tổng tiền',
+			title: 'Thực lĩnh',
 			dataIndex: 'tongTien',
 			width: 160,
 			onCell,
 			align: 'right',
 			sortable: true,
 			render: (val, recordVal) => `${inputFormat(val ?? 0)} VND`,
+		},
+		{
+			title: 'Tổng tiền phụ cấp',
+			dataIndex: 'tongTien',
+			width: 160,
+			onCell,
+			align: 'right',
+			sortable: true,
+			render: (val, recordVal) => `${inputFormat((val ?? 0) + (recordVal?.thueTNCN ?? 0))} VND`,
 		},
 		{
 			title: 'Phụ cấp ăn trưa',

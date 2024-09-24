@@ -5,7 +5,7 @@ import { ipSlink } from '@/utils/ip';
 import fileDownload from 'js-file-download';
 
 export default () => {
-	const objInit = useInitModel<ThongKeQuyTrinhDong.IRecord>('thong-ke-quy-trinh-dong',undefined,undefined,ipSlink);
+	const objInit = useInitModel<ThongKeQuyTrinhDong.IRecord>('thong-ke-quy-trinh-dong', undefined, undefined, ipSlink);
 	const { setLoading } = objInit;
 
 	const getDataThongKeExcelModel = async (

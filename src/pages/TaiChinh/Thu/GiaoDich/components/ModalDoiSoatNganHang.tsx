@@ -61,7 +61,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 					</Row>
 
 					<div className='form-footer'>
-						<Button type='primary' htmlType='submit'>
+						<Button type='primary' htmlType='submit' loading={loading}>
 							Xác nhận
 						</Button>
 						<Button onClick={() => setVisible(false)}>Hủy</Button>
