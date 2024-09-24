@@ -5,8 +5,11 @@ import { Button, Card, Col, Form, InputNumber, Row } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
-import SelectLoaiKhoaNganh from '../../KhoaNganh/SelectLoaiKhoaNganh';
+import SelectCoSoDaoTao from '../../CoSoDaoTao/Select';
+import SelectHinhThuc from '../../HinhThuc/Select';
 import SelectNganhCoSo from '../../Nganh/Select';
+import SelectTinhChatCt from '../../TinhChatChuongTrinh/Select';
+import SelectTrinhDo from '../../TrinhDo/Select';
 import TableHocPhiNhuCau from './Table';
 
 const FormHocPhiNhuCau = (props: { title?: string; getData?: () => void; [key: string]: any }) => {
@@ -16,6 +19,7 @@ const FormHocPhiNhuCau = (props: { title?: string; getData?: () => void; [key: s
 	const [inputHocPhi, setInputHocPhi] = useState<Partial<MucThuHocPhi.IHocPhiNhuCau>>();
 	const [form] = Form.useForm();
 	const { title, getData } = props;
+	const maTrinhDo = Form.useWatch('maTrinhDo', form);
 
 	const fillData = () => {
 		const mucTinChi: Partial<MucThuHocPhi.TSiSoToiThieu>[] = record?.mucTinChi ?? [];
@@ -63,21 +67,34 @@ const FormHocPhiNhuCau = (props: { title?: string; getData?: () => void; [key: s
 			<Form form={form} layout='vertical' onFinish={onFinish}>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
-						<Form.Item
-							name='listMaNganh'
-							label='Ngành áp dụng (không chọn là áp dụng cho tất cả)'
-							rules={[...rules.required]}
-						>
-							<SelectNganhCoSo selectMa multiple />
+						<div className='fw500'>Đối tượng sinh viên áp dụng</div>
+					</Col>
+					<Col span={12} md={6}>
+						<Form.Item name='maTrinhDo' label='Trình độ đào tạo' rules={[...rules.required]}>
+							<SelectTrinhDo selectMa hasDefault />
 						</Form.Item>
 					</Col>
-					<Col span={24} md={12}>
-						<Form.Item
-							name='listMaLoaiKhoaNganh'
-							label='Phân loại khóa ngành (không chọn là áp dụng cho tất cả)'
-							rules={[...rules.required]}
-						>
-							<SelectLoaiKhoaNganh selectMa multiple />
+					<Col span={12} md={6}>
+						<Form.Item name='maHinhThuc' label='Hình thức đào tạo' rules={[...rules.required]}>
+							<SelectHinhThuc selectMa hasDefault />
+						</Form.Item>
+					</Col>
+					<Col span={12} md={6}>
+						<Form.Item name='maTinhChat' label='Tính chất CTĐT' rules={[...rules.required]}>
+							<SelectTinhChatCt hideAll hasDefault />
+						</Form.Item>
+					</Col>
+					<Col span={12} md={6}>
+						<Form.Item name='maCSDT' label='Cơ sở đào tạo' rules={[...rules.required]}>
+							<SelectCoSoDaoTao hideAll hasDefault />
+						</Form.Item>
+					</Col>
+				</Row>
+
+				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+					<Col span={24}>
+						<Form.Item name='listMaNganh' label='Ngành áp dụng' rules={[...rules.required]}>
+							<SelectNganhCoSo selectMa multiple condition={{ maTrinhDo }} />
 						</Form.Item>
 					</Col>
 
@@ -101,7 +118,7 @@ const FormHocPhiNhuCau = (props: { title?: string; getData?: () => void; [key: s
 					</Col>
 				</Row>
 
-				<Row gutter={[12, 12]}>
+				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
 						<div className='fw500'>Số sinh viên chuẩn 1 lớp tín chỉ</div>
 					</Col>

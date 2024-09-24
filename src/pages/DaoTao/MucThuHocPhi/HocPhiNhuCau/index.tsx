@@ -23,10 +23,28 @@ const HocPhiNhuCauPage = () => {
 			render: (val: string[]) => val?.join(', ') ?? <i>Mặc định</i>,
 		},
 		{
-			title: 'Phân loại',
-			dataIndex: 'listMaLoaiKhoaNganh',
-			width: 150,
-			render: (val: string[]) => val?.join(', ') ?? <i>Mặc định</i>,
+			title: 'Trình độ',
+			dataIndex: 'maTrinhDo',
+			width: 100,
+			render: (val, rec) => rec.trinhDo?.ten ?? val,
+		},
+		{
+			title: 'Hình thức',
+			dataIndex: 'maHinhThuc',
+			width: 100,
+			render: (val, rec) => rec.hinhThuc?.ten ?? val,
+		},
+		{
+			title: 'Tính chất CTĐT',
+			dataIndex: 'maTinhChat',
+			width: 100,
+			render: (val, rec) => rec.tinhChat?.ten ?? val,
+		},
+		{
+			title: 'CSĐT',
+			dataIndex: 'maCSDT',
+			width: 100,
+			render: (val, rec) => rec.csdt?.ten ?? val,
 		},
 		{
 			title: 'Mức thu chuẩn',

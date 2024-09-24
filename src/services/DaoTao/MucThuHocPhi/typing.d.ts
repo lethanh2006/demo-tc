@@ -40,7 +40,16 @@ declare module MucThuHocPhi {
 		maNamHoc: string;
 		namHoc?: NamHoc.IRecord;
 		listMaNganh?: string[];
-		listMaLoaiKhoaNganh?: string[];
+		// listMaLoaiKhoaNganh?: string[];
+
+		maTrinhDo: string;
+		trinhDo?: TrinhDoDaoTao.IRecordCoSo;
+		maHinhThuc: string;
+		hinhThuc?: HinhThucDaoTao.IRecordCoSo;
+		maTinhChat: string;
+		tinhChat?: TinhChatChuongTrinh.IRecord;
+		maCSDT: string;
+		csdt?: CoSoDaoTao.IRecord;
 
 		mucThuGoc: number;
 		mucTinChi: Partial<TSiSoToiThieu>[];
