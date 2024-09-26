@@ -151,7 +151,12 @@ const FormItemHoaDonChiTiet = (props: {
 			title: 'Ghi chú',
 			dataIndex: 'ghiChu',
 			width: 120,
-			render: (val) => val && <ExpandText>{val}</ExpandText>,
+			render: (val, rec) => (
+				<ExpandText>
+					{rec.tamThu ? <div>Tạm thu</div> : null}
+					{val ?? null}
+				</ExpandText>
+			),
 			hide: !isThanhToan,
 		},
 		{

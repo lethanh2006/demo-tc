@@ -50,6 +50,7 @@ declare module HoaDon {
 		billIdentityCode?: string;
 		// maNguonThu: string;
 		ten: string;
+		tamThu?: boolean;
 
 		//Khoản thu
 		maKhoanThu: string;
