@@ -30,6 +30,9 @@ declare module MucThuHocPhi {
 		// heSoChuaTheoTienTrinh: number;
 		// heSoNgoaiChuongTrinh: number;
 
+		maTinhChat: string;
+		maCSDT: string;
+
 		// Interface gửi đi
 		danhSachMaNganh?: string[];
 		danhSachMaKhoa?: string[];
