@@ -4,10 +4,12 @@ import {
 	exportThongKeDotThu,
 	huyHoaDon,
 	importCloseBill,
+	kiemTraCongNoSinhVien,
 	thongKeDotThu,
 	thongKeKhoaNganhDotThu,
 } from '@/services/TaiChinh/Thu/HoaDon';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
+import { getFilenameHeader } from '@/utils/utils';
 import { message } from 'antd';
 import fileDownload from 'js-file-download';
 import { useState } from 'react';
@@ -101,6 +103,22 @@ export default () => {
 		}
 	};
 
+	const kiemTraCongNoSinhVienModel = async (file: any): Promise<unknown> => {
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const res = await kiemTraCongNoSinhVien(file);
+			fileDownload(res.data, getFilenameHeader(res));
+
+			return res.data;
+		} catch (er) {
+			return Promise.reject(er);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
 	return {
 		...objInit,
 		thongKeDotThuModel,
@@ -111,5 +129,6 @@ export default () => {
 		dataKhoaNganhDotThu,
 		dongHoaDonModel,
 		importCloseBillModel,
+		kiemTraCongNoSinhVienModel,
 	};
 };

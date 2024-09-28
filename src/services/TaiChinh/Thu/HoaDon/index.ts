@@ -46,3 +46,12 @@ export const importCloseBill = (payload: any) => {
 	const formData = buildFormData(payload);
 	return axios.put(`${ip3}/bill/import/close/danh-sach`, formData);
 };
+
+export async function kiemTraCongNoSinhVien(file: any) {
+	const files = file?.file?.fileList?.[0]?.originFileObj;
+	const form = new FormData();
+	form.append('file', files);
+	return axios.post(`${ip3}/bill/thong-ke/bill/file/export`, form, {
+		responseType: 'arraybuffer',
+	});
+}
