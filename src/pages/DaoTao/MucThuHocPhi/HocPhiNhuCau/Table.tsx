@@ -53,7 +53,7 @@ const TableHocPhiNhuCau = (props: { input?: Partial<MucThuHocPhi.IHocPhiNhuCau>;
 						<>
 							<Form.Item
 								name={['mienGiamSiSo', (rec.index - 1) * 3 + stc, 'phanTramMienGiam']}
-								rules={[...rules.number(100, 0, false)]}
+								rules={[...rules.number(100, 0, true)]}
 								noStyle
 							>
 								<InputNumber

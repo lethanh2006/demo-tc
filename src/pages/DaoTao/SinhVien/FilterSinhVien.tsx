@@ -2,13 +2,16 @@ import TableBase from '@/components/Table';
 import type { IColumn } from '@/components/Table/typing';
 import type { SinhVien } from '@/services/DaoTao/SinhVien/typing';
 import { ETrangThaiHocSv, colorTrangThaiHocSv } from '@/services/DaoTao/constant';
-import { Card, Col, Row, Tag } from 'antd';
+import { Card, Col, Row, Space, Tag } from 'antd';
 import { useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
 import Pane from 'react-split-pane/lib/Pane';
 import { useModel } from 'umi';
 import FilterKhoaSinhVien from '../KhoaSinhVien/FilterKhoaSinhVien';
+import ButtonExtend from '@/components/Table/ButtonExtend';
+import { SearchOutlined } from '@ant-design/icons';
+import KiemTraCongNoSinhVien from '@/pages/TaiChinh/Thu/HoaDon/components/KiemTraCongNo';
 
 const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 	const { page, limit, setRecord, record, getModel } = useModel('daotao.sinhvien');
@@ -16,6 +19,7 @@ const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
 	const { record: recTrinhDo } = useModel('daotao.trinhdo');
 	const { record: recHinhThuc } = useModel('daotao.hinhthucdaotao');
+	const [visibleKiemTraCongNo, setVisibleKiemTraCongNo] = useState<boolean>(false);
 	const condition: Partial<SinhVien.IRecord> = {
 		maKhoaSinhVien: recKhoa?.ma,
 		maNganh: recNganh?.ma,
@@ -82,9 +86,16 @@ const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 
 	return (
 		<Card title={title}>
-			<div style={{ marginBottom: 12 }}>
+			<Space style={{ marginBottom: 12 }}>
 				<FilterKhoaSinhVien hasSelectNganh />
-			</div>
+				<ButtonExtend
+					icon={<SearchOutlined />}
+					onClick={() => setVisibleKiemTraCongNo(true)}
+					title='Kiểm tra công nợ sinh viên'
+				>
+					Kiểm tra công nợ
+				</ButtonExtend>
+			</Space>
 
 			<Row gutter={[12, 12]}>
 				<Col span={24}>
@@ -108,6 +119,8 @@ const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 					</SplitPane>
 				</Col>
 			</Row>
+
+			<KiemTraCongNoSinhVien visible={visibleKiemTraCongNo} setVisible={setVisibleKiemTraCongNo} />
 		</Card>
 	);
 };

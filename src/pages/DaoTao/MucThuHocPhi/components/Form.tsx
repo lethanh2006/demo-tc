@@ -10,6 +10,8 @@ import { useModel } from 'umi';
 import SelectMucThu from '../../../TaiChinh/Thu/MucThu/components/Select';
 import SelectKhoaSinhVien from '../../KhoaSinhVien/Select';
 import SelectNganhCoSo from '../../Nganh/Select';
+import SelectTinhChatCt from '../../TinhChatChuongTrinh/Select';
+import SelectCoSoDaoTao from '../../CoSoDaoTao/Select';
 
 const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: string]: any }) => {
 	const [form] = Form.useForm();
@@ -60,11 +62,26 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 					</Col>
 
 					<Col span={24}>
+						<div className='fw500'>Đối tượng sinh viên áp dụng</div>
+					</Col>
+
+					<Col span={12}>
+						<Form.Item name='maTinhChat' label='Tính chất ctdt' rules={[...rules.required]}>
+							<SelectTinhChatCt hideAll />
+						</Form.Item>
+					</Col>
+
+					<Col span={12}>
+						<Form.Item name='maCSDT' label='Cơ sở đào tạo' rules={[...rules.required]}>
+							<SelectCoSoDaoTao hideAll />
+						</Form.Item>
+					</Col>
+
+					<Col span={24}>
 						<Form.Item name='danhSachMaNganh' label='Ngành đào tạo' rules={[...rules.required]}>
 							<SelectNganhCoSo allowClear selectMa multiple disabled={edit} />
 						</Form.Item>
 					</Col>
-
 					<Col span={24}>
 						<Form.Item name='danhSachMaKhoa' label='Khóa sinh viên' extra='Để trống là mặc định theo ngành'>
 							<SelectKhoaSinhVien allowClear selectMa multiple disabled={edit} />
