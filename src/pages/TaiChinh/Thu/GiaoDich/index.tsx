@@ -217,7 +217,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		<>
 			<TableBase
 				hideCard={hideCard}
-				buttons={{ create: !userSsoId && !isHoanTien, import: !userSsoId && !isHoanTien, export: true }}
+				buttons={{ create: false, import: !userSsoId && !isHoanTien, export: true }}
 				columns={columns}
 				getData={getData}
 				params={condition}
