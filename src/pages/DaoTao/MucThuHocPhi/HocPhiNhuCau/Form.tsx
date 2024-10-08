@@ -25,8 +25,9 @@ const FormHocPhiNhuCau = (props: { title?: string; getData?: () => void; [key: s
 		const mucTinChi: Partial<MucThuHocPhi.TSiSoToiThieu>[] = record?.mucTinChi ?? [];
 		const mienGiamSiSo: Partial<MucThuHocPhi.TMienGiam>[] = record?.mienGiamSiSo ?? [];
 		if (!record?._id) {
-			_.range(0, 3).forEach((val) => mucTinChi.push({ soTinChi: val + 2 }));
+			_.range(0, 4).forEach((val) => mucTinChi.push({ soTinChi: val + 1 }));
 			_.range(0, 15).forEach((val) => {
+				mienGiamSiSo.push({ siSo: val + 1, phanTramMienGiam: 0, soTinChi: 1 });
 				mienGiamSiSo.push({ siSo: val + 1, phanTramMienGiam: 0, soTinChi: 2 });
 				mienGiamSiSo.push({ siSo: val + 1, phanTramMienGiam: 0, soTinChi: 3 });
 				mienGiamSiSo.push({ siSo: val + 1, phanTramMienGiam: 0, soTinChi: 4 });
@@ -122,11 +123,11 @@ const FormHocPhiNhuCau = (props: { title?: string; getData?: () => void; [key: s
 					<Col span={24}>
 						<div className='fw500'>Số sinh viên chuẩn 1 lớp tín chỉ</div>
 					</Col>
-					{_.range(0, 3).map((i) => (
-						<Col span={24} md={8} key={i}>
+					{_.range(0, 4).map((i) => (
+						<Col span={24} md={6} key={i}>
 							<Form.Item
 								name={['mucTinChi', i, 'siSo']}
-								label={`Lớp ${i + 2} tín chỉ`}
+								label={`Lớp ${i + 1} tín chỉ`}
 								rules={[...rules.required, ...rules.number(100, 0, false)]}
 							>
 								<InputNumber
