@@ -18,16 +18,14 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 	}, [visible]);
 
 	const onFinish = (values: any): void => {
-		try {
-			setLoading(true);
-			doiSoatNganHang(values).then((res) => {
+		setLoading(true);
+		doiSoatNganHang(values)
+			.then((res) => {
 				fileDownload(res.data, `TraCuuKetQuaThanhToanNganHang_${moment().format('DDMMYYYY')}.xlsx`);
 				setVisible(false);
-			});
-		} catch (e) {
-		} finally {
-			setLoading(false);
-		}
+			})
+			.catch((err) => console.log(err))
+			.finally(() => setLoading(false));
 	};
 
 	const onDownloadTemplate = () => {
