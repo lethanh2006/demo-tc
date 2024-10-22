@@ -171,7 +171,8 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		{
 			title: 'Ghi chú',
 			dataIndex: 'ghiChu',
-			width: 140,
+			filterType: 'string',
+			width: 160,
 			render: (val) => <ExpandText>{val}</ExpandText>,
 		},
 		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
