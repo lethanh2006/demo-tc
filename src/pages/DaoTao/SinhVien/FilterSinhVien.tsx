@@ -91,7 +91,7 @@ const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 				<ButtonExtend
 					icon={<SearchOutlined />}
 					onClick={() => setVisibleKiemTraCongNo(true)}
-					title='Kiểm tra công nợ sinh viên'
+					tooltip='Kiểm tra công nợ sinh viên'
 				>
 					Kiểm tra công nợ
 				</ButtonExtend>
