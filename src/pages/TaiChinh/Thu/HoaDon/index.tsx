@@ -275,6 +275,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						icon={<SearchOutlined />}
 						onClick={() => setVisibleKiemTraCongNo(true)}
 						tooltip='Kiểm tra công nợ sinh viên'
+						hidden={!!dotThuCoDinh}
 					>
 						Kiểm tra công nợ
 					</ButtonExtend>,
