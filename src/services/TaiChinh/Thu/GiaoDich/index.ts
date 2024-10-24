@@ -51,3 +51,15 @@ export async function postAcceptRefund(payload: { identityCodeList: string[]; gh
 export async function postThanhToanFull(payload: { billIdentityCode: string[] }) {
 	return axios.post(`${ip3}/transaction/generate/internal/full`, payload);
 }
+
+// CHUYÊN VIÊN GẠCH NỢ
+
+export async function postGachNo(payload: {
+	identityCode: string;
+	amount: number;
+	ghiChu: string;
+	bankName: 'agribank' | 'bidv';
+	transactionDate: Date;
+}) {
+	return axios.post(`${ip3}/transaction/chuyen-vien/confirm`, payload);
+}
