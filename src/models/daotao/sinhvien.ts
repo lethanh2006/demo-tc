@@ -1,12 +1,15 @@
 import { EOperatorType } from '@/components/Table/constant';
 import useInitModel from '@/hooks/useInitModel';
+import { ETrangThaiHocSv } from '@/services/DaoTao/constant';
 import type { SinhVien } from '@/services/DaoTao/SinhVien/typing';
 import { ipDaoTao } from '@/utils/ip';
 import type { AxiosResponse } from 'axios';
 import _ from 'lodash';
 
 export default () => {
-	const objInit = useInitModel<SinhVien.IRecord>('sinh-vien', undefined, undefined, ipDaoTao);
+	const objInit = useInitModel<SinhVien.IRecord>('sinh-vien', undefined, undefined, ipDaoTao, undefined, [
+		{ field: 'trangThaiHoc', operator: EOperatorType.INCLUDE, values: [ETrangThaiHocSv.DANG_HOC] },
+	]);
 	const { setLoading, setDanhSach, getService } = objInit;
 
 	const searchSinhVienModel = async (keyword: string): Promise<SinhVien.IRecord[]> => {
