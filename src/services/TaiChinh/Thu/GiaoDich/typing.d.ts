@@ -32,6 +32,7 @@ declare module GiaoDich {
 
 		ghiChu?: string;
 		createdAt?: string;
+		bankName?: string;
 	}
 
 	interface IKhachHang {
