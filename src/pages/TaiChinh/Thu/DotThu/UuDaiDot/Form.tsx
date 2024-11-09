@@ -10,6 +10,7 @@ const FormUuDaiDotThu = (props: { title?: string; getData?: () => void; [key: st
 	const { record, setVisibleForm, edit, postService, formSubmiting, visibleForm, setFormSubmiting } =
 		useModel('thu.dotuudai');
 	const { record: recDotThu } = useModel('thu.dotthu');
+	const { record: recHocKy } = useModel('daotao.hocky');
 	const title = props?.title ?? '';
 	const { getData } = props;
 
@@ -50,7 +51,7 @@ const FormUuDaiDotThu = (props: { title?: string; getData?: () => void; [key: st
 
 					<Col xs={24}>
 						<Form.Item name='danhSach' label='Danh sách ưu đãi áp dụng' rules={[...rules.required]}>
-							<SelectUuDai multiple selectMa />
+							<SelectUuDai multiple selectMa condition={{ maNamHoc: recHocKy?.namHoc?.ma }} />
 						</Form.Item>
 					</Col>
 				</Row>
