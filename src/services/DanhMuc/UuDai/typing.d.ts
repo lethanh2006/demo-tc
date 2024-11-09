@@ -8,6 +8,7 @@ declare module UuDaiThanhToan {
 		ma: string;
 		ten: string;
 		moTa?: string;
+		maNamHoc: string;
 
 		maKhoanThuApDung: string;
 		khoanThuApDung?: KhoanThu.IRecord;
@@ -27,7 +28,6 @@ declare module UuDaiThanhToan {
 		userCode: string;
 		userFullname: string;
 
-		maNamHoc: string;
 		tongTienUuDai: number;
 		soLanApDungToiDa: number;
 

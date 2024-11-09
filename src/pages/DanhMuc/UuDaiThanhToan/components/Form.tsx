@@ -8,7 +8,8 @@ import { useModel } from 'umi';
 const FormUuDaiThanhToan = (props: any) => {
 	const [form] = Form.useForm();
 	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm } = useModel('danhmuc.uudai');
-	const { title } = props;
+	const { record: recNamHoc } = useModel('daotao.namhoc');
+	const { title, getData } = props;
 	const tuDong = Form.useWatch('tuDong', form);
 
 	useEffect(() => {
@@ -18,11 +19,11 @@ const FormUuDaiThanhToan = (props: any) => {
 
 	const onFinish = async (values: any) => {
 		if (edit) {
-			putModel(record?._id ?? '', values)
+			putModel(record?._id ?? '', values, getData)
 				.then()
 				.catch((er) => console.log(er));
 		} else
-			postModel(values)
+			postModel({ ...values, maNamHoc: recNamHoc?.ma }, getData)
 				.then()
 				.catch((er) => console.log(er));
 	};
@@ -32,8 +33,13 @@ const FormUuDaiThanhToan = (props: any) => {
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24} md={12}>
+						<Form.Item label='Năm học'>
+							<Input value={recNamHoc?.ten} disabled />
+						</Form.Item>
+					</Col>
+					<Col span={24} md={12}>
 						<Form.Item name='ma' label='Mã ưu đãi' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
-							<Input placeholder='Nhập mã ưu đãi' disabled={edit} />
+							<Input placeholder='Nhập mã ưu đãi' disabled={edit} prefix={edit ? '' : `${recNamHoc?.ma.slice(-2)}_`} />
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>

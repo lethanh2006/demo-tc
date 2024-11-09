@@ -70,7 +70,7 @@ const ModalCauHinhThuTruocHP = (props: { visibleForm: boolean; setVisibleForm: (
 					</Col>
 					<Col span={24}>
 						<Form.Item name='uuDaiId' label='Ưu đãi sử dụng' rules={[...rules.required]}>
-							<SelectUuDai condition={{ maKhoanThuApDung: maKhoanThu }} />
+							<SelectUuDai condition={{ maKhoanThuApDung: maKhoanThu, maNamHoc: recNamHoc?.ma }} />
 						</Form.Item>
 					</Col>
 					<Col span={24}>
