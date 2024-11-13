@@ -105,4 +105,11 @@ declare module GiaoDich {
 		deeplinkMiniApp: string;
 		userFee: number;
 	};
+
+	export type TSetting = {
+		_id?: string;
+		tienToTaiKhoan?: string;
+		maNganHang?: string;
+		urlHuongDanThanhToan?: string;
+	};
 }
