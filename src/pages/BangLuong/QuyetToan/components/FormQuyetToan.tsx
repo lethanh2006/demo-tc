@@ -41,7 +41,7 @@ const FormQuyetToan = (props: { getData?: () => void }) => {
 				conLai: total - soDaHuong,
 			});
 		}
-	}, [thongTinPhuCapTangThem,thuNhapKhac]);
+	}, [thongTinPhuCapTangThem, thuNhapKhac, soDaHuong]);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -100,7 +100,7 @@ const FormQuyetToan = (props: { getData?: () => void }) => {
 								formatter={inputFormat}
 								parser={inputParse}
 								style={{ width: '100%' }}
-								disabled
+								disabled={isView}
 								placeholder={'Số đã hưởng'}
 							/>
 						</Form.Item>
