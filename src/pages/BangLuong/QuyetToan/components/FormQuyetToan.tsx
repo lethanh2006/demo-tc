@@ -13,6 +13,7 @@ const FormQuyetToan = (props: { getData?: () => void }) => {
 	const thongTinPhuCapTangThem = Form.useWatch('thongTinPhuCapTangThem', form);
 
 	const soDaHuong = Form.useWatch('soDaHuong', form);
+	const thuNhapKhac = Form.useWatch('thuNhapKhac', form);
 
 	const onFinish = async (values: any) => {
 		try {
@@ -31,17 +32,16 @@ const FormQuyetToan = (props: { getData?: () => void }) => {
 
 	useEffect(() => {
 		if (thongTinPhuCapTangThem?.length > 0) {
-
 			const total = thongTinPhuCapTangThem?.reduce(
 				(accumulator: any, currentValue: any) => accumulator + currentValue?.thanhTien,
 				0,
 			);
 			form.setFieldsValue({
-				tongTien: total,
+				tongTien: total + thuNhapKhac,
 				conLai: total - soDaHuong,
 			});
 		}
-	}, [thongTinPhuCapTangThem]);
+	}, [thongTinPhuCapTangThem,thuNhapKhac]);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -102,6 +102,17 @@ const FormQuyetToan = (props: { getData?: () => void }) => {
 								style={{ width: '100%' }}
 								disabled
 								placeholder={'Số đã hưởng'}
+							/>
+						</Form.Item>
+					</Col>
+					<Col span={12}>
+						<Form.Item label={'Thu nhập khác'} name={'thuNhapKhac'}>
+							<InputNumber
+								formatter={inputFormat}
+								parser={inputParse}
+								style={{ width: '100%' }}
+								disabled={isView}
+								placeholder={'Thu nhập khác'}
 							/>
 						</Form.Item>
 					</Col>

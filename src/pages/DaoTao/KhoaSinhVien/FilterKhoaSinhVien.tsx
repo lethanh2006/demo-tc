@@ -54,7 +54,7 @@ const FilterKhoaSinhVien = (props: {
 				condition={{ maHinhThucDaoTao: recHinhThuc?.ma, maTrinhDoDaoTao: recTrinhDo?.ma }}
 				value={recKhoa?.ma}
 				onChange={(val) => setKhoa(danhSachKhoa.find((item) => item.ma === val))}
-				isSetRecord={!visibleOption}
+				// isSetRecord={!visibleOption}
 				selectMa
 			/>
 

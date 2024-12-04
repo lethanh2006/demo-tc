@@ -87,11 +87,11 @@ const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 	return (
 		<Card title={title}>
 			<Space style={{ marginBottom: 12 }}>
-				<FilterKhoaSinhVien hasSelectNganh />
+				<FilterKhoaSinhVien hasSelectNganh allowClear />
 				<ButtonExtend
 					icon={<SearchOutlined />}
 					onClick={() => setVisibleKiemTraCongNo(true)}
-					title='Kiểm tra công nợ sinh viên'
+					tooltip='Kiểm tra công nợ sinh viên'
 				>
 					Kiểm tra công nợ
 				</ButtonExtend>

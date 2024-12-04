@@ -32,6 +32,7 @@ declare module GiaoDich {
 
 		ghiChu?: string;
 		createdAt?: string;
+		bankName?: string;
 	}
 
 	interface IKhachHang {
@@ -103,5 +104,12 @@ declare module GiaoDich {
 		qrCodeUrl: string;
 		deeplinkMiniApp: string;
 		userFee: number;
+	};
+
+	export type TSetting = {
+		_id?: string;
+		tienToTaiKhoan?: string;
+		maNganHang?: string;
+		urlHuongDanThanhToan?: string;
 	};
 }

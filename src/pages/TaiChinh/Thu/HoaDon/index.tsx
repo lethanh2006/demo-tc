@@ -155,7 +155,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 		},
 		{
 			title: 'Lớp',
-			width: 100,
+			width: 120,
 			dataIndex: 'userLopHanhChinh',
 			filterType: 'string',
 		},
@@ -266,7 +266,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						key='3'
 						icon={<ImportOutlined />}
 						onClick={() => setVisibleCloseBill(true)}
-						title='Đóng phiếu thu theo danh sách'
+						tooltip='Đóng phiếu thu theo danh sách'
 					>
 						Đóng phiếu thu
 					</ButtonExtend>,
@@ -274,7 +274,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						key='4'
 						icon={<SearchOutlined />}
 						onClick={() => setVisibleKiemTraCongNo(true)}
-						title='Kiểm tra công nợ sinh viên'
+						tooltip='Kiểm tra công nợ sinh viên'
+						hidden={!!dotThuCoDinh}
 					>
 						Kiểm tra công nợ
 					</ButtonExtend>,

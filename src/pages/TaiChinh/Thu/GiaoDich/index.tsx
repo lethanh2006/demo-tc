@@ -16,16 +16,17 @@ import {
 	transactionType,
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { BankOutlined, CheckOutlined, CloseOutlined, DollarOutlined } from '@ant-design/icons';
+import { BankOutlined, CheckOutlined, CloseOutlined, DollarOutlined, SwapOutlined } from '@ant-design/icons';
 import { Button, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
+import ModalThanhToanNganHang from '../HoaDon/ThanhToanKTM/ModalThanhToanNganHang';
 import ConfirmHuyGiaoDich from './components/ConfirmHuy';
 import Form from './components/Form';
 import ModalAcceptRefund from './components/ModalAcceptRefund';
 import ModalDoiSoatNganHang from './components/ModalDoiSoatNganHang';
-import ModalThanhToanNganHang from '../HoaDon/ThanhToanKTM/ModalThanhToanNganHang';
+import ModalGachNo from './components/ModalGachNo';
 
 const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?: boolean; isHoanTien?: boolean }) => {
 	const { getModel, page, limit, filters, setFilters, setRecord, setSelectedIds, selectedIds } =
@@ -35,6 +36,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
 	const [visibleAccept, setVisibleAccept] = useState<boolean>(false);
 	const [visibleThanhToan, setVisibleThanhToan] = useState<boolean>(false);
+	const [visibleGachNo, setVisibleGachNo] = useState<boolean>(false);
 	const { idDotThu, userSsoId, hideCard, isHoanTien } = props;
 	const filterDate = filters?.find(
 		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
@@ -171,44 +173,60 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		{
 			title: 'Ghi chú',
 			dataIndex: 'ghiChu',
-			width: 140,
+			filterType: 'string',
+			width: 160,
 			render: (val) => <ExpandText>{val}</ExpandText>,
 		},
 		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
+		{ title: 'Ngân hàng', dataIndex: 'bankName', width: 80, filterType: 'string' },
 		{
 			title: 'Thao tác',
-			width: 60,
+			width: 90,
 			align: 'center',
 			fixed: 'right',
-			render: (val, rec) =>
-				rec.type === ETransactionType.DEPOSIT && rec.isManual ? (
+			render: (val, rec) => (
+				<>
 					<ButtonExtend
-						disabled={rec.status === ETransactionStatus.CANCEL}
-						icon={<CloseOutlined />}
-						tooltip='Hủy giao dịch'
-						danger
+						disabled={rec.status !== ETransactionStatus.CANCEL}
+						icon={<SwapOutlined />}
+						tooltip='Gạch nợ giao dịch'
 						type='link'
-						onClick={onDelete(rec)}
+						onClick={() => {
+							setRecord(rec);
+							setVisibleGachNo(true);
+						}}
 					/>
-				) : rec.type === ETransactionType.DEPOSIT ? (
-					<ButtonExtend
-						disabled={rec.status !== ETransactionStatus.PENDING}
-						icon={<DollarOutlined />}
-						tooltip='Thanh toán KTM'
-						className='btn-success'
-						type='link'
-						onClick={onPay(rec)}
-					/>
-				) : rec.type === ETransactionType.REFUND ? (
-					<ButtonExtend
-						disabled={rec.status !== ETransactionStatus.PENDING}
-						icon={<CheckOutlined />}
-						tooltip='Chấp nhận'
-						className='btn-success'
-						type='link'
-						onClick={onAcceptRefund(rec)}
-					/>
-				) : null,
+					{rec.type === ETransactionType.DEPOSIT && rec.isManual ? (
+						<ButtonExtend
+							disabled={rec.status === ETransactionStatus.CANCEL}
+							icon={<CloseOutlined />}
+							tooltip='Hủy giao dịch'
+							danger
+							type='link'
+							onClick={onDelete(rec)}
+						/>
+					) : rec.type === ETransactionType.DEPOSIT ? (
+						<ButtonExtend
+							disabled={rec.status !== ETransactionStatus.PENDING}
+							icon={<DollarOutlined />}
+							tooltip='Thanh toán KTM'
+							className='btn-success'
+							type='link'
+							onClick={onPay(rec)}
+						/>
+					) : rec.type === ETransactionType.REFUND ? (
+						<ButtonExtend
+							disabled={rec.status !== ETransactionStatus.PENDING}
+							icon={<CheckOutlined />}
+							tooltip='Chấp nhận'
+							className='btn-success'
+							type='link'
+							onClick={onAcceptRefund(rec)}
+						/>
+					) : null}
+				</>
+			),
+
 			hide: kieuThanhToan === ETransactionType.INTERNAL || kieuThanhToan === ETransactionType.WITHDRAW,
 		},
 	];
@@ -217,7 +235,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		<>
 			<TableBase
 				hideCard={hideCard}
-				buttons={{ create: !userSsoId && !isHoanTien, import: !userSsoId && !isHoanTien, export: true }}
+				buttons={{ create: false, import: !userSsoId && !isHoanTien, export: true }}
 				columns={columns}
 				getData={getData}
 				params={condition}
@@ -299,6 +317,8 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 					setVisibleThanhToan(false);
 				}}
 			/>
+
+			<ModalGachNo visible={visibleGachNo} setVisible={setVisibleGachNo} getData={getData} />
 		</>
 	);
 };

@@ -41,7 +41,7 @@ const ModalTuDongThanhToan = (props: {
 		setVisible(false);
 	};
 
-	const handleThongBao = () => {};
+	// const handleThongBao = () => {};
 
 	const handleThanhToan = () => {
 		if (selectedIds?.length)
@@ -67,12 +67,6 @@ const ModalTuDongThanhToan = (props: {
 			title: 'Họ tên',
 			width: 160,
 			dataIndex: 'userFullname',
-			filterType: 'string',
-		},
-		{
-			title: 'Lớp',
-			width: 100,
-			dataIndex: 'userLopHanhChinh',
 			filterType: 'string',
 		},
 		{
@@ -115,7 +109,22 @@ const ModalTuDongThanhToan = (props: {
 			dataIndex: 'wallet',
 			width: 120,
 			align: 'right',
-			render: (val) => `${inputFormat(val)} VND`,
+			render: (val, rec) => {
+				const remain =
+					rec?.billItems
+						?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
+						?.reduce(
+							(acc, item) => acc + ((item.amountDue ?? 0) - (item.amountDiscount ?? 0) - (item.amountPaid ?? 0)),
+							0,
+						) ?? 0;
+				return val && <span className={val >= remain ? 'text-success' : undefined}>{inputFormat(val)} VND</span>;
+			},
+		},
+		{
+			title: 'Lớp',
+			width: 120,
+			dataIndex: 'userLopHanhChinh',
+			filterType: 'string',
 		},
 	];
 

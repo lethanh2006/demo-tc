@@ -9,7 +9,7 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 	const { record } = useModel('thu.giaodich');
 	const { getByKeyModel, settings } = useModel('tienich.caidat');
 	const { initialState } = useModel('@@initialState');
-	const isPhanHieu = record?.userCode.includes('P'); //danhSachLopHc.some((item) => item.doiTuong === EDoiTuongLopHanhChinh.PH);
+	const isPhanHieu = record?.userCode?.includes('P'); //danhSachLopHc.some((item) => item.doiTuong === EDoiTuongLopHanhChinh.PH);
 	const userFullname =
 		record?.userFullname ??
 		(initialState?.currentUser?.family_name

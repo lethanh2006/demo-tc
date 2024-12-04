@@ -5,6 +5,7 @@ import {
 	getSoDuViSinhVien,
 	huyGiaoDich,
 	postAcceptRefund,
+	postGachNo,
 	postThanhToanFull,
 	postThongTinMomo,
 	thongKeSoLuongGiaoDich,
@@ -161,6 +162,31 @@ export default () => {
 		}
 	};
 
+	const chuyenVienGachNoModel = async (
+		payload: {
+			identityCode: string;
+			amount: number;
+			ghiChu: string;
+			bankName: 'agribank' | 'bidv';
+			transactionDate: Date;
+		},
+		getData?: () => void,
+	): Promise<unknown> => {
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const res = await postGachNo(payload);
+			message.success('Cập nhật thành công');
+			if (getData) getData();
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
 	return {
 		...objInit,
 		getSoDuViSinhVienModel,
@@ -179,5 +205,6 @@ export default () => {
 		huyGiaoDichModel,
 		xacNhanHoanTienModel,
 		thanhToanTuDongModel,
+		chuyenVienGachNoModel,
 	};
 };

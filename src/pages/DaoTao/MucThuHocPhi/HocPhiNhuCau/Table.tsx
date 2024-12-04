@@ -37,13 +37,13 @@ const TableHocPhiNhuCau = (props: { input?: Partial<MucThuHocPhi.IHocPhiNhuCau>;
 		},
 	];
 
-	_.range(0, 3).forEach((stc) => {
+	_.range(0, 4).forEach((stc) => {
 		const cols: IColumn<{ index: number }>[] = [
 			{
 				title: 'Học phí',
 				width: 120,
 				align: 'right',
-				render: (__, rec) => renderHocPhi(stc + 2, rec.index),
+				render: (__, rec) => renderHocPhi(stc + 1, rec.index),
 			},
 			{
 				title: 'Miễn giảm',
@@ -52,7 +52,7 @@ const TableHocPhiNhuCau = (props: { input?: Partial<MucThuHocPhi.IHocPhiNhuCau>;
 					rec.index <= 15 ? (
 						<>
 							<Form.Item
-								name={['mienGiamSiSo', (rec.index - 1) * 3 + stc, 'phanTramMienGiam']}
+								name={['mienGiamSiSo', (rec.index - 1) * 4 + stc, 'phanTramMienGiam']}
 								rules={[...rules.number(100, 0, true)]}
 								noStyle
 							>
@@ -60,13 +60,13 @@ const TableHocPhiNhuCau = (props: { input?: Partial<MucThuHocPhi.IHocPhiNhuCau>;
 									style={{ width: '100%' }}
 									min={0}
 									max={100}
-									onChange={(val1) => onChangePercent(val1 || 0, (rec.index - 1) * 3 + stc)}
+									onChange={(val1) => onChangePercent(val1 || 0, (rec.index - 1) * 4 + stc)}
 									addonAfter='%'
 									placeholder='--'
 								/>
 							</Form.Item>
-							<Form.Item name={['mienGiamSiSo', (rec.index - 1) * 3 + stc, 'siSo']} hidden />
-							<Form.Item name={['mienGiamSiSo', (rec.index - 1) * 3 + stc, 'soTinChi']} hidden />
+							<Form.Item name={['mienGiamSiSo', (rec.index - 1) * 4 + stc, 'siSo']} hidden />
+							<Form.Item name={['mienGiamSiSo', (rec.index - 1) * 4 + stc, 'soTinChi']} hidden />
 						</>
 					) : (
 						'--'
@@ -76,11 +76,11 @@ const TableHocPhiNhuCau = (props: { input?: Partial<MucThuHocPhi.IHocPhiNhuCau>;
 				title: 'Sau miễn giảm',
 				width: 120,
 				align: 'right',
-				render: (__, rec) => <span className='text-success'>{renderHocPhi(stc + 2, rec.index, true)}</span>,
+				render: (__, rec) => <span className='text-success'>{renderHocPhi(stc + 1, rec.index, true)}</span>,
 			},
 		];
 		columns.splice(2 + stc, 0, {
-			title: `Lớp ${stc + 2} tín chỉ`,
+			title: `Lớp ${stc + 1} tín chỉ`,
 			width: 340,
 			children: cols,
 		});
