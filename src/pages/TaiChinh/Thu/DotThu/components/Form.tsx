@@ -1,4 +1,5 @@
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
+import SelectHinhThucThanhToan from '@/pages/DanhMuc/HinhThucThanhToan/components/Select';
 import SelectHocKy from '@/pages/DaoTao/HocKy/Select';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import rules from '@/utils/rules';
@@ -116,8 +117,13 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 					</Form.Item>
 				</Col>
 
-				<Col span={24}>
-					<Form.Item name='suDungVi' label='' valuePropName='checked'>
+				<Col span={24} md={12}>
+					<Form.Item name='kenhThanhToanId' label='Hình thức thanh toán KTM' rules={[...rules.required]}>
+						<SelectHinhThucThanhToan />
+					</Form.Item>
+				</Col>
+				<Col span={24} md={12}>
+					<Form.Item name='suDungVi' label=' ' valuePropName='checked'>
 						<Checkbox>Cho phép sinh viên sử dụng số dư ví để thanh toán?</Checkbox>
 					</Form.Item>
 				</Col>
