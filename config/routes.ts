@@ -81,6 +81,13 @@
 				maChucNang: 'tai-chinh|thu|phieu-thu',
 			},
 			{
+				name: 'SinhVienMienKhoanThu',
+				path: './hoan-nop',
+				component: './DaoTao/SvMienKhoanThu',
+				access: 'accessFilter',
+				maChucNang: 'tai-chinh|thu|phieu-thu',
+			},
+			{
 				name: 'CongNoSinhVien',
 				path: './cong-no-sinh-vien',
 				component: './TaiChinh/Thu/CongNoSinhVien',
