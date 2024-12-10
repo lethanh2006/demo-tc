@@ -98,24 +98,6 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			filterType: 'string',
 			hide: !!userSsoId,
 		},
-		{
-			title: 'Mã giao dịch',
-			dataIndex: 'billIdentityCode',
-			align: 'center',
-			width: 120,
-			render: (val, rec) =>
-				val && (
-					<a
-						onClick={() => {
-							getOneModel({ identityCode: rec?.billIdentityCode });
-							setVisibleModal(true);
-						}}
-					>
-						{val}
-					</a>
-				),
-			filterType: 'string',
-		},
 		// {
 		// 	title: 'SĐT',
 		// 	dataIndex: 'userPhone',
@@ -156,6 +138,30 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			),
 		},
 		{
+			title: 'Nội dung',
+			dataIndex: 'name',
+			width: 220,
+			filterType: 'string',
+		},
+		{
+			title: 'Mã HĐ',
+			dataIndex: 'billIdentityCode',
+			align: 'center',
+			width: 120,
+			render: (val, rec) =>
+				val && (
+					<a
+						onClick={() => {
+							getOneModel({ identityCode: rec?.billIdentityCode });
+							setVisibleModal(true);
+						}}
+					>
+						{val}
+					</a>
+				),
+			filterType: 'string',
+		},
+		{
 			title: 'Hình thức',
 			dataIndex: 'paymentType',
 			width: 140,
@@ -166,12 +172,6 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			})),
 			render: (val: ETransactionPaymentType) => transactionPaymentLabel[val] ?? '',
 			hide: isHoanTien,
-		},
-		{
-			title: 'Nội dung',
-			dataIndex: 'name',
-			width: 220,
-			filterType: 'string',
 		},
 		{
 			title: 'Thực hiện',
