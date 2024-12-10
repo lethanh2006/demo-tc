@@ -17,10 +17,11 @@ import {
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { BankOutlined, CheckOutlined, CloseOutlined, DollarOutlined, SwapOutlined } from '@ant-design/icons';
-import { Button, Segmented, Space, Tag } from 'antd';
+import { Button, Modal, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
+import ThongTinThanhToan from '../HoaDon/ThanhToan/ThongTinThanhToan';
 import ModalThanhToanNganHang from '../HoaDon/ThanhToanKTM/ModalThanhToanNganHang';
 import ConfirmHuyGiaoDich from './components/ConfirmHuy';
 import Form from './components/Form';
@@ -31,12 +32,14 @@ import ModalGachNo from './components/ModalGachNo';
 const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?: boolean; isHoanTien?: boolean }) => {
 	const { getModel, page, limit, filters, setFilters, setRecord, setSelectedIds, selectedIds } =
 		useModel('thu.giaodich');
+	const { getOneModel } = useModel('thu.hoadon');
 	const [visibleTraCuu, setVisibleTraCuu] = useState<boolean>(false);
 	const [kieuThanhToan, setKieuThanhToan] = useState<ETransactionType | undefined>(ETransactionType.DEPOSIT);
 	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
 	const [visibleAccept, setVisibleAccept] = useState<boolean>(false);
 	const [visibleThanhToan, setVisibleThanhToan] = useState<boolean>(false);
 	const [visibleGachNo, setVisibleGachNo] = useState<boolean>(false);
+	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const { idDotThu, userSsoId, hideCard, isHoanTien } = props;
 	const filterDate = filters?.find(
 		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
@@ -94,6 +97,24 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			width: 160,
 			filterType: 'string',
 			hide: !!userSsoId,
+		},
+		{
+			title: 'Mã giao dịch',
+			dataIndex: 'billIdentityCode',
+			align: 'center',
+			width: 120,
+			render: (val, rec) =>
+				val && (
+					<a
+						onClick={() => {
+							getOneModel({ identityCode: rec?.billIdentityCode });
+							setVisibleModal(true);
+						}}
+					>
+						{val}
+					</a>
+				),
+			filterType: 'string',
 		},
 		// {
 		// 	title: 'SĐT',
@@ -319,6 +340,16 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			/>
 
 			<ModalGachNo visible={visibleGachNo} setVisible={setVisibleGachNo} getData={getData} />
+
+			<Modal
+				visible={visibleModal}
+				onCancel={() => setVisibleModal(false)}
+				footer={null}
+				bodyStyle={{ padding: 0 }}
+				width={1100}
+			>
+				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
+			</Modal>
 		</>
 	);
 };

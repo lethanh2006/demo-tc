@@ -26,9 +26,10 @@ import PrintBienLai from './PrintBienLai';
 
 const LichSuThanhToan = (props: { getData?: () => void }) => {
 	const { record: recHoaDon } = useModel('thu.hoadon');
-	const { getAllModel, danhSach, loading, setRecord, record } = useModel('thu.giaodich');
+	const { getAllModel, loading, setRecord, record } = useModel('thu.giaodich');
 	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
 	const [visibleThanhToan, setVisibleThanhToan] = useState<boolean>(false);
+	const [danhSach, setDanhSach] = useState<GiaoDich.IRecord[]>([]);
 	const { getData: getGiaoDich } = props;
 	const componentRef = useRef(null);
 
@@ -49,7 +50,10 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 	);
 
 	const getData = () =>
-		recHoaDon?._id && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
+		recHoaDon?._id &&
+		getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode }, undefined, undefined, false).then(
+			(res) => setDanhSach(res),
+		);
 
 	useEffect(() => {
 		getData();
