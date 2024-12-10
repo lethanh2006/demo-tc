@@ -2,7 +2,7 @@ import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/Select';
 import type { SvMienKhoanThu } from '@/services/DaoTao/SvMienKhoanThu/typing';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
-import { Button, Card, Form } from 'antd';
+import { Button, Card, Form, Input } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import SelectSinhVienDebounce from '../../SinhVien/Select';
@@ -41,6 +41,9 @@ const FormSvMienKhoanThu = (props: { title?: string; getData?: () => void; [key:
 					rules={[...rules.required]}
 				>
 					<SelectKhoanThu multiple selectMa />
+				</Form.Item>
+				<Form.Item name='ghiChu' label='Ghi chú' rules={[...rules.text, ...rules.length(250)]}>
+					<Input placeholder='Nhập ghi chú' />
 				</Form.Item>
 
 				<div className='form-footer'>

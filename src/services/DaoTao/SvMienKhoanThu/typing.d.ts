@@ -8,5 +8,7 @@ declare module SvMienKhoanThu {
 		maHocKy: string;
 		hocKy?: Pick<HocKy.IRecord, 'ma' | 'ten'>;
 		dsMaKhoanThu: string[];
+
+		ghiChu?: string;
 	}
 }

@@ -7,6 +7,7 @@ import { Popconfirm } from 'antd';
 import { useModel } from 'umi';
 import FilterHocKy from '../HocKy/Filter';
 import Form from './components/Form';
+import ExpandText from '@/components/ExpandText';
 
 const SvMienKhoanThuPage = () => {
 	const { page, limit, deleteModel, getModel, handleEdit } = useModel('daotao.svmienkhoanthu');
@@ -25,7 +26,6 @@ const SvMienKhoanThuPage = () => {
 		{
 			title: 'Họ tên',
 			dataIndex: ['sinhVien', 'ten'],
-			align: 'center',
 			width: 170,
 			filterType: 'string',
 		},
@@ -34,6 +34,13 @@ const SvMienKhoanThuPage = () => {
 			dataIndex: 'dsMaKhoanThu',
 			width: 170,
 			render: (val: string[]) => val?.join(', '),
+		},
+		{
+			title: 'Ghi chú',
+			dataIndex: 'ghiChu',
+			width: 170,
+			filterType: 'string',
+			render: (val) => val && <ExpandText>{val}</ExpandText>,
 		},
 		{
 			title: 'Thao tác',
