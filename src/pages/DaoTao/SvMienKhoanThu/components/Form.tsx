@@ -9,6 +9,7 @@ import SelectSinhVienDebounce from '../../SinhVien/Select';
 
 const FormSvMienKhoanThu = (props: { title?: string; getData?: () => void; [key: string]: any }) => {
 	const [form] = Form.useForm();
+	const { record: recHocKy } = useModel('daotao.hocky');
 	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm } =
 		useModel('daotao.svmienkhoanthu');
 	const { title, getData } = props;
@@ -24,7 +25,7 @@ const FormSvMienKhoanThu = (props: { title?: string; getData?: () => void; [key:
 				.then()
 				.catch((er) => console.log(er));
 		} else
-			postModel(values, getData)
+			postModel({ ...values, maHocKy: recHocKy?.ma }, getData)
 				.then()
 				.catch((er) => console.log(er));
 	};
