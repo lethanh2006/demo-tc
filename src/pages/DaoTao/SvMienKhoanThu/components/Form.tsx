@@ -33,6 +33,9 @@ const FormSvMienKhoanThu = (props: { title?: string; getData?: () => void; [key:
 	return (
 		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
+				<Form.Item label='Học kỳ'>
+					<Input disabled value={recHocKy?.ten} />
+				</Form.Item>
 				<Form.Item name='sinhVienSsoId' label='Sinh viên' rules={[...rules.required]}>
 					<SelectSinhVienDebounce disabled={edit} />
 				</Form.Item>
