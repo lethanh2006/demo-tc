@@ -24,6 +24,12 @@ const StatKeHoachNam = () => {
 						values: [true as any],
 						operator: EOperatorType.NOT_EQUAL,
 					},
+					{
+						active: true,
+						field: 'yeuCauNguonKinhPhi',
+						values: [false as any],
+						operator: EOperatorType.NOT_EQUAL,
+					},
 				],
 				undefined,
 				false,
@@ -50,7 +56,8 @@ const StatKeHoachNam = () => {
 				<Col style={{ cursor: 'pointer' }} span={24} md={8} onClick={() => filterTrangThaiDuyet('Tổng số')}>
 					<Card className='card-stat-small'>
 						<span className='num' style={{ color: 'blue' }}>
-							{danhSachAll?.filter((item) => item?.maNguonKinhPhi?.length !== 0)?.length ?? 0}
+							{/* {danhSachAll?.filter((item) => item?.maNguonKinhPhi?.length !== 0)?.length ?? 0} */}
+							{danhSachAll?.length ?? 0}
 						</span>
 						<span>Tổng số</span>
 					</Card>
@@ -58,11 +65,12 @@ const StatKeHoachNam = () => {
 				<Col style={{ cursor: 'pointer' }} span={24} md={8} onClick={() => filterTrangThaiDuyet('Đã phân công')}>
 					<Card className='card-stat-small'>
 						<span className='num' style={{ color: 'green' }}>
-							{
+							{/* {
 								danhSachAll
 									?.filter((item) => item?.maNguonKinhPhi?.length !== 0)
 									?.filter((item) => item?.thongTinChuyenVienDuyet?.ssoId).length
-							}
+							} */}
+							{danhSachAll?.filter((item) => item?.thongTinChuyenVienDuyet?.ssoId).length ?? 0}
 						</span>
 						<span>Đã phân công</span>
 					</Card>
@@ -70,11 +78,12 @@ const StatKeHoachNam = () => {
 				<Col style={{ cursor: 'pointer' }} span={24} md={8} onClick={() => filterTrangThaiDuyet('Chưa phân công')}>
 					<Card className='card-stat-small'>
 						<span className='num' style={{ color: 'orange' }}>
-							{
+							{/* {
 								danhSachAll
 									?.filter((item) => item?.maNguonKinhPhi?.length !== 0)
 									?.filter((item) => !item?.thongTinChuyenVienDuyet?.ssoId).length
-							}
+							} */}
+							{danhSachAll?.filter((item) => !item?.thongTinChuyenVienDuyet?.ssoId).length ?? 0}
 						</span>
 						<span>Chưa phân công</span>
 					</Card>

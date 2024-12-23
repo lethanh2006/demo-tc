@@ -47,7 +47,12 @@ const FormItemYeuCauKeHoachNam = (props: { value?: any; onChange?: (data: any) =
 			width: 250,
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
 		},
-
+		{
+			title: 'Kết quả cần đạt',
+			dataIndex: 'ketQuaCanDat',
+			width: 230,
+			render: (val, rec) => <ExpandText>{val}</ExpandText>,
+		},
 		{
 			title: 'Thao tác',
 			align: 'center',
@@ -77,7 +82,7 @@ const FormItemYeuCauKeHoachNam = (props: { value?: any; onChange?: (data: any) =
 	return (
 		<>
 			<div className='fw500' style={{ marginTop: 8, marginBottom: 8 }}>
-				Danh sách yêu cầu
+				Yêu cầu, đầu ra chủ yếu (KPIs)
 			</div>
 
 			<TableStaticData

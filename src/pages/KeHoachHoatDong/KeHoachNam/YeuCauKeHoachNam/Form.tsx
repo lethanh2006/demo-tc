@@ -43,6 +43,11 @@ const FormYeuCauKeHoachNam = (props: {
 						<Input.TextArea rows={3} placeholder='Nhập nội dung' />
 					</Form.Item>
 				</Col>
+				<Col xs={24}>
+					<Form.Item name='ketQuaCanDat' label='Kết quả cần đạt' rules={[...rules.text]}>
+						<Input.TextArea rows={3} placeholder='Nhập nội dung' />
+					</Form.Item>
+				</Col>
 			</Row>
 
 			<div className='form-footer'>
