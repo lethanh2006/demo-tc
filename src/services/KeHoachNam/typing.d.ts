@@ -11,31 +11,67 @@ declare module KeHoachNam {
 		_id: string;
 		idDotXayDungKeHoachNam: string;
 		dotXayDungKeHoachNam: IDotKeHoachNam;
+		lanhDaoDuyet: ETrangThaiLanhDaoDuyetKHN;
+		phongKeToanDuyet: ETrangThaiPhongTaiChinhKHN;
 		maHoatDong: string;
+		thuTuHoatDong: number;
 		noiDung: string;
 		maLinhVucChung: string;
 		linhVucChung: LinhVuc.IRecord;
 		maLinhVucChiTiet: string;
 		linhVucChiTiet: LinhVuc.IRecord;
 		nam: number;
-		tuThang: number;
-		denThang: number;
-		donViDauMoi: TDonVi;
-		donViPhoiHop: TDonVi[];
+		tuThang: string;
+		denThang: string;
+		thoiGianHoanThanhStr: string;
+		donViDauMoi: {
+			maDonVi: string;
+			tenDonVi: string;
+		};
+		donViPhoiHop: { maDonVi: string; tenDonVi: string }[];
 		donViPhoiHopKhac: string;
+		yeuCauNguonKinhPhi: boolean;
 		maNguonKinhPhi: string;
 		nguonKinhPhi: NguonKinhPhi.IRecord[];
+		url: string;
 		danhSachYeuCau: IYeuCauKeHoachNam[];
+		danhSachKeHoachHoatDong: IKeHoachHoatDong[];
+		keHoachNamPhongBan: boolean;
+		thongTinChuyenVienDuyet: {
+			ssoId: string;
+			hoTen: string;
+			maCanBo: string;
+			thoiGianDuyet: Date;
+		};
 
-		phongKeToanDuyet: boolean;
-		lanhDaoDuyetLan1: boolean;
-		donViDaRaSoat: boolean;
-		lanhDaoDuyetLan2: boolean;
-		thuTuHoatDong: number;
-		url: url;
+		thongTinLanhDaoDuyet: {
+			canBoSsoId: string;
+			maCanBo: string;
+			tenCanBo: string;
+		};
+		thongTinNguoiTao: {
+			nhanSuSsoId: string;
+			ten: string;
+			maCanBo: string;
+			maDonVi: string;
+			tenDonVi: string;
+			idDonVi: string;
+		};
+		thongTinLanhDaoDonViDuyet: {
+			nhanSuSsoId: string;
+			ten: string;
+			maCanBo: string;
+			maDonVi: string;
+			tenDonVi: string;
+		};
+		thongTinPhongTaiChinhDuyet: {
+			canBoSsoId: string;
+			maCanBo: string;
+			tenCanBo: string;
+		};
 
-		keHoachNamPhongBan?: boolean;
-		thongTinChuyenVienDuyet: TThongTinChuyenVienDuyet;
+		ghiChu: string;
+		kinhPhiDuKien: number;
 	}
 
 	export interface IYeuCauKeHoachNam {
@@ -65,6 +101,8 @@ declare module KeHoachNam {
 		nam: number;
 		tgBdDonViChoYKien: Date;
 		tgKtDonViChoYKien: Date;
+		soLuongKeHoachNam: number;
+		banGiamDocDuyet: boolean;
 	}
 
 	export type TPostYeuCauKeHoachNam = {

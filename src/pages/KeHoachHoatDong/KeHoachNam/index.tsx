@@ -7,19 +7,29 @@ import SelectLinhVucChiTiet from '@/pages/DanhMuc/LinhVuc/SelectLinhVucChiTiet';
 import SelectLinhVucChung from '@/pages/DanhMuc/LinhVuc/SelectLinhVucChung';
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 import SelectAllNhanSu from '@/pages/ToChucNhanSu/NhanSu/SelectAllNhanSu';
+import {
+	colorTrangThaiLanhDaoDuyetKHN,
+	colorTrangThaiPhongTaiChinhKHN,
+	type ETrangThaiLanhDaoDuyetKHN,
+	ETrangThaiPhongTaiChinhKHN,
+} from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
-import { UserOutlined } from '@ant-design/icons';
-import { Card, Space } from 'antd';
+import { CheckOutlined, MenuOutlined, RollbackOutlined, UserOutlined } from '@ant-design/icons';
+import { Card, Checkbox, Popover, Space, Tag } from 'antd';
+import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotKeHoachNam from '../DotKeHoachNam/Select';
 import ModalGuiChuyenVien from '../KeHoachHoatDong/components/ModalChuyenVien';
 import Form from './components/Form';
+import ConfirmDuyetKeHoachNam from './components/ModalDuyet';
 import StatKeHoachNam from './components/Stat';
 
 const KeHoachNamPage = () => {
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
 	const { getModel, page, limit, setRecord, handleView } = useModel('kehoachnam.kehoachnam');
 	const { setVisibleGuiChuyenVien } = useModel('kehoachnam.kehoachhoatdong');
+	const [visibleDuyet, setVisibleDuyet] = useState<boolean>(false);
+	const [trangThaiDuyet, setTrangThaiDuyet] = useState<ETrangThaiPhongTaiChinhKHN>();
 
 	const getData = () =>
 		getModel(
@@ -35,8 +45,8 @@ const KeHoachNamPage = () => {
 				},
 				{
 					active: true,
-					field: 'maNguonKinhPhi',
-					values: [[] as any],
+					field: 'yeuCauNguonKinhPhi',
+					values: [false as any],
 					operator: EOperatorType.NOT_EQUAL,
 				},
 			],
@@ -129,11 +139,10 @@ const KeHoachNamPage = () => {
 		},
 		{
 			title: 'Nguồn kinh phí',
-			dataIndex: 'maNguonKinhPhi',
-			width: 180,
-			render: (val, rec) => <ExpandText>{rec?.nguonKinhPhi?.map((item: any) => item.ten).join(', ')}</ExpandText>,
-			// filterType: 'customselect',
-			// filterCustomSelect: <SelectNguonKinhPhi multiple selectMa />,
+			dataIndex: 'yeuCauNguonKinhPhi',
+			align: 'center',
+			width: 100,
+			render: (val, rec) => <Checkbox checked={!!val} />,
 			onCell,
 		},
 		{
@@ -163,21 +172,110 @@ const KeHoachNamPage = () => {
 				),
 		},
 		{
+			title: 'Ghi chú',
+			dataIndex: 'ghiChu',
+			width: 180,
+			render: (val, rec) => <ExpandText>{val}</ExpandText>,
+			onCell,
+		},
+		{
+			title: 'Trạng thái lãnh đạo',
+			dataIndex: 'lanhDaoDuyet',
+			align: 'center',
+			width: 130,
+			render: (val, rec) => (
+				<Tag
+					style={{ whiteSpace: 'normal', wordWrap: 'break-word', textAlign: 'center' }}
+					color={colorTrangThaiLanhDaoDuyetKHN[val as ETrangThaiLanhDaoDuyetKHN]}
+				>
+					{val}
+				</Tag>
+			),
+			fixed: 'right',
+			filterType: 'select',
+			filterData: Object.values(ETrangThaiPhongTaiChinhKHN).map((item) => ({
+				label: item,
+				value: item,
+			})),
+			onCell,
+		},
+		{
+			title: 'Trạng thái dự toán',
+			dataIndex: 'phongKeToanDuyet',
+			align: 'center',
+			width: 130,
+			render: (val, rec) => (
+				<Tag
+					style={{ whiteSpace: 'normal', wordWrap: 'break-word', textAlign: 'center' }}
+					color={colorTrangThaiPhongTaiChinhKHN[val as ETrangThaiPhongTaiChinhKHN]}
+				>
+					{val}
+				</Tag>
+			),
+			fixed: 'right',
+			filterType: 'select',
+			filterData: Object.values(ETrangThaiPhongTaiChinhKHN)?.map((item) => ({
+				label: item,
+				value: item,
+			})),
+			onCell,
+		},
+		{
 			title: 'Thao tác',
 			align: 'center',
 			width: 60,
 			fixed: 'right',
-			render: (record: KeHoachNam.IRecord) => (
-				<ButtonExtend
-					tooltip='Phân công xử lý'
-					onClick={() => {
-						setRecord(record);
-						setVisibleGuiChuyenVien(true);
-					}}
-					type='link'
-					icon={<UserOutlined />}
-				/>
-			),
+			render: (record: KeHoachNam.IRecord) => {
+				const isDuyet = record?.phongKeToanDuyet === ETrangThaiPhongTaiChinhKHN.CHO_PHONG_TAI_CHINH_DUYET;
+
+				const isYKien = isDuyet || record?.phongKeToanDuyet === ETrangThaiPhongTaiChinhKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA;
+
+				return (
+					<Popover
+						placement='left'
+						content={
+							<>
+								<ButtonExtend
+									onClick={() => {
+										setRecord(record);
+										setVisibleDuyet(true);
+										setTrangThaiDuyet(ETrangThaiPhongTaiChinhKHN.DA_DUYET);
+									}}
+									tooltip='Duyệt'
+									disabled={!isDuyet}
+									type='link'
+									icon={<CheckOutlined />}
+									className='text-success'
+								/>
+								<ButtonExtend
+									onClick={() => {
+										setRecord(record);
+										setVisibleDuyet(true);
+										setTrangThaiDuyet(ETrangThaiPhongTaiChinhKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA);
+									}}
+									tooltip='Yêu cầu chỉnh sửa'
+									disabled={!isYKien}
+									type='link'
+									danger
+									icon={<RollbackOutlined />}
+								/>
+
+								<ButtonExtend
+									tooltip='Phân công xử lý'
+									onClick={() => {
+										setRecord(record);
+										setVisibleGuiChuyenVien(true);
+									}}
+									type='link'
+									icon={<UserOutlined />}
+								/>
+							</>
+						}
+					>
+						<ButtonExtend type='link' icon={<MenuOutlined />} />
+					</Popover>
+				);
+			},
 		},
 	];
 
@@ -190,6 +288,11 @@ const KeHoachNamPage = () => {
 					value={recDotKeHoachNam?._id}
 					onChange={(val) => setRecDotKeKhoachNam(danhSach.find((item) => item._id === val))}
 				/>
+
+				<span>
+					Trạng thái BGĐ:{' '}
+					{recDotKeHoachNam?.banGiamDocDuyet ? <Tag color='green'>Đã duyệt</Tag> : <Tag color='blue'>Chưa duyệt</Tag>}
+				</span>
 			</Space>
 
 			<div style={{ marginBottom: 12 }}>
@@ -211,12 +314,13 @@ const KeHoachNamPage = () => {
 				destroyModal
 			/>
 
-			<ModalGuiChuyenVien
-				isKeHoachNam
-				onOk={() => {
-					getData();
-					// thongKeTrangThaiKinhPhiModel(recDotKeHoachNam?._id ?? '');
-				}}
+			<ModalGuiChuyenVien isKeHoachNam onOk={() => getData()} />
+
+			<ConfirmDuyetKeHoachNam
+				visibleForm={visibleDuyet}
+				setVisibleForm={setVisibleDuyet}
+				onOk={() => getData()}
+				trangThai={trangThaiDuyet}
 			/>
 		</Card>
 	);
