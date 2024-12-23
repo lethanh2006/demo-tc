@@ -1,5 +1,3 @@
-import TableStaticData from '@/components/Table/TableStaticData';
-import type { IColumn } from '@/components/Table/typing';
 import UploadFile from '@/components/Upload/UploadFile';
 import { Button, Card, Checkbox, Col, Form, Input, InputNumber, Row } from 'antd';
 import { useModel } from 'umi';
@@ -8,21 +6,6 @@ import FormItemYeuCauKeHoachNam from '../YeuCauKeHoachNam/FormItemYeuCau';
 const FormKeHoachNam = (props: any) => {
 	const { title } = props;
 	const { record, setVisibleForm, edit, formSubmiting, isView } = useModel('kehoachnam.kehoachnam');
-
-	const columns: IColumn<NguonKinhPhi.IRecord>[] = [
-		{
-			title: 'Mã nguồn kinh phí',
-			dataIndex: 'ma',
-			width: 90,
-			filterType: 'string',
-		},
-		{
-			title: 'Tên nguồn kinh phí',
-			dataIndex: 'ten',
-			width: 250,
-			filterType: 'string',
-		},
-	];
 
 	return (
 		<Card title={`${edit ? 'Chỉnh sửa' : isView ? 'Chi tiết' : 'Thêm mới'} ${title?.toLowerCase()}`}>
@@ -126,19 +109,6 @@ const FormKeHoachNam = (props: any) => {
 					<Col xs={24} md={24}>
 						<FormItemYeuCauKeHoachNam disabled={true} />
 					</Col>
-
-					{!!record?.yeuCauNguonKinhPhi && record?.nguonKinhPhi?.length ? (
-						<Col xs={24} md={24}>
-							<div className='fw500'>Danh sách kinh phí</div>
-							<TableStaticData
-								columns={columns}
-								data={record?.nguonKinhPhi}
-								size='small'
-								addStt
-								otherProps={{ scroll: { y: 380 }, pagination: false }}
-							/>
-						</Col>
-					) : null}
 				</Row>
 			</Form>
 
