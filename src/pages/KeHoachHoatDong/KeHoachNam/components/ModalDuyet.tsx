@@ -22,6 +22,8 @@ const ConfirmDuyetKeHoachNam = (props: {
 		if (!visibleForm) {
 			resetFieldsForm(form);
 			setSelectedIds([]);
+		} else {
+			setSelectedIds(record?.maNguonKinhPhi ?? []);
 		}
 	}, [visibleForm]);
 
