@@ -31,7 +31,7 @@ declare module KeHoachNam {
 		donViPhoiHop: { maDonVi: string; tenDonVi: string }[];
 		donViPhoiHopKhac: string;
 		yeuCauNguonKinhPhi: boolean;
-		maNguonKinhPhi: string;
+		maNguonKinhPhi: string[];
 		nguonKinhPhi: NguonKinhPhi.IRecord[];
 		url: string;
 		danhSachYeuCau: IYeuCauKeHoachNam[];
