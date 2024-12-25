@@ -33,6 +33,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 	const { getModel, page, limit, filters, setFilters, setRecord, setSelectedIds, selectedIds } =
 		useModel('thu.giaodich');
 	const { getOneModel } = useModel('thu.hoadon');
+	const { record: recDotThu, getByIdModel: getDotThu } = useModel('thu.dotthu');
 	const [visibleTraCuu, setVisibleTraCuu] = useState<boolean>(false);
 	const [kieuThanhToan, setKieuThanhToan] = useState<ETransactionType | undefined>(ETransactionType.DEPOSIT);
 	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
@@ -70,8 +71,12 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		setVisibleAccept(true);
 	};
 
-	const onPay = (rec: GiaoDich.IRecord) => () => {
-		setRecord(rec);
+	const onPay = (tran: GiaoDich.IRecord) => async () => {
+		// Get đợt thu trước khi hiển thị modal để lấy thông tin kênh thanh toán
+		if (recDotThu?._id !== tran.idDotThu || (!!recDotThu.kenhThanhToanId && !recDotThu.kenhThanhToan?._id))
+			await getDotThu(tran.idDotThu);
+		// Set record để hiển thị thông tin thanh toán
+		setRecord(tran);
 		setVisibleThanhToan(true);
 	};
 
