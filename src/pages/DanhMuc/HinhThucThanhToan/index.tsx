@@ -11,7 +11,7 @@ const HinhThucThanhToanPage = () => {
 	const { page, limit, deleteModel, handleEdit, putModel } = useModel('danhmuc.hinhthucthanhtoan');
 
 	const onChangeActive = (rec: HinhThucThanhToan.IRecord, isMacDinh: boolean) => {
-		if (rec._id) putModel(rec._id, { isMacDinh });
+		if (rec._id) putModel(rec._id, { ...rec, isMacDinh });
 	};
 
 	const columns: IColumn<HinhThucThanhToan.IRecord>[] = [
