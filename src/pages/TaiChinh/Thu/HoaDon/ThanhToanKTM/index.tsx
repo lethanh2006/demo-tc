@@ -19,7 +19,17 @@ const ThanhToanKTMModal = (props: {
 	const { record: recHoaDon } = useModel('thu.hoadon');
 	const { formSubmiting, paymentType, chuyenVienThanhToanModel, setRecord, thanhToanMomoModel } =
 		useModel('thu.giaodich');
+	const { record: recDotThu, getByIdModel: getDotThu } = useModel('thu.dotthu');
 	const [visibleHuongDan, setVisibleHuongDan] = useState<boolean>(false);
+
+	const handleShowModalThanhToan = async (tran: GiaoDich.IRecord) => {
+		// Get đợt thu trước khi hiển thị modal để lấy thông tin kênh thanh toán
+		if (recDotThu?._id !== tran.idDotThu || (!!recDotThu.kenhThanhToanId && !recDotThu.kenhThanhToan?._id))
+			await getDotThu(tran.idDotThu);
+		// Set record để hiển thị thông tin thanh toán
+		setRecord(tran);
+		setVisibleHuongDan(true);
+	};
 
 	const onPay = (values: any) => {
 		const transactionBillItems = Object.entries(values?.payList).map(([billItemId, amount1]) => ({
@@ -37,8 +47,7 @@ const ThanhToanKTMModal = (props: {
 		chuyenVienThanhToanModel(data, true)
 			.then((rec) => {
 				if (rec?.giaoDichTopup?.paymentType === ETransactionPaymentType.BANK) {
-					setRecord(rec.giaoDichTopup);
-					setVisibleHuongDan(true);
+					handleShowModalThanhToan(rec.giaoDichTopup);
 				} else if (
 					rec.giaoDichTopup?.paymentType === ETransactionPaymentType.MOMO_WALLET &&
 					rec.giaoDichTopup?.identityCode

@@ -26,9 +26,11 @@ import PrintBienLai from './PrintBienLai';
 
 const LichSuThanhToan = (props: { getData?: () => void }) => {
 	const { record: recHoaDon } = useModel('thu.hoadon');
-	const { getAllModel, danhSach, loading, setRecord, record } = useModel('thu.giaodich');
+	const { getAllModel, loading, setRecord, record } = useModel('thu.giaodich');
+	const { record: recDotThu, getByIdModel: getDotThu } = useModel('thu.dotthu');
 	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
 	const [visibleThanhToan, setVisibleThanhToan] = useState<boolean>(false);
+	const [danhSach, setDanhSach] = useState<GiaoDich.IRecord[]>([]);
 	const { getData: getGiaoDich } = props;
 	const componentRef = useRef(null);
 
@@ -49,7 +51,10 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 	);
 
 	const getData = () =>
-		recHoaDon?._id && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
+		recHoaDon?._id &&
+		getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode }, undefined, undefined, false).then(
+			(res) => setDanhSach(res),
+		);
 
 	useEffect(() => {
 		getData();
@@ -61,8 +66,12 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 		setVisibleCancel(true);
 	};
 
-	const onPay = (rec: GiaoDich.IRecord) => () => {
-		setRecord(rec);
+	const onPay = (tran: GiaoDich.IRecord) => async () => {
+		// Get đợt thu trước khi hiển thị modal để lấy thông tin kênh thanh toán
+		if (recDotThu?._id !== tran.idDotThu || (!!recDotThu.kenhThanhToanId && !recDotThu.kenhThanhToan?._id))
+			await getDotThu(tran.idDotThu);
+		// Set record để hiển thị thông tin thanh toán
+		setRecord(tran);
 		setVisibleThanhToan(true);
 	};
 

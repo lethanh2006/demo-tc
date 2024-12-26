@@ -6,8 +6,8 @@ export async function postYeuCauKeHoachNam(payLoad: any) {
 	return axios.post(`${ipSlink}/ke-hoach-nam/many-yeu-cau`, payLoad);
 }
 
-export async function duyetKeHoachNam(payLoad: any) {
-	return axios.put(`${ipSlink}/ke-hoach-nam/gui-ban-giam-doc`, payLoad);
+export async function duyetKeHoachNam(idKeHoach: string, payLoad: any) {
+	return axios.put(`${ipSlink}/ke-hoach-nam/${idKeHoach}/phong-tai-chinh/duyet`, payLoad);
 }
 
 export async function exportKeHoachNam(idDot: string, type: 'Word' | 'Excel') {

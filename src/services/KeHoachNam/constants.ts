@@ -134,3 +134,42 @@ export const mapTrangThaiMucDoHoanThanh: Record<ETrangThaiMucDoHoanThanh, string
 	[ETrangThaiMucDoHoanThanh.DA_HOAN_THANH]: 'Đã hoàn thành',
 	[ETrangThaiMucDoHoanThanh.KHONG_HOAN_THANH]: 'Không hoàn thành',
 };
+
+//Kế hoạch năm
+export enum ETrangThaiLanhDaoDuyetKHN {
+	DU_THAO = 'Dự thảo',
+	DA_DUYET = 'Đã duyệt',
+	YEU_CAU_CHINH_SUA = 'Yêu cầu chỉnh sửa',
+	CHO_LANH_DAO_DUYET = 'Chờ lãnh đạo duyệt',
+	YEU_CAU_PHONG_TCHC_CHINH_SUA = 'Yêu cầu phòng Tổ chức hành chính chỉnh sửa',
+	CHO_PHONG_TCHC_DUYET = 'Chờ phòng Tổ chức hành chính duyệt',
+}
+
+export const colorTrangThaiLanhDaoDuyetKHN: Record<ETrangThaiLanhDaoDuyetKHN, string> = {
+	[ETrangThaiLanhDaoDuyetKHN.DU_THAO]: 'yellow',
+	[ETrangThaiLanhDaoDuyetKHN.DA_DUYET]: 'green',
+	[ETrangThaiLanhDaoDuyetKHN.YEU_CAU_CHINH_SUA]: 'orange',
+	[ETrangThaiLanhDaoDuyetKHN.CHO_LANH_DAO_DUYET]: 'blue',
+	[ETrangThaiLanhDaoDuyetKHN.CHO_PHONG_TCHC_DUYET]: 'pink',
+	[ETrangThaiLanhDaoDuyetKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA]: 'purple',
+};
+
+export enum ETrangThaiPhongTaiChinhKHN {
+	DU_THAO = 'Dự thảo',
+	DA_DUYET = 'Đã duyệt',
+	CHO_PHONG_TAI_CHINH_DUYET = 'Chờ phòng tài chính duyệt',
+	KHONG_CO_NGUON_KINH_PHI = 'Không có nguồn kinh phí',
+	YEU_CAU_CHINH_SUA = 'Yêu cầu chỉnh sửa',
+	CHO_PHONG_TCHC_DUYET = 'Chờ phòng Tổ chức hành chính duyệt',
+	YEU_CAU_PHONG_TCHC_CHINH_SUA = 'Yêu cầu phòng Tổ chức hành chính chỉnh sửa',
+}
+
+export const colorTrangThaiPhongTaiChinhKHN: Record<ETrangThaiPhongTaiChinhKHN, string> = {
+	[ETrangThaiPhongTaiChinhKHN.DU_THAO]: 'yellow',
+	[ETrangThaiPhongTaiChinhKHN.DA_DUYET]: 'green',
+	[ETrangThaiPhongTaiChinhKHN.CHO_PHONG_TAI_CHINH_DUYET]: 'blue',
+	[ETrangThaiPhongTaiChinhKHN.KHONG_CO_NGUON_KINH_PHI]: 'red',
+	[ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA]: 'orange',
+	[ETrangThaiPhongTaiChinhKHN.CHO_PHONG_TCHC_DUYET]: 'pink',
+	[ETrangThaiPhongTaiChinhKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA]: 'purple',
+};
