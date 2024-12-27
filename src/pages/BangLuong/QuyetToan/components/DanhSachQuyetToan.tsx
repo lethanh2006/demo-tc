@@ -1,24 +1,23 @@
-import ViewQuyTrinh from '@/pages/BangLuong/QuyTrinh';
-import { useEffect, useState } from 'react';
-import { useModel } from '@@/plugin-model/useModel';
-import { history } from '@@/core/history';
-import TableBase from '@/components/Table';
-import { IColumn } from '@/components/Table/typing';
-import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
-import { Button, Dropdown, Form, Input, InputNumber, Menu, message, Modal, Popconfirm, Tooltip } from 'antd';
-import { CheckOutlined, CloseOutlined, EditOutlined, ExportOutlined, PlayCircleOutlined } from '@ant-design/icons';
-import ButtonExtend from '@/components/Table/ButtonExtend';
-import { inputFormat, inputParse } from '@/utils/utils';
 import ExpandText from '@/components/ExpandText';
-import { handleDownloadMau, handleInitData } from '@/services/ToChucNhanSu/BangLuong/QuyetToan';
-import rules from '@/utils/rules';
-import FormWaiting from '@/components/Loading/FormWaiting';
+import { default as FormWaiting, default as formWaiting } from '@/components/Loading/FormWaiting';
+import TableBase from '@/components/Table';
+import ButtonExtend from '@/components/Table/ButtonExtend';
+import type { IColumn } from '@/components/Table/typing';
 import FormQuyetToan from '@/pages/BangLuong/QuyetToan/components/FormQuyetToan';
-import { QuyetToan } from '@/services/ToChucNhanSu/BangLuong/QuyetToan/typing';
+import ViewQuyTrinh from '@/pages/BangLuong/QuyTrinh';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import { handleDownloadMau, handleInitData } from '@/services/ToChucNhanSu/BangLuong/QuyetToan';
+import type { QuyetToan } from '@/services/ToChucNhanSu/BangLuong/QuyetToan/typing';
+import rules from '@/utils/rules';
+import { inputFormat, inputParse } from '@/utils/utils';
+import { history } from '@@/core/history';
+import { useModel } from '@@/plugin-model/useModel';
+import { CheckOutlined, CloseOutlined, EditOutlined, ExportOutlined, PlayCircleOutlined } from '@ant-design/icons';
+import { Button, Dropdown, Form, Input, InputNumber, Menu, message, Modal, Popconfirm, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
-import formWaiting from '@/components/Loading/FormWaiting';
 import moment from 'moment';
+import { useEffect, useState } from 'react';
 
 const DanhSachQuyetToan = () => {
 	const {
@@ -194,10 +193,11 @@ const DanhSachQuyetToan = () => {
 			<TableBase
 				hideCard
 				getData={getData}
+				params={{ nam: +(query?.nam ?? moment().year()) }}
 				dependencies={[query, page, limit, condition]}
 				modelName={'tochucnhansu.phucaptangthem.quyettoan'}
 				columns={columns}
-				buttons={{ create: false }}
+				buttons={{ create: false, import: true }}
 				Form={FormQuyetToan as any}
 				widthDrawer={700}
 				formProps={{ getData: getData }}
