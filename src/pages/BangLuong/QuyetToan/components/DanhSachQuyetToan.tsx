@@ -93,6 +93,15 @@ const DanhSachQuyetToan = () => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
+			title: 'Thu nhập khác',
+			dataIndex: 'thuNhapKhac',
+			width: 120,
+			align: 'right',
+			sortable: true,
+			onCell,
+			render: (val) => `${inputFormat(val ?? 0)} VND`,
+		},
+		{
 			title: 'Số tiền còn lại',
 			dataIndex: 'conLai',
 			width: 120,
