@@ -1,0 +1,47 @@
+import { Select } from 'antd';
+import { useEffect } from 'react';
+import { useModel } from 'umi';
+
+/**
+ * Secect Căn cứ pháp lý để cho vào FormItem
+ */
+const SelectHinhThucThanhToan = (props: {
+	value?: string;
+	onChange?: (id: string) => void;
+	multiple?: boolean;
+	allowClear?: boolean;
+	disabled?: boolean;
+	placeholder?: string;
+	selectMa?: boolean;
+	style?: React.CSSProperties;
+}) => {
+	const { value, onChange, multiple, allowClear, placeholder, disabled, selectMa, style } = props;
+	const { danhSach, getAllModel, loading } = useModel('danhmuc.hinhthucthanhtoan');
+
+	useEffect(() => {
+		if (!danhSach.length) getAllModel();
+	}, []);
+
+	return (
+		<Select
+			mode={multiple ? 'multiple' : undefined}
+			loading={loading}
+			disabled={disabled}
+			allowClear={allowClear}
+			value={value}
+			onChange={onChange}
+			options={danhSach.map((item) => ({
+				key: item._id,
+				value: selectMa ? item.maNganHang : item._id,
+				label: `${item?.tenNganHang} (${item.maNganHang})`,
+			}))}
+			showSearch
+			optionFilterProp='label'
+			placeholder={placeholder ?? 'Chọn hình thức thanh toán'}
+			style={{ width: '100%', ...style }}
+			showArrow
+		/>
+	);
+};
+
+export default SelectHinhThucThanhToan;

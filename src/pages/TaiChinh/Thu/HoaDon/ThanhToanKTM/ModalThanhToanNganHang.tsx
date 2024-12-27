@@ -1,4 +1,5 @@
 import { ESettingKey, unitName } from '@/services/base/constant';
+import { ELoaiHinhThucThanhToan } from '@/services/DanhMuc/HinhThucThanhToan/constant';
 import { removeVietnameseTones } from '@/utils/utils';
 import { Col, Modal, Row, Space } from 'antd';
 import { useEffect } from 'react';
@@ -7,30 +8,71 @@ import { useModel } from 'umi';
 const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) => {
 	const { visible, onOk } = props;
 	const { record } = useModel('thu.giaodich');
+	const { record: recDotThu } = useModel('thu.dotthu');
 	const { getByKeyModel, settings } = useModel('tienich.caidat');
+	const { getAllModel: getHinhThuc, defaultHinhThuc } = useModel('danhmuc.hinhthucthanhtoan');
 	const { initialState } = useModel('@@initialState');
-	const isPhanHieu = record?.userCode?.includes('P'); //danhSachLopHc.some((item) => item.doiTuong === EDoiTuongLopHanhChinh.PH);
+	// thông tin người nộp tiền
 	const userFullname =
 		record?.userFullname ??
 		(initialState?.currentUser?.family_name
 			? `${initialState.currentUser.family_name} ${initialState.currentUser?.given_name ?? ''}`
 			: initialState?.currentUser?.name);
 	const userCode = record?.userCode ?? initialState?.currentUser?.preferred_username ?? '';
+	/** Nội dung chuyển khoản */
 	const addInfo = removeVietnameseTones(
 		`${userCode ?? ''} ${userFullname ?? ''} ${record?.name ?? 'Nộp tiền'}`,
 	).toUpperCase();
-	const unitInfo = removeVietnameseTones(unitName).toUpperCase();
+
+	// Thông tin thanh toán từ cài đặt
+	const { tienToTaiKhoan, maNganHang, urlHuongDanThanhToan } = settings[ESettingKey.THONG_TIN_THANH_TOAN] ?? {};
+	/** Hình thức thanh toán cuối cùng, theo thứ tự ưu tiên: Kênh từ Đợt thu => Kênh mặc định => Thông tin ở Setting */
+	const hinhThucFinal = recDotThu?.kenhThanhToan ??
+		defaultHinhThuc ?? {
+			loaiKenhThanhToan: ELoaiHinhThucThanhToan.DONG,
+			maNganHangVNPay: maNganHang,
+			tienToSTK: tienToTaiKhoan,
+			huongDanThanhToan: urlHuongDanThanhToan,
+		};
+	/** Tên ngân hàng: Lấy từ Hình thức hoặc Tên trường */
+	const unitInfo = removeVietnameseTones(hinhThucFinal.tenNganHang ?? unitName).toUpperCase();
 
 	useEffect(() => {
 		getByKeyModel(ESettingKey.THONG_TIN_THANH_TOAN)
 			.then()
 			.catch((er) => console.log(er));
+
+		// Chỉ get 1 lần
+		if (!defaultHinhThuc) getHinhThuc();
 	}, []);
 
 	const renderLopThuong = () => (
 		<Row gutter={[12, 12]}>
 			<Col span={24}>SINH VIÊN CÓ THỂ SỬ DỤNG PHƯƠNG THỨC THANH TOÁN QUA MÃ ĐỊNH DANH HOẶC MÃ QR</Col>
-			<Col xs={24} md={14}>
+
+			<Col span={24} md={{ span: 10, push: 14 }}>
+				<Space direction='vertical' style={{ alignItems: 'center' }}>
+					<b>
+						<u>Mã thanh toán QR liên ngân hàng:</u>
+					</b>
+					{hinhThucFinal.loaiKenhThanhToan === ELoaiHinhThucThanhToan.CO_DINH &&
+					hinhThucFinal.maNganHangVNPay &&
+					hinhThucFinal.soTaiKhoanThanhToanCoDinh ? (
+						<img
+							style={{ maxWidth: '100%' }}
+							src={`https://img.vietqr.io/image/${hinhThucFinal.maNganHangVNPay}-${hinhThucFinal.soTaiKhoanThanhToanCoDinh}-compact2.png?amount=${record?.amount}&addInfo=${addInfo}&accountName=${unitInfo}`}
+						/>
+					) : hinhThucFinal.maNganHangVNPay && hinhThucFinal.tienToSTK ? (
+						<img
+							style={{ maxWidth: '100%' }}
+							src={`https://img.vietqr.io/image/${hinhThucFinal.maNganHangVNPay}-${hinhThucFinal.tienToSTK}${record?.identityCode}-compact2.png?amount=${record?.amount}&addInfo=${addInfo}&accountName=${unitInfo}`}
+						/>
+					) : null}
+					<i>Sinh viên quét mã QR bằng Ứng dụng ngân hàng để thanh toán</i>
+				</Space>
+			</Col>
+
+			<Col span={24} md={{ span: 14, pull: 10 }}>
 				<b>
 					<u>Hướng dẫn thanh toán:</u>
 				</b>
@@ -42,81 +84,36 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 				<p>
 					2. SỬ DỤNG ỨNG DỤNG SMARTBANKING CỦA NGÂN HÀNG HOẶC QUẦY GIAO DỊCH:
 					<br />
-					{settings[ESettingKey.THONG_TIN_THANH_TOAN]?.urlHuongDanThanhToan ? (
+					{urlHuongDanThanhToan ? (
 						<>
 							Sinh viên thực hiện thanh toán theo hướng dẫn chi tiết{' '}
-							<a
-								target='_blank'
-								href={settings[ESettingKey.THONG_TIN_THANH_TOAN]?.urlHuongDanThanhToan}
-								rel='noreferrer'
-							>
+							<a target='_blank' href={urlHuongDanThanhToan} rel='noreferrer'>
 								tại đây
 							</a>
 							<br />
 						</>
 					) : null}
-					Mã thanh toán của sinh viên là: <b>{record?.identityCode}</b> <br />
-					Số tài khoản với sinh viên chuyển khoản 24/7:{' '}
-					<b>
-						{settings[ESettingKey.THONG_TIN_THANH_TOAN]?.tienToTaiKhoan}
-						{record?.identityCode}
-					</b>
+					{hinhThucFinal.loaiKenhThanhToan === ELoaiHinhThucThanhToan.CO_DINH ? (
+						<>
+							- Ngân hàng: {hinhThucFinal.maNganHang}
+							<br />- Tên tài khoản thụ hưởng: {unitInfo}
+							<br />- Số tài khoản: <b>{hinhThucFinal.soTaiKhoanThanhToanCoDinh}</b>
+							<br />
+							- Nội dung chuyển khoản: [Mã sinh viên] [Họ tên] [Nội dung]
+							<br />- Ví dụ: <i>23123456P NGUYEN VAN A HocphiHK2NH20232024</i>
+						</>
+					) : (
+						<>
+							Mã thanh toán của sinh viên là: <b>{record?.identityCode}</b> <br />
+							Số tài khoản với sinh viên chuyển khoản 24/7:{' '}
+							<b>
+								{hinhThucFinal.tienToSTK}
+								{record?.identityCode}
+							</b>
+						</>
+					)}
 				</p>
-				<p>
-					<b>
-						Lưu ý: <br />
-						1. Sinh viên nên sử dụng thanh toán theo mã QR để thực hiện thanh toán được chính xác. Trong trường hợp sử
-						dụng hình thức còn lại, sinh viên lưu ý nhập chính xác số tiền yêu cầu (không làm tròn) để hệ thống ghi nhận
-						giao dịch là hợp lệ.
-						<br />
-						2. Mã QR được khởi tạo dành riêng cho cá nhân sinh viên và chỉ sử dụng để thanh toán một lần. Vui lòng không
-						sử dụng để thanh toán hộ người khác.
-						<br />
-						3. Sau khi thanh toán thành công, sinh viên vui lòng đợi để hệ thống xác nhận thông tin thanh toán từ ngân
-						hàng.
-					</b>
-				</p>
-			</Col>
 
-			<Col xs={24} md={10}>
-				<Space direction='vertical' style={{ alignItems: 'center' }}>
-					<b>
-						<u>Mã thanh toán QR liên ngân hàng:</u>
-					</b>
-					<img
-						style={{ maxWidth: '100%' }}
-						src={`https://img.vietqr.io/image/${settings[ESettingKey.THONG_TIN_THANH_TOAN]?.maNganHang}-${
-							settings[ESettingKey.THONG_TIN_THANH_TOAN]?.tienToTaiKhoan
-						}${record?.identityCode}-compact2.png?amount=${record?.amount}&addInfo=${addInfo}&accountName=${unitInfo}`}
-					/>
-					<i>Sinh viên quét mã QR bằng Ứng dụng ngân hàng để thanh toán</i>
-				</Space>
-			</Col>
-		</Row>
-	);
-
-	const renderPhanHieu = () => (
-		<Row gutter={[12, 12]}>
-			<Col span={24}>
-				SINH VIÊN CÓ THỂ SỬ DỤNG PHƯƠNG THỨC THANH TOÁN CHUYỂN KHOẢN VÀO SỐ TÀI KHOẢN NGÂN HÀNG CỦA HỌC VIỆN HOẶC MÃ QR
-			</Col>
-			<Col xs={24} md={14}>
-				<b>
-					<u>Hướng dẫn thanh toán:</u>
-				</b>
-				<p>
-					1. CHUYỂN KHOẢN VÀO SỐ TÀI KHOẢN NGÂN HÀNG CỦA HỌC VIỆN:
-					<br />- Tên tài khoản thụ hưởng: PHAN HIEU HOC VIEN PHU NU VIET NAM
-					<br />- Số tài khoản: <b>123000079922</b>
-					<br />
-					- Nội dung chuyển khoản: [Mã sinh viên] [Họ tên] [Nội dung]
-					<br />- Ví dụ: <i>23123456P NGUYEN VAN A HocphiHK2NH20232024</i>
-				</p>
-				<p>
-					2. QUÉT MÃ QR:
-					<br />
-					Sinh viên sử dụng ứng dụng smartbanking của các ngân hàng hoặc ví điện tử và quét mã QR bên phải
-				</p>
 				<p>
 					<b>
 						Lưu ý: <br />
@@ -126,23 +123,15 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 						<br />
 						2. Sau khi thanh toán thành công, sinh viên vui lòng đợi để hệ thống xác nhận thông tin thanh toán từ ngân
 						hàng.
+						{hinhThucFinal.loaiKenhThanhToan === ELoaiHinhThucThanhToan.DONG ? (
+							<>
+								<br />
+								3. Mã QR được khởi tạo dành riêng cho cá nhân sinh viên và chỉ sử dụng để thanh toán một lần. Vui lòng
+								không sử dụng để thanh toán hộ người khác.
+							</>
+						) : null}
 					</b>
 				</p>
-			</Col>
-
-			<Col xs={24} md={10}>
-				<Space direction='vertical' style={{ alignItems: 'center' }}>
-					<b>
-						<u>Mã thanh toán QR liên ngân hàng:</u>
-					</b>
-					<img
-						style={{ maxWidth: '100%' }}
-						src={`https://img.vietqr.io/image/970415-123000079922-compact2.png?amount=${
-							record?.amount
-						}&addInfo=${addInfo}&accountName=${'PHAN HIEU HOC VIEN PHU NU VIET NAM'}`}
-					/>
-					<i>Sinh viên quét mã QR bằng Ứng dụng ngân hàng để thanh toán</i>
-				</Space>
 			</Col>
 		</Row>
 	);
@@ -152,11 +141,11 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 		<Modal
 			visible={visible}
 			onCancel={() => onOk()}
-			title='Hướng dẫn thanh toán'
+			title='Hướng dẫn thanh toán không tiền mặt'
 			okButtonProps={{ hidden: true }}
 			width={1000}
 		>
-			{isPhanHieu ? renderPhanHieu() : renderLopThuong()}
+			{renderLopThuong()}
 		</Modal>
 	);
 };

@@ -1,3 +1,4 @@
+import type { HinhThucThanhToan } from '@/services/DanhMuc/HinhThucThanhToan/typing';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import type { KhoanThu } from '../KhoanThu/typings';
 import type { MucThu } from '../MucThu/typings';
@@ -23,6 +24,9 @@ declare module DotThu {
 		kichHoat: boolean; // true;
 		suDungVi: boolean;
 		metadata?: Record<string, any>;
+
+		kenhThanhToanId?: string;
+		kenhThanhToan?: HinhThucThanhToan.IRecord;
 	}
 
 	export interface IUuDaiDot {

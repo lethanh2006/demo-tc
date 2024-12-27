@@ -19,6 +19,7 @@ export default {
 
 	'menu.Thu.DotThu': 'Đợt thu',
 	'menu.Thu.PhieuThu': 'Phiếu thu',
+	'menu.Thu.SinhVienMienKhoanThu': 'SV hoãn nộp tiền',
 	'menu.Thu.CongNoSinhVien': 'Công nợ sinh viên',
 	'menu.Thu.GiaoDich': 'Giao dịch',
 	'menu.Thu.GiaoDich.DoiSoat': 'Đối soát số dư',
@@ -68,4 +69,5 @@ export default {
 	'menu.CauHinh': 'Cấu hình hệ thống',
 	'menu.CauHinh.BangLuong': 'Bảng lương',
 	'menu.CauHinh.ThanhToan': 'Thông tin thanh toán',
+	'menu.CauHinh.HinhThucThanhToan': 'Hình thức thanh toán',
 };
