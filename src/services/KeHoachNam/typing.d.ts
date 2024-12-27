@@ -24,11 +24,8 @@ declare module KeHoachNam {
 		tuThang: string;
 		denThang: string;
 		thoiGianHoanThanhStr: string;
-		donViDauMoi: {
-			maDonVi: string;
-			tenDonVi: string;
-		};
-		donViPhoiHop: { maDonVi: string; tenDonVi: string }[];
+		donViDauMoi: TDonVi;
+		donViPhoiHop: TDonViPhoiHop[];
 		donViPhoiHopKhac: string;
 		yeuCauNguonKinhPhi: boolean;
 		maNguonKinhPhi: string[];
@@ -115,6 +112,14 @@ declare module KeHoachNam {
 		tenDonVi: string;
 	};
 
+	export type TDonViPhoiHop = {
+		index: number; // Fake
+
+		maDonVi: string;
+		tenDonVi: string;
+		ghiChuDonViPhoiHop: string;
+		xacNhan: boolean;
+	};
 	export interface IThongKeKeHoachNamTungNam {
 		keHoachNam: number;
 		keHoachNamCoKeHoachHoatDong: number;

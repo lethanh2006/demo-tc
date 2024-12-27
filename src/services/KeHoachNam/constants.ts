@@ -154,14 +154,23 @@ export const colorTrangThaiLanhDaoDuyetKHN: Record<ETrangThaiLanhDaoDuyetKHN, st
 	[ETrangThaiLanhDaoDuyetKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA]: 'purple',
 };
 
+export const mapNameTrangThaiLanhDaoDuyetKHN: Record<ETrangThaiLanhDaoDuyetKHN, string> = {
+	[ETrangThaiLanhDaoDuyetKHN.DU_THAO]: 'Dự thảo',
+	[ETrangThaiLanhDaoDuyetKHN.DA_DUYET]: 'Đã duyệt',
+	[ETrangThaiLanhDaoDuyetKHN.YEU_CAU_CHINH_SUA]: 'Yêu cầu chỉnh sửa',
+	[ETrangThaiLanhDaoDuyetKHN.CHO_LANH_DAO_DUYET]: 'Chờ lãnh đạo duyệt',
+	[ETrangThaiLanhDaoDuyetKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA]: 'Yêu cầu phòng TCHC chỉnh sửa',
+	[ETrangThaiLanhDaoDuyetKHN.CHO_PHONG_TCHC_DUYET]: 'Chờ phòng TCHC tiếp nhận',
+};
+
 export enum ETrangThaiPhongTaiChinhKHN {
 	DU_THAO = 'Dự thảo',
 	DA_DUYET = 'Đã duyệt',
 	CHO_PHONG_TAI_CHINH_DUYET = 'Chờ phòng tài chính duyệt',
 	KHONG_CO_NGUON_KINH_PHI = 'Không có nguồn kinh phí',
 	YEU_CAU_CHINH_SUA = 'Yêu cầu chỉnh sửa',
-	CHO_PHONG_TCHC_DUYET = 'Chờ phòng Tổ chức hành chính duyệt',
-	YEU_CAU_PHONG_TCHC_CHINH_SUA = 'Yêu cầu phòng Tổ chức hành chính chỉnh sửa',
+	// CHO_PHONG_TCHC_DUYET = 'Chờ phòng Tổ chức hành chính duyệt',
+	// YEU_CAU_PHONG_TCHC_CHINH_SUA = 'Yêu cầu phòng Tổ chức hành chính chỉnh sửa',
 }
 
 export const colorTrangThaiPhongTaiChinhKHN: Record<ETrangThaiPhongTaiChinhKHN, string> = {
@@ -170,6 +179,16 @@ export const colorTrangThaiPhongTaiChinhKHN: Record<ETrangThaiPhongTaiChinhKHN, 
 	[ETrangThaiPhongTaiChinhKHN.CHO_PHONG_TAI_CHINH_DUYET]: 'blue',
 	[ETrangThaiPhongTaiChinhKHN.KHONG_CO_NGUON_KINH_PHI]: 'red',
 	[ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA]: 'orange',
-	[ETrangThaiPhongTaiChinhKHN.CHO_PHONG_TCHC_DUYET]: 'pink',
-	[ETrangThaiPhongTaiChinhKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA]: 'purple',
+	// [ETrangThaiPhongTaiChinhKHN.CHO_PHONG_TCHC_DUYET]: 'pink',
+	// [ETrangThaiPhongTaiChinhKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA]: 'purple',
+};
+
+export const mapNameTrangThaiPhongTaiChinhKHN: Record<ETrangThaiPhongTaiChinhKHN, string> = {
+	[ETrangThaiPhongTaiChinhKHN.DU_THAO]: 'Dự thảo',
+	[ETrangThaiPhongTaiChinhKHN.DA_DUYET]: 'Đã duyệt',
+	[ETrangThaiPhongTaiChinhKHN.CHO_PHONG_TAI_CHINH_DUYET]: 'Chờ phòng tài chính duyệt',
+	[ETrangThaiPhongTaiChinhKHN.KHONG_CO_NGUON_KINH_PHI]: 'Không có nguồn kinh phí',
+	[ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA]: 'Yêu cầu chỉnh sửa',
+	// [ETrangThaiPhongTaiChinhKHN.CHO_PHONG_TCHC_DUYET]: 'Chờ phòng TCHC tiếp nhận',
+	// [ETrangThaiPhongTaiChinhKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA]: 'Yêu cầu phòng TCHC chỉnh sửa',
 };

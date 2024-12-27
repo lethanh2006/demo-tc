@@ -48,12 +48,6 @@ const FormItemYeuCauKeHoachNam = (props: { value?: any; onChange?: (data: any) =
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'Kết quả cần đạt',
-			dataIndex: 'ketQuaCanDat',
-			width: 230,
-			render: (val, rec) => <ExpandText>{val}</ExpandText>,
-		},
-		{
 			title: 'Thao tác',
 			align: 'center',
 			width: 90,
