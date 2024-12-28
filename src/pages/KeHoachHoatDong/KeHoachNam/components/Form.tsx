@@ -1,6 +1,7 @@
 import UploadFile from '@/components/Upload/UploadFile';
 import { Button, Card, Checkbox, Col, Form, Input, InputNumber, Row } from 'antd';
 import { useModel } from 'umi';
+import FormItemDonViPhoiHop from '../DonViPhoiHop/FormItem';
 import FormItemYeuCauKeHoachNam from '../YeuCauKeHoachNam/FormItemYeuCau';
 
 const FormKeHoachNam = (props: any) => {
@@ -52,11 +53,7 @@ const FormKeHoachNam = (props: any) => {
 
 					<Col span={24}>
 						<Form.Item label='Đơn vị phối hợp'>
-							<Input
-								value={record?.donViPhoiHop?.map((item) => item?.tenDonVi).join(', ')}
-								disabled
-								placeholder='Không có thông tin'
-							/>
+							<FormItemDonViPhoiHop />
 						</Form.Item>
 					</Col>
 
