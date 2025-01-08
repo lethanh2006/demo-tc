@@ -25,10 +25,11 @@ import ModalThongKeChiTietKhoanThu from '../KhoanThu/components/ModalThongKe';
 import ThongTinThanhToan from './ThanhToan/ThongTinThanhToan';
 import ConfirmHuyHoaDon from './components/ConfirmHuy';
 import Form from './components/Form';
-import ModalCongNoChiTiet from './components/ModalCongNo';
-import ModalTuDongThanhToan from './components/ModalTuDong';
 import ImportCloseBill from './components/ImportPhieuThuDong';
 import KiemTraCongNoSinhVien from './components/KiemTraCongNo';
+import ModalCongNoChiTiet from './components/ModalCongNo';
+import ModalTuDongThanhToan from './components/ModalTuDong';
+import ConfirmKetThucDotThu from './components/ConfirmKetThuc';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { record: recHocKy } = useModel('daotao.hocky');
@@ -45,6 +46,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
 	const [visibleCloseBill, setVisibleCloseBill] = useState<boolean>(false);
 	const [visibleKiemTraCongNo, setVisibleKiemTraCongNo] = useState<boolean>(false);
+	const [visibleKTDotThu, setVisibleKTDotThu] = useState<boolean>(false);
 	const { idDotThu: dotThuCoDinh } = props;
 
 	// Callback from MOMO
@@ -262,14 +264,18 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						Tất toán công nợ
 					</ButtonExtend>,
 
-					<ButtonExtend
+					<Dropdown
+						overlay={
+							<Menu>
+								<Menu.Item onClick={() => setVisibleCloseBill(true)}>Theo danh sách</Menu.Item>
+								<Menu.Item onClick={() => setVisibleKTDotThu(true)}>Kết thúc đợt thu</Menu.Item>
+							</Menu>
+						}
 						key='3'
-						icon={<ImportOutlined />}
-						onClick={() => setVisibleCloseBill(true)}
-						tooltip='Đóng phiếu thu theo danh sách'
 					>
-						Đóng phiếu thu
-					</ButtonExtend>,
+						<ButtonExtend icon={<ImportOutlined />}>Đóng phiếu thu</ButtonExtend>
+					</Dropdown>,
+
 					<ButtonExtend
 						key='4'
 						icon={<SearchOutlined />}
@@ -333,6 +339,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			<ImportCloseBill visible={visibleCloseBill} setVisible={setVisibleCloseBill} getData={getData} />
 
 			<KiemTraCongNoSinhVien visible={visibleKiemTraCongNo} setVisible={setVisibleKiemTraCongNo} />
+
+			<ConfirmKetThucDotThu visible={visibleKTDotThu} setVisible={setVisibleKTDotThu} getData={getData} />
 		</>
 	);
 };

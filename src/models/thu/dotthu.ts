@@ -1,5 +1,5 @@
 import useInitModel from '@/hooks/useInitModel';
-import { kichHoatDotThu, thongKeDotThuChiTiet } from '@/services/TaiChinh/Thu/DotThu';
+import { ketThucDotThu, kichHoatDotThu, thongKeDotThuChiTiet } from '@/services/TaiChinh/Thu/DotThu';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import { getFilenameHeader } from '@/utils/utils';
 import { message } from 'antd';
@@ -52,10 +52,29 @@ export default () => {
 		}
 	};
 
+	const ketThucDotThuModel = async (idDotThu: string, getData?: () => void): Promise<DotThu.IRecord> => {
+		if (!idDotThu) return Promise.reject('Invalid DotThu');
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const res = await ketThucDotThu(idDotThu);
+			message.success('Lưu thành công');
+			if (getData) getData();
+
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
 	return {
 		...objInit,
 		kichHoatDotThuModel,
 		getDotThuKichHoatModel,
 		thongKeDotThuChiTietModel,
+		ketThucDotThuModel,
 	};
 };
