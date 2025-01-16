@@ -438,8 +438,10 @@ export const decodeHtmlEntities = (str: string): string => {
  * Number to currency format
  * @param number value
  */
-export const inputFormat = (value?: number): string => `${value}`.replace(/(?=(\d{3})+(?!\d))\B/g, ',');
-
+export const inputFormat = (value?: number): string => {
+  if (value === undefined || value === null) return ''; // Xử lý khi không có giá trị
+  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); // Thêm dấu phẩy
+};
 /**
  * Number to currency format
  * @param number value
@@ -451,8 +453,9 @@ export const inputFormatLamTron = (value?: number): string =>
  * Input value to number
  * @param string value
  */
-export const inputParse = (value?: string): number => +(value?.replace(/\₫\s?|(,*)[^\d]/g, '') ?? 0);
-
+export const inputParse = (value?: string): number => {
+  return +(value?.replace(/[^-\d]/g, '') ?? 0);
+};
 /**
  * Chuẩn hóa Object trước khi lưu
  * trim string
