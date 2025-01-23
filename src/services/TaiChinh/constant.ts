@@ -218,3 +218,24 @@ export const colorTransactionStatus: Record<ETransactionStatus, string> = {
 	[ETransactionStatus.FAIL]: 'red',
 	[ETransactionStatus.CANCEL]: 'default',
 };
+
+export enum ELoaiXuatHoaDonDienTu {
+	NHAP = 'Nháp',
+	TRUC_TIEP = 'Trực tiếp',
+}
+
+export enum ETrangThaiHoaDonDienTu {
+	NHAP = 'Nháp',
+	CHO_KY = 'Chờ ký',
+	DA_PHAT_HANH = 'Đã phát hành',
+	HUY = 'Hủy',
+	PHATHANHTHATBAI = 'Phát hành thất bại',
+}
+
+export const colorTrangThaiHoaDonDienTu: Record<ETrangThaiHoaDonDienTu, string> = {
+	[ETrangThaiHoaDonDienTu.NHAP]: 'blue',
+	[ETrangThaiHoaDonDienTu.CHO_KY]: 'orange',
+	[ETrangThaiHoaDonDienTu.DA_PHAT_HANH]: 'green',
+	[ETrangThaiHoaDonDienTu.HUY]: 'default',
+	[ETrangThaiHoaDonDienTu.PHATHANHTHATBAI]: 'rec',
+};

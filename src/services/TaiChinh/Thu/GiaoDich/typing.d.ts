@@ -1,4 +1,6 @@
 import type {
+	ELoaiXuatHoaDonDienTu,
+	ETrangThaiHoaDonDienTu,
 	ETransactionPaymentType,
 	ETransactionSourceType,
 	ETransactionStatus,
@@ -29,6 +31,15 @@ declare module GiaoDich {
 		requestId: string;
 		requestData: Record;
 		responseData: Record;
+
+		isDoiSoat?: boolean;
+		huyXuatHD?: boolean;
+		hoanThanhXuatHD?: boolean;
+		hoanThanhXuatNhapHD?: boolean;
+		choPhepXuatTrucTiep?: boolean;
+		ngayDoiSoat?: string;
+		thongTinHoaDon?: IThongTinHoaDon[];
+		ngayChotDoiSoat?: Date;
 
 		ghiChu?: string;
 		createdAt?: string;
@@ -111,5 +122,112 @@ declare module GiaoDich {
 		tienToTaiKhoan?: string;
 		maNganHang?: string;
 		urlHuongDanThanhToan?: string;
+	};
+
+	export interface IThongTinHoaDon {
+		loaiXuatHoaDon: ELoaiXuatHoaDonDienTu;
+		ngayDoiSoat: string;
+		maHoaDon: string;
+		thanhCong: boolean;
+		refId: string;
+		xml: string;
+		transactionID: string;
+		hoTen: string;
+		khoanThu: string;
+		trangThaiHoaDon: ETrangThaiHoaDonDienTu;
+		thoiGian: Date;
+		tongTien: number;
+		dataJson: TDataJson;
+		soHoaDon: string;
+	}
+
+	export type TDataJson = {
+		InvNo: string;
+		RefID: string;
+		UserID: string;
+		InvDate: string;
+		VATRate: number;
+		IsImport: boolean;
+		CompanyID: string;
+		InvSeries: string;
+		SortOrder: number;
+		SendNumber: number;
+		SourceType: number;
+		ContactName: string;
+		CreatedDate: string;
+		InvoiceType: number;
+		TotalAmount: number;
+		CurrencyCode: string;
+		ModifiedDate: string;
+		ReceiverName: string;
+		InvTemplateNo: string;
+		IsMoreVATRate: boolean;
+		PaymentMethod: string;
+		PaymentStatus: number;
+		PublishStatus: number;
+		ReceiverEmail: string;
+		TotalAmountOC: number;
+		EInvoiceStatus: number;
+		InvoiceDetails: TInvoiceDetails[];
+		OriginalInvoiceDetail: TOriginalInvoiceDetail[];
+		IsTaxReduction: boolean;
+		OrgInvoiceType: number;
+		ReceiverMobile: string;
+		SendToTaxStatus: number;
+		TotalSaleAmount: number;
+		IsInvoiceDeleted: boolean;
+		IsInvoiceSummary: boolean;
+		TotalVATAmountOC: number;
+		AccountObjectCode: string;
+		AccountObjectName: string;
+		InvoiceTemplateID: string;
+		IsInvoiceDiscount: boolean;
+		SendInvoiceStatus: number;
+		TotalSaleAmountOC: number;
+		ErrorInvoiceStatus: number;
+		IsInvoiceReceipted: boolean;
+		OrganizationUnitID: string;
+		AccountObjectAddress: string;
+		InvoiceSummaryStatus: number;
+		IsInheritFromOldTemplate: boolean;
+	};
+
+	export type TInvoiceDetails = {
+		Amount: number;
+		AmountOC: number;
+		Quantity: number;
+		UnitName: string;
+		UnitPrice: number;
+		Description: string;
+		SortOrderView: number;
+	};
+
+	export interface IThongKeHoaDonDienTu {
+		soLuongChoPhatHanh: number;
+		soLuongDaChot: number;
+		soLuongDaPhatHanh: number;
+		soLuongDaXuatNhap: number;
+		soLuongHuyPhatHanh: number;
+		tongSo: number;
+	}
+
+	export type TOriginalInvoiceDetail = {
+		Amount: number;
+		AmountOC: number;
+		AmountWithoutVAT: number;
+		AmountWithoutVATOC: number;
+		DiscountAmount: number;
+		DiscountAmountOC: number;
+		DiscountRate: number;
+		ItemCode: string;
+		ItemName: string;
+		ItemType: number;
+		Quantity: number;
+		SortOrder: number;
+		UnitName: string;
+		UnitPrice: string;
+		VATAmount: number;
+		VATAmountOC: number;
+		VATRateName: string;
 	};
 }
