@@ -3,7 +3,7 @@ import { doiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
 import rules from '@/utils/rules';
 import { genExcelFile, resetFieldsForm } from '@/utils/utils';
 import { DownloadOutlined } from '@ant-design/icons';
-import { Button, Col, Form, Modal, Row, Spin } from 'antd';
+import { Button, Checkbox, Col, Form, Modal, Row, Spin } from 'antd';
 import fileDownload from 'js-file-download';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
@@ -19,7 +19,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 
 	const onFinish = (values: any): void => {
 		setLoading(true);
-		doiSoatNganHang(values)
+		doiSoatNganHang(values, values?.luuDoiSoat)
 			.then((res) => {
 				fileDownload(res.data, `TraCuuKetQuaThanhToanNganHang_${moment().format('DDMMYYYY')}.xlsx`);
 				setVisible(false);
@@ -55,6 +55,12 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 							<Button icon={<DownloadOutlined />} type='link' onClick={() => onDownloadTemplate()}>
 								Tải tập tin mẫu
 							</Button>
+						</Col>
+
+						<Col span={24}>
+							<Form.Item name='luuDoiSoat' valuePropName='checked' initialValue={false}>
+								<Checkbox>Lưu đối soát</Checkbox>
+							</Form.Item>
 						</Col>
 					</Row>
 

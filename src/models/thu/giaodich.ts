@@ -4,10 +4,12 @@ import {
 	getConfigMomo,
 	getSoDuViSinhVien,
 	huyGiaoDich,
+	phatHanhHoaDon,
 	postAcceptRefund,
 	postGachNo,
 	postThanhToanFull,
 	postThongTinMomo,
+	thongKeHoaDonDienTu,
 	thongKeSoLuongGiaoDich,
 	thongKeTheoHinhThucThanhToan,
 } from '@/services/TaiChinh/Thu/GiaoDich';
@@ -23,6 +25,8 @@ export default () => {
 	const [dataTongTienGiaoDich, setDataTongTienGiaoDich] = useState<GiaoDich.IThongKeGiaoDich[]>([]);
 	const [paymentType, setPaymentType] = useState<ETransactionPaymentType>(ETransactionPaymentType.BANK);
 	const [momoConfig, setMomoConfig] = useState<GiaoDich.TMomoConfig>();
+	const [loadingThongKe, setLoadingThongKe] = useState<boolean>(false);
+	const [dataThongKeHoaDonDienTu, setDataThongKeHoaDonDienTu] = useState<GiaoDich.IThongKeHoaDonDienTu>();
 	const { setLoading, setFormSubmiting, formSubmiting } = objInit;
 
 	const getSoDuViSinhVienModel = async (ssoId: string, idDotThu?: string): Promise<number> => {
@@ -187,8 +191,50 @@ export default () => {
 		}
 	};
 
+	const phatHanhHoaDonModel = async (
+		payload: {
+			ngay: string;
+			listId: string[] | null;
+		},
+		isNhap: boolean,
+
+		//Truyền vào khi isNhap = false
+		isHuyPhatHanh?: boolean,
+
+		getData?: () => void,
+	): Promise<unknown> => {
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const finalPayload = isNhap ? payload : { ...payload, xuat: isHuyPhatHanh ? false : true };
+
+			const res = await phatHanhHoaDon(finalPayload, isNhap);
+			message.success('Cập nhật thành công');
+			if (getData) getData();
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
+	const thongKeHoaDonDienTuModel = async (payload?: { condition?: any; filters?: string[] }) => {
+		setLoadingThongKe(true);
+		try {
+			const res = await thongKeHoaDonDienTu(payload);
+			setDataThongKeHoaDonDienTu(res?.data?.data ?? []);
+		} catch {
+		} finally {
+			setLoadingThongKe(false);
+		}
+	};
+
 	return {
 		...objInit,
+		loadingThongKe,
+		dataThongKeHoaDonDienTu,
 		getSoDuViSinhVienModel,
 		soDuVi,
 		chuyenVienThanhToanModel,
@@ -206,5 +252,7 @@ export default () => {
 		xacNhanHoanTienModel,
 		thanhToanTuDongModel,
 		chuyenVienGachNoModel,
+		phatHanhHoaDonModel,
+		thongKeHoaDonDienTuModel,
 	};
 };
