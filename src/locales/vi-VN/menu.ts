@@ -25,6 +25,7 @@ export default {
 	'menu.Thu.GiaoDich.DoiSoat': 'Đối soát số dư',
 	'menu.Thu.GiaoDich.HoanTien': 'Hoàn trả',
 	'menu.Thu.GiaoDich.LichSuThanhToan': 'Lịch sử giao dịch',
+	'menu.Thu.HoaDonDienTu': 'Hóa đơn điện tử',
 
 	'menu.Chi': 'Thông tin chi',
 	'menu.Chi.TongHopLuong': 'Tổng hợp',

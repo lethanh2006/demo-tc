@@ -10,8 +10,10 @@ import SelectAllNhanSu from '@/pages/ToChucNhanSu/NhanSu/SelectAllNhanSu';
 import {
 	colorTrangThaiLanhDaoDuyetKHN,
 	colorTrangThaiPhongTaiChinhKHN,
-	type ETrangThaiLanhDaoDuyetKHN,
+	ETrangThaiLanhDaoDuyetKHN,
 	ETrangThaiPhongTaiChinhKHN,
+	mapNameTrangThaiLanhDaoDuyetKHN,
+	mapNameTrangThaiPhongTaiChinhKHN,
 } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { CheckOutlined, MenuOutlined, RollbackOutlined, UserOutlined } from '@ant-design/icons';
@@ -179,7 +181,7 @@ const KeHoachNamPage = () => {
 			onCell,
 		},
 		{
-			title: 'Trạng thái lãnh đạo',
+			title: 'Trạng thái kế hoạch',
 			dataIndex: 'lanhDaoDuyet',
 			align: 'center',
 			width: 130,
@@ -188,14 +190,14 @@ const KeHoachNamPage = () => {
 					style={{ whiteSpace: 'normal', wordWrap: 'break-word', textAlign: 'center' }}
 					color={colorTrangThaiLanhDaoDuyetKHN[val as ETrangThaiLanhDaoDuyetKHN]}
 				>
-					{val}
+					{mapNameTrangThaiLanhDaoDuyetKHN[val as ETrangThaiLanhDaoDuyetKHN]}
 				</Tag>
 			),
 			fixed: 'right',
 			filterType: 'select',
-			filterData: Object.values(ETrangThaiPhongTaiChinhKHN).map((item) => ({
-				label: item,
+			filterData: Object.values(ETrangThaiLanhDaoDuyetKHN).map((item) => ({
 				value: item,
+				label: mapNameTrangThaiLanhDaoDuyetKHN[item],
 			})),
 			onCell,
 		},
@@ -209,14 +211,14 @@ const KeHoachNamPage = () => {
 					style={{ whiteSpace: 'normal', wordWrap: 'break-word', textAlign: 'center' }}
 					color={colorTrangThaiPhongTaiChinhKHN[val as ETrangThaiPhongTaiChinhKHN]}
 				>
-					{val}
+					{mapNameTrangThaiPhongTaiChinhKHN[val as ETrangThaiPhongTaiChinhKHN]}
 				</Tag>
 			),
 			fixed: 'right',
 			filterType: 'select',
 			filterData: Object.values(ETrangThaiPhongTaiChinhKHN)?.map((item) => ({
-				label: item,
 				value: item,
+				label: mapNameTrangThaiPhongTaiChinhKHN[item],
 			})),
 			onCell,
 		},
@@ -228,7 +230,7 @@ const KeHoachNamPage = () => {
 			render: (record: KeHoachNam.IRecord) => {
 				const isDuyet = record?.phongKeToanDuyet === ETrangThaiPhongTaiChinhKHN.CHO_PHONG_TAI_CHINH_DUYET;
 
-				const isYKien = isDuyet || record?.phongKeToanDuyet === ETrangThaiPhongTaiChinhKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA;
+				const isYKien = isDuyet || record?.phongKeToanDuyet === ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA;
 
 				return (
 					<Popover
@@ -251,7 +253,7 @@ const KeHoachNamPage = () => {
 									onClick={() => {
 										setRecord(record);
 										setVisibleDuyet(true);
-										setTrangThaiDuyet(ETrangThaiPhongTaiChinhKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA);
+										setTrangThaiDuyet(ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA);
 									}}
 									tooltip='Yêu cầu chỉnh sửa'
 									disabled={!isYKien}

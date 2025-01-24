@@ -30,18 +30,18 @@ const FormQuyetToan = (props: { getData?: () => void }) => {
 		}
 	};
 
-	useEffect(() => {
-		if (thongTinPhuCapTangThem?.length > 0) {
-			const total = thongTinPhuCapTangThem?.reduce(
-				(accumulator: any, currentValue: any) => accumulator + currentValue?.thanhTien,
-				0,
-			);
-			form.setFieldsValue({
-				tongTien: total + thuNhapKhac,
-				conLai: total - soDaHuong,
-			});
-		}
-	}, [thongTinPhuCapTangThem, thuNhapKhac, soDaHuong]);
+	// useEffect(() => {
+	// 	if (thongTinPhuCapTangThem?.length > 0) {
+	// 		const total = thongTinPhuCapTangThem?.reduce(
+	// 			(accumulator: any, currentValue: any) => accumulator + currentValue?.thanhTien,
+	// 			0,
+	// 		);
+	// 		form.setFieldsValue({
+	// 			tongTien: total + thuNhapKhac,
+	// 			conLai: total - soDaHuong,
+	// 		});
+	// 	}
+	// }, [thongTinPhuCapTangThem, thuNhapKhac, soDaHuong]);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -73,7 +73,7 @@ const FormQuyetToan = (props: { getData?: () => void }) => {
 								formatter={inputFormat}
 								parser={inputParse}
 								style={{ width: '100%' }}
-								disabled
+                disabled={isView}
 								placeholder={'Mức chi'}
 							/>
 						</Form.Item>
@@ -89,7 +89,7 @@ const FormQuyetToan = (props: { getData?: () => void }) => {
 								formatter={inputFormat}
 								parser={inputParse}
 								style={{ width: '100%' }}
-								disabled
+                disabled={isView}
 								placeholder={'Tổng tiền'}
 							/>
 						</Form.Item>
@@ -122,7 +122,7 @@ const FormQuyetToan = (props: { getData?: () => void }) => {
 								formatter={inputFormat}
 								parser={inputParse}
 								style={{ width: '100%' }}
-								disabled
+                disabled={isView}
 								placeholder={'Còn lại'}
 							/>
 						</Form.Item>

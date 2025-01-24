@@ -68,13 +68,11 @@ const ConfirmDuyetKeHoachNam = (props: {
 			visible={visibleForm}
 			onCancel={() => setVisibleForm(false)}
 			title={`${
-				trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA
-					? 'Yêu cầu chỉnh sửa'
-					: 'Xác nhận duyệt dự toán'
+				trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA ? 'Yêu cầu chỉnh sửa' : 'Xác nhận duyệt dự toán'
 			}`}
 			footer={null}
 			maskClosable={false}
-			width={trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA ? 600 : 800}
+			width={trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA ? 600 : 800}
 		>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]}>
@@ -93,14 +91,12 @@ const ConfirmDuyetKeHoachNam = (props: {
 							</div>
 							<div>
 								Bạn có chắc chắn{' '}
-								{trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA
-									? 'gửi yêu cầu chỉnh sửa'
-									: 'duyệt kế'}{' '}
+								{trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA ? 'gửi yêu cầu chỉnh sửa' : 'duyệt kế'}{' '}
 								hoạch năm này ?
 							</div>
 						</div>
 					</Col>
-					{trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_PHONG_TCHC_CHINH_SUA ? (
+					{trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA ? (
 						<Col xs={24} md={24}>
 							<Form.Item name='ghiChu' label='Ghi chú'>
 								<Input.TextArea rows={3} placeholder='Nhập ghi chú' />

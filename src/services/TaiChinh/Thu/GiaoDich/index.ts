@@ -17,13 +17,17 @@ export const thongKeSoLuongGiaoDich = (type: 'ngay' | 'thang' | 'nam', payload: 
 	return axios.get(`${ip3}/transaction/thong-ke?mode=${type}`, { params: payload });
 };
 
-export async function doiSoatNganHang(file: any) {
+export async function doiSoatNganHang(file: any, luuDoiSoat: boolean) {
 	const files = file?.file?.fileList?.[0]?.originFileObj;
 	const form = new FormData();
 	form.append('file', files);
-	return axios.post(`${ip3}/transaction/doi-soat/du-lieu-ngan-hang`, form, {
-		responseType: 'arraybuffer',
-	});
+	return axios.post(
+		`${ip3}/transaction/doi-soat/du-lieu-ngan-hang${luuDoiSoat === true ? '?luuDoiSoat=1' : ''}`,
+		form,
+		{
+			responseType: 'arraybuffer',
+		},
+	);
 }
 
 export const huyGiaoDich = (transactionId: string, data: any) => {
@@ -62,4 +66,16 @@ export async function postGachNo(payload: {
 	transactionDate: Date;
 }) {
 	return axios.post(`${ip3}/transaction/chuyen-vien/confirm`, payload);
+}
+
+export async function phatHanhHoaDon(payload: any, isNhap: boolean) {
+	return axios.post(`${ip3}/transaction/${isNhap ? 'chot-doi-soat' : 'phat-hanh-hoa-don'}`, payload);
+}
+
+export async function thongKeHoaDonDienTu(payload?: { condition?: any; filters?: string[] }) {
+	return axios.get(`${ip3}/transaction/thong-ke-hoa-don`, { params: payload });
+}
+
+export async function chiTietHoaDonDienTu(transactionID: string) {
+	return axios.get(`${ip3}/transaction/hoa-don/transactionID/${transactionID}`);
 }

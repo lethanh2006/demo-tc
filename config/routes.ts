@@ -94,7 +94,6 @@
 				access: 'accessFilter',
 				maChucNang: 'tai-chinh|thu|phieu-thu',
 			},
-
 			{
 				name: 'GiaoDich',
 				path: './giao-dich',
@@ -122,7 +121,6 @@
 					},
 				],
 			},
-
 			{
 				name: 'UuDaiThanhToan',
 				path: './uu-dai-thanh-toan',
@@ -141,6 +139,11 @@
 						component: './DanhMuc/UuDaiThanhToan/UuDaiUser',
 					},
 				],
+			},
+			{
+				name: 'HoaDonDienTu',
+				path: './hoa-don-dien-tu',
+				component: './TaiChinh/Thu/HoaDonDienTu',
 			},
 		],
 	},
