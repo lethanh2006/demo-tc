@@ -53,7 +53,7 @@ const FormKeHoachNam = (props: any) => {
 
 					<Col span={24}>
 						<Form.Item label='Đơn vị phối hợp'>
-							<FormItemDonViPhoiHop />
+							<FormItemDonViPhoiHop data={record?.donViPhoiHop ?? []} />
 						</Form.Item>
 					</Col>
 
@@ -104,7 +104,7 @@ const FormKeHoachNam = (props: any) => {
 					) : null}
 
 					<Col xs={24} md={24}>
-						<FormItemYeuCauKeHoachNam disabled={true} />
+						<FormItemYeuCauKeHoachNam data={record?.danhSachYeuCau ?? []} />
 					</Col>
 				</Row>
 			</Form>

@@ -3,10 +3,9 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { Tag } from 'antd';
-import { useModel } from 'umi';
 
-const FormItemDonViPhoiHop = () => {
-	const { record } = useModel('kehoachnam.kehoachnam');
+const FormItemDonViPhoiHop = (props: { data: KeHoachNam.TDonViPhoiHop[] }) => {
+	const { data } = props;
 
 	const columns: IColumn<KeHoachNam.TDonViPhoiHop>[] = [
 		{
@@ -38,7 +37,7 @@ const FormItemDonViPhoiHop = () => {
 	return (
 		<>
 			<TableStaticData
-				data={record?.donViPhoiHop ?? []}
+				data={data ?? []}
 				columns={columns}
 				size='small'
 				hasTotal
