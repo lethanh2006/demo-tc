@@ -1,6 +1,6 @@
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import TinyEditor from '@/components/TinyEditor';
-import FormItemUrlOrUpload from '@/components/Upload/FormItemUrlOrUpload';
+import UploadFile from '@/components/Upload/UploadFile';
 import {
 	EDoiTuongKinhPhi,
 	colorTrangThaiKeHoachHoatDong,
@@ -15,6 +15,7 @@ import { useWatch } from 'antd/lib/form/Form';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
+import FormItemDonViPhoiHop from '../../KeHoachNam/DonViPhoiHop/FormItem';
 import FormItemYeuCauKeHoachNam from '../../KeHoachNam/YeuCauKeHoachNam/FormItemYeuCau';
 import FormItemDuToanKinhPhi from '../DuToanKinhPhi/FormItemDuToanKinhPhi';
 import FormItemToChucCongViec from '../ToChucCongViec/FormItemCongViec';
@@ -108,7 +109,7 @@ const FormKeHoachHoatDong = (props: any) => {
 			>
 				<Steps.Step title='Thông tin kế hoạch chuyên môn' />
 				<Steps.Step title='Chi tiết kế hoạch' />
-				{record?.keHoachNam?.maNguonKinhPhi?.length ? <Steps.Step title='Dự toán kinh phí' /> : null}
+				{record?.keHoachNam?.yeuCauNguonKinhPhi ? <Steps.Step title='Dự toán kinh phí' /> : null}
 			</Steps>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row hidden={currentStep === 1 || currentStep === 2} gutter={[12, 0]} style={{ marginBottom: 12 }}>
@@ -185,7 +186,7 @@ const FormKeHoachHoatDong = (props: any) => {
 
 					<Col span={24}>
 						<Form.Item label='Đơn vị phối hợp'>
-							<Input value={record?.keHoachNam?.donViPhoiHop?.map((item) => item?.tenDonVi).join(', ')} disabled />
+							<FormItemDonViPhoiHop data={record?.keHoachNam?.donViPhoiHop ?? []} />
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
@@ -193,24 +194,49 @@ const FormKeHoachHoatDong = (props: any) => {
 							<Input value={record?.keHoachNam?.donViPhoiHopKhac} disabled />
 						</Form.Item>
 					</Col>
+
 					<Col span={24} md={12}>
-						<Form.Item label='Nguồn kinh phí'>
-							<Input value={record?.keHoachNam?.nguonKinhPhi?.map((item) => item?.ten)} disabled />
+						<Form.Item label='Tệp đính kèm'>
+							<UploadFile value={record?.keHoachNam?.url} disabled />
 						</Form.Item>
 					</Col>
-					<Col span={24} md={12}>
-						<FormItemUrlOrUpload disabled={isView} form={form} initValue={record?.keHoachNam?.url} />
-					</Col>
-					<Col span={24} md={12}>
-						<Form.Item valuePropName='checked'>
-							<Checkbox value={record?.keHoachNam?.phongKeToanDuyet} disabled={isView}>
-								Phòng kế toán duyệt
+
+					<Col span={24}>
+						<Form.Item>
+							<Checkbox checked={record?.keHoachNam?.yeuCauNguonKinhPhi} disabled>
+								Yêu cầu nguồn kinh phí
 							</Checkbox>
 						</Form.Item>
 					</Col>
 
+					{record?.keHoachNam?.yeuCauNguonKinhPhi ? (
+						<>
+							<Col span={24} md={12}>
+								<Form.Item label='Kinh phí dự kiến'>
+									<InputNumber
+										formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+										style={{ width: '100%' }}
+										placeholder='Không có thông tin'
+										disabled
+										addonAfter='VNĐ'
+										value={record?.keHoachNam?.kinhPhiDuKien}
+									/>
+								</Form.Item>
+							</Col>
+							<Col span={24} md={12}>
+								<Form.Item label='Nguồn kinh phí'>
+									<Input
+										value={record?.keHoachNam?.nguonKinhPhi?.map((item) => item?.ten).join(', ')}
+										disabled
+										placeholder='Không có thông tin'
+									/>
+								</Form.Item>
+							</Col>
+						</>
+					) : null}
+
 					<Col xs={24} md={24}>
-						<FormItemYeuCauKeHoachNam disabled={true} />
+						<FormItemYeuCauKeHoachNam data={record?.keHoachNam?.danhSachYeuCau ?? []} />
 					</Col>
 				</Row>
 
@@ -237,22 +263,32 @@ const FormKeHoachHoatDong = (props: any) => {
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item label='Mục đích yêu cầu'>
+						<Form.Item label='I. MỤC ĐÍCH, YÊU CẦU'>
 							<TinyEditor value={record?.mucTieuYeuCau} disabled height={300} hideMenubar miniToolbar />
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item label='Thời gian, địa điểm, thành phần'>
+						<Form.Item label='II. THỜI GIAN, ĐỊA ĐIỂM, NỘI DUNG, THÀNH PHẦN'>
 							<TinyEditor value={record?.thoiGianDiaDiemThanhPhan} disabled height={300} hideMenubar miniToolbar />
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item label='Phân công nghiệm vụ'>
+						<div className='ant-form-item-label' style={{ padding: 0 }}>
+							<label>III. TỔ CHỨC THỰC HIỆN</label> <br />
+							<label className='ant-form-item'>1. Phân công nhiệm vụ</label>
+						</div>
+						<Form.Item>
 							<TinyEditor value={record?.phanCongNhiemVu} disabled height={300} hideMenubar miniToolbar />
 						</Form.Item>
 					</Col>
 					<Col span={24}>
 						<FormItemToChucCongViec disabled={isView || edit} getData={getData} />
+					</Col>
+
+					<Col span={24}>
+						<Form.Item label='Tệp đính kèm'>
+							<UploadFile value={record?.tepDinhKem} disabled />
+						</Form.Item>
 					</Col>
 				</Row>
 
@@ -330,8 +366,8 @@ const FormKeHoachHoatDong = (props: any) => {
 						)}
 					</Col>
 					<Col span={12} style={{ textAlign: 'left' }}>
-						{(record?.keHoachNam?.maNguonKinhPhi?.length && currentStep < 2) ||
-						(!record?.keHoachNam?.maNguonKinhPhi?.length && currentStep < 1) ? (
+						{(record?.keHoachNam?.yeuCauNguonKinhPhi && currentStep < 2) ||
+						(!record?.keHoachNam?.yeuCauNguonKinhPhi && currentStep < 1) ? (
 							<ButtonExtend
 								icon={<ArrowRightOutlined />}
 								onClick={() => setCurrentStep((step) => step + 1)}
