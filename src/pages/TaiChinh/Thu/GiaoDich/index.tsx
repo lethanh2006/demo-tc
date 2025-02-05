@@ -197,6 +197,15 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
+			title: 'Đối soát',
+			dataIndex: 'ngayDoiSoat',
+			width: 100,
+			align: 'center',
+			filterType: 'date',
+			sortable: true,
+			render: (val) => val && moment(val).format('DD/MM/YYYY'),
+		},
+		{
 			title: 'Ghi chú',
 			dataIndex: 'ghiChu',
 			filterType: 'string',

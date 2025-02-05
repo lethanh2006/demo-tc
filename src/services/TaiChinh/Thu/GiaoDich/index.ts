@@ -71,11 +71,3 @@ export async function postGachNo(payload: {
 export async function phatHanhHoaDon(payload: any, isNhap: boolean) {
 	return axios.post(`${ip3}/transaction/${isNhap ? 'chot-doi-soat' : 'phat-hanh-hoa-don'}`, payload);
 }
-
-export async function thongKeHoaDonDienTu(payload?: { condition?: any; filters?: string[] }) {
-	return axios.get(`${ip3}/transaction/thong-ke-hoa-don`, { params: payload });
-}
-
-export async function chiTietHoaDonDienTu(transactionID: string) {
-	return axios.get(`${ip3}/transaction/hoa-don/transactionID/${transactionID}`);
-}

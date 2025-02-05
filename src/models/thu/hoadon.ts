@@ -5,7 +5,9 @@ import {
 	huyHoaDon,
 	importCloseBill,
 	kiemTraCongNoSinhVien,
+	phatHanhHoaDon,
 	thongKeDotThu,
+	thongKeHoaDonDienTu,
 	thongKeKhoaNganhDotThu,
 } from '@/services/TaiChinh/Thu/HoaDon';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
@@ -19,6 +21,8 @@ export default () => {
 	const { setLoading, formSubmiting, setFormSubmiting } = objInit;
 	const [datathongKeDotThu, setDataThongKeDotThu] = useState<HoaDon.TThongKeThu>();
 	const [dataKhoaNganhDotThu, setDataKhoaNganhDotThu] = useState<HoaDon.TKhoaNganhDotThu[]>([]);
+	const [dataThongKe, setDataThongKe] = useState<HoaDon.IThongKeHoaDonDienTu>();
+	const [loadingThongKe, setLoadingThongKe] = useState<boolean>(false);
 
 	const thongKeDotThuModel = async (idDotThu: string, condition?: HoaDon.TCondition): Promise<HoaDon.TThongKeThu> => {
 		setLoading(true);
@@ -119,8 +123,48 @@ export default () => {
 		}
 	};
 
+	const phatHanhHoaDonModel = async (
+		payload: {
+			ngay: string;
+			listId?: string[] | null;
+			idDotThu?: string;
+		},
+		getData?: () => void,
+	): Promise<unknown> => {
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const finalPayload = { ...payload, xuat: true };
+
+			const res = await phatHanhHoaDon(finalPayload);
+			message.success('Thao tác thành công');
+			if (getData) getData();
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
+	const thongKeHoaDonModel = async (condition?: Partial<HoaDon.IRecord>) => {
+		setLoadingThongKe(true);
+
+		try {
+			const res = await thongKeHoaDonDienTu({ condition });
+			setDataThongKe(res.data?.data);
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setLoadingThongKe(false);
+		}
+	};
+
 	return {
 		...objInit,
+		loadingThongKe,
+		dataThongKe,
 		thongKeDotThuModel,
 		datathongKeDotThu,
 		applyDiscountModel,
@@ -130,5 +174,7 @@ export default () => {
 		dongHoaDonModel,
 		importCloseBillModel,
 		kiemTraCongNoSinhVienModel,
+		phatHanhHoaDonModel,
+		thongKeHoaDonModel,
 	};
 };

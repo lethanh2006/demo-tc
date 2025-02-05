@@ -80,6 +80,7 @@
 				access: 'accessFilter',
 				maChucNang: 'tai-chinh|thu|phieu-thu',
 			},
+
 			{
 				name: 'SinhVienMienKhoanThu',
 				path: './hoan-nop',
@@ -140,10 +141,11 @@
 					},
 				],
 			},
+
 			{
 				name: 'HoaDonDienTu',
 				path: './hoa-don-dien-tu',
-				component: './TaiChinh/Thu/HoaDonDienTu',
+				component: './TaiChinh/Thu/HoaDon/HoaDonDienTu',
 			},
 		],
 	},

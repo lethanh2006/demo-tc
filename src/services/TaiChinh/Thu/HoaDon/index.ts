@@ -55,3 +55,16 @@ export async function kiemTraCongNoSinhVien(file: any) {
 		responseType: 'arraybuffer',
 	});
 }
+
+// HÓA ĐƠN ĐIỆN TỬ
+export async function phatHanhHoaDon(payload: any) {
+	return axios.post(`${ip3}/bill/phat-hanh-hoa-don`, payload);
+}
+
+export async function chiTietHoaDonDienTu(transactionID: string) {
+	return axios.get(`${ip3}/bill/hoa-don/transactionID/${transactionID}`);
+}
+
+export async function thongKeHoaDonDienTu(payload?: { condition?: any; filters?: string[] }) {
+	return axios.get(`${ip3}/bill/thong-ke-hoa-don`, { params: payload });
+}
