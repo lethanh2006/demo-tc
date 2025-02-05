@@ -41,7 +41,7 @@ const ModalPhatHanhHoaDon = (props: { visible: boolean; setVisible: (val: boolea
 				<div style={{ textAlign: 'center' }}>
 					Xác nhận phát hành hóa đơn điện tử cho <b>{selectedIds?.length ?? 'tất cả'} phiếu thu</b> đã chọn?
 					<br />
-					Ngày xuất hóa đơn: <b>{moment().format('DD/MM/YYYY')}</b>
+					Ngày phát hành hóa đơn: <b>{moment().format('DD/MM/YYYY')}</b>
 				</div>
 			</div>
 

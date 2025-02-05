@@ -8,15 +8,15 @@ import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { EyeOutlined, FileProtectOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Card, Checkbox, Modal, Space } from 'antd';
+import { Card, Checkbox, Modal, Segmented, Space } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotThu from '../../DotThu/components/Select';
 import ThongTinThanhToan from '../ThanhToan/ThongTinThanhToan';
 import ModalPhatHanhHoaDon from './ModalPhatHanh';
-import View from './View';
 import StatHoaDonDienTu from './Stat';
+import View from './View';
 
 const HoaDonDienTuPage = () => {
 	const { record: recHocKy } = useModel('daotao.hocky');
@@ -26,9 +26,15 @@ const HoaDonDienTuPage = () => {
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visiblePhatHanh, setVisiblePhatHanh] = useState<boolean>(false);
 	const [currentDate, setCurrentDate] = useState(moment().subtract(1, 'd').toISOString());
+	const [trangThaiPhatHanh, setTrangThaiPhatHanh] = useState<string>('1');
 
 	const getData = () =>
-		getModel({ idDotThu: recDotThu?._id, ngayHienTai: moment(currentDate).startOf('D').toISOString() });
+		getModel({
+			idDotThu: recDotThu?._id,
+			ngayHienTai: moment(currentDate).startOf('D').toISOString(),
+			thongTinHoaDon: { $exists: true },
+			phatHanh: trangThaiPhatHanh === '2' ? false : trangThaiPhatHanh === '3' ? true : undefined,
+		});
 
 	const handleHoaDon = (rec: HoaDon.IRecord) => {
 		setRecord(rec);
@@ -46,6 +52,7 @@ const HoaDonDienTuPage = () => {
 			align: 'center',
 			filterType: 'string',
 			width: 130,
+			render: (val, rec) => <span className={rec.phatHanh ? 'text-success fw500' : undefined}>{val}</span>,
 		},
 		{
 			title: 'Mã SV/CCCD',
@@ -173,7 +180,7 @@ const HoaDonDienTuPage = () => {
 				columns={columns}
 				getData={getData}
 				buttons={{ create: false }}
-				dependencies={[page, limit, recDotThu?._id, currentDate]}
+				dependencies={[page, limit, recDotThu?._id, currentDate, trangThaiPhatHanh]}
 				modelName='thu.hoadon'
 				hideCard
 				Form={View}
@@ -190,6 +197,16 @@ const HoaDonDienTuPage = () => {
 						<span>Thời gian hoàn thành phiếu thu</span>
 						<MyDatePicker value={currentDate as any} onChange={(val: any) => setCurrentDate(val)} />
 					</Space>,
+					<Segmented
+						key='filter'
+						value={trangThaiPhatHanh}
+						onChange={(val) => setTrangThaiPhatHanh(val as string)}
+						options={[
+							{ value: '1', label: 'Tất cả' },
+							{ value: '2', label: 'Chưa phát hành' },
+							{ value: '3', label: 'Đã phát hành' },
+						]}
+					/>,
 					<ButtonExtend
 						key='publish'
 						type='primary'
@@ -225,7 +242,7 @@ const HoaDonDienTuPage = () => {
 			<div style={{ color: '#999' }}>
 				<ul>
 					<li>Mặc định hệ thống sẽ hiển thị các Phiếu thu đã hoàn thành trong ngày hôm qua</li>
-					<li>Chênh lệch giao dịch = Số tiền hóa đơn - Số tiền thu được trong ngày</li>
+					<li>Chênh lệch giao dịch = Số tiền hóa đơn - Số tiền thu được đã đối soát trong ngày</li>
 				</ul>
 			</div>
 

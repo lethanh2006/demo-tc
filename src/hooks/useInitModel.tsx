@@ -66,7 +66,7 @@ const useInitModel = <T,>(
 	 * @returns {any} Các IRecord
 	 */
 	const getModel = async (
-		paramCondition?: Partial<T>,
+		paramCondition?: Partial<Record<keyof T, any>>,
 		filterParams?: TFilter<T>[],
 		sortParam?: { [k in keyof T]?: 1 | -1 },
 		paramPage?: number,

@@ -2,8 +2,8 @@ import UploadFile from '@/components/Upload/UploadFile';
 import { doiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
 import rules from '@/utils/rules';
 import { genExcelFile, resetFieldsForm } from '@/utils/utils';
-import { DownloadOutlined } from '@ant-design/icons';
-import { Button, Checkbox, Col, Form, Modal, Row, Spin } from 'antd';
+import { DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { Button, Checkbox, Col, Form, Modal, Row, Spin, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
@@ -59,7 +59,12 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 
 						<Col span={24}>
 							<Form.Item name='luuDoiSoat' valuePropName='checked' initialValue={false}>
-								<Checkbox>Lưu đối soát</Checkbox>
+								<Checkbox>
+									Lưu lịch sử đối soát với các giao dịch thành công{' '}
+									<Tooltip title='Dùng để tính tổng tiền thu được trong ngày khi xuất Hóa đơn điện tử'>
+										<InfoCircleOutlined />
+									</Tooltip>
+								</Checkbox>
 							</Form.Item>
 						</Col>
 					</Row>
