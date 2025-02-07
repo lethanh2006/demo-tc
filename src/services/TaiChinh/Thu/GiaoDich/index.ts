@@ -22,11 +22,11 @@ export async function doiSoatNganHang(file: any, luuDoiSoat: boolean) {
 	const form = new FormData();
 	form.append('file', files);
 	return axios.post(
-		`${ip3}/transaction/doi-soat/du-lieu-ngan-hang${luuDoiSoat === true ? '?luuDoiSoat=1' : ''}`,
+		`${ip3}/transaction/preview/doi-soat/du-lieu-ngan-hang${luuDoiSoat === true ? '?luuDoiSoat=1' : ''}`,
 		form,
-		{
-			responseType: 'arraybuffer',
-		},
+		// {
+		// 	responseType: 'arraybuffer',
+		// },
 	);
 }
 

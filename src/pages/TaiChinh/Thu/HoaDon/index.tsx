@@ -139,8 +139,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			width: 180,
 			render: (val, rec) => <ExpandText>{rec.dotThu?.tenDot}</ExpandText>,
 			hide: !!dotThuCoDinh || !!recDotThu?._id,
-			filterType: 'customselect',
-			filterCustomSelect: <SelectDotThu multiple />,
+			// filterType: 'customselect',
+			// filterCustomSelect: <SelectDotThu multiple />,
 		},
 		{
 			title: 'Loại khoản thu',
@@ -268,7 +268,9 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						overlay={
 							<Menu>
 								<Menu.Item onClick={() => setVisibleCloseBill(true)}>Theo danh sách</Menu.Item>
-								<Menu.Item onClick={() => setVisibleKTDotThu(true)}>Kết thúc đợt thu</Menu.Item>
+								<Menu.Item onClick={() => setVisibleKTDotThu(true)} disabled={!recDotThu?._id}>
+									Kết thúc đợt thu
+								</Menu.Item>
 							</Menu>
 						}
 						key='3'

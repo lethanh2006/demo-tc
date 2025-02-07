@@ -8,7 +8,7 @@ import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { EyeOutlined, FileProtectOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Card, Checkbox, Modal, Segmented, Space } from 'antd';
+import { Card, Checkbox, Modal, Segmented } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -25,16 +25,25 @@ const HoaDonDienTuPage = () => {
 	const { record: recDotThu, setRecord: setRecDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visiblePhatHanh, setVisiblePhatHanh] = useState<boolean>(false);
+	const [locChenhLech, setLocChenhLech] = useState<boolean>(false);
 	const [currentDate, setCurrentDate] = useState(moment().subtract(1, 'd').toISOString());
 	const [trangThaiPhatHanh, setTrangThaiPhatHanh] = useState<string>('1');
 
 	const getData = () =>
-		getModel({
-			idDotThu: recDotThu?._id,
-			ngayHienTai: moment(currentDate).startOf('D').toISOString(),
-			thongTinHoaDon: { $exists: true },
-			phatHanh: trangThaiPhatHanh === '2' ? false : trangThaiPhatHanh === '3' ? true : undefined,
-		});
+		getModel(
+			{
+				idDotThu: recDotThu?._id,
+				ngayHienTai: moment(currentDate).startOf('D').toISOString(),
+				// thongTinHoaDon: { $exist: true },
+				phatHanh: trangThaiPhatHanh === '2' ? false : trangThaiPhatHanh === '3' ? true : undefined,
+				soTienChenhLech: locChenhLech ? { $ne: 0 } : undefined,
+			},
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			'page/invoice',
+		);
 
 	const handleHoaDon = (rec: HoaDon.IRecord) => {
 		setRecord(rec);
@@ -180,7 +189,7 @@ const HoaDonDienTuPage = () => {
 				columns={columns}
 				getData={getData}
 				buttons={{ create: false }}
-				dependencies={[page, limit, recDotThu?._id, currentDate, trangThaiPhatHanh]}
+				dependencies={[page, limit, recDotThu?._id, currentDate, trangThaiPhatHanh, locChenhLech]}
 				modelName='thu.hoadon'
 				hideCard
 				Form={View}
@@ -193,10 +202,6 @@ const HoaDonDienTuPage = () => {
 				}}
 				otherProps={{ rowKey: (rec: HoaDon.IRecord) => rec._id }}
 				otherButtons={[
-					<Space key='filter' wrap>
-						<span>Thời gian hoàn thành phiếu thu</span>
-						<MyDatePicker value={currentDate as any} onChange={(val: any) => setCurrentDate(val)} />
-					</Space>,
 					<Segmented
 						key='filter'
 						value={trangThaiPhatHanh}
@@ -207,6 +212,9 @@ const HoaDonDienTuPage = () => {
 							{ value: '3', label: 'Đã phát hành' },
 						]}
 					/>,
+					<Checkbox key='ne' checked={locChenhLech} onChange={(val) => setLocChenhLech(val.target.checked)}>
+						Lọc chênh lệch
+					</Checkbox>,
 					<ButtonExtend
 						key='publish'
 						type='primary'
@@ -233,6 +241,9 @@ const HoaDonDienTuPage = () => {
 							isSetRecord
 							condition={{ maHocKy: recHocKy?.ma }}
 						/>
+
+						<span className='fw500'>Thời gian hoàn thành phiếu thu</span>
+						<MyDatePicker value={currentDate as any} onChange={(val: any) => setCurrentDate(val)} />
 					</FilterHocKy>
 				</div>
 

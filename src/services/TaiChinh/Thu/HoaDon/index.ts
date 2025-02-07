@@ -62,7 +62,7 @@ export async function phatHanhHoaDon(payload: any) {
 }
 
 export async function chiTietHoaDonDienTu(transactionID: string) {
-	return axios.get(`${ip3}/bill/hoa-don/transactionID/${transactionID}`);
+	return axios.get(`${ip3}/bill/hoa-don/transaction-id/${transactionID}`);
 }
 
 export async function thongKeHoaDonDienTu(payload?: { condition?: any; filters?: string[] }) {
