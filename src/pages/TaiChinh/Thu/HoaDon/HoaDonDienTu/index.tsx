@@ -7,7 +7,7 @@ import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { EyeOutlined, FileProtectOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import { EyeOutlined, FileProtectOutlined, ReloadOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { Card, Checkbox, Modal, Segmented } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
@@ -20,8 +20,18 @@ import View from './View';
 
 const HoaDonDienTuPage = () => {
 	const { record: recHocKy } = useModel('daotao.hocky');
-	const { getModel, page, limit, setRecord, handleView, selectedIds, thongKeHoaDonModel, dataThongKe } =
-		useModel('thu.hoadon');
+	const {
+		getModel,
+		page,
+		limit,
+		setRecord,
+		handleView,
+		selectedIds,
+		thongKeHoaDonModel,
+		dataThongKe,
+		formSubmiting,
+		capNhatHoaDonModel,
+	} = useModel('thu.hoadon');
 	const { record: recDotThu, setRecord: setRecDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visiblePhatHanh, setVisiblePhatHanh] = useState<boolean>(false);
@@ -45,6 +55,11 @@ const HoaDonDienTuPage = () => {
 			'page/invoice',
 		);
 
+	const getAllData = () => {
+		getData();
+		thongKeHoaDonModel({ idDotThu: recDotThu?._id, ngayHienTai: moment(currentDate).startOf('D').toISOString() });
+	};
+
 	const handleHoaDon = (rec: HoaDon.IRecord) => {
 		setRecord(rec);
 		setVisibleModal(true);
@@ -52,6 +67,15 @@ const HoaDonDienTuPage = () => {
 
 	const onPhatHanh = () => {
 		setVisiblePhatHanh(true);
+	};
+
+	const onKhoiTao = () => {
+		if (currentDate)
+			capNhatHoaDonModel(moment(currentDate).startOf('D').format('DD-MM-YYYY'))
+				.then(() => {
+					getAllData();
+				})
+				.catch(console.log);
 	};
 
 	const columns: IColumn<HoaDon.IRecord>[] = [
@@ -244,6 +268,10 @@ const HoaDonDienTuPage = () => {
 
 						<span className='fw500'>Thời gian hoàn thành phiếu thu</span>
 						<MyDatePicker value={currentDate as any} onChange={(val: any) => setCurrentDate(val)} />
+
+						<ButtonExtend icon={<ReloadOutlined />} onClick={onKhoiTao} loading={formSubmiting}>
+							Cập nhật thông tin hóa đơn
+						</ButtonExtend>
 					</FilterHocKy>
 				</div>
 
@@ -267,14 +295,7 @@ const HoaDonDienTuPage = () => {
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
 			</Modal>
 
-			<ModalPhatHanhHoaDon
-				visible={visiblePhatHanh}
-				setVisible={setVisiblePhatHanh}
-				getData={() => {
-					getData();
-					thongKeHoaDonModel({ idDotThu: recDotThu?._id, ngayHienTai: moment(currentDate).startOf('D').toISOString() });
-				}}
-			/>
+			<ModalPhatHanhHoaDon visible={visiblePhatHanh} setVisible={setVisiblePhatHanh} getData={getAllData} />
 		</Card>
 	);
 };

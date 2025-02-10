@@ -1,6 +1,7 @@
 import useInitModel from '@/hooks/useInitModel';
 import {
 	applyDiscountManual,
+	capNhatHoaDonDienTu,
 	exportThongKeDotThu,
 	huyHoaDon,
 	importCloseBill,
@@ -161,6 +162,20 @@ export default () => {
 		}
 	};
 
+	const capNhatHoaDonModel = async (ngay: string) => {
+		if (formSubmiting) return Promise.reject('Form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const res = await capNhatHoaDonDienTu(ngay);
+			return res.data?.data;
+		} catch (err) {
+			return Promise.reject(err);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
 	return {
 		...objInit,
 		loadingThongKe,
@@ -176,5 +191,6 @@ export default () => {
 		kiemTraCongNoSinhVienModel,
 		phatHanhHoaDonModel,
 		thongKeHoaDonModel,
+		capNhatHoaDonModel,
 	};
 };

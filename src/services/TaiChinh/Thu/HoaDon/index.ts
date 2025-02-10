@@ -68,3 +68,7 @@ export async function chiTietHoaDonDienTu(transactionID: string) {
 export async function thongKeHoaDonDienTu(payload?: { condition?: any; filters?: string[] }) {
 	return axios.get(`${ip3}/bill/thong-ke-hoa-don`, { params: payload });
 }
+
+export async function capNhatHoaDonDienTu(ngay: string) {
+	return axios.get(`${ip3}/bill/khoi-tao-thong-tin-hoa-don/${ngay}`);
+}
