@@ -203,7 +203,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			align: 'center',
 			filterType: 'date',
 			sortable: true,
-			render: (val) => (val ? moment(val).format('DD/MM/YYYY') : <i>Chưa đối soát</i>),
+			render: (val) => (val ? moment(val, 'DD-MM-YYYY').format('DD/MM/YYYY') : <i>Chưa đối soát</i>),
 		},
 		{
 			title: 'Ghi chú',
