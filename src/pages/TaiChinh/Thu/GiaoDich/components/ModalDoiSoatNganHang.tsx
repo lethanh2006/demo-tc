@@ -3,11 +3,12 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import UploadFile from '@/components/Upload/UploadFile';
 import { colorTransactionStatus, ETransactionStatus, transactionStatus } from '@/services/TaiChinh/constant';
-import { xemTruocDoiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
+import { doiSoatNganHang, xemTruocDoiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
 import rules from '@/utils/rules';
 import { genExcelFile, inputFormat, resetFieldsForm } from '@/utils/utils';
 import { DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import { Button, Checkbox, Col, Form, Modal, Row, Spin, Tag, Tooltip } from 'antd';
+import fileDownload from 'js-file-download';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 
@@ -16,7 +17,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 	const [form] = Form.useForm();
 	const [loading, setLoading] = useState<boolean>(false);
 	const [dataResult, setDataResult] = useState<Record<string, any>[]>([]);
-	const [valueForm, setValueForm] = useState()
+	const [valueForm, setValueForm] = useState<any>();
 
 	useEffect(() => {
 		if (!visible) {
@@ -95,7 +96,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 
 	const onDownloadResult1 = (): void => {
 		setLoading(true);
-		doiSoatNganHang(value, values?.luuDoiSoat)
+		doiSoatNganHang(valueForm, valueForm?.luuDoiSoat)
 			.then((res) => {
 				fileDownload(res.data, `TraCuuKetQuaThanhToanNganHang_${moment().format('DDMMYYYY')}.xlsx`);
 			})
