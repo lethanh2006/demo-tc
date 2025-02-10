@@ -70,5 +70,5 @@ export async function thongKeHoaDonDienTu(payload?: { condition?: any; filters?:
 }
 
 export async function capNhatHoaDonDienTu(ngay: string) {
-	return axios.get(`${ip3}/bill/khoi-tao-thong-tin-hoa-don/${ngay}`);
+	return axios.post(`${ip3}/bill/khoi-tao-thong-tin-hoa-don/${ngay}`);
 }
