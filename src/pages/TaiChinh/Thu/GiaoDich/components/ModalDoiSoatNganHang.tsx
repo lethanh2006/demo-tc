@@ -149,7 +149,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 			<TableStaticData data={dataResult} columns={columns} addStt size='small' />
 
 			<div className='form-footer'>
-				<Button icon={<DownloadOutlined />} onClick={() => onDownloadResult1()} type='primary' loading={loading}>
+				<Button icon={<DownloadOutlined />} onClick={() => onDownloadResult()} type='primary' loading={loading}>
 					Tải kết quả đối soát
 				</Button>
 				<Button onClick={() => setVisible(false)}>Đóng</Button>
