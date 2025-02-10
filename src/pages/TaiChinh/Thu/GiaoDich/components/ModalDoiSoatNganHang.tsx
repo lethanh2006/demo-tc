@@ -3,7 +3,7 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import UploadFile from '@/components/Upload/UploadFile';
 import { colorTransactionStatus, ETransactionStatus, transactionStatus } from '@/services/TaiChinh/constant';
-import { doiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
+import { xemTruocDoiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
 import rules from '@/utils/rules';
 import { genExcelFile, inputFormat, resetFieldsForm } from '@/utils/utils';
 import { DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
@@ -16,6 +16,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 	const [form] = Form.useForm();
 	const [loading, setLoading] = useState<boolean>(false);
 	const [dataResult, setDataResult] = useState<Record<string, any>[]>([]);
+	const [valueForm, setValueForm] = useState()
 
 	useEffect(() => {
 		if (!visible) {
@@ -25,11 +26,11 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 	}, [visible]);
 
 	const onFinish = (values: any): void => {
+		setValueForm(values);
 		setLoading(true);
-		doiSoatNganHang(values, values?.luuDoiSoat)
+		xemTruocDoiSoatNganHang(values, values?.luuDoiSoat)
 			.then((res) => {
 				setDataResult(res.data?.data ?? []);
-				// fileDownload(res.data, `TraCuuKetQuaThanhToanNganHang_${moment().format('DDMMYYYY')}.xlsx`);
 			})
 			.catch((err) => console.log(err))
 			.finally(() => setLoading(false));
@@ -92,6 +93,16 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 		// setVisible(false);
 	};
 
+	const onDownloadResult1 = (): void => {
+		setLoading(true);
+		doiSoatNganHang(value, values?.luuDoiSoat)
+			.then((res) => {
+				fileDownload(res.data, `TraCuuKetQuaThanhToanNganHang_${moment().format('DDMMYYYY')}.xlsx`);
+			})
+			.catch((err) => console.log(err))
+			.finally(() => setLoading(false));
+	};
+
 	const contentForm = () => (
 		<Spin spinning={loading}>
 			<Form form={form} layout='vertical' onFinish={onFinish}>
@@ -137,7 +148,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 			<TableStaticData data={dataResult} columns={columns} addStt size='small' />
 
 			<div className='form-footer'>
-				<Button icon={<DownloadOutlined />} onClick={() => onDownloadResult()} type='primary'>
+				<Button icon={<DownloadOutlined />} onClick={() => onDownloadResult1()} type='primary' loading={loading}>
 					Tải kết quả đối soát
 				</Button>
 				<Button onClick={() => setVisible(false)}>Đóng</Button>

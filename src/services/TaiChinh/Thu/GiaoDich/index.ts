@@ -17,16 +17,26 @@ export const thongKeSoLuongGiaoDich = (type: 'ngay' | 'thang' | 'nam', payload: 
 	return axios.get(`${ip3}/transaction/thong-ke?mode=${type}`, { params: payload });
 };
 
-export async function doiSoatNganHang(file: any, luuDoiSoat: boolean) {
+export async function xemTruocDoiSoatNganHang(file: any, luuDoiSoat: boolean) {
 	const files = file?.file?.fileList?.[0]?.originFileObj;
 	const form = new FormData();
 	form.append('file', files);
 	return axios.post(
 		`${ip3}/transaction/preview/doi-soat/du-lieu-ngan-hang${luuDoiSoat === true ? '?luuDoiSoat=1' : ''}`,
 		form,
-		// {
-		// 	responseType: 'arraybuffer',
-		// },
+	);
+}
+
+export async function doiSoatNganHang(file: any, luuDoiSoat: boolean) {
+	const files = file?.file?.fileList?.[0]?.originFileObj;
+	const form = new FormData();
+	form.append('file', files);
+	return axios.post(
+		`${ip3}/transaction/doi-soat/du-lieu-ngan-hang${luuDoiSoat === true ? '?luuDoiSoat=1' : ''}`,
+		form,
+		{
+			responseType: 'arraybuffer',
+		},
 	);
 }
 
