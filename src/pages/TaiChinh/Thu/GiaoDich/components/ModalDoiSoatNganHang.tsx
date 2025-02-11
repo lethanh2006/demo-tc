@@ -38,7 +38,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 	};
 
 	const columns: IColumn<any>[] = [
-		{ title: 'Ngày giao dịch', dataIndex: 'Ngay Giao dich', width: 100, align: 'center' },
+		{ title: 'Ngày GD', dataIndex: 'Ngay Giao dich', width: 100, align: 'center' },
 		{
 			title: 'Số tiền',
 			dataIndex: 'So Tien Giao dich',
@@ -49,19 +49,19 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 		{
 			title: 'Diễn giải',
 			dataIndex: 'Dien Giai',
-			width: 200,
+			width: 250,
 			filterType: 'string',
 			render: (val) => val && <ExpandText>{val}</ExpandText>,
 		},
 		{
 			title: 'Kết quả tra soát',
 			dataIndex: 'Kết quả tra soát',
-			width: 160,
+			width: 140,
 			render: (val) => val && <ExpandText>{val}</ExpandText>,
 			filterType: 'string',
 		},
 		{
-			title: 'Trạng thái thanh toán',
+			title: 'TT thanh toán trên hệ thống',
 			dataIndex: 'Trạng thái thanh toán',
 			width: 140,
 			align: 'center',
@@ -88,7 +88,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 
 	const onDownloadResult = () => {
 		if (!dataResult.length) return;
-		const headers = Object.keys(dataResult[0]);
+		const headers = Array.from(new Set(dataResult.map((item) => Object.keys(item)).flat()));
 		const data = dataResult.map((item) => headers.map((key) => item[key]));
 		genExcelFile([headers, ...data], `KẾT QUẢ ĐỐI SOÁT NGÂN HÀNG_${moment().format('DDMMYYYY')}.xlsx`);
 		// setVisible(false);
@@ -146,11 +146,11 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 
 	const contentResult = () => (
 		<>
-			<TableStaticData data={dataResult} columns={columns} addStt size='small' />
+			<TableStaticData data={dataResult} columns={columns} addStt size='small' hasTotal />
 
 			<div className='form-footer'>
-				<Button icon={<DownloadOutlined />} onClick={() => onDownloadResult1()} type='primary' loading={loading}>
-					Tải kết quả đối soát
+				<Button icon={<DownloadOutlined />} onClick={() => onDownloadResult()} type='primary' loading={loading}>
+					Tải xuống kết quả chi tiết
 				</Button>
 				<Button onClick={() => setVisible(false)}>Đóng</Button>
 			</div>
@@ -164,7 +164,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 			onCancel={() => setVisible(false)}
 			footer={null}
 			destroyOnClose
-			width={dataResult.length > 0 ? 1000 : 600}
+			width={dataResult.length > 0 ? 1200 : 600}
 		>
 			<div style={{ display: dataResult.length > 0 ? 'block' : 'none' }}>{contentResult()}</div>
 			<div style={{ display: dataResult.length > 0 ? 'none' : 'block' }}>{contentForm()}</div>
