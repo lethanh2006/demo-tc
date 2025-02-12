@@ -1,37 +1,31 @@
 import { EOperatorType } from '@/components/Table/constant';
 import type { TFilter } from '@/components/Table/typing';
 import { postReceiver } from '@/services/ThongBao';
+import { EVaiTroKhaoSat } from '@/services/ThongBao/constant';
 import { type ThongBao } from '@/services/ThongBao/typing';
-import { EVaiTroBieuMau } from '@/services/TienIch/constant';
 import { ETrangThaiNhanSu } from '@/services/ToChucNhanSu/constant';
 import { useState } from 'react';
 
 export default () => {
-	const [selectedIds, setSelectedIds] = useState<string[]>();
 	const [loading, setLoading] = useState<boolean>();
 	const [danhSach, setDanhSach] = useState<ThongBao.IUser[]>([]);
 	const [danhSachCanBo, setDanhSachCanBo] = useState<ThongBao.IUser[]>([]);
 	const [page, setPage] = useState<number>(1);
 	const [limit, setLimit] = useState<number>(10);
 	const [total, setTotal] = useState<number>(0);
-	const [filters, setFilters] = useState<TFilter<ThongBao.IUser>[]>([]);
+	const [filters, setFilters] = useState<TFilter<ThongBao.IUser>[]>([
+		// Nên để mặc đinh trang thái nhân sự là Đang làm việc
+		{ field: 'trangThaiLamViec', operator: EOperatorType.INCLUDE, values: [ETrangThaiNhanSu.DANG_LAM_VIEC] },
+	]);
 
 	const getModel = async (danhSachDoiTuong?: Record<string, string[]>): Promise<ThongBao.IUser[]> => {
 		setLoading(true);
 		try {
-			const payload = { role: EVaiTroBieuMau.NHAN_VIEN, ...(danhSachDoiTuong ?? {}) };
+			const payload = { role: EVaiTroKhaoSat.NHAN_VIEN, ...(danhSachDoiTuong ?? {}) };
 			const params = {
 				page,
 				limit,
-				filters: [
-					...filters,
-					{
-						active: true,
-						field: 'trangThai',
-						operator: EOperatorType.INCLUDE,
-						values: [ETrangThaiNhanSu.DANG_LAM_VIEC, ETrangThaiNhanSu.DA_BIET_PHAI],
-					},
-				],
+				filters: [...(filters || [])],
 			};
 			const response = await postReceiver(payload, params);
 			setDanhSach(response?.data?.data?.result ?? []);
@@ -48,19 +42,11 @@ export default () => {
 	const getCanBoChuChotModel = async (danhSachDoiTuong?: Record<string, string[]>): Promise<ThongBao.IUser[]> => {
 		setLoading(true);
 		try {
-			const payload = { role: EVaiTroBieuMau.NHAN_VIEN, canBoChuChot: true, ...(danhSachDoiTuong ?? {}) };
+			const payload = { role: EVaiTroKhaoSat.NHAN_VIEN, canBoChuChot: true, ...(danhSachDoiTuong ?? {}) };
 			const params = {
 				page,
-				limit: 100,
-				filters: [
-					...filters,
-					{
-						active: true,
-						field: 'trangThai',
-						operator: EOperatorType.INCLUDE,
-						values: [ETrangThaiNhanSu.DANG_LAM_VIEC, ETrangThaiNhanSu.DA_BIET_PHAI],
-					},
-				],
+				limit: 150,
+				filters: [...(filters || [])],
 			};
 			const response = await postReceiver(payload, params);
 			setDanhSachCanBo(response?.data?.data?.result ?? []);
@@ -74,8 +60,6 @@ export default () => {
 	};
 
 	return {
-		selectedIds,
-		setSelectedIds,
 		loading,
 		setLoading,
 		danhSach,

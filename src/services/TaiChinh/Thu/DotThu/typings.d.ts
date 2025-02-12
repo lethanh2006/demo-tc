@@ -27,6 +27,7 @@ declare module DotThu {
 
 		kenhThanhToanId?: string;
 		kenhThanhToan?: HinhThucThanhToan.IRecord;
+		dataPartitionCode: string;
 	}
 
 	export interface IUuDaiDot {

@@ -16,12 +16,14 @@ const SelectDotThu = (props: {
 }) => {
 	const { value, onChange, multiple, style, allowClear, disabled, isSetRecord, selectAll, condition } = props;
 	const { danhSach, getAllModel, loading } = useModel('thu.dotthu');
+	const { record: recPhanVung } = useModel('core.phanvunguser');
 
 	useEffect(() => {
 		const temp = condition ?? {};
 		if (!selectAll) Object.assign(temp, { kichHoat: true });
+		Object.assign(temp, { dataPartitionCode: recPhanVung?.dataPartitionCode });
 		getAllModel(!!isSetRecord, undefined, temp);
-	}, [JSON.stringify(condition)]);
+	}, [JSON.stringify(condition), recPhanVung?.dataPartitionCode]);
 
 	return (
 		<Select

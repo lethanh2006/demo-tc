@@ -2,25 +2,27 @@ import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
+import SelectPhanVungCuaToi from '@/pages/Core/PhanVungUser/Select';
+import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { currencyFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, PieChartOutlined } from '@ant-design/icons';
-import { Checkbox, message, Popconfirm, Switch, Tag } from 'antd';
+import { Card, Checkbox, message, Popconfirm, Switch, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import Modal from './components/Modal';
 import ModalThongKeDotThu from './components/ModalThongKeDotThu';
-import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 
 const TaiChinhDotThu = () => {
 	const { record: recHocKy } = useModel('daotao.hocky');
 	const { setRecord, getModel, page, limit, deleteModel, kichHoatDotThuModel, handleEdit, putModel } =
 		useModel('thu.dotthu');
+	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
-	const condition = { maHocKy: recHocKy?.ma };
+	const condition = { maHocKy: recHocKy?.ma, dataPartitionCode: recPhanVung?.dataPartitionCode };
 
 	const getData = () => getModel(condition);
 
@@ -48,7 +50,7 @@ const TaiChinhDotThu = () => {
 		{
 			title: 'Tên đợt thu',
 			dataIndex: 'tenDot',
-			width: 200,
+			width: 220,
 			filterType: 'string',
 			onCell,
 		},
@@ -178,17 +180,31 @@ const TaiChinhDotThu = () => {
 	];
 
 	return (
-		<>
+		<Card
+			title='Đợt thu'
+			extra={
+				<>
+					<SelectPhanVungCuaToi
+						style={{ width: 200 }}
+						value={recPhanVung?.dataPartitionCode}
+						isSetRecord
+						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.dataPartitionCode === val))}
+						size='small'
+					/>
+				</>
+			}
+		>
 			<TableBase
 				columns={columns}
 				params={condition}
 				getData={getData}
-				dependencies={[page, limit, recHocKy?.ma]}
+				dependencies={[page, limit, recHocKy?.ma, recPhanVung?.dataPartitionCode]}
 				modelName='thu.dotthu'
 				title='Đợt thu'
+				hideCard
 				Form={Modal}
 				formProps={{ getData }}
-				widthDrawer={800}
+				widthDrawer={1000}
 			>
 				<div style={{ marginBottom: 12 }}>
 					<FilterHocKy isSetHocKy allowClear />
@@ -196,7 +212,7 @@ const TaiChinhDotThu = () => {
 			</TableBase>
 
 			<ModalThongKeDotThu visible={visibleModal} setVisible={setVisibleModal} />
-		</>
+		</Card>
 	);
 };
 

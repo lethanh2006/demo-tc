@@ -9,7 +9,6 @@ import {
 	postGachNo,
 	postThanhToanFull,
 	postThongTinMomo,
-	thongKeHoaDonDienTu,
 	thongKeSoLuongGiaoDich,
 	thongKeTheoHinhThucThanhToan,
 } from '@/services/TaiChinh/Thu/GiaoDich';
@@ -25,8 +24,6 @@ export default () => {
 	const [dataTongTienGiaoDich, setDataTongTienGiaoDich] = useState<GiaoDich.IThongKeGiaoDich[]>([]);
 	const [paymentType, setPaymentType] = useState<ETransactionPaymentType>(ETransactionPaymentType.BANK);
 	const [momoConfig, setMomoConfig] = useState<GiaoDich.TMomoConfig>();
-	const [loadingThongKe, setLoadingThongKe] = useState<boolean>(false);
-	const [dataThongKeHoaDonDienTu, setDataThongKeHoaDonDienTu] = useState<GiaoDich.IThongKeHoaDonDienTu>();
 	const { setLoading, setFormSubmiting, formSubmiting } = objInit;
 
 	const getSoDuViSinhVienModel = async (ssoId: string, idDotThu?: string): Promise<number> => {
@@ -220,21 +217,8 @@ export default () => {
 		}
 	};
 
-	const thongKeHoaDonDienTuModel = async (payload?: { condition?: any; filters?: string[] }) => {
-		setLoadingThongKe(true);
-		try {
-			const res = await thongKeHoaDonDienTu(payload);
-			setDataThongKeHoaDonDienTu(res?.data?.data ?? []);
-		} catch {
-		} finally {
-			setLoadingThongKe(false);
-		}
-	};
-
 	return {
 		...objInit,
-		loadingThongKe,
-		dataThongKeHoaDonDienTu,
 		getSoDuViSinhVienModel,
 		soDuVi,
 		chuyenVienThanhToanModel,
@@ -253,6 +237,5 @@ export default () => {
 		thanhToanTuDongModel,
 		chuyenVienGachNoModel,
 		phatHanhHoaDonModel,
-		thongKeHoaDonDienTuModel,
 	};
 };

@@ -76,6 +76,7 @@ declare module KeHoachNam {
 		noiDung: string;
 		idKeHoachNam: string;
 		keHoachNam: IRecord;
+		doUuTien?: number;
 	}
 
 	export interface IYKienKeHoachNam {
@@ -156,6 +157,7 @@ declare module KeHoachNam {
 		thongTinPhanBoNguonKinhPhi: TPhanBoKinhPhi[];
 		thongTinChuyenVienDuyet: TThongTinChuyenVienDuyet;
 		trangThaiDieuPhoiPhongTaiChinh: ETrangThaiDieuPhoiPhongTaiChinh;
+		tepDinhKem: string[] | null;
 	}
 
 	export type TPhanBoKinhPhi = {
