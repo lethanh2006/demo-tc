@@ -4,6 +4,7 @@ import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { EOperatorType } from '@/components/Table/constant';
 import type { IColumn, TFilter } from '@/components/Table/typing';
+import SelectPhanVungCuaToi from '@/pages/Core/PhanVungUser/Select';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import {
 	ETransactionPaymentType,
@@ -17,7 +18,7 @@ import {
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { BankOutlined, CheckOutlined, CloseOutlined, DollarOutlined, SwapOutlined } from '@ant-design/icons';
-import { Button, Modal, Segmented, Space, Tag } from 'antd';
+import { Button, Card, Modal, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -34,6 +35,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		useModel('thu.giaodich');
 	const { getOneModel } = useModel('thu.hoadon');
 	const { record: recDotThu, getByIdModel: getDotThu } = useModel('thu.dotthu');
+	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
 	const [visibleTraCuu, setVisibleTraCuu] = useState<boolean>(false);
 	const [kieuThanhToan, setKieuThanhToan] = useState<ETransactionType | undefined>(ETransactionType.DEPOSIT);
 	const [visibleCancel, setVisibleCancel] = useState<boolean>(false);
@@ -47,7 +49,20 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 	)?.values;
 	const condition = { type: isHoanTien ? ETransactionType.REFUND : kieuThanhToan, idDotThu, userSsoId };
 
-	const getData = () => getModel(condition);
+	const getData = () =>
+		getModel(
+			condition,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			{ dataPartitionCode: recPhanVung?.dataPartitionCode },
+		);
 
 	const onChangeDate = (val: any) => {
 		const temp: TFilter<GiaoDich.IRecord>[] = [...(filters ?? [])].filter((item) => item.field !== 'transactionDate');
@@ -266,20 +281,19 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		},
 	];
 
-	return (
+	const mainContent = () => (
 		<>
 			<TableBase
-				hideCard={hideCard}
+				hideCard
 				buttons={{ create: false, import: !userSsoId && !isHoanTien, export: true }}
 				columns={columns}
 				getData={getData}
 				params={condition}
 				Form={Form}
 				formProps={{ idDotThu }}
-				dependencies={[page, limit, kieuThanhToan, idDotThu, userSsoId]}
+				dependencies={[page, limit, kieuThanhToan, idDotThu, userSsoId, recPhanVung?.dataPartitionCode]}
 				modelName='thu.giaodich'
 				modelImportName='thu.giaodichimport'
-				title={`Lịch sử giao dịch${isHoanTien ? ' hoàn trả' : ''}`}
 				otherButtons={
 					isHoanTien
 						? [
@@ -365,6 +379,26 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
 			</Modal>
 		</>
+	);
+
+	if (hideCard) return mainContent();
+	return (
+		<Card
+			title={`Lịch sử giao dịch${isHoanTien ? ' hoàn trả' : ''}`}
+			extra={
+				<>
+					<SelectPhanVungCuaToi
+						style={{ width: 200 }}
+						value={recPhanVung?.dataPartitionCode}
+						isSetRecord
+						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.dataPartitionCode === val))}
+						size='small'
+					/>
+				</>
+			}
+		>
+			{mainContent()}
+		</Card>
 	);
 };
 

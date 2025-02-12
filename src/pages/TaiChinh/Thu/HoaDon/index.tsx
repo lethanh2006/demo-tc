@@ -3,6 +3,7 @@ import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import ModalExport from '@/components/Table/Export';
 import { type IColumn } from '@/components/Table/typing';
+import SelectPhanVungCuaToi from '@/pages/Core/PhanVungUser/Select';
 import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
@@ -17,19 +18,19 @@ import {
 	SearchOutlined,
 	UnorderedListOutlined,
 } from '@ant-design/icons';
-import { Dropdown, Menu, Modal, Tag, notification } from 'antd';
+import { Card, Dropdown, Menu, Modal, Tag, notification } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotThu from '../DotThu/components/Select';
 import ModalThongKeChiTietKhoanThu from '../KhoanThu/components/ModalThongKe';
 import ThongTinThanhToan from './ThanhToan/ThongTinThanhToan';
 import ConfirmHuyHoaDon from './components/ConfirmHuy';
+import ConfirmKetThucDotThu from './components/ConfirmKetThuc';
 import Form from './components/Form';
 import ImportCloseBill from './components/ImportPhieuThuDong';
 import KiemTraCongNoSinhVien from './components/KiemTraCongNo';
 import ModalCongNoChiTiet from './components/ModalCongNo';
 import ModalTuDongThanhToan from './components/ModalTuDong';
-import ConfirmKetThucDotThu from './components/ConfirmKetThuc';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { record: recHocKy } = useModel('daotao.hocky');
@@ -37,6 +38,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { record: recDotThu, setRecord: setRecDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
 	const { record: recKhoa } = useModel('daotao.khoasinhvien');
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
+	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visibleExport, setVisibleExport] = useState<boolean>(false);
 	const [visibleCongNo, setVisibleCongNo] = useState<boolean>(false);
@@ -58,11 +60,23 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	}, []);
 
 	const getData = () =>
-		getModel({
-			idDotThu: dotThuCoDinh ?? recDotThu?._id,
-			userMaKhoaSinhVien: recKhoa?.ma,
-			userMaNganh: recNganh?.ma,
-		}).then((res) => {
+		getModel(
+			{
+				idDotThu: dotThuCoDinh ?? recDotThu?._id,
+				userMaKhoaSinhVien: recKhoa?.ma,
+				userMaNganh: recNganh?.ma,
+			},
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			{ dataPartitionCode: recPhanVung?.dataPartitionCode },
+		).then((res) => {
 			// Sau khi thanh toán => Get lại danh sách và set lại record hóa đơn hiện tại
 			if (record?._id) setRecord(res.find((item) => item._id === record._id));
 		});
@@ -202,7 +216,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 		},
 	];
 
-	return (
+	const mainContent = () => (
 		<>
 			<TableBase
 				columns={columns}
@@ -213,8 +227,16 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 					userMaNganh: recNganh?.ma,
 				}}
 				buttons={{ create: !dotThuCoDinh, import: true }}
-				hideCard={!!dotThuCoDinh}
-				dependencies={[page, limit, dotThuCoDinh, recDotThu?._id, recKhoa?.ma, recNganh?.ma]}
+				hideCard
+				dependencies={[
+					page,
+					limit,
+					dotThuCoDinh,
+					recDotThu?._id,
+					recKhoa?.ma,
+					recNganh?.ma,
+					recPhanVung?.dataPartitionCode,
+				]}
 				modelName='thu.hoadon'
 				title='Phiếu thu'
 				Form={Form}
@@ -344,6 +366,26 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 
 			<ConfirmKetThucDotThu visible={visibleKTDotThu} setVisible={setVisibleKTDotThu} getData={getData} />
 		</>
+	);
+
+	if (!!dotThuCoDinh) return mainContent();
+	return (
+		<Card
+			title='Phiếu thu'
+			extra={
+				<>
+					<SelectPhanVungCuaToi
+						style={{ width: 200 }}
+						value={recPhanVung?.dataPartitionCode}
+						isSetRecord
+						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.dataPartitionCode === val))}
+						size='small'
+					/>
+				</>
+			}
+		>
+			{mainContent()}
+		</Card>
 	);
 };
 
