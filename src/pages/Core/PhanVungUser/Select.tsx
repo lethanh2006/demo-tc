@@ -37,7 +37,7 @@ const SelectPhanVungCuaToi = (props: {
 		ma: item.dataPartitionCode,
 		ten: item.dataPartition?.name,
 	}));
-	const requiredPhanVung = useCheckAccess('tai-chinh|thu|dot-thu|partition');
+	const requiredPhanVung = useCheckAccess('tai-chinh|partition');
 	const dataHienThi =
 		hasDefault || hideAll || !!requiredPhanVung
 			? danhSachPhanVung

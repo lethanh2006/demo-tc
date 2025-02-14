@@ -24,7 +24,7 @@ const TaiChinhDotThu = () => {
 	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const condition = { maHocKy: recHocKy?.ma, dataPartitionCode: recPhanVung?.dataPartitionCode };
-	const requiredPhanVung = useCheckAccess('tai-chinh|thu|dot-thu|partition');
+	const requiredPhanVung = useCheckAccess('tai-chinh|partition');
 
 	const getData = () => (!requiredPhanVung || !!recPhanVung?.dataPartitionCode) && getModel(condition);
 
