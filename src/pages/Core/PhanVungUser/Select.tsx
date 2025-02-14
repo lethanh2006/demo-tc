@@ -1,3 +1,4 @@
+import useCheckAccess from '@/hooks/useCheckAccess';
 import { Select } from 'antd';
 import React, { useEffect } from 'react';
 import { useModel } from 'umi';
@@ -36,8 +37,11 @@ const SelectPhanVungCuaToi = (props: {
 		ma: item.dataPartitionCode,
 		ten: item.dataPartition?.name,
 	}));
+	const requiredPhanVung = useCheckAccess('tai-chinh|thu|dot-thu|partition');
 	const dataHienThi =
-		hasDefault || hideAll ? danhSachPhanVung : [{ _id: null, ten: 'Tất cả phân vùng', ma: null }, ...danhSachPhanVung];
+		hasDefault || hideAll || !!requiredPhanVung
+			? danhSachPhanVung
+			: [{ _id: null, ten: 'Tất cả phân vùng', ma: null }, ...danhSachPhanVung];
 
 	useEffect(() => {
 		if (!danhSach.length)

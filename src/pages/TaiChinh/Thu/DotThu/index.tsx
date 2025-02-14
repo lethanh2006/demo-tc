@@ -2,6 +2,7 @@ import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
+import useCheckAccess from '@/hooks/useCheckAccess';
 import SelectPhanVungCuaToi from '@/pages/Core/PhanVungUser/Select';
 import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
@@ -23,8 +24,9 @@ const TaiChinhDotThu = () => {
 	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const condition = { maHocKy: recHocKy?.ma, dataPartitionCode: recPhanVung?.dataPartitionCode };
+	const requiredPhanVung = useCheckAccess('tai-chinh|thu|dot-thu|partition');
 
-	const getData = () => getModel(condition);
+	const getData = () => (!requiredPhanVung || !!recPhanVung?.dataPartitionCode) && getModel(condition);
 
 	const handleKichHoat = (rec: DotThu.IRecord) => {
 		if (rec.thoiGianBatDau && rec.thoiGianKetThuc) kichHoatDotThuModel(rec?._id, 'active', getData);
@@ -53,39 +55,6 @@ const TaiChinhDotThu = () => {
 			width: 220,
 			filterType: 'string',
 			onCell,
-		},
-		{
-			title: 'Nguồn thu',
-			dataIndex: 'danhSachNguonThu',
-			render: (val: NguonThu.IRecord[]) => val?.map((item) => item.name)?.join(', '),
-			width: 140,
-			onCell,
-		},
-		{
-			title: 'Loại khoản thu',
-			dataIndex: 'danhSachKhoanThu',
-			render: (val: KhoanThu.IRecord[]) => (
-				<ExpandText>
-					{val?.map((item) => (
-						<div key={item._id}>- {item.name}</div>
-					))}
-				</ExpandText>
-			),
-			width: 180,
-		},
-		{
-			title: 'Mức thu',
-			dataIndex: 'danhSachMucThu',
-			width: 180,
-			render: (val: MucThu.IRecord[]) => (
-				<ExpandText>
-					{val?.map((item) => (
-						<div key={item._id}>
-							- {item.name} ({currencyFormat(item.unitAmount)} {item.currency})
-						</div>
-					))}
-				</ExpandText>
-			),
 		},
 		{
 			title: 'Thời gian',
@@ -139,6 +108,39 @@ const TaiChinhDotThu = () => {
 			align: 'center',
 			width: 80,
 			render: (val, rec) => <Checkbox checked={val} onChange={(i) => handleSoDuVi(rec, i.target.checked)} />,
+		},
+		{
+			title: 'Nguồn thu',
+			dataIndex: 'danhSachNguonThu',
+			render: (val: NguonThu.IRecord[]) => val?.map((item) => item.name)?.join(', '),
+			width: 140,
+			onCell,
+		},
+		{
+			title: 'Loại khoản thu',
+			dataIndex: 'danhSachKhoanThu',
+			render: (val: KhoanThu.IRecord[]) => (
+				<ExpandText>
+					{val?.map((item) => (
+						<div key={item._id}>- {item.name}</div>
+					))}
+				</ExpandText>
+			),
+			width: 180,
+		},
+		{
+			title: 'Mức thu',
+			dataIndex: 'danhSachMucThu',
+			width: 180,
+			render: (val: MucThu.IRecord[]) => (
+				<ExpandText>
+					{val?.map((item) => (
+						<div key={item._id}>
+							- {item.name} ({currencyFormat(item.unitAmount)} {item.currency})
+						</div>
+					))}
+				</ExpandText>
+			),
 		},
 		{
 			title: 'Thao tác',
