@@ -3,6 +3,7 @@ import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import ModalExport from '@/components/Table/Export';
 import { type IColumn } from '@/components/Table/typing';
+import useCheckAccess from '@/hooks/useCheckAccess';
 import SelectPhanVungCuaToi from '@/pages/Core/PhanVungUser/Select';
 import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 import FilterKhoaNganh from '@/pages/DaoTao/KhoaNganh/Filter';
@@ -50,6 +51,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const [visibleKiemTraCongNo, setVisibleKiemTraCongNo] = useState<boolean>(false);
 	const [visibleKTDotThu, setVisibleKTDotThu] = useState<boolean>(false);
 	const { idDotThu: dotThuCoDinh } = props;
+	const requiredPhanVung = useCheckAccess('tai-chinh|partition');
 
 	// Callback from MOMO
 	useEffect(() => {
@@ -60,6 +62,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	}, []);
 
 	const getData = () =>
+		(!requiredPhanVung || !!recPhanVung?.dataPartitionCode) &&
 		getModel(
 			{
 				idDotThu: dotThuCoDinh ?? recDotThu?._id,

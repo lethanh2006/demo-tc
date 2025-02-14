@@ -70,8 +70,8 @@
 				name: 'DotThu',
 				path: './dot-thu',
 				component: './TaiChinh/Thu/DotThu',
-				access: 'accessFilter',
-				maChucNang: 'tai-chinh|thu|dot-thu',
+				access: 'manyAccessFilter',
+				listChucNang: ['tai-chinh|thu|dot-thu', 'tai-chinh|partition'],
 			},
 			{
 				name: 'PhieuThu',

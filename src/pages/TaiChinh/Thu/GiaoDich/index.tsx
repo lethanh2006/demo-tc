@@ -4,6 +4,7 @@ import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { EOperatorType } from '@/components/Table/constant';
 import type { IColumn, TFilter } from '@/components/Table/typing';
+import useCheckAccess from '@/hooks/useCheckAccess';
 import SelectPhanVungCuaToi from '@/pages/Core/PhanVungUser/Select';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import {
@@ -48,8 +49,10 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
 	)?.values;
 	const condition = { type: isHoanTien ? ETransactionType.REFUND : kieuThanhToan, idDotThu, userSsoId };
+	const requiredPhanVung = useCheckAccess('tai-chinh|partition');
 
 	const getData = () =>
+		(!requiredPhanVung || !!recPhanVung?.dataPartitionCode) &&
 		getModel(
 			condition,
 			undefined,
