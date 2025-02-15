@@ -19,14 +19,17 @@ import ModalThongKeDotThu from './components/ModalThongKeDotThu';
 
 const TaiChinhDotThu = () => {
 	const { record: recHocKy } = useModel('daotao.hocky');
-	const { setRecord, getModel, page, limit, deleteModel, kichHoatDotThuModel, handleEdit, putModel } =
+	const { setRecord, getModel, page, limit, deleteModel, kichHoatDotThuModel, handleEdit, putModel, setDanhSach } =
 		useModel('thu.dotthu');
 	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const condition = { maHocKy: recHocKy?.ma, dataPartitionCode: recPhanVung?.dataPartitionCode };
 	const requiredPhanVung = useCheckAccess('tai-chinh|partition');
 
-	const getData = () => (!requiredPhanVung || !!recPhanVung?.dataPartitionCode) && getModel(condition);
+	const getData = () => {
+		if (!requiredPhanVung || !!recPhanVung?.dataPartitionCode) getModel(condition);
+		else setDanhSach([]);
+	};
 
 	const handleKichHoat = (rec: DotThu.IRecord) => {
 		if (rec.thoiGianBatDau && rec.thoiGianKetThuc) kichHoatDotThuModel(rec?._id, 'active', getData);
