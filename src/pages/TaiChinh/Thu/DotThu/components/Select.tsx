@@ -1,3 +1,4 @@
+import useCheckAccess from '@/hooks/useCheckAccess';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import { Select } from 'antd';
 import React, { useEffect } from 'react';
@@ -15,14 +16,17 @@ const SelectDotThu = (props: {
 	condition?: Partial<Pick<DotThu.IRecord, 'maHocKy'>>;
 }) => {
 	const { value, onChange, multiple, style, allowClear, disabled, isSetRecord, selectAll, condition } = props;
-	const { danhSach, getAllModel, loading } = useModel('thu.dotthu');
+	const { danhSach, getAllModel, loading, setDanhSach } = useModel('thu.dotthu');
 	const { record: recPhanVung } = useModel('core.phanvunguser');
+	const requiredPhanVung = useCheckAccess('tai-chinh|partition');
 
 	useEffect(() => {
 		const temp = condition ?? {};
 		if (!selectAll) Object.assign(temp, { kichHoat: true });
 		Object.assign(temp, { dataPartitionCode: recPhanVung?.dataPartitionCode });
-		getAllModel(!!isSetRecord, undefined, temp);
+
+		if (!requiredPhanVung || !!recPhanVung?.dataPartitionCode) getAllModel(!!isSetRecord, undefined, temp);
+		else setDanhSach([]);
 	}, [JSON.stringify(condition), recPhanVung?.dataPartitionCode]);
 
 	return (
