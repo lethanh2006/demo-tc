@@ -49,10 +49,10 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
 	)?.values;
 	const condition = { type: isHoanTien ? ETransactionType.REFUND : kieuThanhToan, idDotThu, userSsoId };
-	const requiredPhanVung = useCheckAccess('tai-chinh|partition');
+	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
 
 	const getData = () =>
-		(!requiredPhanVung || !!recPhanVung?.dataPartitionCode) &&
+		(!!allPhanVung || !!recPhanVung?.dataPartitionCode) &&
 		getModel(
 			condition,
 			undefined,

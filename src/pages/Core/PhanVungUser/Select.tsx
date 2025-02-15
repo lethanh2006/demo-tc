@@ -37,9 +37,9 @@ const SelectPhanVungCuaToi = (props: {
 		ma: item.dataPartitionCode,
 		ten: item.dataPartition?.name,
 	}));
-	const requiredPhanVung = useCheckAccess('tai-chinh|partition');
+	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
 	const dataHienThi =
-		hasDefault || hideAll || !!requiredPhanVung
+		hasDefault || hideAll || !allPhanVung
 			? danhSachPhanVung
 			: [{ _id: null, ten: 'Tất cả phân vùng', ma: null }, ...danhSachPhanVung];
 
