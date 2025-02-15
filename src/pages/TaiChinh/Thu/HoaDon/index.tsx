@@ -51,7 +51,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const [visibleKiemTraCongNo, setVisibleKiemTraCongNo] = useState<boolean>(false);
 	const [visibleKTDotThu, setVisibleKTDotThu] = useState<boolean>(false);
 	const { idDotThu: dotThuCoDinh } = props;
-	const requiredPhanVung = useCheckAccess('tai-chinh|partition');
+	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
 
 	// Callback from MOMO
 	useEffect(() => {
@@ -62,7 +62,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	}, []);
 
 	const getData = () =>
-		(!requiredPhanVung || !!recPhanVung?.dataPartitionCode) &&
+		(!!allPhanVung || !!recPhanVung?.dataPartitionCode) &&
 		getModel(
 			{
 				idDotThu: dotThuCoDinh ?? recDotThu?._id,
