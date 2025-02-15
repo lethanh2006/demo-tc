@@ -1,5 +1,7 @@
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
+import useCheckAccess from '@/hooks/useCheckAccess';
 import SelectPhanVungDuLieu from '@/pages/Core/PhanVungDuLieu/Select';
+import SelectPhanVungCuaToi from '@/pages/Core/PhanVungUser/Select';
 import SelectHinhThucThanhToan from '@/pages/DanhMuc/HinhThucThanhToan/components/Select';
 import SelectHocKy from '@/pages/DaoTao/HocKy/Select';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
@@ -12,7 +14,6 @@ import { useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/Select';
 import SelectMucThu from '../../MucThu/components/Select';
 import SelectNguonThu from '../../NguonThu/components/Select';
-import useCheckAccess from '@/hooks/useCheckAccess';
 
 const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData?: () => void }) => {
 	const [form] = Form.useForm();
@@ -127,7 +128,7 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 				</Col>
 				<Col span={24} md={12}>
 					<Form.Item name='dataPartitionCode' label='Phân vùng dữ liệu' rules={[...rules.required]}>
-						{requiredPhanVung ? <Input disabled /> : <SelectPhanVungDuLieu hideAll />}
+						{requiredPhanVung ? <SelectPhanVungCuaToi hideAll /> : <SelectPhanVungDuLieu hideAll />}
 					</Form.Item>
 				</Col>
 
