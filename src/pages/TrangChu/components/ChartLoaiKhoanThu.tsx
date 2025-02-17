@@ -2,7 +2,6 @@ import ColumnChart from '@/components/Chart/ColumnChart';
 import DonutChart from '@/components/Chart/DonutChart';
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import { EOperatorType } from '@/components/Table/constant';
-import SelectPhanVungCuaToi from '@/pages/Core/PhanVungUser/Select';
 import SelectNguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/Select';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
@@ -23,7 +22,7 @@ const ChartLoaiKhoanThu = (
 	const { dataThongKe, thongKeDashboardModel, loading } = useModel('thu.hoadonchitiet');
 	const { record: recNguonThu, setRecord: setNguonThu, danhSach: danhSachNguonThu } = useModel('thu.nguonthu');
 	const { getAllModel: getKhoanThu, loading: loadingKhoanThu } = useModel('thu.khoanthu');
-	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
+	const { record: recPhanVung } = useModel('core.phanvunguser');
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
 	const [paneSize, setPaneSize] = useState('35%');
 	const [mapKhoanThu, setMapKhoanThu] = useState<Record<string, KhoanThu.IRecord>>({});
@@ -37,7 +36,7 @@ const ChartLoaiKhoanThu = (
 
 	useEffect(() => {
 		thongKeDashboardModel(
-			{ idDotThu, userMaKhoaSinhVien, userMaNganh, dataPartitionCode: recPhanVung?.dataPartitionCode },
+			{ idDotThu, userMaKhoaSinhVien, userMaNganh, dataPartitionCode: recPhanVung?.ma },
 			!hideDetail && dateRange.length === 2
 				? [
 						{
@@ -49,7 +48,7 @@ const ChartLoaiKhoanThu = (
 				  ]
 				: undefined,
 		);
-	}, [idDotThu, userMaKhoaSinhVien, userMaNganh, dateRange, recPhanVung?.dataPartitionCode]);
+	}, [idDotThu, userMaKhoaSinhVien, userMaNganh, dateRange, recPhanVung?.ma]);
 
 	useEffect(() => {
 		getKhoanThu(false, undefined, { maNguonThu: recNguonThu?.ma }).then((res) => {
@@ -88,17 +87,6 @@ const ChartLoaiKhoanThu = (
 			title='Thống kê thu theo loại khoản thu'
 			style={{ height: 'auto' }}
 			bordered={props.idDotThu ? false : true}
-			extra={
-				<>
-					<SelectPhanVungCuaToi
-						style={{ width: 200 }}
-						value={recPhanVung?.dataPartitionCode}
-						isSetRecord
-						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.dataPartitionCode === val))}
-						size='small'
-					/>
-				</>
-			}
 		>
 			<Space style={{ marginBottom: 12 }} wrap>
 				<SelectNguonThu

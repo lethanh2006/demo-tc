@@ -1,7 +1,9 @@
 import useCheckAccess from '@/hooks/useCheckAccess';
 import { unitName } from '@/services/base/constant';
-import { Card, Col, Row, Segmented } from 'antd';
+import { Card, Col, Row, Segmented, Space } from 'antd';
 import { useState } from 'react';
+import { useModel } from 'umi';
+import SelectPhanVungCuaToi from '../Core/PhanVungUser/Select';
 import ChartLuong from './components/CardLuong';
 import CharThongKeKHHĐ from './components/CharThongKeKHHĐ';
 import ChartHinhThuc from './components/ChartHinhThuc';
@@ -12,24 +14,32 @@ const TrangChuPage = () => {
 	const accessTrangChu = useCheckAccess('tai-chinh|trang-chu');
 	const accessTrangChuThu = useCheckAccess('tai-chinh|trang-chu|thu');
 	const accessTrangChuChi = useCheckAccess('tai-chinh|trang-chu|chi');
+	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
 	const [activeTabs, setActiveTabs] = useState<string>(accessTrangChuThu ? 'thu' : accessTrangChuChi ? 'chi' : '');
+
 	if (accessTrangChu)
 		return (
 			<>
-				<Segmented
-					style={{ marginBottom: 12 }}
-					onChange={(val) => {
-						setActiveTabs(val as string);
-					}}
-					value={activeTabs}
-					options={
-						[
-							accessTrangChuThu && { value: 'thu', label: 'Thu' },
-							accessTrangChuChi && { value: 'chi', label: 'Chi' },
-						].filter(Boolean) as { value: string; label: string }[]
-					}
-				/>
-				{activeTabs === 'thu' && (
+				<Space style={{ marginBottom: 12, width: '100%', justifyContent: 'space-between' }} wrap>
+					<Segmented
+						onChange={(val) => setActiveTabs(val as string)}
+						value={activeTabs}
+						options={
+							[
+								accessTrangChuThu && { value: 'thu', label: 'Thu' },
+								accessTrangChuChi && { value: 'chi', label: 'Chi' },
+							].filter(Boolean) as { value: string; label: string }[]
+						}
+					/>
+					<SelectPhanVungCuaToi
+						style={{ width: 200 }}
+						value={recPhanVung?.ma}
+						isSetRecord
+						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.ma === val))}
+					/>
+				</Space>
+
+				{activeTabs === 'thu' ? (
 					<Row gutter={[16, 16]}>
 						<Col span={24}>
 							<ChartLoaiKhoanThu />
@@ -38,8 +48,7 @@ const TrangChuPage = () => {
 							<ChartHinhThuc />
 						</Col>
 					</Row>
-				)}
-				{activeTabs === 'chi' && (
+				) : activeTabs === 'chi' ? (
 					<Row gutter={[16, 16]}>
 						<Col span={24}>
 							<CharThongKeKHHĐ />
@@ -48,7 +57,7 @@ const TrangChuPage = () => {
 							<ChartLuong />
 						</Col>
 					</Row>
-				)}
+				) : null}
 			</>
 		);
 

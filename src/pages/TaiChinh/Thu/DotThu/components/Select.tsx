@@ -23,11 +23,11 @@ const SelectDotThu = (props: {
 	useEffect(() => {
 		const temp = condition ?? {};
 		if (!selectAll) Object.assign(temp, { kichHoat: true });
-		Object.assign(temp, { dataPartitionCode: recPhanVung?.dataPartitionCode });
+		Object.assign(temp, { dataPartitionCode: recPhanVung?.ma });
 
-		if (!requiredPhanVung || !!recPhanVung?.dataPartitionCode) getAllModel(!!isSetRecord, undefined, temp);
+		if (!requiredPhanVung || !!recPhanVung?.ma) getAllModel(!!isSetRecord, undefined, temp);
 		else setDanhSach([]);
-	}, [JSON.stringify(condition), recPhanVung?.dataPartitionCode]);
+	}, [JSON.stringify(condition), recPhanVung?.ma]);
 
 	return (
 		<Select
