@@ -1,4 +1,5 @@
 import DonutChart from '@/components/Chart/DonutChart';
+import SelectPhanVungCuaToi from '@/pages/Core/PhanVungUser/Select';
 import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/Select';
 import { transactionPaymentLabel } from '@/services/TaiChinh/constant';
 import { tienVietNamRutGon } from '@/utils/utils';
@@ -14,14 +15,17 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 	const { isDotThu } = props;
 	const { loading, dataThongKe, thongKeGiaoDichdModel } = useModel('thu.giaodich');
 	const { record: recDotThu, setRecord: setDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
+	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
 	const [paneSize, setPaneSize] = useState('65%');
 
 	const handlePaneSizeChange = (size: any) => setPaneSize(size[0]);
 
 	useEffect(() => {
-		thongKeGiaoDichdModel({ condition: { idDotThu: recDotThu?._id } });
-	}, [recDotThu?._id]);
+		thongKeGiaoDichdModel({
+			condition: { idDotThu: recDotThu?._id, dataPartitionCode: recPhanVung?.dataPartitionCode },
+		});
+	}, [recDotThu?._id, recPhanVung?.dataPartitionCode]);
 
 	return (
 		<Card
@@ -31,6 +35,17 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 			bordered={!isDotThu}
 			bodyStyle={isDotThu ? { padding: '8px 0 0 0' } : undefined}
 			headStyle={isDotThu ? { padding: 0 } : undefined}
+			extra={
+				<>
+					<SelectPhanVungCuaToi
+						style={{ width: 200 }}
+						value={recPhanVung?.dataPartitionCode}
+						isSetRecord
+						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.dataPartitionCode === val))}
+						size='small'
+					/>
+				</>
+			}
 		>
 			{!isDotThu ? (
 				<div style={{ marginBottom: 12 }}>
