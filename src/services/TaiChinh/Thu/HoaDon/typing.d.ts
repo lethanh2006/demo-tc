@@ -112,7 +112,9 @@ declare module HoaDon {
 		soTienKhuyenMai: number;
 	}
 
-	export type TCondition = Partial<Pick<HoaDon.IRecord, 'idDotThu' | 'userMaKhoaSinhVien' | 'userMaNganh'>>;
+	export type TCondition = Partial<
+		Pick<HoaDon.IRecord, 'idDotThu' | 'userMaKhoaSinhVien' | 'userMaNganh' | 'dataPartitionCode'>
+	>;
 
 	export type TPostUuDaiHoaDon = { userUuDaiIds: string[]; identityCode: string };
 
