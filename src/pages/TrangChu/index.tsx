@@ -10,7 +10,9 @@ import './components/style.less';
 
 const TrangChuPage = () => {
 	const accessTrangChu = useCheckAccess('tai-chinh|trang-chu');
-	const [activeTabs, setActiveTabs] = useState<string>('thu');
+	const accessTrangChuThu = useCheckAccess('tai-chinh|trang-chu|thu');
+	const accessTrangChuChi = useCheckAccess('tai-chinh|trang-chu|chi');
+	const [activeTabs, setActiveTabs] = useState<string>(accessTrangChuThu ? 'thu' : accessTrangChuChi ? 'chi' : '');
 	if (accessTrangChu)
 		return (
 			<>
@@ -20,10 +22,12 @@ const TrangChuPage = () => {
 						setActiveTabs(val as string);
 					}}
 					value={activeTabs}
-					options={[
-						{ value: 'thu', label: 'Thu' },
-						{ value: 'chi', label: 'Chi' },
-					]}
+					options={
+						[
+							accessTrangChuThu && { value: 'thu', label: 'Thu' },
+							accessTrangChuChi && { value: 'chi', label: 'Chi' },
+						].filter(Boolean) as { value: string; label: string }[]
+					}
 				/>
 				{activeTabs === 'thu' && (
 					<Row gutter={[16, 16]}>
