@@ -62,7 +62,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	}, []);
 
 	const getData = () =>
-		(!!allPhanVung || !!recPhanVung?.ma) &&
+		(!!allPhanVung || !!recPhanVung?.dataPartitionCode) &&
 		getModel(
 			{
 				idDotThu: dotThuCoDinh ?? recDotThu?._id,
@@ -78,7 +78,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			undefined,
 			undefined,
 			undefined,
-			{ dataPartitionCode: recPhanVung?.ma },
+			{ dataPartitionCode: recPhanVung?.dataPartitionCode },
 		).then((res) => {
 			// Sau khi thanh toán => Get lại danh sách và set lại record hóa đơn hiện tại
 			if (record?._id) setRecord(res.find((item) => item._id === record._id));
@@ -231,7 +231,15 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				}}
 				buttons={{ create: !dotThuCoDinh, import: true }}
 				hideCard
-				dependencies={[page, limit, dotThuCoDinh, recDotThu?._id, recKhoa?.ma, recNganh?.ma, recPhanVung?.ma]}
+				dependencies={[
+					page,
+					limit,
+					dotThuCoDinh,
+					recDotThu?._id,
+					recKhoa?.ma,
+					recNganh?.ma,
+					recPhanVung?.dataPartitionCode,
+				]}
 				modelName='thu.hoadon'
 				title='Phiếu thu'
 				Form={Form}
@@ -371,9 +379,9 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				<>
 					<SelectPhanVungCuaToi
 						style={{ width: 200 }}
-						value={recPhanVung?.ma}
+						value={recPhanVung?.dataPartitionCode}
 						isSetRecord
-						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.ma === val))}
+						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.dataPartitionCode === val))}
 						size='small'
 					/>
 				</>

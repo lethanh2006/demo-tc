@@ -23,11 +23,11 @@ const TaiChinhDotThu = () => {
 		useModel('thu.dotthu');
 	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
-	const condition = { maHocKy: recHocKy?.ma, dataPartitionCode: recPhanVung?.ma };
+	const condition = { maHocKy: recHocKy?.ma, dataPartitionCode: recPhanVung?.dataPartitionCode };
 	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
 
 	const getData = () => {
-		if (!!allPhanVung || !!recPhanVung?.ma) getModel(condition);
+		if (!!allPhanVung || !!recPhanVung?.dataPartitionCode) getModel(condition);
 		else setDanhSach([]);
 	};
 
@@ -191,9 +191,9 @@ const TaiChinhDotThu = () => {
 				<>
 					<SelectPhanVungCuaToi
 						style={{ width: 200 }}
-						value={recPhanVung?.ma}
+						value={recPhanVung?.dataPartitionCode}
 						isSetRecord
-						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.ma === val))}
+						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.dataPartitionCode === val))}
 						size='small'
 					/>
 				</>
@@ -203,7 +203,7 @@ const TaiChinhDotThu = () => {
 				columns={columns}
 				params={condition}
 				getData={getData}
-				dependencies={[page, limit, recHocKy?.ma, recPhanVung?.ma]}
+				dependencies={[page, limit, recHocKy?.ma, recPhanVung?.dataPartitionCode]}
 				modelName='thu.dotthu'
 				title='Đợt thu'
 				hideCard
