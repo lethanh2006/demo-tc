@@ -1,8 +1,8 @@
 import { ip3 } from '@/utils/ip';
 import axios from 'axios';
 
-export const thongKeTheoHinhThucThanhToan = (payload?: { condition?: any; filters?: string[] }) => {
-	return axios.get(`${ip3}/transaction/thong-ke/hinh-thuc-thanh-toan`, { params: payload });
+export const thongKeTheoHinhThucThanhToan = (payload?: { condition?: any; filters?: string[] }, headers?: any) => {
+	return axios.get(`${ip3}/transaction/thong-ke/hinh-thuc-thanh-toan`, { params: payload, headers });
 };
 
 export const getSoDuViSinhVien = (ssoId: string, idDotThu?: string) => {
@@ -13,8 +13,8 @@ export const chuyenVienThanhToan = (payLoad: any, asUser?: boolean) => {
 	return axios.post(`${ip3}/transaction/admin${asUser ? '/user' : ''}`, payLoad);
 };
 
-export const thongKeSoLuongGiaoDich = (type: 'ngay' | 'thang' | 'nam', payload: any) => {
-	return axios.get(`${ip3}/transaction/thong-ke?mode=${type}`, { params: payload });
+export const thongKeSoLuongGiaoDich = (type: 'ngay' | 'thang' | 'nam', payload: any, headers?: any) => {
+	return axios.get(`${ip3}/transaction/thong-ke?mode=${type}`, { params: payload, headers });
 };
 
 export async function xemTruocDoiSoatNganHang(file: any, luuDoiSoat: boolean) {

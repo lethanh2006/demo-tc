@@ -21,24 +21,27 @@ const CardSoLuongGiaoDich = () => {
 	const dataHienThi = dataTongTienGiaoDich.sort((a, b) => (a.title > b.title ? 1 : -1));
 
 	useEffect(() => {
-		thongKeSoLuongGiaoDichModel(kieuHienThi, {
-			condition: {
-				idDotThu: recDotThu?._id,
-				dataPartitionCode: recPhanVung?.dataPartitionCode,
-				startDate:
-					kieuHienThi === EKieuHienThi.NGAY
-						? dateRange?.[0]
-						: kieuHienThi === EKieuHienThi.THANG
-						? moment({ year: yearSelect }).startOf('year')
-						: undefined,
-				endDate:
-					kieuHienThi === EKieuHienThi.NGAY
-						? dateRange?.[1]
-						: kieuHienThi === EKieuHienThi.THANG
-						? moment({ year: yearSelect }).endOf('year')
-						: undefined,
+		thongKeSoLuongGiaoDichModel(
+			kieuHienThi,
+			{
+				condition: {
+					idDotThu: recDotThu?._id,
+					startDate:
+						kieuHienThi === EKieuHienThi.NGAY
+							? dateRange?.[0]
+							: kieuHienThi === EKieuHienThi.THANG
+							? moment({ year: yearSelect }).startOf('year')
+							: undefined,
+					endDate:
+						kieuHienThi === EKieuHienThi.NGAY
+							? dateRange?.[1]
+							: kieuHienThi === EKieuHienThi.THANG
+							? moment({ year: yearSelect }).endOf('year')
+							: undefined,
+				},
 			},
-		});
+			{ dataPartitionCode: recPhanVung?.dataPartitionCode },
+		);
 	}, [kieuHienThi, recDotThu?._id, dateRange, yearSelect, recPhanVung?.dataPartitionCode]);
 
 	return (
