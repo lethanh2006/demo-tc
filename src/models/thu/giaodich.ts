@@ -70,7 +70,7 @@ export default () => {
 
 	const thongKeSoLuongGiaoDichModel = async (
 		type: 'ngay' | 'thang' | 'nam',
-		payload?: { condition?: { idDotThu?: string; startDate?: any; endDate?: any } },
+		payload?: { condition?: { idDotThu?: string; startDate?: any; endDate?: any; dataPartitionCode?: string } },
 	) => {
 		setLoading(true);
 		try {

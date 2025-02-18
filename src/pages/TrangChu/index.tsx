@@ -16,6 +16,7 @@ const TrangChuPage = () => {
 	const accessTrangChuChi = useCheckAccess('tai-chinh|trang-chu|chi');
 	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
 	const [activeTabs, setActiveTabs] = useState<string>(accessTrangChuThu ? 'thu' : accessTrangChuChi ? 'chi' : '');
+	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
 
 	if (accessTrangChu)
 		return (
@@ -40,14 +41,23 @@ const TrangChuPage = () => {
 				</Space>
 
 				{activeTabs === 'thu' ? (
-					<Row gutter={[16, 16]}>
-						<Col span={24}>
-							<ChartLoaiKhoanThu />
-						</Col>
-						<Col span={24}>
-							<ChartHinhThuc />
-						</Col>
-					</Row>
+					recPhanVung?.dataPartitionCode || allPhanVung ? (
+						<Row gutter={[16, 16]}>
+							<Col span={24}>
+								<ChartLoaiKhoanThu />
+							</Col>
+							<Col span={24}>
+								<ChartHinhThuc />
+							</Col>
+						</Row>
+					) : (
+						<Card bodyStyle={{ height: '100%' }}>
+							<div className='home-welcome'>
+								<h1 className='title'>PHÂN HỆ TÀI CHÍNH</h1>
+								<h2 className='sub-title'>HỆ THỐNG PHẦN MỀM CHỈ ĐẠO, ĐIỀU HÀNH - {unitName.toUpperCase()}</h2>
+							</div>
+						</Card>
+					)
 				) : activeTabs === 'chi' ? (
 					<Row gutter={[16, 16]}>
 						<Col span={24}>

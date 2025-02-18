@@ -11,6 +11,7 @@ import { useModel } from 'umi';
 const CardSoLuongGiaoDich = () => {
 	const { thongKeSoLuongGiaoDichModel, dataTongTienGiaoDich } = useModel('thu.giaodich');
 	const { record: recDotThu } = useModel('thu.dotthu');
+	const { record: recPhanVung } = useModel('core.phanvunguser');
 	const [kieuHienThi, setKieuHienThi] = useState<EKieuHienThi>(EKieuHienThi.NGAY);
 	const [dateRange, setDateRange] = useState<string[]>([
 		moment().startOf('M').toISOString(),
@@ -23,6 +24,7 @@ const CardSoLuongGiaoDich = () => {
 		thongKeSoLuongGiaoDichModel(kieuHienThi, {
 			condition: {
 				idDotThu: recDotThu?._id,
+				dataPartitionCode: recPhanVung?.dataPartitionCode,
 				startDate:
 					kieuHienThi === EKieuHienThi.NGAY
 						? dateRange?.[0]
@@ -37,7 +39,7 @@ const CardSoLuongGiaoDich = () => {
 						: undefined,
 			},
 		});
-	}, [kieuHienThi, recDotThu?._id, dateRange, yearSelect]);
+	}, [kieuHienThi, recDotThu?._id, dateRange, yearSelect, recPhanVung?.dataPartitionCode]);
 
 	return (
 		<>
