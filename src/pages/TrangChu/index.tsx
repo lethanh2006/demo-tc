@@ -33,9 +33,9 @@ const TrangChuPage = () => {
 					/>
 					<SelectPhanVungCuaToi
 						style={{ width: 200 }}
-						value={recPhanVung?.ma}
+						value={recPhanVung?.dataPartitionCode}
 						isSetRecord
-						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.ma === val))}
+						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.dataPartitionCode === val))}
 					/>
 				</Space>
 

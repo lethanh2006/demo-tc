@@ -22,9 +22,9 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 
 	useEffect(() => {
 		thongKeGiaoDichdModel({
-			condition: { idDotThu: recDotThu?._id, dataPartitionCode: recPhanVung?.ma },
+			condition: { idDotThu: recDotThu?._id, dataPartitionCode: recPhanVung?.dataPartitionCode },
 		});
-	}, [recDotThu?._id, recPhanVung?.ma]);
+	}, [recDotThu?._id, recPhanVung?.dataPartitionCode]);
 
 	return (
 		<Card

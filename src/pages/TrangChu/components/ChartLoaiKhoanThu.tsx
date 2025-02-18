@@ -36,7 +36,7 @@ const ChartLoaiKhoanThu = (
 
 	useEffect(() => {
 		thongKeDashboardModel(
-			{ idDotThu, userMaKhoaSinhVien, userMaNganh, dataPartitionCode: recPhanVung?.ma },
+			{ idDotThu, userMaKhoaSinhVien, userMaNganh, dataPartitionCode: recPhanVung?.dataPartitionCode },
 			!hideDetail && dateRange.length === 2
 				? [
 						{
@@ -48,7 +48,7 @@ const ChartLoaiKhoanThu = (
 				  ]
 				: undefined,
 		);
-	}, [idDotThu, userMaKhoaSinhVien, userMaNganh, dateRange, recPhanVung?.ma]);
+	}, [idDotThu, userMaKhoaSinhVien, userMaNganh, dateRange, recPhanVung?.dataPartitionCode]);
 
 	useEffect(() => {
 		getKhoanThu(false, undefined, { maNguonThu: recNguonThu?.ma }).then((res) => {

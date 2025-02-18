@@ -52,7 +52,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
 
 	const getData = () =>
-		(!!allPhanVung || !!recPhanVung?.ma) &&
+		(!!allPhanVung || !!recPhanVung?.dataPartitionCode) &&
 		getModel(
 			condition,
 			undefined,
@@ -64,7 +64,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			undefined,
 			undefined,
 			undefined,
-			{ dataPartitionCode: recPhanVung?.ma },
+			{ dataPartitionCode: recPhanVung?.dataPartitionCode },
 		);
 
 	const onChangeDate = (val: any) => {
@@ -294,7 +294,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 				params={condition}
 				Form={Form}
 				formProps={{ idDotThu }}
-				dependencies={[page, limit, kieuThanhToan, idDotThu, userSsoId, recPhanVung?.ma]}
+				dependencies={[page, limit, kieuThanhToan, idDotThu, userSsoId, recPhanVung?.dataPartitionCode]}
 				modelName='thu.giaodich'
 				modelImportName='thu.giaodichimport'
 				otherButtons={
@@ -392,9 +392,9 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 				<>
 					<SelectPhanVungCuaToi
 						style={{ width: 200 }}
-						value={recPhanVung?.ma}
+						value={recPhanVung?.dataPartitionCode}
 						isSetRecord
-						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.ma === val))}
+						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.dataPartitionCode === val))}
 						size='small'
 					/>
 				</>

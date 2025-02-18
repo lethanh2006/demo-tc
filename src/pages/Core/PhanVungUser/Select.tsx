@@ -33,18 +33,24 @@ const SelectPhanVungCuaToi = (props: {
 		size,
 	} = props;
 	const { danhSach, getAllModel, loading } = useModel('core.phanvunguser');
+	const danhSachPhanVung = danhSach?.map((item) => ({
+		ma: item.dataPartitionCode,
+		ten: item.dataPartition?.name,
+	}));
 	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
 	const dataHienThi =
-		hasDefault || hideAll || !allPhanVung ? danhSach : [{ _id: null, name: 'Tất cả phân vùng', ma: null }, ...danhSach];
+		hasDefault || hideAll || !allPhanVung
+			? danhSachPhanVung
+			: [{ _id: null, ten: 'Tất cả phân vùng', ma: null }, ...danhSachPhanVung];
 
 	useEffect(() => {
 		if (!danhSach.length)
 			getAllModel(!!isSetRecord, undefined, undefined, undefined, 'many/me').then((data) => {
 				// Nếu chưa chọn giá trị và (sau khi thêm mới hoặc data chỉ có 1 phần tử)
 				// Thì chọn phần tử đầu tiên
-				if (hasDefault && !!onChange) onChange(data?.[0]?.ma);
+				if (hasDefault && !!onChange) onChange(data?.[0]?.dataPartition?.ma);
 			});
-		else if (hasDefault && !!onChange) onChange(danhSach?.[0]?.ma);
+		else if (hasDefault && !!onChange) onChange(danhSach?.[0]?.dataPartition?.ma);
 	}, []);
 
 	return (
@@ -58,7 +64,7 @@ const SelectPhanVungCuaToi = (props: {
 			options={dataHienThi.map((item) => ({
 				key: item.ma,
 				value: item.ma,
-				label: item?.name ?? item.ma,
+				label: item?.ten ?? item.ma,
 			}))}
 			showSearch
 			size={size}
