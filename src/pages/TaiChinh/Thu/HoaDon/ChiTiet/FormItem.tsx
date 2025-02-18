@@ -1,3 +1,4 @@
+import ExpandText from '@/components/ExpandText';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
@@ -7,10 +8,10 @@ import { inputFormat } from '@/utils/utils';
 import { CloseOutlined, PlusOutlined } from '@ant-design/icons';
 import { Col, Modal, Popconfirm, Row, Table, Tag } from 'antd';
 import _ from 'lodash';
-import { useEffect } from 'react';
+import moment from 'moment';
+import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormHoaDonChiTiet from './Form';
-import ExpandText from '@/components/ExpandText';
 
 const FormItemHoaDonChiTiet = (props: {
 	value?: HoaDon.IBillItem[];
@@ -24,6 +25,7 @@ const FormItemHoaDonChiTiet = (props: {
 		setVisibleForm,
 		getAllModel,
 		danhSach,
+		xemRutGonChiTiet,
 		deleteModel,
 		postModel,
 		selectedIds,
@@ -31,19 +33,25 @@ const FormItemHoaDonChiTiet = (props: {
 		loading,
 	} = useModel('thu.hoadonchitiet');
 	const { onChange, isThanhToan, getData: getBills, value = [] } = props;
+	const [result, setResult] = useState<HoaDon.IBillItem[]>([]);
+
+	const setBillItemResult = (list: HoaDon.IBillItem[]) => {
+		setResult(list.filter((item) => !xemRutGonChiTiet || item.status !== EMaTrangThaiThanhToan.DONG));
+	};
 
 	/** Get Bill Items and Auto select all  */
 	const getBillItems = () =>
 		recHoaDon?.identityCode &&
-		getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode }).then((res) =>
+		getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode }).then((res) => {
 			setSelectedIds(
 				res
 					.filter((item) =>
 						[EMaTrangThaiThanhToan.CHUA_THANH_TOAN, EMaTrangThaiThanhToan.CHUA_THANH_TOAN_DU].includes(item.status),
 					)
 					.map((item) => item._id),
-			),
-		);
+			);
+			setBillItemResult(res);
+		});
 
 	const getData = () => {
 		getBillItems();
@@ -53,6 +61,8 @@ const FormItemHoaDonChiTiet = (props: {
 	useEffect(() => {
 		getBillItems();
 	}, [recHoaDon?.identityCode]);
+
+	useEffect(() => setBillItemResult(recHoaDon?._id ? danhSach : value), [xemRutGonChiTiet]);
 
 	const onDelete = (index: number, rec: HoaDon.IBillItem) => {
 		if (recHoaDon?._id) {
@@ -103,7 +113,7 @@ const FormItemHoaDonChiTiet = (props: {
 			render: (val, rec) => `${inputFormat(val)} VND${rec.unitLabel ? `/${rec.unitLabel}` : ''}`,
 		},
 		{ title: 'Hệ số', dataIndex: 'heSo', width: 50, align: 'center' },
-		{ title: 'SL', dataIndex: 'quantity', width: 50, align: 'center' },
+		{ title: 'SL', dataIndex: 'quantity', width: 45, align: 'center' },
 		{
 			title: 'Thành tiền',
 			dataIndex: 'amountDue',
@@ -137,6 +147,13 @@ const FormItemHoaDonChiTiet = (props: {
 					{inputFormat(val)} VND
 				</span>
 			),
+		},
+		{
+			title: 'Thời gian tạo',
+			dataIndex: 'createdAt',
+			width: 120,
+			align: 'left',
+			render: (val) => moment(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
 			title: 'Trạng thái',
@@ -196,7 +213,7 @@ const FormItemHoaDonChiTiet = (props: {
 			<Col span={24}>
 				<TableStaticData
 					columns={columns}
-					data={recHoaDon?._id ? danhSach : value}
+					data={result}
 					addStt
 					loading={loading}
 					size='small'
