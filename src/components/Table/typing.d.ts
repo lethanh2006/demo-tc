@@ -136,6 +136,8 @@ export type TableBaseProps = {
 	onSortEnd?: (record: any, newIndex: number) => void;
 
 	hideChildrenRows?: boolean;
+
+	extra?: React.ReactNode;
 };
 
 export type TFilter<T> = {
@@ -165,8 +167,8 @@ export type TableStaticProps = {
 	formType?: 'Modal' | 'Drawer';
 	widthDrawer?: number;
 
-  /** Danh sách các nút khác bên cạnh Thêm mới */
-  otherButtons?: JSX.Element[];
+	/** Danh sách các nút khác bên cạnh Thêm mới */
+	otherButtons?: JSX.Element[];
 
 	/** Có hiển thị thị kéo thả sắp xêp hàng ko? Mặc định: Không */
 	rowSortable?: boolean;

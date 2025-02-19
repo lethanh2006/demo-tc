@@ -16,15 +16,15 @@ import {
 	transactionType,
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { ExportOutlined } from '@ant-design/icons';
+import { ExportOutlined, SettingOutlined } from '@ant-design/icons';
 import { Modal, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import ThongTinThanhToan from '../HoaDon/ThanhToan/ThongTinThanhToan';
 import ChiTietHoaDonDienTu from './components/ChiTiet';
+import ModalCauHinh from './components/ModalCauHinh';
 import ModalPhatHanh from './components/ModalPhatHanh';
-import StatHoaDonDienTu from '../HoaDon/HoaDonDienTu/Stat';
 
 const HoaDonDienTuPage = () => {
 	const {
@@ -47,6 +47,7 @@ const HoaDonDienTuPage = () => {
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [condition, setCondition] = useState<any>({});
 	const [isHuyPhatHanh, setIsHuyPhatHanh] = useState<boolean>(false);
+	const [visibleCauHinh, setVisibleCauHinh] = useState<boolean>(false);
 
 	const getThongKe = () => {
 		// thongKeHoaDonDienTuModel({
@@ -307,6 +308,7 @@ const HoaDonDienTuPage = () => {
 				Form={ChiTietHoaDonDienTu}
 				formProps={{ segmented }}
 				widthDrawer={1000}
+				extra={<ButtonExtend type='link' icon={<SettingOutlined />} onClick={() => setVisibleCauHinh(true)} />}
 			>
 				<>
 					<Space wrap style={{ marginBottom: 12 }}>
@@ -347,6 +349,8 @@ const HoaDonDienTuPage = () => {
 			>
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
 			</Modal>
+
+			<ModalCauHinh visible={visibleCauHinh} setVisible={setVisibleCauHinh} />
 		</>
 	);
 };

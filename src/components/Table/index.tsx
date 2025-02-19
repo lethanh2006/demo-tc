@@ -44,7 +44,7 @@ import './style.less';
 import type { IColumn, TDataOption, TFilter, TableBaseProps } from './typing';
 
 const TableBase = (props: TableBaseProps) => {
-	const { modelName, Form, title, dependencies = [], params, buttons, widthDrawer, destroyModal } = props;
+	const { modelName, Form, title, dependencies = [], params, buttons, widthDrawer, destroyModal, extra } = props;
 	const model = useModel(modelName);
 	const {
 		visibleForm,
@@ -601,7 +601,7 @@ const TableBase = (props: TableBaseProps) => {
 			{props.hideCard ? (
 				mainContent
 			) : (
-				<Card title={title || false} bordered={props.border || false}>
+				<Card title={title || false} bordered={props.border || false} extra={extra}>
 					{mainContent}
 				</Card>
 			)}
