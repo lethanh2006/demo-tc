@@ -7,7 +7,13 @@ import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { EyeOutlined, FileProtectOutlined, ReloadOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import {
+	EyeOutlined,
+	FileProtectOutlined,
+	ReloadOutlined,
+	SettingOutlined,
+	UnorderedListOutlined,
+} from '@ant-design/icons';
 import { Card, Checkbox, Modal, Segmented } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
@@ -17,6 +23,7 @@ import ThongTinThanhToan from '../ThanhToan/ThongTinThanhToan';
 import ModalPhatHanhHoaDon from './ModalPhatHanh';
 import StatHoaDonDienTu from './Stat';
 import View from './View';
+import ModalCauHinh from './ModalCauHinh';
 
 const HoaDonDienTuPage = () => {
 	const { record: recHocKy } = useModel('daotao.hocky');
@@ -38,6 +45,7 @@ const HoaDonDienTuPage = () => {
 	const [locChenhLech, setLocChenhLech] = useState<boolean>(false);
 	const [currentDate, setCurrentDate] = useState(moment().subtract(1, 'd').toISOString());
 	const [trangThaiPhatHanh, setTrangThaiPhatHanh] = useState<string>('1');
+	const [visibleCauHinh, setVisibleCauHinh] = useState<boolean>(false);
 
 	const getData = () =>
 		getModel(
@@ -208,7 +216,10 @@ const HoaDonDienTuPage = () => {
 	];
 
 	return (
-		<Card title='Hóa đơn điện tử'>
+		<Card
+			title='Hóa đơn điện tử'
+			extra={<ButtonExtend type='link' icon={<SettingOutlined />} onClick={() => setVisibleCauHinh(true)} />}
+		>
 			<TableBase
 				columns={columns}
 				getData={getData}
@@ -296,6 +307,8 @@ const HoaDonDienTuPage = () => {
 			</Modal>
 
 			<ModalPhatHanhHoaDon visible={visiblePhatHanh} setVisible={setVisiblePhatHanh} getData={getAllData} />
+
+			<ModalCauHinh visible={visibleCauHinh} setVisible={setVisibleCauHinh} />
 		</Card>
 	);
 };
