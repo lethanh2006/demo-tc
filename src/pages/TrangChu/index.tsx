@@ -1,4 +1,5 @@
 import useCheckAccess from '@/hooks/useCheckAccess';
+import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import { unitName } from '@/services/base/constant';
 import { Card, Col, Row, Segmented, Space } from 'antd';
 import { useState } from 'react';
@@ -15,6 +16,7 @@ const TrangChuPage = () => {
 	const accessTrangChuThu = useCheckAccess('tai-chinh|trang-chu|thu');
 	const accessTrangChuChi = useCheckAccess('tai-chinh|trang-chu|chi');
 	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
+	const { setRecord: setDotThu } = useModel('thu.dotthu');
 	const [activeTabs, setActiveTabs] = useState<string>(accessTrangChuThu ? 'thu' : accessTrangChuChi ? 'chi' : '');
 	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
 
@@ -36,12 +38,15 @@ const TrangChuPage = () => {
 						style={{ width: 200 }}
 						value={recPhanVung?.dataPartitionCode}
 						isSetRecord
-						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.dataPartitionCode === val))}
+						onChange={(val) => {
+							setPhanVung(danhSachPhanVung.find((item) => item.dataPartitionCode === val));
+							setDotThu({} as DotThu.IRecord);
+						}}
 					/>
 				</Space>
 
 				{activeTabs === 'thu' ? (
-					recPhanVung?.dataPartitionCode || allPhanVung ? (
+					!!recPhanVung?.dataPartitionCode || !!allPhanVung ? (
 						<Row gutter={[16, 16]}>
 							<Col span={24}>
 								<ChartLoaiKhoanThu />

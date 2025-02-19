@@ -2,8 +2,8 @@ import axios from '@/utils/axios';
 import { ip3 } from '@/utils/ip';
 import { buildFormData } from '@/utils/utils';
 
-export const thongKeTheoKhoanThu = (condition?: any, filters?: any) => {
-	return axios.get(`${ip3}/bill-item/thong-ke/khoan-thu`, { params: { condition, filters } });
+export const thongKeTheoKhoanThu = (condition?: any, filters?: any, headers?: any) => {
+	return axios.get(`${ip3}/bill-item/thong-ke/khoan-thu`, { params: { condition, filters }, headers });
 };
 
 export const thongKeDotThu = (idDotThu: string, condition?: any) => {

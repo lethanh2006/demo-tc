@@ -22,7 +22,7 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 	const danhSachMaNguonThu = Form.useWatch('danhSachMaNguonThu', form);
 	const danhSachMaKhoanThu = Form.useWatch('danhSachMaKhoanThu', form);
 	const { afterAddNew, getData } = props;
-	const requiredPhanVung = useCheckAccess('tai-chinh|partition');
+	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -128,7 +128,7 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 				</Col>
 				<Col span={24} md={12}>
 					<Form.Item name='dataPartitionCode' label='Phân vùng dữ liệu' rules={[...rules.required]}>
-						{requiredPhanVung ? <SelectPhanVungCuaToi hideAll /> : <SelectPhanVungDuLieu hideAll />}
+						{allPhanVung ? <SelectPhanVungDuLieu hideAll /> : <SelectPhanVungCuaToi hideAll />}
 					</Form.Item>
 				</Col>
 

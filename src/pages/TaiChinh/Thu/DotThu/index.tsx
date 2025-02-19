@@ -23,11 +23,24 @@ const TaiChinhDotThu = () => {
 		useModel('thu.dotthu');
 	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
-	const condition = { maHocKy: recHocKy?.ma, dataPartitionCode: recPhanVung?.dataPartitionCode };
+	const condition = { maHocKy: recHocKy?.ma };
 	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
 
 	const getData = () => {
-		if (!!allPhanVung || !!recPhanVung?.dataPartitionCode) getModel(condition);
+		if (!!allPhanVung || !!recPhanVung?.dataPartitionCode)
+			getModel(
+				condition,
+				undefined,
+				undefined,
+				undefined,
+				undefined,
+				undefined,
+				undefined,
+				undefined,
+				undefined,
+				undefined,
+				{ dataPartitionCode: recPhanVung?.dataPartitionCode },
+			);
 		else setDanhSach([]);
 	};
 

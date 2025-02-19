@@ -21,9 +21,10 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 	const handlePaneSizeChange = (size: any) => setPaneSize(size[0]);
 
 	useEffect(() => {
-		thongKeGiaoDichdModel({
-			condition: { idDotThu: recDotThu?._id, dataPartitionCode: recPhanVung?.dataPartitionCode },
-		});
+		thongKeGiaoDichdModel(
+			{ condition: { idDotThu: recDotThu?._id } },
+			{ dataPartitionCode: recPhanVung?.dataPartitionCode },
+		);
 	}, [recDotThu?._id, recPhanVung?.dataPartitionCode]);
 
 	return (

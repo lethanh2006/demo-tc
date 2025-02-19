@@ -10,10 +10,18 @@ export default () => {
 	const [visibleThanhToan, setVisibleThanhToan] = useState<boolean>(false);
 	const [dataThongKe, setDataThongKe] = useState<HoaDon.TThongKeThu[]>([]);
 
-	const thongKeDashboardModel = async (condition?: HoaDon.TCondition, filters?: TFilter<HoaDon.IBillItem>[]) => {
+	const thongKeDashboardModel = async (
+		condition?: HoaDon.TCondition,
+		filters?: TFilter<HoaDon.IBillItem>[],
+		config?: { dataPartitionCode?: string },
+	) => {
 		setLoading(true);
 		try {
-			const res = await thongKeTheoKhoanThu(condition, filters);
+			const res = await thongKeTheoKhoanThu(
+				condition,
+				filters,
+				config?.dataPartitionCode ? { 'x-data-partition-code': config.dataPartitionCode } : undefined,
+			);
 			setDataThongKe(res?.data?.data ?? []);
 		} catch {
 		} finally {
