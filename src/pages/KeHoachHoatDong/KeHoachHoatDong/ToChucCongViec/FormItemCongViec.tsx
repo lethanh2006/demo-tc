@@ -132,7 +132,7 @@ const FormItemToChucCongViec = (props: {
 
 	return (
 		<>
-			<div className='fw500'>Tổ chức các công việc cụ thể</div>
+			<div>2. Tổ chức các công việc cụ thể</div>
 
 			<TableStaticData
 				data={recKeHoachHoatDong?._id ? danhSach : value}

@@ -1,5 +1,5 @@
-import { type EVaiTroBieuMau } from '../TienIch/constant';
-import type { ENotificationSource, ESourceTypeNotification, NotificationType } from './constant';
+import type { EVaiTroKhaoSat } from '@/services/TienIch/constant';
+import type { ENotificationSource, ESourceTypeNotification } from './constant';
 import { type EReceiverType } from './constant';
 
 declare module ThongBao {
@@ -10,11 +10,19 @@ declare module ThongBao {
 		sender?: string;
 		type?: NotificationType;
 		description?: string;
+		type?: string;
 		content?: string;
 		imageUrl?: string;
+		idTagEmail?: string;
 
+		tagEmail: {
+			_id: '65582e549dcae9f3309e415e';
+			ten: 'Thông báo trúng tuyển';
+			moTa: 'Đây là thông báo trúng tuyển';
+			__v: 0;
+		};
 		filter?: {
-			roles: EVaiTroBieuMau[];
+			roles: EVaiTroKhaoSat[];
 			idKhoaSinhVien: string;
 			idKhoa: string;
 			idNganh: string;
@@ -24,8 +32,6 @@ declare module ThongBao {
 		receiverType: EReceiverType;
 		users?: string[];
 
-		// oneSignalData?: any;
-		taiLieuDinhKem?: string[];
 		createdAt: string; // '2023-06-27T07:47:29.693Z';
 		read: boolean;
 
@@ -33,8 +39,30 @@ declare module ThongBao {
 		targetType?: ESourceTypeNotification;
 		notificationInternal: boolean;
 		thoiGianHieuLuc: Date;
+		taiLieuDinhKem: string[];
 
 		metadata?: TNotificationSource;
+
+		userList: IUser[];
+
+		oneSignalData?: string | null;
+		urlFile?: string[] | null;
+	}
+
+	export interface IThongKe {
+		tatCa: 20;
+		theoKhoaSinhVien: 4;
+		theoLopHanhChinh: 5;
+		theoLopHocPhan: 1823;
+		theoNganh: 2;
+		theoNguoiDung: 25;
+		theoTopic: 0;
+		theoKhoa: 2;
+	}
+
+	export interface IThongKeNguoiNhan {
+		chuaDoc: 54;
+		daDoc: 1;
 	}
 
 	export interface IUser {
@@ -48,7 +76,7 @@ declare module ThongBao {
 		email365: string;
 		maKhoaSinhVien: string;
 		maNganh: string;
-		vaiTro?: EVaiTroBieuMau;
+		vaiTro?: EVaiTroKhaoSat;
 		tenLopHanhChinh?: string;
 		trangThaiSinhVien?: string;
 		tenKhoaSinhVien?: string;
@@ -60,6 +88,9 @@ declare module ThongBao {
 		idDonVi?: string;
 		trangThaiLamViec?: string;
 		gioiTinh?: string;
+
+		trangThaiHoc?: string; //Lấy Enum từ các phân hệ
+		trangThai?: string; //Lấy Enum từ các phân hệ
 	}
 
 	export type TReceiver = {

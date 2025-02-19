@@ -1,0 +1,303 @@
+import ExpandText from '@/components/ExpandText';
+import MyDatePicker from '@/components/MyDatePicker';
+import TableBase from '@/components/Table';
+import ButtonExtend from '@/components/Table/ButtonExtend';
+import { type IColumn } from '@/components/Table/typing';
+import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
+import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
+import { EMaTrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import { inputFormat } from '@/utils/utils';
+import { EyeOutlined, FileProtectOutlined, ReloadOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import { Card, Checkbox, Modal, Segmented } from 'antd';
+import moment from 'moment';
+import { useState } from 'react';
+import { useModel } from 'umi';
+import SelectDotThu from '../../DotThu/components/Select';
+import ThongTinThanhToan from '../ThanhToan/ThongTinThanhToan';
+import ModalPhatHanhHoaDon from './ModalPhatHanh';
+import StatHoaDonDienTu from './Stat';
+import View from './View';
+
+const HoaDonDienTuPage = () => {
+	const { record: recHocKy } = useModel('daotao.hocky');
+	const {
+		getModel,
+		page,
+		limit,
+		setRecord,
+		handleView,
+		selectedIds,
+		thongKeHoaDonModel,
+		dataThongKe,
+		formSubmiting,
+		capNhatHoaDonModel,
+	} = useModel('thu.hoadon');
+	const { record: recDotThu, setRecord: setRecDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
+	const [visibleModal, setVisibleModal] = useState<boolean>(false);
+	const [visiblePhatHanh, setVisiblePhatHanh] = useState<boolean>(false);
+	const [locChenhLech, setLocChenhLech] = useState<boolean>(false);
+	const [currentDate, setCurrentDate] = useState(moment().subtract(1, 'd').toISOString());
+	const [trangThaiPhatHanh, setTrangThaiPhatHanh] = useState<string>('1');
+
+	const getData = () =>
+		getModel(
+			{
+				idDotThu: recDotThu?._id,
+				ngayHienTai: moment(currentDate).startOf('D').toISOString(),
+				// thongTinHoaDon: { $exist: true },
+				phatHanh: trangThaiPhatHanh === '2' ? false : trangThaiPhatHanh === '3' ? true : undefined,
+				soTienChenhLech: locChenhLech ? { $ne: 0 } : undefined,
+			},
+			undefined,
+			undefined,
+			undefined,
+			undefined,
+			'page/invoice',
+		);
+
+	const getAllData = () => {
+		getData();
+		thongKeHoaDonModel({ idDotThu: recDotThu?._id, ngayHienTai: moment(currentDate).startOf('D').toISOString() });
+	};
+
+	const handleHoaDon = (rec: HoaDon.IRecord) => {
+		setRecord(rec);
+		setVisibleModal(true);
+	};
+
+	const onPhatHanh = () => {
+		setVisiblePhatHanh(true);
+	};
+
+	const onKhoiTao = () => {
+		if (currentDate)
+			capNhatHoaDonModel(moment(currentDate).startOf('D').format('DD-MM-YYYY'))
+				.then(() => {
+					getAllData();
+				})
+				.catch(console.log);
+	};
+
+	const columns: IColumn<HoaDon.IRecord>[] = [
+		{
+			title: 'Mã HĐ',
+			dataIndex: 'identityCode',
+			align: 'center',
+			filterType: 'string',
+			width: 130,
+			render: (val, rec) => <span className={rec.phatHanh ? 'text-success fw500' : undefined}>{val}</span>,
+		},
+		{
+			title: 'Mã SV/CCCD',
+			width: 130,
+			dataIndex: 'userCode',
+			align: 'center',
+			filterType: 'string',
+		},
+		{
+			title: 'Họ tên',
+			width: 160,
+			dataIndex: 'userFullname',
+			filterType: 'string',
+		},
+		// {
+		// 	title: 'Trạng thái',
+		// 	dataIndex: 'status',
+		// 	align: 'center',
+		// 	width: 150,
+		// 	render: (val: EMaTrangThaiThanhToan) =>
+		// 		val && <Tag color={EMauTrangThaiThanhToanTable?.[val]}>{ETrangThaiThanhToan?.[val] ?? ''}</Tag>,
+		// 	filterType: 'select',
+		// 	filterData: Object.values(EMaTrangThaiThanhToan).map((item) => ({
+		// 		label: ETrangThaiThanhToan[item],
+		// 		value: item,
+		// 	})),
+		// },
+		{
+			title: 'Giá trị HĐ',
+			width: 120,
+			align: 'right',
+			render: (val, rec) => {
+				const totalAmountDue = rec?.billItems
+					?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
+					?.reduce((acc, item) => acc + ((item.amountDue ?? 0) - (item.amountDiscount ?? 0)), 0);
+				return `${inputFormat(totalAmountDue ?? 0)} VND`;
+			},
+		},
+		{
+			title: 'Chênh lệch giao dịch',
+			dataIndex: 'soTienChenhLech',
+			width: 120,
+			align: 'right',
+			render: (val) => val && <span className='text-error'>{inputFormat(val)} VND</span>,
+		},
+		// {
+		// 	title: 'Ngày HT',
+		// 	align: 'center',
+		// 	dataIndex: 'finishedAt',
+		// 	width: 120,
+		// 	render: (val) => val && moment(val).format('DD/MM/YYYY'),
+		// },
+		{
+			title: 'Giá trị xuất hóa đơn',
+			width: 240,
+			children: [
+				{
+					title: 'Xuất trực tiếp',
+					dataIndex: 'soTienXuatHoaDonTrucTiep',
+					width: 120,
+					align: 'right',
+					render: (val, rec) =>
+						rec.choPhepXuatTrucTiep && val ? rec.daXuLy ? `${inputFormat(val)} VND` : <i>Chưa xử lý</i> : '',
+				},
+				{
+					title: 'Xuất nháp',
+					dataIndex: 'soTienXuatHoaDonNhap',
+					width: 120,
+					align: 'right',
+					render: (val, rec) =>
+						rec.choPhepXuatNhap && val ? rec.daXuLy ? `${inputFormat(val)} VND` : <i>Chưa xử lý</i> : '',
+				},
+			],
+		},
+		{
+			title: 'Đã PH',
+			align: 'center',
+			dataIndex: 'phatHanh',
+			width: 60,
+			render: (val) => <Checkbox checked={val} disabled />,
+		},
+		{
+			title: 'Đợt thu',
+			dataIndex: 'idDotThu',
+			width: 180,
+			render: (val, rec) => <ExpandText>{rec.dotThu?.tenDot}</ExpandText>,
+			hide: !!recDotThu?._id,
+		},
+		{
+			title: 'Loại khoản thu',
+			width: 280,
+			render: (val, rec) => (
+				<ExpandText>
+					{rec?.billItems
+						?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
+						?.map((item) => (
+							<div key={item._id}>- {item.ten ?? item?.tenKhoanThu}</div>
+						))}
+				</ExpandText>
+			),
+		},
+		{
+			title: 'Thao tác',
+			align: 'center',
+			width: 90,
+			fixed: 'right',
+			render: (val, rec) => (
+				<>
+					<ButtonExtend tooltip='Xem chi tiết' onClick={() => handleView(rec)} type='link' icon={<EyeOutlined />} />
+					<ButtonExtend
+						tooltip='Thông tin thanh toán'
+						onClick={() => handleHoaDon(rec)}
+						type='link'
+						className='text-success'
+						icon={<UnorderedListOutlined />}
+					/>
+				</>
+			),
+		},
+	];
+
+	return (
+		<Card title='Hóa đơn điện tử'>
+			<TableBase
+				columns={columns}
+				getData={getData}
+				buttons={{ create: false }}
+				dependencies={[page, limit, recDotThu?._id, currentDate, trangThaiPhatHanh, locChenhLech]}
+				modelName='thu.hoadon'
+				hideCard
+				Form={View}
+				widthDrawer={1000}
+				rowSelection
+				detailRow={{
+					getCheckboxProps: (rec: HoaDon.IRecord) => ({
+						disabled: !!rec.phatHanh,
+					}),
+				}}
+				otherProps={{ rowKey: (rec: HoaDon.IRecord) => rec._id }}
+				otherButtons={[
+					<Segmented
+						key='filter'
+						value={trangThaiPhatHanh}
+						onChange={(val) => setTrangThaiPhatHanh(val as string)}
+						options={[
+							{ value: '1', label: 'Tất cả' },
+							{ value: '2', label: 'Chưa phát hành' },
+							{ value: '3', label: 'Đã phát hành' },
+						]}
+					/>,
+					<Checkbox key='ne' checked={locChenhLech} onChange={(val) => setLocChenhLech(val.target.checked)}>
+						Lọc chênh lệch
+					</Checkbox>,
+					<ButtonExtend
+						key='publish'
+						type='primary'
+						className='btn-success'
+						icon={<FileProtectOutlined />}
+						onClick={onPhatHanh}
+						disabled={
+							dataThongKe?.tongBill === dataThongKe?.tongDaPhatHanh || (!recDotThu?._id && !selectedIds?.length)
+						}
+					>
+						Phát hành hóa đơn ({selectedIds?.length || 'Tất cả'})
+					</ButtonExtend>,
+				]}
+			>
+				<div style={{ marginBottom: 12 }}>
+					<FilterHocKy isSetHocKy allowClear>
+						<SelectDotThu
+							value={recDotThu?._id}
+							onChange={(val: any) => {
+								setRecDotThu(danhSachDotThu.find((item) => item._id === val));
+							}}
+							style={{ width: 300 }}
+							allowClear
+							isSetRecord
+							condition={{ maHocKy: recHocKy?.ma }}
+						/>
+
+						<span className='fw500'>Thời gian hoàn thành phiếu thu</span>
+						<MyDatePicker value={currentDate as any} onChange={(val: any) => setCurrentDate(val)} />
+
+						<ButtonExtend icon={<ReloadOutlined />} onClick={onKhoiTao} loading={formSubmiting}>
+							Cập nhật thông tin hóa đơn
+						</ButtonExtend>
+					</FilterHocKy>
+				</div>
+
+				<StatHoaDonDienTu currentDate={currentDate} />
+			</TableBase>
+
+			<div style={{ color: '#999' }}>
+				<ul>
+					<li>Mặc định hệ thống sẽ hiển thị các Phiếu thu đã hoàn thành trong ngày hôm qua</li>
+					<li>Chênh lệch giao dịch = Số tiền hóa đơn - Số tiền thu được đã đối soát trong ngày</li>
+				</ul>
+			</div>
+
+			<Modal
+				visible={visibleModal}
+				onCancel={() => setVisibleModal(false)}
+				footer={null}
+				bodyStyle={{ padding: 0 }}
+				width={1100}
+			>
+				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
+			</Modal>
+
+			<ModalPhatHanhHoaDon visible={visiblePhatHanh} setVisible={setVisiblePhatHanh} getData={getAllData} />
+		</Card>
+	);
+};
+
+export default HoaDonDienTuPage;

@@ -11,12 +11,11 @@ const ip3 = ipRoot + 'tai-chinh-api-v2'; // ip dev
 const ipTaiChinh = ipRoot + 'ph-tc';
 // const ipTaiChinh = 'http://192.168.1.48:3002';
 const ipDaoTao = ipRoot + 'qldt';
-const ipCore = ipRoot + 'core';
 const ipNhanSu = ipRoot + 'tcns'; // ip dev
 
 const ipNotif = ipRoot + 'notification'; // ip dev
 const ipSlink = ipRoot + 'slink'; // ip dev
-// const ipSlink = 'http://192.168.1.54:3005'; // ip dev
+const ipCore = ipRoot + 'core'; // ip dev
 
 const currentRole = EModuleKey.TC;
 const oneSignalRole = EModuleKey.CONG_CAN_BO;
@@ -32,21 +31,21 @@ const sentryDSN = APP_CONFIG_SENTRY_DSN;
 const oneSignalClient = APP_CONFIG_ONE_SIGNAL_ID;
 
 export {
+	currentRole,
 	ip3,
 	ipTaiChinh,
 	ipDaoTao,
+	ipCore,
 	ipNotif,
 	ipSlink,
-	currentRole,
-	oneSignalRole,
-	keycloakClientID,
-	resourceServerClientId,
+	ipNhanSu,
 	keycloakAuthEndpoint,
+	keycloakAuthority,
+	keycloakClientID,
 	keycloakTokenEndpoint,
 	keycloakUserInfoEndpoint,
-	keycloakAuthority,
-	ipNhanSu,
-	ipCore,
-	sentryDSN,
 	oneSignalClient,
+	oneSignalRole,
+	resourceServerClientId,
+	sentryDSN,
 };

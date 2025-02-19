@@ -2,27 +2,34 @@ import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
+import useCheckAccess from '@/hooks/useCheckAccess';
+import SelectPhanVungCuaToi from '@/pages/Core/PhanVungUser/Select';
+import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { currencyFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, PieChartOutlined } from '@ant-design/icons';
-import { Checkbox, message, Popconfirm, Switch, Tag } from 'antd';
+import { Card, Checkbox, message, Popconfirm, Switch, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import Modal from './components/Modal';
 import ModalThongKeDotThu from './components/ModalThongKeDotThu';
-import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 
 const TaiChinhDotThu = () => {
 	const { record: recHocKy } = useModel('daotao.hocky');
-	const { setRecord, getModel, page, limit, deleteModel, kichHoatDotThuModel, handleEdit, putModel } =
+	const { setRecord, getModel, page, limit, deleteModel, kichHoatDotThuModel, handleEdit, putModel, setDanhSach } =
 		useModel('thu.dotthu');
+	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
-	const condition = { maHocKy: recHocKy?.ma };
+	const condition = { maHocKy: recHocKy?.ma, dataPartitionCode: recPhanVung?.dataPartitionCode };
+	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
 
-	const getData = () => getModel(condition);
+	const getData = () => {
+		if (!!allPhanVung || !!recPhanVung?.dataPartitionCode) getModel(condition);
+		else setDanhSach([]);
+	};
 
 	const handleKichHoat = (rec: DotThu.IRecord) => {
 		if (rec.thoiGianBatDau && rec.thoiGianKetThuc) kichHoatDotThuModel(rec?._id, 'active', getData);
@@ -48,42 +55,9 @@ const TaiChinhDotThu = () => {
 		{
 			title: 'Tên đợt thu',
 			dataIndex: 'tenDot',
-			width: 200,
+			width: 220,
 			filterType: 'string',
 			onCell,
-		},
-		{
-			title: 'Nguồn thu',
-			dataIndex: 'danhSachNguonThu',
-			render: (val: NguonThu.IRecord[]) => val?.map((item) => item.name)?.join(', '),
-			width: 140,
-			onCell,
-		},
-		{
-			title: 'Loại khoản thu',
-			dataIndex: 'danhSachKhoanThu',
-			render: (val: KhoanThu.IRecord[]) => (
-				<ExpandText>
-					{val?.map((item) => (
-						<div key={item._id}>- {item.name}</div>
-					))}
-				</ExpandText>
-			),
-			width: 180,
-		},
-		{
-			title: 'Mức thu',
-			dataIndex: 'danhSachMucThu',
-			width: 180,
-			render: (val: MucThu.IRecord[]) => (
-				<ExpandText>
-					{val?.map((item) => (
-						<div key={item._id}>
-							- {item.name} ({currencyFormat(item.unitAmount)} {item.currency})
-						</div>
-					))}
-				</ExpandText>
-			),
 		},
 		{
 			title: 'Thời gian',
@@ -139,6 +113,39 @@ const TaiChinhDotThu = () => {
 			render: (val, rec) => <Checkbox checked={val} onChange={(i) => handleSoDuVi(rec, i.target.checked)} />,
 		},
 		{
+			title: 'Nguồn thu',
+			dataIndex: 'danhSachNguonThu',
+			render: (val: NguonThu.IRecord[]) => val?.map((item) => item.name)?.join(', '),
+			width: 140,
+			onCell,
+		},
+		{
+			title: 'Loại khoản thu',
+			dataIndex: 'danhSachKhoanThu',
+			render: (val: KhoanThu.IRecord[]) => (
+				<ExpandText>
+					{val?.map((item) => (
+						<div key={item._id}>- {item.name}</div>
+					))}
+				</ExpandText>
+			),
+			width: 180,
+		},
+		{
+			title: 'Mức thu',
+			dataIndex: 'danhSachMucThu',
+			width: 180,
+			render: (val: MucThu.IRecord[]) => (
+				<ExpandText>
+					{val?.map((item) => (
+						<div key={item._id}>
+							- {item.name} ({currencyFormat(item.unitAmount)} {item.currency})
+						</div>
+					))}
+				</ExpandText>
+			),
+		},
+		{
 			title: 'Thao tác',
 			align: 'center',
 			width: 120,
@@ -178,17 +185,31 @@ const TaiChinhDotThu = () => {
 	];
 
 	return (
-		<>
+		<Card
+			title='Đợt thu'
+			extra={
+				<>
+					<SelectPhanVungCuaToi
+						style={{ width: 200 }}
+						value={recPhanVung?.dataPartitionCode}
+						isSetRecord
+						onChange={(val) => setPhanVung(danhSachPhanVung.find((item) => item.dataPartitionCode === val))}
+						size='small'
+					/>
+				</>
+			}
+		>
 			<TableBase
 				columns={columns}
 				params={condition}
 				getData={getData}
-				dependencies={[page, limit, recHocKy?.ma]}
+				dependencies={[page, limit, recHocKy?.ma, recPhanVung?.dataPartitionCode]}
 				modelName='thu.dotthu'
 				title='Đợt thu'
+				hideCard
 				Form={Modal}
 				formProps={{ getData }}
-				widthDrawer={800}
+				widthDrawer={1000}
 			>
 				<div style={{ marginBottom: 12 }}>
 					<FilterHocKy isSetHocKy allowClear />
@@ -196,7 +217,7 @@ const TaiChinhDotThu = () => {
 			</TableBase>
 
 			<ModalThongKeDotThu visible={visibleModal} setVisible={setVisibleModal} />
-		</>
+		</Card>
 	);
 };
 

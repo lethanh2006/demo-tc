@@ -20,9 +20,10 @@ const SelectNamHoc = (props: {
 	const { danhSach, getAllModel } = useModel('daotao.namhoc');
 
 	useEffect(() => {
-		getAllModel(isSetRecord, { ma: -1 }).then((res) => {
-			if (hasDefault && onChange) onChange(selectMa ? res?.[0]?.ma : res?.[0]?._id);
-		});
+		if (!danhSach.length)
+			getAllModel(isSetRecord, { ma: -1 }).then((res) => {
+				if (hasDefault && onChange) onChange(selectMa ? res?.[0]?.ma : res?.[0]?._id);
+			});
 	}, []);
 
 	return (

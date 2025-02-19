@@ -23,9 +23,8 @@ import { useState } from 'react';
 import { useModel } from 'umi';
 import ThongTinThanhToan from '../HoaDon/ThanhToan/ThongTinThanhToan';
 import ChiTietHoaDonDienTu from './components/ChiTiet';
-import ModalPhatHanh from './components/ModalPhatHanh';
-import StatHoaDonDienTu from './components/Stat';
 import ModalCauHinh from './components/ModalCauHinh';
+import ModalPhatHanh from './components/ModalPhatHanh';
 
 const HoaDonDienTuPage = () => {
 	const {
@@ -39,8 +38,6 @@ const HoaDonDienTuPage = () => {
 		setSelectedIds,
 		handleView,
 		setCondition: setConditionGiaoDich,
-		dataThongKeHoaDonDienTu,
-		thongKeHoaDonDienTuModel,
 	} = useModel('thu.giaodich');
 	const [segmented, setSegmented] = useState<string>('1');
 	const filterDate = filters?.find(
@@ -53,12 +50,12 @@ const HoaDonDienTuPage = () => {
 	const [visibleCauHinh, setVisibleCauHinh] = useState<boolean>(false);
 
 	const getThongKe = () => {
-		thongKeHoaDonDienTuModel({
-			condition: filterDate?.length
-				? { isDoiSoat: true, ...condition }
-				: { isDoiSoat: true, ngayDoiSoat: moment().format('DD-MM-YYYY'), ...condition },
-			filters: filters as any,
-		});
+		// thongKeHoaDonDienTuModel({
+		// 	condition: filterDate?.length
+		// 		? { isDoiSoat: true, ...condition }
+		// 		: { isDoiSoat: true, ngayDoiSoat: moment().format('DD-MM-YYYY'), ...condition },
+		// 	filters: filters as any,
+		// });
 	};
 
 	const onChangeDate = (val: any) => {
@@ -280,7 +277,7 @@ const HoaDonDienTuPage = () => {
 									setVisiblePhatHanh(true);
 									setIsHuyPhatHanh(false);
 								}}
-								disabled={!danhSach?.length || (segmented === '3' && dataThongKeHoaDonDienTu?.soLuongChoPhatHanh === 0)}
+								// disabled={!danhSach?.length || (segmented === '3' && dataThongKeHoaDonDienTu?.soLuongChoPhatHanh === 0)}
 							>
 								{segmented === '1' ? (
 									<>Chốt đối soát ({selectedIds?.length ? selectedIds.length : 'tất cả'})</>
@@ -296,9 +293,9 @@ const HoaDonDienTuPage = () => {
 										setVisiblePhatHanh(true);
 										setIsHuyPhatHanh(true);
 									}}
-									disabled={
-										!danhSach?.length || (segmented === '3' && dataThongKeHoaDonDienTu?.soLuongChoPhatHanh === 0)
-									}
+									// disabled={
+									// 	!danhSach?.length || (segmented === '3' && dataThongKeHoaDonDienTu?.soLuongChoPhatHanh === 0)
+									// }
 								>
 									<>Hủy phát hành ({selectedIds?.length ? selectedIds.length : 'tất cả'})</>
 								</ButtonExtend>
@@ -328,7 +325,7 @@ const HoaDonDienTuPage = () => {
 						/>
 					</Space>
 
-					<StatHoaDonDienTu segmented={segmented} condition={condition} getData={getThongKe} />
+					{/* <StatHoaDonDienTu segmented={segmented} condition={condition} getData={getThongKe} /> */}
 				</>
 			</TableBase>
 

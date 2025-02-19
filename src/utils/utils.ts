@@ -371,6 +371,54 @@ export const tienVietNamRutGon = (amount: number, suffix = ' VND') => {
 	else return tienVietNam(amount);
 };
 
+/**
+ * Hiển thị số tiền bằng chữ
+ * @param num
+ * @returns
+ */
+export const numberToVietnameseWords = (num: number): string => {
+	const units = ['', 'nghìn', 'triệu', 'tỷ', 'nghìn tỷ'];
+	const digits = ['', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+
+	const readThreeDigits = (n: number): string => {
+		let str = '';
+		const hundred = Math.floor(n / 100);
+		const ten = Math.floor((n % 100) / 10);
+		const unit = n % 10;
+
+		if (hundred) str += `${digits[hundred]} trăm `;
+		if (ten > 1) str += `${digits[ten]} mươi `;
+		else if (ten === 1) str += 'mười ';
+
+		if (unit > 0) {
+			if (ten === 0 && hundred > 0) str += 'lẻ ';
+			if (unit === 1 && ten > 1) str += 'mốt';
+			else if (unit === 5 && ten > 0) str += 'lăm';
+			else str += digits[unit];
+		}
+
+		return str.trim();
+	};
+
+	if (num === 0) return 'Không đồng';
+	let result = '';
+	let i = 0;
+
+	while (num > 0) {
+		const chunk = num % 1000;
+		if (chunk > 0) {
+			result = `${readThreeDigits(chunk)} ${units[i]} ` + result;
+		}
+		// eslint-disable-next-line no-param-reassign
+		num = Math.floor(num / 1000);
+		i++;
+	}
+
+	// Viết hoa chữ cái đầu
+	const finalResult = (result.trim() + ' đồng').replace(/^\w/, (c) => c.toUpperCase());
+	return finalResult;
+};
+
 export const b64toBlob = (b64Data?: string, contentType = '', sliceSize = 512) => {
 	if (!b64Data) return undefined;
 	const byteCharacters = atob(b64Data);
@@ -439,8 +487,8 @@ export const decodeHtmlEntities = (str: string): string => {
  * @param number value
  */
 export const inputFormat = (value?: number): string => {
-  if (value === undefined || value === null) return ''; // Xử lý khi không có giá trị
-  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); // Thêm dấu phẩy
+	if (value === undefined || value === null) return ''; // Xử lý khi không có giá trị
+	return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); // Thêm dấu phẩy
 };
 /**
  * Number to currency format
@@ -454,7 +502,7 @@ export const inputFormatLamTron = (value?: number): string =>
  * @param string value
  */
 export const inputParse = (value?: string): number => {
-  return +(value?.replace(/[^-\d]/g, '') ?? 0);
+	return +(value?.replace(/[^-\d]/g, '') ?? 0);
 };
 /**
  * Chuẩn hóa Object trước khi lưu
