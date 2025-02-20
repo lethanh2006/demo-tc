@@ -14,14 +14,18 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 	const { isDotThu } = props;
 	const { loading, dataThongKe, thongKeGiaoDichdModel } = useModel('thu.giaodich');
 	const { record: recDotThu, setRecord: setDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
+	const { record: recPhanVung } = useModel('core.phanvunguser');
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
 	const [paneSize, setPaneSize] = useState('65%');
 
 	const handlePaneSizeChange = (size: any) => setPaneSize(size[0]);
 
 	useEffect(() => {
-		thongKeGiaoDichdModel({ condition: { idDotThu: recDotThu?._id } });
-	}, [recDotThu?._id]);
+		thongKeGiaoDichdModel(
+			{ condition: { idDotThu: recDotThu?._id } },
+			{ dataPartitionCode: recPhanVung?.dataPartitionCode },
+		);
+	}, [recDotThu?._id, recPhanVung?.dataPartitionCode]);
 
 	return (
 		<Card

@@ -57,10 +57,16 @@ export default () => {
 		}
 	};
 
-	const thongKeGiaoDichdModel = async (payload?: { condition?: any; filters?: string[] }) => {
+	const thongKeGiaoDichdModel = async (
+		payload?: { condition?: any; filters?: string[] },
+		config?: { dataPartitionCode?: string },
+	) => {
 		setLoading(true);
 		try {
-			const res = await thongKeTheoHinhThucThanhToan(payload);
+			const res = await thongKeTheoHinhThucThanhToan(
+				payload,
+				config?.dataPartitionCode ? { 'x-data-partition-code': config.dataPartitionCode } : undefined,
+			);
 			setDataThongKe(res?.data?.data ?? []);
 		} catch {
 		} finally {
@@ -70,11 +76,16 @@ export default () => {
 
 	const thongKeSoLuongGiaoDichModel = async (
 		type: 'ngay' | 'thang' | 'nam',
-		payload?: { condition?: { idDotThu?: string; startDate?: any; endDate?: any } },
+		payload?: { condition?: { idDotThu?: string; startDate?: any; endDate?: any; dataPartitionCode?: string } },
+		config?: { dataPartitionCode?: string },
 	) => {
 		setLoading(true);
 		try {
-			const res = await thongKeSoLuongGiaoDich(type, payload);
+			const res = await thongKeSoLuongGiaoDich(
+				type,
+				payload,
+				config?.dataPartitionCode ? { 'x-data-partition-code': config.dataPartitionCode } : undefined,
+			);
 			setDataTongTienGiaoDich(res?.data?.data ?? []);
 		} catch {
 		} finally {

@@ -1,4 +1,6 @@
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
+import useCheckAccess from '@/hooks/useCheckAccess';
+import SelectPhanVungDuLieu from '@/pages/Core/PhanVungDuLieu/Select';
 import SelectPhanVungCuaToi from '@/pages/Core/PhanVungUser/Select';
 import SelectHinhThucThanhToan from '@/pages/DanhMuc/HinhThucThanhToan/components/Select';
 import SelectHocKy from '@/pages/DaoTao/HocKy/Select';
@@ -20,6 +22,7 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 	const danhSachMaNguonThu = Form.useWatch('danhSachMaNguonThu', form);
 	const danhSachMaKhoanThu = Form.useWatch('danhSachMaKhoanThu', form);
 	const { afterAddNew, getData } = props;
+	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -125,7 +128,7 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 				</Col>
 				<Col span={24} md={12}>
 					<Form.Item name='dataPartitionCode' label='Phân vùng dữ liệu'>
-						<SelectPhanVungCuaToi hideAll />
+						{allPhanVung ? <SelectPhanVungDuLieu hideAll /> : <SelectPhanVungCuaToi hideAll />}
 					</Form.Item>
 				</Col>
 

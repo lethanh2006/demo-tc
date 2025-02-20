@@ -11,6 +11,7 @@ import { useModel } from 'umi';
 const CardSoLuongGiaoDich = () => {
 	const { thongKeSoLuongGiaoDichModel, dataTongTienGiaoDich } = useModel('thu.giaodich');
 	const { record: recDotThu } = useModel('thu.dotthu');
+	const { record: recPhanVung } = useModel('core.phanvunguser');
 	const [kieuHienThi, setKieuHienThi] = useState<EKieuHienThi>(EKieuHienThi.NGAY);
 	const [dateRange, setDateRange] = useState<string[]>([
 		moment().startOf('M').toISOString(),
@@ -20,24 +21,28 @@ const CardSoLuongGiaoDich = () => {
 	const dataHienThi = dataTongTienGiaoDich.sort((a, b) => (a.title > b.title ? 1 : -1));
 
 	useEffect(() => {
-		thongKeSoLuongGiaoDichModel(kieuHienThi, {
-			condition: {
-				idDotThu: recDotThu?._id,
-				startDate:
-					kieuHienThi === EKieuHienThi.NGAY
-						? dateRange?.[0]
-						: kieuHienThi === EKieuHienThi.THANG
-						? moment({ year: yearSelect }).startOf('year')
-						: undefined,
-				endDate:
-					kieuHienThi === EKieuHienThi.NGAY
-						? dateRange?.[1]
-						: kieuHienThi === EKieuHienThi.THANG
-						? moment({ year: yearSelect }).endOf('year')
-						: undefined,
+		thongKeSoLuongGiaoDichModel(
+			kieuHienThi,
+			{
+				condition: {
+					idDotThu: recDotThu?._id,
+					startDate:
+						kieuHienThi === EKieuHienThi.NGAY
+							? dateRange?.[0]
+							: kieuHienThi === EKieuHienThi.THANG
+							? moment({ year: yearSelect }).startOf('year')
+							: undefined,
+					endDate:
+						kieuHienThi === EKieuHienThi.NGAY
+							? dateRange?.[1]
+							: kieuHienThi === EKieuHienThi.THANG
+							? moment({ year: yearSelect }).endOf('year')
+							: undefined,
+				},
 			},
-		});
-	}, [kieuHienThi, recDotThu?._id, dateRange, yearSelect]);
+			{ dataPartitionCode: recPhanVung?.dataPartitionCode },
+		);
+	}, [kieuHienThi, recDotThu?._id, dateRange, yearSelect, recPhanVung?.dataPartitionCode]);
 
 	return (
 		<>

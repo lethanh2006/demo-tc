@@ -22,6 +22,7 @@ const ChartLoaiKhoanThu = (
 	const { dataThongKe, thongKeDashboardModel, loading } = useModel('thu.hoadonchitiet');
 	const { record: recNguonThu, setRecord: setNguonThu, danhSach: danhSachNguonThu } = useModel('thu.nguonthu');
 	const { getAllModel: getKhoanThu, loading: loadingKhoanThu } = useModel('thu.khoanthu');
+	const { record: recPhanVung } = useModel('core.phanvunguser');
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
 	const [paneSize, setPaneSize] = useState('35%');
 	const [mapKhoanThu, setMapKhoanThu] = useState<Record<string, KhoanThu.IRecord>>({});
@@ -46,8 +47,9 @@ const ChartLoaiKhoanThu = (
 						},
 				  ]
 				: undefined,
+			{ dataPartitionCode: recPhanVung?.dataPartitionCode },
 		);
-	}, [idDotThu, userMaKhoaSinhVien, userMaNganh, dateRange]);
+	}, [idDotThu, userMaKhoaSinhVien, userMaNganh, dateRange, recPhanVung?.dataPartitionCode]);
 
 	useEffect(() => {
 		getKhoanThu(false, undefined, { maNguonThu: recNguonThu?.ma }).then((res) => {

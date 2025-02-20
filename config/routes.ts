@@ -70,8 +70,8 @@
 				name: 'DotThu',
 				path: './dot-thu',
 				component: './TaiChinh/Thu/DotThu',
-				access: 'accessFilter',
-				maChucNang: 'tai-chinh|thu|dot-thu',
+				access: 'manyAccessFilter',
+				listChucNang: ['tai-chinh|thu|dot-thu', 'tai-chinh|all-partition'],
 			},
 			{
 				name: 'PhieuThu',
@@ -86,14 +86,14 @@
 				path: './hoan-nop',
 				component: './DaoTao/SvMienKhoanThu',
 				access: 'accessFilter',
-				maChucNang: 'tai-chinh|thu|phieu-thu',
+				maChucNang: 'tai-chinh|sv-hoan-nop-tien',
 			},
 			{
 				name: 'CongNoSinhVien',
 				path: './cong-no-sinh-vien',
 				component: './TaiChinh/Thu/CongNoSinhVien',
 				access: 'accessFilter',
-				maChucNang: 'tai-chinh|thu|phieu-thu',
+				maChucNang: 'tai-chinh|cong-no-sinh-vien',
 			},
 			{
 				name: 'GiaoDich',
@@ -146,6 +146,8 @@
 				name: 'HoaDonDienTu',
 				path: './hoa-don-dien-tu',
 				component: './TaiChinh/Thu/HoaDon/HoaDonDienTu',
+				access: 'accessFilter',
+				maChucNang: 'tai-chinh|hoa-don-dien-tu',
 			},
 		],
 	},
@@ -175,8 +177,8 @@
 			{
 				name: 'TongHopLuong',
 				path: './tong-hop',
-				// access: 'accessFilter',
-				// maChucNang: 'tai-chinh|chi|luong-co-ban',
+				access: 'accessFilter',
+				maChucNang: 'tai-chinh|chi|tong-hop',
 				routes: [
 					{
 						path: './',
@@ -267,8 +269,8 @@
 			{
 				path: './quyet-toan-luong-tang-them',
 				name: 'QuyetToan',
-				// access: 'accessFilter',
-				// maChucNang: 'tai-chinh|chi|luong-tang-them',
+				access: 'accessFilter',
+				maChucNang: 'tai-chinh|chi|luong-tang-them',
 				// component: './BangLuong/PhaseSecond',
 				routes: [
 					{
@@ -342,8 +344,8 @@
 		path: '/thong-bao',
 		icon: 'bell',
 		component: './ThongBao',
-		// access: 'accessFilter',
-		// maChucNang: 'qldt|thong-ke-bao-cao',
+		access: 'accessFilter',
+		maChucNang: 'tai-chinh|thong-bao',
 	},
 
 	// {
@@ -460,6 +462,8 @@
 						name: 'KeHoachHoatDong',
 						path: './ke-hoach-hoat-dong',
 						component: './TaiChinh/Chi/KeHoachHoatDong',
+						access: 'accessFilter',
+						maChucNang: 'tai-chinh|khoan-chi|khhd',
 					},
 				],
 			},
@@ -488,6 +492,8 @@
 				path: './hinh-thuc-thanh-toan',
 				name: 'HinhThucThanhToan',
 				component: './DanhMuc/HinhThucThanhToan',
+				access: 'accessFilter',
+				maChucNang: 'tai-chinh|cau-hinh|hinh-thuc-thanh-toan',
 			},
 		],
 	},
