@@ -42,7 +42,7 @@ const ChiTietHoaDonDienTu = () => {
 			dataIndex: 'Amount',
 			align: 'right',
 			width: 120,
-			render: (val) => `${inputFormat(val)} VNĐ`,
+			render: (val) => `${inputFormat(val?.toFixed(2))} VNĐ`,
 			filterType: 'number',
 			sortable: true,
 		},
@@ -50,7 +50,7 @@ const ChiTietHoaDonDienTu = () => {
 			title: 'Thành tiền',
 			dataIndex: 'AmountOC',
 			width: 120,
-			render: (val) => `${inputFormat(val)} VNĐ`,
+			render: (val) => `${inputFormat(val?.toFixed(2))} VNĐ`,
 			filterType: 'number',
 			align: 'right',
 			sortable: true,
@@ -83,7 +83,7 @@ const ChiTietHoaDonDienTu = () => {
 			dataIndex: 'Amount',
 			align: 'right',
 			width: 120,
-			render: (val) => `${inputFormat(val)} VNĐ`,
+			render: (val) => `${inputFormat(val?.toFixed(2))} VNĐ`,
 			filterType: 'number',
 			sortable: true,
 		},
@@ -91,7 +91,7 @@ const ChiTietHoaDonDienTu = () => {
 			title: 'Thành tiền',
 			dataIndex: 'AmountOC',
 			width: 120,
-			render: (val) => `${inputFormat(val)} VNĐ`,
+			render: (val) => `${inputFormat(val?.toFixed(2))} VNĐ`,
 			filterType: 'number',
 			align: 'right',
 			sortable: true,
@@ -110,7 +110,7 @@ const ChiTietHoaDonDienTu = () => {
 					title: 'Thành tiền',
 					dataIndex: 'VATAmount',
 					width: 120,
-					render: (val) => val && `${inputFormat(val)} VNĐ`,
+					render: (val) => val && `${inputFormat(val?.toFixed(2))} VNĐ`,
 					filterType: 'number',
 					align: 'right',
 					sortable: true,
@@ -175,6 +175,11 @@ const ChiTietHoaDonDienTu = () => {
 									)}
 								</Descriptions.Item>
 
+								{item.loaiXuatHoaDon === ELoaiXuatHoaDonDienTu.NHAP ? (
+									<Descriptions.Item label='Thuế'>
+										<b>{item?.dataJson?.VATRate > 0 ? `${item?.dataJson?.VATRate} %` : 'KTC'}</b>
+									</Descriptions.Item>
+								) : null}
 								<Descriptions.Item label='Tổng tiền'>
 									<b>{inputFormat(item?.tongTien ?? 0)} VNĐ</b>
 								</Descriptions.Item>
