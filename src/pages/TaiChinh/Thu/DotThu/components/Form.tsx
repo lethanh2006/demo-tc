@@ -124,7 +124,7 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 					</Form.Item>
 				</Col>
 				<Col span={24} md={12}>
-					<Form.Item name='dataPartitionCode' label='Phân vùng dữ liệu' rules={[...rules.required]}>
+					<Form.Item name='dataPartitionCode' label='Phân vùng dữ liệu'>
 						<SelectPhanVungCuaToi hideAll />
 					</Form.Item>
 				</Col>
