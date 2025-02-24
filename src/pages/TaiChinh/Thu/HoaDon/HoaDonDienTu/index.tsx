@@ -273,11 +273,10 @@ const HoaDonDienTuPage = () => {
 							}}
 							style={{ width: 300 }}
 							allowClear
-							isSetRecord
 							condition={{ maHocKy: recHocKy?.ma }}
 						/>
 
-						<span className='fw500'>Thời gian hoàn thành phiếu thu</span>
+						<span className='fw500 text-error'>Thời gian hoàn thành phiếu thu</span>
 						<MyDatePicker value={currentDate as any} onChange={(val: any) => setCurrentDate(val)} />
 
 						<ButtonExtend icon={<ReloadOutlined />} onClick={onKhoiTao} loading={formSubmiting}>
