@@ -126,20 +126,9 @@
 				name: 'UuDaiThanhToan',
 				path: './uu-dai-thanh-toan',
 				icon: 'ContainerOutlined',
+				component: './DanhMuc/UuDaiThanhToan/Menu.tsx',
 				access: 'accessFilter',
 				maChucNang: 'tai-chinh|thu|uu-dai-thanh-toan',
-				routes: [
-					{
-						name: 'DanhSachUuDai',
-						path: 'danh-sach-uu-dai',
-						component: './DanhMuc/UuDaiThanhToan',
-					},
-					{
-						name: 'UuDaiUser',
-						path: 'sinh-vien-uu-dai',
-						component: './DanhMuc/UuDaiThanhToan/UuDaiUser',
-					},
-				],
 			},
 
 			{

@@ -1,7 +1,6 @@
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import type { IColumn } from '@/components/Table/typing';
-import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined } from '@ant-design/icons';
@@ -13,7 +12,7 @@ import SelectUuDai from '../components/Select';
 const UuDaiUserPage = (props: { idDotThu?: string }) => {
 	const { page, limit, deleteModel } = useModel('danhmuc.uudaiuser');
 	const { record: recUuDai, danhSach: danhSachUuDai, setRecord: setUuDai } = useModel('danhmuc.uudai');
-	const { record: recNamHoc, setRecord: setNamHoc, danhSach: danhSachNamHoc } = useModel('daotao.namhoc');
+	const { record: recNamHoc } = useModel('daotao.namhoc');
 	const { idDotThu } = props; // Xem từ thống kê đợt thu
 
 	const columns: IColumn<UuDaiThanhToan.IUuDaiUser>[] = [
@@ -120,18 +119,10 @@ const UuDaiUserPage = (props: { idDotThu?: string }) => {
 			params={idDotThu ? { idDotThu } : { maUuDai: recUuDai?.ma }}
 			modelName='danhmuc.uudaiuser'
 			title='Sinh viên hưởng ưu đãi'
-			hideCard={!!idDotThu}
+			hideCard
 		>
 			{!idDotThu ? (
 				<Space style={{ marginBottom: 12 }}>
-					<SelectNamHoc
-						selectMa
-						isSetRecord
-						style={{ width: 250 }}
-						value={recNamHoc?.ma}
-						onChange={(val) => setNamHoc(danhSachNamHoc.find((item) => item.ma === val))}
-						allowClear
-					/>
 					<SelectUuDai
 						value={recUuDai?._id}
 						onChange={(val) => setUuDai(danhSachUuDai.find((item) => item._id === val))}

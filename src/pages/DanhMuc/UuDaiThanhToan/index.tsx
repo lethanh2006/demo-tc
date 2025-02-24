@@ -2,17 +2,16 @@ import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
-import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
 import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/Select';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
-import { Card, Popconfirm, Switch } from 'antd';
+import { Popconfirm, Switch } from 'antd';
 import { useModel } from 'umi';
 import Form from './components/Form';
 
 const UuDaiThanhToanPage = () => {
 	const { getModel, page, limit, deleteModel, handleEdit, putModel } = useModel('danhmuc.uudai');
-	const { record: recNamHoc, setRecord: setNamHoc, danhSach: danhSachNamHoc } = useModel('daotao.namhoc');
+	const { record: recNamHoc } = useModel('daotao.namhoc');
 
 	const getData = () => {
 		if (recNamHoc?.ma) getModel({ maNamHoc: recNamHoc?.ma });
@@ -104,31 +103,20 @@ const UuDaiThanhToanPage = () => {
 	];
 
 	return (
-		<Card title='Ưu đãi thanh toán'>
-			<div style={{ marginBottom: 12 }}>
-				<SelectNamHoc
-					selectMa
-					isSetRecord
-					style={{ width: 250 }}
-					value={recNamHoc?.ma}
-					onChange={(val) => setNamHoc(danhSachNamHoc.find((item) => item.ma === val))}
-				/>
-			</div>
-			<TableBase
-				getData={getData}
-				columns={columns}
-				dependencies={[page, limit, recNamHoc?._id]}
-				modelName='danhmuc.uudai'
-				title='Ưu đãi thanh toán'
-				Form={Form}
-				formProps={{ getData }}
-				rowSelection
-				deleteMany
-				widthDrawer={800}
-				buttons={{ import: true, export: true }}
-				hideCard
-			/>
-		</Card>
+		<TableBase
+			getData={getData}
+			columns={columns}
+			dependencies={[page, limit, recNamHoc?._id]}
+			modelName='danhmuc.uudai'
+			title='Ưu đãi thanh toán'
+			Form={Form}
+			formProps={{ getData }}
+			rowSelection
+			deleteMany
+			widthDrawer={800}
+			buttons={{ import: true, export: true }}
+			hideCard
+		/>
 	);
 };
 
