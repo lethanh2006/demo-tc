@@ -29,6 +29,7 @@ declare module HoaDon {
 		// FAKE trong khi tất toán hóa đơn
 		wallet?: number;
 		ngayHienTai?: string;
+		ngayDoiSoat?: string;
 	}
 
 	interface IKhachHang {

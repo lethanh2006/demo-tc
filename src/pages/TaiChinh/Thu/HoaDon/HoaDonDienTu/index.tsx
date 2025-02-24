@@ -14,16 +14,16 @@ import {
 	SettingOutlined,
 	UnorderedListOutlined,
 } from '@ant-design/icons';
-import { Card, Checkbox, Modal, Segmented } from 'antd';
+import { Card, Checkbox, Modal, Segmented, Select } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotThu from '../../DotThu/components/Select';
 import ThongTinThanhToan from '../ThanhToan/ThongTinThanhToan';
+import ModalCauHinh from './ModalCauHinh';
 import ModalPhatHanhHoaDon from './ModalPhatHanh';
 import StatHoaDonDienTu from './Stat';
 import View from './View';
-import ModalCauHinh from './ModalCauHinh';
 
 const HoaDonDienTuPage = () => {
 	const { record: recHocKy } = useModel('daotao.hocky');
@@ -38,12 +38,15 @@ const HoaDonDienTuPage = () => {
 		dataThongKe,
 		formSubmiting,
 		capNhatHoaDonModel,
+		typeHoaDienDienTu,
+		setTypeHoaDienDienTu,
+		currentDate,
+		setCurrentDate,
 	} = useModel('thu.hoadon');
 	const { record: recDotThu, setRecord: setRecDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visiblePhatHanh, setVisiblePhatHanh] = useState<boolean>(false);
 	const [locChenhLech, setLocChenhLech] = useState<boolean>(false);
-	const [currentDate, setCurrentDate] = useState(moment().subtract(1, 'd').toISOString());
 	const [trangThaiPhatHanh, setTrangThaiPhatHanh] = useState<string>('1');
 	const [visibleCauHinh, setVisibleCauHinh] = useState<boolean>(false);
 
@@ -51,7 +54,8 @@ const HoaDonDienTuPage = () => {
 		getModel(
 			{
 				idDotThu: recDotThu?._id,
-				ngayHienTai: moment(currentDate).startOf('D').toISOString(),
+				ngayHienTai: typeHoaDienDienTu === 'doi-soat' ? undefined : moment(currentDate).startOf('D').toISOString(),
+				ngayDoiSoat: typeHoaDienDienTu === 'doi-soat' ? moment(currentDate).format('DD-MM-YYYY') : undefined,
 				// thongTinHoaDon: { $exist: true },
 				phatHanh: trangThaiPhatHanh === '2' ? false : trangThaiPhatHanh === '3' ? true : undefined,
 				soTienChenhLech: locChenhLech ? { $ne: 0 } : undefined,
@@ -65,7 +69,7 @@ const HoaDonDienTuPage = () => {
 
 	const getAllData = () => {
 		getData();
-		thongKeHoaDonModel({ idDotThu: recDotThu?._id, ngayHienTai: moment(currentDate).startOf('D').toISOString() });
+		thongKeHoaDonModel({ idDotThu: recDotThu?._id }, currentDate);
 	};
 
 	const handleHoaDon = (rec: HoaDon.IRecord) => {
@@ -139,13 +143,6 @@ const HoaDonDienTuPage = () => {
 			align: 'right',
 			render: (val) => val && <span className='text-error'>{inputFormat(val)} VND</span>,
 		},
-		// {
-		// 	title: 'Ngày HT',
-		// 	align: 'center',
-		// 	dataIndex: 'finishedAt',
-		// 	width: 120,
-		// 	render: (val) => val && moment(val).format('DD/MM/YYYY'),
-		// },
 		{
 			title: 'Giá trị xuất hóa đơn',
 			width: 240,
@@ -174,6 +171,15 @@ const HoaDonDienTuPage = () => {
 			dataIndex: 'phatHanh',
 			width: 60,
 			render: (val) => <Checkbox checked={val} disabled />,
+		},
+		{
+			title: 'Ngày HT',
+			align: 'center',
+			dataIndex: 'finishedAt',
+			sortable: true,
+			width: 100,
+			render: (val) => val && moment(val).format('DD/MM/YYYY'),
+			hide: typeHoaDienDienTu === 'hoan-thanh',
 		},
 		{
 			title: 'Đợt thu',
@@ -224,7 +230,7 @@ const HoaDonDienTuPage = () => {
 				columns={columns}
 				getData={getData}
 				buttons={{ create: false }}
-				dependencies={[page, limit, recDotThu?._id, currentDate, trangThaiPhatHanh, locChenhLech]}
+				dependencies={[page, limit, recDotThu?._id, currentDate, trangThaiPhatHanh, locChenhLech, typeHoaDienDienTu]}
 				modelName='thu.hoadon'
 				hideCard
 				Form={View}
@@ -259,6 +265,13 @@ const HoaDonDienTuPage = () => {
 						disabled={
 							dataThongKe?.tongBill === dataThongKe?.tongDaPhatHanh || (!recDotThu?._id && !selectedIds?.length)
 						}
+						tooltip={
+							dataThongKe?.tongBill === dataThongKe?.tongDaPhatHanh
+								? 'Đã phát hành tất cả hóa đơn'
+								: !recDotThu?._id && !selectedIds?.length
+								? 'Chưa chọn Đợt thu hoặc Phiếu thu nào để xuất hóa đơn'
+								: undefined
+						}
 					>
 						Phát hành hóa đơn ({selectedIds?.length || 'Tất cả'})
 					</ButtonExtend>,
@@ -276,16 +289,29 @@ const HoaDonDienTuPage = () => {
 							condition={{ maHocKy: recHocKy?.ma }}
 						/>
 
-						<span className='fw500 text-error'>Thời gian hoàn thành phiếu thu</span>
+						<span className='fw500 text-error' style={{ fontSize: 16 }}>
+							Lọc theo thời gian
+						</span>
+						<Select
+							value={typeHoaDienDienTu}
+							onChange={(val) => setTypeHoaDienDienTu(val as any)}
+							options={[
+								{ value: 'hoan-thanh', label: 'Ngày hoàn thành' },
+								{ value: 'doi-soat', label: 'Ngày đối soát' },
+							]}
+							style={{ width: 150 }}
+						/>
 						<MyDatePicker value={currentDate as any} onChange={(val: any) => setCurrentDate(val)} />
 
-						<ButtonExtend icon={<ReloadOutlined />} onClick={onKhoiTao} loading={formSubmiting}>
-							Cập nhật thông tin hóa đơn
-						</ButtonExtend>
+						{typeHoaDienDienTu === 'hoan-thanh' ? (
+							<ButtonExtend icon={<ReloadOutlined />} onClick={onKhoiTao} loading={formSubmiting}>
+								Cập nhật thông tin hóa đơn
+							</ButtonExtend>
+						) : null}
 					</FilterHocKy>
 				</div>
 
-				<StatHoaDonDienTu currentDate={currentDate} />
+				<StatHoaDonDienTu />
 			</TableBase>
 
 			<div style={{ color: '#999' }}>

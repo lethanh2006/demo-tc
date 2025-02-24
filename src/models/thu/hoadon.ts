@@ -15,6 +15,7 @@ import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { getFilenameHeader } from '@/utils/utils';
 import { message } from 'antd';
 import fileDownload from 'js-file-download';
+import moment from 'moment';
 import { useState } from 'react';
 
 export default () => {
@@ -23,7 +24,10 @@ export default () => {
 	const [datathongKeDotThu, setDataThongKeDotThu] = useState<HoaDon.TThongKeThu>();
 	const [dataKhoaNganhDotThu, setDataKhoaNganhDotThu] = useState<HoaDon.TKhoaNganhDotThu[]>([]);
 	const [dataThongKe, setDataThongKe] = useState<HoaDon.IThongKeHoaDonDienTu>();
+	// Hóa đơn điện tử
 	const [loadingThongKe, setLoadingThongKe] = useState<boolean>(false);
+	const [typeHoaDienDienTu, setTypeHoaDienDienTu] = useState<'hoan-thanh' | 'doi-soat'>('hoan-thanh');
+	const [currentDate, setCurrentDate] = useState(moment().subtract(1, 'd').toISOString());
 
 	const thongKeDotThuModel = async (idDotThu: string, condition?: HoaDon.TCondition): Promise<HoaDon.TThongKeThu> => {
 		setLoading(true);
@@ -149,10 +153,13 @@ export default () => {
 		}
 	};
 
-	const thongKeHoaDonModel = async (condition?: Partial<HoaDon.IRecord>) => {
+	/** Thống kê hóa đơn điện tử */
+	const thongKeHoaDonModel = async (condition: Partial<HoaDon.IRecord>, date: string) => {
 		setLoadingThongKe(true);
 
 		try {
+			if (typeHoaDienDienTu === 'doi-soat') condition.ngayDoiSoat = moment(date).format('DD-MM-YYYY');
+			else condition.ngayHienTai = moment(date).startOf('D').toISOString();
 			const res = await thongKeHoaDonDienTu({ condition });
 			setDataThongKe(res.data?.data);
 		} catch (err) {
@@ -178,6 +185,10 @@ export default () => {
 
 	return {
 		...objInit,
+		typeHoaDienDienTu,
+		setTypeHoaDienDienTu,
+		currentDate,
+		setCurrentDate,
 		loadingThongKe,
 		dataThongKe,
 		thongKeDotThuModel,

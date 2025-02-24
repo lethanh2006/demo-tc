@@ -1,19 +1,16 @@
 import { inputFormat } from '@/utils/utils';
 import { Card, Col, Row, Spin } from 'antd';
-import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import './style.less';
 
-const StatHoaDonDienTu = (props: { currentDate: string }) => {
+const StatHoaDonDienTu = () => {
 	const { record: recDotThu } = useModel('thu.dotthu');
-	const { dataThongKe, loadingThongKe, thongKeHoaDonModel } = useModel('thu.hoadon');
-	const { currentDate } = props;
+	const { dataThongKe, loadingThongKe, thongKeHoaDonModel, typeHoaDienDienTu, currentDate } = useModel('thu.hoadon');
 
 	useEffect(() => {
-		if (currentDate)
-			thongKeHoaDonModel({ idDotThu: recDotThu?._id, ngayHienTai: moment(currentDate).startOf('D').toISOString() });
-	}, [recDotThu?._id, currentDate]);
+		if (currentDate) thongKeHoaDonModel({ idDotThu: recDotThu?._id }, currentDate);
+	}, [recDotThu?._id, currentDate, typeHoaDienDienTu]);
 
 	return (
 		<Spin spinning={loadingThongKe}>
@@ -27,7 +24,7 @@ const StatHoaDonDienTu = (props: { currentDate: string }) => {
 				<Col span={12} md={6}>
 					<Card className='card-stat-small'>
 						<span className='num text-success'>{dataThongKe?.tongDaPhatHanh ?? 0}</span>
-						<span>Đã phát hành HĐĐT</span>
+						<span>Đã phát hành HĐ điện tử</span>
 					</Card>
 				</Col>
 				<Col span={24} md={12}>
