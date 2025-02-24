@@ -1,13 +1,14 @@
-import {Button, Card, Col, Collapse, Form, InputNumber, message, Row, Spin} from 'antd';
-import { useEffect } from 'react';
-import { useModel } from 'umi';
-import rules from '@/utils/rules';
-import { inputFormat, inputParse } from '@/utils/utils';
-import { SettingKey } from '@/services/Setting/constants';
 import CauHinhPhuCap from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhPhuCap';
 import CauHinhQuyTrinh from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhQuyTrinh';
 import NguoiKy from '@/pages/DanhMuc/BangLuong/CauHinh/NguoiKy';
+import { SettingKey } from '@/services/Setting/constants';
+import rules from '@/utils/rules';
+import { inputFormat, inputParse } from '@/utils/utils';
+import { Button, Card, Col, Collapse, Form, InputNumber, message, Row, Spin } from 'antd';
+import { useEffect } from 'react';
+import { useModel } from 'umi';
 const { Panel } = Collapse;
+
 const CauHinh = () => {
 	const { fetchSettingMapModel, settingMap, updateSettingModel, loading } = useModel('danhmuc.loaibangluong');
 	const [form] = Form.useForm();
@@ -24,6 +25,9 @@ const CauHinh = () => {
 		});
 		fetchSettingMapModel(SettingKey.NGAY_QUYET_TOAN).then(() => {
 			form.setFieldsValue({ [SettingKey.NGAY_QUYET_TOAN]: settingMap?.NGAY_QUYET_TOAN?.value });
+		});
+		fetchSettingMapModel(SettingKey.PHU_CAP_KHAC).then(() => {
+			form.setFieldsValue({ [SettingKey.PHU_CAP_KHAC]: settingMap?.PHU_CAP_KHAC?.value });
 		});
 	};
 
@@ -46,8 +50,13 @@ const CauHinh = () => {
 					value: value?.[SettingKey.NGAY_QUYET_TOAN],
 					noNotif: true,
 				}),
+				updateSettingModel({
+					key: SettingKey.PHU_CAP_KHAC,
+					value: value?.[SettingKey.PHU_CAP_KHAC],
+					noNotif: true,
+				}),
 			]).then(() => {
-        message.success('Lưu thành công');
+				message.success('Lưu thành công');
 				getData();
 			});
 			// await updateSettingModel({
@@ -85,7 +94,7 @@ const CauHinh = () => {
 						<Panel header='Thông tin lương' key='1'>
 							<Form onFinish={onFinish} layout={'vertical'} form={form}>
 								<Row gutter={[12, 12]}>
-									<Col span={6}>
+									<Col span={24} md={6}>
 										<Form.Item name={SettingKey.LUONG_CO_BAN} label={'Lương cơ sở'} rules={[...rules.required]}>
 											<InputNumber
 												formatter={inputFormat}
@@ -96,7 +105,7 @@ const CauHinh = () => {
 											/>
 										</Form.Item>
 									</Col>
-									<Col span={6}>
+									<Col span={24} md={6}>
 										<Form.Item name={SettingKey.LUONG_CO_BAN_2} label={'Lương cơ sở 2'} rules={[...rules.required]}>
 											<InputNumber
 												formatter={inputFormat}
@@ -107,7 +116,7 @@ const CauHinh = () => {
 											/>
 										</Form.Item>
 									</Col>
-									<Col span={6}>
+									<Col span={24} md={6}>
 										<Form.Item name={SettingKey.KHAU_TRU} label={'Khấu trừ(%)'} rules={[...rules.required]}>
 											<InputNumber
 												// formatter={inputFormat}
@@ -119,7 +128,7 @@ const CauHinh = () => {
 											/>
 										</Form.Item>
 									</Col>
-									<Col span={6}>
+									<Col span={24} md={6}>
 										<Form.Item name={SettingKey.NGAY_QUYET_TOAN} label={'Ngày quyết toán'} rules={[...rules.required]}>
 											<InputNumber
 												// formatter={inputFormat}
@@ -131,6 +140,21 @@ const CauHinh = () => {
 											/>
 										</Form.Item>
 									</Col>
+									<Col span={24} md={6}>
+										<Form.Item
+											name={SettingKey.PHU_CAP_KHAC}
+											label='Chênh lệch phụ cấp và trợ cấp khác'
+											rules={[...rules.required]}
+										>
+											<InputNumber
+												formatter={inputFormat}
+												parser={inputParse}
+												style={{ width: '100%' }}
+												min={0}
+												placeholder='Nhập chênh lệch'
+											/>
+										</Form.Item>
+									</Col>
 								</Row>
 								<div className='form-footer'>
 									<Button htmlType='submit' type='primary'>
@@ -139,6 +163,7 @@ const CauHinh = () => {
 								</div>
 							</Form>
 						</Panel>
+
 						<Panel header='Phụ cấp ăn trưa' key='2'>
 							<CauHinhPhuCap />
 						</Panel>
