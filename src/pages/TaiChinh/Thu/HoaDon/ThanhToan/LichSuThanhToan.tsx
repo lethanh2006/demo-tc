@@ -68,8 +68,9 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 
 	const onPay = (tran: GiaoDich.IRecord) => async () => {
 		// Get đợt thu trước khi hiển thị modal để lấy thông tin kênh thanh toán
-		if (recDotThu?._id !== tran.idDotThu || (!!recDotThu.kenhThanhToanId && !recDotThu.kenhThanhToan?._id))
-			await getDotThu(tran.idDotThu);
+		const idDotThuTran = tran.bill?.idDotThu || tran.idDotThu;
+		if (recDotThu?._id !== idDotThuTran || (!!recDotThu.kenhThanhToanId && !recDotThu.kenhThanhToan?._id))
+			await getDotThu(idDotThuTran);
 		// Set record để hiển thị thông tin thanh toán
 		setRecord(tran);
 		setVisibleThanhToan(true);
