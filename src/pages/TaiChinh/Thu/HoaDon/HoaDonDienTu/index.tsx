@@ -296,10 +296,10 @@ const HoaDonDienTuPage = () => {
 							value={typeHoaDienDienTu}
 							onChange={(val) => setTypeHoaDienDienTu(val as any)}
 							options={[
-								{ value: 'hoan-thanh', label: 'Ngày hoàn thành' },
-								{ value: 'doi-soat', label: 'Ngày đối soát' },
+								{ value: 'hoan-thanh', label: 'Ngày hoàn thành phiếu thu' },
+								{ value: 'doi-soat', label: 'Ngày đối soát giao dịch' },
 							]}
-							style={{ width: 150 }}
+							style={{ width: 200 }}
 						/>
 						<MyDatePicker value={currentDate as any} onChange={(val: any) => setCurrentDate(val)} />
 
