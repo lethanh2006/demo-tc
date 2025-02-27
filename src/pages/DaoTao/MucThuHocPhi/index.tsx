@@ -70,10 +70,7 @@ const MucThuHocPhiPage = () => {
 			title: 'Cơ sở đào tạo',
 			dataIndex: 'maCSDT',
 			width: 150,
-			render: (val) => {
-				console.log(dsCsdt);
-				return dsCsdt.find((item) => item.ma === val)?.ten;
-			},
+			render: (val) => dsCsdt.find((item) => item.ma === val)?.ten,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectCoSoDaoTao multiple />,
 		},
