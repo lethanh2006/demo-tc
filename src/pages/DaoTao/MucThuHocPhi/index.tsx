@@ -7,11 +7,13 @@ import { ETrangThaiDuyetMucHocPhi, titleMucThuTaiChinh } from '@/services/DaoTao
 import type { MucThuHocPhi } from '@/services/DaoTao/MucThuHocPhi/typing';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, SettingOutlined } from '@ant-design/icons';
-import { Popconfirm } from 'antd';
+import { Popconfirm, Space } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
+import SelectCoSoDaoTao from '../CoSoDaoTao/Select';
 import SelectKhoaSinhVien from '../KhoaSinhVien/Select';
 import SelectNganhCoSo from '../Nganh/Select';
+import SelectTinhChatCt from '../TinhChatChuongTrinh/Select';
 import ConfirmKhoiTao from './components/ConfirmKhoiTao';
 import FormMucThuHocPhi from './components/Form';
 import ModalCauHinhThuTruocHP from './components/ModalThuTruocHP';
@@ -31,6 +33,8 @@ const MucThuHocPhiPage = () => {
 	} = useModel('daotao.mucthuhocphi');
 	const { record: recKhoa } = useModel('daotao.khoasinhvien');
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
+	const { record: recCsdt, setRecord: setRecCsdt, danhSach: dsCsdt } = useModel('daotao.cosodaotao');
+	const { record: recTcct, setRecord: setRecTcct, danhSach: dsTcct } = useModel('daotao.tinhchatct');
 	const {
 		record: recNamHoc,
 		danhSach: danhSachNamHoc,
@@ -63,9 +67,28 @@ const MucThuHocPhiPage = () => {
 
 	const columns: IColumn<MucThuHocPhi.IRecord>[] = [
 		{
+			title: 'Cơ sở đào tạo',
+			dataIndex: 'maCSDT',
+			width: 150,
+			render: (val) => {
+				console.log(dsCsdt);
+				return dsCsdt.find((item) => item.ma === val)?.ten;
+			},
+			filterType: 'customselect',
+			filterCustomSelect: <SelectCoSoDaoTao multiple />,
+		},
+		{
+			title: 'Tính chất đào tạo',
+			dataIndex: 'maTinhChat',
+			width: 150,
+			render: (val) => dsTcct.find((item) => item.ma === val)?.ten,
+			filterType: 'customselect',
+			filterCustomSelect: <SelectTinhChatCt multiple />,
+		},
+		{
 			title: 'Ngành đào tạo',
 			dataIndex: 'maNganh',
-			width: 200,
+			width: 150,
 			render: (val, rec) => `${val} - ${rec.nganh?.ten ?? ''}`,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectNganhCoSo multiple selectMa />,
@@ -112,7 +135,7 @@ const MucThuHocPhiPage = () => {
 		width: 100,
 		sortable: true,
 	}));
-	columns.splice(3, 0, {
+	columns.splice(4, 0, {
 		title: 'Hệ số thu',
 		width: cols.length * 100,
 		children: cols,
@@ -122,8 +145,14 @@ const MucThuHocPhiPage = () => {
 		<>
 			<TableBase
 				columns={columns}
-				params={{ maKhoaSinhVien: recKhoa?.ma, maNganh: recNganh?.ma, maNamHoc: recNamHoc?.ma }}
-				dependencies={[page, limit, recNamHoc?.ma, recKhoa?.ma, recNganh?.ma]}
+				params={{
+					maCSDT: recCsdt?.ma,
+					maTinhChat: recTcct?.ma,
+					maKhoaSinhVien: recKhoa?.ma,
+					maNganh: recNganh?.ma,
+					maNamHoc: recNamHoc?.ma,
+				}}
+				dependencies={[page, limit, recCsdt?.ma, recTcct?.ma, recNamHoc?.ma, recKhoa?.ma, recNganh?.ma]}
 				modelName='daotao.mucthuhocphi'
 				title='Chính sách học phí'
 				Form={FormMucThuHocPhi}
@@ -168,14 +197,28 @@ const MucThuHocPhiPage = () => {
 					</>,
 				]}
 			>
-				<FilterKhoaNganh notDefault>
-					<SelectNamHoc
-						isSetRecord={!recNamHoc?._id}
-						style={{ width: 200 }}
-						value={recNamHoc?._id}
-						onChange={(val) => setNamHoc(danhSachNamHoc.find((item) => item._id === val))}
-					/>
-				</FilterKhoaNganh>
+				<Space>
+					<FilterKhoaNganh notDefault>
+						<SelectNamHoc
+							isSetRecord={!recNamHoc?._id}
+							style={{ width: 200 }}
+							value={recNamHoc?._id}
+							onChange={(val) => setNamHoc(danhSachNamHoc.find((item) => item._id === val))}
+						/>
+						<SelectCoSoDaoTao
+							value={recCsdt?.ma}
+							onChange={(val) => setRecCsdt(dsCsdt.find((item) => item.ma === val))}
+							allowClear
+							style={{ width: 200 }}
+						/>
+						<SelectTinhChatCt
+							value={recTcct?.ma}
+							onChange={(val) => setRecTcct(dsTcct.find((item) => item.ma === val))}
+							allowClear
+							style={{ width: 200 }}
+						/>
+					</FilterKhoaNganh>
+				</Space>
 			</TableBase>
 
 			<ConfirmKhoiTao visibleForm={viewKhoiTao} setVisibleForm={setViewKhoiTao} onOk={() => getData()} />
