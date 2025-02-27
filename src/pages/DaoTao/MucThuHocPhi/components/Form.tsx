@@ -8,10 +8,10 @@ import { Button, Card, Col, Form, InputNumber, Row } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import SelectMucThu from '../../../TaiChinh/Thu/MucThu/components/Select';
+import SelectCoSoDaoTao from '../../CoSoDaoTao/Select';
 import SelectKhoaSinhVien from '../../KhoaSinhVien/Select';
 import SelectNganhCoSo from '../../Nganh/Select';
 import SelectTinhChatCt from '../../TinhChatChuongTrinh/Select';
-import SelectCoSoDaoTao from '../../CoSoDaoTao/Select';
 
 const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: string]: any }) => {
 	const [form] = Form.useForm();
@@ -66,7 +66,7 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 					</Col>
 
 					<Col span={12}>
-						<Form.Item name='maTinhChat' label='Tính chất ctdt' rules={[...rules.required]}>
+						<Form.Item name='maTinhChat' label='Tính chất CTDT' rules={[...rules.required]}>
 							<SelectTinhChatCt hideAll />
 						</Form.Item>
 					</Col>

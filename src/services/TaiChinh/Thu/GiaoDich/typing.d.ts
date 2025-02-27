@@ -11,6 +11,7 @@ declare module GiaoDich {
 	export interface IRecord extends IKhachHang, IChuyenVien {
 		_id: string;
 		billIdentityCode: string;
+		bill?: HoaDon.IRecord;
 		name: string;
 		idDotThu: string;
 		dotThu?: DotThu.IRecord;

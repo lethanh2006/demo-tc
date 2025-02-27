@@ -1,5 +1,5 @@
 import { Button, Card, Col, Divider, Form, Input, InputNumber, Row, Typography } from 'antd';
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { useModel } from 'umi';
 import _ from 'lodash';
@@ -7,7 +7,7 @@ import _ from 'lodash';
 const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any; [key: string]: any }) => {
 	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel, formSubmiting, setFormSubmiting } =
 		useModel('tochucnhansu.bangluong');
-  const [loading,setLoading]=useState<boolean>(false)
+	const [loading, setLoading] = useState<boolean>(false);
 	const [form] = Form.useForm();
 	const isHasSoTienCong = !!record?.soTienCongLaoDongTheoHopDong;
 	const luongSauOt = Form.useWatch('luongSauOt', form);
@@ -30,14 +30,14 @@ const FormBangLuong = (props: { idDonVi?: string; dataThang?: any; dataNam?: any
 		try {
 			if (loading) return;
 			setLoading(true);
-			 putModel(record?._id ?? '', { ...record, ...value }, getData).then(()=>{
-         setLoading(false)
-       });
+			putModel(record?._id ?? '', { ...record, ...value }, getData).then(() => {
+				setLoading(false);
+			});
 		} catch (e) {
 			console.log(e);
 		} finally {
 		}
-	},200);
+	}, 200);
 
 	useEffect(() => {
 		if (edit) {

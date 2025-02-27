@@ -66,10 +66,10 @@ const TrangChuPage = () => {
 				) : activeTabs === 'chi' ? (
 					<Row gutter={[16, 16]}>
 						<Col span={24}>
-							<CharThongKeKHHĐ />
+							<ChartLuong />
 						</Col>
 						<Col span={24}>
-							<ChartLuong />
+							<CharThongKeKHHĐ />
 						</Col>
 					</Row>
 				) : null}

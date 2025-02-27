@@ -8,6 +8,7 @@ export default () => {
 	const objInit = useInitModel<HoaDon.IBillItem>('bill-item');
 	const { setLoading } = objInit;
 	const [visibleThanhToan, setVisibleThanhToan] = useState<boolean>(false);
+	const [xemRutGonChiTiet, setXemRutGonChiTiet] = useState(false);
 	const [dataThongKe, setDataThongKe] = useState<HoaDon.TThongKeThu[]>([]);
 
 	const thongKeDashboardModel = async (
@@ -32,6 +33,8 @@ export default () => {
 	return {
 		...objInit,
 		visibleThanhToan,
+		xemRutGonChiTiet,
+		setXemRutGonChiTiet,
 		setVisibleThanhToan,
 		dataThongKe,
 		thongKeDashboardModel,

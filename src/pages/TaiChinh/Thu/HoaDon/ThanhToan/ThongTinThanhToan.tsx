@@ -2,7 +2,7 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { AppstoreAddOutlined, ContainerOutlined } from '@ant-design/icons';
-import { Button, Card, Col, Descriptions, Modal, Row, Space, Tabs, Tag } from 'antd';
+import { Button, Card, Checkbox, Col, Descriptions, Modal, Row, Space, Tabs, Tag } from 'antd';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
@@ -14,7 +14,8 @@ import LichSuThanhToan from './LichSuThanhToan';
 const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData: () => void }) => {
 	const { setVisible, getData } = props;
 	const { record } = useModel('thu.hoadon');
-	const { selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan } = useModel('thu.hoadonchitiet');
+	const { selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan, xemRutGonChiTiet, setXemRutGonChiTiet } =
+		useModel('thu.hoadonchitiet');
 	const [activeTab, setActiveTab] = useState('1');
 	const [visibleUuDai, setVisibleUuDai] = useState<boolean>(false);
 
@@ -113,6 +114,10 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 								<ButtonExtend onClick={() => setVisibleUuDai(true)} icon={<ContainerOutlined />}>
 									Áp dụng ưu đãi
 								</ButtonExtend>
+
+								<Checkbox checked={xemRutGonChiTiet} onChange={(e) => setXemRutGonChiTiet(e.target.checked)}>
+									Rút gọn
+								</Checkbox>
 							</Space>
 
 							<FormItemHoaDonChiTiet isThanhToan />
