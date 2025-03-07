@@ -18,5 +18,5 @@ export async function thongKeKhoanThuChiTiet(dto: {
 }
 
 export async function ketThucDotThu(idDotThu: string) {
-	return axios.post(`${ip3}/dot-thu/${idDotThu}/ket-thuc`);
+	return axios.put(`${ip3}/dot-thu/${idDotThu}/ket-thuc`);
 }
