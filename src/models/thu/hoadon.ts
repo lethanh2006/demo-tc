@@ -26,8 +26,8 @@ export default () => {
 	const [dataThongKe, setDataThongKe] = useState<HoaDon.IThongKeHoaDonDienTu>();
 	// Hóa đơn điện tử
 	const [loadingThongKe, setLoadingThongKe] = useState<boolean>(false);
-	const [typeHoaDienDienTu, setTypeHoaDienDienTu] = useState<'hoan-thanh' | 'doi-soat'>('hoan-thanh');
-	const [currentDate, setCurrentDate] = useState(moment().subtract(1, 'd').toISOString());
+	const [typeHoaDienDienTu, setTypeHoaDienDienTu] = useState<'hoan-thanh' | 'doi-soat'>('doi-soat');
+	const [currentDate, setCurrentDate] = useState(moment().toISOString());
 
 	const thongKeDotThuModel = async (idDotThu: string, condition?: HoaDon.TCondition): Promise<HoaDon.TThongKeThu> => {
 		setLoading(true);
