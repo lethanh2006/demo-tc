@@ -169,12 +169,19 @@ export default () => {
 		}
 	};
 
-	const capNhatHoaDonModel = async (ngay: string) => {
+	/**
+	 * Cập nhật thông tin hóa đơn theo ngày hoàn thành phiếu thu / ngày đối soát giao dịch
+	 * @param ngay format: `DD-MM-YYYY`
+	 * @param theoNgayDoiSoat Theo ngày đối soát?
+	 * @returns
+	 */
+	const capNhatHoaDonModel = async (ngay: string, theoNgayDoiSoat?: boolean) => {
 		if (formSubmiting) return Promise.reject('Form submiting');
 		setFormSubmiting(true);
 
 		try {
-			const res = await capNhatHoaDonDienTu(ngay);
+			const res = await capNhatHoaDonDienTu(ngay, theoNgayDoiSoat ? { theoNgayDoiSoat: '1' } : undefined);
+			message.success('Cập nhật thành công');
 			return res.data?.data;
 		} catch (err) {
 			return Promise.reject(err);

@@ -83,7 +83,7 @@ const HoaDonDienTuPage = () => {
 
 	const onKhoiTao = () => {
 		if (currentDate)
-			capNhatHoaDonModel(moment(currentDate).startOf('D').format('DD-MM-YYYY'))
+			capNhatHoaDonModel(moment(currentDate).startOf('D').format('DD-MM-YYYY'), typeHoaDienDienTu === 'doi-soat')
 				.then(() => {
 					getAllData();
 				})
@@ -303,11 +303,9 @@ const HoaDonDienTuPage = () => {
 						/>
 						<MyDatePicker value={currentDate as any} onChange={(val: any) => setCurrentDate(val)} />
 
-						{typeHoaDienDienTu === 'hoan-thanh' ? (
-							<ButtonExtend icon={<ReloadOutlined />} onClick={onKhoiTao} loading={formSubmiting}>
-								Cập nhật thông tin hóa đơn
-							</ButtonExtend>
-						) : null}
+						<ButtonExtend icon={<ReloadOutlined />} onClick={onKhoiTao} loading={formSubmiting}>
+							Cập nhật thông tin hóa đơn
+						</ButtonExtend>
 					</FilterHocKy>
 				</div>
 
