@@ -184,7 +184,7 @@ const ChiTietHoaDonDienTu = () => {
 									<b>{inputFormat(item?.tongTien ?? 0)} VNĐ</b>
 								</Descriptions.Item>
 								<Descriptions.Item label='Bằng chữ' span={2}>
-									<b>{numberToVietnameseWords(item?.tongTien ?? 0)}</b>
+									<b>{numberToVietnameseWords(item?.tongTien ?? 0, true)} Đồng</b>
 								</Descriptions.Item>
 							</Descriptions>
 

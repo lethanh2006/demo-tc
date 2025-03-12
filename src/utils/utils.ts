@@ -356,7 +356,7 @@ export const disabledRangeTime = (current: Moment, type: 'start' | 'end', hour: 
 				disabledHours: () => range(0, Number(hour)),
 				disabledMinutes: () => range(0, hour === current.format('HH') ? Number(minute) : 0),
 				disabledSeconds: () => [55, 56],
-			}
+		  }
 		: {};
 };
 
@@ -369,54 +369,6 @@ export const tienVietNamRutGon = (amount: number, suffix = ' VND') => {
 	if (amount >= 1e9) return `${Math.round((amount / 1e9) * 100) / 100} tỉ${suffix}`;
 	if (amount >= 1e6) return `${Math.round((amount / 1e6) * 100) / 100} triệu${suffix}`;
 	else return tienVietNam(amount);
-};
-
-/**
- * Hiển thị số tiền bằng chữ
- * @param num
- * @returns
- */
-export const numberToVietnameseWords = (num: number): string => {
-	const units = ['', 'nghìn', 'triệu', 'tỷ', 'nghìn tỷ'];
-	const digits = ['', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
-
-	const readThreeDigits = (n: number): string => {
-		let str = '';
-		const hundred = Math.floor(n / 100);
-		const ten = Math.floor((n % 100) / 10);
-		const unit = n % 10;
-
-		if (hundred) str += `${digits[hundred]} trăm `;
-		if (ten > 1) str += `${digits[ten]} mươi `;
-		else if (ten === 1) str += 'mười ';
-
-		if (unit > 0) {
-			if (ten === 0 && hundred > 0) str += 'lẻ ';
-			if (unit === 1 && ten > 1) str += 'mốt';
-			else if (unit === 5 && ten > 0) str += 'lăm';
-			else str += digits[unit];
-		}
-
-		return str.trim();
-	};
-
-	if (num === 0) return 'Không đồng';
-	let result = '';
-	let i = 0;
-
-	while (num > 0) {
-		const chunk = num % 1000;
-		if (chunk > 0) {
-			result = `${readThreeDigits(chunk)} ${units[i]} ` + result;
-		}
-		// eslint-disable-next-line no-param-reassign
-		num = Math.floor(num / 1000);
-		i++;
-	}
-
-	// Viết hoa chữ cái đầu
-	const finalResult = (result.trim() + ' đồng').replace(/^\w/, (c) => c.toUpperCase());
-	return finalResult;
 };
 
 export const b64toBlob = (b64Data?: string, contentType = '', sliceSize = 512) => {
