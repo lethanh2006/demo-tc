@@ -263,14 +263,15 @@ const HoaDonDienTuPage = () => {
 						icon={<FileProtectOutlined />}
 						onClick={onPhatHanh}
 						disabled={
-							dataThongKe?.tongBill === dataThongKe?.tongDaPhatHanh || (!recDotThu?._id && !selectedIds?.length)
+							dataThongKe?.tongBill === dataThongKe?.tongDaPhatHanh
+							// || (!recDotThu?._id && !selectedIds?.length)
 						}
 						tooltip={
 							dataThongKe?.tongBill === dataThongKe?.tongDaPhatHanh
 								? 'Đã phát hành tất cả hóa đơn'
-								: !recDotThu?._id && !selectedIds?.length
-								? 'Chưa chọn Đợt thu hoặc Phiếu thu nào để xuất hóa đơn'
-								: undefined
+								: // : !recDotThu?._id && !selectedIds?.length
+								  // ? 'Chưa chọn Đợt thu hoặc Phiếu thu nào để xuất hóa đơn'
+								  undefined
 						}
 					>
 						Phát hành hóa đơn ({selectedIds?.length || 'Tất cả'})
