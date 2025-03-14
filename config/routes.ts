@@ -329,12 +329,32 @@
 
 	// THONG BAO
 	{
-		name: 'ThongBao',
-		path: '/thong-bao',
+		name: 'TuongTac',
 		icon: 'bell',
-		component: './ThongBao',
+		path: '/tuong-tac',
 		access: 'accessFilter',
 		maChucNang: 'tai-chinh|thong-bao',
+		routes: [
+			// {
+			// 	name: 'Tags',
+			// 	icon: 'bell',
+			// 	path: './tags',
+			// 	component: './ThongBao/Tags',
+			// },
+			{
+				name: 'ThongBao',
+				icon: 'bell',
+				path: './thong-bao',
+				component: './ThongBao',
+			},
+
+			{
+				name: 'GuiEmail',
+				icon: 'bell',
+				path: './gui-email',
+				component: './ThongBao/ThongBaoEmail.tsx',
+			},
+		],
 	},
 
 	// {

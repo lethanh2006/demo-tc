@@ -14,8 +14,9 @@ const SelectLopHocPhanDebounce = (props: {
 	multiple?: boolean;
 	disabled?: boolean;
 	selectMa?: boolean;
+	allowClear?: boolean;
 }) => {
-	const { value, onChange, multiple, disabled, selectMa } = props;
+	const { value, onChange, multiple, disabled, selectMa, allowClear } = props;
 	const { danhSach, filters, setFilters, getModel, loading } = useModel('daotao.lophocphan');
 
 	useEffect(() => {
@@ -51,6 +52,7 @@ const SelectLopHocPhanDebounce = (props: {
 	return (
 		<div style={{ display: 'flex', gap: 8 }}>
 			<Select
+				allowClear={allowClear}
 				mode={multiple ? 'multiple' : undefined}
 				value={value}
 				onChange={onChange}
