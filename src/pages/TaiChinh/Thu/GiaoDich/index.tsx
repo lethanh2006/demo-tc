@@ -240,7 +240,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			render: (val, rec) => (
 				<>
 					<ButtonExtend
-						disabled={rec.status !== ETransactionStatus.CANCEL}
+						disabled={rec.status === ETransactionStatus.SUCCESS}
 						icon={<SwapOutlined />}
 						tooltip='Gạch nợ giao dịch'
 						type='link'
