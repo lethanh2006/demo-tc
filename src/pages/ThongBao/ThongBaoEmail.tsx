@@ -5,7 +5,7 @@ import TabViewThongBao from './TabViewThongBao';
 const ThongBaoEmailPage = () => {
 	return (
 		<Card title='Thông báo Email'>
-			<TabViewThongBao notiType={NotificationType.EMAIL} />;
+			<TabViewThongBao notiType={NotificationType.EMAIL} />
 		</Card>
 	);
 };
