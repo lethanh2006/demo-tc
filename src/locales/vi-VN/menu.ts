@@ -56,7 +56,10 @@ export default {
 	'menu.QuanLyDon': 'Dịch vụ hành chính',
 	'menu.QuanLyDon.XuLy': 'Xử lý',
 
-	'menu.ThongBao': 'Thông báo',
+	'menu.TuongTac': 'Thông báo',
+	'menu.TuongTac.ThongBao': 'Thông báo ứng dụng',
+	'menu.TuongTac.Tags': 'Nhãn dán thông báo',
+	'menu.TuongTac.GuiEmail': 'Thông báo email',
 
 	'menu.DanhMuc': 'Danh mục',
 	'menu.DanhMuc.BangLuong': 'Danh mục lương',

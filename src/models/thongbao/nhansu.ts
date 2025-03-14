@@ -1,8 +1,8 @@
 import { EOperatorType } from '@/components/Table/constant';
 import type { TFilter } from '@/components/Table/typing';
 import { postReceiver } from '@/services/ThongBao';
-import { EVaiTroKhaoSat } from '@/services/ThongBao/constant';
 import { type ThongBao } from '@/services/ThongBao/typing';
+import { EVaiTroBieuMau } from '@/services/TienIch/constant';
 import { ETrangThaiNhanSu } from '@/services/ToChucNhanSu/constant';
 import { useState } from 'react';
 
@@ -14,14 +14,14 @@ export default () => {
 	const [limit, setLimit] = useState<number>(10);
 	const [total, setTotal] = useState<number>(0);
 	const [filters, setFilters] = useState<TFilter<ThongBao.IUser>[]>([
+		{ field: 'trangThai', values: [ETrangThaiNhanSu.DANG_LAM_VIEC], operator: EOperatorType.INCLUDE },
 		// Nên để mặc đinh trang thái nhân sự là Đang làm việc
-		{ field: 'trangThaiLamViec', operator: EOperatorType.INCLUDE, values: [ETrangThaiNhanSu.DANG_LAM_VIEC] },
 	]);
 
 	const getModel = async (danhSachDoiTuong?: Record<string, string[]>): Promise<ThongBao.IUser[]> => {
 		setLoading(true);
 		try {
-			const payload = { role: EVaiTroKhaoSat.NHAN_VIEN, ...(danhSachDoiTuong ?? {}) };
+			const payload = { role: EVaiTroBieuMau.NHAN_VIEN, ...(danhSachDoiTuong ?? {}) };
 			const params = {
 				page,
 				limit,
@@ -42,7 +42,7 @@ export default () => {
 	const getCanBoChuChotModel = async (danhSachDoiTuong?: Record<string, string[]>): Promise<ThongBao.IUser[]> => {
 		setLoading(true);
 		try {
-			const payload = { role: EVaiTroKhaoSat.NHAN_VIEN, canBoChuChot: true, ...(danhSachDoiTuong ?? {}) };
+			const payload = { role: EVaiTroBieuMau.NHAN_VIEN, canBoChuChot: true, ...(danhSachDoiTuong ?? {}) };
 			const params = {
 				page,
 				limit: 150,

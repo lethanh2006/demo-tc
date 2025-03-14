@@ -1,10 +1,12 @@
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
+import { colorTrangThaiHocSv, type ETrangThaiHocSv } from '@/services/DaoTao/constant';
 import { EReceiverType, EVaiTroKhaoSat } from '@/services/ThongBao/constant';
 import { type ThongBao } from '@/services/ThongBao/typing';
+import { type ETrangThaiNhanSu, MapColorETrangThaiNhanSu } from '@/services/ToChucNhanSu/constant';
 import { ImportOutlined } from '@ant-design/icons';
-import { Checkbox, Col, Empty, Row } from 'antd';
+import { Checkbox, Col, Empty, Row, Tag } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
@@ -114,7 +116,7 @@ const TableSelectUser = (props: {
 					width: 120,
 					// filterType: 'select',
 					// filterData: Object.values(ETrangThaiHocSv),
-					// render: (val, rec) => <Tag color={colorTrangThaiHocSv[val as ETrangThaiHocSv]}>{val}</Tag>,
+					render: (val, rec) => <Tag color={colorTrangThaiHocSv[val as ETrangThaiHocSv]}>{val}</Tag>,
 					onCell,
 			  }
 			: {
@@ -124,7 +126,7 @@ const TableSelectUser = (props: {
 					width: 120,
 					// filterType: 'select',
 					// filterData: Object.values(ETrangThaiNhanSu),
-					// render: (val, rec) => <Tag color={MapColorETrangThaiNhanSu[val as ETrangThaiNhanSu]}>{val}</Tag>,
+					render: (val, rec) => <Tag color={MapColorETrangThaiNhanSu[val as ETrangThaiNhanSu]}>{val}</Tag>,
 					onCell,
 			  },
 	];

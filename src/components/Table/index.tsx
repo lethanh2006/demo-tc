@@ -88,8 +88,8 @@ const TableBase = (props: TableBaseProps) => {
 		return () => {
 			if (props.noCleanUp !== true) {
 				// setCondition(undefined);
-				setFilters(initFilter);
-				setSelectedIds(undefined);
+				setFilters?.(initFilter);
+				setSelectedIds?.(undefined);
 				// setSort(undefined);
 			}
 		};

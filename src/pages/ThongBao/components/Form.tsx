@@ -2,6 +2,11 @@ import FormWaiting from '@/components/Loading/FormWaiting';
 import MyDatePicker from '@/components/MyDatePicker';
 import TinyEditor from '@/components/TinyEditor';
 import UploadFile from '@/components/Upload/UploadFile';
+import SelectKhoaSinhVien from '@/pages/DaoTao/KhoaSinhVien/Select';
+import SelectLopHanhChinhDebounce from '@/pages/DaoTao/LopHanhChinh/SelectDebounce';
+import SelectLopHocPhanDebounce from '@/pages/DaoTao/LopHocPhan/SelectDebounce';
+import SelectNganhCoSo from '@/pages/DaoTao/Nganh/Select';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 import {
 	EReceiverType,
 	EVaiTroKhaoSat,
@@ -18,13 +23,9 @@ import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, message, Modal, Row, Segmented, Select, Tabs } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
+import SelectTag from '../Tags/components/Select';
 import GroupTagVaiTro from './GroupTagVaiTro';
 import TableSelectUser from './TableSelect';
-import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
-import SelectKhoaSinhVien from '@/pages/DaoTao/KhoaSinhVien/Select';
-import SelectLopHanhChinhDebounce from '@/pages/DaoTao/LopHanhChinh/SelectDebounce';
-import SelectLopHocPhanDebounce from '@/pages/DaoTao/LopHocPhan/SelectDebounce';
-import SelectNganhCoSo from '@/pages/DaoTao/Nganh/Select';
 
 const FormThongBao = (props: any) => {
 	const { title, getData, notiType } = props;
@@ -133,7 +134,7 @@ const FormThongBao = (props: any) => {
 							{notiType === NotificationType.EMAIL && (
 								<Col span={12}>
 									<Form.Item name='idTagEmail' label='Nhãn dán' rules={[...rules.required]}>
-										{/* <SelectTag />  Tùy chỉnh trong từng phân hệ */}
+										<SelectTag />
 									</Form.Item>
 								</Col>
 							)}
@@ -195,7 +196,6 @@ const FormThongBao = (props: any) => {
 						<Col span={24} md={8}>
 							<Form.Item name='loaiNguoiDung' label='Danh sách người dùng'>
 								<Segmented
-									onChange={() => setDanhSachNhanSu([])}
 									options={[
 										{ value: EReceiverType.All, label: 'Tất cả' },
 										{ value: EReceiverType.User, label: 'Người dùng cụ thể' },
@@ -210,15 +210,15 @@ const FormThongBao = (props: any) => {
 						<Col span={24}>
 							<Form.Item name='danhSachDoiTuong' label={LoaiDoiTuongThongBao[receiverType]} rules={[...rules.required]}>
 								{receiverType === EReceiverType.Khoa ? (
-									<SelectDonVi multiple />
+									<SelectDonVi multiple allowClear />
 								) : receiverType === EReceiverType.KhoaSinhVien ? (
-									<SelectKhoaSinhVien multiple />
+									<SelectKhoaSinhVien multiple allowClear />
 								) : receiverType === EReceiverType.LopHanhChinh ? (
-									<SelectLopHanhChinhDebounce multiple />
+									<SelectLopHanhChinhDebounce multiple selectMa allowClear />
 								) : receiverType === EReceiverType.LopHocPhan ? (
-									<SelectLopHocPhanDebounce multiple />
+									<SelectLopHocPhanDebounce multiple selectMa allowClear />
 								) : receiverType === EReceiverType.Nganh ? (
-									<SelectNganhCoSo multiple />
+									<SelectNganhCoSo multiple allowClear />
 								) : null}
 							</Form.Item>
 						</Col>
