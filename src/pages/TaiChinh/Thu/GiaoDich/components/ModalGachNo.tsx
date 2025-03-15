@@ -42,16 +42,20 @@ const ModalGachNo = (props: { visible: boolean; setVisible: (val: boolean) => vo
 						flexDirection: 'column',
 						gap: 8,
 						alignItems: 'center',
-						marginBottom: 24,
+						marginBottom: 12,
 					}}
 				>
 					<div style={{ fontSize: 48 }} className='text-success'>
 						<CheckCircleOutlined />
 					</div>
 					<div style={{ textAlign: 'center' }}>Xác nhận gạch nợ giao dịch?</div>
-					<div>
-						<i style={{ color: 'red' }}>Chú ý: Hãy kiểm tra kỹ đối soát ngân hàng trước khi gạch nợ giao dịch !</i>
-					</div>
+				</div>
+				<div style={{ marginBottom: 24 }}>
+					Trong một số trường hợp, phía ngân hàng không thực hiện gọi lệnh gạch nợ về hệ thống, thông tin giao dịch trên
+					hệ thống vẫn là &quot;Đang thực hiện&quot; hoặc &quot;Đã hủy&quot;. Sau khi xác nhận tiền đã về ngân hàng,
+					chuyên viên kế toán thực hiện <b>Gạch nợ thủ công</b> cho giao dịch tương ứng.
+					<br />
+					<i style={{ color: 'red' }}>Chú ý: Hãy kiểm tra kỹ đối soát ngân hàng trước khi gạch nợ giao dịch!</i>
 				</div>
 
 				<Form.Item label='Ghi chú' name='ghiChu' rules={[...rules.required, ...rules.text, ...rules.length(200)]}>

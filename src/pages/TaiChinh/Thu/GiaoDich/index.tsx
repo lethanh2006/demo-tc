@@ -234,21 +234,24 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		{ title: 'Ngân hàng', dataIndex: 'bankName', width: 80, filterType: 'string' },
 		{
 			title: 'Thao tác',
-			width: 90,
+			width: isHoanTien || kieuThanhToan === ETransactionType.REFUND ? 60 : 90,
 			align: 'center',
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
-					<ButtonExtend
-						disabled={rec.status === ETransactionStatus.SUCCESS}
-						icon={<SwapOutlined />}
-						tooltip='Gạch nợ giao dịch'
-						type='link'
-						onClick={() => {
-							setRecord(rec);
-							setVisibleGachNo(true);
-						}}
-					/>
+					{!isHoanTien && kieuThanhToan !== ETransactionType.REFUND ? (
+						<ButtonExtend
+							disabled={rec.status === ETransactionStatus.SUCCESS || rec.type !== ETransactionType.DEPOSIT}
+							icon={<SwapOutlined />}
+							tooltip='Gạch nợ giao dịch'
+							type='link'
+							onClick={() => {
+								setRecord(rec);
+								setVisibleGachNo(true);
+							}}
+						/>
+					) : null}
+
 					{rec.type === ETransactionType.DEPOSIT && rec.isManual ? (
 						<ButtonExtend
 							disabled={rec.status === ETransactionStatus.CANCEL}
