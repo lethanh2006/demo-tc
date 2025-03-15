@@ -47,6 +47,7 @@ const HoaDonDienTuPage = () => {
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visiblePhatHanh, setVisiblePhatHanh] = useState<boolean>(false);
 	const [locChenhLech, setLocChenhLech] = useState<boolean>(false);
+	const [loaiXuatHd, setloaiXuatHd] = useState<string>('all');
 	const [trangThaiPhatHanh, setTrangThaiPhatHanh] = useState<string>('1');
 	const [visibleCauHinh, setVisibleCauHinh] = useState<boolean>(false);
 
@@ -59,6 +60,8 @@ const HoaDonDienTuPage = () => {
 				// thongTinHoaDon: { $exist: true },
 				phatHanh: trangThaiPhatHanh === '2' ? false : trangThaiPhatHanh === '3' ? true : undefined,
 				soTienChenhLech: locChenhLech ? { $ne: 0 } : undefined,
+				choPhepXuatNhap: loaiXuatHd === 'nhap' ? true : undefined,
+				choPhepXuatTrucTiep: loaiXuatHd === 'tructiep' ? true : undefined,
 			},
 			undefined,
 			undefined,
@@ -230,7 +233,16 @@ const HoaDonDienTuPage = () => {
 				columns={columns}
 				getData={getData}
 				buttons={{ create: false }}
-				dependencies={[page, limit, recDotThu?._id, currentDate, trangThaiPhatHanh, locChenhLech, typeHoaDienDienTu]}
+				dependencies={[
+					page,
+					limit,
+					recDotThu?._id,
+					currentDate,
+					trangThaiPhatHanh,
+					locChenhLech,
+					typeHoaDienDienTu,
+					loaiXuatHd,
+				]}
 				modelName='thu.hoadon'
 				hideCard
 				Form={View}
@@ -243,6 +255,17 @@ const HoaDonDienTuPage = () => {
 				}}
 				otherProps={{ rowKey: (rec: HoaDon.IRecord) => rec._id }}
 				otherButtons={[
+					<Select
+						key='loai'
+						value={loaiXuatHd}
+						onChange={(val) => setloaiXuatHd(val)}
+						options={[
+							{ key: 'all', value: 'all', label: 'Tất cả hóa đơn' },
+							{ key: 'nhap', value: 'nhap', label: 'Hóa đơn xuất nháp' },
+							{ key: 'tructiep', value: 'tructiep', label: 'Hóa đơn xuất trực tiếp' },
+						]}
+						style={{ width: 200 }}
+					/>,
 					<Segmented
 						key='filter'
 						value={trangThaiPhatHanh}

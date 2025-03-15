@@ -133,6 +133,8 @@ export default () => {
 			ngay: string;
 			listId?: string[] | null;
 			idDotThu?: string;
+			ngayHienTai?: string;
+			ngayDoiSoat?: string;
 		},
 		getData?: () => void,
 	): Promise<unknown> => {
