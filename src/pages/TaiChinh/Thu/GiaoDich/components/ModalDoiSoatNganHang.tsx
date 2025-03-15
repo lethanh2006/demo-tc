@@ -7,7 +7,7 @@ import { doiSoatNganHang, xemTruocDoiSoatNganHang } from '@/services/TaiChinh/Th
 import rules from '@/utils/rules';
 import { genExcelFile, inputFormat, resetFieldsForm } from '@/utils/utils';
 import { DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
-import { Button, Checkbox, Col, Form, Modal, Row, Spin, Tag, Tooltip } from 'antd';
+import { Button, Card, Checkbox, Col, Form, Modal, Row, Spin, Tag, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
@@ -21,7 +21,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 
 	useEffect(() => {
 		if (!visible) {
-			resetFieldsForm(form);
+			resetFieldsForm(form, { luuDoiSoat: true });
 			setDataResult([]);
 		}
 	}, [visible]);
@@ -123,7 +123,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 					</Col>
 
 					<Col span={24}>
-						<Form.Item name='luuDoiSoat' valuePropName='checked' initialValue={false}>
+						<Form.Item name='luuDoiSoat' valuePropName='checked' initialValue={true}>
 							<Checkbox>
 								Lưu lịch sử đối soát với các giao dịch thành công{' '}
 								<Tooltip title='Dùng để tính tổng tiền thu được trong ngày khi xuất Hóa đơn điện tử'>
@@ -146,7 +146,75 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 
 	const contentResult = () => (
 		<>
+			<Row gutter={[8, 8]} style={{ marginBottom: 12 }}>
+				{/* <Col span={24} md={6}>
+					<Card className='card-stat-small'>
+						<span className='num'>{dataResult.length ?? 0}</span>
+						<span>Tổng giao dịch</span>
+					</Card>
+				</Col> */}
+				<Col span={24} md={6}>
+					<Card className='card-stat-small'>
+						<span className='num'>{dataResult.filter((i) => !!i['Mã giao dịch']).length}</span>
+						<span>GD có thông tin trên hệ thống</span>
+					</Card>
+				</Col>
+				<Col span={24} md={6}>
+					<Card className='card-stat-small'>
+						<span className='num' style={{ color: 'green' }}>
+							{dataResult.filter((i) => i['Trạng thái thanh toán'] === ETransactionStatus.SUCCESS).length}
+						</span>
+						<span>GD thành công</span>
+					</Card>
+				</Col>
+				<Col span={24} md={6}>
+					<Card className='card-stat-small'>
+						<span className='num' style={{ color: 'blue' }}>
+							{dataResult.filter((i) => i['Trạng thái thanh toán'] === ETransactionStatus.PENDING).length}
+						</span>
+						<span>GD chưa thành công</span>
+					</Card>
+				</Col>
+				<Col span={24} md={6}>
+					<Card className='card-stat-small'>
+						<span className='num' style={{ color: 'orange' }}>
+							{dataResult.filter((i) => i['Trạng thái thanh toán'] === ETransactionStatus.CANCEL).length}
+						</span>
+						<span>GD đã hủy</span>
+					</Card>
+				</Col>
+			</Row>
+
 			<TableStaticData data={dataResult} columns={columns} addStt size='small' hasTotal />
+
+			<div>
+				<b className='text-error'>CHÚ THÍCH:</b>
+				<br />
+				<ul>
+					<li>
+						<u>Giao dịch có thông tin trên hệ thống</u>: Những giao dịch mà sinh viên/người dùng thực hiện thông qua hệ
+						thống Thanh toán Không tiền mặt (quét QR). Những giao dịch khác có thể do sinh viên tự chuyển khoản hoặc
+						những khoản thu khác của đơn vị.
+					</li>
+					<li>
+						<u>Giao dịch thành công</u>: Đã được ngân hàng gọi lệnh gạch nợ và cập nhật trạng thái &quot;Thành
+						công&quot; trên hệ thống.
+					</li>
+					<li>
+						<u>Giao dịch chưa thành công</u>: Ngân hàng chưa thực hiện gạch nợ về hệ thống.
+					</li>
+					<li>
+						<u>Giao dịch đã hủy</u>: Trường hợp sinh viên đã quét mã QR, đã thanh toán thành công nhưng lại chủ động ấn
+						Hủy giao dịch. Ngoài ra với những giao dịch chưa thành công, hệ thống sẽ tự động HỦY sau 1 khoảng thời gian
+						nhất định.
+					</li>
+					<li>
+						Đối với các giao dịch chưa thành công hoặc đã hủy, chuyên viên kế toán vui lòng kiểm tra lại dữ liệu từ phía
+						ngân hàng, so sánh với dữ liệu trên hệ thống. Trường hợp xác nhận tiền đã về ngân hàng, chuyên viên thực
+						hiện <b>Gạch nợ thủ công</b> những giao dịch này để đảm bảo sự đồng nhất trên hệ thống.
+					</li>
+				</ul>
+			</div>
 
 			<div className='form-footer'>
 				<Button icon={<DownloadOutlined />} onClick={() => onDownloadResult()} type='primary' loading={loading}>
