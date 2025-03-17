@@ -174,16 +174,7 @@ export default () => {
 		}
 	};
 
-	const chuyenVienGachNoModel = async (
-		payload: {
-			identityCode: string;
-			amount: number;
-			ghiChu: string;
-			bankName: 'agribank' | 'bidv';
-			transactionDate: Date;
-		},
-		getData?: () => void,
-	): Promise<unknown> => {
+	const chuyenVienGachNoModel = async (payload: GiaoDich.TAdminPayBill, getData?: () => void): Promise<unknown> => {
 		if (formSubmiting) return Promise.reject('form submiting');
 		setFormSubmiting(true);
 

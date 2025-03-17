@@ -122,4 +122,12 @@ declare module GiaoDich {
 		maNganHang?: string;
 		urlHuongDanThanhToan?: string;
 	};
+
+	export type TAdminPayBill = {
+		identityCode: string;
+		amount: number;
+		ghiChu: string;
+		bankName: 'agribank' | 'bidv';
+		transactionDate: Date;
+	};
 }

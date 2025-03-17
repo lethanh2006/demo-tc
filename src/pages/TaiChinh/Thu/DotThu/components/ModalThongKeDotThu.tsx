@@ -20,7 +20,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 	}, [visible]);
 
 	return (
-		<Modal title='Thống kê đợt thu' visible={visible} onCancel={() => setVisible(false)} footer={null} width={1100}>
+		<Modal title='Thống kê đợt thu' visible={visible} onCancel={() => setVisible(false)} footer={null} width={1200}>
 			{!recordDotThu?._id ? (
 				<Empty />
 			) : (
