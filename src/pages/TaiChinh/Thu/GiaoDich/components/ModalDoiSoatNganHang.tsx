@@ -61,24 +61,37 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 			filterType: 'string',
 		},
 		{
-			title: 'TT thanh toán trên hệ thống',
-			dataIndex: 'Trạng thái thanh toán',
-			width: 140,
-			align: 'center',
-			filterType: 'select',
-			filterData: Object.values(ETransactionStatus)?.map((val) => ({
-				label: transactionStatus[val],
-				value: val,
-			})),
-			render: (val: ETransactionStatus) => (
-				<Tag color={colorTransactionStatus[val]}>{transactionStatus[val] ?? ''}</Tag>
-			),
-		},
-		{
-			title: 'Tên sản phẩm',
-			dataIndex: 'Tên sản phẩm',
-			width: 220,
-			render: (val) => val && <ExpandText>{val}</ExpandText>,
+			title: 'Thông tin trên hệ thống',
+			width: 480,
+			children: [
+				{
+					title: 'Mã GD',
+					dataIndex: 'Mã giao dịch',
+					align: 'center',
+					width: 120,
+					filterType: 'string',
+				},
+				{
+					title: 'Trạng thái thanh toán',
+					dataIndex: 'Trạng thái thanh toán',
+					width: 140,
+					align: 'center',
+					filterType: 'select',
+					filterData: Object.values(ETransactionStatus)?.map((val) => ({
+						label: transactionStatus[val],
+						value: val,
+					})),
+					render: (val: ETransactionStatus) => (
+						<Tag color={colorTransactionStatus[val]}>{transactionStatus[val] ?? ''}</Tag>
+					),
+				},
+				{
+					title: 'Tên sản phẩm',
+					dataIndex: 'Tên sản phẩm',
+					width: 220,
+					render: (val) => val && <ExpandText>{val}</ExpandText>,
+				},
+			],
 		},
 	];
 
