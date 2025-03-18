@@ -1,3 +1,5 @@
+import { ETagColor } from '../base/constant';
+
 export enum EDinhKy {
 	THANG = 'Tháng',
 	QUY = 'Quý',
@@ -240,4 +242,16 @@ export const colorTrangThaiHoaDonDienTu: Record<ETrangThaiHoaDonDienTu, string> 
 	[ETrangThaiHoaDonDienTu.DA_PHAT_HANH]: 'green',
 	[ETrangThaiHoaDonDienTu.HUY]: 'default',
 	[ETrangThaiHoaDonDienTu.PHATHANHTHATBAI]: 'red',
+};
+
+export enum ETrangThaiXuLyHoaDonDienTu {
+	CHUA_TAO = 'Chưa tạo',
+	CHUA_XU_LY = 'Chưa xử lý',
+	DA_XU_LY = 'Đã xử lý',
+}
+
+export const colorTrangThaiXuLyHoaDonDienTu: Record<ETrangThaiXuLyHoaDonDienTu, ETagColor> = {
+	[ETrangThaiXuLyHoaDonDienTu.CHUA_TAO]: ETagColor.DEFAULT,
+	[ETrangThaiXuLyHoaDonDienTu.CHUA_XU_LY]: ETagColor.ORANGE,
+	[ETrangThaiXuLyHoaDonDienTu.DA_XU_LY]: ETagColor.GREEN,
 };

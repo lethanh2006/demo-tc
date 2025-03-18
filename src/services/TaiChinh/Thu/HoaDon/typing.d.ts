@@ -1,6 +1,10 @@
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
-import type { NganhDaoTao } from '@/services/DaoTao/Nganh/typing';
-import type { ELoaiXuatHoaDonDienTu, EMaTrangThaiThanhToan, ETrangThaiHoaDonDienTu } from '../../constant';
+import type {
+	ELoaiXuatHoaDonDienTu,
+	EMaTrangThaiThanhToan,
+	ETrangThaiHoaDonDienTu,
+	ETrangThaiXuLyHoaDonDienTu,
+} from '../../constant';
 import type { DotThu } from '../DotThu/typings';
 import type { KhoanThu } from '../KhoanThu/typings';
 
@@ -52,8 +56,11 @@ declare module HoaDon {
 		ssoIdNguoiXuat?: string;
 		hoTenNguoiXuat?: string;
 		ngayXuat?: string;
-		daXuLy?: boolean;
-		phatHanh?: boolean;
+
+		// daXuLy?: boolean;
+		// phatHanh?: boolean;
+
+		trangThaiXuLy?: ETrangThaiXuLyHoaDonDienTu;
 		choPhepXuatTrucTiep?: boolean;
 		choPhepXuatNhap?: boolean;
 		huyXuat?: boolean;

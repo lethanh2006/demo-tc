@@ -5,7 +5,11 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import { type IColumn } from '@/components/Table/typing';
 import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
-import { EMaTrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import {
+	colorTrangThaiXuLyHoaDonDienTu,
+	EMaTrangThaiThanhToan,
+	ETrangThaiXuLyHoaDonDienTu,
+} from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import {
 	EyeOutlined,
@@ -14,7 +18,7 @@ import {
 	SettingOutlined,
 	UnorderedListOutlined,
 } from '@ant-design/icons';
-import { Card, Checkbox, Modal, Segmented, Select } from 'antd';
+import { Card, Checkbox, Modal, Segmented, Select, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -48,7 +52,7 @@ const HoaDonDienTuPage = () => {
 	const [visiblePhatHanh, setVisiblePhatHanh] = useState<boolean>(false);
 	const [locChenhLech, setLocChenhLech] = useState<boolean>(false);
 	const [loaiXuatHd, setloaiXuatHd] = useState<string>('all');
-	const [trangThaiPhatHanh, setTrangThaiPhatHanh] = useState<string>('1');
+	const [trangThaiPhatHanh, setTrangThaiPhatHanh] = useState<ETrangThaiXuLyHoaDonDienTu | 'all'>('all');
 	const [visibleCauHinh, setVisibleCauHinh] = useState<boolean>(false);
 
 	const getData = () =>
@@ -58,7 +62,7 @@ const HoaDonDienTuPage = () => {
 				ngayHienTai: typeHoaDienDienTu === 'doi-soat' ? undefined : moment(currentDate).startOf('D').toISOString(),
 				ngayDoiSoat: typeHoaDienDienTu === 'doi-soat' ? moment(currentDate).format('DD-MM-YYYY') : undefined,
 				// thongTinHoaDon: { $exist: true },
-				phatHanh: trangThaiPhatHanh === '2' ? false : trangThaiPhatHanh === '3' ? true : undefined,
+				trangThaiXuLy: trangThaiPhatHanh === 'all' ? undefined : trangThaiPhatHanh,
 				soTienChenhLech: locChenhLech ? { $ne: 0 } : undefined,
 				choPhepXuatNhap: loaiXuatHd === 'nhap' ? true : undefined,
 				choPhepXuatTrucTiep: loaiXuatHd === 'tructiep' ? true : undefined,
@@ -100,7 +104,11 @@ const HoaDonDienTuPage = () => {
 			align: 'center',
 			filterType: 'string',
 			width: 130,
-			render: (val, rec) => <span className={rec.phatHanh ? 'text-success fw500' : undefined}>{val}</span>,
+			render: (val, rec) => (
+				<span className={rec.trangThaiXuLy === ETrangThaiXuLyHoaDonDienTu.DA_XU_LY ? 'text-success fw500' : undefined}>
+					{val}
+				</span>
+			),
 		},
 		{
 			title: 'Mã SV/CCCD',
@@ -156,7 +164,13 @@ const HoaDonDienTuPage = () => {
 					width: 120,
 					align: 'right',
 					render: (val, rec) =>
-						rec.choPhepXuatTrucTiep && val ? rec.daXuLy ? `${inputFormat(val)} VND` : <i>Chưa xử lý</i> : '',
+						rec.choPhepXuatTrucTiep && val ? (
+							rec.trangThaiXuLy !== ETrangThaiXuLyHoaDonDienTu.CHUA_TAO ? (
+								`${inputFormat(val)} VND`
+							) : (
+								<i>Chưa tạo</i>
+							)
+						) : null,
 				},
 				{
 					title: 'Xuất nháp',
@@ -164,16 +178,22 @@ const HoaDonDienTuPage = () => {
 					width: 120,
 					align: 'right',
 					render: (val, rec) =>
-						rec.choPhepXuatNhap && val ? rec.daXuLy ? `${inputFormat(val)} VND` : <i>Chưa xử lý</i> : '',
+						rec.choPhepXuatNhap && val ? (
+							rec.trangThaiXuLy !== ETrangThaiXuLyHoaDonDienTu.CHUA_TAO ? (
+								`${inputFormat(val)} VND`
+							) : (
+								<i>Chưa tạo</i>
+							)
+						) : null,
 				},
 			],
 		},
 		{
-			title: 'Đã PH',
+			title: 'Trạng thái',
+			dataIndex: 'trangThaiXuLy',
 			align: 'center',
-			dataIndex: 'phatHanh',
-			width: 60,
-			render: (val) => <Checkbox checked={val} disabled />,
+			width: 120,
+			render: (val: ETrangThaiXuLyHoaDonDienTu) => val && <Tag color={colorTrangThaiXuLyHoaDonDienTu[val]}>{val}</Tag>,
 		},
 		{
 			title: 'Ngày HT',
@@ -250,7 +270,7 @@ const HoaDonDienTuPage = () => {
 				rowSelection
 				detailRow={{
 					getCheckboxProps: (rec: HoaDon.IRecord) => ({
-						disabled: !!rec.phatHanh,
+						disabled: rec.trangThaiXuLy === ETrangThaiXuLyHoaDonDienTu.DA_XU_LY,
 					}),
 				}}
 				otherProps={{ rowKey: (rec: HoaDon.IRecord) => rec._id }}
@@ -269,11 +289,11 @@ const HoaDonDienTuPage = () => {
 					<Segmented
 						key='filter'
 						value={trangThaiPhatHanh}
-						onChange={(val) => setTrangThaiPhatHanh(val as string)}
+						onChange={(val) => setTrangThaiPhatHanh(val as any)}
 						options={[
-							{ value: '1', label: 'Tất cả' },
-							{ value: '2', label: 'Chưa phát hành' },
-							{ value: '3', label: 'Đã phát hành' },
+							{ value: 'all', label: 'Tất cả' },
+							{ value: ETrangThaiXuLyHoaDonDienTu.CHUA_XU_LY, label: 'Chưa phát hành' },
+							{ value: ETrangThaiXuLyHoaDonDienTu.DA_XU_LY, label: 'Đã phát hành' },
 						]}
 					/>,
 					<Checkbox key='ne' checked={locChenhLech} onChange={(val) => setLocChenhLech(val.target.checked)}>
