@@ -12,7 +12,6 @@ const ModalPhatHanhHoaDon = (props: { visible: boolean; setVisible: (val: boolea
 	const onFinish = () => {
 		phatHanhHoaDonModel(
 			{
-				ngay: moment().format('DD-MM-YYYY'),
 				listId: selectedIds ?? [],
 				idDotThu: selectedIds?.length ? undefined : recDotThu?._id,
 				ngayHienTai: typeHoaDienDienTu === 'doi-soat' ? undefined : moment(currentDate).startOf('D').toISOString(),

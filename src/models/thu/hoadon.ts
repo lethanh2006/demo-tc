@@ -130,7 +130,6 @@ export default () => {
 
 	const phatHanhHoaDonModel = async (
 		payload: {
-			ngay: string;
 			listId?: string[] | null;
 			idDotThu?: string;
 			ngayHienTai?: string;
