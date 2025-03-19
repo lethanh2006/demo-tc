@@ -352,7 +352,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 				) : null}
 			</TableBase>
 
-			<ModalDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} />
+			<ModalDoiSoatNganHang visible={visibleTraCuu} setVisible={setVisibleTraCuu} getData={getData} />
 
 			<ConfirmHuyGiaoDich visible={visibleCancel} setVisible={setVisibleCancel} getData={getData} />
 

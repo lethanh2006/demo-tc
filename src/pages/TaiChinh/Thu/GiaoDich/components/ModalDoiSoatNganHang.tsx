@@ -1,4 +1,5 @@
 import ExpandText from '@/components/ExpandText';
+import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import UploadFile from '@/components/Upload/UploadFile';
@@ -6,22 +7,41 @@ import { colorTransactionStatus, ETransactionStatus, transactionStatus } from '@
 import { doiSoatNganHang, xemTruocDoiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
 import rules from '@/utils/rules';
 import { genExcelFile, inputFormat, resetFieldsForm } from '@/utils/utils';
-import { DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { CheckOutlined, DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import { Button, Card, Checkbox, Col, Form, Modal, Row, Spin, Tag, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
+import { useModel } from 'umi';
+import FormGachNoThuCong from './FormGachNo';
+import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 
-const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boolean) => void }) => {
-	const { visible, setVisible } = props;
+const ModalDoiSoatNganHang = (props: {
+	visible: boolean;
+	setVisible: (val: boolean) => void;
+	getData?: () => void;
+}) => {
+	const { chuyenVienGachNoModel, formSubmiting } = useModel('thu.giaodich');
+	const { visible, setVisible, getData } = props;
 	const [form] = Form.useForm();
+	const [formGachNo] = Form.useForm();
 	const [loading, setLoading] = useState<boolean>(false);
 	const [dataResult, setDataResult] = useState<Record<string, any>[]>([]);
 	const [valueForm, setValueForm] = useState<any>();
+	const mapResult = Object.values(ETransactionStatus).reduce<Partial<Record<ETransactionStatus, number>>>(
+		(pre, cur) => {
+			pre[cur] = dataResult.filter((i) => i['Trạng thái thanh toán'] === cur).length ?? 0;
+			return pre;
+		},
+		{},
+	);
+	const cntFailure = (mapResult[ETransactionStatus.CANCEL] ?? 0) + (mapResult[ETransactionStatus.PENDING] ?? 0);
+	const hasFailure = !!cntFailure;
 
 	useEffect(() => {
 		if (!visible) {
 			resetFieldsForm(form, { luuDoiSoat: true });
+			resetFieldsForm(formGachNo, { transactionDate: moment() });
 			setDataResult([]);
 		}
 	}, [visible]);
@@ -35,6 +55,26 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 			})
 			.catch((err) => console.log(err))
 			.finally(() => setLoading(false));
+	};
+
+	const onGachNoMany = (values: any) => {
+		const transToUpdate = dataResult.filter(
+			(row) =>
+				row['Kết quả tra soát'] === 'Thành công' &&
+				[ETransactionStatus.CANCEL, ETransactionStatus.PENDING].includes(row['Trạng thái thanh toán']),
+		);
+		if (!transToUpdate.length) return;
+
+		const payload: GiaoDich.TAdminPayBill[] = transToUpdate.map((trans) => ({
+			identityCode: trans['Mã giao dịch'],
+			amount: trans['So Tien Giao dich'],
+			...values,
+		}));
+		chuyenVienGachNoModel(payload, getData)
+			.then(() => {
+				setVisible(false);
+			})
+			.catch(console.log);
 	};
 
 	const columns: IColumn<any>[] = [
@@ -175,7 +215,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 				<Col span={24} md={6}>
 					<Card className='card-stat-small'>
 						<span className='num' style={{ color: 'green' }}>
-							{dataResult.filter((i) => i['Trạng thái thanh toán'] === ETransactionStatus.SUCCESS).length}
+							{mapResult[ETransactionStatus.SUCCESS]}
 						</span>
 						<span>GD thành công</span>
 					</Card>
@@ -183,7 +223,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 				<Col span={24} md={6}>
 					<Card className='card-stat-small'>
 						<span className='num' style={{ color: 'blue' }}>
-							{dataResult.filter((i) => i['Trạng thái thanh toán'] === ETransactionStatus.PENDING).length}
+							{mapResult[ETransactionStatus.PENDING]}
 						</span>
 						<span>GD chưa thành công</span>
 					</Card>
@@ -191,7 +231,7 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 				<Col span={24} md={6}>
 					<Card className='card-stat-small'>
 						<span className='num' style={{ color: 'orange' }}>
-							{dataResult.filter((i) => i['Trạng thái thanh toán'] === ETransactionStatus.CANCEL).length}
+							{mapResult[ETransactionStatus.CANCEL]}
 						</span>
 						<span>GD đã hủy</span>
 					</Card>
@@ -229,12 +269,27 @@ const ModalDoiSoatNganHang = (props: { visible: boolean; setVisible: (val: boole
 				</ul>
 			</div>
 
-			<div className='form-footer'>
-				<Button icon={<DownloadOutlined />} onClick={() => onDownloadResult()} type='primary' loading={loading}>
-					Tải xuống kết quả chi tiết
-				</Button>
-				<Button onClick={() => setVisible(false)}>Đóng</Button>
-			</div>
+			<Form form={formGachNo} layout='vertical' onFinish={onGachNoMany}>
+				{hasFailure && <FormGachNoThuCong />}
+
+				<div className='form-footer'>
+					<ButtonExtend
+						type='primary'
+						htmlType='submit'
+						disabled={!hasFailure}
+						loading={formSubmiting}
+						icon={<CheckOutlined />}
+						notHideText
+						tooltip={!hasFailure ? 'Toàn bộ giao dịch tra soát có trong hệ thống đã hoàn thành' : undefined}
+					>
+						Gạch nợ thủ công ({cntFailure})
+					</ButtonExtend>
+					<Button icon={<DownloadOutlined />} onClick={() => onDownloadResult()} loading={loading}>
+						Tải xuống kết quả chi tiết
+					</Button>
+					<Button onClick={() => setVisible(false)}>Đóng</Button>
+				</div>
+			</Form>
 		</>
 	);
 

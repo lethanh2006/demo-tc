@@ -174,7 +174,10 @@ export default () => {
 		}
 	};
 
-	const chuyenVienGachNoModel = async (payload: GiaoDich.TAdminPayBill, getData?: () => void): Promise<unknown> => {
+	const chuyenVienGachNoModel = async (
+		payload: GiaoDich.TAdminPayBill | GiaoDich.TAdminPayBill[],
+		getData?: () => void,
+	): Promise<unknown> => {
 		if (formSubmiting) return Promise.reject('form submiting');
 		setFormSubmiting(true);
 

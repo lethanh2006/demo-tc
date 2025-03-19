@@ -69,7 +69,10 @@ export async function postThanhToanFull(payload: { billIdentityCode: string[] })
 // CHUYÊN VIÊN GẠCH NỢ
 
 export async function postGachNo(payload: any) {
-	return axios.post(`${ip3}/transaction/admin/pay-bill`, payload);
+	return axios.post(
+		`${ip3}/transaction/admin/pay-bill${Array.isArray(payload) ? '/many' : ''}`,
+		Array.isArray(payload) ? { danhSachTransaction: payload } : payload,
+	);
 }
 
 export async function phatHanhHoaDon(payload: any, isNhap: boolean) {

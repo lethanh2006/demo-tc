@@ -42,7 +42,7 @@ declare module GiaoDich {
 
 		ghiChu?: string;
 		createdAt?: string;
-		bankName?: string;
+		bankName?: string; // agribank | bidv
 	}
 
 	interface IKhachHang {
@@ -123,11 +123,5 @@ declare module GiaoDich {
 		urlHuongDanThanhToan?: string;
 	};
 
-	export type TAdminPayBill = {
-		identityCode: string;
-		amount: number;
-		ghiChu: string;
-		bankName: 'agribank' | 'bidv';
-		transactionDate: Date;
-	};
+	export type TAdminPayBill = Pick<IRecord, 'identityCode' | 'amount' | 'ghiChu' | 'bankName' | 'transactionDate'>;
 }
