@@ -94,22 +94,30 @@ const TabTongQuanDotThu = () => {
 			<Col span={24} md={12}>
 				<Spin spinning={loading}>
 					{datathongKeDotThu?.totalAmountDue ? (
-						<DonutChart
-							height={320}
-							xAxis={['Đã thanh toán', 'Chưa thu']}
-							colors={['var(--ant-success-color)', 'var(--ant-error-color)']}
-							yAxis={[[datathongKeDotThu?.totalAmountPaid ?? 0, datathongKeDotThu?.totalAmountRemaining ?? 0]]}
-							yLabel={['Số tiền']}
-							showTotal
-							otherOptions={{ legend: { position: 'bottom' } }}
-							formatY={tienVietNamRutGon}
-						/>
+						<>
+							<div className='fw500' style={{ marginBottom: 12 }}>
+								Trạng thái thanh toán
+							</div>
+							<DonutChart
+								height={320}
+								xAxis={['Đã thanh toán', 'Chưa thu']}
+								colors={['var(--ant-success-color)', 'var(--ant-error-color)']}
+								yAxis={[[datathongKeDotThu?.totalAmountPaid ?? 0, datathongKeDotThu?.totalAmountRemaining ?? 0]]}
+								yLabel={['Số tiền']}
+								showTotal
+								otherOptions={{ legend: { position: 'bottom' } }}
+								formatY={tienVietNamRutGon}
+							/>
+						</>
 					) : (
 						<Empty description='Không có dữ liệu' style={{ margin: '32px 0' }} />
 					)}
 				</Spin>
 			</Col>
 			<Col span={24} md={12}>
+				<div className='fw500' style={{ marginBottom: 12 }}>
+					Các loại khoản thu
+				</div>
 				<ChartLoaiKhoanThu
 					idDotThu={recDotThu?._id}
 					userMaKhoaSinhVien={selectKhoa}
