@@ -103,6 +103,11 @@ declare module GiaoDich {
 		totalAmount: number;
 	}
 
+	export interface IThongKeNganHang {
+		bank: string;
+		totalAmount: number;
+	}
+
 	export type TMomoConfig = {
 		userFeeMax: number;
 		userFeePercent: number;
