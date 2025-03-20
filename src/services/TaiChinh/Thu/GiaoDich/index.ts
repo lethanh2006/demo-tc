@@ -17,6 +17,10 @@ export const thongKeSoLuongGiaoDich = (type: 'ngay' | 'thang' | 'nam', payload: 
 	return axios.get(`${ip3}/transaction/thong-ke?mode=${type}`, { params: payload, headers });
 };
 
+export const thongKeSoLuongGiaoDichNganHang = (idDotThu: string, payload: any, headers?: any) => {
+	return axios.get(`${ip3}/transaction/thong-ke/dot-thu/${idDotThu}/ngan-hang`, { params: payload, headers });
+};
+
 export async function xemTruocDoiSoatNganHang(file: any, luuDoiSoat: boolean) {
 	const files = file?.file?.fileList?.[0]?.originFileObj;
 	const form = new FormData();

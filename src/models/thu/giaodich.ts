@@ -10,6 +10,7 @@ import {
 	postThanhToanFull,
 	postThongTinMomo,
 	thongKeSoLuongGiaoDich,
+	thongKeSoLuongGiaoDichNganHang,
 	thongKeTheoHinhThucThanhToan,
 } from '@/services/TaiChinh/Thu/GiaoDich';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
@@ -22,6 +23,7 @@ export default () => {
 	const [soDuVi, setSoDuVi] = useState<number>(0);
 	const [dataThongKe, setDataThongKe] = useState<GiaoDich.IThongKeHinhThucThanhToan[]>([]);
 	const [dataTongTienGiaoDich, setDataTongTienGiaoDich] = useState<GiaoDich.IThongKeGiaoDich[]>([]);
+	const [dataTongTienNganHang, setDataTongTienNganHang] = useState<GiaoDich.IThongKeNganHang[]>([]);
 	const [paymentType, setPaymentType] = useState<ETransactionPaymentType>(ETransactionPaymentType.BANK);
 	const [momoConfig, setMomoConfig] = useState<GiaoDich.TMomoConfig>();
 	const { setLoading, setFormSubmiting, formSubmiting } = objInit;
@@ -68,6 +70,25 @@ export default () => {
 				config?.dataPartitionCode ? { 'x-data-partition-code': config.dataPartitionCode } : undefined,
 			);
 			setDataThongKe(res?.data?.data ?? []);
+		} catch {
+		} finally {
+			setLoading(false);
+		}
+	};
+
+	const thongKeSoLuongGiaoDichNganHangModel = async (
+		idDotThu: string,
+		payload?: { condition?: any; filters?: string[] },
+		config?: { dataPartitionCode?: string },
+	) => {
+		setLoading(true);
+		try {
+			const res = await thongKeSoLuongGiaoDichNganHang(
+				idDotThu,
+				payload,
+				config?.dataPartitionCode ? { 'x-data-partition-code': config.dataPartitionCode } : undefined,
+			);
+			setDataTongTienNganHang(res?.data?.data ?? []);
 		} catch {
 		} finally {
 			setLoading(false);
@@ -239,5 +260,7 @@ export default () => {
 		thanhToanTuDongModel,
 		chuyenVienGachNoModel,
 		phatHanhHoaDonModel,
+		thongKeSoLuongGiaoDichNganHangModel,
+		dataTongTienNganHang,
 	};
 };

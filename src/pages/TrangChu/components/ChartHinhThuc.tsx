@@ -1,8 +1,8 @@
 import DonutChart from '@/components/Chart/DonutChart';
 import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/Select';
 import { transactionPaymentLabel } from '@/services/TaiChinh/constant';
-import { tienVietNamRutGon } from '@/utils/utils';
-import { Card, Empty, Spin } from 'antd';
+import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
+import { Card, Col, Divider, Empty, Row, Spin } from 'antd';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
@@ -12,11 +12,14 @@ import CardSoLuongGiaoDich from './CardSoLuongGiaoDich';
 
 const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 	const { isDotThu } = props;
-	const { loading, dataThongKe, thongKeGiaoDichdModel } = useModel('thu.giaodich');
+	const { loading, dataThongKe, thongKeGiaoDichdModel, thongKeSoLuongGiaoDichNganHangModel, dataTongTienNganHang } =
+		useModel('thu.giaodich');
 	const { record: recDotThu, setRecord: setDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
 	const { record: recPhanVung } = useModel('core.phanvunguser');
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
 	const [paneSize, setPaneSize] = useState('65%');
+
+	const colors = ['green', 'blue', 'red', 'purple', 'orange'];
 
 	const handlePaneSizeChange = (size: any) => setPaneSize(size[0]);
 
@@ -25,7 +28,11 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 			{ condition: { idDotThu: recDotThu?._id } },
 			{ dataPartitionCode: recPhanVung?.dataPartitionCode },
 		);
-	}, [recDotThu?._id, recPhanVung?.dataPartitionCode]);
+
+		if (recDotThu?._id && !!isDotThu) {
+			thongKeSoLuongGiaoDichNganHangModel(recDotThu?._id);
+		}
+	}, [recDotThu?._id, recPhanVung?.dataPartitionCode, isDotThu]);
 
 	return (
 		<Card
@@ -73,6 +80,39 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 						) : (
 							<Empty description='Không có dữ liệu' style={{ marginBottom: 32, marginTop: 32 }} />
 						)}
+
+						{!!isDotThu ? (
+							<>
+								<Divider>Chi tiết</Divider>
+
+								{dataTongTienNganHang.map((item, index) => {
+									const randomColor = colors[index % colors.length];
+
+									return (
+										// eslint-disable-next-line react/no-array-index-key
+										<Row key={index} align='middle' gutter={[8, 8]}>
+											<Col>
+												<span
+													style={{
+														display: 'inline-block',
+														width: '10px',
+														height: '10px',
+														backgroundColor: randomColor,
+														borderRadius: '50%',
+													}}
+												/>
+											</Col>
+											<Col flex='auto'>{item?.bank ?? 'Không xác định'}</Col>
+											<Col>
+												<span style={{ color: randomColor, fontWeight: 'bold' }}>
+													{tienVietNam(item?.totalAmount ?? 0)}
+												</span>
+											</Col>
+										</Row>
+									);
+								})}
+							</>
+						) : null}
 					</Pane>
 				</SplitPane>
 			</Spin>
