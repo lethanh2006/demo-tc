@@ -19,7 +19,7 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
 	const [paneSize, setPaneSize] = useState('65%');
 
-	const colors = ['green', 'blue', 'red', 'purple', 'orange'];
+	const colors = ['#c0171e', '#f2a11a', '#3583f0', '#0cb8ac', '#489e19'];
 
 	const handlePaneSizeChange = (size: any) => setPaneSize(size[0]);
 
@@ -37,7 +37,7 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 	return (
 		<Card
 			className='card-thong-ke'
-			title='Thống kê giao dịch thu'
+			title='Thống kê giao dịch thu (Nộp tiền)'
 			style={{ height: '100%' }}
 			bordered={!isDotThu}
 			bodyStyle={isDotThu ? { padding: '8px 0 0 0' } : undefined}
@@ -90,7 +90,7 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 
 									return (
 										// eslint-disable-next-line react/no-array-index-key
-										<Row key={index} align='middle' gutter={[8, 8]}>
+										<Row key={index} align='middle' gutter={[8, 8]} style={{ marginBottom: '8px' }}>
 											<Col>
 												<span
 													style={{
