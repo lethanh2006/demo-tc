@@ -25,16 +25,23 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 				<Empty />
 			) : (
 				<>
-					<Descriptions column={1}>
-						<Descriptions.Item label='Tên đợt thu'>{recordDotThu?.tenDot}</Descriptions.Item>
+					<Descriptions>
+						<Descriptions.Item label='Tên đợt thu' span={3}>
+							{recordDotThu?.tenDot}
+						</Descriptions.Item>
 						<Descriptions.Item label='Thời gian thu'>
 							{recordDotThu?.thoiGianBatDau && recordDotThu.thoiGianKetThuc ? (
-								`${moment(recordDotThu.thoiGianBatDau).format('HH:mm DD/MM/YYYY')} - ${moment(
+								`${moment(recordDotThu.thoiGianBatDau).format('HH:mm DD/MM')} - ${moment(
 									recordDotThu.thoiGianKetThuc,
 								).format('HH:mm DD/MM/YYYY')}`
 							) : (
 								<i className='text-error'>Chưa có thời gian</i>
 							)}
+						</Descriptions.Item>
+						<Descriptions.Item label='Hình thức thanh toán (Ngân hàng thụ hưởng)' span={2}>
+							{[recordDotThu?.kenhThanhToan?.maNganHang, recordDotThu.kenhThanhToan?.tenNganHang]
+								.filter(Boolean)
+								.join(' - ')}
 						</Descriptions.Item>
 					</Descriptions>
 

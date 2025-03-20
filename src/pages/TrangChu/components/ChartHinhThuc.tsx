@@ -81,7 +81,7 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 							<Empty description='Không có dữ liệu' style={{ marginBottom: 32, marginTop: 32 }} />
 						)}
 
-						{!!isDotThu ? (
+						{!!dataTongTienNganHang.length ? (
 							<>
 								<Divider>Chi tiết</Divider>
 
