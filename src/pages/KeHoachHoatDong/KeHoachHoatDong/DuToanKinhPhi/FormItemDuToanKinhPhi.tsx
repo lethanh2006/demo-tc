@@ -167,7 +167,7 @@ const FormItemDuToanKinhPhi = (props: {
 		{
 			title: 'Thành tiền (VNĐ)',
 			align: 'center',
-			width: 120,
+			width: 140,
 			render: (val, rec) =>
 				rec?.dinhMuc
 					? inputFormat(
@@ -263,10 +263,12 @@ const FormItemDuToanKinhPhi = (props: {
 						return (
 							<Table.Summary fixed>
 								<Table.Summary.Row>
-									<Table.Summary.Cell align='center' index={0} colSpan={8}>
-										<b>Tổng tiền: {inputFormat(_.round(tongTien) ?? 0)} VNĐ</b>
+									<Table.Summary.Cell align='center' index={0} colSpan={9}>
+										<b>Tổng tiền</b>
 									</Table.Summary.Cell>
-									<Table.Summary.Cell index={1} />
+									<Table.Summary.Cell align='right' index={1}>
+										<b> {inputFormat(_.round(tongTien) ?? 0)} VNĐ</b>
+									</Table.Summary.Cell>
 									<Table.Summary.Cell index={2} />
 									<Table.Summary.Cell index={3} />
 									<Table.Summary.Cell index={4} />
