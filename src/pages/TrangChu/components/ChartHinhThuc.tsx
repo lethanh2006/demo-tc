@@ -81,9 +81,9 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 							<Empty description='Không có dữ liệu' style={{ marginBottom: 32, marginTop: 32 }} />
 						)}
 
-						{!!dataTongTienNganHang.length ? (
+						{isDotThu && !!dataTongTienNganHang.length ? (
 							<>
-								<Divider>Chi tiết</Divider>
+								<Divider>Chi tiết chuyển khoản ngân hàng</Divider>
 
 								{dataTongTienNganHang.map((item, index) => {
 									const randomColor = colors[index % colors.length];
@@ -102,7 +102,7 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 													}}
 												/>
 											</Col>
-											<Col flex='auto'>{item?.bank ?? 'Không xác định'}</Col>
+											<Col flex='auto'>{item?.bank ?? 'Khác'}</Col>
 											<Col>
 												<span style={{ color: randomColor, fontWeight: 'bold' }}>
 													{tienVietNam(item?.totalAmount ?? 0)}
