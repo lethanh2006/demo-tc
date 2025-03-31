@@ -253,6 +253,7 @@ const HoaDonDienTuPage = () => {
 			<TableBase
 				columns={columns}
 				getData={getData}
+				onReload={getAllData}
 				buttons={{ create: false }}
 				dependencies={[
 					page,
