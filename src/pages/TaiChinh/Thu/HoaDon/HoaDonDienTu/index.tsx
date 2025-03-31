@@ -46,6 +46,7 @@ const HoaDonDienTuPage = () => {
 		setTypeHoaDienDienTu,
 		currentDate,
 		setCurrentDate,
+		setSelectedIds,
 	} = useModel('thu.hoadon');
 	const { record: recDotThu, setRecord: setRecDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
@@ -345,7 +346,13 @@ const HoaDonDienTuPage = () => {
 							]}
 							style={{ width: 200 }}
 						/>
-						<MyDatePicker value={currentDate as any} onChange={(val: any) => setCurrentDate(val)} />
+						<MyDatePicker
+							value={currentDate as any}
+							onChange={(val: any) => {
+								setCurrentDate(val);
+								setSelectedIds([]);
+							}}
+						/>
 
 						<ButtonExtend icon={<ReloadOutlined />} onClick={onKhoiTao} loading={formSubmiting}>
 							Cập nhật thông tin hóa đơn
