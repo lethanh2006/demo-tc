@@ -60,7 +60,7 @@ export default () => {
 	};
 
 	const thongKeGiaoDichdModel = async (
-		payload?: { condition?: any; filters?: string[] },
+		payload?: { condition?: any; filters?: any },
 		config?: { dataPartitionCode?: string },
 	) => {
 		setLoading(true);
@@ -78,7 +78,7 @@ export default () => {
 
 	const thongKeSoLuongGiaoDichNganHangModel = async (
 		idDotThu: string,
-		payload?: { condition?: any; filters?: string[] },
+		payload?: { condition?: any; filters?: any },
 		config?: { dataPartitionCode?: string },
 	) => {
 		setLoading(true);
