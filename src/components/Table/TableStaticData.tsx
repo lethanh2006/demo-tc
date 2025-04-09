@@ -6,13 +6,15 @@ import { useEffect, useRef, useState } from 'react';
 import Highlighter from 'react-highlight-words';
 import type { SortEnd, SortableContainerProps } from 'react-sortable-hoc';
 import { SortableContainer, SortableElement, SortableHandle } from 'react-sortable-hoc';
+import { useIntl } from 'umi';
 import ButtonExtend from './ButtonExtend';
 import { updateSearchStorage } from './function';
 import './style.less';
 import type { IColumn, TDataOption, TableStaticProps } from './typing';
 
 const TableStaticData = (props: TableStaticProps) => {
-	const { Form, showEdit, setShowEdit, addStt, data, children, hasCreate, hasTotal, rowSortable ,otherButtons} = props;
+	const intl = useIntl();
+	const { Form, showEdit, setShowEdit, addStt, data, children, hasCreate, hasTotal, rowSortable, otherButtons } = props;
 	const [searchText, setSearchText] = useState<string>('');
 	const [searchedColumn, setSearchedColumn] = useState();
 	const [total, setTotal] = useState<number>();
@@ -195,12 +197,12 @@ const TableStaticData = (props: TableStaticProps) => {
 							type='primary'
 							style={{ marginBottom: 8 }}
 							size={props?.size ?? 'middle'}
-							tooltip='Thêm mới dữ liệu'
+							tooltip={intl.formatMessage({ id: 'global.tablestatic.button.themmoi.tooltip' })}
 						>
-							Thêm mới
+							{intl.formatMessage({ id: 'global.tablestatic.button.themmoi' })}
 						</ButtonExtend>
 					)}
-          {otherButtons}
+					{otherButtons}
 				</div>
 
 				<div className='extra'>
@@ -210,16 +212,16 @@ const TableStaticData = (props: TableStaticProps) => {
 							icon={<ReloadOutlined />}
 							onClick={() => (props.onReload ? props.onReload() : null)}
 							loading={props.loading}
-							tooltip='Tải lại dữ liệu'
+							tooltip={intl.formatMessage({ id: 'global.tablestatic.button.xoa.tooltip' })}
 						>
-							Tải lại
+							{intl.formatMessage({ id: 'global.tablestatic.button.xoa' })}
 						</ButtonExtend>
 					) : null}
 
 					{hasTotal ? (
-						<Tooltip title='Tổng số dữ liệu'>
+						<Tooltip title={intl.formatMessage({ id: 'global.tablestatic.button.tongso.tooltip' })}>
 							<div className={classNames({ total: true, small: props?.size === 'small' })}>
-								Tổng số:
+								{intl.formatMessage({ id: 'global.tablestatic.button.tongso' })}:
 								<span>{total || props.data?.length || 0}</span>
 							</div>
 						</Tooltip>

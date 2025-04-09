@@ -1,14 +1,13 @@
 import { blobToBase64, getNameFile } from '@/utils/utils';
 import { PlusOutlined, UploadOutlined } from '@ant-design/icons';
-import { Button, Image, Upload, message } from 'antd';
+import { Button, Image, Modal, Upload, message } from 'antd';
 import type { RcFile } from 'antd/es/upload';
-import type { UploadFile as UpFile } from 'antd/es/upload/interface';
 import { useEffect, useState } from 'react';
 import Resizer from 'react-image-file-resizer';
+import { useIntl } from 'umi';
+import PreviewFile from '../PreviewFile';
 import './UploadAvatar.less';
-import type { TResizeProps, TUploadProps } from './typing';
-
-type TFile = UpFile & { resized?: boolean; remote?: boolean };
+import type { TFileProps, TResizeProps, TUploadProps } from './typing';
 
 const UploadFile: React.FC<TUploadProps> = ({
 	value,
@@ -27,7 +26,10 @@ const UploadFile: React.FC<TUploadProps> = ({
 	fileList: fileListProp,
 	extra,
 	isPortraitAvatar,
+	hasPreviewFile = true,
+	...props
 }) => {
+	const intl = useIntl();
 	const isDisabled = disabled || otherProps?.disabled || false;
 	const [fileList, setFileList] = useState<any[]>();
 	const [previewOpen, setPreviewOpen] = useState(false);
@@ -59,7 +61,7 @@ const UploadFile: React.FC<TUploadProps> = ({
 	}, [value, fileListProp]);
 
 	/** Resize Hình ảnh */
-	const resizeImages = (files: TFile[]): TFile[] => {
+	const resizeImages = (files: TFileProps[]): TFileProps[] => {
 		let res = files;
 		try {
 			res = files?.map((file) => {
@@ -92,10 +94,10 @@ const UploadFile: React.FC<TUploadProps> = ({
 	};
 
 	const handleChange = (val: any) => {
-		let files = val.fileList as TFile[];
+		let files = val.fileList as TFileProps[];
 		const findLargeFile = files?.some((file) => file.size && file.size / 1024 / 1024 > maxFileSize);
 		if (findLargeFile) {
-			message.error(`Dung lượng tập tin không được quá ${maxFileSize}Mb`);
+			message.error(intl.formatMessage({ id: 'global.uploadfile.error.mb' }, { maxFileSize: maxFileSize }));
 			return;
 		}
 
@@ -104,7 +106,7 @@ const UploadFile: React.FC<TUploadProps> = ({
 			return file?.remote !== true && !otherProps?.accept?.includes(arrFileName?.[arrFileName.length - 1]);
 		});
 		if (findWrongTypeFile && otherProps?.accept) {
-			message.error('Định dạng tập tin không cho phép');
+			message.error(intl.formatMessage({ id: 'global.uploadfile.error.format' }));
 			return;
 		}
 
@@ -116,19 +118,26 @@ const UploadFile: React.FC<TUploadProps> = ({
 	};
 
 	/** Xem trước ảnh */
-	const handlePreviewImage = async (file: UpFile) => {
+	const handlePreviewImage = async (file: TFileProps) => {
+		// Nếu file mới up lên (chưa có url và preview) thì thêm preview vào file
 		if (!file.url && !file.preview) file.preview = await blobToBase64(file.originFileObj as RcFile);
 
 		setPreviewImage(file.url || (file.preview as string));
 		setPreviewOpen(true);
 	};
 
+	/** Xem trước file */
+	const handlePreviewFile = async (file: TFileProps) => {
+		if (file.url) {
+			setPreviewImage(file.url ?? '');
+			setPreviewOpen(true);
+		}
+	};
+
 	const Extra = () =>
 		isDisabled ? null : (
 			<small style={{ color: '#999' }}>
-				<i>
-					Tối đa {maxCount} mục, dung lượng mỗi file không được quá {maxFileSize}Mb
-				</i>
+				<i>{intl.formatMessage({ id: 'global.uploadfile.toida' }, { maxCount: maxCount, maxFileSize: maxFileSize })}</i>
 				{extra && (
 					<div>
 						<i>{extra}</i>
@@ -155,7 +164,7 @@ const UploadFile: React.FC<TUploadProps> = ({
 						<p className='ant-upload-drag-icon'>
 							<UploadOutlined />
 						</p>
-						<p className='ant-upload-text'>Nhấn chuột hoặc kéo thả tài liệu để tải lên</p>
+						<p className='ant-upload-text'>{intl.formatMessage({ id: 'global.uploadfile.text' })}</p>
 						<p className='ant-upload-hint'>{buttonDescription}</p>
 						<Extra />
 					</>
@@ -191,7 +200,9 @@ const UploadFile: React.FC<TUploadProps> = ({
 							}}
 						>
 							<PlusOutlined />
-							<div className='ant-upload-text'>{buttonDescription || 'Thêm ảnh đại diện'}</div>
+							<div className='ant-upload-text'>
+								{buttonDescription || intl.formatMessage({ id: 'global.uploadfile.text1' })}
+							</div>
 						</div>
 					) : null}
 				</Upload>
@@ -221,15 +232,32 @@ const UploadFile: React.FC<TUploadProps> = ({
 				style={{ width: '100%' }}
 				multiple={maxCount > 1}
 				accept={accept}
+				onPreview={hasPreviewFile ? handlePreviewFile : undefined}
 				{...otherProps}
 			>
 				{!isDisabled ? (
 					<Button size={buttonSize || 'small'} icon={<UploadOutlined />}>
-						{buttonDescription || 'Chọn tệp'}
+						{buttonDescription || intl.formatMessage({ id: 'global.uploadfile.button.chontep' }, { maxFileSize })}
 					</Button>
 				) : null}
 			</Upload>
 			<Extra />
+
+			{hasPreviewFile && (
+				<Modal
+					title='Xem trước tập tin'
+					width={800}
+					visible={previewOpen}
+					footer={null}
+					onCancel={() => setPreviewOpen(false)}
+				>
+					<PreviewFile file={previewImage} {...props.previewFileProps} />
+
+					<div className='form-footer'>
+						<Button onClick={() => setPreviewOpen(false)}>Đóng</Button>
+					</div>
+				</Modal>
+			)}
 		</>
 	);
 };
