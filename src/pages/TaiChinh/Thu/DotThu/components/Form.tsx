@@ -69,7 +69,7 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 		<Form onFinish={onFinish} form={form} layout='vertical'>
 			<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 				<Col span={24}>
-					<Form.Item name='tenDot' label='Tên đợt thu' rules={[...rules.required, ...rules.text, ...rules.length(250)]}>
+					<Form.Item name='tenDot' label='Tên đợt thu' rules={[...rules.required, ...rules.text, ...rules.length(150)]}>
 						<Input placeholder='Nhập tên đợt thu' />
 					</Form.Item>
 				</Col>
@@ -127,8 +127,12 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 					</Form.Item>
 				</Col>
 				<Col span={24} md={12}>
-					<Form.Item name='dataPartitionCode' label='Phân vùng dữ liệu'>
-						{allPhanVung ? <SelectPhanVungDuLieu hideAll /> : <SelectPhanVungCuaToi hideAll />}
+					<Form.Item
+						name='dataPartitionCode'
+						label='Phân vùng dữ liệu'
+						rules={allPhanVung ? undefined : [...rules.required]}
+					>
+						{allPhanVung ? <SelectPhanVungDuLieu hideAll allowClear /> : <SelectPhanVungCuaToi hideAll hasDefault />}
 					</Form.Item>
 				</Col>
 

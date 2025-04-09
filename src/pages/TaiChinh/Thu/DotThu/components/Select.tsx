@@ -18,14 +18,16 @@ const SelectDotThu = (props: {
 	const { value, onChange, multiple, style, allowClear, disabled, isSetRecord, selectAll, condition } = props;
 	const { danhSach, getAllModel, loading, setDanhSach } = useModel('thu.dotthu');
 	const { record: recPhanVung } = useModel('core.phanvunguser');
-	const requiredPhanVung = useCheckAccess('tai-chinh|partition');
+	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
 
 	useEffect(() => {
 		const temp = condition ?? {};
 		if (!selectAll) Object.assign(temp, { kichHoat: true });
-		Object.assign(temp, { dataPartitionCode: recPhanVung?.dataPartitionCode });
 
-		if (!requiredPhanVung || !!recPhanVung?.dataPartitionCode) getAllModel(!!isSetRecord, undefined, temp);
+		if (allPhanVung || !!recPhanVung?.dataPartitionCode)
+			getAllModel(!!isSetRecord, undefined, temp, undefined, undefined, undefined, undefined, undefined, {
+				dataPartitionCode: recPhanVung?.dataPartitionCode,
+			});
 		else setDanhSach([]);
 	}, [JSON.stringify(condition), recPhanVung?.dataPartitionCode]);
 
