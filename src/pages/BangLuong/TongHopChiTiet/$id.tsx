@@ -300,12 +300,10 @@ const DetailThongKe = ({
 									{
 										name: 'Lương 1',
 										data: combinedArr.map((item) => item.luong1),
-										color: 'var(--ant-success-color)',
 									},
 									{
 										name: 'Lương 2',
 										data: combinedArr.map((item) => item?.luong2),
-										color: 'var(--ant-error-color)',
 									},
 								]}
 								otherOptions={{
