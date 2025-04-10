@@ -203,7 +203,6 @@ const ChartLuong = (
 							height={320}
 							otherOptions={{ legend: { position: 'bottom', show: true } }}
 							formatY={tienVietNam}
-							colors={['#27AE60', '#BA4A00', '#3498DB']}
 						/>
 					</Pane>
 
@@ -232,7 +231,6 @@ const ChartLuong = (
 									// color: 'blue',
 								},
 							]}
-							colors={['#27AE60', '#BA4A00', '#3498DB']}
 							otherOptions={{
 								chart: {
 									stacked: true,
@@ -292,7 +290,6 @@ const ChartLuong = (
 							height={320}
 							otherOptions={{ legend: { position: 'bottom', show: true } }}
 							formatY={tienVietNam}
-							colors={['#27AE60', '#BA4A00', '#3498DB', '#E67E22']}
 						/>
 					</Pane>
 
@@ -326,7 +323,6 @@ const ChartLuong = (
 									// color: 'orange',
 								},
 							]}
-							colors={['#27AE60', '#BA4A00', '#3498DB', '#E67E22']}
 							otherOptions={{
 								chart: {
 									stacked: true,
