@@ -22,10 +22,12 @@ const FormUuDaiThanhToan = (props: any) => {
 			putModel(record?._id ?? '', values, getData)
 				.then()
 				.catch((er) => console.log(er));
-		} else
-			postModel({ ...values, maNamHoc: recNamHoc?.ma }, getData)
+		} else {
+			const prefix = recNamHoc?.ma.slice(-2);
+			await postModel({ ...values, ma: `${prefix}_${values.ma}`, maNamHoc: recNamHoc?.ma }, getData)
 				.then()
 				.catch((er) => console.log(er));
+		}
 	};
 
 	return (
@@ -76,7 +78,7 @@ const FormUuDaiThanhToan = (props: any) => {
 					</Col>
 
 					<Col span={24} md={12}>
-						<Form.Item name='active' label='Trạng thái hoạt động' valuePropName='checked'>
+						<Form.Item name='active' label='Trạng thái hoạt động' valuePropName='checked' initialValue={false}>
 							<Switch />
 						</Form.Item>
 					</Col>
