@@ -10,10 +10,13 @@ import { useModel } from 'umi';
 import SelectUuDai from '../components/Select';
 
 const UuDaiUserPage = (props: { idDotThu?: string }) => {
-	const { page, limit, deleteModel } = useModel('danhmuc.uudaiuser');
+	const { page, limit, deleteModel, getModel } = useModel('danhmuc.uudaiuser');
 	const { record: recUuDai, danhSach: danhSachUuDai, setRecord: setUuDai } = useModel('danhmuc.uudai');
 	const { record: recNamHoc } = useModel('daotao.namhoc');
 	const { idDotThu } = props; // Xem từ thống kê đợt thu
+	const cond = idDotThu ? { idDotThu } : { maUuDai: recUuDai?.ma };
+
+	const getData = () => getModel(cond);
 
 	const columns: IColumn<UuDaiThanhToan.IUuDaiUser>[] = [
 		{
@@ -92,7 +95,7 @@ const UuDaiUserPage = (props: { idDotThu?: string }) => {
 				<>
 					{/* <ButtonExtend tooltip='Chỉnh sửa' onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} /> */}
 					<Popconfirm
-						onConfirm={() => deleteModel(rec._id)}
+						onConfirm={() => deleteModel(rec._id, getData)}
 						title='Bạn có chắc chắn muốn xóa sinh viên ưu đãi này?'
 						placement='topRight'
 						disabled={rec.daSuDung || !!rec.thoiGianSuDung}
@@ -116,10 +119,13 @@ const UuDaiUserPage = (props: { idDotThu?: string }) => {
 			buttons={{ import: !idDotThu, create: false, export: true }}
 			columns={columns}
 			dependencies={[page, limit, recUuDai?.ma, idDotThu]}
-			params={idDotThu ? { idDotThu } : { maUuDai: recUuDai?.ma }}
+			params={cond}
+			getData={getData}
 			modelName='danhmuc.uudaiuser'
 			title='Sinh viên hưởng ưu đãi'
 			hideCard
+			rowSelection={!idDotThu}
+			deleteMany={!idDotThu}
 		>
 			{!idDotThu ? (
 				<Space style={{ marginBottom: 12 }}>
