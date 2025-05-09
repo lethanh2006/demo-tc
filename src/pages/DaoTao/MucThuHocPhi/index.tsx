@@ -69,7 +69,7 @@ const MucThuHocPhiPage = () => {
 		{
 			title: 'Cơ sở đào tạo',
 			dataIndex: 'maCSDT',
-			width: 150,
+			width: 140,
 			render: (val) => dsCsdt.find((item) => item.ma === val)?.ten,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectCoSoDaoTao multiple />,
@@ -77,7 +77,7 @@ const MucThuHocPhiPage = () => {
 		{
 			title: 'Tính chất đào tạo',
 			dataIndex: 'maTinhChat',
-			width: 150,
+			width: 140,
 			render: (val) => dsTcct.find((item) => item.ma === val)?.ten,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectTinhChatCt multiple />,
@@ -85,7 +85,7 @@ const MucThuHocPhiPage = () => {
 		{
 			title: 'Ngành đào tạo',
 			dataIndex: 'maNganh',
-			width: 150,
+			width: 200,
 			render: (val, rec) => `${val} - ${rec.nganh?.ten ?? ''}`,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectNganhCoSo multiple selectMa />,
@@ -93,7 +93,7 @@ const MucThuHocPhiPage = () => {
 		{
 			title: 'Khóa sinh viên',
 			dataIndex: 'maKhoaSinhVien',
-			width: 150,
+			width: 120,
 			render: (val, rec) => rec.khoaSinhVien?.ten ?? val ?? <i>Khóa khác</i>,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectKhoaSinhVien multiple selectMa />,
@@ -132,7 +132,7 @@ const MucThuHocPhiPage = () => {
 		width: 100,
 		sortable: true,
 	}));
-	columns.splice(4, 0, {
+	columns.splice(5, 0, {
 		title: 'Hệ số thu',
 		width: cols.length * 100,
 		children: cols,

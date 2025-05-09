@@ -1,6 +1,7 @@
+import ModalExpandable from '@/components/Table/ModalExpandable';
 import useCheckAccess from '@/hooks/useCheckAccess';
 import UuDaiUserDotThuPage from '@/pages/DanhMuc/UuDaiThanhToan/UserDot';
-import { Button, Descriptions, Empty, Modal, Tabs } from 'antd';
+import { Button, Descriptions, Empty, Tabs } from 'antd';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
@@ -20,7 +21,13 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 	}, [visible]);
 
 	return (
-		<Modal title='Thống kê đợt thu' visible={visible} onCancel={() => setVisible(false)} footer={null} width={1200}>
+		<ModalExpandable
+			title='Thống kê đợt thu'
+			visible={visible}
+			onCancel={() => setVisible(false)}
+			footer={null}
+			width={1200}
+		>
 			{!recordDotThu?._id ? (
 				<Empty />
 			) : (
@@ -67,7 +74,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 			<div style={{ textAlign: 'center', marginTop: 12 }}>
 				<Button onClick={() => setVisible(false)}>Đóng</Button>
 			</div>
-		</Modal>
+		</ModalExpandable>
 	);
 };
 

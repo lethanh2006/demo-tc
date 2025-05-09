@@ -26,7 +26,7 @@ const FormHocPhiNhuCau = (props: { title?: string; getData?: () => void; [key: s
 		const mienGiamSiSo: Partial<MucThuHocPhi.TMienGiam>[] = record?.mienGiamSiSo ?? [];
 		if (!record?._id) {
 			_.range(0, 4).forEach((val) => mucTinChi.push({ soTinChi: val + 1 }));
-			_.range(0, 15).forEach((val) => {
+			_.range(0, 30).forEach((val) => {
 				mienGiamSiSo.push({ siSo: val + 1, phanTramMienGiam: 0, soTinChi: 1 });
 				mienGiamSiSo.push({ siSo: val + 1, phanTramMienGiam: 0, soTinChi: 2 });
 				mienGiamSiSo.push({ siSo: val + 1, phanTramMienGiam: 0, soTinChi: 3 });
@@ -66,7 +66,7 @@ const FormHocPhiNhuCau = (props: { title?: string; getData?: () => void; [key: s
 	return (
 		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
 			<Form form={form} layout='vertical' onFinish={onFinish}>
-				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
+				<Row gutter={[12, 0]} >
 					<Col span={24}>
 						<div className='fw500'>Đối tượng sinh viên áp dụng</div>
 					</Col>
@@ -94,7 +94,7 @@ const FormHocPhiNhuCau = (props: { title?: string; getData?: () => void; [key: s
 
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
-						<Form.Item name='listMaNganh' label='Ngành áp dụng' rules={[...rules.required]}>
+						<Form.Item name='listMaNganh' label='Áp dụng với các ngành đào tạo' rules={[...rules.required]}>
 							<SelectNganhCoSo selectMa multiple condition={{ maTrinhDo }} />
 						</Form.Item>
 					</Col>

@@ -1,7 +1,8 @@
+import ModalExpandable from '@/components/Table/ModalExpandable';
 import SelectNamHocMucThu from '@/pages/DaoTao/NamHoc/SelectNamHocMucThu';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { resetFieldsForm } from '@/utils/utils';
-import { Button, Col, Empty, Form, Modal, Row, Space, message } from 'antd';
+import { Button, Col, Empty, Form, Row, Space, message } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormItemDongBoMucThu from './FormItem';
@@ -67,7 +68,7 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 	};
 
 	return (
-		<Modal
+		<ModalExpandable
 			title={`Đồng bộ dữ liệu mức thu ${recNamHoc?.ten}`}
 			visible={visible}
 			width={1000}
@@ -109,7 +110,7 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 			) : (
 				<Empty style={{ marginTop: 32, marginBottom: 32 }} description={'Chưa chọn năm học'} />
 			)}
-		</Modal>
+		</ModalExpandable>
 	);
 };
 

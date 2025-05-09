@@ -1,20 +1,21 @@
 import ExpandText from '@/components/ExpandText';
 import ButtonExtend from '@/components/Table/ButtonExtend';
+import ModalExpandable from '@/components/Table/ModalExpandable';
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import UploadFile from '@/components/Upload/UploadFile';
 import { colorTransactionStatus, ETransactionStatus, transactionStatus } from '@/services/TaiChinh/constant';
 import { doiSoatNganHang, xemTruocDoiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
+import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import rules from '@/utils/rules';
 import { genExcelFile, inputFormat, resetFieldsForm } from '@/utils/utils';
 import { CheckOutlined, DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
-import { Button, Card, Checkbox, Col, Form, Modal, Row, Spin, Tag, Tooltip } from 'antd';
+import { Button, Card, Checkbox, Col, Form, Row, Spin, Tag, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormGachNoThuCong from './FormGachNo';
-import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 
 const ModalDoiSoatNganHang = (props: {
 	visible: boolean;
@@ -294,7 +295,7 @@ const ModalDoiSoatNganHang = (props: {
 	);
 
 	return (
-		<Modal
+		<ModalExpandable
 			title='Tra cứu đối soát ngân hàng'
 			visible={visible}
 			onCancel={() => setVisible(false)}
@@ -304,7 +305,7 @@ const ModalDoiSoatNganHang = (props: {
 		>
 			<div style={{ display: dataResult.length > 0 ? 'block' : 'none' }}>{contentResult()}</div>
 			<div style={{ display: dataResult.length > 0 ? 'none' : 'block' }}>{contentForm()}</div>
-		</Modal>
+		</ModalExpandable>
 	);
 };
 
