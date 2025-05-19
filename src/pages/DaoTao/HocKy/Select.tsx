@@ -15,13 +15,48 @@ const SelectHocKy = (props: {
 	style?: React.CSSProperties;
 	isSetRecord?: boolean;
 	selectMa?: boolean;
+	loadData?: boolean;
+	selectLatest?: boolean;
 }) => {
-	const { value, onChange, multiple, condition, allowClear, style, isSetRecord, selectMa, disabled } = props;
-	const { danhSach, getAllModel, visibleForm, loading } = useModel('daotao.hocky');
+	const {
+		value,
+		onChange,
+		multiple,
+		condition,
+		allowClear,
+		style,
+		isSetRecord,
+		selectMa,
+		disabled,
+		loadData,
+		selectLatest,
+	} = props;
+	const { danhSach, getAllModel, loading, record, setRecord } = useModel('daotao.hocky');
 
 	useEffect(() => {
-		if (!visibleForm) getAllModel(!!isSetRecord, { ma: -1 }, { ...condition, active: true });
-	}, [visibleForm, JSON.stringify(condition)]);
+		if (loadData !== false) {
+			getAllModel(undefined, { ma: -1 }, condition).then((res) => {
+				if (isSetRecord) {
+					let hocKy: HocKy.IRecord | undefined;
+
+					// 1. Ưu tiên theo record.ma
+					if (record?.ma) {
+						hocKy = res.find((i) => i.ma === record.ma) ?? res?.[0];
+					}
+					// 2. Nếu không có record.ma và có yêu cầu lấy latest
+					else if (selectLatest) {
+						hocKy = res?.[0];
+					}
+					// 3. Nếu không thì ưu tiên học kỳ hiện tại
+					else {
+						hocKy = res.find((i) => i.kyHienTai) ?? res?.[0];
+					}
+
+					setRecord(hocKy);
+				}
+			});
+		}
+	}, [JSON.stringify(condition)]);
 
 	return (
 		<Select

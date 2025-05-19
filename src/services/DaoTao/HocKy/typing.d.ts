@@ -22,5 +22,7 @@ declare module HocKy {
 		// hinhThucDaoTaoId: string;
 		// hinhThucDaoTao?: HinhThucDaoTao.IRecordCoSo;
 		// sySoDuKienTuChon: number;
+
+		kyHienTai?: boolean;
 	}
 }
