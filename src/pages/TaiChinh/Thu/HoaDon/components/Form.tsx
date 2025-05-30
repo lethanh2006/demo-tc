@@ -91,14 +91,18 @@ const FormChiTietThu = (props: { getData?: () => void; title?: string; [key: str
 					</Col>
 
 					<Col span={24}>
-						<Form.Item name='billItems' label='Chi tiết' rules={!record?._id ? [...rules.required] : undefined}>
+						<Form.Item
+							name='billItems'
+							label='Chi tiết thanh toán'
+							rules={!record?._id ? [...rules.required] : undefined}
+						>
 							<FormItemHoaDonChiTiet getData={getData} />
 						</Form.Item>
 					</Col>
 
 					<Col span={24}>
-						<Form.Item name='ghiChu' label='Ghi chú'>
-							<Input.TextArea rows={2} placeholder='Nhập ghi chú' />
+						<Form.Item name='ghiChu' label='Ghi chú phiếu thu' rules={[...rules.text, ...rules.length(250)]}>
+							<Input placeholder='Nhập ghi chú' />
 						</Form.Item>
 					</Col>
 				</Row>

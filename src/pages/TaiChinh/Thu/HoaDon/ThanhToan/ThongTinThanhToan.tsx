@@ -14,10 +14,10 @@ import LichSuThanhToan from './LichSuThanhToan';
 const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData: () => void }) => {
 	const { setVisible, getData } = props;
 	const { record } = useModel('thu.hoadon');
-	const { selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan, xemRutGonChiTiet, setXemRutGonChiTiet } =
-		useModel('thu.hoadonchitiet');
+	const { selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan } = useModel('thu.hoadonchitiet');
 	const [activeTab, setActiveTab] = useState('1');
 	const [visibleUuDai, setVisibleUuDai] = useState<boolean>(false);
+	const [xemRutGonChiTiet, setXemRutGonChiTiet] = useState(false);
 
 	useEffect(() => {
 		setSelectedIds([]);
@@ -116,11 +116,11 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 								</ButtonExtend>
 
 								<Checkbox checked={xemRutGonChiTiet} onChange={(e) => setXemRutGonChiTiet(e.target.checked)}>
-									Rút gọn
+									Ẩn các mục đã đóng
 								</Checkbox>
 							</Space>
 
-							<FormItemHoaDonChiTiet isThanhToan />
+							<FormItemHoaDonChiTiet isThanhToan xemRutGonChiTiet={xemRutGonChiTiet} />
 						</>
 					) : (
 						<LichSuThanhToan getData={getData} />

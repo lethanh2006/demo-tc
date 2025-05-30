@@ -324,7 +324,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 								}}
 								style={{ width: 300 }}
 								allowClear
-								isSetRecord
+								// isSetRecord
 								condition={{ maHocKy: recHocKy?.ma }}
 							/>
 						</FilterHocKy>

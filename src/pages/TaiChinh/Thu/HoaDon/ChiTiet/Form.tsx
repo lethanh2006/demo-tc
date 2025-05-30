@@ -101,6 +101,11 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 						<InputNumber placeholder='Nhập số lượng' min={1} style={{ width: '100%' }} />
 					</Form.Item>
 				</Col>
+				<Col span={24}>
+					<Form.Item name='ghiChu' label='Ghi chú' rules={[...rules.length(50)]}>
+						<Input placeholder='Nhập ghi chú' />
+					</Form.Item>
+				</Col>
 			</Row>
 
 			<div className='form-footer'>

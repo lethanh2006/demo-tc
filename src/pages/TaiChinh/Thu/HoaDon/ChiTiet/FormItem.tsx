@@ -9,7 +9,7 @@ import { CloseOutlined, PlusOutlined } from '@ant-design/icons';
 import { Col, Modal, Popconfirm, Row, Table, Tag } from 'antd';
 import _ from 'lodash';
 import moment from 'moment';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormHoaDonChiTiet from './Form';
 
@@ -18,6 +18,7 @@ const FormItemHoaDonChiTiet = (props: {
 	onChange?: (data: HoaDon.IBillItem[]) => void;
 	isThanhToan?: boolean;
 	getData?: () => void;
+	xemRutGonChiTiet?: boolean;
 }) => {
 	const { record: recHoaDon } = useModel('thu.hoadon');
 	const {
@@ -25,19 +26,16 @@ const FormItemHoaDonChiTiet = (props: {
 		setVisibleForm,
 		getAllModel,
 		danhSach,
-		xemRutGonChiTiet,
 		deleteModel,
 		postModel,
 		selectedIds,
 		setSelectedIds,
 		loading,
 	} = useModel('thu.hoadonchitiet');
-	const { onChange, isThanhToan, getData: getBills, value = [] } = props;
-	const [result, setResult] = useState<HoaDon.IBillItem[]>([]);
-
-	const setBillItemResult = (list: HoaDon.IBillItem[]) => {
-		setResult(list.filter((item) => !xemRutGonChiTiet || item.status !== EMaTrangThaiThanhToan.DONG));
-	};
+	const { onChange, isThanhToan, getData: getBills, value = [], xemRutGonChiTiet = false } = props;
+	const dataHienThi = (recHoaDon?.identityCode ? danhSach : value).filter(
+		(i) => !xemRutGonChiTiet || i.status !== EMaTrangThaiThanhToan.DONG,
+	);
 
 	/** Get Bill Items and Auto select all  */
 	const getBillItems = () =>
@@ -50,7 +48,6 @@ const FormItemHoaDonChiTiet = (props: {
 					)
 					.map((item) => item._id),
 			);
-			setBillItemResult(res);
 		});
 
 	const getData = () => {
@@ -61,8 +58,6 @@ const FormItemHoaDonChiTiet = (props: {
 	useEffect(() => {
 		getBillItems();
 	}, [recHoaDon?.identityCode]);
-
-	useEffect(() => setBillItemResult(recHoaDon?._id ? danhSach : value), [xemRutGonChiTiet]);
 
 	const onDelete = (index: number, rec: HoaDon.IBillItem) => {
 		if (recHoaDon?._id) {
@@ -104,6 +99,11 @@ const FormItemHoaDonChiTiet = (props: {
 			title: 'Nội dung',
 			dataIndex: 'ten',
 			width: 180,
+		},
+		{
+			title: 'Loại khoản thu',
+			dataIndex: 'maKhoanThu',
+			width: 120,
 		},
 		{
 			title: 'Đơn giá',
@@ -149,13 +149,6 @@ const FormItemHoaDonChiTiet = (props: {
 			),
 		},
 		{
-			title: 'Thời gian tạo',
-			dataIndex: 'createdAt',
-			width: 120,
-			align: 'left',
-			render: (val) => moment(val).format('HH:mm DD/MM/YYYY'),
-		},
-		{
 			title: 'Trạng thái',
 			dataIndex: 'status',
 			align: 'center',
@@ -174,6 +167,12 @@ const FormItemHoaDonChiTiet = (props: {
 					{val ?? null}
 				</ExpandText>
 			),
+		},
+		{
+			title: 'Thời gian tạo',
+			dataIndex: 'createdAt',
+			width: 120,
+			render: (val) => moment(val).format('HH:mm DD/MM/YYYY'),
 			hide: !isThanhToan,
 		},
 		{
@@ -213,7 +212,7 @@ const FormItemHoaDonChiTiet = (props: {
 			<Col span={24}>
 				<TableStaticData
 					columns={columns}
-					data={result}
+					data={dataHienThi}
 					addStt
 					loading={loading}
 					size='small'
@@ -226,7 +225,7 @@ const FormItemHoaDonChiTiet = (props: {
 							return (
 								<Table.Summary fixed>
 									<Table.Summary.Row>
-										<Table.Summary.Cell index={0} colSpan={isThanhToan ? 6 : 5} align='center'>
+										<Table.Summary.Cell index={0} colSpan={isThanhToan ? 7 : 6} align='center'>
 											<b>Tổng cộng</b>
 										</Table.Summary.Cell>
 										<Table.Summary.Cell index={1} align='right'>
@@ -240,7 +239,7 @@ const FormItemHoaDonChiTiet = (props: {
 										<Table.Summary.Cell index={3} align='right'>
 											<b>{inputFormat(sumPaid)} VND</b>
 										</Table.Summary.Cell>
-										<Table.Summary.Cell index={4} colSpan={isThanhToan ? 1 : 2} />
+										<Table.Summary.Cell index={4} colSpan={isThanhToan ? 3 : 4} />
 									</Table.Summary.Row>
 								</Table.Summary>
 							);
