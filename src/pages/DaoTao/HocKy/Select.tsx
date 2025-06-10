@@ -35,7 +35,7 @@ const SelectHocKy = (props: {
 
 	useEffect(() => {
 		if (loadData !== false) {
-			getAllModel(undefined, { ma: -1 }, condition).then((res) => {
+			getAllModel(undefined, { ma: -1 }, { ...condition, active: true }).then((res) => {
 				if (isSetRecord) {
 					let hocKy: HocKy.IRecord | undefined;
 
