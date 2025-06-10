@@ -2,6 +2,7 @@ import ExpandText from '@/components/ExpandText';
 import MyDatePicker from '@/components/MyDatePicker';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
+import ModalExpandable from '@/components/Table/ModalExpandable';
 import { type IColumn } from '@/components/Table/typing';
 import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
@@ -18,7 +19,7 @@ import {
 	SettingOutlined,
 	UnorderedListOutlined,
 } from '@ant-design/icons';
-import { Card, Checkbox, Modal, Segmented, Select, Tag } from 'antd';
+import { Card, Checkbox, Segmented, Select, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -371,7 +372,7 @@ const HoaDonDienTuPage = () => {
 				</ul>
 			</div>
 
-			<Modal
+			<ModalExpandable
 				visible={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
@@ -379,7 +380,7 @@ const HoaDonDienTuPage = () => {
 				width={1100}
 			>
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
-			</Modal>
+			</ModalExpandable>
 
 			<ModalPhatHanhHoaDon visible={visiblePhatHanh} setVisible={setVisiblePhatHanh} getData={getAllData} />
 

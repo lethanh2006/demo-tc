@@ -1,12 +1,13 @@
 import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
+import ModalExpandable from '@/components/Table/ModalExpandable';
 import type { IColumn } from '@/components/Table/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { CloseOutlined, EditOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Modal, Popconfirm, Tabs, Tag } from 'antd';
+import { Popconfirm, Tabs, Tag } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import GiaoDichPage from '../GiaoDich';
@@ -159,7 +160,7 @@ const CardSinhVien = () => {
 						widthDrawer={1100}
 					/>
 
-					<Modal
+					<ModalExpandable
 						visible={visibleModal}
 						onCancel={() => setVisibleModal(false)}
 						footer={null}
@@ -167,7 +168,7 @@ const CardSinhVien = () => {
 						width={1100}
 					>
 						<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
-					</Modal>
+					</ModalExpandable>
 				</>
 			) : (
 				<GiaoDichPage userSsoId={recSinhVien?.ssoId} hideCard />

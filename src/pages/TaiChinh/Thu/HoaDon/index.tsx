@@ -2,6 +2,7 @@ import ExpandText from '@/components/ExpandText';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import ModalExport from '@/components/Table/Export';
+import ModalExpandable from '@/components/Table/ModalExpandable';
 import { type IColumn } from '@/components/Table/typing';
 import useCheckAccess from '@/hooks/useCheckAccess';
 import SelectPhanVungCuaToi from '@/pages/Core/PhanVungUser/Select';
@@ -19,7 +20,7 @@ import {
 	SearchOutlined,
 	UnorderedListOutlined,
 } from '@ant-design/icons';
-import { Card, Dropdown, Menu, Modal, Tag, notification } from 'antd';
+import { Card, Dropdown, Menu, Tag, notification } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotThu from '../DotThu/components/Select';
@@ -332,7 +333,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				</FilterKhoaNganh>
 			</TableBase>
 
-			<Modal
+			<ModalExpandable
 				visible={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
@@ -340,7 +341,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				width={1100}
 			>
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
-			</Modal>
+			</ModalExpandable>
 
 			<ModalExport
 				visible={visibleExport}

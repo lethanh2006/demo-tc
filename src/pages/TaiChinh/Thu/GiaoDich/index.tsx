@@ -2,6 +2,7 @@ import ExpandText from '@/components/ExpandText';
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
+import ModalExpandable from '@/components/Table/ModalExpandable';
 import { EOperatorType } from '@/components/Table/constant';
 import type { IColumn, TFilter } from '@/components/Table/typing';
 import useCheckAccess from '@/hooks/useCheckAccess';
@@ -19,7 +20,7 @@ import {
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { BankOutlined, CheckOutlined, CloseOutlined, DollarOutlined, SwapOutlined } from '@ant-design/icons';
-import { Button, Card, Modal, Segmented, Space, Tag } from 'antd';
+import { Button, Card, Segmented, Space, Tag } from 'antd';
 import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
@@ -375,7 +376,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 
 			<ModalGachNo visible={visibleGachNo} setVisible={setVisibleGachNo} getData={getData} />
 
-			<Modal
+			<ModalExpandable
 				visible={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
@@ -383,7 +384,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 				width={1100}
 			>
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
-			</Modal>
+			</ModalExpandable>
 		</>
 	);
 
