@@ -15,7 +15,7 @@ import type { IColumn, TDataOption, TableStaticProps } from './typing';
 
 const TableStaticData = (props: TableStaticProps) => {
 	const intl = useIntl();
-	const { Form, showEdit, setShowEdit, addStt, data, children, hasCreate, hasTotal, rowSortable, otherButtons } = props;
+	const { Form, showEdit, setShowEdit, addStt, data, children, hasCreate, hasTotal, rowSortable } = props;
 	const [searchText, setSearchText] = useState<string>('');
 	const [searchedColumn, setSearchedColumn] = useState();
 	const [total, setTotal] = useState<number>();
@@ -202,7 +202,8 @@ const TableStaticData = (props: TableStaticProps) => {
 							{intl.formatMessage({ id: 'global.tablestatic.button.themmoi' })}
 						</ButtonExtend>
 					)}
-					{otherButtons}
+
+					{props.otherButtons}
 				</div>
 
 				<div className='extra'>
@@ -241,8 +242,7 @@ const TableStaticData = (props: TableStaticProps) => {
 				)}
 			>
 				<Table
-					title={props?.title ? () => props.title : false}
-					columns={columns}
+					columns={columns as any[]}
 					dataSource={(props?.data ?? []).map((item, index) => ({
 						...item,
 						index: index + 1,
