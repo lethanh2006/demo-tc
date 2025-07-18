@@ -230,7 +230,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 					userMaKhoaSinhVien: recKhoa?.ma,
 					userMaNganh: recNganh?.ma,
 				}}
-				buttons={{ create: !dotThuCoDinh, import: true }}
+				buttons={{ create: !dotThuCoDinh, import: !!dotThuCoDinh || !!recDotThu?._id }}
 				hideCard
 				dependencies={[
 					page,
