@@ -16,7 +16,7 @@ const BarChart = (props: DataChartType) => {
 
 	// eslint-disable-next-line react-hooks/rules-of-hooks
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
-	const isDistributed = yLabel.length === 1;
+	const isDistributed = yLabel?.length === 1;
 	const dynamicChartHeight = isMobile ? Math.max(height, xAxis.length * 25) : Math.max(height, xAxis.length * 30);
 
 	const options: ApexOptions = {
@@ -68,10 +68,10 @@ const BarChart = (props: DataChartType) => {
 			xaxis: { lines: { show: true } },
 			yaxis: { lines: { show: false } },
 		},
-		legend: { show: yLabel.length > 1 },
+		legend: { show: !!yLabel?.length },
 	};
 
-	const series = yLabel.map((label, index) => ({
+	const series = yLabel?.map((label, index) => ({
 		name: label,
 		data: yAxis[index] ?? [],
 	}));

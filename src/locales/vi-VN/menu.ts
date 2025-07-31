@@ -27,6 +27,12 @@ export default {
 	'menu.Thu.GiaoDich.LichSuThanhToan': 'Lịch sử giao dịch',
 	'menu.Thu.HoaDonDienTu': 'Hóa đơn điện tử',
 
+	'menu.DoiSoatThanhToan': 'Đối soát thanh toán',
+	'menu.DoiSoatThanhToan.TongQuan': 'Tổng quan',
+	'menu.DoiSoatThanhToan.ChiTiet': 'Thanh toán theo giờ',
+	'menu.DoiSoatThanhToan.SaoKe': 'Thanh toán theo sao kê',
+	'menu.DoiSoatThanhToan.DoiSoat': 'Đối soát',
+
 	'menu.Chi': 'Thông tin chi',
 	'menu.Chi.TongHopLuong': 'Tổng hợp',
 	'menu.Chi.MucChi': 'Mức chi',

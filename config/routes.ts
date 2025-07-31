@@ -140,6 +140,38 @@
 			},
 		],
 	},
+
+	// THỐNG KÊ THU HỘ BIDV
+	// {
+	// 	name: 'DoiSoatThanhToan',
+	// 	path: 'doi-soat-thanh-toan',
+	// 	icon: 'bank',
+	// 	access: 'accessFilter',
+	// 	maChucNang: 'tai-chinh|doi-soat-thanh-toan',
+	// 	routes: [
+	// 		{
+	// 			name: 'TongQuan',
+	// 			path: './dashboard',
+	// 			component: './ThongKeThuHo/TongQuan',
+	// 		},
+	// 		// {
+	// 		// 	name: 'ChiTiet',
+	// 		// 	path: './chi-tiet',
+	// 		// 	component: './ThongKeThuHo/ChiTiet',
+	// 		// },
+	// 		// {
+	// 		// 	name: 'SaoKe',
+	// 		// 	path: './thanh-toan-sao-ke',
+	// 		// 	component: './ThongKeThuHo/SaoKe',
+	// 		// },
+	// 		// {
+	// 		// 	name: 'DoiSoat',
+	// 		// 	path: './doi-soat',
+	// 		// 	component: './ThongKeThuHo/DoiSoat',
+	// 		// },
+	// 	],
+	// },
+
 	{
 		name: 'Chi',
 		path: 'chi',
