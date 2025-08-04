@@ -65,7 +65,7 @@ const FormItem = (props: {
 			if (onOk) onOk(payload);
 		} else {
 			if (edit) {
-				putModel(record?.ma ?? '', payload, getData)
+				putModel(record?._id ?? '', payload, getData)
 					.then()
 					.catch((er) => console.log(er));
 			} else {
