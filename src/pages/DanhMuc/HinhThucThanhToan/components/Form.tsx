@@ -116,7 +116,7 @@ const FormHinhThucThanhToan = (props: { title?: string; [key: string]: any }) =>
 								<Form.Item
 									name='tienToSTK'
 									label='Mã tiền tố tài khoản'
-									rules={[...rules.required, ...rules.length(15), ...rules.text]}
+									rules={[...rules.length(15), ...rules.text]}
 									tooltip='Tiền tố tài khoản ngân hàng khi sinh mã QR động'
 								>
 									<Input placeholder='Nhập tiền tố tài khoản' />
