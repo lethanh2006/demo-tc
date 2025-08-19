@@ -230,7 +230,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 					userMaKhoaSinhVien: recKhoa?.ma,
 					userMaNganh: recNganh?.ma,
 				}}
-				buttons={{ create: !dotThuCoDinh, import: !!dotThuCoDinh || !!recDotThu?._id }}
+				buttons={{ import: !!dotThuCoDinh || !!recDotThu?._id }}
 				hideCard
 				dependencies={[
 					page,
@@ -244,8 +244,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				modelName='thu.hoadon'
 				title='Phiếu thu'
 				Form={Form}
-				formProps={{ getData }}
-				widthDrawer={1100}
+				formProps={{ getData, isDotThuCoDinh: !!dotThuCoDinh }}
+				widthDrawer={1200}
 				otherButtons={[
 					<Dropdown
 						overlay={

@@ -9,12 +9,17 @@ import { useModel } from 'umi';
 import SelectDotThu from '../../DotThu/components/Select';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 
-const FormChiTietThu = (props: { getData?: () => void; title?: string; [key: string]: any }) => {
+const FormChiTietThu = (props: {
+	isDotThuCoDinh?: boolean;
+	getData?: () => void;
+	title?: string;
+	[key: string]: any;
+}) => {
 	const [form] = Form.useForm();
 	const { record: recDotThu } = useModel('thu.dotthu');
 	const { postModel, putModel, record, edit, setVisibleForm, formSubmiting, visibleForm } = useModel('thu.hoadon');
 	const { danhSach: danhSachSinhVien, setRecord: setSinhVien } = useModel('daotao.sinhvien');
-	const { title = '', getData } = props;
+	const { title = '', getData, isDotThuCoDinh = false } = props;
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -33,10 +38,12 @@ const FormChiTietThu = (props: { getData?: () => void; title?: string; [key: str
 			putModel(record?._id ?? '', payload, getData)
 				.then()
 				.catch((er) => console.log(er));
-		} else
+		} else {
+			payload.idDotThu = isDotThuCoDinh ? recDotThu?._id : values.idDotThu;
 			postModel(payload, getData)
 				.then()
 				.catch((er) => console.log(er));
+		}
 	};
 
 	const onChangeSinhVien = (ssoId: any) => {
@@ -55,9 +62,15 @@ const FormChiTietThu = (props: { getData?: () => void; title?: string; [key: str
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={12}>
-						<Form.Item name='idDotThu' label='Đợt thu' rules={[...rules.required]}>
-							<SelectDotThu disabled={edit} />
-						</Form.Item>
+						{isDotThuCoDinh ? (
+							<Form.Item label='Đợt thu'>
+								<Input disabled value={recDotThu?.tenDot} />
+							</Form.Item>
+						) : (
+							<Form.Item name='idDotThu' label='Đợt thu' rules={[...rules.required]}>
+								<SelectDotThu disabled={edit} />
+							</Form.Item>
+						)}
 					</Col>
 					<Form.Item name='userFullname' hidden />
 					<Col span={12}>

@@ -179,6 +179,7 @@ const FormItemHoaDonChiTiet = (props: {
 			title: 'Thao tác',
 			width: 60,
 			align: 'center',
+			fixed: 'right',
 			hide: !onChange,
 			render: (val, rec) => (
 				<Popconfirm
