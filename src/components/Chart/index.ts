@@ -6,7 +6,7 @@ export * from './LineChart';
 
 export type DataChartType = {
 	title?: string;
-	xAxis: string[];
+	xAxis?: string[];
 	series?: any[];
 	/**
 	 * Dùng cho trường hợp nhiều column
