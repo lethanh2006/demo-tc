@@ -6,7 +6,7 @@ import SelectNguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/Select';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
-import { Card, Empty, Space, Spin } from 'antd';
+import { Card, Empty, Segmented, Space, Spin } from 'antd';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
@@ -30,6 +30,7 @@ const ChartLoaiKhoanThu = (
 		moment().startOf('y').toISOString(),
 		moment().endOf('y').toISOString(),
 	]);
+	const [segmented, setSegmented] = useState<string>('all');
 	const { idDotThu, userMaKhoaSinhVien, userMaNganh, hideDetail } = props;
 
 	const handlePaneSizeChange = (size: any) => setPaneSize(size[0]);
@@ -82,6 +83,19 @@ const ChartLoaiKhoanThu = (
 	const dataHienThi = dataThongKe.filter(
 		(item) => item.maKhoanThu && (!recNguonThu?.ma || Object.keys(mapKhoanThu).includes(item.maKhoanThu)),
 	);
+	console.log('🚀 ~ dataHienThi:', dataHienThi);
+
+	const getChartData = () => {
+		switch (segmented) {
+			case 'collected':
+				return dataHienThi.map((item) => item.totalAmountPaid ?? 0);
+			case 'uncollected':
+				return dataHienThi.map((item) => item.totalAmountRemaining ?? 0);
+			default:
+				return dataHienThi.map((item) => (item.totalAmountDue ?? 0) - (item.totalAmountDiscount ?? 0));
+		}
+	};
+
 	return (
 		<Card
 			className='card-thong-ke'
@@ -116,10 +130,22 @@ const ChartLoaiKhoanThu = (
 							<div className='fw500' style={{ marginBottom: 8 }}>
 								Tổng quan
 							</div>
+
+							<div style={{ marginBottom: 8 }}>
+								<Segmented
+									options={[
+										{ value: 'all', label: 'Tổng số' },
+										{ value: 'collected', label: 'Đã thu' },
+										{ value: 'uncollected', label: 'Chưa thu' },
+									]}
+									value={segmented}
+									onChange={(val) => setSegmented(val.toString())}
+								/>
+							</div>
 							<DonutChart
 								showTotal
 								xAxis={dataHienThi.map((item) => item?.khoanThu?.name ?? item.maKhoanThu)}
-								yAxis={[dataHienThi.map((item) => (item.totalAmountDue ?? 0) - (item.totalAmountDiscount ?? 0))]}
+								yAxis={[getChartData()]}
 								yLabel={['Số tiền']}
 								height={320}
 								otherOptions={{ legend: { position: 'bottom', show: dataHienThi.length <= 5 } }}
@@ -134,7 +160,6 @@ const ChartLoaiKhoanThu = (
 							<ColumnChart
 								height={320}
 								yLabel={['Số tiền']}
-								xAxis={dataHienThi.map((item) => item.khoanThu.name)}
 								series={[
 									{
 										name: 'Đã thu',
@@ -157,6 +182,14 @@ const ChartLoaiKhoanThu = (
 									yaxis: {
 										labels: { formatter: (val) => tienVietNamRutGon(val, '') },
 									},
+									xaxis: {
+										categories: dataHienThi.map((item) => item.khoanThu.name),
+										labels: {
+											rotate: -35,
+											style: { fontSize: '11px' },
+											formatter: (val) => (val.length > 15 ? val.slice(0, 15) + '…' : val),
+										},
+									},
 									plotOptions: { bar: { columnWidth: '10%' } },
 									responsive: [
 										{
@@ -177,7 +210,7 @@ const ChartLoaiKhoanThu = (
 										shared: true,
 										intersect: false,
 										inverseOrder: true,
-										// x: { formatter: (xval) => mapKhoanThu?.[xval]?.name ?? xval },
+										x: { formatter: (xval) => mapKhoanThu?.[xval]?.name ?? xval },
 										y: { formatter: (val) => tienVietNam(val) },
 									},
 								}}
