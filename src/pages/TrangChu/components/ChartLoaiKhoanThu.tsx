@@ -83,7 +83,6 @@ const ChartLoaiKhoanThu = (
 	const dataHienThi = dataThongKe.filter(
 		(item) => item.maKhoanThu && (!recNguonThu?.ma || Object.keys(mapKhoanThu).includes(item.maKhoanThu)),
 	);
-	console.log('🚀 ~ dataHienThi:', dataHienThi);
 
 	const getChartData = () => {
 		switch (segmented) {
@@ -142,15 +141,32 @@ const ChartLoaiKhoanThu = (
 									onChange={(val) => setSegmented(val.toString())}
 								/>
 							</div>
-							<DonutChart
-								showTotal
-								xAxis={dataHienThi.map((item) => item?.khoanThu?.name ?? item.maKhoanThu)}
-								yAxis={[getChartData()]}
-								yLabel={['Số tiền']}
-								height={320}
-								otherOptions={{ legend: { position: 'bottom', show: dataHienThi.length <= 5 } }}
-								formatY={tienVietNamRutGon}
-							/>
+
+							{(() => {
+								const chartRawData = getChartData();
+								const chartLabels = dataHienThi.map((item) => item?.khoanThu?.name ?? item.maKhoanThu);
+
+								const filtered = chartRawData
+									.map((val, idx) => ({ label: chartLabels[idx], value: val }))
+									.filter((item) => item.value > 0);
+
+								const filteredLabels = filtered.map((item) => item.label);
+								const filteredValues = filtered.map((item) => item.value);
+
+								return (
+									<DonutChart
+										showTotal
+										xAxis={filteredLabels}
+										yAxis={[filteredValues]}
+										yLabel={['Số tiền']}
+										height={320}
+										otherOptions={{
+											legend: { position: 'bottom', show: filteredLabels.length <= 5 },
+										}}
+										formatY={tienVietNamRutGon}
+									/>
+								);
+							})()}
 						</Pane>
 
 						<Pane minSize='40%'>
