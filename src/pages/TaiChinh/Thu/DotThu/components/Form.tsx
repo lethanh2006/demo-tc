@@ -57,20 +57,19 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 			danhSachKhoanThu: (val.danhSachMaKhoanThu || []).map((ma) => dsKhoanThu.find((x) => x.ma === ma)).filter(Boolean),
 			danhSachMucThu: (val.danhSachMaMucThu || []).map((ma) => dsMucThu.find((x) => x.ma === ma)).filter(Boolean),
 		};
-		console.log('🚀 ~ onFinish ~ payload:', payload);
 
-		// if (edit) {
-		// 	putModel(record?._id ?? '', payload as any, getData, undefined, false)
-		// 		.then()
-		// 		.catch((er) => console.log(er));
-		// } else
-		// 	postModel(payload as any, getData, false)
-		// 		.then((rec) => {
-		// 			setRecord(rec);
-		// 			setEdit(true);
-		// 			if (afterAddNew) afterAddNew(rec);
-		// 		})
-		// 		.catch((er) => console.log(er));
+		if (edit) {
+			putModel(record?._id ?? '', payload as any, getData, undefined, false)
+				.then()
+				.catch((er) => console.log(er));
+		} else
+			postModel(payload as any, getData, false)
+				.then((rec) => {
+					setRecord(rec);
+					setEdit(true);
+					if (afterAddNew) afterAddNew(rec);
+				})
+				.catch((er) => console.log(er));
 	};
 
 	return (
