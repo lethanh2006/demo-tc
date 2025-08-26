@@ -19,6 +19,10 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 	const [form] = Form.useForm();
 	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm, setRecord, setEdit } =
 		useModel('thu.dotthu');
+	const { danhSach: dsNguonThu } = useModel('thu.nguonthu');
+	const { danhSach: dsKhoanThu } = useModel('thu.khoanthu');
+	const { danhSach: dsMucThu } = useModel('thu.mucthu');
+
 	const danhSachMaNguonThu = Form.useWatch('danhSachMaNguonThu', form);
 	const danhSachMaKhoanThu = Form.useWatch('danhSachMaKhoanThu', form);
 	const { afterAddNew, getData } = props;
@@ -49,20 +53,24 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 			fileBase64,
 			thoiGianBatDau: thoiGian?.[0] || null,
 			thoiGianKetThuc: thoiGian?.[1] || null,
+			danhSachNguonThu: (val.danhSachMaNguonThu || []).map((ma) => dsNguonThu.find((x) => x.ma === ma)).filter(Boolean),
+			danhSachKhoanThu: (val.danhSachMaKhoanThu || []).map((ma) => dsKhoanThu.find((x) => x.ma === ma)).filter(Boolean),
+			danhSachMucThu: (val.danhSachMaMucThu || []).map((ma) => dsMucThu.find((x) => x.ma === ma)).filter(Boolean),
 		};
+		console.log('🚀 ~ onFinish ~ payload:', payload);
 
-		if (edit) {
-			putModel(record?._id ?? '', payload, getData, undefined, false)
-				.then()
-				.catch((er) => console.log(er));
-		} else
-			postModel(payload, getData, false)
-				.then((rec) => {
-					setRecord(rec);
-					setEdit(true);
-					if (afterAddNew) afterAddNew(rec);
-				})
-				.catch((er) => console.log(er));
+		// if (edit) {
+		// 	putModel(record?._id ?? '', payload as any, getData, undefined, false)
+		// 		.then()
+		// 		.catch((er) => console.log(er));
+		// } else
+		// 	postModel(payload as any, getData, false)
+		// 		.then((rec) => {
+		// 			setRecord(rec);
+		// 			setEdit(true);
+		// 			if (afterAddNew) afterAddNew(rec);
+		// 		})
+		// 		.catch((er) => console.log(er));
 	};
 
 	return (
