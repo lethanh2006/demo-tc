@@ -99,6 +99,7 @@ const FormItemHoaDonChiTiet = (props: {
 			title: 'Nội dung',
 			dataIndex: 'ten',
 			width: 180,
+			render: (val, rec) => <ExpandText>{val}</ExpandText>,
 		},
 		{
 			title: 'Loại khoản thu',
