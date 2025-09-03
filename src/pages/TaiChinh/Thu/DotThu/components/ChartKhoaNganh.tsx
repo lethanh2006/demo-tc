@@ -45,7 +45,6 @@ const ChartKhoaNganh = () => {
 						otherOptions={{
 							chart: {
 								stacked: true,
-								stackType: '100%',
 							},
 							yaxis: {
 								labels: { formatter: (val) => tienVietNamRutGon(val, '') },
