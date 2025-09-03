@@ -28,7 +28,6 @@ const ChartKhoaNganh = () => {
 					<ColumnChart
 						height={320}
 						yLabel={['Số tiền']}
-						xAxis={xAxis}
 						series={[
 							{
 								name: 'Đã thu',
@@ -46,11 +45,20 @@ const ChartKhoaNganh = () => {
 						otherOptions={{
 							chart: {
 								stacked: true,
+								stackType: '100%',
 							},
 							yaxis: {
 								labels: { formatter: (val) => tienVietNamRutGon(val, '') },
 							},
-							plotOptions: { bar: { columnWidth: '20%' } },
+							xaxis: {
+								categories: xAxis,
+								labels: {
+									rotate: -35,
+									style: { fontSize: '11px' },
+									formatter: (val) => (val.length > 15 ? val.slice(0, 15) + '…' : val),
+								},
+							},
+							plotOptions: { bar: { columnWidth: '10%' } },
 							responsive: [
 								{
 									breakpoint: 1600,
@@ -63,11 +71,14 @@ const ChartKhoaNganh = () => {
 									},
 								},
 							],
-							legend: { show: false },
+							legend: {
+								show: false,
+							},
 							tooltip: {
 								shared: true,
 								intersect: false,
 								inverseOrder: true,
+								x: { formatter: (val, opts) => xAxis[opts.dataPointIndex] },
 								y: { formatter: (val) => tienVietNam(val) },
 							},
 						}}
