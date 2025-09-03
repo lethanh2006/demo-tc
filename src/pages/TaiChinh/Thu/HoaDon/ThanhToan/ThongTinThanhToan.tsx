@@ -1,27 +1,46 @@
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import { AppstoreAddOutlined, ContainerOutlined } from '@ant-design/icons';
+import { AppstoreAddOutlined, ContainerOutlined, PrinterOutlined } from '@ant-design/icons';
 import { Button, Card, Checkbox, Col, Descriptions, Modal, Row, Space, Tabs, Tag } from 'antd';
+import _ from 'lodash';
 import moment from 'moment';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import ReactToPrint from 'react-to-print';
 import { useModel } from 'umi';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 import UuDaiHoaDonModal from '../UuDai';
 import FormThanhToan from './FormThanhToan';
 import LichSuThanhToan from './LichSuThanhToan';
+import PrintBienLai from './PrintBienLai';
 
 const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData: () => void }) => {
 	const { setVisible, getData } = props;
 	const { record } = useModel('thu.hoadon');
-	const { selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan } = useModel('thu.hoadonchitiet');
+	const { selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan, danhSach } =
+		useModel('thu.hoadonchitiet');
 	const [activeTab, setActiveTab] = useState('1');
 	const [visibleUuDai, setVisibleUuDai] = useState<boolean>(false);
 	const [xemRutGonChiTiet, setXemRutGonChiTiet] = useState(false);
+	const componentRef = useRef(null);
+
+	const reactToPrintContent = useCallback(() => componentRef.current, [componentRef.current]);
+
+	const reactToPrintTrigger = useCallback(
+		() => <ButtonExtend icon={<PrinterOutlined />}>In biên lai</ButtonExtend>,
+		[],
+	);
 
 	useEffect(() => {
 		setSelectedIds([]);
 	}, [record?._id]);
+
+	const dataHienThi = danhSach.filter((i) => {
+		const matchStatus = !xemRutGonChiTiet || i.status !== EMaTrangThaiThanhToan.DONG;
+		const matchSelected = !selectedIds || selectedIds.length === 0 || selectedIds.includes(i._id);
+
+		return matchStatus && matchSelected;
+	});
 
 	return (
 		<Card title={`Thanh toán phiếu thu ${record?.identityCode ?? ''}`}>
@@ -111,6 +130,12 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 								>
 									Thông tin thanh toán
 								</ButtonExtend>
+								<ReactToPrint
+									content={reactToPrintContent}
+									documentTitle='Biên lai thanh toán'
+									trigger={reactToPrintTrigger}
+									removeAfterPrint
+								/>
 								<ButtonExtend onClick={() => setVisibleUuDai(true)} icon={<ContainerOutlined />}>
 									Áp dụng ưu đãi
 								</ButtonExtend>
@@ -144,6 +169,13 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 			</Modal>
 
 			<UuDaiHoaDonModal visible={visibleUuDai} onCancel={() => setVisibleUuDai(false)} getData={getData} />
+
+			<PrintBienLai
+				ref={componentRef}
+				dataHienThi={dataHienThi}
+				transactionDate={moment()}
+				topupAmount={_.sumBy(dataHienThi, (item) => item.amountDue)}
+			/>
 		</Card>
 	);
 };
