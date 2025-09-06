@@ -1,5 +1,10 @@
 import useInitModel from '@/hooks/useInitModel';
-import { ketThucDotThu, kichHoatDotThu, thongKeDotThuChiTiet } from '@/services/TaiChinh/Thu/DotThu';
+import {
+	ketThucDotThu,
+	kichHoatDotThu,
+	thongKeDotThuChiTiet,
+	thongKeDotThuChiTietLoaiKhoanThu,
+} from '@/services/TaiChinh/Thu/DotThu';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import { getFilenameHeader } from '@/utils/utils';
 import { message } from 'antd';
@@ -52,6 +57,22 @@ export default () => {
 		}
 	};
 
+	const thongKeDotThuChiTietLoaiKhoanThuModel = async (dto: { dotThuId: string }): Promise<unknown> => {
+		if (!dto.dotThuId) return;
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const res = await thongKeDotThuChiTietLoaiKhoanThu(dto);
+			fileDownload(res.data, getFilenameHeader(res));
+			return res.data;
+		} catch (er) {
+			return Promise.reject(er);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
 	const ketThucDotThuModel = async (idDotThu: string, getData?: () => void): Promise<DotThu.IRecord> => {
 		if (!idDotThu) return Promise.reject('Invalid DotThu');
 		if (formSubmiting) return Promise.reject('form submiting');
@@ -76,5 +97,6 @@ export default () => {
 		getDotThuKichHoatModel,
 		thongKeDotThuChiTietModel,
 		ketThucDotThuModel,
+		thongKeDotThuChiTietLoaiKhoanThuModel,
 	};
 };
