@@ -9,6 +9,10 @@ export async function thongKeDotThuChiTiet(dto: { dotThuIds: string[]; thoiGianK
 	return axios.post(`${ip3}/bill/thong-ke/bill/dot/export`, dto, { responseType: 'arraybuffer' });
 }
 
+export async function thongKeDotThuChiTietLoaiKhoanThu(dto: { dotThuId: string }) {
+	return axios.post(`${ip3}/bill/thong-ke/bill/loai-khoan-thu/export`, dto, { responseType: 'arraybuffer' });
+}
+
 export async function thongKeKhoanThuChiTiet(dto: {
 	maKhoanThuList: string[];
 	thoiGianBatDau: string;

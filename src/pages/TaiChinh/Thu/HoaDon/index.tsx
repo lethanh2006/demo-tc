@@ -33,6 +33,7 @@ import ImportCloseBill from './components/ImportPhieuThuDong';
 import KiemTraCongNoSinhVien from './components/KiemTraCongNo';
 import ModalCongNoChiTiet from './components/ModalCongNo';
 import ModalTuDongThanhToan from './components/ModalTuDong';
+import ModalCongNoChiTietLoaiKhoanThu from './components/ModalCongNoLoaiKhoanThu';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { record: recHocKy } = useModel('daotao.hocky');
@@ -44,6 +45,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [visibleExport, setVisibleExport] = useState<boolean>(false);
 	const [visibleCongNo, setVisibleCongNo] = useState<boolean>(false);
+	const [visibleLoaiKhoanThu, setVisibleLoaiKhoanThu] = useState<boolean>(false);
 	const [visibleTuDong, setVisibleTuDong] = useState<boolean>(false);
 	const [visibleKhoanThu, setVisibleKhoanThu] = useState<boolean>(false);
 	const [checkHoaDon, setCheckHoaDon] = useState<any>(undefined);
@@ -267,6 +269,9 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 									Toàn bộ dữ liệu
 								</Menu.Item>
 								<Menu.Item onClick={() => setVisibleCongNo(true)}>Bảng công nợ chi tiết</Menu.Item>
+								<Menu.Item onClick={() => setVisibleLoaiKhoanThu(true)}>
+									Bảng công nợ chi tiết (theo loại khoản thu)
+								</Menu.Item>
 								<Menu.Item onClick={() => setVisibleKhoanThu(true)}>Thống kê theo loại khoản thu</Menu.Item>
 							</Menu>
 						}
@@ -357,6 +362,8 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			/>
 
 			<ModalCongNoChiTiet visible={visibleCongNo} setVisible={setVisibleCongNo} />
+
+			<ModalCongNoChiTietLoaiKhoanThu visible={visibleLoaiKhoanThu} setVisible={setVisibleLoaiKhoanThu} />
 
 			<ModalTuDongThanhToan visible={visibleTuDong} setVisible={setVisibleTuDong} getData={getData} />
 
