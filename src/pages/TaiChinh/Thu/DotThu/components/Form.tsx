@@ -5,10 +5,10 @@ import SelectPhanVungCuaToi from '@/pages/Core/PhanVungUser/Select';
 import SelectHinhThucThanhToan from '@/pages/DanhMuc/HinhThucThanhToan/components/Select';
 import SelectHocKy from '@/pages/DaoTao/HocKy/Select';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
+import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { blobToBase64, resetFieldsForm } from '@/utils/utils';
 import { Button, Checkbox, Col, Form, Input, Row } from 'antd';
-import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/Select';
@@ -35,7 +35,7 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 				...record,
 				thoiGian:
 					record?.thoiGianBatDau && record?.thoiGianKetThuc
-						? [moment(record?.thoiGianBatDau), moment(record?.thoiGianKetThuc)]
+						? [dayjs(record?.thoiGianBatDau), dayjs(record?.thoiGianKetThuc)]
 						: [],
 				danhSachMaNguonThu: record?.danhSachNguonThu?.map((item) => item.ma) ?? [],
 				danhSachMaKhoanThu: record?.danhSachKhoanThu?.map((item) => item.ma) ?? [],

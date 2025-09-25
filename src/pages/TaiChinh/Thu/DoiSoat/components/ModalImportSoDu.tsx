@@ -27,7 +27,7 @@ const ModalImportSoDu = (props: { visible: boolean; onCancel: () => void; onOk: 
 	return (
 		<Modal
 			title='Nhập danh sách sinh viên rút tiền'
-			visible={visible}
+			open={visible}
 			onCancel={onCancel}
 			footer={null}
 			maskClosable={false}

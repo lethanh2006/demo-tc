@@ -2,10 +2,10 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { unitName } from '@/services/base/constant';
+import dayjs from '@/utils/dayjs';
 import { inputFormat } from '@/utils/utils';
 import { Col, Row } from 'antd';
 import _ from 'lodash';
-import moment from 'moment';
 import React from 'react';
 import { useModel } from 'umi';
 import '../../../../../../src/components/PrintTemplate/style.less';
@@ -120,7 +120,7 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 					</div>
 
 					<div className='title'>BIÊN LAI THU TIỀN</div>
-					<div className='sub-title'>{moment(props.transactionDate).format('HH:mm DD/MM/YYYY')}</div>
+					<div className='sub-title'>{dayjs(props.transactionDate).format('HH:mm DD/MM/YYYY')}</div>
 				</div>
 
 				<div className='to-print'>

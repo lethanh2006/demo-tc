@@ -7,12 +7,12 @@ import UploadFile from '@/components/Upload/UploadFile';
 import { colorTransactionStatus, ETransactionStatus, transactionStatus } from '@/services/TaiChinh/constant';
 import { doiSoatNganHang, xemTruocDoiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
+import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { genExcelFile, inputFormat, resetFieldsForm } from '@/utils/utils';
 import { CheckOutlined, DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import { Button, Card, Checkbox, Col, Form, Row, Spin, Tag, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
-import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormGachNoThuCong from './FormGachNo';
@@ -42,7 +42,7 @@ const ModalDoiSoatNganHang = (props: {
 	useEffect(() => {
 		if (!visible) {
 			resetFieldsForm(form, { luuDoiSoat: true });
-			resetFieldsForm(formGachNo, { transactionDate: moment() });
+			resetFieldsForm(formGachNo, { transactionDate: dayjs() });
 			setDataResult([]);
 		}
 	}, [visible]);
@@ -144,7 +144,7 @@ const ModalDoiSoatNganHang = (props: {
 		if (!dataResult.length) return;
 		const headers = Array.from(new Set(dataResult.map((item) => Object.keys(item)).flat()));
 		const data = dataResult.map((item) => headers.map((key) => item[key]));
-		genExcelFile([headers, ...data], `KẾT QUẢ ĐỐI SOÁT NGÂN HÀNG_${moment().format('DDMMYYYY')}.xlsx`);
+		genExcelFile([headers, ...data], `KẾT QUẢ ĐỐI SOÁT NGÂN HÀNG_${dayjs().format('DDMMYYYY')}.xlsx`);
 		// setVisible(false);
 	};
 
@@ -152,7 +152,7 @@ const ModalDoiSoatNganHang = (props: {
 		setLoading(true);
 		doiSoatNganHang(valueForm, valueForm?.luuDoiSoat)
 			.then((res) => {
-				fileDownload(res.data, `TraCuuKetQuaThanhToanNganHang_${moment().format('DDMMYYYY')}.xlsx`);
+				fileDownload(res.data, `TraCuuKetQuaThanhToanNganHang_${dayjs().format('DDMMYYYY')}.xlsx`);
 			})
 			.catch((err) => console.log(err))
 			.finally(() => setLoading(false));
@@ -297,7 +297,7 @@ const ModalDoiSoatNganHang = (props: {
 	return (
 		<ModalExpandable
 			title='Tra cứu đối soát ngân hàng'
-			visible={visible}
+			open={visible}
 			onCancel={() => setVisible(false)}
 			footer={null}
 			destroyOnClose

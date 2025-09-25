@@ -24,7 +24,7 @@ const ConfirmHuyHoaDon = (props: { visible: boolean; setVisible: (val: boolean) 
 	};
 
 	return (
-		<Modal visible={visible} onCancel={() => setVisible(false)} footer={null} width={600} title='Đóng phiếu thu'>
+		<Modal open={visible} onCancel={() => setVisible(false)} footer={null} width={600} title='Đóng phiếu thu'>
 			<Form form={form} layout='vertical' onFinish={onFinish}>
 				<div
 					style={{

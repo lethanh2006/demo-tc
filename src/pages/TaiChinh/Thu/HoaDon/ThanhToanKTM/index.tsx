@@ -59,7 +59,7 @@ const ThanhToanKTMModal = (props: {
 
 	return (
 		<>
-			<Modal visible={visible} onCancel={() => onCancel()} title='Thanh toán không tiền mặt' width={800} footer={null}>
+			<Modal open={visible} onCancel={() => onCancel()} title='Thanh toán không tiền mặt' width={800} footer={null}>
 				<HuongDanThanhToan {...props} />
 
 				<div className='form-footer' style={{ marginTop: 18 }}>

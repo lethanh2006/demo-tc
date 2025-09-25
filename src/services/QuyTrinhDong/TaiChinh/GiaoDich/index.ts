@@ -1,5 +1,5 @@
-import {ip3} from '@/utils/ip';
-import axios from 'axios';
+import axios from '@/utils/axios';
+import { ip3 } from '@/utils/ip';
 
 export async function getConfigMomo() {
 	return axios.get(`${ip3}/momo/config`);

@@ -12,10 +12,10 @@ import {
 	thongKeKhoaNganhDotThu,
 } from '@/services/TaiChinh/Thu/HoaDon';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
+import dayjs from '@/utils/dayjs';
 import { getFilenameHeader } from '@/utils/utils';
 import { message } from 'antd';
 import fileDownload from 'js-file-download';
-import moment from 'moment';
 import { useState } from 'react';
 
 export default () => {
@@ -27,7 +27,7 @@ export default () => {
 	// Hóa đơn điện tử
 	const [loadingThongKe, setLoadingThongKe] = useState<boolean>(false);
 	const [typeHoaDienDienTu, setTypeHoaDienDienTu] = useState<'hoan-thanh' | 'doi-soat'>('doi-soat');
-	const [currentDate, setCurrentDate] = useState(moment().toISOString());
+	const [currentDate, setCurrentDate] = useState(dayjs().toISOString());
 
 	const thongKeDotThuModel = async (idDotThu: string, condition?: HoaDon.TCondition): Promise<HoaDon.TThongKeThu> => {
 		setLoading(true);
@@ -159,8 +159,8 @@ export default () => {
 		setLoadingThongKe(true);
 
 		try {
-			if (typeHoaDienDienTu === 'doi-soat') condition.ngayDoiSoat = moment(date).format('DD-MM-YYYY');
-			else condition.ngayHienTai = moment(date).startOf('D').toISOString();
+			if (typeHoaDienDienTu === 'doi-soat') condition.ngayDoiSoat = dayjs(date).format('DD-MM-YYYY');
+			else condition.ngayHienTai = dayjs(date).startOf('D').toISOString();
 			const res = await thongKeHoaDonDienTu({ condition });
 			setDataThongKe(res.data?.data);
 		} catch (err) {

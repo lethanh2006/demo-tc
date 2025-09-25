@@ -1,6 +1,6 @@
+import dayjs from '@/utils/dayjs';
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Button, Modal } from 'antd';
-import moment from 'moment';
 import { useModel } from 'umi';
 
 const ModalPhatHanhHoaDon = (props: { visible: boolean; setVisible: (val: boolean) => void; getData?: () => void }) => {
@@ -14,8 +14,8 @@ const ModalPhatHanhHoaDon = (props: { visible: boolean; setVisible: (val: boolea
 			{
 				listId: selectedIds ?? [],
 				idDotThu: selectedIds?.length ? undefined : recDotThu?._id,
-				ngayHienTai: typeHoaDienDienTu === 'doi-soat' ? undefined : moment(currentDate).startOf('D').toISOString(),
-				ngayDoiSoat: typeHoaDienDienTu === 'doi-soat' ? moment(currentDate).format('DD-MM-YYYY') : undefined,
+				ngayHienTai: typeHoaDienDienTu === 'doi-soat' ? undefined : dayjs(currentDate).startOf('D').toISOString(),
+				ngayDoiSoat: typeHoaDienDienTu === 'doi-soat' ? dayjs(currentDate).format('DD-MM-YYYY') : undefined,
 			},
 			getData,
 		)
@@ -27,7 +27,7 @@ const ModalPhatHanhHoaDon = (props: { visible: boolean; setVisible: (val: boolea
 	};
 
 	return (
-		<Modal title='Phát hành hóa đơn điện tử' visible={visible} onCancel={() => setVisible(false)} footer={null}>
+		<Modal title='Phát hành hóa đơn điện tử' open={visible} onCancel={() => setVisible(false)} footer={null}>
 			<div
 				style={{
 					display: 'flex',
@@ -44,9 +44,9 @@ const ModalPhatHanhHoaDon = (props: { visible: boolean; setVisible: (val: boolea
 					Xác nhận phát hành hóa đơn điện tử cho <b>{selectedIds?.length ?? 'tất cả'} phiếu thu</b> đã chọn?
 					<br />
 					{typeHoaDienDienTu === 'doi-soat' ? 'Ngày đối soát giao dịch' : 'Ngày phiếu thu hoàn thành'}:{' '}
-					<b>{moment(currentDate).format('DD/MM/YYYY')}</b>
+					<b>{dayjs(currentDate).format('DD/MM/YYYY')}</b>
 					<br />
-					Ngày phát hành hóa đơn: <b>{moment().format('DD/MM/YYYY')}</b>
+					Ngày phát hành hóa đơn: <b>{dayjs().format('DD/MM/YYYY')}</b>
 				</div>
 			</div>
 

@@ -1,7 +1,7 @@
 import MyDatePicker from '@/components/MyDatePicker';
+import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { Col, Form, Input, Row, Select } from 'antd';
-import moment from 'moment';
 
 const FormGachNoThuCong = () => {
 	return (
@@ -23,7 +23,7 @@ const FormGachNoThuCong = () => {
 						label='Thời gian giao dịch'
 						name='transactionDate'
 						rules={[...rules.required]}
-						initialValue={moment()}
+						initialValue={dayjs()}
 					>
 						<MyDatePicker
 							showTime={{ showHour: true, showMinute: true, showSecond: true }}

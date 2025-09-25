@@ -1,18 +1,18 @@
-import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
-import { useModel } from 'umi';
-import { inputFormat, resetFieldsForm } from '@/utils/utils';
-import { useEffect } from 'react';
 import { AutoCompleteCanBo } from '@/pages/ToChucNhanSu/NhanSu/Select';
-import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import { SettingKey } from '@/services/Setting/constants';
-import moment from 'moment';
+import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
+import dayjs from '@/utils/dayjs';
+import { inputFormat, resetFieldsForm } from '@/utils/utils';
+import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
+import _ from 'lodash';
+import { useEffect } from 'react';
+import { useModel } from 'umi';
 import { TablePhuCapKhoan } from './TablePhuCapKhoan';
-import _ from "lodash";
 
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const { getData } = props;
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
-	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel,formSubmiting } = useModel(
+	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel, formSubmiting } = useModel(
 		'tochucnhansu.phucap.phucapkhoan',
 	);
 
@@ -34,12 +34,12 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 			if (edit) {
 				putModel(record?._id ?? '', { ...payload }, getData);
 			} else {
-				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 }, getData);
+				postModel({ ...payload, nam: dayjs().year(), thang: dayjs().month() + 1 }, getData);
 			}
 		} catch (e) {
 			console.log(e);
 		}
-	},200);
+	}, 200);
 
 	useEffect(() => {
 		if (tyLe && dinhMuc) {
@@ -99,7 +99,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						</Form.Item>
 					</Col>
 					<Col span={24} style={{ marginBottom: 12 }}>
-						<TablePhuCapKhoan data={record?.phuCap}/>
+						<TablePhuCapKhoan data={record?.phuCap} />
 					</Col>
 					<Col sm={24} xl={24}>
 						<Form.Item name={'ghiChu'} label={'Ghi chú'}>
@@ -110,7 +110,13 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 			</Form>
 			<div style={{ textAlign: 'center', marginTop: 24 }}>
 				{!isView && (
-					<Button disabled={formSubmiting} form='FormPCAnTrua' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
+					<Button
+						disabled={formSubmiting}
+						form='FormPCAnTrua'
+						style={{ marginRight: 8 }}
+						htmlType='submit'
+						type='primary'
+					>
 						{!edit ? 'Thêm mới ' : 'Lưu lại'}
 					</Button>
 				)}

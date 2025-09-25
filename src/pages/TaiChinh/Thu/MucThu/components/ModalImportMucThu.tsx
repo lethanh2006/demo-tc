@@ -77,7 +77,7 @@ const ModalImportMucThu = (props: { visible: boolean; setVisible: any }) => {
 
 	return (
 		<>
-			<Modal title='Nhập dữ liệu' visible={visible} onCancel={() => setVisible(false)} footer={null}>
+			<Modal title='Nhập dữ liệu' open={visible} onCancel={() => setVisible(false)} footer={null}>
 				<Form onFinish={onFinish} form={form} layout='vertical'>
 					<Form.Item name='urlFile' rules={[...rules.required]} label='Danh sách mức thu'>
 						<UploadFile
@@ -102,12 +102,12 @@ const ModalImportMucThu = (props: { visible: boolean; setVisible: any }) => {
 
 			<Modal
 				title='Kết quả xử lý'
-				visible={visibleResult}
+				open={visibleResult}
 				okButtonProps={{ hidden: true }}
 				onCancel={() => setVisibleResult(false)}
 				cancelText='Đóng'
 				width={800}
-				bodyStyle={{ paddingTop: 0 }}
+				style={{ paddingTop: 0 }}
 			>
 				<Tabs activeKey={tabActive} onChange={(tab) => setTabActive(tab)}>
 					<Tabs.TabPane key='1' tab='Thành công' />

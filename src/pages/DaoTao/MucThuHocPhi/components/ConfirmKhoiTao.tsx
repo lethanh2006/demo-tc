@@ -21,7 +21,7 @@ const ConfirmKhoiTao = (props: { visibleForm: boolean; setVisibleForm: (val: boo
 
 	return (
 		<Modal
-			visible={visibleForm}
+			open={visibleForm}
 			onCancel={() => setVisibleForm(false)}
 			title='Khởi tạo lại mức thu học phí'
 			footer={null}

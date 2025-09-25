@@ -1,13 +1,13 @@
-import { Button, Form, message, Row, Select, Spin } from 'antd';
-import { useEffect, useState } from 'react';
-import { buildUpLoadMultiFile } from '@/services/uploadFile';
-import { useModel } from 'umi';
-import rules from '@/utils/rules';
 import { userUpdateBuoc } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/khaibaoquytrinh';
-import FormRender from '../../components/MauDon/FormRender';
 import type { KhaiBaoQuyTrinh } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/typings';
 import { EKieuDuLieu } from '@/services/QuyTrinhDong/LoaiHinh/constants';
-import moment from 'moment';
+import { buildUpLoadMultiFile } from '@/services/uploadFile';
+import dayjs from '@/utils/dayjs';
+import rules from '@/utils/rules';
+import { Button, Form, message, Row, Select, Spin } from 'antd';
+import { useEffect, useState } from 'react';
+import { useModel } from 'umi';
+import FormRender from '../../components/MauDon/FormRender';
 
 const FormQuyTrinh = (props: { getData: () => void }) => {
 	const {
@@ -50,7 +50,7 @@ const FormQuyTrinh = (props: { getData: () => void }) => {
 				valuesFinal[item] = {
 					value:
 						(isDate || isMonth) && valuesForm
-							? moment(valuesForm[item]).format(isDate ? 'DD/MM/YYYY' : 'MM/YYYY')
+							? dayjs(valuesForm[item]).format(isDate ? 'DD/MM/YYYY' : 'MM/YYYY')
 							: valuesForm[item],
 					info: isDanhMuc
 						? danhSachDanhMuc

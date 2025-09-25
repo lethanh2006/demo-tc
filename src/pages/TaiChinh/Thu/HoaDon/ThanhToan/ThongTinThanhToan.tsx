@@ -1,10 +1,10 @@
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import dayjs from '@/utils/dayjs';
 import { inputFormat } from '@/utils/utils';
 import { AppstoreAddOutlined, ContainerOutlined, PrinterOutlined } from '@ant-design/icons';
 import { Button, Card, Checkbox, Col, Descriptions, Modal, Row, Space, Tabs, Tag } from 'antd';
 import _ from 'lodash';
-import moment from 'moment';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ReactToPrint from 'react-to-print';
 import { useModel } from 'umi';
@@ -50,7 +50,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 						<Descriptions.Item label='Đợt thu'>{record?.dotThu?.tenDot ?? <i>Đang cập nhật</i>}</Descriptions.Item>
 						<Descriptions.Item label='Thời gian thu'>
 							{record?.dotThu?.thoiGianBatDau ? (
-								`${moment(record.dotThu.thoiGianBatDau).format('DD/MM/YYYY')} - ${moment(
+								`${dayjs(record.dotThu.thoiGianBatDau).format('DD/MM/YYYY')} - ${dayjs(
 									record.dotThu.thoiGianKetThuc,
 								).format('DD/MM/YYYY')}`
 							) : (
@@ -102,7 +102,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 							VNĐ
 						</Descriptions.Item>
 						<Descriptions.Item label='Thời gian hoàn thành'>
-							{record?.finishedAt ? moment(record.finishedAt).format('HH:mm DD/MM/YYYY') : '--'}
+							{record?.finishedAt ? dayjs(record.finishedAt).format('HH:mm DD/MM/YYYY') : '--'}
 						</Descriptions.Item>
 						<Descriptions.Item label='Ghi chú'>{record?.ghiChu}</Descriptions.Item>
 					</Descriptions>
@@ -159,7 +159,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 
 			<Modal
 				title='Thông tin thanh toán'
-				visible={visibleThanhToan}
+				open={visibleThanhToan}
 				onCancel={() => setVisibleThanhToan(false)}
 				footer={null}
 				width={1000}
@@ -173,7 +173,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 			<PrintBienLai
 				ref={componentRef}
 				dataHienThi={dataHienThi}
-				transactionDate={moment()}
+				transactionDate={dayjs()}
 				topupAmount={_.sumBy(dataHienThi, (item) => item.amountDue)}
 			/>
 		</Card>

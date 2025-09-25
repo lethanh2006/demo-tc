@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { useModel } from '@@/plugin-model/useModel';
+import { useModel } from 'umi';
+
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
-import phucapantrua from '@/models/tochucnhansu/phucap/phucapantrua';
 
 interface IProps {
 	getData?: () => void;
@@ -57,14 +57,14 @@ const FormThemMoi = (props: IProps) => {
 		}
 	}, [tienPhuCapAnTrua, tienPhuCapTangThem, tienPhuCapHocVien, tienPhuCapQuyCheKhoan, thueTNCN]);
 
-
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
-		else if (record) form.setFieldsValue({
-			...record,
-			canBo: record?.maCanBo,
-			tongPhuCap: (record?.tongTien ?? 0) + (record?.thueTNCN ?? 0),
-		});
+		else if (record)
+			form.setFieldsValue({
+				...record,
+				canBo: record?.maCanBo,
+				tongPhuCap: (record?.tongTien ?? 0) + (record?.thueTNCN ?? 0),
+			});
 	}, [record, visibleForm]);
 
 	return (
@@ -125,12 +125,13 @@ const FormThemMoi = (props: IProps) => {
 							<InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled={isView} />
 						</Form.Item>
 					</Col>
-          {isView&&<Col span={12}>
-            <Form.Item label={'Tổng tiền phụ cấp'} name={'tongPhuCap'}>
-              <InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled={isView} />
-            </Form.Item>
-          </Col>}
-
+					{isView && (
+						<Col span={12}>
+							<Form.Item label={'Tổng tiền phụ cấp'} name={'tongPhuCap'}>
+								<InputNumber style={{ width: '100%' }} formatter={inputFormat} disabled={isView} />
+							</Form.Item>
+						</Col>
+					)}
 				</Row>
 				<div style={{ textAlign: 'center', marginTop: 24 }}>
 					{!isView && (

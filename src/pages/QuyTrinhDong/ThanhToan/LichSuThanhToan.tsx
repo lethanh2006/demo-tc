@@ -1,7 +1,6 @@
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
-import type { GiaoDich } from '@/services/TaiChinh/GiaoDich/typing';
 import {
 	ETransactionSourceType,
 	ETransactionStatus,
@@ -10,10 +9,11 @@ import {
 	transactionStatus,
 	type ETransactionPaymentType,
 } from '@/services/TaiChinh/constant';
+import { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
+import dayjs from '@/utils/dayjs';
 import { inputFormat } from '@/utils/utils';
 import { CloseOutlined, DollarOutlined } from '@ant-design/icons';
 import { Popconfirm, Tag } from 'antd';
-import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
@@ -86,7 +86,7 @@ const LichSuThanhToan = (props: {
 			dataIndex: 'createdAt',
 			width: 120,
 			sortable: true,
-			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
+			render: (val) => val && dayjs(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
 			title: 'Thao tác',

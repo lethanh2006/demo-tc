@@ -32,8 +32,8 @@ import Form from './components/Form';
 import ImportCloseBill from './components/ImportPhieuThuDong';
 import KiemTraCongNoSinhVien from './components/KiemTraCongNo';
 import ModalCongNoChiTiet from './components/ModalCongNo';
-import ModalTuDongThanhToan from './components/ModalTuDong';
 import ModalCongNoChiTietLoaiKhoanThu from './components/ModalCongNoLoaiKhoanThu';
+import ModalTuDongThanhToan from './components/ModalTuDong';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { record: recHocKy } = useModel('daotao.hocky');
@@ -169,9 +169,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				<ExpandText>
 					{rec?.billItems
 						?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
-						?.map((item) => (
-							<div key={item._id}>- {item.ten ?? item?.tenKhoanThu}</div>
-						))}
+						?.map((item) => <div key={item._id}>- {item.ten ?? item?.tenKhoanThu}</div>)}
 				</ExpandText>
 			),
 		},
@@ -339,10 +337,10 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			</TableBase>
 
 			<ModalExpandable
-				visible={visibleModal}
+				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
-				bodyStyle={{ padding: 0 }}
+				style={{ padding: 0 }}
 				width={1100}
 			>
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />

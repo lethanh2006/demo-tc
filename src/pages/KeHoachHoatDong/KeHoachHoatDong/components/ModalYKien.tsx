@@ -3,8 +3,8 @@ import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
 import { ELoaiPhongBan } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
+import dayjs from '@/utils/dayjs';
 import { Modal } from 'antd';
-import moment from 'moment';
 import { useModel } from 'umi';
 
 const ModalYKienHeHoachHoatDong = (props: { visibleForm: boolean; setVisibleForm: (val: boolean) => void }) => {
@@ -39,14 +39,14 @@ const ModalYKienHeHoachHoatDong = (props: { visibleForm: boolean; setVisibleForm
 			dataIndex: 'thoiGianChoYKien',
 			align: 'center',
 			width: 90,
-			render: (val, rec) => moment(val).format('HH:mm DD/MM/YYYY'),
+			render: (val, rec) => dayjs(val).format('HH:mm DD/MM/YYYY'),
 		},
 	];
 
 	return (
 		<Modal
 			title='Danh sách ý kiến kế hoạch hoạt động'
-			visible={visibleForm}
+			open={visibleForm}
 			onCancel={() => setVisibleForm(false)}
 			width={800}
 			footer={null}

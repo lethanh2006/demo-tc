@@ -56,7 +56,7 @@ const ThongTinChi = (props: { form: FormInstance }) => {
 
 			<Modal
 				title='Chi tiết mức chi kế hoạch'
-				visible={visibleFormView}
+				open={visibleFormView}
 				onCancel={() => setVisibleFormView(false)}
 				footer={null}
 			>

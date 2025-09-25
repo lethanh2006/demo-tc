@@ -20,7 +20,7 @@ const ModalAcceptRefund = (props: { visible: boolean; setVisible: (val: boolean)
 	};
 
 	return (
-		<Modal visible={visible} onCancel={() => setVisible(false)} footer={null} width={600} title='Xác nhận hoàn tiền'>
+		<Modal open={visible} onCancel={() => setVisible(false)} footer={null} width={600} title='Xác nhận hoàn tiền'>
 			{!selectedIds?.length ? (
 				<Empty description='Chưa chọn giao dịch hoàn tiền nào' />
 			) : (

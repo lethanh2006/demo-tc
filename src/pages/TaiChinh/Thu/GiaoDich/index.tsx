@@ -18,10 +18,10 @@ import {
 	transactionStatus,
 	transactionType,
 } from '@/services/TaiChinh/constant';
+import dayjs from '@/utils/dayjs';
 import { inputFormat } from '@/utils/utils';
 import { BankOutlined, CheckOutlined, CloseOutlined, DollarOutlined, SwapOutlined } from '@ant-design/icons';
 import { Button, Card, Segmented, Space, Tag } from 'antd';
-import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import ThongTinThanhToan from '../HoaDon/ThanhToan/ThongTinThanhToan';
@@ -74,7 +74,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			temp.push({
 				active: true,
 				field: 'transactionDate',
-				values: [moment(val[0]).startOf('d').toISOString(), moment(val[1]).endOf('d').toISOString()],
+				values: [dayjs(val[0]).startOf('d').toISOString(), dayjs(val[1]).endOf('d').toISOString()],
 				operator: EOperatorType.BETWEEN,
 			});
 		setFilters(temp);
@@ -204,7 +204,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			align: 'center',
 			filterType: 'datetime',
 			sortable: true,
-			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
+			render: (val) => val && dayjs(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
 			title: 'Hoàn thành',
@@ -213,7 +213,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			align: 'center',
 			filterType: 'datetime',
 			sortable: true,
-			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
+			render: (val) => val && dayjs(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
 			title: 'Đối soát',
@@ -222,7 +222,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			align: 'center',
 			filterType: 'date',
 			sortable: true,
-			render: (val) => (val ? moment(val, 'DD-MM-YYYY').format('DD/MM/YYYY') : <i>Chưa đối soát</i>),
+			render: (val) => (val ? dayjs(val, 'DD-MM-YYYY').format('DD/MM/YYYY') : <i>Chưa đối soát</i>),
 		},
 		{
 			title: 'Ghi chú',
@@ -314,14 +314,14 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 								>
 									Hoàn trả ({selectedIds?.length ?? 0})
 								</Button>,
-						  ]
+							]
 						: !userSsoId
-						? [
-								<Button icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)} key='doi-soat'>
-									Đối soát ngân hàng
-								</Button>,
-						  ]
-						: undefined
+							? [
+									<Button icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)} key='doi-soat'>
+										Đối soát ngân hàng
+									</Button>,
+								]
+							: undefined
 				}
 				otherProps={{ rowKey: (rec: GiaoDich.IRecord) => rec.identityCode }}
 				rowSelection={isHoanTien}
@@ -377,10 +377,10 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			<ModalGachNo visible={visibleGachNo} setVisible={setVisibleGachNo} getData={getData} />
 
 			<ModalExpandable
-				visible={visibleModal}
+				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
-				bodyStyle={{ padding: 0 }}
+				style={{ padding: 0 }}
 				width={1100}
 			>
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />

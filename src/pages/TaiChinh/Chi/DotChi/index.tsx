@@ -1,9 +1,9 @@
 import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
 import type { DotChi } from '@/services/TaiChinh/Chi/DotChi/typings';
+import dayjs from '@/utils/dayjs';
 import { DeleteOutlined, EditOutlined, MenuOutlined, PieChartOutlined } from '@ant-design/icons';
 import { Button, Divider, Popconfirm, Popover, Switch, Tooltip } from 'antd';
-import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectKhoanChi from '../KhoanChi/components/SelectKhoanChi';
@@ -59,7 +59,7 @@ const TaiChinhDotChi = () => {
 			align: 'center',
 			width: 150,
 			render: (val, rec) =>
-				[moment(rec.thoiGianBatDau).format('DD/MM/YYYY'), moment(rec.thoiGianKetThuc).format('DD/MM/YYYY')].join(' - '),
+				[dayjs(rec.thoiGianBatDau).format('DD/MM/YYYY'), dayjs(rec.thoiGianKetThuc).format('DD/MM/YYYY')].join(' - '),
 		},
 		{
 			title: 'Trạng thái',
@@ -74,10 +74,10 @@ const TaiChinhDotChi = () => {
 						!record?.kichHoat
 							? () => {
 									handleKichHoat(record);
-							  }
+								}
 							: () => {
 									handleTatKichHoat(record);
-							  }
+								}
 					}
 				/>
 			),
@@ -103,7 +103,7 @@ const TaiChinhDotChi = () => {
 									type={'primary'}
 									shape={'circle'}
 									onClick={() => handleEdit(record)}
-									disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+									disabled={record?.kichHoat || dayjs().isAfter(record.thoiGianBatDau)}
 								>
 									<EditOutlined />
 								</Button>
@@ -111,16 +111,12 @@ const TaiChinhDotChi = () => {
 							<Divider type={'vertical'} />
 							<Tooltip title='Xóa'>
 								<Popconfirm
-									disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+									disabled={record?.kichHoat || dayjs().isAfter(record.thoiGianBatDau)}
 									onConfirm={() => deleteModel(record._id, getModel)}
 									title='Bạn có chắc chắn muốn xóa đợt chi này?'
 									placement='topLeft'
 								>
-									<Button
-										shape={'circle'}
-										danger
-										disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
-									>
+									<Button shape={'circle'} danger disabled={record?.kichHoat || dayjs().isAfter(record.thoiGianBatDau)}>
 										<DeleteOutlined />
 									</Button>
 								</Popconfirm>

@@ -24,7 +24,7 @@ const ModalCauHinh = (props: { visible: boolean; setVisible: (val: boolean) => v
 	};
 
 	return (
-		<Modal title='Cấu hình xuất hóa đơn tự động' visible={visible} onCancel={() => setVisible(false)} footer={null}>
+		<Modal title='Cấu hình xuất hóa đơn tự động' open={visible} onCancel={() => setVisible(false)} footer={null}>
 			<Spin spinning={loading}>
 				<Form form={form} layout='vertical' onFinish={onFinish}>
 					<Row gutter={[12, 0]}>

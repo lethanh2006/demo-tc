@@ -46,9 +46,7 @@ const CardSinhVien = () => {
 			width: 280,
 			render: (val, rec) => (
 				<ExpandText>
-					{rec?.billItems?.map((item) => (
-						<div key={item._id}>- {item.ten ?? item?.tenKhoanThu}</div>
-					))}
+					{rec?.billItems?.map((item) => <div key={item._id}>- {item.ten ?? item?.tenKhoanThu}</div>)}
 				</ExpandText>
 			),
 		},
@@ -161,10 +159,10 @@ const CardSinhVien = () => {
 					/>
 
 					<ModalExpandable
-						visible={visibleModal}
+						open={visibleModal}
 						onCancel={() => setVisibleModal(false)}
 						footer={null}
-						bodyStyle={{ padding: 0 }}
+						style={{ padding: 0 }}
 						width={1100}
 					>
 						<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />

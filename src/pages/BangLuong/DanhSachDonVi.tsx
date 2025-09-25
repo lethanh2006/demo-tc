@@ -1,17 +1,17 @@
-import { history, useModel } from 'umi';
-import { IColumn } from '@/components/Table/typing';
 import ExpandText from '@/components/ExpandText';
-import { Button, Card, Form, Input, Modal, Popconfirm, Select, Space, Tag, Tooltip } from 'antd';
 import MyDatePicker from '@/components/MyDatePicker';
 import TableStaticData from '@/components/Table/TableStaticData';
+import { IColumn } from '@/components/Table/typing';
+import { Button, Card, Form, Input, Modal, Popconfirm, Select, Space, Tag, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
-import moment from 'moment';
+import { history, useModel } from 'umi';
 
-import rules from '@/utils/rules';
-import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
-import {CheckOutlined, CloseOutlined, EyeOutlined, UndoOutlined} from '@ant-design/icons';
 import { ETrangThaiDuyetLuong, MapColorETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import { ELoaiBangLuong } from '@/services/ToChucNhanSu/BangLuong/constants';
+import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
+import dayjs from '@/utils/dayjs';
+import rules from '@/utils/rules';
+import { CheckOutlined, CloseOutlined, EyeOutlined, UndoOutlined } from '@ant-design/icons';
 
 const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 	const {
@@ -27,15 +27,15 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 		recordDonVi,
 	} = useModel('tochucnhansu.bangluong');
 	const { type } = props;
-	const [dataThang, setDataThang] = useState(moment().month());
-	const [dataNam, setDataNam] = useState(moment().year());
+	const [dataThang, setDataThang] = useState(dayjs().month());
+	const [dataNam, setDataNam] = useState(dayjs().year());
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const redirect =
 		type === ELoaiBangLuong.LUONG_CO_BAN
 			? '/chi/luong-co-ban'
 			: type === ELoaiBangLuong.LAM_THEM_GIO
-			? '/chi/thanh-toan-lam-them-gio'
-			: '/chi/luong-tang-them';
+				? '/chi/thanh-toan-lam-them-gio'
+				: '/chi/luong-tang-them';
 
 	const getData = async () => {
 		await getDataDonVi(dataThang + 1, dataNam);
@@ -85,8 +85,8 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 					type === ELoaiBangLuong.LUONG_CO_BAN
 						? recordVal?.ghiChu
 						: type === ELoaiBangLuong.LAM_THEM_GIO
-						? recordVal?.ghiChuLamThemGio
-						: recordVal?.ghiChuLuongDotHai;
+							? recordVal?.ghiChuLamThemGio
+							: recordVal?.ghiChuLuongDotHai;
 				return <ExpandText ellipsis={{ rows: 3 }}>{ghiChu}</ExpandText>;
 			},
 			filterType: 'string',
@@ -102,8 +102,8 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 					type === ELoaiBangLuong.LUONG_CO_BAN
 						? recordVal?.trangThaiDuyet
 						: type === ELoaiBangLuong.LAM_THEM_GIO
-						? recordVal?.trangThaiDuyetLamThem
-						: recordVal?.trangThaiDuyetDotHai;
+							? recordVal?.trangThaiDuyetLamThem
+							: recordVal?.trangThaiDuyetDotHai;
 				return <Tag color={MapColorETrangThaiDuyetLuong?.[trangThai as ETrangThaiDuyetLuong]}>{trangThai}</Tag>;
 			},
 		},
@@ -117,8 +117,8 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 					type === ELoaiBangLuong.LUONG_CO_BAN
 						? recordVal?.trangThaiDuyet
 						: type === ELoaiBangLuong.LAM_THEM_GIO
-						? recordVal?.trangThaiDuyetLamThem
-						: recordVal?.trangThaiDuyetDotHai;
+							? recordVal?.trangThaiDuyetLamThem
+							: recordVal?.trangThaiDuyetDotHai;
 				return (
 					<>
 						{dataQuyen?.isGiamDoc ? (
@@ -277,11 +277,11 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 						{/*	<Button type={'primary'}>Duyệt bảng chấm công</Button>*/}
 						{/*</Popconfirm>*/}
 						{/*<MyDatePicker*/}
-						{/*	value={moment().set({ month: dataThang })}*/}
+						{/*	value={dayjs().set({ month: dataThang })}*/}
 						{/*	pickerStyle={'month'}*/}
 						{/*	format={'MMMM'}*/}
 						{/*	onChange={(val) => {*/}
-						{/*		const month = moment(val).month();*/}
+						{/*		const month = dayjs(val).month();*/}
 						{/*		setDataThang(month);*/}
 						{/*	}}*/}
 						{/*/>*/}
@@ -297,11 +297,11 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 							}))}
 						/>
 						<MyDatePicker
-							value={moment().set({ year: dataNam })}
+							value={dayjs().set({ year: dataNam })}
 							pickerStyle={'year'}
 							format={'YYYY'}
 							onChange={(val) => {
-								const year = moment(val).year();
+								const year = dayjs(val).year();
 								setDataNam(year);
 							}}
 						/>
@@ -310,7 +310,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 			</Card>
 			<Modal
 				title={'Yêu cầu chỉnh sửa'}
-				visible={visibleModal}
+				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
 				destroyOnClose

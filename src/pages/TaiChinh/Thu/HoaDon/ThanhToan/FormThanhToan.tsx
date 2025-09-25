@@ -5,12 +5,12 @@ import type { IColumn } from '@/components/Table/typing';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { ETransactionPaymentType, transactionPaymentLabel } from '@/services/TaiChinh/constant';
+import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { DownOutlined, SaveOutlined, UpOutlined } from '@ant-design/icons';
 import { Button, Col, Form, Input, InputNumber, Popconfirm, Radio, Row, Select, Space, Table, message } from 'antd';
 import _ from 'lodash';
-import moment from 'moment';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ReactToPrint from 'react-to-print';
 import { useModel } from 'umi';
@@ -74,7 +74,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 				getSoDuViSinhVienModel(recHoaDon?.userSsoId, recHoaDon.idDotThu).then((wallet) => onNop(0, wallet));
 			form.setFieldsValue({
 				typePay: -1,
-				transactionDate: moment().toISOString(),
+				transactionDate: dayjs().toISOString(),
 				topupAmount: 0,
 				paymentType: ETransactionPaymentType.MANUAL,
 			});
@@ -302,7 +302,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 								showTime
 								format='HH:mm DD/MM/YYYY'
 								placeholder='Chọn thời gian'
-								disabledDate={(cur) => moment(cur).isAfter(moment())}
+								disabledDate={(cur) => dayjs(cur).isAfter(dayjs())}
 							/>
 						</Form.Item>
 					</Col>

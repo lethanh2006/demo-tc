@@ -1,24 +1,13 @@
-import TableBase from '@/components/Table';
-import { Button, Dropdown, Form, Input, Menu, message, Modal, Popconfirm, Select, Space, Tooltip } from 'antd';
-import {
-	CheckOutlined,
-	CloseOutlined,
-	EditOutlined,
-	ExportOutlined,
-	EyeOutlined,
-	PlayCircleOutlined,
-} from '@ant-design/icons';
-import { IColumn } from '@/components/Table/typing';
-import { useModel } from '@@/plugin-model/useModel';
-import { inputFormat } from '@/utils/utils';
-import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
-import { ETrangThaiDuyetLuong, ETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import ExpandText from '@/components/ExpandText';
-import FormLuongTheoNgach from '@/pages/BangLuong/components/BangTongHop/components/FormLuongTheoNgach';
-import FormLuongNgoaiGio from '@/pages/BangLuong/components/BangTongHop/components/FormLuongNgoaiGio';
-import FormBangLuong from './components/FormBangLuong';
-import rules from '@/utils/rules';
+import FormWaiting from '@/components/Loading/FormWaiting';
+import MyDatePicker from '@/components/MyDatePicker';
+import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
+import { IColumn } from '@/components/Table/typing';
+import FormLuongNgoaiGio from '@/pages/BangLuong/components/BangTongHop/components/FormLuongNgoaiGio';
+import FormLuongTheoNgach from '@/pages/BangLuong/components/BangTongHop/components/FormLuongTheoNgach';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
+import { ETrangThaiDuyetLuong, ETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import {
 	exportBangLamThemGio,
 	exportBangLuong,
@@ -27,13 +16,23 @@ import {
 	exportBangLuongNgachBac,
 	handleInitData,
 } from '@/services/ToChucNhanSu/BangLuong/bangluong';
+import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
+import dayjs from '@/utils/dayjs';
+import rules from '@/utils/rules';
+import { inputFormat } from '@/utils/utils';
+import {
+	CheckOutlined,
+	CloseOutlined,
+	EditOutlined,
+	ExportOutlined,
+	EyeOutlined,
+	PlayCircleOutlined,
+} from '@ant-design/icons';
+import { Button, Dropdown, Form, Input, Menu, message, Modal, Popconfirm, Select, Space, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
-import FormWaiting from '@/components/Loading/FormWaiting';
 import { useEffect, useState } from 'react';
-import moment from 'moment';
-import MyDatePicker from '@/components/MyDatePicker';
-import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
-import { history } from 'umi';
+import { history, useModel, useSearchParams } from 'umi';
+import FormBangLuong from './components/FormBangLuong';
 
 interface IProps {
 	idDonVi?: string;
@@ -45,24 +44,28 @@ interface IProps {
 	notHasInit?: boolean;
 }
 const BangTongHop = (props: IProps) => {
+	const [searchParams] = useSearchParams();
+
 	const { idDonVi, typeView, dataBangLuong, hideSelectTime, notHasInit } = props;
 	const { getModel, handleView, handleEdit, page, limit, condition, handleDuyetBangLuongDotMot } =
 		useModel('tochucnhansu.bangluong');
 
 	const [visibleFormYeuCau, setVisibleFormYeuCau] = useState<boolean>(false);
 
-	// const [dataThang, setDataThang] = useState<number>(moment().month());
-	// const [dataNam, setDataNam] = useState<number>(moment().year());
-	const query = history?.location?.query;
+	// const [dataThang, setDataThang] = useState<number>(dayjs().month());
+	// const [dataNam, setDataNam] = useState<number>(dayjs().year());
+
+	const thang = Number(searchParams.get('thang'));
+	const nam = Number(searchParams.get('nam'));
 
 	const trangThaiBangLuong =
 		dataBangLuong?.duyetLanMot?.find((item) => item?.buoc === dataBangLuong?.buocHienTai)?.trangThaiDuyet ??
 		ETrangThaiDuyetLuong.CHO_XY_LY;
 
 	const getData = () => {
-		if (query?.thang && query?.nam) {
+		if (thang && nam) {
 			// @ts-ignore
-			getModel({ idDonVi: idDonVi, thang: +query?.thang, nam: +query?.nam });
+			getModel({ idDonVi: idDonVi, thang: +thang, nam: +nam });
 		}
 		// getModel();
 	};
@@ -70,7 +73,7 @@ const BangTongHop = (props: IProps) => {
 	const handleInitDataPage = async () => {
 		try {
 			FormWaiting('Đang khởi tạo bảng lương');
-			const res = await handleInitData(query?.thang, query?.nam, { idDonVi: idDonVi });
+			const res = await handleInitData(thang, nam, { idDonVi: idDonVi });
 			if (res) {
 				message.success('Khởi tạo thành công');
 				getData();
@@ -86,13 +89,13 @@ const BangTongHop = (props: IProps) => {
 		try {
 			FormWaiting('Hệ thống đang xuất bảng lương');
 			// @ts-ignore
-			const res = await exportBangLuong(idDonVi, query?.thang, query?.nam);
+			const res = await exportBangLuong(idDonVi, thang, nam);
 			if (res) {
 				// @ts-ignore
 				fileDownload(
 					res?.data,
 					// @ts-ignore
-					`bang-luong-09-${+query?.thang}-${+query?.nam}.xlsx`,
+					`bang-luong-09-${+thang}-${+nam}.xlsx`,
 				);
 			}
 		} catch (e) {
@@ -106,13 +109,13 @@ const BangTongHop = (props: IProps) => {
 		try {
 			FormWaiting('Hệ thống đang xuất bảng lương');
 			// @ts-ignore
-			const res = await exportBangLuongMauNganHang(idDonVi, query?.thang, query?.nam);
+			const res = await exportBangLuongMauNganHang(idDonVi, thang, nam);
 			if (res) {
 				// @ts-ignore
 				fileDownload(
 					res?.data,
 					// @ts-ignore
-					`bang-luong-ngan-hang-${+query?.thang}-${+query?.nam}.xlsx`,
+					`bang-luong-ngan-hang-${+thang}-${+nam}.xlsx`,
 				);
 			}
 		} catch (e) {
@@ -126,13 +129,13 @@ const BangTongHop = (props: IProps) => {
 		try {
 			FormWaiting('Hệ thống đang xuất bảng lương');
 			// @ts-ignore
-			const res = await exportBangLuongMau07(idDonVi, query?.thang, query?.nam);
+			const res = await exportBangLuongMau07(idDonVi, thang, nam);
 			if (res) {
 				// @ts-ignore
 				fileDownload(
 					res?.data,
 					// @ts-ignore
-					`bang-luong-07-${+query?.thang}-${+query?.nam}.xlsx`,
+					`bang-luong-07-${+thang}-${+nam}.xlsx`,
 				);
 			}
 		} catch (e) {
@@ -146,13 +149,13 @@ const BangTongHop = (props: IProps) => {
 		try {
 			FormWaiting('Hệ thống đang xuất bảng thanh toán tiền làm ngoài giờ');
 			// @ts-ignore
-			const res = await exportBangLamThemGio(idDonVi, +query?.thang, +query?.nam);
+			const res = await exportBangLamThemGio(idDonVi, +thang, +nam);
 			if (res) {
 				// @ts-ignore
 				fileDownload(
 					res?.data,
 					// @ts-ignore
-					`bang-thanh-toan-ngoai-gio-${+query?.thang}-${+query?.nam}.xlsx`,
+					`bang-thanh-toan-ngoai-gio-${+thang}-${+nam}.xlsx`,
 				);
 			}
 		} catch (e) {
@@ -169,16 +172,16 @@ const BangTongHop = (props: IProps) => {
 			const res = await exportBangLuongNgachBac(
 				idDonVi,
 				// @ts-ignore
-				+query?.thang,
+				+thang,
 				// @ts-ignore
-				+query?.nam,
+				+nam,
 			);
 			if (res) {
 				// @ts-ignore
 				fileDownload(
 					res?.data,
 					// @ts-ignore
-					`bang-thanh-toan-luong-theo-ngach-${+query?.thang}-${+query?.nam}.xlsx`,
+					`bang-thanh-toan-luong-theo-ngach-${+thang}-${+nam}.xlsx`,
 				);
 			}
 		} catch (e) {
@@ -190,7 +193,7 @@ const BangTongHop = (props: IProps) => {
 
 	useEffect(() => {
 		if (!hideSelectTime) {
-			history.push(`${history?.location?.pathname}?thang=${moment().month() + 1}&nam=${moment().year()}`);
+			history.push(`${history?.location?.pathname}?thang=${dayjs().month() + 1}&nam=${dayjs().year()}`);
 		}
 	}, [hideSelectTime]);
 
@@ -442,8 +445,8 @@ const BangTongHop = (props: IProps) => {
 		typeView === ETypeView.LUONG_NGACH_BAC_PHU_CAP
 			? FormLuongTheoNgach
 			: typeView === ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO
-			? FormLuongNgoaiGio
-			: FormBangLuong;
+				? FormLuongNgoaiGio
+				: FormBangLuong;
 
 	return (
 		<>
@@ -454,9 +457,9 @@ const BangTongHop = (props: IProps) => {
 				columns={columns}
 				buttons={{ create: false, export: false }}
 				Form={FormTable}
-				dependencies={[page, limit, condition, query]}
+				dependencies={[page, limit, condition, thang, nam]}
 				widthDrawer={800}
-				formProps={{ idDonVi: idDonVi, dataThang: query?.thang, dataNam: query?.nam }}
+				formProps={{ idDonVi: idDonVi, dataThang: thang, dataNam: nam }}
 				otherButtons={[
 					<>
 						{typeView === ETypeView.BANG_LUONG && (
@@ -659,9 +662,9 @@ const BangTongHop = (props: IProps) => {
 								<Select
 									style={{ width: 120 }}
 									//@ts-ignore
-									value={+query?.thang}
+									value={+thang}
 									onChange={(value) => {
-										history.push(`${history?.location?.pathname}?thang=${value}&nam=${query?.nam}`);
+										history.push(`${history?.location?.pathname}?thang=${value}&nam=${nam}`);
 									}}
 									placeholder={'Chọn tháng'}
 									options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
@@ -672,12 +675,12 @@ const BangTongHop = (props: IProps) => {
 								<MyDatePicker
 									style={{ width: 120 }}
 									//@ts-ignore
-									value={moment().set({ year: +query?.nam })}
+									value={dayjs().set({ year: +nam })}
 									pickerStyle={'year'}
 									format={'YYYY'}
 									onChange={(val) => {
-										const year = moment(val).year();
-										history.push(`${history?.location?.pathname}?thang=${query?.thang}&nam=${year}`);
+										const year = dayjs(val).year();
+										history.push(`${history?.location?.pathname}?thang=${thang}&nam=${year}`);
 									}}
 								/>
 							</Space>
@@ -725,7 +728,7 @@ const BangTongHop = (props: IProps) => {
 
 			<Modal
 				title={'Yêu cầu chỉnh sửa'}
-				visible={visibleFormYeuCau}
+				open={visibleFormYeuCau}
 				onCancel={() => setVisibleFormYeuCau(false)}
 				footer={null}
 			>

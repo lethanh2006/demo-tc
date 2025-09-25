@@ -1,19 +1,22 @@
-import PhaseSecond from '@/pages/BangLuong/PhaseSecond';
-import { Card, Select, Space } from 'antd';
 import MyDatePicker from '@/components/MyDatePicker';
+import PhaseSecond from '@/pages/BangLuong/PhaseSecond';
+import { SettingKey } from '@/services/Setting/constants';
+import { Card, Select, Space } from 'antd';
 import moment from 'moment/moment';
 import { useEffect, useState } from 'react';
-import { history } from 'umi';
-import { SettingKey } from '@/services/Setting/constants';
-import { useModel } from '@@/plugin-model/useModel';
+import { history, useModel, useSearchParams } from 'umi';
 
 const LuongTangThem = () => {
-  //@ts-ignore
+	const [searchParams] = useSearchParams();
+	//@ts-ignore
 	const [dataThang, setDataThang] = useState(moment().month());
-  //@ts-ignore
+	//@ts-ignore
 	const [dataNam, setDataNam] = useState(moment().year());
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
-	const query = history?.location?.query;
+
+	const thang = Number(searchParams.get('thang'));
+	const nam = Number(searchParams.get('nam'));
+
 	useEffect(() => {
 		fetchSettingMapModel(SettingKey.NGAY_QUYET_TOAN).then(() => {
 			const ngayQuyetToan = settingMap?.NGAY_QUYET_TOAN?.value ?? 1;
@@ -37,7 +40,7 @@ const LuongTangThem = () => {
 							<Select
 								style={{ width: 120 }}
 								//@ts-ignore
-								value={+query?.thang}
+								value={+thang}
 								onChange={(value) => {
 									history.push(`/chi/luong-tang-them?thang=${value}&nam=${dataNam}`);
 								}}
@@ -48,13 +51,13 @@ const LuongTangThem = () => {
 								}))}
 							/>
 							<MyDatePicker
-								value={moment().set({ year: +(query?.nam ?? dataNam) })}
+								value={moment().set({ year: +(nam ?? dataNam) }) as any}
 								pickerStyle={'year'}
 								format={'YYYY'}
 								onChange={(val) => {
 									const year = moment(val).year();
 
-									history.push(`/chi/luong-tang-them?thang=${query?.thang}&nam=${year}`);
+									history.push(`/chi/luong-tang-them?thang=${thang}&nam=${year}`);
 								}}
 							/>
 						</Space>

@@ -1,15 +1,15 @@
+import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { IColumn } from '@/components/Table/typing';
-import { PhuCapTangThem } from '@/services/ToChucNhanSu/BangLuong/PhuCap/PhuCapTangThem/typings';
-import ButtonExtend from '@/components/Table/ButtonExtend';
-import { EditOutlined } from '@ant-design/icons';
-import { inputFormat } from '@/utils/utils';
 import FormDanhSachLuongTangThem from '@/pages/BangLuong/QuyetToan/components/FormDanhSachLuongTangThem';
-import { Button, Form, FormInstance, Modal } from 'antd';
-import { useState } from 'react';
 import { SelectHeSoHieuQua } from '@/pages/ToChucNhanSu/HeSoDanhGiaKQCongViec/Select';
-import { useForm } from 'antd/es/form/Form';
+import { PhuCapTangThem } from '@/services/ToChucNhanSu/BangLuong/PhuCap/PhuCapTangThem/typings';
 import rules from '@/utils/rules';
+import { inputFormat } from '@/utils/utils';
+import { EditOutlined } from '@ant-design/icons';
+import { Button, Form, FormInstance, Modal } from 'antd';
+import { useForm } from 'antd/es/form/Form';
+import { useState } from 'react';
 
 interface IProps {
 	value?: any;
@@ -118,7 +118,7 @@ const DanhSachLuongTangThem = (props: IProps) => {
 			<Modal
 				destroyOnClose
 				title={'Nhập hệ số'}
-				visible={visibleInit}
+				open={visibleInit}
 				onCancel={() => setVisibleInit(false)}
 				footer={null}
 			>

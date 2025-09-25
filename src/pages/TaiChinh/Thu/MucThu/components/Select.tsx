@@ -1,11 +1,11 @@
 import { EOperatorType } from '@/components/Table/constant';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
+import { inputFormat } from '@/utils/utils';
 import { PlusOutlined } from '@ant-design/icons';
 import { Button, Modal, Select } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import CardFormItem from './CardForm';
-import { inputFormat } from '@/utils/utils';
 
 const SelectMucThu = (props: {
 	value?: string;
@@ -35,7 +35,7 @@ const SelectMucThu = (props: {
 								values: filters?.khoanThus ?? [],
 								operator: EOperatorType.INCLUDE,
 							},
-					  ]
+						]
 					: undefined,
 			);
 	}, [visibleForm, JSON.stringify(condition), JSON.stringify(filters)]);
@@ -71,7 +71,7 @@ const SelectMucThu = (props: {
 			{hasCreate !== false ? (
 				<>
 					<Button icon={<PlusOutlined />} onClick={onAddNew} />
-					<Modal visible={visibleForm} bodyStyle={{ padding: 0 }} footer={null} onCancel={() => setVisibleForm(false)}>
+					<Modal open={visibleForm} style={{ padding: 0 }} footer={null} onCancel={() => setVisibleForm(false)}>
 						<CardFormItem title='mức thu' />
 					</Modal>
 				</>

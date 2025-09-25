@@ -1,8 +1,9 @@
 import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
-import { useModel } from '@@/plugin-model/useModel';
-import { useEffect } from 'react';
-import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
+import { useModel } from 'umi';
+
 import DanhSachLuongTangThem from '@/pages/BangLuong/QuyetToan/components/DanhSachLuongTangThem';
+import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
+import { useEffect } from 'react';
 
 const FormQuyetToan = (props: { getData?: () => void }) => {
 	const { record, setVisibleForm, edit, putModel, visibleForm, getModel, formSubmiting, isView } = useModel(
@@ -73,7 +74,7 @@ const FormQuyetToan = (props: { getData?: () => void }) => {
 								formatter={inputFormat}
 								parser={inputParse}
 								style={{ width: '100%' }}
-                disabled={isView}
+								disabled={isView}
 								placeholder={'Mức chi'}
 							/>
 						</Form.Item>
@@ -89,7 +90,7 @@ const FormQuyetToan = (props: { getData?: () => void }) => {
 								formatter={inputFormat}
 								parser={inputParse}
 								style={{ width: '100%' }}
-                disabled={isView}
+								disabled={isView}
 								placeholder={'Tổng tiền'}
 							/>
 						</Form.Item>
@@ -122,7 +123,7 @@ const FormQuyetToan = (props: { getData?: () => void }) => {
 								formatter={inputFormat}
 								parser={inputParse}
 								style={{ width: '100%' }}
-                disabled={isView}
+								disabled={isView}
 								placeholder={'Còn lại'}
 							/>
 						</Form.Item>

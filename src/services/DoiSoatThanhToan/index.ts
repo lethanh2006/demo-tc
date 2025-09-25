@@ -1,6 +1,6 @@
 import axios from '@/utils/axios';
+import dayjs from '@/utils/dayjs';
 import { buildFormData } from '@/utils/utils';
-import moment from 'moment';
 
 const ip = 'https://dhs.ptit.edu.vn/slink-dev';
 const url = 'log-thanh-toan-bidv';
@@ -10,8 +10,8 @@ export async function getList(params: any) {
 	return axios.get(`${ip}/${url}/giao-dich/pageable`, {
 		params: {
 			...params,
-			start: moment(start).format('yyyy-MM-DD'),
-			end: moment(end).format('yyyy-MM-DD'),
+			start: dayjs(start).format('yyyy-MM-DD'),
+			end: dayjs(end).format('yyyy-MM-DD'),
 		},
 	});
 }
@@ -24,8 +24,8 @@ export async function getThongKeTheoNgay(params: { start: string; end: string })
 	const { start, end } = params;
 	return axios.get(`${ip}/${url}/thong-ke-theo-ngay`, {
 		params: {
-			start: moment(start).format('yyyy-MM-DD'),
-			end: moment(end).format('yyyy-MM-DD'),
+			start: dayjs(start).format('yyyy-MM-DD'),
+			end: dayjs(end).format('yyyy-MM-DD'),
 		},
 	});
 }
@@ -34,8 +34,8 @@ export async function exportBaoCaoThanhToan(params: { start: string; end: string
 	const { start, end } = params;
 	return axios.get(`${ip}/${url}/thong-ke-theo-ngay/export`, {
 		params: {
-			start: moment(start).format('yyyy-MM-DD'),
-			end: moment(end).format('yyyy-MM-DD'),
+			start: dayjs(start).format('yyyy-MM-DD'),
+			end: dayjs(end).format('yyyy-MM-DD'),
 		},
 		responseType: 'arraybuffer',
 	});

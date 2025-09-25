@@ -1,9 +1,9 @@
 import { ETransactionPaymentType } from '@/services/TaiChinh/constant';
+import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { inputFormat } from '@/utils/utils';
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Button, Empty, Form, Input, Modal } from 'antd';
-import moment from 'moment';
 import { useModel } from 'umi';
 
 const ConfirmHuyGiaoDich = (props: { visible: boolean; setVisible: (val: boolean) => void; getData?: () => void }) => {
@@ -21,7 +21,7 @@ const ConfirmHuyGiaoDich = (props: { visible: boolean; setVisible: (val: boolean
 	};
 
 	return (
-		<Modal visible={visible} onCancel={() => setVisible(false)} footer={null} width={600} title='Hủy giao dịch'>
+		<Modal open={visible} onCancel={() => setVisible(false)} footer={null} width={600} title='Hủy giao dịch'>
 			{record?.paymentType !== ETransactionPaymentType.MANUAL ? (
 				<Empty description='Chỉ được hủy các giao dịch do chuyên viên cập nhật' />
 			) : (
@@ -40,7 +40,7 @@ const ConfirmHuyGiaoDich = (props: { visible: boolean; setVisible: (val: boolean
 						</div>
 						<div style={{ textAlign: 'center' }}>
 							Xác nhận hủy giao dịch tạo lúc{' '}
-							<b>{moment(record.transactionDate || record.createdAt).format('HH:mm DD/MM/YYYY')}</b>, số tiền giao dịch:{' '}
+							<b>{dayjs(record.transactionDate || record.createdAt).format('HH:mm DD/MM/YYYY')}</b>, số tiền giao dịch:{' '}
 							<b>{inputFormat(record.amount)} VND</b>, do <b>{record.manualUserFullname}</b> thực hiện?
 						</div>
 						<div>

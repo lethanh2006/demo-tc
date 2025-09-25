@@ -1,15 +1,16 @@
-import { useModel } from 'umi';
-import { Button, Card, Form, Input, Modal, Select, Space, Tabs } from 'antd';
-import { useEffect, useState } from 'react';
-import rules from '@/utils/rules';
-import { ETypeView, MapETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
-import BangTongHop from '@/pages/BangLuong/components/BangTongHop';
 import MyDatePicker from '@/components/MyDatePicker';
-import moment from 'moment/moment';
+import BangTongHop from '@/pages/BangLuong/components/BangTongHop';
 import ViewQuyTrinh from '@/pages/BangLuong/QuyTrinh';
+import { ETypeView, MapETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import rules from '@/utils/rules';
 import { history } from '@@/core/history';
+import { Button, Card, Form, Input, Modal, Select, Space, Tabs } from 'antd';
+import moment from 'moment/moment';
+import { useEffect, useState } from 'react';
+import { useModel, useSearchParams } from 'umi';
 
 const BangLuongPage = () => {
+	const [searchParams] = useSearchParams();
 	const { recordChamCong, handleGetDetailData, dataBangLuong } = useModel('tochucnhansu.bangluong');
 
 	const [visibleModalChamCong, setVisibleModalChamCong] = useState<boolean>(false);
@@ -18,7 +19,9 @@ const BangLuongPage = () => {
 
 	const [dataThang, setDataThang] = useState<number>(moment().month());
 	const [dataNam, setDataNam] = useState<number>(moment().year());
-	const query = history?.location?.query;
+
+	const thang = Number(searchParams.get('thang'));
+	const nam = Number(searchParams.get('nam'));
 
 	useEffect(() => {
 		history.push(`/chi/bang-luong?thang=${dataThang + 1}&nam=${dataNam}`);
@@ -26,15 +29,15 @@ const BangLuongPage = () => {
 
 	useEffect(() => {
 		// const { query } = history?.location;
-		if (query?.thang && query?.nam) {
+		if (thang && nam) {
 			//@ts-ignore
-			handleGetDetailData(query?.thang, query?.nam);
+			handleGetDetailData(thang, nam);
 		}
 
 		// if (!dataQuyen) {
 		// 	handleCheckQuyenGiamDoc();
 		// }
-	}, [query]);
+	}, [thang, nam]);
 
 	return (
 		<Card
@@ -48,9 +51,9 @@ const BangLuongPage = () => {
 							<Select
 								style={{ width: 120 }}
 								//@ts-ignore
-								value={+query?.thang}
+								value={+thang}
 								onChange={(value) => {
-									history.push(`/chi/bang-luong?thang=${value}&nam=${query?.nam}`);
+									history.push(`/chi/bang-luong?thang=${value}&nam=${nam}`);
 								}}
 								placeholder={'Chọn tháng'}
 								options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
@@ -61,12 +64,12 @@ const BangLuongPage = () => {
 							<MyDatePicker
 								style={{ width: 120 }}
 								//@ts-ignore
-								value={moment().set({ year: +query?.nam })}
+								value={moment().set({ year: +nam })}
 								pickerStyle={'year'}
 								format={'YYYY'}
 								onChange={(val) => {
 									const year = moment(val).year();
-									history.push(`/chi/bang-luong?thang=${query?.thang}&nam=${year}`);
+									history.push(`/chi/bang-luong?thang=${thang}&nam=${year}`);
 								}}
 							/>
 						</Space>
@@ -84,9 +87,7 @@ const BangLuongPage = () => {
 				}}
 				defaultActiveKey={currentStep}
 			>
-				{Object.values(ETypeView)?.map((val) => (
-					<Tabs.TabPane tab={MapETypeView?.[val]} key={val} />
-				))}
+				{Object.values(ETypeView)?.map((val) => <Tabs.TabPane tab={MapETypeView?.[val]} key={val} />)}
 			</Tabs>
 
 			{currentStep === ETypeView.LUONG_NGACH_BAC_PHU_CAP && (
@@ -114,12 +115,12 @@ const BangLuongPage = () => {
 					typeView={ETypeView.BANG_LUONG}
 					dataThangProps={dataThang}
 					dataNamProps={dataNam}
-          notHasInit
+					notHasInit
 				/>
 			)}
 
 			<Modal
-				visible={visibleModalChamCong}
+				open={visibleModalChamCong}
 				title={`Chi tiết bảng chấm công tháng ${recordChamCong?.thang} năm ${recordChamCong?.nam}`}
 				onCancel={() => setVisibleModalChamCong(false)}
 				footer={null}
@@ -128,7 +129,7 @@ const BangLuongPage = () => {
 
 			<Modal
 				title={'Không duyệt bảng chấm công'}
-				visible={visibleModalDuyet}
+				open={visibleModalDuyet}
 				onCancel={() => setVisibleModalDuyet(false)}
 				footer={null}
 				destroyOnClose

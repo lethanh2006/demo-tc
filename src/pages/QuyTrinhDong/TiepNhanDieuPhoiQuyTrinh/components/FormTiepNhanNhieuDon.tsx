@@ -1,17 +1,18 @@
 import { Button, Col, Form, Input, message, Modal, Row, Select, Spin, Tooltip } from 'antd';
 
 import { useState } from 'react';
-import { useModel } from '@@/plugin-model/useModel';
+import { useModel } from 'umi';
+
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
+import SelectQuyTrinh from '@/pages/QuyTrinhDong/QuanLyQuyTrinh/Select';
+import SelectVanBan from '@/pages/QuyTrinhDong/QuanLyVanBan/Select';
+import { TrangThaiTiepNhanDon } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/constants';
+import { chuyenVienTiepNhanImport } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/khaibaoquytrinh';
+import type { QuyTrinh } from '@/services/QuyTrinhDong/typings';
+import rules from '@/utils/rules';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { nanoid } from 'nanoid';
-import rules from '@/utils/rules';
-import type { QuyTrinh } from '@/services/QuyTrinhDong/typings';
-import SelectQuyTrinh from '@/pages/QuyTrinhDong/QuanLyQuyTrinh/Select';
-import { chuyenVienTiepNhanImport } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/khaibaoquytrinh';
-import { TrangThaiTiepNhanDon } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/constants';
-import SelectVanBan from '@/pages/QuyTrinhDong/QuanLyVanBan/Select';
 import ImportExcel from '../../ImportExcel';
 const { TextArea } = Input;
 const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
@@ -255,7 +256,7 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 
 			<Modal
 				title={'Thêm mới'}
-				visible={visibleThamChieu}
+				open={visibleThamChieu}
 				onCancel={() => setVisbleThamChieu(false)}
 				width={800}
 				// footer={
@@ -311,8 +312,8 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 			</Modal>
 			<Modal
 				footer={false}
-				visible={visible}
-				bodyStyle={{ padding: 0 }}
+				open={visible}
+				style={{ padding: 0 }}
 				onCancel={() => {
 					setVisible(false);
 				}}

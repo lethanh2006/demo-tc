@@ -38,7 +38,7 @@ const ImportCloseBill = (props: { visible: boolean; setVisible: (val: boolean) =
 	return (
 		<Modal
 			title='Đóng phiếu thu theo danh sách'
-			visible={visible}
+			open={visible}
 			onCancel={() => setVisible(false)}
 			footer={null}
 			width={600}

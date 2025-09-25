@@ -3,9 +3,9 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { EMaTrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import dayjs from '@/utils/dayjs';
 import { DeleteOutlined } from '@ant-design/icons';
 import { Button, Modal, Popconfirm } from 'antd';
-import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import ApDungUuDaiHoaDon from './ApDung';
@@ -69,7 +69,7 @@ const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getDa
 			dataIndex: 'createdAt',
 			align: 'center',
 			width: 120,
-			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
+			render: (val) => val && dayjs(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
 			title: 'Thao tác',
@@ -93,7 +93,7 @@ const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getDa
 
 	return (
 		<>
-			<Modal visible={visible} onCancel={() => onCancel()} width={1000} title='Ưu đãi áp dụng' footer={null}>
+			<Modal open={visible} onCancel={() => onCancel()} width={1000} title='Ưu đãi áp dụng' footer={null}>
 				<TableStaticData columns={columns} data={danhSach} size='small' addStt loading={loading} />
 
 				{recHoaDon?.status !== EMaTrangThaiThanhToan.DONG ? (

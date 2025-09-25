@@ -22,7 +22,7 @@ const ConfirmKetThucDotThu = (props: {
 	};
 
 	return (
-		<Modal visible={visible} onCancel={() => setVisible(false)} footer={null} width={600} title='Kết thúc đợt thu'>
+		<Modal open={visible} onCancel={() => setVisible(false)} footer={null} width={600} title='Kết thúc đợt thu'>
 			<Form form={form} layout='vertical'>
 				<div
 					style={{

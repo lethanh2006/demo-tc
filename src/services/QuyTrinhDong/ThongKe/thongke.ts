@@ -1,5 +1,5 @@
-import axios from 'axios';
-import { ip3, ipSlink } from '@/utils/ip';
+import axios from '@/utils/axios';
+import { ipSlink } from '@/utils/ip';
 
 export const thongKeDon = (
 	loaiXuLyDon: string,

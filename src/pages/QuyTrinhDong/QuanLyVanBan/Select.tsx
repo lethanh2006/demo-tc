@@ -1,8 +1,8 @@
+import FormVanBan from '@/pages/QuyTrinhDong/QuanLyVanBan/components/Form';
 import { PlusOutlined } from '@ant-design/icons';
 import { Button, Modal, Select, Spin } from 'antd';
 import { CSSProperties, useEffect } from 'react';
 import { useModel } from 'umi';
-import FormVanBan from "@/pages/QuyTrinhDong/QuanLyVanBan/components/Form";
 
 /**
  * Secect Căn cứ pháp lý để cho vào FormItem
@@ -57,8 +57,8 @@ const SelectVanBan = (props: {
 						<Button icon={<PlusOutlined />} onClick={onAddNew} />
 						<Modal
 							destroyOnClose
-							visible={visibleForm}
-							bodyStyle={{ padding: 0 }}
+							open={visibleForm}
+							style={{ padding: 0 }}
 							footer={null}
 							onCancel={() => setVisibleForm(false)}
 						>

@@ -1,6 +1,7 @@
-import { Button, Card, Col, Form, Input, Row, Spin } from 'antd';
 import rules from '@/utils/rules';
-import { useModel } from '@@/plugin-model/useModel';
+import { Button, Card, Col, Form, Input, Row, Spin } from 'antd';
+import { useModel } from 'umi';
+
 import { useEffect } from 'react';
 
 const FormTag = () => {
@@ -32,7 +33,7 @@ const FormTag = () => {
 					<Row gutter={[16, 16]}>
 						<Col span={24}>
 							<Form.Item label={'Tên nhãn'} name={'ten'} rules={[...rules.required, ...rules.length(100)]}>
-								<Input placeholder={'Nhập tên nhãn'} autoFocus/>
+								<Input placeholder={'Nhập tên nhãn'} autoFocus />
 							</Form.Item>
 						</Col>
 

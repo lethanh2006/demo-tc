@@ -104,10 +104,10 @@ const KhoanChiPage = () => {
 			/>
 
 			<Modal
-				visible={visibleModal}
+				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
-				bodyStyle={{ padding: 0 }}
+				style={{ padding: 0 }}
 				width={1000}
 			>
 				<MucChiPage maKhoanChi={record?.ma} />

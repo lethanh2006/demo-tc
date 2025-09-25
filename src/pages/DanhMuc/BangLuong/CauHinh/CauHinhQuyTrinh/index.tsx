@@ -1,13 +1,13 @@
-import { useModel } from '@@/plugin-model/useModel';
-import { Popconfirm } from 'antd';
-import { SettingKey } from '@/services/Setting/constants';
-import { useEffect } from 'react';
-import TableStaticData from '@/components/Table/TableStaticData';
-import FormThemMoi from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhQuyTrinh/components/FormThemMoi';
-import { IColumn } from '@/components/Table/typing';
+import { useModel } from 'umi';
+
 import ButtonExtend from '@/components/Table/ButtonExtend';
+import TableStaticData from '@/components/Table/TableStaticData';
+import { IColumn } from '@/components/Table/typing';
+import FormThemMoi from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhQuyTrinh/components/FormThemMoi';
+import { SettingKey } from '@/services/Setting/constants';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
-import { nanoid } from 'nanoid';
+import { Popconfirm } from 'antd';
+import { useEffect } from 'react';
 
 const CauHinhQuyTrinh = () => {
 	const { fetchSettingMapModel, settingMap, updateSettingModel } = useModel('danhmuc.loaibangluong');
@@ -16,8 +16,8 @@ const CauHinhQuyTrinh = () => {
 		setVisibleCauHinhQuyTrinhThanhToan,
 		visibleCauHinhQuyTrinhThanhToan,
 		setDataCauHinhQuyTrinhThanhToan,
-    setRecordCauHinhQuyTrinhThanhToan,
-    setEditCauHinhQuyTrinhThanhToan
+		setRecordCauHinhQuyTrinhThanhToan,
+		setEditCauHinhQuyTrinhThanhToan,
 	} = useModel('setting');
 
 	const getData = () => {
@@ -53,8 +53,8 @@ const CauHinhQuyTrinh = () => {
 						// disabled={rec.active}
 						tooltip={'Chỉnh sửa'}
 						onClick={() => {
-              setEditCauHinhQuyTrinhThanhToan(true)
-              setRecordCauHinhQuyTrinhThanhToan(rec);
+							setEditCauHinhQuyTrinhThanhToan(true);
+							setRecordCauHinhQuyTrinhThanhToan(rec);
 							setVisibleCauHinhQuyTrinhThanhToan(true);
 						}}
 						type='link'

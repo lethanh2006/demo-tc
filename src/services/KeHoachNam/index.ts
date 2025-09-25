@@ -1,6 +1,6 @@
+import axios from '@/utils/axios';
 import { ipSlink } from '@/utils/ip';
 import { buildFormData } from '@/utils/utils';
-import axios from 'axios';
 
 export async function postYeuCauKeHoachNam(payLoad: any) {
 	return axios.post(`${ipSlink}/ke-hoach-nam/many-yeu-cau`, payLoad);

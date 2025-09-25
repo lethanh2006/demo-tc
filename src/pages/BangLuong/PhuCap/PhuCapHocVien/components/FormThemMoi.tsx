@@ -1,13 +1,13 @@
-import { Button, Card, Col, Divider, Form, Input, InputNumber, Row } from 'antd';
-import { useModel } from 'umi';
-import { inputFormat, inputFormatLamTron, inputParse, resetFieldsForm } from '@/utils/utils';
-import { useEffect, useState } from 'react';
 import { AutoCompleteCanBo } from '@/pages/ToChucNhanSu/NhanSu/Select';
-import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
-import moment from 'moment';
 import { SettingKey } from '@/services/Setting/constants';
+import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
+import dayjs from '@/utils/dayjs';
+import { inputFormat, inputFormatLamTron, inputParse, resetFieldsForm } from '@/utils/utils';
 import { InfoCircleOutlined } from '@ant-design/icons';
+import { Button, Card, Col, Divider, Form, Input, InputNumber, Row } from 'antd';
 import _ from 'lodash';
+import { useEffect, useState } from 'react';
+import { useModel } from 'umi';
 
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
@@ -41,7 +41,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 			if (edit) {
 				putModel(record?._id ?? '', { ...payload }, getData);
 			} else {
-				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 }, getData);
+				postModel({ ...payload, nam: dayjs().year(), thang: dayjs().month() + 1 }, getData);
 			}
 		} catch (e) {
 			console.log(e);
@@ -73,10 +73,10 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 	useEffect(() => {
 		if (truyLinh !== undefined) {
 			form.setFieldsValue({
-				thanhTien: Math.round((record?.thanhTien??0) - record?.truyLinh + truyLinh),
+				thanhTien: Math.round((record?.thanhTien ?? 0) - record?.truyLinh + truyLinh),
 			});
 		}
-	}, [truyLinh,record]);
+	}, [truyLinh, record]);
 
 	return (
 		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>

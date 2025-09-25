@@ -1,10 +1,10 @@
+import { EPhanHe } from '@/services/QuyTrinhDong/constant';
 import { DeleteOutlined, EditOutlined, ExportOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button, Card, Collapse, Empty, Modal, Popconfirm, Select, Spin, Tooltip } from 'antd';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import Form from './components/Form';
 import ViewThongKe from './components/ViewThongKe';
-import { EPhanHe } from '@/services/QuyTrinhDong/constant';
 
 const ThongKeBaoCao = () => {
 	const {
@@ -137,8 +137,8 @@ const ThongKeBaoCao = () => {
 				onCancel={() => setVisibleForm(false)}
 				width={700}
 				footer={false}
-				bodyStyle={{ padding: 0 }}
-				visible={visibleForm}
+				style={{ padding: 0 }}
+				open={visibleForm}
 			>
 				<Form isQuyTrinh modelName={'quytrinh.thongke'} />
 			</Modal>

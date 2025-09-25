@@ -1,7 +1,7 @@
-import { Space, Steps, Tag, Tooltip } from 'antd';
 import { ETrangThaiDuyetLuong, MapColorETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import dayjs from '@/utils/dayjs';
 import { InfoCircleOutlined } from '@ant-design/icons';
-import moment from 'moment';
+import { Space, Steps, Tag, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
 const { Step } = Steps;
 
@@ -28,15 +28,15 @@ const ViewQuyTrinh = (props: IProps) => {
 	// }, []);
 
 	const handleCalCurrentStep = () => {
-    setCurrentStep(0)
+		setCurrentStep(0);
 		if (dataQuyTrinh) {
 			for (let i = 0; i < dataQuyTrinh?.length; i++) {
 				if (dataQuyTrinh?.[i]?.trangThaiDuyet) {
 					if (i === dataQuyTrinh?.length - 1) setCurrentStep(i);
 					else setCurrentStep(i + 1);
-				}else {
-          break;
-        }
+				} else {
+					break;
+				}
 			}
 		}
 	};
@@ -76,7 +76,7 @@ const ViewQuyTrinh = (props: IProps) => {
 													<>
 														<div>Người duyệt: {val?.nguoiDuyet}</div>
 														{val?.thoiGianDuyet && (
-															<div>Thời gian duyệt: {moment(val?.thoiGianDuyet).format('DD/MM/YYYY HH:mm')}</div>
+															<div>Thời gian duyệt: {dayjs(val?.thoiGianDuyet).format('DD/MM/YYYY HH:mm')}</div>
 														)}
 
 														{val?.ghiChu && <div>Ghi chú: {val?.ghiChu}</div>}

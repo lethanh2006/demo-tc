@@ -172,7 +172,7 @@ const FormItemDuToanKinhPhi = (props: {
 				rec?.dinhMuc
 					? inputFormat(
 							_.round((rec?.soLuongNguoi ?? 1) * (rec?.soLuongNgay ?? 1) * (rec?.soLuongKhac ?? 1) * rec?.dinhMuc),
-					  )
+						)
 					: 0,
 			onCell,
 		},
@@ -332,7 +332,7 @@ const FormItemDuToanKinhPhi = (props: {
 
 			<Modal
 				title={`${edit ? 'Chỉnh sửa' : isView ? 'Chi tiết' : 'Thêm mới'} dự toán kinh phí`}
-				visible={visibleForm}
+				open={visibleForm}
 				width={800}
 				footer={null}
 				onCancel={() => setVisibleForm(false)}

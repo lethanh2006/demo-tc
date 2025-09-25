@@ -1,12 +1,13 @@
-import { Button, Card, Col, Form, InputNumber, Row, Select } from 'antd';
 import { resetFieldsForm } from '@/utils/utils';
-import { useModel } from '@@/plugin-model/useModel';
+import { Button, Card, Col, Form, InputNumber, Row, Select } from 'antd';
+import { useModel } from 'umi';
+
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
-import { ToChucNhanSu } from '@/services/ToChucNhanSu/typing';
-import { useEffect } from 'react';
-import { nanoid } from 'nanoid';
-import rules from '@/utils/rules';
 import { SettingKey } from '@/services/Setting/constants';
+import { ToChucNhanSu } from '@/services/ToChucNhanSu/typing';
+import rules from '@/utils/rules';
+import { nanoid } from 'nanoid';
+import { useEffect } from 'react';
 
 const FormThemMoi = () => {
 	const { updateSettingModel } = useModel('danhmuc.loaibangluong');
@@ -42,7 +43,12 @@ const FormThemMoi = () => {
 
 	useEffect(() => {
 		if (editCauHinhQuyTrinhThanhToan) form.setFieldsValue({ ...recordCauHinhQuyTrinhThanhToan });
-		else form.setFieldsValue({ buoc: dataCauHinhQuyTrinhThanhToan?.length + 1, yeuCauTruongDonVi: false,quyenSua:false });
+		else
+			form.setFieldsValue({
+				buoc: dataCauHinhQuyTrinhThanhToan?.length + 1,
+				yeuCauTruongDonVi: false,
+				quyenSua: false,
+			});
 	}, [recordCauHinhQuyTrinhThanhToan, visibleCauHinhQuyTrinhThanhToan]);
 	return (
 		<>

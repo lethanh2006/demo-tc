@@ -2,11 +2,11 @@ import MyDatePicker from '@/components/MyDatePicker';
 import SelectUuDai from '@/pages/DanhMuc/UuDaiThanhToan/components/Select';
 import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/Select';
 import { unitPrefix } from '@/services/base/constant';
+import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { QuestionCircleOutlined } from '@ant-design/icons';
 import { Button, Col, Form, Input, InputNumber, Modal, Row, Tooltip } from 'antd';
-import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
@@ -40,7 +40,7 @@ const ModalCauHinhThuTruocHP = (props: { visibleForm: boolean; setVisibleForm: (
 
 	return (
 		<Modal
-			visible={visibleForm}
+			open={visibleForm}
 			onCancel={() => setVisibleForm(false)}
 			title='Cấu hình ưu đãi nộp trước học phí'
 			footer={null}
@@ -117,7 +117,7 @@ const ModalCauHinhThuTruocHP = (props: { visibleForm: boolean; setVisibleForm: (
 							<MyDatePicker
 								format='HH:mm DD/MM/YYYY'
 								showTime={{ showHour: true, showMinute: true }}
-								disabledDate={(val) => moment(val).isBefore(thoiGianBatDau)}
+								disabledDate={(val) => dayjs(val).isBefore(thoiGianBatDau)}
 							/>
 						</Form.Item>
 					</Col>

@@ -2,10 +2,10 @@ import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import type { IColumn } from '@/components/Table/typing';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
+import dayjs from '@/utils/dayjs';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined } from '@ant-design/icons';
 import { Popconfirm, Space } from 'antd';
-import moment from 'moment';
 import { useModel } from 'umi';
 import SelectUuDai from '../components/Select';
 
@@ -61,7 +61,7 @@ const UuDaiUserPage = (props: { idDotThu?: string }) => {
 			width: 100,
 			filterType: 'date',
 			sortable: true,
-			render: (val) => val && moment(val).format('DD/MM/YYYY'),
+			render: (val) => val && dayjs(val).format('DD/MM/YYYY'),
 		},
 		{
 			title: 'Số lần áp dụng',
@@ -84,7 +84,7 @@ const UuDaiUserPage = (props: { idDotThu?: string }) => {
 			filterType: 'datetime',
 			sortable: true,
 			render: (val, rec) =>
-				val ? moment(val).format('HH:mm DD/MM/YYYY') : rec.daSuDung ? 'Đã sử dụng' : <i>Chưa sử dụng</i>,
+				val ? dayjs(val).format('HH:mm DD/MM/YYYY') : rec.daSuDung ? 'Đã sử dụng' : <i>Chưa sử dụng</i>,
 		},
 		{
 			title: 'Thao tác',
