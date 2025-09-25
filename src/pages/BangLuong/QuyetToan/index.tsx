@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useModel, useSearchParams } from 'umi';
 
 import MyDatePicker from '@/components/MyDatePicker';
 import DanhSachQuyetToan from '@/pages/BangLuong/QuyetToan/components/DanhSachQuyetToan';
@@ -9,12 +9,12 @@ import { history } from '@@/core/history';
 import { Card, Space } from 'antd';
 
 const QuyetToan = () => {
+	const [searchParams] = useSearchParams();
 	//@ts-ignore
 	const [dataThang, setDataThang] = useState(dayjs().month());
 	//@ts-ignore
 	const [dataNam, setDataNam] = useState(dayjs().year());
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
-	const query = history?.location?.query;
 
 	useEffect(() => {
 		fetchSettingMapModel(SettingKey.NGAY_QUYET_TOAN).then(() => {
@@ -28,6 +28,9 @@ const QuyetToan = () => {
 			}
 		});
 	}, [dataThang, dataNam]);
+
+	const thang = Number(searchParams.get('thang'));
+	const nam = Number(searchParams.get('nam'));
 
 	return (
 		<Card
@@ -50,13 +53,13 @@ const QuyetToan = () => {
 							{/*	}))}*/}
 							{/*/>*/}
 							<MyDatePicker
-								value={dayjs().set({ year: +(query?.nam ?? dataNam) })}
+								value={dayjs().set('year', +(nam ?? dataNam))}
 								pickerStyle={'year'}
 								format={'YYYY'}
 								onChange={(val) => {
 									const year = dayjs(val).year();
 
-									history.push(`/chi/quyet-toan-luong-tang-them?thang=${query?.thang}&nam=${year}`);
+									history.push(`/chi/quyet-toan-luong-tang-them?thang=${thang}&nam=${year}`);
 								}}
 							/>
 						</Space>

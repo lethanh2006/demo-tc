@@ -11,16 +11,11 @@ import { LeftOutlined } from '@ant-design/icons';
 import { Button, Card, Col, Row, Space, Spin, Table, Tabs } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useModel, useParams } from 'umi';
 
 // const { Step } = Steps;
-const DetailThongKe = ({
-	match: {
-		params: { id },
-	},
-}: {
-	match: { params: { id: string } };
-}) => {
+const DetailThongKe = () => {
+	const { id } = useParams<{ id: string }>();
 	const { getOneModel: getOneNhanSu, record: recNhanSu, loading } = useModel('tochucnhansu.nhansu');
 	const { getAllModel: getAllBangLuong } = useModel('tochucnhansu.bangluong');
 	const { getAllModel: getAllBangLuong2 } = useModel('tochucnhansu.bangluongphasesecond');

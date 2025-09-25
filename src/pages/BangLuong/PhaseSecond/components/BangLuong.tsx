@@ -9,7 +9,6 @@ import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants
 import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
 import rules from '@/utils/rules';
 import { inputFormat } from '@/utils/utils';
-import { history } from '@@/core/history';
 import {
 	CheckOutlined,
 	CloseOutlined,
@@ -21,9 +20,10 @@ import {
 import { Button, Dropdown, Form, Input, Menu, Modal, Popconfirm, Space, Tooltip } from 'antd';
 import { isEmpty } from 'lodash';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useModel, useSearchParams } from 'umi';
 
 const BangLuongP2 = (props: { idDonVi?: string }) => {
+	const [searchParams] = useSearchParams();
 	const { dataBangLuong, handleDuyetBangLuongDotHai } = useModel('tochucnhansu.bangluong');
 	const {
 		page,
@@ -46,18 +46,20 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 		dataBangLuong?.duyetLanHai?.find((item) => item?.buoc === dataBangLuong?.buocHienTaiDotHai)?.trangThaiDuyet ??
 		ETrangThaiDuyetLuong.CHO_XY_LY;
 
-	const query = history?.location?.query;
 	const getData = () => {
 		// getModel({ thang: dataThang, nam: dataNam, idDonVi: props?.idDonVi??'' });
 		//@ts-ignore
 		getAllModel(undefined, undefined, {
 			//@ts-ignore
-			thang: +query?.thang,
+			thang: +thang,
 			//@ts-ignore
-			nam: +query?.nam,
+			nam: +nam,
 			idDonVi: props?.idDonVi,
 		});
 	};
+
+	const thang = Number(searchParams.get('thang'));
+	const nam = Number(searchParams.get('nam'));
 
 	const onCell = (record: BangLuongPhaseSecond.IRecord) => ({
 		onClick: () => {
@@ -237,7 +239,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 
 	useEffect(() => {
 		getData();
-	}, [page, limit, condition, query]);
+	}, [page, limit, condition, thang, nam]);
 
 	const FormThemMoiNew = (
 		<FormThemMoi
@@ -256,7 +258,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				// modelName={'tochucnhansu.bangluongphasesecond'}
 				// buttons={{ create: false, export: false }}
 				// getData={getData}
-				// dependencies={[page, limit, condition, query]}
+				// dependencies={[page, limit, condition, thang, nam]}
 
 				data={danhSach}
 				otherButtons={[
@@ -307,7 +309,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 											onClick: () => {
 												// message.info('Tính năng đang phát triển');
 												//@ts-ignore
-												handleExportMauNganHangModel(+query?.thang, +query?.nam);
+												handleExportMauNganHangModel(+thang, +nam);
 											},
 										},
 									]}
@@ -486,7 +488,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				onCancel={() => setVisibleExport(false)}
 				fileName={`Danh sách ${'dữ liệu'}.xlsx`}
 				//@ts-ignore
-				condition={{ thang: +query?.thang, nam: +query?.nam }}
+				condition={{ thang: +thang, nam: +nam }}
 			/>
 			<ModalImport
 				visible={visibleImport}

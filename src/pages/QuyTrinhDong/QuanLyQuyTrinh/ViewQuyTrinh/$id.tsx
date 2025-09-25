@@ -1,16 +1,11 @@
-import { useModel } from 'umi';
-import { useEffect, useState } from 'react';
 import { getDonByUserId } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/khaibaoquytrinh';
+import { useEffect, useState } from 'react';
+import { useModel, useParams } from 'umi';
 import FormQuyTrinh from './components/Form';
 import View from './components/View';
 
-const QuyTrinhView = ({
-	match: {
-		params: { id },
-	},
-}: {
-	match: { params: { id: string } };
-}) => {
+const QuyTrinhView = () => {
+	const { id } = useParams<{ id: string }>();
 	const { current, setCurrent, setDataQuyTrinh, dataQuyTrinh, setCurrentFormKhaiBao } =
 		useModel('quytrinh.khaibaoquytrinh');
 	const [loadingForm, setLoadingForm] = useState<boolean>(false);
@@ -37,7 +32,7 @@ const QuyTrinhView = ({
 	};
 
 	useEffect(() => {
-		getData(id);
+		if (id) getData(id);
 	}, [id]);
 
 	return (
@@ -49,7 +44,13 @@ const QuyTrinhView = ({
 					loadingForm={loadingForm}
 					modalName={'quanlykhoahoc.quytrinh.khaibaoquytrinh'}
 					FormModal={() => {
-						return <FormQuyTrinh getData={() => getData(id)} />;
+						return (
+							<FormQuyTrinh
+								getData={() => {
+									if (id) getData(id);
+								}}
+							/>
+						);
 					}}
 				/>
 			)}

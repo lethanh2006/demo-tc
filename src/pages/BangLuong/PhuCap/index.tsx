@@ -15,7 +15,7 @@ import { EditOutlined, ExportOutlined, PlayCircleOutlined } from '@ant-design/ic
 import { Dropdown, Form, InputNumber, Menu, Modal, Popconfirm } from 'antd';
 import fileDownload from 'js-file-download';
 import { useState } from 'react';
-import { history, useModel } from 'umi';
+import { useModel, useSearchParams } from 'umi';
 
 interface IProps {
 	modalName: any;
@@ -26,13 +26,14 @@ interface IProps {
 }
 
 const PhuCapPage = (props: IProps) => {
+	const [searchParams] = useSearchParams();
 	const { modalName, Form: FormThemMoi, type, idDonVi } = props;
 	const modal = useModel(modalName);
-	const { getModel, handleEdit, handleView, handleInitData, page, limit, condition, handleExportMau09Model } = modal;
+	const { getModel, handleEdit, handleView, handleInitData, page, limit, condition, handleExportMau09Model } =
+		modal as any;
 	const { dataBangLuong } = useModel('tochucnhansu.bangluong');
 	const [visibleExport, setVisibleExport] = useState(false);
 	const [visibleMucChi, setVisibleMucChi] = useState<boolean>(false);
-	const query = history?.location?.query;
 	const trangThaiBangLuong =
 		dataBangLuong?.duyetLanHai?.find((item) => item?.buoc === dataBangLuong?.buocHienTai)?.trangThaiDuyet ??
 		ETrangThaiDuyetLuong.CHO_XY_LY;
@@ -43,10 +44,13 @@ const PhuCapPage = (props: IProps) => {
 			trangThaiBangLuong as ETrangThaiDuyetLuong,
 		);
 
+	const thang = Number(searchParams.get('thang'));
+	const nam = Number(searchParams.get('nam'));
+
 	const getData = () => {
 		// getModel({ thang: dataThang, nam: dataNam, idDonVi: idDonVi });
 		//@ts-ignore
-		if (query) getModel({ thang: +query?.thang, nam: +query?.nam, idDonVi: idDonVi });
+		if (thang && nam) getModel({ thang: +thang, nam: +nam, idDonVi: idDonVi });
 	};
 
 	const onCell = (rec: PhuCapAnTrua.IRecord) => ({
@@ -261,11 +265,7 @@ const PhuCapPage = (props: IProps) => {
 		try {
 			if (type === ELoaiPhuCap.AN_TRUA) {
 				FormWaiting('Hệ thống đang xuất mẫu');
-				const res = await handleExportMauNganHang(
-					'phu-cap-an-trua-v2',
-					+(query?.thang ?? 0),
-					+(query?.nam ?? dayjs().year()),
-				);
+				const res = await handleExportMauNganHang('phu-cap-an-trua-v2', +(thang ?? 0), +(nam ?? dayjs().year()));
 				if (res) {
 					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
 				}
@@ -273,11 +273,7 @@ const PhuCapPage = (props: IProps) => {
 			}
 			if (type === ELoaiPhuCap.HOC_VIEN) {
 				FormWaiting('Hệ thống đang xuất mẫu');
-				const res = await handleExportMauNganHang(
-					'phu-cap-hoc-vien-v2',
-					+(query?.thang ?? 0),
-					+(query?.nam ?? dayjs().year()),
-				);
+				const res = await handleExportMauNganHang('phu-cap-hoc-vien-v2', +(thang ?? 0), +(nam ?? dayjs().year()));
 				if (res) {
 					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
 				}
@@ -285,11 +281,7 @@ const PhuCapPage = (props: IProps) => {
 			}
 			if (type === ELoaiPhuCap.QUY_CHE) {
 				FormWaiting('Hệ thống đang xuất mẫu');
-				const res = await handleExportMauNganHang(
-					'phu-cap-quy-che-khoan-v2',
-					+(query?.thang ?? 0),
-					+(query?.nam ?? dayjs().year()),
-				);
+				const res = await handleExportMauNganHang('phu-cap-quy-che-khoan-v2', +(thang ?? 0), +(nam ?? dayjs().year()));
 				if (res) {
 					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
 				}
@@ -297,11 +289,7 @@ const PhuCapPage = (props: IProps) => {
 			}
 			if (type === ELoaiPhuCap.TANG_THEM) {
 				FormWaiting('Hệ thống đang xuất mẫu');
-				const res = await handleExportMauNganHang(
-					'phu-cap-tang-them-v2',
-					+(query?.thang ?? 0),
-					+(query?.nam ?? dayjs().year()),
-				);
+				const res = await handleExportMauNganHang('phu-cap-tang-them-v2', +(thang ?? 0), +(nam ?? dayjs().year()));
 				if (res) {
 					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
 				}
@@ -322,7 +310,7 @@ const PhuCapPage = (props: IProps) => {
 				columns={columns}
 				Form={FormThemMoi}
 				hideCard
-				dependencies={[page, limit, condition, query]}
+				dependencies={[page, limit, condition, thang, nam]}
 				getData={getData}
 				widthDrawer={1000}
 				formProps={{
@@ -340,7 +328,7 @@ const PhuCapPage = (props: IProps) => {
 											key: '1',
 											icon: <ExportOutlined />,
 											onClick: () => {
-												handleExportMau09Model(+query?.thang, +query?.nam);
+												handleExportMau09Model(+thang, +nam);
 											},
 										},
 										{
@@ -390,7 +378,7 @@ const PhuCapPage = (props: IProps) => {
 									setVisibleMucChi(true);
 								} else {
 									// @ts-ignore
-									handleInitData(+query?.thang, +query?.nam, getData);
+									handleInitData(+thang, +nam, getData);
 								}
 							}}
 						>
@@ -421,7 +409,7 @@ const PhuCapPage = (props: IProps) => {
 					<Form
 						onFinish={(values) => {
 							// @ts-ignore
-							handleInitData(+query?.thang, +query?.nam, getData, values?.mucChi);
+							handleInitData(+thang, +nam, getData, values?.mucChi);
 							setVisibleMucChi(false);
 						}}
 						layout={'vertical'}
@@ -443,7 +431,7 @@ const PhuCapPage = (props: IProps) => {
 				modelName={modalName}
 				onCancel={() => setVisibleExport(false)}
 				fileName={`Danh sách ${'dữ liệu'}.xlsx`}
-				condition={{ thang: +query?.thang, nam: +query?.nam }}
+				condition={{ thang: +thang, nam: +nam }}
 			/>
 		</>
 	);

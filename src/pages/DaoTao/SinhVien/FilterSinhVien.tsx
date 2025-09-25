@@ -6,7 +6,7 @@ import type { SinhVien } from '@/services/DaoTao/SinhVien/typing';
 import { ETrangThaiHocSv, colorTrangThaiHocSv } from '@/services/DaoTao/constant';
 import { SearchOutlined } from '@ant-design/icons';
 import { Card, Col, Row, Space, Tag } from 'antd';
-import { useState } from 'react';
+import { JSX, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
 import Pane from 'react-split-pane/lib/Pane';
@@ -45,7 +45,7 @@ const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 		style: {
 			cursor: 'pointer',
 			fontWeight: rec._id === record?._id ? 600 : undefined,
-			backgroundColor: rec._id === record?._id ? 'var(--primary-1)' : undefined,
+			backgroundColor: rec._id === record?._id ? 'var(--color-primary-bg)' : undefined,
 		},
 	});
 

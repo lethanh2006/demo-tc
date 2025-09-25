@@ -8,22 +8,23 @@ import { EStepBangLuongHai, MapEStepBangLuongHai } from '@/services/DanhMuc/Loai
 import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
 import { Tabs } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
-
-import { history } from 'umi';
+import { useModel, useSearchParams } from 'umi';
 
 const PhaseSecond = (props: { idDonVi?: string; dataBangLuong?: BangLuong.IDsDonVi }) => {
+	const [searchParams] = useSearchParams();
 	const [currentStep, setCurrenStep] = useState<EStepBangLuongHai>(EStepBangLuongHai.BANG_LUONG);
 
 	const { handleGetDetailData, dataBangLuong } = useModel('tochucnhansu.bangluong');
-	const query = history?.location?.query;
+
+	const thang = Number(searchParams.get('thang'));
+	const nam = Number(searchParams.get('nam'));
 
 	useEffect(() => {
-		if (query?.thang && query?.nam) {
+		if (thang && nam) {
 			//@ts-ignore
-			handleGetDetailData(query?.thang, query?.nam);
+			handleGetDetailData(thang, nam);
 		}
-	}, [query]);
+	}, [thang, nam]);
 
 	return (
 		<>
