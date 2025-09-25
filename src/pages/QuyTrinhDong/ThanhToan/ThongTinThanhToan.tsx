@@ -1,4 +1,4 @@
-import ButtonExtend from '@/components/Table/ButtonExtend';
+import FormItemHoaDonChiTiet from '@/pages/QuyTrinhDong/ThanhToan/ChiTiet/FormItem';
 import type { GiaoDich } from '@/services/TaiChinh/GiaoDich/typing';
 import {
 	EMaTrangThaiThanhToan,
@@ -9,13 +9,12 @@ import {
 	ETransactionStatus,
 } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
-import {  Button, Card, Col, Descriptions, Modal, Row, Tabs, Tag } from 'antd';
+import { Button, Card, Col, Descriptions, Modal, Row, Tabs, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import FormThanhToan from './FormThanhToan';
 import LichSuThanhToan from './LichSuThanhToan';
 import ModalThanhToanNganHang from './ModalThanhToanNganHang';
-import FormItemHoaDonChiTiet from "@/pages/QuyTrinhDong/ThanhToan/ChiTiet/FormItem";
 
 const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData?: () => void }) => {
 	const { setVisible, getData } = props;
@@ -180,7 +179,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData?
 
 			<Modal
 				title='Thông tin thanh toán'
-				visible={visibleThanhToan}
+				open={visibleThanhToan}
 				onCancel={() => setVisibleThanhToan(false)}
 				footer={null}
 				width={1000}

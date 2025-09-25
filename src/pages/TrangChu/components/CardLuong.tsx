@@ -1,16 +1,16 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
 import DonutChart from '@/components/Chart/DonutChart';
+import MyDatePicker from '@/components/MyDatePicker';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
+import axios from '@/utils/axios';
+import dayjs from '@/utils/dayjs';
+import { ipTaiChinh } from '@/utils/ip';
 import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
 import { Card, Divider, Select, Space, Spin } from 'antd';
-import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
 import Pane from 'react-split-pane/lib/Pane';
-import axios from '@/utils/axios';
-import { ipTaiChinh } from '@/utils/ip';
-import MyDatePicker from '@/components/MyDatePicker';
 interface IDataThongKe {
 	tongTien1: number;
 	luongCoBan: number;
@@ -29,8 +29,8 @@ const ChartLuong = (
 ) => {
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
 	const [paneSize, setPaneSize] = useState('35%');
-	const [dataThang, setDataThang] = useState(moment().month());
-	const [dataNam, setDataNam] = useState(moment().year());
+	const [dataThang, setDataThang] = useState(dayjs().month());
+	const [dataNam, setDataNam] = useState(dayjs().year());
 
 	const [dataThongKeByThang, setDataThongKeByThang] = useState<IDataThongKe>();
 	const [dataThongKeByNam, setDataThongKeByNam] = useState<any>({});
@@ -169,11 +169,11 @@ const ChartLuong = (
 					style={{ width: 150 }}
 				/>
 				<MyDatePicker
-					value={moment().set({ year: dataNam })}
+					value={dayjs().set('year', dataNam)}
 					pickerStyle={'year'}
 					format={'YYYY'}
 					onChange={(val) => {
-						const year = moment(val).year();
+						const year = dayjs(val).year();
 						setDataNam(year);
 					}}
 				/>

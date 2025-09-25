@@ -1,15 +1,15 @@
 import LineChart from '@/components/Chart/LineChart';
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import { exportBaoCaoThanhToan, getThongKeTheoNgay } from '@/services/DoiSoatThanhToan';
+import dayjs from '@/utils/dayjs';
 import { FileExcelOutlined, FilterOutlined } from '@ant-design/icons';
 import { Button, Card, Empty, Space } from 'antd';
 import fileDownload from 'js-file-download';
-import moment from 'moment';
 import { useEffect, useState } from 'react';
 
 const CardThongKeNgay = () => {
 	const [data, setData] = useState<{ x: string; y: number }[]>();
-	const [dates, setDates] = useState<any>([moment().startOf('month'), moment().endOf('day')]);
+	const [dates, setDates] = useState<any>([dayjs().startOf('month'), dayjs().endOf('day')]);
 	// const [modalBaoCaoVisible, setModalBaoCaoVisible] = useState(false);
 	// const [formBaoCao] = Form.useForm();
 	const [loading, setLoading] = useState(false);

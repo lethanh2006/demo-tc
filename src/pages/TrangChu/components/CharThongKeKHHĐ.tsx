@@ -32,8 +32,8 @@ const CharThongKeKHHĐ = () => {
 						<div style={{ marginBottom: 8 }}>
 							<DonutChart
 								showTotal
-								xAxis={thongKeTaiChinhKHHĐ?.danhSachLinhVuc?.map((item: any) => item?.tenLinhVuc)}
-								yAxis={[thongKeTaiChinhKHHĐ?.danhSachLinhVuc?.map((item: any) => item?.tongTien)]}
+								xAxis={thongKeTaiChinhKHHĐ?.danhSachLinhVuc?.map((item: any) => item?.tenLinhVuc) ?? []}
+								yAxis={[thongKeTaiChinhKHHĐ?.danhSachLinhVuc?.map((item: any) => item?.tongTien) ?? []]}
 								yLabel={['Số tiền']}
 								height={300}
 								otherOptions={{ legend: { position: 'right' } }}
@@ -47,8 +47,8 @@ const CharThongKeKHHĐ = () => {
 						<div style={{ marginBottom: 8 }}>
 							<DonutChart
 								showTotal
-								xAxis={thongKeTaiChinhKHHĐ?.danhSachNguonKinhPhi?.map((item: any) => item?.ten)}
-								yAxis={[thongKeTaiChinhKHHĐ?.danhSachNguonKinhPhi?.map((item: any) => item?.soTien)]}
+								xAxis={thongKeTaiChinhKHHĐ?.danhSachNguonKinhPhi?.map((item: any) => item?.ten) ?? []}
+								yAxis={[thongKeTaiChinhKHHĐ?.danhSachNguonKinhPhi?.map((item: any) => item?.soTien) ?? []]}
 								yLabel={['Số tiền']}
 								height={300}
 								otherOptions={{ legend: { position: 'right' } }}
@@ -66,10 +66,10 @@ const CharThongKeKHHĐ = () => {
 									xAxis={['Chờ duyệt', 'Đã duyệt', 'Dự thảo', 'Yêu cầu chỉnh sửa']}
 									yAxis={[
 										[
-											thongKeTaiChinhKHHĐ?.choDuyet,
-											thongKeTaiChinhKHHĐ?.daDuyet,
-											thongKeTaiChinhKHHĐ?.duThao,
-											thongKeTaiChinhKHHĐ?.yeuCauChinhSua,
+											thongKeTaiChinhKHHĐ?.choDuyet ?? 0,
+											thongKeTaiChinhKHHĐ?.daDuyet ?? 0,
+											thongKeTaiChinhKHHĐ?.duThao ?? 0,
+											thongKeTaiChinhKHHĐ?.yeuCauChinhSua ?? 0,
 										],
 									]}
 									yLabel={['Số tiền']}
@@ -86,10 +86,10 @@ const CharThongKeKHHĐ = () => {
 									xAxis={['Cán bộ', 'Giảng viên', 'Sinh viên', 'Khác']}
 									yAxis={[
 										[
-											thongKeTaiChinhKHHĐ?.thongKeTheoDoiTuong?.chiCanBo,
-											thongKeTaiChinhKHHĐ?.thongKeTheoDoiTuong?.chiGiangVien,
-											thongKeTaiChinhKHHĐ?.thongKeTheoDoiTuong?.chiSinhVien,
-											thongKeTaiChinhKHHĐ?.thongKeTheoDoiTuong?.chiKhac,
+											thongKeTaiChinhKHHĐ?.thongKeTheoDoiTuong?.chiCanBo ?? 0,
+											thongKeTaiChinhKHHĐ?.thongKeTheoDoiTuong?.chiGiangVien ?? 0,
+											thongKeTaiChinhKHHĐ?.thongKeTheoDoiTuong?.chiSinhVien ?? 0,
+											thongKeTaiChinhKHHĐ?.thongKeTheoDoiTuong?.chiKhac ?? 0,
 										],
 									]}
 									yLabel={['Số tiền']}

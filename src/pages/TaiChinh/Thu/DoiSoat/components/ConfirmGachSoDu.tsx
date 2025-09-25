@@ -36,7 +36,7 @@ const ConfirmGachSoDu = (props: {
 
 	return (
 		<Modal
-			visible={visibleForm}
+			open={visibleForm}
 			onCancel={() => setVisibleForm(false)}
 			footer={null}
 			width={600}

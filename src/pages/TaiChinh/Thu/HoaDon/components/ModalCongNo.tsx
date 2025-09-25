@@ -2,8 +2,8 @@ import MyDatePicker from '@/components/MyDatePicker';
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
+import dayjs from '@/utils/dayjs';
 import { Button, Modal } from 'antd';
-import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
@@ -45,8 +45,8 @@ const ModalCongNoChiTiet = (props: { visible: boolean; setVisible: (val: boolean
 			render: (val, rec) =>
 				rec.thoiGianBatDau ? (
 					[
-						moment(rec.thoiGianBatDau).format('HH:mm DD/MM/YYYY'),
-						moment(rec.thoiGianKetThuc).format('HH:mm DD/MM/YYYY'),
+						dayjs(rec.thoiGianBatDau).format('HH:mm DD/MM/YYYY'),
+						dayjs(rec.thoiGianKetThuc).format('HH:mm DD/MM/YYYY'),
 					].join(' - ')
 				) : (
 					<i style={{ color: 'red' }}>Chưa có thời gian</i>
@@ -55,7 +55,7 @@ const ModalCongNoChiTiet = (props: { visible: boolean; setVisible: (val: boolean
 	];
 
 	return (
-		<Modal visible={visible} onCancel={onCancel} title='Xuất bảng công nợ chi tiết' width={800} footer={null}>
+		<Modal open={visible} onCancel={onCancel} title='Xuất bảng công nợ chi tiết' width={800} footer={null}>
 			<div style={{ marginBottom: 12 }}>
 				Kỳ học: <span className='fw500'>{recHocKy?.ten ?? '--'}</span>
 			</div>

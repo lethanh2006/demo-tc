@@ -1,7 +1,10 @@
 import TableBase from '@/components/Table';
+import ButtonExtend from '@/components/Table/ButtonExtend';
 import type { IColumn } from '@/components/Table/typing';
+import KiemTraCongNoSinhVien from '@/pages/TaiChinh/Thu/HoaDon/components/KiemTraCongNo';
 import type { SinhVien } from '@/services/DaoTao/SinhVien/typing';
 import { ETrangThaiHocSv, colorTrangThaiHocSv } from '@/services/DaoTao/constant';
+import { SearchOutlined } from '@ant-design/icons';
 import { Card, Col, Row, Space, Tag } from 'antd';
 import { useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
@@ -9,9 +12,6 @@ import SplitPane from 'react-split-pane';
 import Pane from 'react-split-pane/lib/Pane';
 import { useModel } from 'umi';
 import FilterKhoaSinhVien from '../KhoaSinhVien/FilterKhoaSinhVien';
-import ButtonExtend from '@/components/Table/ButtonExtend';
-import { SearchOutlined } from '@ant-design/icons';
-import KiemTraCongNoSinhVien from '@/pages/TaiChinh/Thu/HoaDon/components/KiemTraCongNo';
 
 const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 	const { page, limit, setRecord, record, getModel } = useModel('daotao.sinhvien');
@@ -101,7 +101,7 @@ const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 				<Col span={24}>
 					<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
 						<Pane initialSize={paneSize} minSize='20%'>
-							<Card title='Sinh viên' bodyStyle={{ padding: '8px 0 0' }} headStyle={{ padding: 0 }} bordered={false}>
+							<Card title='Sinh viên' style={{ padding: '8px 0 0' }} headStyle={{ padding: 0 }} bordered={false}>
 								<TableBase
 									hideCard
 									columns={columns}

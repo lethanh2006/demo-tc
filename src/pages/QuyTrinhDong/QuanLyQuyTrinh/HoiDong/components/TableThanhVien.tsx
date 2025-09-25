@@ -88,7 +88,7 @@ const TableThanhVien = (props: { mode: 'view' | 'edit'; data?: HoiDong.ThanhVien
 				data={
 					props?.data
 						? props.data
-						: recordHoiDong?.danhSachThanhVien?.map((item, index) => ({ ...item, index: index + 1 })) ?? []
+						: (recordHoiDong?.danhSachThanhVien?.map((item, index) => ({ ...item, index: index + 1 })) ?? [])
 				}
 				otherProps={{
 					pagination: false,
@@ -116,10 +116,10 @@ const TableThanhVien = (props: { mode: 'view' | 'edit'; data?: HoiDong.ThanhVien
 			<Modal
 				zIndex={1002}
 				destroyOnClose
-				visible={visibleForm}
+				open={visibleForm}
 				onCancel={onCancelForm}
 				footer={false}
-				bodyStyle={{ padding: 0 }}
+				style={{ padding: 0 }}
 			>
 				<FormThanhVien record={record} edit={edit} onCancel={onCancelForm} />
 			</Modal>

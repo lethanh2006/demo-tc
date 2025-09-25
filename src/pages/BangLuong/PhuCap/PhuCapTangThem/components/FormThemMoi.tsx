@@ -1,15 +1,15 @@
-import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
-import { useModel } from 'umi';
-import { inputFormat, inputFormatLamTron, inputParse, resetFieldsForm } from '@/utils/utils';
-import { useEffect, useState } from 'react';
+import { SelectHeSoHieuQua } from '@/pages/ToChucNhanSu/HeSoDanhGiaKQCongViec/Select';
 import { AutoCompleteCanBo } from '@/pages/ToChucNhanSu/NhanSu/Select';
 import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
-import moment from 'moment';
-import { SelectHeSoHieuQua } from '@/pages/ToChucNhanSu/HeSoDanhGiaKQCongViec/Select';
-import { TablePhuCapTangThem } from './TablePhuCapTangThem';
 import { DienBienPhuCapTangThem } from '@/services/ToChucNhanSu/PhuCap/DienBienPhuCapTangThem/typing';
+import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
+import { inputFormat, inputFormatLamTron, inputParse, resetFieldsForm } from '@/utils/utils';
+import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
 import _ from 'lodash';
+import { useEffect, useState } from 'react';
+import { useModel } from 'umi';
+import { TablePhuCapTangThem } from './TablePhuCapTangThem';
 
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const { getData } = props;
@@ -53,7 +53,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 			if (edit) {
 				putModel(record?._id ?? '', { ...payload }, getData);
 			} else {
-				postModel({ ...payload, nam: moment().year(), thang: moment().month() + 1 }, getData);
+				postModel({ ...payload, nam: dayjs().year(), thang: dayjs().month() + 1 }, getData);
 			}
 		} catch (e) {
 			console.log(e);

@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react';
-import moment from 'moment';
-import { useModel } from '@@/plugin-model/useModel';
-import { history } from '@@/core/history';
-import { SettingKey } from '@/services/Setting/constants';
-import { Card, Space } from 'antd';
+import { useModel } from 'umi';
+
 import MyDatePicker from '@/components/MyDatePicker';
 import DanhSachQuyetToan from '@/pages/BangLuong/QuyetToan/components/DanhSachQuyetToan';
+import { SettingKey } from '@/services/Setting/constants';
+import dayjs from '@/utils/dayjs';
+import { history } from '@@/core/history';
+import { Card, Space } from 'antd';
 
 const QuyetToan = () => {
 	//@ts-ignore
-	const [dataThang, setDataThang] = useState(moment().month());
+	const [dataThang, setDataThang] = useState(dayjs().month());
 	//@ts-ignore
-	const [dataNam, setDataNam] = useState(moment().year());
+	const [dataNam, setDataNam] = useState(dayjs().year());
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
 	const query = history?.location?.query;
 
@@ -20,7 +21,7 @@ const QuyetToan = () => {
 			const ngayQuyetToan = settingMap?.NGAY_QUYET_TOAN?.value ?? 1;
 
 			//nếu ngày hiện tại nhỏ hơn nagyf quyêết toán thì lấy tháng -1
-			if (moment().date() < ngayQuyetToan) {
+			if (dayjs().date() < ngayQuyetToan) {
 				history.push(`/chi/quyet-toan-luong-tang-them?thang=${dataThang}&nam=${dataNam}`);
 			} else {
 				history.push(`/chi/quyet-toan-luong-tang-them?thang=${dataThang + 1}&nam=${dataNam}`);
@@ -49,11 +50,11 @@ const QuyetToan = () => {
 							{/*	}))}*/}
 							{/*/>*/}
 							<MyDatePicker
-								value={moment().set({ year: +(query?.nam ?? dataNam) })}
+								value={dayjs().set({ year: +(query?.nam ?? dataNam) })}
 								pickerStyle={'year'}
 								format={'YYYY'}
 								onChange={(val) => {
-									const year = moment(val).year();
+									const year = dayjs(val).year();
 
 									history.push(`/chi/quyet-toan-luong-tang-them?thang=${query?.thang}&nam=${year}`);
 								}}

@@ -5,9 +5,9 @@ import { EOperatorType } from '@/components/Table/constant';
 import SelectNguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/Select';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
+import dayjs from '@/utils/dayjs';
 import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
 import { Card, Empty, Segmented, Space, Spin } from 'antd';
-import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
@@ -27,8 +27,8 @@ const ChartLoaiKhoanThu = (
 	const [paneSize, setPaneSize] = useState('35%');
 	const [mapKhoanThu, setMapKhoanThu] = useState<Record<string, KhoanThu.IRecord>>({});
 	const [dateRange, setDateRange] = useState<string[]>([
-		moment().startOf('y').toISOString(),
-		moment().endOf('y').toISOString(),
+		dayjs().startOf('y').toISOString(),
+		dayjs().endOf('y').toISOString(),
 	]);
 	const [segmented, setSegmented] = useState<string>('all');
 	const { idDotThu, userMaKhoaSinhVien, userMaNganh, hideDetail } = props;
@@ -46,7 +46,7 @@ const ChartLoaiKhoanThu = (
 							values: [dateRange[0], dateRange[1]],
 							operator: EOperatorType.BETWEEN,
 						},
-				  ]
+					]
 				: undefined,
 			{ dataPartitionCode: recPhanVung?.dataPartitionCode },
 		);
@@ -111,13 +111,13 @@ const ChartLoaiKhoanThu = (
 					onChange={(val: any) => setNguonThu(danhSachNguonThu.find((item) => item.ma === val))}
 				/>
 				<MyDateRangePicker
-					value={[moment(dateRange[0]), moment(dateRange[1])]}
+					value={[dayjs(dateRange[0]), dayjs(dateRange[1])]}
 					onChange={(val: any) => setDateRange(val)}
 					ranges={{
-						'Tháng này': [moment().startOf('M'), moment().endOf('M')],
-						'6T đầu năm': [moment().startOf('year'), moment().startOf('year').add(6, 'months').add(-1, 'd')],
-						'6T cuối năm': [moment().startOf('year').add(6, 'months'), moment().endOf('year')],
-						'Năm nay': [moment().startOf('year'), moment().endOf('year')],
+						'Tháng này': [dayjs().startOf('M'), dayjs().endOf('M')],
+						'6T đầu năm': [dayjs().startOf('year'), dayjs().startOf('year').add(6, 'months').add(-1, 'd')],
+						'6T cuối năm': [dayjs().startOf('year').add(6, 'months'), dayjs().endOf('year')],
+						'Năm nay': [dayjs().startOf('year'), dayjs().endOf('year')],
 					}}
 				/>
 			</Space>

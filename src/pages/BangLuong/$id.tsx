@@ -1,16 +1,16 @@
-import { history, useModel } from 'umi';
-import { Button, Card, Descriptions, Form, Input, Modal, Space, Tag } from 'antd';
-import { LeftOutlined } from '@ant-design/icons';
-import { useEffect, useState } from 'react';
-import rules from '@/utils/rules';
+import BangTongHop from '@/pages/BangLuong/components/BangTongHop';
+import PhaseSecond from '@/pages/BangLuong/PhaseSecond';
 import {
 	ETrangThaiDuyetLuong,
 	ETypeView,
 	MapColorETrangThaiDuyetLuong,
 } from '@/services/DanhMuc/LoaiBangLuong/constants';
-import BangTongHop from '@/pages/BangLuong/components/BangTongHop';
 import { ELoaiBangLuong } from '@/services/ToChucNhanSu/BangLuong/constants';
-import PhaseSecond from '@/pages/BangLuong/PhaseSecond';
+import rules from '@/utils/rules';
+import { LeftOutlined } from '@ant-design/icons';
+import { Button, Card, Descriptions, Form, Input, Modal, Space, Tag } from 'antd';
+import { useEffect, useState } from 'react';
+import { history, useModel } from 'umi';
 
 // const { Step } = Steps;
 const DetailBangChamCong = ({
@@ -32,15 +32,15 @@ const DetailBangChamCong = ({
 		query?.type === ELoaiBangLuong.LUONG_CO_BAN
 			? dataBangLuong?.ghiChu
 			: query?.type === ELoaiBangLuong.LAM_THEM_GIO
-			? dataBangLuong?.ghiChuLamThemGio
-			: dataBangLuong?.ghiChuLuongDotHai;
+				? dataBangLuong?.ghiChuLamThemGio
+				: dataBangLuong?.ghiChuLuongDotHai;
 
 	const trangThaiBangLuong =
 		query?.type === ELoaiBangLuong.LAM_THEM_GIO
 			? dataBangLuong?.trangThaiDuyetLamThem
 			: query?.type === ELoaiBangLuong.LUONG_CO_BAN
-			? dataBangLuong?.trangThaiDuyet
-			: dataBangLuong?.trangThaiDuyetDotHai;
+				? dataBangLuong?.trangThaiDuyet
+				: dataBangLuong?.trangThaiDuyetDotHai;
 
 	useEffect(() => {
 		if (id && history?.location?.query) {
@@ -89,16 +89,16 @@ const DetailBangChamCong = ({
 								(query?.type === ELoaiBangLuong.LUONG_CO_BAN
 									? dataBangLuong?.trangThaiDuyet
 									: query?.type === ELoaiBangLuong.LAM_THEM_GIO
-									? dataBangLuong?.trangThaiDuyetLamThem
-									: dataBangLuong?.trangThaiDuyetDotHai) as ETrangThaiDuyetLuong
+										? dataBangLuong?.trangThaiDuyetLamThem
+										: dataBangLuong?.trangThaiDuyetDotHai) as ETrangThaiDuyetLuong
 							]
 						}
 					>
 						{query?.type === ELoaiBangLuong.LUONG_CO_BAN
 							? dataBangLuong?.trangThaiDuyet
 							: query?.type === ELoaiBangLuong.LAM_THEM_GIO
-							? dataBangLuong?.trangThaiDuyetLamThem
-							: dataBangLuong?.trangThaiDuyetDotHai}
+								? dataBangLuong?.trangThaiDuyetLamThem
+								: dataBangLuong?.trangThaiDuyetDotHai}
 					</Tag>
 				</Descriptions.Item>
 				{dataGhiChu && trangThaiBangLuong === ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA && (
@@ -106,8 +106,8 @@ const DetailBangChamCong = ({
 						{query?.type === ELoaiBangLuong.LUONG_CO_BAN
 							? dataBangLuong?.ghiChu
 							: query?.type === ELoaiBangLuong.LAM_THEM_GIO
-							? dataBangLuong?.ghiChuLamThemGio
-							: dataBangLuong?.ghiChuLuongDotHai}
+								? dataBangLuong?.ghiChuLamThemGio
+								: dataBangLuong?.ghiChuLuongDotHai}
 					</Descriptions.Item>
 				)}
 			</Descriptions>
@@ -125,7 +125,7 @@ const DetailBangChamCong = ({
 			)}
 
 			<Modal
-				visible={visibleModalChamCong}
+				open={visibleModalChamCong}
 				title={`Chi tiết bảng chấm công tháng ${recordChamCong?.thang} năm ${recordChamCong?.nam}`}
 				onCancel={() => setVisibleModalChamCong(false)}
 				footer={null}
@@ -134,7 +134,7 @@ const DetailBangChamCong = ({
 
 			<Modal
 				title={'Không duyệt bảng chấm công'}
-				visible={visibleModalDuyet}
+				open={visibleModalDuyet}
 				onCancel={() => setVisibleModalDuyet(false)}
 				footer={null}
 				destroyOnClose

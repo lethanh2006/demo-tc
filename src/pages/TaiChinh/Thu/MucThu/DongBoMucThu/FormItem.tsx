@@ -126,7 +126,7 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (dat
 			</TableStaticData>
 
 			<Modal
-				visible={viewMucThuDongDo}
+				open={viewMucThuDongDo}
 				onCancel={() => setViewMucThuDongDo(false)}
 				footer={null}
 				title='Thêm mới mức thu'

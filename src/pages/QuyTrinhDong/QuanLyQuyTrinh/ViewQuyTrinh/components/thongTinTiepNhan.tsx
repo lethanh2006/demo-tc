@@ -1,11 +1,12 @@
 import { Button, Collapse, Descriptions, Modal, Tag } from 'antd';
-import { useModel } from '@@/plugin-model/useModel';
+import { useModel } from 'umi';
+
+import ThongTinThanhToan from '@/pages/QuyTrinhDong/ThanhToan/ThongTinThanhToan';
 import type { TrangThaiTiepNhanDon } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/constants';
 import { MapColorTrangThaiTiepNhanDon } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/constants';
 import type { KhaiBaoQuyTrinh } from '@/services/QuyTrinhDong/KhaiBaoQuyTrinh/typings';
 import { EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { useState } from 'react';
-import ThongTinThanhToan from '@/pages/QuyTrinhDong/ThanhToan/ThongTinThanhToan';
 
 const ThongTinTiepNhan = (props: { data: KhaiBaoQuyTrinh.IBuocXuLy; modelName: any; isBuocNgoaiHeThong?: boolean }) => {
 	const { data, modelName } = props;
@@ -98,10 +99,10 @@ const ThongTinTiepNhan = (props: { data: KhaiBaoQuyTrinh.IBuocXuLy; modelName: a
 				</Collapse.Panel>
 			</Collapse>
 			<Modal
-				visible={visibleModal}
+				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
-				bodyStyle={{ padding: 0 }}
+				style={{ padding: 0 }}
 				width={1000}
 				destroyOnClose
 			>

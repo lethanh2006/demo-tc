@@ -35,11 +35,11 @@ const ConfirmDuyetKeHoachNam = (props: {
 						...value,
 						trangThaiDuyetPhongTaiChinh: trangThai,
 						maNguonKinhPhi: selectedIds?.length ? selectedIds : null,
-				  }
+					}
 				: {
 						...value,
 						trangThaiDuyetPhongTaiChinh: trangThai,
-				  },
+					},
 			onOk,
 		)
 			.then(() => {
@@ -65,7 +65,7 @@ const ConfirmDuyetKeHoachNam = (props: {
 
 	return (
 		<Modal
-			visible={visibleForm}
+			open={visibleForm}
 			onCancel={() => setVisibleForm(false)}
 			title={`${
 				trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA ? 'Yêu cầu chỉnh sửa' : 'Xác nhận duyệt dự toán'

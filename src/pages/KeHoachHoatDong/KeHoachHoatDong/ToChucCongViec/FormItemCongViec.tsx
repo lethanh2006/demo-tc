@@ -3,9 +3,9 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
+import dayjs from '@/utils/dayjs';
 import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { Modal, Popconfirm } from 'antd';
-import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormToChucCongViec from './Form';
@@ -90,7 +90,7 @@ const FormItemToChucCongViec = (props: {
 			title: 'Thời gian hoàn thành',
 			dataIndex: 'thoiGianKetThuc',
 			width: 120,
-			render: (val, rec) => val && moment(val).format('DD/MM/YYYY'),
+			render: (val, rec) => val && dayjs(val).format('DD/MM/YYYY'),
 			filterType: 'date',
 			sortable: true,
 			onCell,
@@ -116,7 +116,7 @@ const FormItemToChucCongViec = (props: {
 							recKeHoachHoatDong?._id
 								? deleteModel(rec?._id, getData).then(() => {
 										if (getDataExternal) getDataExternal();
-								  })
+									})
 								: onDelete(rec.index - 1)
 						}
 						title='Bạn có chắc chắn muốn xóa công việc này?'
@@ -161,7 +161,7 @@ const FormItemToChucCongViec = (props: {
 
 			<Modal
 				title={`${edit ? 'Chỉnh sửa' : isView ? 'Chi tiết' : 'Thêm mới'} công việc`}
-				visible={visibleForm}
+				open={visibleForm}
 				width={600}
 				footer={null}
 				onCancel={() => setVisibleForm(false)}

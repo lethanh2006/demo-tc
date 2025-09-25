@@ -70,7 +70,7 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 	return (
 		<ModalExpandable
 			title={`Đồng bộ dữ liệu mức thu ${recNamHoc?.ten}`}
-			visible={visible}
+			open={visible}
 			width={1000}
 			onCancel={() => setVisible(false)}
 			footer={null}

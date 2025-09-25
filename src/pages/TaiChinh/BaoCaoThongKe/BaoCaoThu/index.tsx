@@ -1,20 +1,20 @@
+import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/Select';
+import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/Select';
+import SelectnguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/Select';
 import { EKieuHienThi } from '@/services/TaiChinh/constant';
 import { getExportThongKeThu, getTongHopThu } from '@/services/TaiChinh/ThongKe';
 import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
+import dayjs from '@/utils/dayjs';
 import { tienVietNam } from '@/utils/utils';
 import { ExportOutlined } from '@ant-design/icons';
 import { Button, Col, DatePicker, Form, Row, Select } from 'antd';
 import fileDownload from 'js-file-download';
 import _ from 'lodash';
-import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import BaoCaoThuTheoDichVu from './BaoCaoThuTheoDichVu';
 import BaoCaoThuTheoNgay from './BaoCaoThuTheoNgay';
 import BaoCaoThuTheoTrangThai from './BaoCaoThuTheoTrangThai';
-import SelectnguonThu from '@/pages/TaiChinh/Thu/NguonThu/components/Select';
-import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/Select';
-import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/Select';
 
 const BaoCaoThu = () => {
 	const { setFilterParams, filterParams } = useModel('thongketaichinh');
@@ -22,7 +22,7 @@ const BaoCaoThu = () => {
 	const { getAllModel: getAllKhoanThu } = useModel('thu.khoanthu');
 	const { getAllModel: getAllDotThu } = useModel('thu.dotthu');
 	const [form] = Form.useForm<ThongKeTaiChinh.TFilterBaoCao>();
-	const currentYear = moment().year();
+	const currentYear = dayjs().year();
 
 	const getParams = (values: ThongKeTaiChinh.TFilterBaoCao) => {
 		const { thoiGian, kieuHienThi, ...val } = values;

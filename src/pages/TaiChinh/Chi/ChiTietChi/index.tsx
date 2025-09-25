@@ -1,14 +1,14 @@
 import TableBase from '@/components/Table';
+import columns from '@/pages/TaiChinh/Chi/ChiTietChi/components/columns';
 import type { ChiTietChi } from '@/services/TaiChinh/Chi/ChiTietChi/typings';
+import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu';
 import { ExportOutlined, ImportOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { Button, Dropdown, Menu, Modal, Space, Tooltip } from 'antd';
+import fileDownload from 'js-file-download';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import Form from './components/Form';
 import ThongTinThanhToan from './components/ThongTinThanhToan';
-import columns from '@/pages/TaiChinh/Chi/ChiTietChi/components/columns';
-import { getTemplateImport } from '@/services/TaiChinh/Thu/ChiTietThu';
-import fileDownload from 'js-file-download';
 
 const ChiTietChiPage = () => {
 	const { setRecord, record, page, limit } = useModel('chi.chitietchi');
@@ -96,10 +96,10 @@ const ChiTietChiPage = () => {
 			></TableBase>
 
 			<Modal
-				visible={visibleModal}
+				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
-				bodyStyle={{ padding: 0 }}
+				style={{ padding: 0 }}
 				width={1000}
 				destroyOnClose
 			>

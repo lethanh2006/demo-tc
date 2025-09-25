@@ -1,8 +1,8 @@
 import ModalExpandable from '@/components/Table/ModalExpandable';
 import useCheckAccess from '@/hooks/useCheckAccess';
 import UuDaiUserDotThuPage from '@/pages/DanhMuc/UuDaiThanhToan/UserDot';
+import dayjs from '@/utils/dayjs';
 import { Button, Descriptions, Empty, Tabs } from 'antd';
-import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import GiaoDichPage from '../../GiaoDich';
@@ -23,7 +23,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 	return (
 		<ModalExpandable
 			title='Thống kê đợt thu'
-			visible={visible}
+			open={visible}
 			onCancel={() => setVisible(false)}
 			footer={null}
 			width={1200}
@@ -38,7 +38,7 @@ const ModalThongKeDotThu = (props: { visible: boolean; setVisible: (a: boolean) 
 						</Descriptions.Item>
 						<Descriptions.Item label='Thời gian thu'>
 							{recordDotThu?.thoiGianBatDau && recordDotThu.thoiGianKetThuc ? (
-								`${moment(recordDotThu.thoiGianBatDau).format('HH:mm DD/MM')} - ${moment(
+								`${dayjs(recordDotThu.thoiGianBatDau).format('HH:mm DD/MM')} - ${dayjs(
 									recordDotThu.thoiGianKetThuc,
 								).format('HH:mm DD/MM/YYYY')}`
 							) : (

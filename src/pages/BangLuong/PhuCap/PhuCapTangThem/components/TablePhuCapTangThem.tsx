@@ -1,10 +1,10 @@
-import TableBase from '@/components/Table';
 import { type IColumn } from '@/components/Table/typing';
 import { DienBienPhuCapTangThem } from '@/services/ToChucNhanSu/PhuCap/DienBienPhuCapTangThem/typing';
-import { useModel } from '@@/plugin-model/useModel';
-import moment from 'moment';
-import { ETrangThaiChinhSuaNhanSu } from '@/services/ToChucNhanSu/constant';
+import { useModel } from 'umi';
+
 import TableStaticData from '@/components/Table/TableStaticData';
+import { ETrangThaiChinhSuaNhanSu } from '@/services/ToChucNhanSu/constant';
+import dayjs from '@/utils/dayjs';
 
 interface Props {
 	disabled?: boolean;
@@ -96,7 +96,7 @@ export const TablePhuCapTangThem = ({ disabled, data }: Props) => {
 			sortable: true,
 			align: 'center',
 			render: (_, record) => {
-				return record.tuNgay ? moment(record.tuNgay).format('DD/MM/YYYY') : null;
+				return record.tuNgay ? dayjs(record.tuNgay).format('DD/MM/YYYY') : null;
 			},
 		},
 
@@ -109,7 +109,7 @@ export const TablePhuCapTangThem = ({ disabled, data }: Props) => {
 			sortable: true,
 			align: 'center',
 			render: (_, record) => {
-				return record.denNgay ? moment(record.denNgay).format('DD/MM/YYYY') : null;
+				return record.denNgay ? dayjs(record.denNgay).format('DD/MM/YYYY') : null;
 			},
 		},
 
@@ -131,7 +131,7 @@ export const TablePhuCapTangThem = ({ disabled, data }: Props) => {
 	return (
 		<>
 			<div>Diễn biến phụ cấp tăng thêm</div>
-			<TableStaticData data={data??[]} columns={columns} otherProps={{pagination:false}}/>
+			<TableStaticData data={data ?? []} columns={columns} otherProps={{ pagination: false }} />
 			{/*<TableBase*/}
 			{/*	columns={columns}*/}
 			{/*	dependencies={[page, limit, condition, recPhuCap?._id]}*/}

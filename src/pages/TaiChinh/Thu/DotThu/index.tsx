@@ -8,10 +8,10 @@ import FilterHocKy from '@/pages/DaoTao/HocKy/Filter';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
+import dayjs from '@/utils/dayjs';
 import { currencyFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, PieChartOutlined } from '@ant-design/icons';
 import { Card, Checkbox, message, Popconfirm, Switch, Tag } from 'antd';
-import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import Modal from './components/Modal';
@@ -79,8 +79,8 @@ const TaiChinhDotThu = () => {
 			render: (val, rec) =>
 				rec.thoiGianBatDau ? (
 					[
-						moment(rec.thoiGianBatDau).format('HH:mm DD/MM/YYYY'),
-						moment(rec.thoiGianKetThuc).format('HH:mm DD/MM/YYYY'),
+						dayjs(rec.thoiGianBatDau).format('HH:mm DD/MM/YYYY'),
+						dayjs(rec.thoiGianKetThuc).format('HH:mm DD/MM/YYYY'),
 					].join(' - ')
 				) : (
 					<i style={{ color: 'red' }}>Chưa có thời gian</i>
@@ -92,9 +92,9 @@ const TaiChinhDotThu = () => {
 			width: 150,
 			render: (val, rec) =>
 				rec.thoiGianBatDau && rec.thoiGianKetThuc ? (
-					moment().isAfter(moment(rec.thoiGianKetThuc)) ? (
+					dayjs().isAfter(dayjs(rec.thoiGianKetThuc)) ? (
 						<Tag color='orange'>Đã kết thúc</Tag>
-					) : moment().isBefore(moment(rec.thoiGianBatDau)) ? (
+					) : dayjs().isBefore(dayjs(rec.thoiGianBatDau)) ? (
 						<Tag color='yellow'>Chưa bắt đầu</Tag>
 					) : rec.kichHoat ? (
 						<Tag color='green'>Đang diễn ra</Tag>
@@ -136,11 +136,7 @@ const TaiChinhDotThu = () => {
 			title: 'Loại khoản thu',
 			dataIndex: 'danhSachKhoanThu',
 			render: (val: KhoanThu.IRecord[]) => (
-				<ExpandText>
-					{val?.map((item) => (
-						<div key={item._id}>- {item.name}</div>
-					))}
-				</ExpandText>
+				<ExpandText>{val?.map((item) => <div key={item._id}>- {item.name}</div>)}</ExpandText>
 			),
 			width: 180,
 		},
@@ -176,7 +172,7 @@ const TaiChinhDotThu = () => {
 						tooltip='Chỉnh sửa'
 						type='link'
 						onClick={() => handleEdit(record)}
-						// disabled={record?.kichHoat || moment().isAfter(record.thoiGianBatDau)}
+						// disabled={record?.kichHoat || dayjs().isAfter(record.thoiGianBatDau)}
 						icon={<EditOutlined />}
 					/>
 					<Popconfirm
@@ -189,7 +185,7 @@ const TaiChinhDotThu = () => {
 							danger
 							type='link'
 							icon={<DeleteOutlined />}
-							disabled={!!record.thoiGianBatDau && moment().isAfter(record.thoiGianBatDau)}
+							disabled={!!record.thoiGianBatDau && dayjs().isAfter(record.thoiGianBatDau)}
 						/>
 					</Popconfirm>
 				</>

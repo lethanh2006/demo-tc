@@ -1,13 +1,13 @@
-import { useModel } from 'umi';
-import { Button, Card, Form, Input, Modal, Select, Space, Tabs } from 'antd';
-import { useEffect, useState } from 'react';
-import rules from '@/utils/rules';
-import { ETypeView, MapETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
-import BangTongHop from '@/pages/BangLuong/components/BangTongHop';
 import MyDatePicker from '@/components/MyDatePicker';
-import moment from 'moment/moment';
+import BangTongHop from '@/pages/BangLuong/components/BangTongHop';
 import ViewQuyTrinh from '@/pages/BangLuong/QuyTrinh';
+import { ETypeView, MapETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import rules from '@/utils/rules';
 import { history } from '@@/core/history';
+import { Button, Card, Form, Input, Modal, Select, Space, Tabs } from 'antd';
+import moment from 'moment/moment';
+import { useEffect, useState } from 'react';
+import { useModel } from 'umi';
 
 const BangLuongPage = () => {
 	const { recordChamCong, handleGetDetailData, dataBangLuong } = useModel('tochucnhansu.bangluong');
@@ -84,9 +84,7 @@ const BangLuongPage = () => {
 				}}
 				defaultActiveKey={currentStep}
 			>
-				{Object.values(ETypeView)?.map((val) => (
-					<Tabs.TabPane tab={MapETypeView?.[val]} key={val} />
-				))}
+				{Object.values(ETypeView)?.map((val) => <Tabs.TabPane tab={MapETypeView?.[val]} key={val} />)}
 			</Tabs>
 
 			{currentStep === ETypeView.LUONG_NGACH_BAC_PHU_CAP && (
@@ -114,12 +112,12 @@ const BangLuongPage = () => {
 					typeView={ETypeView.BANG_LUONG}
 					dataThangProps={dataThang}
 					dataNamProps={dataNam}
-          notHasInit
+					notHasInit
 				/>
 			)}
 
 			<Modal
-				visible={visibleModalChamCong}
+				open={visibleModalChamCong}
 				title={`Chi tiết bảng chấm công tháng ${recordChamCong?.thang} năm ${recordChamCong?.nam}`}
 				onCancel={() => setVisibleModalChamCong(false)}
 				footer={null}
@@ -128,7 +126,7 @@ const BangLuongPage = () => {
 
 			<Modal
 				title={'Không duyệt bảng chấm công'}
-				visible={visibleModalDuyet}
+				open={visibleModalDuyet}
 				onCancel={() => setVisibleModalDuyet(false)}
 				footer={null}
 				destroyOnClose

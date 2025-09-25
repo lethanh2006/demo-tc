@@ -1,16 +1,15 @@
-import PhaseSecond from '@/pages/BangLuong/PhaseSecond';
-import { Card, Select, Space } from 'antd';
 import MyDatePicker from '@/components/MyDatePicker';
+import PhaseSecond from '@/pages/BangLuong/PhaseSecond';
+import { SettingKey } from '@/services/Setting/constants';
+import { Card, Select, Space } from 'antd';
 import moment from 'moment/moment';
 import { useEffect, useState } from 'react';
-import { history } from 'umi';
-import { SettingKey } from '@/services/Setting/constants';
-import { useModel } from '@@/plugin-model/useModel';
+import { history, useModel } from 'umi';
 
 const LuongTangThem = () => {
-  //@ts-ignore
+	//@ts-ignore
 	const [dataThang, setDataThang] = useState(moment().month());
-  //@ts-ignore
+	//@ts-ignore
 	const [dataNam, setDataNam] = useState(moment().year());
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
 	const query = history?.location?.query;

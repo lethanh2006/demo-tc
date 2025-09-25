@@ -2,10 +2,10 @@ import MyDatePicker from '@/components/MyDatePicker';
 import TableBase from '@/components/Table';
 import type { IColumn } from '@/components/Table/typing';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
+import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Col, Form, Modal, Row } from 'antd';
-import moment from 'moment';
 import { useModel } from 'umi';
 
 const ModalThongKeChiTietKhoanThu = (props: { visible: boolean; setVisible: (val: boolean) => void }) => {
@@ -51,7 +51,7 @@ const ModalThongKeChiTietKhoanThu = (props: { visible: boolean; setVisible: (val
 	];
 
 	return (
-		<Modal visible={visible} onCancel={onCancel} footer={null} width={800} title='Thống kê chi tiết loại khoản thu'>
+		<Modal open={visible} onCancel={onCancel} footer={null} width={800} title='Thống kê chi tiết loại khoản thu'>
 			<Form layout='vertical' onFinish={onFinish} form={form}>
 				<Row gutter={[12, 0]}>
 					<Col span={24} md={12}>
@@ -68,7 +68,7 @@ const ModalThongKeChiTietKhoanThu = (props: { visible: boolean; setVisible: (val
 							<MyDatePicker
 								format='HH:mm DD/MM/YYYY'
 								showTime={{ showHour: true, showMinute: true }}
-								disabledDate={(val) => moment(val).isBefore(thoiGianBatDau)}
+								disabledDate={(val) => dayjs(val).isBefore(thoiGianBatDau)}
 							/>
 						</Form.Item>
 					</Col>

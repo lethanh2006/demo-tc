@@ -11,6 +11,7 @@ import {
 	EMaTrangThaiThanhToan,
 	ETrangThaiXuLyHoaDonDienTu,
 } from '@/services/TaiChinh/constant';
+import dayjs from '@/utils/dayjs';
 import { inputFormat } from '@/utils/utils';
 import {
 	EyeOutlined,
@@ -20,7 +21,6 @@ import {
 	UnorderedListOutlined,
 } from '@ant-design/icons';
 import { Card, Checkbox, Segmented, Select, Tag } from 'antd';
-import moment from 'moment';
 import { useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotThu from '../../DotThu/components/Select';
@@ -61,8 +61,8 @@ const HoaDonDienTuPage = () => {
 		getModel(
 			{
 				idDotThu: recDotThu?._id,
-				ngayHienTai: typeHoaDienDienTu === 'doi-soat' ? undefined : moment(currentDate).startOf('D').toISOString(),
-				ngayDoiSoat: typeHoaDienDienTu === 'doi-soat' ? moment(currentDate).format('DD-MM-YYYY') : undefined,
+				ngayHienTai: typeHoaDienDienTu === 'doi-soat' ? undefined : dayjs(currentDate).startOf('D').toISOString(),
+				ngayDoiSoat: typeHoaDienDienTu === 'doi-soat' ? dayjs(currentDate).format('DD-MM-YYYY') : undefined,
 				// thongTinHoaDon: { $exist: true },
 				trangThaiXuLy: trangThaiPhatHanh === 'all' ? undefined : trangThaiPhatHanh,
 				soTienChenhLech: locChenhLech ? { $ne: 0 } : undefined,
@@ -92,7 +92,7 @@ const HoaDonDienTuPage = () => {
 
 	const onKhoiTao = () => {
 		if (currentDate)
-			capNhatHoaDonModel(moment(currentDate).startOf('D').format('DD-MM-YYYY'), typeHoaDienDienTu === 'doi-soat')
+			capNhatHoaDonModel(dayjs(currentDate).startOf('D').format('DD-MM-YYYY'), typeHoaDienDienTu === 'doi-soat')
 				.then(() => {
 					getAllData();
 				})
@@ -203,7 +203,7 @@ const HoaDonDienTuPage = () => {
 			dataIndex: 'finishedAt',
 			sortable: true,
 			width: 100,
-			render: (val) => val && moment(val).format('DD/MM/YYYY'),
+			render: (val) => val && dayjs(val).format('DD/MM/YYYY'),
 			hide: typeHoaDienDienTu === 'hoan-thanh',
 		},
 		{
@@ -220,9 +220,7 @@ const HoaDonDienTuPage = () => {
 				<ExpandText>
 					{rec?.billItems
 						?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
-						?.map((item) => (
-							<div key={item._id}>- {item.ten ?? item?.tenKhoanThu}</div>
-						))}
+						?.map((item) => <div key={item._id}>- {item.ten ?? item?.tenKhoanThu}</div>)}
 				</ExpandText>
 			),
 		},
@@ -316,8 +314,8 @@ const HoaDonDienTuPage = () => {
 							dataThongKe?.tongBill === dataThongKe?.tongDaPhatHanh
 								? 'Đã phát hành tất cả hóa đơn'
 								: // : !recDotThu?._id && !selectedIds?.length
-								  // ? 'Chưa chọn Đợt thu hoặc Phiếu thu nào để xuất hóa đơn'
-								  undefined
+									// ? 'Chưa chọn Đợt thu hoặc Phiếu thu nào để xuất hóa đơn'
+									undefined
 						}
 					>
 						Phát hành hóa đơn ({selectedIds?.length || 'Tất cả'})
@@ -373,10 +371,10 @@ const HoaDonDienTuPage = () => {
 			</div>
 
 			<ModalExpandable
-				visible={visibleModal}
+				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
-				bodyStyle={{ padding: 0 }}
+				style={{ padding: 0 }}
 				width={1100}
 			>
 				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />

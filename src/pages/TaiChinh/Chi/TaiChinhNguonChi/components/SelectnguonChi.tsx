@@ -47,7 +47,7 @@ const SelectNguonChi = (props: {
 			{hasCreate !== false ? (
 				<>
 					<Button icon={<PlusOutlined />} onClick={onAddNew} />
-					<Modal visible={visibleForm} bodyStyle={{ padding: 0 }} footer={null} onCancel={() => setVisibleForm(false)}>
+					<Modal open={visibleForm} style={{ padding: 0 }} footer={null} onCancel={() => setVisibleForm(false)}>
 						<FormNguonChi title='Nguồn chi' />
 					</Modal>
 				</>

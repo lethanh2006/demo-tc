@@ -3,10 +3,10 @@ import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import { EOperatorType } from '@/components/Table/constant';
 import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/Select';
 import { EKieuHienThi, KieuHienThi, transactionPaymentLabel } from '@/services/TaiChinh/constant';
+import dayjs from '@/utils/dayjs';
 import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
 import { Card, Col, Divider, Empty, Row, Segmented, Select, Space, Spin } from 'antd';
 import _ from 'lodash';
-import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
@@ -24,11 +24,11 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 	const [paneSize, setPaneSize] = useState('65%');
 	const [kieuHienThi, setKieuHienThi] = useState<EKieuHienThi>(EKieuHienThi.NGAY);
 	const [dateRange, setDateRange] = useState<string[]>([
-		moment().startOf('M').toISOString(),
-		moment().endOf('M').toISOString(),
+		dayjs().startOf('M').toISOString(),
+		dayjs().endOf('M').toISOString(),
 	]);
 
-	const [yearSelect, setYearSelect] = useState(moment().year());
+	const [yearSelect, setYearSelect] = useState(dayjs().year());
 
 	const colors = ['#c0171e', '#f2a11a', '#3583f0', '#0cb8ac', '#489e19'];
 
@@ -47,7 +47,7 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 									values: [dateRange[0], dateRange[1]],
 									operator: EOperatorType.BETWEEN,
 								},
-						  ]
+							]
 						: undefined,
 			},
 			{ dataPartitionCode: recPhanVung?.dataPartitionCode },
@@ -64,7 +64,7 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 									values: [dateRange[0], dateRange[1]],
 									operator: EOperatorType.BETWEEN,
 								},
-						  ]
+							]
 						: undefined,
 			});
 		}
@@ -76,7 +76,7 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 			title='Thống kê giao dịch thu (Nộp tiền)'
 			style={{ height: '100%' }}
 			bordered={!isDotThu}
-			bodyStyle={isDotThu ? { padding: '8px 0 0 0' } : undefined}
+			style={isDotThu ? { padding: '8px 0 0 0' } : undefined}
 			headStyle={isDotThu ? { padding: 0 } : undefined}
 		>
 			<Space wrap style={{ marginBottom: 12 }}>
@@ -101,12 +101,12 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 
 				{kieuHienThi === EKieuHienThi.NGAY ? (
 					<MyDateRangePicker
-						value={[moment(dateRange[0]), moment(dateRange[1])]}
+						value={[dayjs(dateRange[0]), dayjs(dateRange[1])]}
 						onChange={(val: any) => setDateRange(val)}
 						ranges={{
-							'Hôm nay': [moment(), moment()],
-							'Tuần này': [moment().startOf('week'), moment().endOf('week')],
-							'Tháng này': [moment().startOf('M'), moment().endOf('M')],
+							'Hôm nay': [dayjs(), dayjs()],
+							'Tuần này': [dayjs().startOf('week'), dayjs().endOf('week')],
+							'Tháng này': [dayjs().startOf('M'), dayjs().endOf('M')],
 						}}
 					/>
 				) : kieuHienThi === EKieuHienThi.THANG ? (
@@ -114,7 +114,7 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 						placeholder='Chọn năm'
 						style={{ width: 150 }}
 						value={yearSelect}
-						options={_.range(2020, moment().year() + 1).map((item) => ({
+						options={_.range(2020, dayjs().year() + 1).map((item) => ({
 							key: item,
 							value: item,
 							label: item,
@@ -137,7 +137,7 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 						<div className='fw500' style={{ marginBottom: 8 }}>
 							Theo hình thức thanh toán{' '}
 							{dateRange.length && kieuHienThi === EKieuHienThi.NGAY
-								? `(${moment(dateRange?.[0]).format('DD/MM/YYYY')} - ${moment(dateRange?.[1]).format('DD/MM/YYYY')})`
+								? `(${dayjs(dateRange?.[0]).format('DD/MM/YYYY')} - ${dayjs(dateRange?.[1]).format('DD/MM/YYYY')})`
 								: '(Tất cả khoảng thời gian)'}
 						</div>
 						{dataThongKe.length ? (

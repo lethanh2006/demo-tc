@@ -436,7 +436,7 @@ const KeHoachHoatDongPage = () => {
 			<ModalYKienHeHoachHoatDong visibleForm={visibleYKien} setVisibleForm={setVisibleYKien} />
 
 			<Modal
-				visible={visibleGhiChu}
+				open={visibleGhiChu}
 				onCancel={() => setVisibleGhiChu(false)}
 				title='Ghi chú nội bộ'
 				footer={null}

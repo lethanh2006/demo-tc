@@ -12,11 +12,12 @@ import type { QuyetToan } from '@/services/ToChucNhanSu/BangLuong/QuyetToan/typi
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { history } from '@@/core/history';
-import { useModel } from '@@/plugin-model/useModel';
+import { useModel } from 'umi';
+
+import dayjs from '@/utils/dayjs';
 import { CheckOutlined, CloseOutlined, EditOutlined, ExportOutlined, PlayCircleOutlined } from '@ant-design/icons';
 import { Button, Dropdown, Form, Input, InputNumber, Menu, message, Modal, Popconfirm, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
-import moment from 'moment';
 import { useEffect, useState } from 'react';
 
 const DanhSachQuyetToan = () => {
@@ -40,7 +41,7 @@ const DanhSachQuyetToan = () => {
 	const [visibleInit, setVisibleInit] = useState<boolean>(false);
 
 	const getData = () => {
-		getModel({ nam: +(query?.nam ?? moment().year()) });
+		getModel({ nam: +(query?.nam ?? dayjs().year()) });
 	};
 
 	const onCell = (rec: QuyetToan.IRecord) => ({
@@ -169,15 +170,15 @@ const DanhSachQuyetToan = () => {
 	const handleDownloadMauModel = async (url: any, type?: '09' | 'nh' | 'coBan') => {
 		try {
 			formWaiting('Hệ thống đang xử lý');
-			const res = await handleDownloadMau(url, { condition: { nam: +(query?.nam ?? moment().year()) } });
+			const res = await handleDownloadMau(url, { condition: { nam: +(query?.nam ?? dayjs().year()) } });
 			if (res) {
 				fileDownload(
 					res?.data,
 					type === '09'
-						? `Mẫu 09 quyết toán lương tăng thêm năm ${query?.nam ?? moment().year()}.xlsx`
+						? `Mẫu 09 quyết toán lương tăng thêm năm ${query?.nam ?? dayjs().year()}.xlsx`
 						: type === 'coBan'
-						? `Mẫu cơ bản quyết toán lương tăng thêm năm ${query?.nam ?? moment().year()}.xlsx`
-						: `Mẫu ngân hàng quyết toán lương tăng thêm năm ${query?.nam ?? moment().year()}.xlsx`,
+							? `Mẫu cơ bản quyết toán lương tăng thêm năm ${query?.nam ?? dayjs().year()}.xlsx`
+							: `Mẫu ngân hàng quyết toán lương tăng thêm năm ${query?.nam ?? dayjs().year()}.xlsx`,
 				);
 			}
 		} catch (e) {
@@ -202,7 +203,7 @@ const DanhSachQuyetToan = () => {
 			<TableBase
 				hideCard
 				getData={getData}
-				params={{ nam: +(query?.nam ?? moment().year()) }}
+				params={{ nam: +(query?.nam ?? dayjs().year()) }}
 				dependencies={[query, page, limit, condition]}
 				modelName={'tochucnhansu.phucaptangthem.quyettoan'}
 				columns={columns}
@@ -391,7 +392,7 @@ const DanhSachQuyetToan = () => {
 			<Modal
 				destroyOnClose
 				title={'Nhập mức chi'}
-				visible={visibleInit}
+				open={visibleInit}
 				onCancel={() => setVisibleInit(false)}
 				footer={null}
 			>
@@ -415,7 +416,7 @@ const DanhSachQuyetToan = () => {
 			</Modal>
 			<Modal
 				title={'Yêu cầu chỉnh sửa'}
-				visible={visibleFormYeuCau}
+				open={visibleFormYeuCau}
 				onCancel={() => setVisbleFormYeuCau(false)}
 				footer={null}
 				destroyOnClose

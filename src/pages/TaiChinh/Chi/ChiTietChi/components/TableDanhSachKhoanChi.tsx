@@ -1,6 +1,6 @@
+import { type IColumn } from '@/components/Table/typing';
 import { type ChiTietChi } from '@/services/TaiChinh/Chi/ChiTietChi/typings';
 import { type KhoanChi } from '@/services/TaiChinh/Chi/KhoanChi/typings';
-import { type IColumn } from '@/components/Table/typing';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
@@ -144,12 +144,12 @@ const TableDanhSachKhoanChi = (props: any) => {
 
 			<Modal
 				destroyOnClose
-				visible={visibleModal}
+				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
 				title='Thêm mới'
 				width={500}
-				bodyStyle={{ paddingTop: 12 }}
+				style={{ paddingTop: 12 }}
 			>
 				<Form form={form} layout='vertical' onFinish={onFinish}>
 					<Form.Item name={'nguonChi'} label='Nguồn chi' rules={[...rules.required]}>

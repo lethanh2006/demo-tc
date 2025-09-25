@@ -1,24 +1,13 @@
-import TableBase from '@/components/Table';
-import { Button, Dropdown, Form, Input, Menu, message, Modal, Popconfirm, Select, Space, Tooltip } from 'antd';
-import {
-	CheckOutlined,
-	CloseOutlined,
-	EditOutlined,
-	ExportOutlined,
-	EyeOutlined,
-	PlayCircleOutlined,
-} from '@ant-design/icons';
-import { IColumn } from '@/components/Table/typing';
-import { useModel } from '@@/plugin-model/useModel';
-import { inputFormat } from '@/utils/utils';
-import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
-import { ETrangThaiDuyetLuong, ETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import ExpandText from '@/components/ExpandText';
-import FormLuongTheoNgach from '@/pages/BangLuong/components/BangTongHop/components/FormLuongTheoNgach';
-import FormLuongNgoaiGio from '@/pages/BangLuong/components/BangTongHop/components/FormLuongNgoaiGio';
-import FormBangLuong from './components/FormBangLuong';
-import rules from '@/utils/rules';
+import FormWaiting from '@/components/Loading/FormWaiting';
+import MyDatePicker from '@/components/MyDatePicker';
+import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
+import { IColumn } from '@/components/Table/typing';
+import FormLuongNgoaiGio from '@/pages/BangLuong/components/BangTongHop/components/FormLuongNgoaiGio';
+import FormLuongTheoNgach from '@/pages/BangLuong/components/BangTongHop/components/FormLuongTheoNgach';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
+import { ETrangThaiDuyetLuong, ETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import {
 	exportBangLamThemGio,
 	exportBangLuong,
@@ -27,13 +16,23 @@ import {
 	exportBangLuongNgachBac,
 	handleInitData,
 } from '@/services/ToChucNhanSu/BangLuong/bangluong';
+import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
+import dayjs from '@/utils/dayjs';
+import rules from '@/utils/rules';
+import { inputFormat } from '@/utils/utils';
+import {
+	CheckOutlined,
+	CloseOutlined,
+	EditOutlined,
+	ExportOutlined,
+	EyeOutlined,
+	PlayCircleOutlined,
+} from '@ant-design/icons';
+import { Button, Dropdown, Form, Input, Menu, message, Modal, Popconfirm, Select, Space, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
-import FormWaiting from '@/components/Loading/FormWaiting';
 import { useEffect, useState } from 'react';
-import moment from 'moment';
-import MyDatePicker from '@/components/MyDatePicker';
-import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
-import { history } from 'umi';
+import { history, useModel } from 'umi';
+import FormBangLuong from './components/FormBangLuong';
 
 interface IProps {
 	idDonVi?: string;
@@ -51,8 +50,8 @@ const BangTongHop = (props: IProps) => {
 
 	const [visibleFormYeuCau, setVisibleFormYeuCau] = useState<boolean>(false);
 
-	// const [dataThang, setDataThang] = useState<number>(moment().month());
-	// const [dataNam, setDataNam] = useState<number>(moment().year());
+	// const [dataThang, setDataThang] = useState<number>(dayjs().month());
+	// const [dataNam, setDataNam] = useState<number>(dayjs().year());
 	const query = history?.location?.query;
 
 	const trangThaiBangLuong =
@@ -190,7 +189,7 @@ const BangTongHop = (props: IProps) => {
 
 	useEffect(() => {
 		if (!hideSelectTime) {
-			history.push(`${history?.location?.pathname}?thang=${moment().month() + 1}&nam=${moment().year()}`);
+			history.push(`${history?.location?.pathname}?thang=${dayjs().month() + 1}&nam=${dayjs().year()}`);
 		}
 	}, [hideSelectTime]);
 
@@ -442,8 +441,8 @@ const BangTongHop = (props: IProps) => {
 		typeView === ETypeView.LUONG_NGACH_BAC_PHU_CAP
 			? FormLuongTheoNgach
 			: typeView === ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO
-			? FormLuongNgoaiGio
-			: FormBangLuong;
+				? FormLuongNgoaiGio
+				: FormBangLuong;
 
 	return (
 		<>
@@ -672,11 +671,11 @@ const BangTongHop = (props: IProps) => {
 								<MyDatePicker
 									style={{ width: 120 }}
 									//@ts-ignore
-									value={moment().set({ year: +query?.nam })}
+									value={dayjs().set({ year: +query?.nam })}
 									pickerStyle={'year'}
 									format={'YYYY'}
 									onChange={(val) => {
-										const year = moment(val).year();
+										const year = dayjs(val).year();
 										history.push(`${history?.location?.pathname}?thang=${query?.thang}&nam=${year}`);
 									}}
 								/>
@@ -725,7 +724,7 @@ const BangTongHop = (props: IProps) => {
 
 			<Modal
 				title={'Yêu cầu chỉnh sửa'}
-				visible={visibleFormYeuCau}
+				open={visibleFormYeuCau}
 				onCancel={() => setVisibleFormYeuCau(false)}
 				footer={null}
 			>

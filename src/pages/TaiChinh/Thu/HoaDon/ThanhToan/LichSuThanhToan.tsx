@@ -13,10 +13,10 @@ import {
 	transactionStatus,
 	transactionType,
 } from '@/services/TaiChinh/constant';
+import dayjs from '@/utils/dayjs';
 import { inputFormat } from '@/utils/utils';
 import { CloseOutlined, CopyOutlined, DollarOutlined } from '@ant-design/icons';
 import { Tag } from 'antd';
-import moment from 'moment';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ReactToPrint from 'react-to-print';
 import { useModel } from 'umi';
@@ -119,7 +119,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 			width: 120,
 			align: 'center',
 			sortable: true,
-			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
+			render: (val) => val && dayjs(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
 			title: 'Hoàn thành',
@@ -127,7 +127,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 			width: 120,
 			align: 'center',
 			sortable: true,
-			render: (val) => val && moment(val).format('HH:mm DD/MM/YYYY'),
+			render: (val) => val && dayjs(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
 			title: 'Ghi chú',

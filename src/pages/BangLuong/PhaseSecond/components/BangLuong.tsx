@@ -1,9 +1,15 @@
+import ButtonExtend from '@/components/Table/ButtonExtend';
+import ModalExport from '@/components/Table/Export';
+import ModalImport from '@/components/Table/Import';
+import TableStaticData from '@/components/Table/TableStaticData';
 import { IColumn } from '@/components/Table/typing';
-import { inputFormat } from '@/utils/utils';
-import { Button, Dropdown, Form, Input, Menu, Modal, Popconfirm, Space, Tooltip } from 'antd';
-import React, { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import FormThemMoi from '@/pages/BangLuong/PhaseSecond/components/FormThemMoi';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
+import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
+import rules from '@/utils/rules';
+import { inputFormat } from '@/utils/utils';
+import { history } from '@@/core/history';
 import {
 	CheckOutlined,
 	CloseOutlined,
@@ -12,16 +18,10 @@ import {
 	FilterOutlined,
 	ImportOutlined,
 } from '@ant-design/icons';
-import { history } from '@@/core/history';
-import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
-import rules from '@/utils/rules';
-import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
-import ButtonExtend from '@/components/Table/ButtonExtend';
-import ModalExport from '@/components/Table/Export';
-import FormThemMoi from '@/pages/BangLuong/PhaseSecond/components/FormThemMoi';
-import TableStaticData from '@/components/Table/TableStaticData';
+import { Button, Dropdown, Form, Input, Menu, Modal, Popconfirm, Space, Tooltip } from 'antd';
 import { isEmpty } from 'lodash';
-import ModalImport from '@/components/Table/Import';
+import { useEffect, useState } from 'react';
+import { useModel } from 'umi';
 
 const BangLuongP2 = (props: { idDonVi?: string }) => {
 	const { dataBangLuong, handleDuyetBangLuongDotHai } = useModel('tochucnhansu.bangluong');
@@ -448,7 +448,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 
 			<Modal
 				title={'Yêu cầu chỉnh sửa'}
-				visible={visibleFormYeuCau}
+				open={visibleFormYeuCau}
 				onCancel={() => setVisbleFormYeuCau(false)}
 				footer={null}
 			>
@@ -496,12 +496,12 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				titleTemplate={`Biểu mẫu .xlsx`}
 			/>
 			<Modal
-				visible={visibleForm}
+				open={visibleForm}
 				onCancel={() => {
 					setVisibleForm(false);
 				}}
 				footer={null}
-				bodyStyle={{ padding: 0 }}
+				style={{ padding: 0 }}
 				width={700}
 			>
 				<FormThemMoi getData={getData} />

@@ -36,7 +36,7 @@ const KiemTraCongNoSinhVien = (props: { visible: boolean; setVisible: (val: bool
 	return (
 		<Modal
 			title='Kiểm tra công nợ sinh viên'
-			visible={visible}
+			open={visible}
 			onCancel={() => setVisible(false)}
 			footer={null}
 			width={600}

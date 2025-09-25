@@ -58,7 +58,7 @@ const ModalGuiChuyenVien = (props: { onOk: () => void; isKeHoachNam?: boolean })
 
 	return (
 		<Modal
-			visible={visibleGuiChuyenVien}
+			open={visibleGuiChuyenVien}
 			onCancel={() => setVisibleGuiChuyenVien(false)}
 			title='Chọn cán bộ xử lý'
 			footer={null}

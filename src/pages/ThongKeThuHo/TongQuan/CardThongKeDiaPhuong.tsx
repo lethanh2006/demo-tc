@@ -68,11 +68,7 @@ const CardThongKeDiaPhuong = () => {
 	}, []);
 
 	return (
-		<Card
-			title='Thống kê theo địa phương'
-			style={{ height: '100%', minHeight: '700px' }}
-			bodyStyle={{ padding: '8px' }}
-		>
+		<Card title='Thống kê theo địa phương' style={{ height: '100%', minHeight: '700px' }} style={{ padding: '8px' }}>
 			{topology && (
 				<>
 					<HighchartsReact highcharts={Highcharts} options={options} constructorType={'mapChart'} />

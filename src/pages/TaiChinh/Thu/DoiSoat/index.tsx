@@ -42,7 +42,7 @@ const DoiSoatThanhToanPage = () => {
 						field: 'userMaKhoaSinhVien',
 						operator: EOperatorType.INCLUDE,
 						values: [recKhoa?.ma],
-				  }
+					}
 				: (false as any),
 			recNganh?.ma
 				? {
@@ -50,7 +50,7 @@ const DoiSoatThanhToanPage = () => {
 						field: 'userMaNganh',
 						operator: EOperatorType.INCLUDE,
 						values: [recNganh?.ma],
-				  }
+					}
 				: (false as any),
 		]);
 	};
@@ -172,12 +172,12 @@ const DoiSoatThanhToanPage = () => {
 
 			{record?.userSsoId ? (
 				<Modal
-					visible={visibleForm}
+					open={visibleForm}
 					onCancel={() => setVisibleForm(false)}
 					okButtonProps={{ hidden: true }}
 					cancelText='Đóng'
 					width={1000}
-					bodyStyle={{ padding: 0 }}
+					style={{ padding: 0 }}
 				>
 					<GiaoDichPage userSsoId={record?.userSsoId} />
 				</Modal>

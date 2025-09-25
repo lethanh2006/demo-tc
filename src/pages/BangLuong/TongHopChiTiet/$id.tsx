@@ -1,17 +1,17 @@
-import { useModel } from 'umi';
-import { Button, Card, Col, Row, Space, Spin, Table, Tabs } from 'antd';
-import { LeftOutlined } from '@ant-design/icons';
-import { useEffect, useState } from 'react';
-import TableStaticData from '@/components/Table/TableStaticData';
-import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
-import { IColumn } from '@/components/Table/typing';
-import { inputFormat, tienVietNam, tienVietNamRutGon } from '@/utils/utils';
-import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
-import _ from 'lodash';
 import ColumnChart from '@/components/Chart/ColumnChart';
 import MyDatePicker from '@/components/MyDatePicker';
-import moment from 'moment';
+import TableStaticData from '@/components/Table/TableStaticData';
+import { IColumn } from '@/components/Table/typing';
 import { getThongTinLuong } from '@/services/DanhMuc/LoaiBangLuong';
+import { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
+import { BangLuongPhaseSecond } from '@/services/ToChucNhanSu/BangLuongPhaseSecond/typing';
+import dayjs from '@/utils/dayjs';
+import { inputFormat, tienVietNam, tienVietNamRutGon } from '@/utils/utils';
+import { LeftOutlined } from '@ant-design/icons';
+import { Button, Card, Col, Row, Space, Spin, Table, Tabs } from 'antd';
+import _ from 'lodash';
+import { useEffect, useState } from 'react';
+import { useModel } from 'umi';
 
 // const { Step } = Steps;
 const DetailThongKe = ({
@@ -32,7 +32,7 @@ const DetailThongKe = ({
 		bangLuong2: number[];
 	}>();
 
-	const [namSelect, setNamSelect] = useState<number>(moment().year());
+	const [namSelect, setNamSelect] = useState<number>(dayjs().year());
 
 	// const [currentStep, setCurrenStep] = useState<number>(0);
 	// const query = history?.location?.query;
@@ -275,11 +275,11 @@ const DetailThongKe = ({
 							<MyDatePicker
 								style={{ width: 120 }}
 								//@ts-ignore
-								value={moment().set({ year: namSelect })}
+								value={dayjs().set({ year: namSelect })}
 								pickerStyle={'year'}
 								format={'YYYY'}
 								onChange={(val) => {
-									const year = moment(val).year();
+									const year = dayjs(val).year();
 									setNamSelect(year);
 								}}
 							/>

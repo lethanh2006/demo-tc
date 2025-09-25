@@ -1,7 +1,7 @@
 import type { DotChi } from '@/services/TaiChinh/Chi/DotChi/typings';
+import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { Button, Card, Col, DatePicker, Form, Input, Row, Select } from 'antd';
-import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
@@ -25,7 +25,7 @@ const FormDotChi = () => {
 				...record,
 				thoiGian:
 					record.thoiGianBatDau && record.thoiGianKetThuc
-						? [moment(record.thoiGianBatDau), moment(record.thoiGianKetThuc)]
+						? [dayjs(record.thoiGianBatDau), dayjs(record.thoiGianKetThuc)]
 						: [],
 				khoanChi: record.khoanChi?._id,
 				danhSachMucChi: record?.danhSachMucChi?.map((item) => item._id),

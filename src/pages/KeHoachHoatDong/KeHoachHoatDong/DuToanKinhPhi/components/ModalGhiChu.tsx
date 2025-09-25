@@ -9,10 +9,10 @@ import {
 	type EYKienDuToanKinhPhi,
 } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
+import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Alert, Button, Col, Form, Input, Modal, Row, Tag } from 'antd';
-import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
@@ -69,7 +69,7 @@ const ModalGhiChu = (props: { visibleForm: boolean; setVisibleForm: (val: boolea
 			title: 'Thời gian',
 			dataIndex: 'thoiGianGopY',
 			width: 150,
-			render: (val, rec) => val && moment(val).format('HH:ss DD/MM/YYYY'),
+			render: (val, rec) => val && dayjs(val).format('HH:ss DD/MM/YYYY'),
 		},
 		{
 			title: 'Trạng thái',
@@ -87,7 +87,7 @@ const ModalGhiChu = (props: { visibleForm: boolean; setVisibleForm: (val: boolea
 
 	return (
 		<Modal
-			visible={visibleForm}
+			open={visibleForm}
 			onCancel={() => setVisibleForm(false)}
 			title='Ghi chú nội bộ dự toán kinh phí'
 			footer={null}

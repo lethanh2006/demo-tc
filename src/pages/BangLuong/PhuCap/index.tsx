@@ -1,21 +1,21 @@
-import { IColumn } from '@/components/Table/typing';
-import { Dropdown, Form, InputNumber, Menu, Modal, Popconfirm } from 'antd';
-import ButtonExtend from '@/components/Table/ButtonExtend';
-import { EditOutlined, ExportOutlined, PlayCircleOutlined } from '@ant-design/icons';
-import { history, useModel } from 'umi';
-import TableBase from '@/components/Table';
-import { useState } from 'react';
-import {inputFormat, inputFormatLamTron} from '@/utils/utils';
 import ExpandText from '@/components/ExpandText';
-import { ELoaiPhuCap } from '@/services/ToChucNhanSu/BangLuong/constants';
-import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
-import rules from '@/utils/rules';
-import ModalExport from '@/components/Table/Export';
-import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import FormWaiting from '@/components/Loading/FormWaiting';
+import TableBase from '@/components/Table';
+import ButtonExtend from '@/components/Table/ButtonExtend';
+import ModalExport from '@/components/Table/Export';
+import { IColumn } from '@/components/Table/typing';
+import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
+import { ETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import { ELoaiPhuCap } from '@/services/ToChucNhanSu/BangLuong/constants';
 import { handleExportMauNganHang } from '@/services/ToChucNhanSu/BangLuong/PhuCap/phucap';
+import dayjs from '@/utils/dayjs';
+import rules from '@/utils/rules';
+import { inputFormat, inputFormatLamTron } from '@/utils/utils';
+import { EditOutlined, ExportOutlined, PlayCircleOutlined } from '@ant-design/icons';
+import { Dropdown, Form, InputNumber, Menu, Modal, Popconfirm } from 'antd';
 import fileDownload from 'js-file-download';
-import moment from 'moment';
+import { useState } from 'react';
+import { history, useModel } from 'umi';
 
 interface IProps {
 	modalName: any;
@@ -264,7 +264,7 @@ const PhuCapPage = (props: IProps) => {
 				const res = await handleExportMauNganHang(
 					'phu-cap-an-trua-v2',
 					+(query?.thang ?? 0),
-					+(query?.nam ?? moment().year()),
+					+(query?.nam ?? dayjs().year()),
 				);
 				if (res) {
 					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
@@ -276,36 +276,37 @@ const PhuCapPage = (props: IProps) => {
 				const res = await handleExportMauNganHang(
 					'phu-cap-hoc-vien-v2',
 					+(query?.thang ?? 0),
-					+(query?.nam ?? moment().year()),
+					+(query?.nam ?? dayjs().year()),
 				);
 				if (res) {
 					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
 				}
 				return;
 			}
-      if (type === ELoaiPhuCap.QUY_CHE) {
-        FormWaiting('Hệ thống đang xuất mẫu');
-        const res = await handleExportMauNganHang(
-          'phu-cap-quy-che-khoan-v2',
-          +(query?.thang ?? 0),
-          +(query?.nam ?? moment().year()),
-        );
-        if (res) {
-          fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
-        }
-        return;
-      }	if (type === ELoaiPhuCap.TANG_THEM) {
-        FormWaiting('Hệ thống đang xuất mẫu');
-        const res = await handleExportMauNganHang(
-          'phu-cap-tang-them-v2',
-          +(query?.thang ?? 0),
-          +(query?.nam ?? moment().year()),
-        );
-        if (res) {
-          fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
-        }
-        return;
-      }
+			if (type === ELoaiPhuCap.QUY_CHE) {
+				FormWaiting('Hệ thống đang xuất mẫu');
+				const res = await handleExportMauNganHang(
+					'phu-cap-quy-che-khoan-v2',
+					+(query?.thang ?? 0),
+					+(query?.nam ?? dayjs().year()),
+				);
+				if (res) {
+					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
+				}
+				return;
+			}
+			if (type === ELoaiPhuCap.TANG_THEM) {
+				FormWaiting('Hệ thống đang xuất mẫu');
+				const res = await handleExportMauNganHang(
+					'phu-cap-tang-them-v2',
+					+(query?.thang ?? 0),
+					+(query?.nam ?? dayjs().year()),
+				);
+				if (res) {
+					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
+				}
+				return;
+			}
 			setVisibleExport(true);
 		} catch (e) {
 		} finally {
@@ -413,7 +414,7 @@ const PhuCapPage = (props: IProps) => {
 				<Modal
 					destroyOnClose
 					title={'Nhập mức chi'}
-					visible={visibleMucChi}
+					open={visibleMucChi}
 					onCancel={() => setVisibleMucChi(false)}
 					footer={null}
 				>

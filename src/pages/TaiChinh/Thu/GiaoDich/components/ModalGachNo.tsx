@@ -1,7 +1,7 @@
+import dayjs from '@/utils/dayjs';
 import { inputFormat, resetFieldsForm } from '@/utils/utils';
 import { CheckCircleOutlined } from '@ant-design/icons';
 import { Button, Form, Modal } from 'antd';
-import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormGachNoThuCong from './FormGachNo';
@@ -12,7 +12,7 @@ const ModalGachNo = (props: { visible: boolean; setVisible: (val: boolean) => vo
 	const { visible, setVisible, getData } = props;
 
 	useEffect(() => {
-		if (!visible) resetFieldsForm(form, { transactionDate: moment() });
+		if (!visible) resetFieldsForm(form, { transactionDate: dayjs() });
 	}, [visible]);
 
 	const onFinish = (values: any) => {
@@ -30,7 +30,7 @@ const ModalGachNo = (props: { visible: boolean; setVisible: (val: boolean) => vo
 
 	return (
 		<Modal
-			visible={visible}
+			open={visible}
 			onCancel={() => setVisible(false)}
 			footer={null}
 			width={600}

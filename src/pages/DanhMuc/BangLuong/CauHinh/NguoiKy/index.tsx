@@ -1,8 +1,9 @@
-import { useModel } from '@@/plugin-model/useModel';
-import { Button, Col, Form, Input, Row } from 'antd';
+import { useModel } from 'umi';
+
 import { SettingKey } from '@/services/Setting/constants';
-import { useEffect } from 'react';
 import rules from '@/utils/rules';
+import { Button, Col, Form, Input, Row } from 'antd';
+import { useEffect } from 'react';
 
 const NguoiKy = () => {
 	const { fetchSettingMapModel, settingMap, updateSettingModel } = useModel('danhmuc.loaibangluong');

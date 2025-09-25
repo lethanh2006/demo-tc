@@ -1,8 +1,8 @@
 import ColumnChart from '@/components/Chart/ColumnChart';
 import { EKieuHienThi } from '@/services/TaiChinh/constant';
+import dayjs from '@/utils/dayjs';
 import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
 import { Empty } from 'antd';
-import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
@@ -24,14 +24,14 @@ const CardSoLuongGiaoDich = (props: { dateRange: any; kieuHienThi: EKieuHienThi;
 						kieuHienThi === EKieuHienThi.NGAY
 							? dateRange?.[0]
 							: kieuHienThi === EKieuHienThi.THANG
-							? moment({ year: yearSelect }).startOf('year')
-							: undefined,
+								? dayjs({ year: yearSelect }).startOf('year')
+								: undefined,
 					endDate:
 						kieuHienThi === EKieuHienThi.NGAY
 							? dateRange?.[1]
 							: kieuHienThi === EKieuHienThi.THANG
-							? moment({ year: yearSelect }).endOf('year')
-							: undefined,
+								? dayjs({ year: yearSelect }).endOf('year')
+								: undefined,
 				},
 			},
 			{ dataPartitionCode: recPhanVung?.dataPartitionCode },

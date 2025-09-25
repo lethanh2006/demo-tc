@@ -129,7 +129,7 @@ const ModalTuDongThanhToan = (props: {
 	];
 
 	return (
-		<Modal visible={visible} onCancel={onCancel} title='Thanh toán công nợ' width={1000} footer={null}>
+		<Modal open={visible} onCancel={onCancel} title='Thanh toán công nợ' width={1000} footer={null}>
 			<div style={{ marginBottom: 8 }}>Danh sách phiếu thu kèm số dư ví khả dụng của sinh viên</div>
 			<div style={{ marginBottom: 12 }}>
 				Đợt thu: <span className='fw500'>{recDot?.tenDot ?? '--'}</span>

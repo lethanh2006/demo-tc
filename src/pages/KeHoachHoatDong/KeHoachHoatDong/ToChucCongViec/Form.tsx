@@ -3,11 +3,11 @@ import MyDatePicker from '@/components/MyDatePicker';
 // import SelectNhanSuDebounce from '@/pages/ToChucNhanSu/NhanSu/select';
 // import { ELoaiHoSo } from '@/services/ToChucNhanSu/constant';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
+import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button, Col, Descriptions, Form, Input, Row } from 'antd';
-import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 
@@ -81,10 +81,10 @@ const FormToChucCongViec = (props: { onOk: (val: KeHoachNam.IToChucCongViec) => 
 								{record?.caNhanPhoiHop?.map((item: any) => item?.ten).join(', ') ?? '--'}
 							</Descriptions.Item>
 							<Descriptions.Item label='Thời gian bắt đầu'>
-								{record?.thoiGianBatDau ? moment(record?.thoiGianBatDau).format('DD/MM/YYYY') : '--'}
+								{record?.thoiGianBatDau ? dayjs(record?.thoiGianBatDau).format('DD/MM/YYYY') : '--'}
 							</Descriptions.Item>
 							<Descriptions.Item label='Thời gian kết thúc'>
-								{record?.thoiGianKetThuc ? moment(record?.thoiGianKetThuc).format('DD/MM/YYYY') : '--'}
+								{record?.thoiGianKetThuc ? dayjs(record?.thoiGianKetThuc).format('DD/MM/YYYY') : '--'}
 							</Descriptions.Item>
 							<Descriptions.Item label='Yêu cầu, kết quả chính cần đạt' span={2}>
 								{record?.thongTinYeuCauCanDat?.map((item) => item?.yeuCauCanDat).join(', ') ?? '--'}
@@ -185,7 +185,7 @@ const FormToChucCongViec = (props: { onOk: (val: KeHoachNam.IToChucCongViec) => 
 								label='Thời gian kết thúc'
 								rules={[...rules.required, ...rules.sauNgay(thoiGianBatDau, 'Thời gian bắt đầu')]}
 							>
-								<MyDatePicker disabledDate={(cur) => moment(cur).isBefore(thoiGianBatDau)} />
+								<MyDatePicker disabledDate={(cur) => dayjs(cur).isBefore(thoiGianBatDau)} />
 							</Form.Item>
 						</Col>
 						<Col xs={24}>

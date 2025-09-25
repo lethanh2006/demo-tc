@@ -30,7 +30,7 @@ const ModalKiemTraSoDu = (props: { visible: boolean; onCancel: () => void }) => 
 	return (
 		<Modal
 			title='Kiểm tra số dư sinh viên'
-			visible={visible}
+			open={visible}
 			onCancel={onCancel}
 			footer={null}
 			maskClosable={false}

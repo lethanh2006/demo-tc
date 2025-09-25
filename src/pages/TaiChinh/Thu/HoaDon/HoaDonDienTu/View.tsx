@@ -8,9 +8,9 @@ import {
 } from '@/services/TaiChinh/constant';
 import { chiTietHoaDonDienTu } from '@/services/TaiChinh/Thu/HoaDon';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
+import dayjs from '@/utils/dayjs';
 import { inputFormat, numberToVietnameseWords } from '@/utils/utils';
 import { Button, Card, Collapse, Descriptions, Empty, Tag } from 'antd';
-import moment from 'moment';
 import { useModel } from 'umi';
 
 const ChiTietHoaDonDienTu = () => {
@@ -154,7 +154,7 @@ const ChiTietHoaDonDienTu = () => {
 						>
 							<Descriptions size='small'>
 								<Descriptions.Item label='Ngày xuất hóa đơn'>
-									{item?.ngayDoiSoat ? moment(item.ngayDoiSoat, 'DD-MM-YYYY').format('DD/MM/YYYY') : '--'}
+									{item?.ngayDoiSoat ? dayjs(item.ngayDoiSoat, 'DD-MM-YYYY').format('DD/MM/YYYY') : '--'}
 								</Descriptions.Item>
 								<Descriptions.Item label='Số hóa đơn'>{item?.soHoaDon ?? '--'}</Descriptions.Item>
 								{/* <Descriptions.Item label='Seri hóa đơn'>{item?.dataJson?.InvSeries ?? '--'}</Descriptions.Item> */}
@@ -193,8 +193,8 @@ const ChiTietHoaDonDienTu = () => {
 								hasTotal
 								data={
 									item.loaiXuatHoaDon === ELoaiXuatHoaDonDienTu.TRUC_TIEP
-										? item?.dataJson?.OriginalInvoiceDetail ?? []
-										: item.dataJson?.InvoiceDetails ?? []
+										? (item?.dataJson?.OriginalInvoiceDetail ?? [])
+										: (item.dataJson?.InvoiceDetails ?? [])
 								}
 								columns={item.loaiXuatHoaDon === ELoaiXuatHoaDonDienTu.TRUC_TIEP ? columnsTrucTiep : columns}
 								size='small'

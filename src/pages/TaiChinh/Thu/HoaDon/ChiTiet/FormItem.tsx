@@ -4,11 +4,11 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
+import dayjs from '@/utils/dayjs';
 import { inputFormat } from '@/utils/utils';
 import { CloseOutlined, PlusOutlined } from '@ant-design/icons';
 import { Col, Modal, Popconfirm, Row, Table, Tag } from 'antd';
 import _ from 'lodash';
-import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 import FormHoaDonChiTiet from './Form';
@@ -173,7 +173,7 @@ const FormItemHoaDonChiTiet = (props: {
 			title: 'Thời gian tạo',
 			dataIndex: 'createdAt',
 			width: 120,
-			render: (val) => moment(val).format('HH:mm DD/MM/YYYY'),
+			render: (val) => dayjs(val).format('HH:mm DD/MM/YYYY'),
 			hide: !isThanhToan,
 		},
 		{
@@ -260,7 +260,7 @@ const FormItemHoaDonChiTiet = (props: {
 										].includes(rec.status),
 									}),
 									columnWidth: 40,
-							  }
+								}
 							: null,
 						pagination: false,
 						scroll: { y: 400 },
@@ -269,7 +269,7 @@ const FormItemHoaDonChiTiet = (props: {
 			</Col>
 
 			<Modal
-				visible={visibleForm}
+				open={visibleForm}
 				onCancel={() => setVisibleForm(false)}
 				footer={null}
 				title='Thêm mới'

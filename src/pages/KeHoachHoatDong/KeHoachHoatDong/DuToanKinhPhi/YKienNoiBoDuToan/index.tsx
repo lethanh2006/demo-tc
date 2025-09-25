@@ -10,9 +10,9 @@ import {
 	mapYKienDuToanKinhPhi,
 } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
+import dayjs from '@/utils/dayjs';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Alert, Popconfirm, Tag } from 'antd';
-import moment from 'moment';
 import { useModel } from 'umi';
 import Form from './components/Form';
 
@@ -64,7 +64,7 @@ const YKienNoiBoDuToanPage = (props: { isYeuCauChinhSua?: boolean }) => {
 			title: 'Thời gian',
 			dataIndex: 'thoiGianGopY',
 			width: 150,
-			render: (val, rec) => val && moment(val).format('HH:ss DD/MM/YYYY'),
+			render: (val, rec) => val && dayjs(val).format('HH:ss DD/MM/YYYY'),
 		},
 		{
 			title: 'Trạng thái',

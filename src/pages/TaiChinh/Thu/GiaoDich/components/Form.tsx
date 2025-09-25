@@ -8,10 +8,10 @@ import {
 	transactionType,
 } from '@/services/TaiChinh/constant';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
+import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, InputNumber, Row, Select, Tag } from 'antd';
-import moment from 'moment';
 import { useEffect } from 'react';
 import { useModel } from 'umi';
 
@@ -101,7 +101,7 @@ const FormGiaoDich = (props: { title?: string; idDotThu?: string; [key: string]:
 								showTime
 								format='HH:mm DD/MM/YYYY'
 								placeholder='Chọn thời gian'
-								disabledDate={(cur) => moment(cur).isAfter(moment())}
+								disabledDate={(cur) => dayjs(cur).isAfter(dayjs())}
 							/>
 						</Form.Item>
 					</Col>
