@@ -6,6 +6,9 @@ export default {
 	'menu.About': `Giới thiệu ${APP_CONFIG_TIEN_TO_TRUONG.toLowerCase()}`,
 	'menu.News': 'Tin tức',
 
+	'menu.DashboardGroup': 'Dashboard & Thu chi',
+	'menu.OtherGroup': 'Khác',
+
 	'menu.Thu': 'Thông tin thu',
 	'menu.Thu.MucThu': 'Mức thu',
 	'menu.Thu.MucThu.MucThuChung': 'Danh sách mức thu',

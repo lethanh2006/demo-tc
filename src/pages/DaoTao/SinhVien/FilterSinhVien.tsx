@@ -53,7 +53,7 @@ const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 		{
 			title: 'TT',
 			dataIndex: 'index',
-			width: 40,
+			width: 50,
 			align: 'center',
 			onCell,
 		},
@@ -101,7 +101,12 @@ const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 				<Col span={24}>
 					<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
 						<Pane initialSize={paneSize} minSize='20%'>
-							<Card title='Sinh viên' style={{ padding: '8px 0 0' }} headStyle={{ padding: 0 }} bordered={false}>
+							<Card
+								title='Sinh viên'
+								styles={{ header: { padding: 0 }, body: { padding: '8px 0 0 0' } }}
+								variant='borderless'
+								className='card-borderless'
+							>
 								<TableBase
 									hideCard
 									columns={columns}

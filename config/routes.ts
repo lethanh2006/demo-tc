@@ -13,11 +13,11 @@
 	},
 
 	// GROUP TITLE
-	// {
-	// 	name: 'DashboardGroup',
-	// 	path: '/__group__/dashboard',
-	// 	disabled: true,
-	// },
+	{
+		name: 'DashboardGroup',
+		path: '/__group__/dashboard',
+		disabled: true,
+	},
 
 	///////////////////////////////////
 
@@ -345,6 +345,13 @@
 			// 	component: 'TaiChinh/Chi/ChiTietChi',
 			// },
 		],
+	},
+
+	// GROUP TITLE
+	{
+		name: 'OtherGroup',
+		path: '/__group__/other',
+		disabled: true,
 	},
 
 	//DICH VU HANH CHINH

@@ -17,13 +17,13 @@ const StatHoaDonDienTu = () => {
 			<Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
 				<Col span={12} md={6}>
 					<Card className='card-stat-small'>
-						<span className='num'>{dataThongKe?.tongBill ?? 0}</span>
+						<span className='num'>{inputFormat(dataThongKe?.tongBill ?? 0)}</span>
 						<span>Phiếu thu đã hoàn thành</span>
 					</Card>
 				</Col>
 				<Col span={12} md={6}>
 					<Card className='card-stat-small'>
-						<span className='num text-success'>{dataThongKe?.tongDaPhatHanh ?? 0}</span>
+						<span className='num text-success'>{inputFormat(dataThongKe?.tongDaPhatHanh ?? 0)}</span>
 						<span>Đã phát hành HĐ điện tử</span>
 					</Card>
 				</Col>
