@@ -6,7 +6,6 @@ import { AppstoreAddOutlined, ContainerOutlined, PrinterOutlined } from '@ant-de
 import { Button, Card, Checkbox, Col, Descriptions, Modal, Row, Space, Tabs, Tag } from 'antd';
 import _ from 'lodash';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import ReactToPrint from 'react-to-print';
 import { useModel } from 'umi';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 import UuDaiHoaDonModal from '../UuDai';
@@ -130,12 +129,12 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 								>
 									Thông tin thanh toán
 								</ButtonExtend>
-								<ReactToPrint
+								{/* <ReactToPrint
 									content={reactToPrintContent}
 									documentTitle='Biên lai thanh toán'
 									trigger={reactToPrintTrigger}
 									removeAfterPrint
-								/>
+								/> */}
 								<ButtonExtend onClick={() => setVisibleUuDai(true)} icon={<ContainerOutlined />}>
 									Áp dụng ưu đãi
 								</ButtonExtend>

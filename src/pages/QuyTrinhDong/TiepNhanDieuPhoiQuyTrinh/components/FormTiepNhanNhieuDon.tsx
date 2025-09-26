@@ -31,7 +31,7 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 	const onFinish = async (values: any) => {
 		try {
 			if (dataDanhSachThamChieu?.length < 1) {
-				message.warn('Vui lòng thêm danh sách tham chiếu đơn');
+				message.warning('Vui lòng thêm danh sách tham chiếu đơn');
 				return;
 			}
 			setLoadingDuyet(true);

@@ -1,16 +1,16 @@
-import { Button, Card, Checkbox, Col, Form, Input, InputNumber, message, Modal, Row } from 'antd';
-import { useModel } from 'umi';
-import { SelectLoaiPhuCap } from '@/pages/DanhMuc/DMLoaiPhuCap/Select';
-import { useEffect, useState } from 'react';
-import { resetFieldsForm } from '@/utils/utils';
-import type { LoaiPhuCap } from '@/services/DanhMuc/LoaiPhuCap/typing';
-import { ELoai, LoaiGiaTri, MapTitleLoaiGiaTri } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
-import type { DMBangLuong } from '@/services/DanhMuc/LoaiBangLuong/typing';
+import { SelectLoaiPhuCap } from '@/pages/DanhMuc/DMLoaiPhuCap/Select';
 import { kiemTraCongThuc } from '@/services/DanhMuc/LoaiBangLuong';
-import { InfoCircleOutlined, SearchOutlined } from '@ant-design/icons';
+import { ELoai, LoaiGiaTri, MapTitleLoaiGiaTri } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import type { DMBangLuong } from '@/services/DanhMuc/LoaiBangLuong/typing';
+import type { LoaiPhuCap } from '@/services/DanhMuc/LoaiPhuCap/typing';
 import rules from '@/utils/rules';
+import { resetFieldsForm } from '@/utils/utils';
+import { InfoCircleOutlined, SearchOutlined } from '@ant-design/icons';
+import { Button, Card, Checkbox, Col, Form, Input, InputNumber, message, Modal, Row } from 'antd';
+import { useEffect, useState } from 'react';
+import { useModel } from 'umi';
 
 const FormThemMoi = () => {
 	const { edit, formSubmiting, setVisibleForm, record, visibleForm, postModel, putModel, getAllModel, isView } =
@@ -267,7 +267,7 @@ const FormThemMoi = () => {
 								}
 							}
 						} else {
-							message.warn('Vui lòng nhập công thức');
+							message.warning('Vui lòng nhập công thức');
 						}
 					} else {
 						Modal.info({
