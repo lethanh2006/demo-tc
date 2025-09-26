@@ -5,7 +5,8 @@ import { inputFormat } from '@/utils/utils';
 import { AppstoreAddOutlined, ContainerOutlined, PrinterOutlined } from '@ant-design/icons';
 import { Checkbox, Col, Descriptions, Modal, Row, Space, Tabs, Tag } from 'antd';
 import _ from 'lodash';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useReactToPrint } from 'react-to-print';
 import { useModel } from 'umi';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 import UuDaiHoaDonModal from '../UuDai';
@@ -21,18 +22,13 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 	const [activeTab, setActiveTab] = useState('1');
 	const [visibleUuDai, setVisibleUuDai] = useState<boolean>(false);
 	const [xemRutGonChiTiet, setXemRutGonChiTiet] = useState(false);
-	const componentRef = useRef(null);
-
-	const reactToPrintContent = useCallback(() => componentRef.current, [componentRef.current]);
-
-	const reactToPrintTrigger = useCallback(
-		() => <ButtonExtend icon={<PrinterOutlined />}>In biên lai</ButtonExtend>,
-		[],
-	);
+	const contentRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
 		setSelectedIds([]);
 	}, [record?._id]);
+
+	const handlePrintBienLai = useReactToPrint({ contentRef });
 
 	const dataHienThi = danhSach.filter((i) => {
 		const matchStatus = !xemRutGonChiTiet || i.status !== EMaTrangThaiThanhToan.DONG;
@@ -129,12 +125,9 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 								>
 									Thông tin thanh toán
 								</ButtonExtend>
-								{/* <ReactToPrint
-									content={reactToPrintContent}
-									documentTitle='Biên lai thanh toán'
-									trigger={reactToPrintTrigger}
-									removeAfterPrint
-								/> */}
+								<ButtonExtend icon={<PrinterOutlined />} onClick={() => handlePrintBienLai()}>
+									In biên lai
+								</ButtonExtend>
 								<ButtonExtend onClick={() => setVisibleUuDai(true)} icon={<ContainerOutlined />}>
 									Áp dụng ưu đãi
 								</ButtonExtend>
@@ -166,7 +159,7 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 			<UuDaiHoaDonModal visible={visibleUuDai} onCancel={() => setVisibleUuDai(false)} getData={getData} />
 
 			<PrintBienLai
-				ref={componentRef}
+				ref={contentRef}
 				dataHienThi={dataHienThi}
 				transactionDate={dayjs()}
 				topupAmount={_.sumBy(dataHienThi, (item) => item.amountDue)}

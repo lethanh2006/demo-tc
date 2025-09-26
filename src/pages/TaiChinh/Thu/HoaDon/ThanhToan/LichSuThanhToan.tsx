@@ -15,9 +15,10 @@ import {
 } from '@/services/TaiChinh/constant';
 import dayjs from '@/utils/dayjs';
 import { inputFormat } from '@/utils/utils';
-import { CloseOutlined, CopyOutlined, DollarOutlined } from '@ant-design/icons';
+import { CloseOutlined, DollarOutlined, PrinterOutlined } from '@ant-design/icons';
 import { Tag } from 'antd';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useReactToPrint } from 'react-to-print';
 import { useModel } from 'umi';
 import ConfirmHuyGiaoDich from '../../GiaoDich/components/ConfirmHuy';
 import ModalThanhToanNganHang from '../ThanhToanKTM/ModalThanhToanNganHang';
@@ -31,23 +32,9 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 	const [visibleThanhToan, setVisibleThanhToan] = useState<boolean>(false);
 	const [danhSach, setDanhSach] = useState<GiaoDich.IRecord[]>([]);
 	const { getData: getGiaoDich } = props;
-	const componentRef = useRef(null);
+	const contentRef = useRef(null);
 
-	const reactToPrintContent = useCallback(() => componentRef.current, [componentRef.current]);
-
-	const reactToPrintTrigger = useCallback(
-		() => (
-			<ButtonExtend
-				icon={<CopyOutlined />}
-				size='small'
-				disabled={!record?._id}
-				tooltip='In biên lai giao dịch do chuyên viên cập nhật'
-			>
-				In biên lai
-			</ButtonExtend>
-		),
-		[record?._id],
-	);
+	const handlePrintBienLai = useReactToPrint({ contentRef });
 
 	const getData = () =>
 		recHoaDon?._id &&
@@ -186,16 +173,19 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 					},
 				}}
 			>
-				{/* <ReactToPrint
-					content={reactToPrintContent}
-					documentTitle='Biên lai thanh toán'
-					trigger={reactToPrintTrigger}
-					removeAfterPrint
-				/> */}
+				<ButtonExtend
+					icon={<PrinterOutlined />}
+					size='small'
+					disabled={!record?._id}
+					tooltip='In biên lai giao dịch do chuyên viên cập nhật'
+					onClick={() => handlePrintBienLai()}
+				>
+					In biên lai
+				</ButtonExtend>
 			</TableStaticData>
 
 			<PrintBienLai
-				ref={componentRef}
+				ref={contentRef}
 				dataHienThi={[{ _id: '1', ten: recHoaDon?.name, amountDue: record?.amount ?? 0 }]}
 				transactionDate={record?.transactionDate || record?.createdAt}
 				topupAmount={record?.amount ?? 0}

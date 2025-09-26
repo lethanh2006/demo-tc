@@ -11,7 +11,8 @@ import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { DownOutlined, SaveOutlined, UpOutlined } from '@ant-design/icons';
 import { Button, Col, Form, Input, InputNumber, Popconfirm, Radio, Row, Select, Space, Table, message } from 'antd';
 import _ from 'lodash';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useReactToPrint } from 'react-to-print';
 import { useModel } from 'umi';
 import ThanhToanKTMModal from '../ThanhToanKTM';
 import PrintBienLai from './PrintBienLai';
@@ -30,15 +31,10 @@ const FormThanhToan = (props: { getData: () => void }) => {
 	const totalPay = _.sum(Object.values(payList ?? {})) ?? 0;
 	const totalSauThanhToan = (soDuVi ?? 0) + topupAmount - totalPay;
 	const typePay: number = Form.useWatch('typePay', form) ?? -1;
-	const componentRef = useRef(null);
+	const contentRef = useRef(null);
 	const [visibleKTM, setVisibleKTM] = useState<boolean>(false);
 
-	const reactToPrintContent = useCallback(() => componentRef.current, [componentRef.current]);
-
-	const reactToPrintTrigger = useCallback(
-		() => <ButtonExtend disabled={!topupAmount}>In biên lai</ButtonExtend>,
-		[topupAmount],
-	);
+	const handlePrintBienLai = useReactToPrint({ contentRef });
 
 	const getBillItems = () =>
 		recHoaDon?.identityCode && getAllModel(undefined, undefined, { billIdentityCode: recHoaDon?.identityCode });
@@ -313,12 +309,9 @@ const FormThanhToan = (props: { getData: () => void }) => {
 				</Row>
 
 				<div className='form-footer'>
-					{/* <ReactToPrint
-						content={reactToPrintContent}
-						documentTitle='Biên lai thanh toán'
-						trigger={reactToPrintTrigger}
-						removeAfterPrint
-					/> */}
+					<ButtonExtend disabled={!topupAmount} onClick={() => handlePrintBienLai()}>
+						In biên lai
+					</ButtonExtend>
 					<Popconfirm
 						disabled={totalSauThanhToan < 0 || !totalPay}
 						title={
@@ -359,7 +352,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 			</Form>
 
 			<PrintBienLai
-				ref={componentRef}
+				ref={contentRef}
 				dataHienThi={dataHienThi.map((item) => ({ ...item, amountDue: payList?.[item._id] ?? 0 }))}
 				transactionDate={transactionDate}
 				topupAmount={topupAmount}
