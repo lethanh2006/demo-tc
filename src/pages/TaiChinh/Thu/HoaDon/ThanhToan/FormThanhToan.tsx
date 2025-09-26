@@ -12,7 +12,6 @@ import { DownOutlined, SaveOutlined, UpOutlined } from '@ant-design/icons';
 import { Button, Col, Form, Input, InputNumber, Popconfirm, Radio, Row, Select, Space, Table, message } from 'antd';
 import _ from 'lodash';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import ReactToPrint from 'react-to-print';
 import { useModel } from 'umi';
 import ThanhToanKTMModal from '../ThanhToanKTM';
 import PrintBienLai from './PrintBienLai';
@@ -90,7 +89,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 
 	const onFinish = (values: any) => {
 		if (!totalPay) {
-			message.warn('Chưa thanh toán cho khoản thu nào');
+			message.warning('Chưa thanh toán cho khoản thu nào');
 			return;
 		}
 		const transactionBillItems = Object.entries(values?.payList).map(([billItemId, amount1]) => ({
@@ -314,12 +313,12 @@ const FormThanhToan = (props: { getData: () => void }) => {
 				</Row>
 
 				<div className='form-footer'>
-					<ReactToPrint
+					{/* <ReactToPrint
 						content={reactToPrintContent}
 						documentTitle='Biên lai thanh toán'
 						trigger={reactToPrintTrigger}
 						removeAfterPrint
-					/>
+					/> */}
 					<Popconfirm
 						disabled={totalSauThanhToan < 0 || !totalPay}
 						title={

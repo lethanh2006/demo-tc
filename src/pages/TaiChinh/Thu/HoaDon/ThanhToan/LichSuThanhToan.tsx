@@ -18,7 +18,6 @@ import { inputFormat } from '@/utils/utils';
 import { CloseOutlined, CopyOutlined, DollarOutlined } from '@ant-design/icons';
 import { Tag } from 'antd';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import ReactToPrint from 'react-to-print';
 import { useModel } from 'umi';
 import ConfirmHuyGiaoDich from '../../GiaoDich/components/ConfirmHuy';
 import ModalThanhToanNganHang from '../ThanhToanKTM/ModalThanhToanNganHang';
@@ -187,12 +186,12 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 					},
 				}}
 			>
-				<ReactToPrint
+				{/* <ReactToPrint
 					content={reactToPrintContent}
 					documentTitle='Biên lai thanh toán'
 					trigger={reactToPrintTrigger}
 					removeAfterPrint
-				/>
+				/> */}
 			</TableStaticData>
 
 			<PrintBienLai
