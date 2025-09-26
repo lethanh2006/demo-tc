@@ -83,7 +83,6 @@ const ChartLoaiKhoanThu = (
 	const dataHienThi = dataThongKe.filter(
 		(item) => item.maKhoanThu && (!recNguonThu?.ma || Object.keys(mapKhoanThu).includes(item.maKhoanThu)),
 	);
-	console.log('🚀 ~ dataHienThi:', dataHienThi);
 
 	const getChartData = () => {
 		switch (segmented) {
@@ -200,7 +199,7 @@ const ChartLoaiKhoanThu = (
 										labels: { formatter: (val) => tienVietNamRutGon(val, '') },
 									},
 									xaxis: {
-										categories: dataHienThi.map((item) => item?.khoanThu?.name),
+										categories: dataHienThi.map((item) => item?.khoanThu?.name ?? item.maKhoanThu),
 										labels: {
 											rotate: -35,
 											style: { fontSize: '11px' },
