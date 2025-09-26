@@ -36,6 +36,7 @@ const HoaDonDienTuPage = () => {
 		getModel,
 		page,
 		limit,
+		record,
 		setRecord,
 		handleView,
 		selectedIds,
@@ -373,11 +374,12 @@ const HoaDonDienTuPage = () => {
 			<ModalExpandable
 				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
-				footer={null}
-				style={{ padding: 0 }}
+				okButtonProps={{ style: { display: 'none' } }}
+				cancelText='Đóng'
 				width={1100}
+				title={`Thanh toán phiếu thu ${record?.identityCode ?? ''}`}
 			>
-				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
+				<ThongTinThanhToan getData={getData} />
 			</ModalExpandable>
 
 			<ModalPhatHanhHoaDon visible={visiblePhatHanh} setVisible={setVisiblePhatHanh} getData={getAllData} />

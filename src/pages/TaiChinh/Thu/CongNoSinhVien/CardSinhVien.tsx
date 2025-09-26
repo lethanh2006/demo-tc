@@ -16,7 +16,7 @@ import Form from '../HoaDon/components/Form';
 
 const CardSinhVien = () => {
 	const { record: recSinhVien } = useModel('daotao.sinhvien');
-	const { getModel, page, limit, handleEdit, deleteModel, setRecord } = useModel('thu.hoadon');
+	const { getModel, page, limit, handleEdit, deleteModel, setRecord, record: recHoaDon } = useModel('thu.hoadon');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const [tabActive, setTabActive] = useState('1');
 
@@ -161,11 +161,12 @@ const CardSinhVien = () => {
 					<ModalExpandable
 						open={visibleModal}
 						onCancel={() => setVisibleModal(false)}
-						footer={null}
-						style={{ padding: 0 }}
+						okButtonProps={{ style: { display: 'none' } }}
+						cancelText='Đóng'
 						width={1100}
+						title={`Thanh toán phiếu thu ${recHoaDon?.identityCode ?? ''}`}
 					>
-						<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
+						<ThongTinThanhToan getData={getData} />
 					</ModalExpandable>
 				</>
 			) : (

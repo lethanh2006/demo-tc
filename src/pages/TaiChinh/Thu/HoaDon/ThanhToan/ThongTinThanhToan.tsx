@@ -3,7 +3,7 @@ import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan
 import dayjs from '@/utils/dayjs';
 import { inputFormat } from '@/utils/utils';
 import { AppstoreAddOutlined, ContainerOutlined, PrinterOutlined } from '@ant-design/icons';
-import { Button, Card, Checkbox, Col, Descriptions, Modal, Row, Space, Tabs, Tag } from 'antd';
+import { Checkbox, Col, Descriptions, Modal, Row, Space, Tabs, Tag } from 'antd';
 import _ from 'lodash';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useModel } from 'umi';
@@ -13,8 +13,8 @@ import FormThanhToan from './FormThanhToan';
 import LichSuThanhToan from './LichSuThanhToan';
 import PrintBienLai from './PrintBienLai';
 
-const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData: () => void }) => {
-	const { setVisible, getData } = props;
+const ThongTinThanhToan = (props: { getData: () => void }) => {
+	const { getData } = props;
 	const { record } = useModel('thu.hoadon');
 	const { selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan, danhSach } =
 		useModel('thu.hoadonchitiet');
@@ -42,7 +42,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 	});
 
 	return (
-		<Card title={`Thanh toán phiếu thu ${record?.identityCode ?? ''}`}>
+		<>
 			<Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
 				<Col span={24}>
 					<Descriptions column={{ xs: 1, sm: 1, md: 2, lg: 2, xl: 2, xxl: 2 }} bordered>
@@ -152,10 +152,6 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 				</Col>
 			</Row>
 
-			<div style={{ marginTop: 18 }} className='form-footer'>
-				<Button onClick={() => setVisible(false)}>Đóng</Button>
-			</div>
-
 			<Modal
 				title='Thông tin thanh toán'
 				open={visibleThanhToan}
@@ -175,7 +171,7 @@ const ThongTinThanhToan = (props: { setVisible: (val: boolean) => void; getData:
 				transactionDate={dayjs()}
 				topupAmount={_.sumBy(dataHienThi, (item) => item.amountDue)}
 			/>
-		</Card>
+		</>
 	);
 };
 

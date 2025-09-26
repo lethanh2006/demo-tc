@@ -61,7 +61,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 		if (window.location.href.includes('orderType=momo_wallet'))
 			if (window.location.href.includes('resultCode=0'))
 				notification.success({ message: 'Thành công', description: 'Thanh toán công nợ thành công' });
-			else notification.warn({ message: 'Thất bại', description: 'Thanh toán thất bại' });
+			else notification.warning({ message: 'Thất bại', description: 'Thanh toán thất bại' });
 	}, []);
 
 	const getData = () =>
@@ -339,11 +339,12 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			<ModalExpandable
 				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
-				footer={null}
-				style={{ padding: 0 }}
+				okButtonProps={{ style: { display: 'none' } }}
+				cancelText='Đóng'
 				width={1100}
+				title={`Thanh toán phiếu thu ${record?.identityCode ?? ''}`}
 			>
-				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
+				<ThongTinThanhToan getData={getData} />
 			</ModalExpandable>
 
 			<ModalExport

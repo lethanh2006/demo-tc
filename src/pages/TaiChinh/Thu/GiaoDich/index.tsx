@@ -35,7 +35,7 @@ import ModalGachNo from './components/ModalGachNo';
 const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?: boolean; isHoanTien?: boolean }) => {
 	const { getModel, page, limit, filters, setFilters, setRecord, setSelectedIds, selectedIds } =
 		useModel('thu.giaodich');
-	const { getOneModel } = useModel('thu.hoadon');
+	const { getOneModel, record: recHoaDon } = useModel('thu.hoadon');
 	const { record: recDotThu, getByIdModel: getDotThu } = useModel('thu.dotthu');
 	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
 	const [visibleTraCuu, setVisibleTraCuu] = useState<boolean>(false);
@@ -379,11 +379,12 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			<ModalExpandable
 				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
-				footer={null}
-				style={{ padding: 0 }}
+				okButtonProps={{ style: { display: 'none' } }}
+				cancelText='Đóng'
 				width={1100}
+				title={`Thanh toán phiếu thu ${recHoaDon?.identityCode ?? ''}`}
 			>
-				<ThongTinThanhToan setVisible={setVisibleModal} getData={getData} />
+				<ThongTinThanhToan getData={getData} />
 			</ModalExpandable>
 		</>
 	);
