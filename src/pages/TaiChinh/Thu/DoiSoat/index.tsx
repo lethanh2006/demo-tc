@@ -164,9 +164,12 @@ const DoiSoatThanhToanPage = () => {
 					>
 						Gạch số dư {!!selectedIds?.length && `(${selectedIds?.length})`}
 					</ButtonExtend>,
-					<ButtonExtend key='kiem_tra' icon={<SearchOutlined />} onClick={() => setVisibleKiemTra(true)}>
-						Kiểm tra số dư
-					</ButtonExtend>,
+					<ButtonExtend
+						key='kiem_tra'
+						icon={<SearchOutlined />}
+						onClick={() => setVisibleKiemTra(true)}
+						tooltip='Kiểm tra số dư'
+					/>,
 				]}
 			/>
 

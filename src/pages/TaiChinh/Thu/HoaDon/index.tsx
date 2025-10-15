@@ -15,12 +15,11 @@ import {
 	CloseOutlined,
 	EditOutlined,
 	ExportOutlined,
-	ImportOutlined,
 	IssuesCloseOutlined,
 	SearchOutlined,
 	UnorderedListOutlined,
 } from '@ant-design/icons';
-import { Card, Dropdown, Menu, Tag, notification } from 'antd';
+import { Card, Dropdown, Tag, notification } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotThu from '../DotThu/components/Select';
@@ -248,31 +247,41 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				widthDrawer={1200}
 				otherButtons={[
 					<Dropdown
-						overlay={
-							<Menu>
-								<Menu.Item
-									onClick={() => {
+						menu={{
+							items: [
+								{
+									key: 'invoice',
+									title: 'Xuất hóa đơn',
+									onClick: () => {
 										setCheckHoaDon(true);
 										setVisibleExport(true);
-									}}
-								>
-									Xuất hóa đơn
-								</Menu.Item>
-								<Menu.Item
-									onClick={() => {
+									},
+								},
+								{
+									key: 'all',
+									title: 'Toàn bộ dữ liệu',
+									onClick: () => {
 										setCheckHoaDon(undefined);
 										setVisibleExport(true);
-									}}
-								>
-									Toàn bộ dữ liệu
-								</Menu.Item>
-								<Menu.Item onClick={() => setVisibleCongNo(true)}>Bảng công nợ chi tiết</Menu.Item>
-								<Menu.Item onClick={() => setVisibleLoaiKhoanThu(true)}>
-									Bảng công nợ chi tiết (theo loại khoản thu)
-								</Menu.Item>
-								<Menu.Item onClick={() => setVisibleKhoanThu(true)}>Thống kê theo loại khoản thu</Menu.Item>
-							</Menu>
-						}
+									},
+								},
+								{
+									key: 'debt',
+									title: 'Bảng công nợ chi tiết',
+									onClick: () => setVisibleCongNo(true),
+								},
+								{
+									key: 'debt_type',
+									title: 'Bảng công nợ chi tiết (theo loại khoản thu)',
+									onClick: () => setVisibleLoaiKhoanThu(true),
+								},
+								{
+									key: 'debt_statistic',
+									title: 'Thống kê theo loại khoản thu',
+									onClick: () => setVisibleKhoanThu(true),
+								},
+							],
+						}}
 						key='1'
 					>
 						<ButtonExtend icon={<ExportOutlined />}>Xuất dữ liệu</ButtonExtend>
@@ -294,17 +303,21 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 					</ButtonExtend>,
 
 					<Dropdown
-						overlay={
-							<Menu>
-								<Menu.Item onClick={() => setVisibleCloseBill(true)}>Theo danh sách</Menu.Item>
-								<Menu.Item onClick={() => setVisibleKTDotThu(true)} disabled={!recDotThu?._id}>
-									Kết thúc đợt thu
-								</Menu.Item>
-							</Menu>
-						}
+						menu={{
+							items: [
+								{ key: 'close', title: 'Theo danh sách', onClick: () => setVisibleCloseBill(true) },
+								{
+									key: 'end',
+									title: 'Kết thúc đợt thu',
+									danger: true,
+									onClick: () => setVisibleKTDotThu(true),
+									disabled: !recDotThu?._id,
+								},
+							],
+						}}
 						key='3'
 					>
-						<ButtonExtend icon={<ImportOutlined />}>Đóng phiếu thu</ButtonExtend>
+						<ButtonExtend danger icon={<CloseOutlined />} tooltip='Đóng phiếu thu' />
 					</Dropdown>,
 
 					<ButtonExtend
@@ -313,9 +326,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						onClick={() => setVisibleKiemTraCongNo(true)}
 						tooltip='Kiểm tra công nợ sinh viên'
 						hidden={!!dotThuCoDinh}
-					>
-						Kiểm tra công nợ
-					</ButtonExtend>,
+					/>,
 				]}
 			>
 				<FilterKhoaNganh notDefault>
