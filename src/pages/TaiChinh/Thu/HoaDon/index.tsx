@@ -251,7 +251,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 							items: [
 								{
 									key: 'invoice',
-									title: 'Xuất hóa đơn',
+									label: 'Xuất hóa đơn',
 									onClick: () => {
 										setCheckHoaDon(true);
 										setVisibleExport(true);
@@ -259,7 +259,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 								},
 								{
 									key: 'all',
-									title: 'Toàn bộ dữ liệu',
+									label: 'Toàn bộ dữ liệu',
 									onClick: () => {
 										setCheckHoaDon(undefined);
 										setVisibleExport(true);
@@ -267,17 +267,17 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 								},
 								{
 									key: 'debt',
-									title: 'Bảng công nợ chi tiết',
+									label: 'Bảng công nợ chi tiết',
 									onClick: () => setVisibleCongNo(true),
 								},
 								{
 									key: 'debt_type',
-									title: 'Bảng công nợ chi tiết (theo loại khoản thu)',
+									label: 'Bảng công nợ chi tiết (theo loại khoản thu)',
 									onClick: () => setVisibleLoaiKhoanThu(true),
 								},
 								{
 									key: 'debt_statistic',
-									title: 'Thống kê theo loại khoản thu',
+									label: 'Thống kê theo loại khoản thu',
 									onClick: () => setVisibleKhoanThu(true),
 								},
 							],
@@ -305,10 +305,10 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 					<Dropdown
 						menu={{
 							items: [
-								{ key: 'close', title: 'Theo danh sách', onClick: () => setVisibleCloseBill(true) },
+								{ key: 'close', label: 'Theo danh sách', onClick: () => setVisibleCloseBill(true) },
 								{
 									key: 'end',
-									title: 'Kết thúc đợt thu',
+									label: 'Kết thúc đợt thu',
 									danger: true,
 									onClick: () => setVisibleKTDotThu(true),
 									disabled: !recDotThu?._id,
