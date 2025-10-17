@@ -202,3 +202,22 @@ export const colorList: { [key in keyof typeof ETagColor]: ColorType } = {
 	PURPLE: { name: 'purple', hexColor: '#722ed1' },
 	DEFAULT: { name: 'default', hexColor: '#bfbfbf' },
 };
+
+export enum BankNameV2 {
+    AGRIBANK = "agribank",
+    BIDV = "bidv",
+    VIETINBANK = "vietinbank",
+    VCB = "vcb",
+    SHB = "shb",
+    MB = "mb",
+}
+
+
+export const SupportBankTypeMap: Record<string, BankNameV2> = {
+	"BIDV": BankNameV2.BIDV,
+	"VBA": BankNameV2.AGRIBANK,
+	"MB": BankNameV2.MB,
+	"VCB": BankNameV2.VCB,
+	"SHB": BankNameV2.SHB,
+	"ICB": BankNameV2.VIETINBANK
+}
