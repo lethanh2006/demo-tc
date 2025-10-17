@@ -28,11 +28,9 @@ const FormHinhThucThanhToan = (props: { title?: string; [key: string]: any }) =>
 	const currentBankBin: string = Form.useWatch('maNganHangVNPay', form);
 	const currentBank = bankList.find((item) => item.bin === currentBankBin);
 	const kyHieuBank = SupportBankTypeMap[currentBank?.code!];
-	console.log({ kyHieuBank, currentBankBin, SupportBankTypeMap });
-
-	const BankSession = () => <Divider>{currentBank?.shortName}</Divider>;
 
 	const onFinish = async (values: any) => {
+		console.log('???', values);
 		if (!!values.linkQR && typeof values.linkQR !== 'string') {
 			setFormSubmiting(true);
 			await buildUpLoadFile(values, 'linkQR')
@@ -72,6 +70,8 @@ const FormHinhThucThanhToan = (props: { title?: string; [key: string]: any }) =>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
+						<Form.Item name='maNganHang' hidden />
+						<Form.Item name='kyHieuBank' hidden />
 						<Form.Item name='maNganHangVNPay' label='Ngân hàng' rules={[...rules.required]}>
 							{/* <Input placeholder='Nhập mã ngân hàng' /> */}
 							<Select
@@ -94,7 +94,7 @@ const FormHinhThucThanhToan = (props: { title?: string; [key: string]: any }) =>
 										</Space>
 									),
 								}))}
-							></Select>
+							/>
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
@@ -173,7 +173,7 @@ const FormHinhThucThanhToan = (props: { title?: string; [key: string]: any }) =>
 							<Col span={24} md={12}>
 								<Form.Item
 									name='serviceProfileBidv'
-									label='BIDV Service profile'
+									label='BIDV service profile'
 									rules={[...rules.required, ...rules.text]}
 								>
 									<Input placeholder='Nhập service profile' />
