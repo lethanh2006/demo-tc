@@ -73,7 +73,14 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 	return (
 		<Card
 			className='card-thong-ke'
-			title='Thống kê giao dịch thu (Nộp tiền)'
+			title={
+				<>
+					Thống kê giao dịch thu (Nộp tiền){' '}
+					<Tooltip title='Thống kê các giao dịch nộp tiền đã thực hiện thành công trong khoảng thời gian người dùng chọn (dựa theo ngày giao dịch).'>
+						<InfoCircleOutlined style={{ color: primaryColor }} />
+					</Tooltip>
+				</>
+			}
 			style={{ height: '100%' }}
 			bordered={!isDotThu}
 			style={isDotThu ? { padding: '8px 0 0 0' } : undefined}
