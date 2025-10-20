@@ -98,7 +98,14 @@ const ChartLoaiKhoanThu = (
 	return (
 		<Card
 			className='card-thong-ke'
-			title='Thống kê thu theo loại khoản thu'
+			title={
+				<>
+					Thống kê thu theo loại khoản thu{' '}
+					<Tooltip title='Tính toán và tổng hợp các khoản thu được ghi nhận trong các mục hóa đơn có ngày tạo nằm trong khoảng thời gian được chọn.Kết quả thống kê được phân nhóm theo mã khoản thu.'>
+						<InfoCircleOutlined style={{ color: primaryColor }} />
+					</Tooltip>
+				</>
+			}
 			style={{ height: 'auto' }}
 			bordered={props.idDotThu ? false : true}
 		>
