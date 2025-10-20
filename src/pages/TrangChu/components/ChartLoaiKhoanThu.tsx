@@ -7,7 +7,8 @@ import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import dayjs from '@/utils/dayjs';
 import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
-import { Card, Empty, Segmented, Space, Spin } from 'antd';
+import { InfoCircleOutlined } from '@ant-design/icons';
+import { Card, Empty, Segmented, Space, Spin, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
@@ -97,17 +98,17 @@ const ChartLoaiKhoanThu = (
 
 	return (
 		<Card
-			className='card-thong-ke'
 			title={
 				<>
 					Thống kê thu theo loại khoản thu{' '}
-					<Tooltip title='Tính toán và tổng hợp các khoản thu được ghi nhận trong các mục hóa đơn có ngày tạo nằm trong khoảng thời gian được chọn.Kết quả thống kê được phân nhóm theo mã khoản thu.'>
-						<InfoCircleOutlined style={{ color: primaryColor }} />
+					<Tooltip title='Tổng hợp các khoản thu được ghi nhận trong các mục Phiếu thu có ngày tạo nằm trong khoảng thời gian được chọn. Kết quả thống kê được phân nhóm theo mã Loại khoản thu.'>
+						<InfoCircleOutlined />
 					</Tooltip>
 				</>
 			}
-			style={{ height: 'auto' }}
-			bordered={props.idDotThu ? false : true}
+			variant='borderless'
+			className={props.idDotThu ? 'card-borderless card-thong-ke' : 'card-thong-ke'}
+			styles={props.idDotThu ? { body: { padding: '8px 0 0 0' }, header: { padding: 0 } } : undefined}
 		>
 			<Space style={{ marginBottom: 12 }} wrap>
 				<SelectNguonThu

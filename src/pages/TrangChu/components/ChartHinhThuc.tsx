@@ -5,7 +5,8 @@ import SelectDotThu from '@/pages/TaiChinh/Thu/DotThu/components/Select';
 import { EKieuHienThi, KieuHienThi, transactionPaymentLabel } from '@/services/TaiChinh/constant';
 import dayjs from '@/utils/dayjs';
 import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
-import { Card, Col, Divider, Empty, Row, Segmented, Select, Space, Spin } from 'antd';
+import { InfoCircleOutlined } from '@ant-design/icons';
+import { Card, Col, Divider, Empty, Row, Segmented, Select, Space, Spin, Tooltip } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
@@ -72,19 +73,18 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 
 	return (
 		<Card
-			className='card-thong-ke'
 			title={
 				<>
 					Thống kê giao dịch thu (Nộp tiền){' '}
 					<Tooltip title='Thống kê các giao dịch nộp tiền đã thực hiện thành công trong khoảng thời gian người dùng chọn (dựa theo ngày giao dịch).'>
-						<InfoCircleOutlined style={{ color: primaryColor }} />
+						<InfoCircleOutlined />
 					</Tooltip>
 				</>
 			}
 			style={{ height: '100%' }}
-			bordered={!isDotThu}
-			style={isDotThu ? { padding: '8px 0 0 0' } : undefined}
-			headStyle={isDotThu ? { padding: 0 } : undefined}
+			variant='borderless'
+			className={isDotThu ? 'card-borderless card-thong-ke' : 'card-thong-ke'}
+			styles={isDotThu ? { body: { padding: '8px 0 0 0' }, header: { padding: 0 } } : undefined}
 		>
 			<Space wrap style={{ marginBottom: 12 }}>
 				{!isDotThu ? (
