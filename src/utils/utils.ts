@@ -439,18 +439,16 @@ export const decodeHtmlEntities = (str: string): string => {
 };
 
 /**
- * Number to currency format
+ * Number to currency format: 1234567 => 1,234,567, '--' => '--'
  * @param number value
  */
-export const inputFormat = (value?: number): string => {
-	if (value === undefined || value === null) return ''; // Xử lý khi không có giá trị
-	return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); // Thêm dấu phẩy
-};
+export const inputFormat = (value?: number | string): string => `${value}`.replace(/(?=(\d{3})+(?!\d))\B/g, ',');
+
 /**
  * Number to currency format
  * @param number value
  */
-export const inputFormatLamTron = (value?: number| any): string =>
+export const inputFormatLamTron = (value?: number | any): string =>
 	`${Number.parseFloat(value)?.toFixed(2)}`.replace(/(?=(\d{3})+(?!\d))\B/g, ',');
 
 /**
