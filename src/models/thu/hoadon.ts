@@ -2,6 +2,7 @@ import useInitModel from '@/hooks/useInitModel';
 import {
 	applyDiscountManual,
 	capNhatHoaDonDienTu,
+	capNhatTrangThaiCallback,
 	exportThongKeDotThu,
 	huyHoaDon,
 	importCloseBill,
@@ -191,6 +192,21 @@ export default () => {
 		}
 	};
 
+	const capNhatTrangThaiCallbackModel = async (type: 'bill' | 'dot', id: string): Promise<unknown> => {
+		if (formSubmiting) return Promise.reject('form submiting');
+		setFormSubmiting(true);
+
+		try {
+			const res = await capNhatTrangThaiCallback(type, id);
+
+			return res.data;
+		} catch (er) {
+			return Promise.reject(er);
+		} finally {
+			setFormSubmiting(false);
+		}
+	};
+
 	return {
 		...objInit,
 		typeHoaDienDienTu,
@@ -211,5 +227,6 @@ export default () => {
 		phatHanhHoaDonModel,
 		thongKeHoaDonModel,
 		capNhatHoaDonModel,
+		capNhatTrangThaiCallbackModel,
 	};
 };

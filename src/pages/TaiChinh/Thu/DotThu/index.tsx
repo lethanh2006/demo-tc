@@ -10,11 +10,11 @@ import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import dayjs from '@/utils/dayjs';
 import { currencyFormat } from '@/utils/utils';
-import { DeleteOutlined, EditOutlined, PieChartOutlined } from '@ant-design/icons';
-import { Card, Checkbox, message, Popconfirm, Switch, Tag } from 'antd';
+import { DeleteOutlined, EditOutlined, MenuOutlined, PieChartOutlined, ReloadOutlined } from '@ant-design/icons';
+import { Button, Card, Checkbox, Dropdown, message, Modal, Switch, Tag } from 'antd';
 import { useState } from 'react';
 import { useModel } from 'umi';
-import Modal from './components/Modal';
+import ModalDotThu from './components/Modal';
 import ModalThongKeDotThu from './components/ModalThongKeDotThu';
 
 const TaiChinhDotThu = () => {
@@ -22,6 +22,7 @@ const TaiChinhDotThu = () => {
 	const { setRecord, getModel, page, limit, deleteModel, kichHoatDotThuModel, handleEdit, putModel, setDanhSach } =
 		useModel('thu.dotthu');
 	const { record: recPhanVung, danhSach: danhSachPhanVung, setRecord: setPhanVung } = useModel('core.phanvunguser');
+	const { capNhatTrangThaiCallbackModel } = useModel('thu.hoadon');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const condition = { maHocKy: recHocKy?.ma };
 	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
@@ -57,6 +58,24 @@ const TaiChinhDotThu = () => {
 	const handleReport = (record: DotThu.IRecord) => {
 		setRecord(record);
 		setVisibleModal(true);
+	};
+
+	const handleDelete = (rec: DotThu.IRecord) => {
+		Modal.confirm({
+			title: 'Xác nhận xóa đợt thu',
+			content: `Bạn có chắc chắn muốn xóa đợt thu "${rec.tenDot}" không?`,
+			okText: 'Xóa',
+			okType: 'danger',
+			onOk: () => deleteModel(rec._id, getData),
+		});
+	};
+
+	const handleRecall = (rec: DotThu.IRecord) => {
+		Modal.confirm({
+			title: 'Xác nhận cập nhật trạng thái thu',
+			content: `Bạn có chắc chắn muốn cập nhật trạng thái đợt thu "${rec.tenDot}" không?`,
+			onOk: () => capNhatTrangThaiCallbackModel('dot', rec._id),
+		});
 	};
 
 	const onCell = (rec: DotThu.IRecord) => ({
@@ -157,7 +176,7 @@ const TaiChinhDotThu = () => {
 		{
 			title: 'Thao tác',
 			align: 'center',
-			width: 120,
+			width: 90,
 			fixed: 'right',
 			render: (record: DotThu.IRecord) => (
 				<>
@@ -168,26 +187,29 @@ const TaiChinhDotThu = () => {
 						onClick={() => handleReport(record)}
 						icon={<PieChartOutlined />}
 					/>
-					<ButtonExtend
-						tooltip='Chỉnh sửa'
-						type='link'
-						onClick={() => handleEdit(record)}
-						// disabled={record?.kichHoat || dayjs().isAfter(record.thoiGianBatDau)}
-						icon={<EditOutlined />}
-					/>
-					<Popconfirm
-						onConfirm={() => deleteModel(record._id, getData)}
-						title='Bạn có chắc chắn muốn xóa đợt thu này?'
-						placement='topRight'
+					<Dropdown
+						menu={{
+							items: [
+								{ key: 'edit', icon: <EditOutlined />, label: 'Chỉnh sửa', onClick: () => handleEdit(record) },
+								{
+									key: 'recall',
+									icon: <ReloadOutlined />,
+									label: 'Thông báo trạng thái',
+									onClick: () => handleRecall(record),
+								},
+								{
+									key: 'delete',
+									icon: <DeleteOutlined />,
+									label: 'Xóa đợt thu',
+									onClick: () => handleDelete(record),
+									disabled: !!record.thoiGianBatDau && dayjs().isAfter(record.thoiGianBatDau),
+									danger: true,
+								},
+							],
+						}}
 					>
-						<ButtonExtend
-							tooltip='Xóa'
-							danger
-							type='link'
-							icon={<DeleteOutlined />}
-							disabled={!!record.thoiGianBatDau && dayjs().isAfter(record.thoiGianBatDau)}
-						/>
-					</Popconfirm>
+						<Button type='link' icon={<MenuOutlined />} />
+					</Dropdown>
 				</>
 			),
 		},
@@ -216,7 +238,7 @@ const TaiChinhDotThu = () => {
 				modelName='thu.dotthu'
 				title='Đợt thu'
 				hideCard
-				Form={Modal}
+				Form={ModalDotThu}
 				formProps={{ getData }}
 				widthDrawer={1000}
 			>

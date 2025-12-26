@@ -72,3 +72,7 @@ export async function thongKeHoaDonDienTu(payload?: { condition?: any; filters?:
 export async function capNhatHoaDonDienTu(ngay: string, params?: { theoNgayDoiSoat?: string }) {
 	return axios.post(`${ip3}/bill/khoi-tao-thong-tin-hoa-don/${ngay}`, undefined, { params });
 }
+
+export async function capNhatTrangThaiCallback(type: 'bill' | 'dot', id: string) {
+	return axios.post(`${ip3}/bill/recalback/${type}/${id}`);
+}

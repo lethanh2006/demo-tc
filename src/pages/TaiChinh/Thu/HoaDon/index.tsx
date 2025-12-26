@@ -12,14 +12,16 @@ import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import { EMaTrangThaiThanhToan, EMauTrangThaiThanhToanTable, ETrangThaiThanhToan } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import {
+	AppstoreAddOutlined,
 	CloseOutlined,
 	EditOutlined,
 	ExportOutlined,
 	IssuesCloseOutlined,
+	MenuOutlined,
+	ReloadOutlined,
 	SearchOutlined,
-	UnorderedListOutlined,
 } from '@ant-design/icons';
-import { Card, Dropdown, Tag, notification } from 'antd';
+import { Button, Card, Dropdown, Modal, Tag, notification } from 'antd';
 import { useEffect, useState } from 'react';
 import { useModel } from 'umi';
 import SelectDotThu from '../DotThu/components/Select';
@@ -36,7 +38,8 @@ import ModalTuDongThanhToan from './components/ModalTuDong';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const { record: recHocKy } = useModel('daotao.hocky');
-	const { getModel, page, limit, handleEdit, record, setRecord } = useModel('thu.hoadon');
+	const { getModel, page, limit, handleEdit, record, setRecord, capNhatTrangThaiCallbackModel } =
+		useModel('thu.hoadon');
 	const { record: recDotThu, setRecord: setRecDotThu, danhSach: danhSachDotThu } = useModel('thu.dotthu');
 	const { record: recKhoa } = useModel('daotao.khoasinhvien');
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
@@ -94,6 +97,14 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	const onDelete = (rec: HoaDon.IRecord) => () => {
 		setRecord(rec);
 		setVisibleCancel(true);
+	};
+
+	const handleRecall = (rec: HoaDon.IRecord) => {
+		Modal.confirm({
+			title: 'Xác nhận cập nhật trạng thái thu',
+			content: `Bạn có chắc chắn muốn cập nhật trạng thái phiếu thu "${rec.identityCode}" không?`,
+			onOk: () => capNhatTrangThaiCallbackModel('bill', rec.identityCode),
+		});
 	};
 
 	const columns: IColumn<HoaDon.IRecord>[] = [
@@ -187,7 +198,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 		{
 			title: 'Thao tác',
 			align: 'center',
-			width: 120,
+			width: 90,
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
@@ -196,24 +207,37 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						onClick={() => handleDetail(rec)}
 						type='link'
 						className='text-success'
-						icon={<UnorderedListOutlined />}
+						icon={<AppstoreAddOutlined />}
 					/>
-					<ButtonExtend
-						tooltip='Chỉnh sửa'
-						onClick={() => handleEdit(rec)}
-						type='link'
-						icon={<EditOutlined />}
-						disabled={[EMaTrangThaiThanhToan.DONG].includes(rec.status)}
-					/>
-
-					<ButtonExtend
-						tooltip='Đóng'
-						danger
-						type='link'
-						icon={<CloseOutlined />}
-						disabled={rec.status === EMaTrangThaiThanhToan.DONG}
-						onClick={onDelete(rec)}
-					/>
+					<Dropdown
+						menu={{
+							items: [
+								{
+									key: 'edit',
+									icon: <EditOutlined />,
+									label: 'Chỉnh sửa',
+									onClick: () => handleEdit(rec),
+									disabled: [EMaTrangThaiThanhToan.DONG].includes(rec.status),
+								},
+								{
+									key: 'recall',
+									icon: <ReloadOutlined />,
+									label: 'Thông báo trạng thái',
+									onClick: () => handleRecall(rec),
+								},
+								{
+									key: 'close',
+									icon: <CloseOutlined />,
+									label: 'Đóng phiếu thu',
+									onClick: onDelete(rec),
+									disabled: rec.status === EMaTrangThaiThanhToan.DONG,
+									danger: true,
+								},
+							],
+						}}
+					>
+						<Button type='link' icon={<MenuOutlined />} />
+					</Dropdown>
 				</>
 			),
 		},
