@@ -1,6 +1,6 @@
 import login from './login';
-import trangchu from './trangchu';
 import thongtinthu from './thongtinthu';
+import trangchu from './trangchu';
 
 export default {
 	...login,

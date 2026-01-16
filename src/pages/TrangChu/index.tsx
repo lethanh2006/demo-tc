@@ -60,7 +60,9 @@ const TrangChuPage = () => {
 						<Card style={{ height: '100%' }}>
 							<div className='home-welcome'>
 								<h1 className='title'>{intl.formatMessage({ id: 'trangchu.index.title' })}</h1>
-								<h2 className='sub-title'>{intl.formatMessage({ id: 'trangchu.index.subtitle' }, { unit: unitName.toUpperCase() })}</h2>
+								<h2 className='sub-title'>
+									{intl.formatMessage({ id: 'trangchu.index.subtitle' }, { unit: unitName.toUpperCase() })}
+								</h2>
 							</div>
 						</Card>
 					)
@@ -81,7 +83,9 @@ const TrangChuPage = () => {
 		<Card styles={{ body: { height: '100%' } }} variant='borderless'>
 			<div className='home-welcome'>
 				<h1 className='title'>{intl.formatMessage({ id: 'trangchu.index.title' })}</h1>
-				<h2 className='sub-title'>{intl.formatMessage({ id: 'trangchu.index.subtitle' }, { unit: unitName.toUpperCase() })}</h2>
+				<h2 className='sub-title'>
+					{intl.formatMessage({ id: 'trangchu.index.subtitle' }, { unit: unitName.toUpperCase() })}
+				</h2>
 			</div>
 		</Card>
 	);
