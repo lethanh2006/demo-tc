@@ -3,7 +3,7 @@ import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import { unitName } from '@/services/base/constant';
 import { Card, Col, Row, Segmented, Space } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectPhanVungCuaToi from '../Core/PhanVungUser/Select';
 import ChartLuong from './components/CardLuong';
 import CharThongKeKHHĐ from './components/CharThongKeKHHĐ';
@@ -12,6 +12,7 @@ import ChartLoaiKhoanThu from './components/ChartLoaiKhoanThu';
 import './components/style.less';
 
 const TrangChuPage = () => {
+	const intl = useIntl();
 	const accessTrangChu = useCheckAccess('tai-chinh|trang-chu');
 	const accessTrangChuThu = useCheckAccess('tai-chinh|trang-chu|thu');
 	const accessTrangChuChi = useCheckAccess('tai-chinh|trang-chu|chi');
@@ -58,8 +59,11 @@ const TrangChuPage = () => {
 					) : (
 						<Card style={{ height: '100%' }}>
 							<div className='home-welcome'>
-								<h1 className='title'>PHÂN HỆ TÀI CHÍNH</h1>
-								<h2 className='sub-title'>HỆ THỐNG PHẦN MỀM CHỈ ĐẠO, ĐIỀU HÀNH - {unitName.toUpperCase()}</h2>
+								<h1 className='title'>{intl.formatMessage({ id: 'pages.trangchu.title' })}</h1>
+								<h2 className='sub-title'>
+									{intl.formatMessage({ id: 'pages.trangchu.subtitle' })} -{' '}
+									{intl.formatMessage({ id: unitName }).toUpperCase()}
+								</h2>
 							</div>
 						</Card>
 					)
@@ -79,8 +83,10 @@ const TrangChuPage = () => {
 	return (
 		<Card styles={{ body: { height: '100%' } }} variant='borderless'>
 			<div className='home-welcome'>
-				<h1 className='title'>PHÂN HỆ TÀI CHÍNH</h1>
-				<h2 className='sub-title'>HỆ THỐNG PHẦN MỀM CHỈ ĐẠO, ĐIỀU HÀNH - {unitName.toUpperCase()}</h2>
+				<h1 className='title'>{intl.formatMessage({ id: 'pages.trangchu.title' })}</h1>
+				<h2 className='sub-title'>
+					{intl.formatMessage({ id: 'pages.trangchu.subtitle' })} - {intl.formatMessage({ id: unitName }).toUpperCase()}
+				</h2>
 			</div>
 		</Card>
 	);
