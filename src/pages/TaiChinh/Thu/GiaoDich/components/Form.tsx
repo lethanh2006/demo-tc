@@ -13,12 +13,13 @@ import rules from '@/utils/rules';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, InputNumber, Row, Select, Tag } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const FormGiaoDich = (props: { title?: string; idDotThu?: string; [key: string]: any }) => {
 	const [form] = Form.useForm();
 	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm } = useModel('thu.giaodich');
 	const { title, idDotThu } = props;
+	const intl = useIntl();
 
 	/**
 	 * Điền giá trị cho form
@@ -42,31 +43,44 @@ const FormGiaoDich = (props: { title?: string; idDotThu?: string; [key: string]:
 	};
 
 	return (
-		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
+		<Card
+			title={intl.formatMessage(
+				{ id: !edit ? 'thongtinthu.giaodich.form.addtitle' : 'thongtinthu.giaodich.form.edittitle' },
+				{ title: title?.toLowerCase() },
+			)}
+		>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
-						Loại giao dịch:{' '}
+						{intl.formatMessage({ id: 'thongtinthu.giaodich.form.loaigiaodich' })}:{' '}
 						<Tag color={colorTransactionType[ETransactionType.DEPOSIT]}>
 							{transactionType[ETransactionType.DEPOSIT]}
 						</Tag>
 					</Col>
 					<Col span={24}>
-						<div className='text-error'>Chú ý: Giao dịch sau khi Thêm mới sẽ không thể chỉnh sửa!</div>
+						<div className='text-error'>{intl.formatMessage({ id: 'thongtinthu.giaodich.form.warning' })}</div>
 					</Col>
 
 					<Col xs={24}>
-						<Form.Item name='userSsoId' label='Sinh viên' rules={[...rules.required]}>
+						<Form.Item
+							name='userSsoId'
+							label={intl.formatMessage({ id: 'thongtinthu.giaodich.form.sinhvien' })}
+							rules={[...rules.required]}
+						>
 							<SelectSinhVienDebounce />
 						</Form.Item>
 					</Col>
 					<Col xs={24}>
-						<Form.Item name='amount' label='Số tiền giao dịch' rules={[...rules.required]}>
+						<Form.Item
+							name='amount'
+							label={intl.formatMessage({ id: 'thongtinthu.giaodich.form.sotiengiaodichlabel' })}
+							rules={[...rules.required]}
+						>
 							<InputNumber
 								style={{ width: '100%' }}
 								min={1}
 								max={1000000000}
-								placeholder='Nhập số tiền'
+								placeholder={intl.formatMessage({ id: 'thongtinthu.giaodich.form.nhapsotien' })}
 								addonAfter='VND'
 								formatter={inputFormat}
 								parser={inputParse}
@@ -76,47 +90,61 @@ const FormGiaoDich = (props: { title?: string; idDotThu?: string; [key: string]:
 					<Col xs={24}>
 						<Form.Item
 							name='name'
-							label='Nội dung giao dịch'
+							label={intl.formatMessage({ id: 'thongtinthu.giaodich.form.noidunggiaodich' })}
 							rules={[...rules.required, ...rules.text, ...rules.length(250)]}
 						>
-							<Input placeholder='Nhập nội dung' />
+							<Input placeholder={intl.formatMessage({ id: 'thongtinthu.giaodich.form.nhapnoidung' })} />
 						</Form.Item>
 					</Col>
 
 					<Col span={24}>
-						<Form.Item name='paymentType' rules={[...rules.required]} label='Phương thức thanh toán'>
+						<Form.Item
+							name='paymentType'
+							rules={[...rules.required]}
+							label={intl.formatMessage({ id: 'thongtinthu.giaodich.form.phuongthucthanhtoan' })}
+						>
 							<Select
 								options={[ETransactionPaymentType.MANUAL, ETransactionPaymentType.BANK].map((item) => ({
 									key: item,
 									value: item,
 									label: transactionPaymentLabel[item],
 								}))}
-								placeholder='Chọn phương thức thanh toán'
+								placeholder={intl.formatMessage({ id: 'thongtinthu.giaodich.form.chonphuongthuc' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item name='transactionDate' rules={[...rules.required]} label='Thời gian thanh toán'>
+						<Form.Item
+							name='transactionDate'
+							rules={[...rules.required]}
+							label={intl.formatMessage({ id: 'thongtinthu.giaodich.form.thoigianthanhtoan' })}
+						>
 							<MyDatePicker
 								showTime
 								format='HH:mm DD/MM/YYYY'
-								placeholder='Chọn thời gian'
+								placeholder={intl.formatMessage({ id: 'thongtinthu.giaodich.form.chonthoigian' })}
 								disabledDate={(cur) => dayjs(cur).isAfter(dayjs())}
 							/>
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item name='ghiChu' rules={[...rules.text, ...rules.length(200)]} label='Ghi chú'>
-							<Input placeholder='Nhập ghi chú' />
+						<Form.Item
+							name='ghiChu'
+							rules={[...rules.text, ...rules.length(200)]}
+							label={intl.formatMessage({ id: 'thongtinthu.giaodich.form.ghichu' })}
+						>
+							<Input placeholder={intl.formatMessage({ id: 'thongtinthu.giaodich.form.nhapghichu' })} />
 						</Form.Item>
 					</Col>
 				</Row>
 
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						{!edit ? 'Thêm mới ' : 'Lưu lại'}
+						{!edit
+							? intl.formatMessage({ id: 'global.button.themmoi' })
+							: intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
-					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+					<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Card>

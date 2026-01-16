@@ -15,7 +15,7 @@ import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { Button, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/Select';
 
 const FormItem = (props: {
@@ -25,6 +25,7 @@ const FormItem = (props: {
 	visible?: boolean;
 	setVisible?: (val: boolean) => void;
 }) => {
+	const intl = useIntl();
 	const [form] = Form.useForm();
 	const { maKhoanThu: khoanThuCoDinh, isDongBo, onOk } = props;
 	const {
@@ -124,20 +125,20 @@ const FormItem = (props: {
 								key: item,
 								value: item,
 								label: item.toString(),
-						  }))
+							}))
 						: dinhKy === EDinhKy.QUY
-						? _.range(1, 5).map((item) => ({
-								key: item,
-								value: item,
-								label: item.toString(),
-						  }))
-						: _.range(1, 13).map((item) => ({
-								key: item,
-								value: item,
-								label: item.toString(),
-						  }))
+							? _.range(1, 5).map((item) => ({
+									key: item,
+									value: item,
+									label: item.toString(),
+								}))
+							: _.range(1, 13).map((item) => ({
+									key: item,
+									value: item,
+									label: item.toString(),
+								}))
 				}
-				placeholder={`Chọn ${dinhKy?.toLowerCase()}`}
+				placeholder={intl.formatMessage({ id: 'thongtinthu.mucthu.chon' }, { val: dinhKy?.toLowerCase() })}
 				showSearch
 				optionFilterProp='label'
 			/>
@@ -148,24 +149,36 @@ const FormItem = (props: {
 		<Form onFinish={onFinish} form={form} layout='vertical'>
 			<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 				<Col md={24}>
-					<Form.Item label='Năm học' rules={[...rules.required]}>
+					<Form.Item label={intl.formatMessage({ id: 'thongtinthu.mucthu.namhoc' })} rules={[...rules.required]}>
 						<Input value={recNamHoc?.ten} disabled />
 					</Form.Item>
 				</Col>
 				<Col md={12}>
-					<Form.Item name='ma' label='Mã mức thu' rules={[...rules.required, ...rules.text, ...rules.length(50)]}>
-						<Input placeholder='Nhập mã mức thu' disabled={edit} prefix={edit ? '' : `${recNamHoc?.ma.slice(-2)}_`} />
+					<Form.Item
+						name='ma'
+						label={intl.formatMessage({ id: 'thongtinthu.mucthu.mamucthu' })}
+						rules={[...rules.required, ...rules.text, ...rules.length(50)]}
+					>
+						<Input
+							placeholder={intl.formatMessage({ id: 'thongtinthu.mucthu.nhapmamucthu' })}
+							disabled={edit}
+							prefix={edit ? '' : `${recNamHoc?.ma.slice(-2)}_`}
+						/>
 					</Form.Item>
 				</Col>
 				<Col md={12}>
-					<Form.Item name='name' label='Tên mức thu' rules={[...rules.required, ...rules.text, ...rules.length(250)]}>
-						<Input placeholder='Nhập tên mức thu' />
+					<Form.Item
+						name='name'
+						label={intl.formatMessage({ id: 'thongtinthu.mucthu.ten' })}
+						rules={[...rules.required, ...rules.text, ...rules.length(250)]}
+					>
+						<Input placeholder={intl.formatMessage({ id: 'thongtinthu.mucthu.nhaptenmucthu' })} />
 					</Form.Item>
 				</Col>
 
 				<Col md={12}>
 					{!!khoanThuCoDinh ? (
-						<Form.Item label='Loại khoản thu'>
+						<Form.Item label={intl.formatMessage({ id: 'thongtinthu.mucthu.loaikhoanthu' })}>
 							<Input
 								value={
 									recordKhoanThu?._id ? `${recordKhoanThu?.name ?? ''} - ${recordKhoanThu.ma ?? ''}` : khoanThuCoDinh
@@ -174,7 +187,11 @@ const FormItem = (props: {
 							/>
 						</Form.Item>
 					) : (
-						<Form.Item name='maKhoanThu' label='Loại khoản thu' rules={[...rules.required]}>
+						<Form.Item
+							name='maKhoanThu'
+							label={intl.formatMessage({ id: 'thongtinthu.mucthu.loaikhoanthu' })}
+							rules={[...rules.required]}
+						>
 							<SelectKhoanThu
 								onChange={(val) => setRecordKhoanThu(danhSachKhoanThu.find((item) => item.ma === val))}
 								selectMa
@@ -184,9 +201,13 @@ const FormItem = (props: {
 				</Col>
 
 				<Col md={12}>
-					<Form.Item name='unitAmount' label='Mức thu' rules={[...rules.required]}>
+					<Form.Item
+						name='unitAmount'
+						label={intl.formatMessage({ id: 'thongtinthu.mucthu.mucthu' })}
+						rules={[...rules.required]}
+					>
 						<InputNumber
-							placeholder='Nhập mức thu'
+							placeholder={intl.formatMessage({ id: 'thongtinthu.mucthu.nhapmucthu' })}
 							min={0}
 							max={1000000000000}
 							addonAfter={selectAfter}
@@ -201,7 +222,7 @@ const FormItem = (props: {
 			{recordKhoanThu?.dinhKy ? (
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
-						<div className='fw500'>Định kỳ</div>
+						<div className='fw500'>{intl.formatMessage({ id: 'thongtinthu.mucthu.dinhky' })}</div>
 					</Col>
 					<Col md={12}>{selectDinhKy(recordKhoanThu.dinhKy)}</Col>
 				</Row>
@@ -210,7 +231,7 @@ const FormItem = (props: {
 			{recordKhoanThu?.thuocTinhLoc && recordKhoanThu.thuocTinhLoc?.length ? (
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
-						<div className='fw500'>Đối tượng áp dụng</div>
+						<div className='fw500'>{intl.formatMessage({ id: 'thongtinthu.mucthu.doituongapdung' })}</div>
 					</Col>
 					{Object.values(EMaDoiTuongApDung).map((item) =>
 						recordKhoanThu?.thuocTinhLoc?.includes(item) ? selectDoiTuongApDung(item) : null,
@@ -259,9 +280,11 @@ const FormItem = (props: {
 
 			<div className='form-footer'>
 				<Button loading={formSubmiting} htmlType='submit' type='primary'>
-					{!edit ? 'Thêm mới ' : 'Lưu lại'}
+					{!edit
+						? intl.formatMessage({ id: 'global.button.themmoi' })
+						: intl.formatMessage({ id: 'global.button.luulai' })}
 				</Button>
-				<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+				<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 			</div>
 		</Form>
 	);

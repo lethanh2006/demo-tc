@@ -6,12 +6,13 @@ import { ELoaiXuatHoaDon, EMaLoaiTinhThueKhoanThu } from '@/services/TaiChinh/co
 import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { Button, Modal, Popconfirm, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import MucThuPage from '../MucThu';
 import SelectNguonThu from '../NguonThu/components/Select';
 import Form from './components/Form';
 
 const KhoanThuPage = () => {
+	const intl = useIntl();
 	const { setRecord, getModel, record, page, limit, deleteModel, handleEdit } = useModel('thu.khoanthu');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
@@ -23,19 +24,19 @@ const KhoanThuPage = () => {
 
 	const columns: IColumn<KhoanThu.IRecord>[] = [
 		{
-			title: 'Mã',
+			title: intl.formatMessage({ id: 'thongtinthu.khoanthu.ma' }),
 			dataIndex: 'ma',
 			width: 120,
 			filterType: 'string',
 		},
 		{
-			title: 'Tên loại khoản thu',
+			title: intl.formatMessage({ id: 'thongtinthu.khoanthu.ten' }),
 			dataIndex: 'name',
 			width: 200,
 			filterType: 'string',
 		},
 		{
-			title: 'Nguồn thu',
+			title: intl.formatMessage({ id: 'thongtinthu.khoanthu.nguonthu' }),
 			dataIndex: 'maNguonThu',
 			width: 160,
 			render: (val, rec) => rec.nguonThuChiTiet?.name ?? val,
@@ -50,7 +51,7 @@ const KhoanThuPage = () => {
 		// 	filterData: Object.values(EDinhKy),
 		// },
 		{
-			title: 'Loại dịch vụ',
+			title: intl.formatMessage({ id: 'thongtinthu.khoanthu.loaidichvu' }),
 			dataIndex: 'loaiTinhThue',
 			width: 120,
 			filterType: 'select',
@@ -58,20 +59,20 @@ const KhoanThuPage = () => {
 			render: (val, rec) => `${val} ${val === EMaLoaiTinhThueKhoanThu.TINH_THUE ? `(${rec.mucThue}%)` : ''}`,
 		},
 		{
-			title: 'Xuất hóa đơn',
+			title: intl.formatMessage({ id: 'thongtinthu.khoanthu.xuathoadon' }),
 			dataIndex: 'xuatHoaDon',
 			width: 120,
 			filterType: 'select',
 			filterData: Object.values(ELoaiXuatHoaDon),
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.khoanthu.thaotac' }),
 			align: 'center',
 			width: 120,
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
-					<Tooltip title='Thêm mức thu'>
+					<Tooltip title={intl.formatMessage({ id: 'thongtinthu.khoanthu.themmucthu' })}>
 						<Button
 							onClick={() => {
 								setRecord(rec);
@@ -81,13 +82,13 @@ const KhoanThuPage = () => {
 							icon={<PlusCircleOutlined />}
 						/>
 					</Tooltip>
-					<Tooltip title='Chỉnh sửa'>
+					<Tooltip title={intl.formatMessage({ id: 'global.button.chinhsua' })}>
 						<Button onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} />
 					</Tooltip>
-					<Tooltip title='Xóa'>
+					<Tooltip title={intl.formatMessage({ id: 'global.button.xoa' })}>
 						<Popconfirm
 							onConfirm={() => deleteModel(rec._id, getModel)}
-							title='Bạn có chắc chắn muốn xóa loại khoản thu này?'
+							title={intl.formatMessage({ id: 'thongtinthu.khoanthu.confirmxoa' })}
 						>
 							<Button disabled={rec.ma === maKhoanThuHocPhi} type='link' danger icon={<DeleteOutlined />} />
 						</Popconfirm>
@@ -103,7 +104,7 @@ const KhoanThuPage = () => {
 				columns={columns}
 				dependencies={[page, limit]}
 				modelName='thu.khoanthu'
-				title='Loại khoản thu'
+				title={intl.formatMessage({ id: 'thongtinthu.khoanthu.title' })}
 				Form={Form}
 				widthDrawer={800}
 				buttons={{ export: true, import: true }}

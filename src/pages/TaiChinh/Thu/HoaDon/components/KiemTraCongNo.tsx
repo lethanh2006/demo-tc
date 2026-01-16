@@ -4,15 +4,16 @@ import { genExcelFile, resetFieldsForm } from '@/utils/utils';
 import { DownloadOutlined } from '@ant-design/icons';
 import { Button, Col, Form, Modal, Row } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const KiemTraCongNoSinhVien = (props: { visible: boolean; setVisible: (val: boolean) => void }) => {
+	const intl = useIntl();
 	const { visible, setVisible } = props;
 	const [form] = Form.useForm();
 	const { kiemTraCongNoSinhVienModel, formSubmiting } = useModel('thu.hoadon');
 
 	const transformDataToExcelFormat = () => {
-		const headers = ['Mã sinh viên'];
+		const headers = [intl.formatMessage({ id: 'thongtinthu.phieuthu.kiemtra_congno.ma_sv' })];
 
 		return [headers];
 	};
@@ -22,7 +23,10 @@ const KiemTraCongNoSinhVien = (props: { visible: boolean; setVisible: (val: bool
 	}, [visible]);
 
 	const onDownloadTemplate = () => {
-		genExcelFile(transformDataToExcelFormat(), 'Biểu mẫu.xlsx');
+		genExcelFile(
+			transformDataToExcelFormat(),
+			intl.formatMessage({ id: 'thongtinthu.phieuthu.kiemtra_congno.file_mau' }),
+		);
 	};
 
 	const onFinish = async (values: any) => {
@@ -35,7 +39,7 @@ const KiemTraCongNoSinhVien = (props: { visible: boolean; setVisible: (val: bool
 
 	return (
 		<Modal
-			title='Kiểm tra công nợ sinh viên'
+			title={intl.formatMessage({ id: 'thongtinthu.phieuthu.kiemtra_congno.title' })}
 			open={visible}
 			onCancel={() => setVisible(false)}
 			footer={null}
@@ -45,24 +49,32 @@ const KiemTraCongNoSinhVien = (props: { visible: boolean; setVisible: (val: bool
 			<Form layout='vertical' onFinish={onFinish} form={form}>
 				<Row gutter={[12, 0]}>
 					<Col span={24}>
-						<Form.Item name='file' label='Tập tin dữ liệu' rules={[...rules.fileRequired]}>
-							<UploadFile accept='.xls, .xlsx' drag buttonDescription='Chọn tập tin dữ liệu để nhập vào hệ thống' />
+						<Form.Item
+							name='file'
+							label={intl.formatMessage({ id: 'thongtinthu.phieuthu.file_data' })}
+							rules={[...rules.fileRequired]}
+						>
+							<UploadFile
+								accept='.xls, .xlsx'
+								drag
+								buttonDescription={intl.formatMessage({ id: 'thongtinthu.phieuthu.choose_file' })}
+							/>
 						</Form.Item>
 					</Col>
 					<Col span={24} style={{ textAlign: 'center', marginTop: 8 }}>
-						<i>Sử dụng tập dữ liệu mẫu để việc xử lý được thực hiện nhanh chóng và chính xác</i>
+						<i>{intl.formatMessage({ id: 'thongtinthu.phieuthu.use_sample_file' })}</i>
 						<br />
 						<Button icon={<DownloadOutlined />} type='link' onClick={onDownloadTemplate}>
-							Tải tập tin mẫu
+							{intl.formatMessage({ id: 'thongtinthu.phieuthu.download_sample' })}
 						</Button>
 					</Col>
 				</Row>
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						Lưu lại
+						{intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
 
-					<Button onClick={() => setVisible(false)}>Hủy</Button>
+					<Button onClick={() => setVisible(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Modal>

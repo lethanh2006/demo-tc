@@ -6,7 +6,7 @@ import { inputFormat } from '@/utils/utils';
 import { CopyOutlined, DeleteOutlined, EditOutlined, SyncOutlined } from '@ant-design/icons';
 import { Button, Popconfirm, Space, Switch, Tooltip } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectKhoanThu from '../KhoanThu/components/Select';
 import ModalDongBoMucThu from './DongBoMucThu/ModalDongBo';
 import CardFormItem from './components/CardForm';
@@ -30,6 +30,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 	const { maKhoanThu } = props;
 	const [visibleImport, setVisibleImport] = useState<boolean>(false);
 	const [viewDongBo, setViewDongBo] = useState<boolean>(false);
+	const intl = useIntl();
 
 	const getData = () => recNamHoc?.ma && getModel({ namHoc: recNamHoc?.ma, maKhoanThu });
 
@@ -45,19 +46,19 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 
 	const columns: IColumn<MucThu.IRecord>[] = [
 		{
-			title: 'Mã',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.ma' }),
 			dataIndex: 'ma',
 			width: 120,
 			filterType: 'string',
 		},
 		{
-			title: 'Tên mức thu',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.ten' }),
 			dataIndex: 'name',
 			width: 200,
 			filterType: 'string',
 		},
 		{
-			title: 'Loại khoản thu',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.loaikhoanthu' }),
 			dataIndex: 'maKhoanThu',
 			width: 120,
 			render: (val, rec) => rec.khoanThu?.name ?? val,
@@ -66,7 +67,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			hide: !!maKhoanThu,
 		},
 		{
-			title: 'Mức thu',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.mucthu' }),
 			dataIndex: 'unitAmount',
 			width: 120,
 			align: 'right',
@@ -75,7 +76,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			render: (val, rec) => inputFormat(val) + ' ' + rec.currency,
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.trangthai' }),
 			dataIndex: 'active',
 			align: 'center',
 			width: 80,
@@ -88,23 +89,23 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			),
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.thaotac' }),
 			align: 'center',
 			width: 120,
 			fixed: 'right',
 			render: (val, record) => (
 				<>
-					<Tooltip title='Sao chép'>
+					<Tooltip title={intl.formatMessage({ id: 'thongtinthu.mucthu.saochep' })}>
 						<Button type='link' onClick={() => handleCopy(record)} icon={<CopyOutlined />} />
 					</Tooltip>
-					<Tooltip title='Chỉnh sửa'>
+					<Tooltip title={intl.formatMessage({ id: 'global.button.chinhsua' })}>
 						<Button onClick={() => handleEdit(record)} type='link' icon={<EditOutlined />} />
 					</Tooltip>
-					<Tooltip title='Xóa'>
+					<Tooltip title={intl.formatMessage({ id: 'global.button.xoa' })}>
 						<Popconfirm
 							disabled={record?.active}
 							onConfirm={() => deleteModel(record._id, getData)}
-							title='Bạn có chắc chắn muốn xóa mức thu này?'
+							title={intl.formatMessage({ id: 'global.button.xoa.confirm' })}
 							placement='topLeft'
 						>
 							<Button type='link' danger disabled={record?.active} icon={<DeleteOutlined />} />
@@ -121,7 +122,14 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 			getData={getData}
 			dependencies={[page, limit, recNamHoc?._id, maKhoanThu]}
 			modelName='thu.mucthu'
-			title={`Danh sách mức thu ${maKhoanThu && recordKhoanThu ? 'cho "' + recordKhoanThu.name + '"' : ''}`}
+			title={
+				maKhoanThu && recordKhoanThu
+					? intl.formatMessage(
+							{ id: 'thongtinthu.mucthu.title_cho_khoan_thu' },
+							{ name: recordKhoanThu.name },
+					  )
+					: intl.formatMessage({ id: 'thongtinthu.mucthu.title' })
+			}
 			Form={CardFormItem}
 			widthDrawer={800}
 			formProps={{ maKhoanThu }}
@@ -130,7 +138,7 @@ const MucThuPage = (props: { maKhoanThu?: string }) => {
 				<Space key='1'>
 					{!maKhoanThu ? (
 						<Button icon={<SyncOutlined />} onClick={() => setViewDongBo(true)}>
-							Đồng bộ từ năm cũ
+							{intl.formatMessage({ id: 'thongtinthu.mucthu.dongbo' })}
 						</Button>
 					) : null}
 				</Space>,

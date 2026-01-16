@@ -22,7 +22,7 @@ import {
 } from '@ant-design/icons';
 import { Card, Checkbox, Segmented, Select, Tag } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectDotThu from '../../DotThu/components/Select';
 import ThongTinThanhToan from '../ThanhToan/ThongTinThanhToan';
 import ModalCauHinh from './ModalCauHinh';
@@ -31,6 +31,7 @@ import StatHoaDonDienTu from './Stat';
 import View from './View';
 
 const HoaDonDienTuPage = () => {
+	const intl = useIntl();
 	const { record: recHocKy } = useModel('daotao.hocky');
 	const {
 		getModel,
@@ -102,7 +103,7 @@ const HoaDonDienTuPage = () => {
 
 	const columns: IColumn<HoaDon.IRecord>[] = [
 		{
-			title: 'Mã HĐ',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.ma_hd' }),
 			dataIndex: 'identityCode',
 			align: 'center',
 			filterType: 'string',
@@ -114,14 +115,14 @@ const HoaDonDienTuPage = () => {
 			),
 		},
 		{
-			title: 'Mã SV/CCCD',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.ma_sv' }),
 			width: 130,
 			dataIndex: 'userCode',
 			align: 'center',
 			filterType: 'string',
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.ho_ten' }),
 			width: 160,
 			dataIndex: 'userFullname',
 			filterType: 'string',
@@ -140,7 +141,7 @@ const HoaDonDienTuPage = () => {
 		// 	})),
 		// },
 		{
-			title: 'Giá trị HĐ',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.gia_tri_hd' }),
 			width: 120,
 			align: 'right',
 			render: (val, rec) => {
@@ -151,18 +152,18 @@ const HoaDonDienTuPage = () => {
 			},
 		},
 		{
-			title: 'Chênh lệch giao dịch',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.chenh_lech_giao_dich' }),
 			dataIndex: 'soTienChenhLech',
 			width: 120,
 			align: 'right',
 			render: (val) => val && <span className='text-error'>{inputFormat(val)} VND</span>,
 		},
 		{
-			title: 'Giá trị xuất hóa đơn',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.gia_tri_xuat_hd' }),
 			width: 240,
 			children: [
 				{
-					title: 'Xuất trực tiếp',
+					title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.xuat_truc_tiep' }),
 					dataIndex: 'soTienXuatHoaDonTrucTiep',
 					width: 120,
 					align: 'right',
@@ -171,12 +172,12 @@ const HoaDonDienTuPage = () => {
 							rec.trangThaiXuLy !== ETrangThaiXuLyHoaDonDienTu.CHUA_TAO ? (
 								`${inputFormat(val)} VND`
 							) : (
-								<i>Chưa tạo</i>
+								<i>{intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.chua_tao' })}</i>
 							)
 						) : null,
 				},
 				{
-					title: 'Xuất nháp',
+					title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.xuat_nhap' }),
 					dataIndex: 'soTienXuatHoaDonNhap',
 					width: 120,
 					align: 'right',
@@ -192,14 +193,14 @@ const HoaDonDienTuPage = () => {
 			],
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.trang_thai' }),
 			dataIndex: 'trangThaiXuLy',
 			align: 'center',
 			width: 120,
 			render: (val: ETrangThaiXuLyHoaDonDienTu) => val && <Tag color={colorTrangThaiXuLyHoaDonDienTu[val]}>{val}</Tag>,
 		},
 		{
-			title: 'Ngày HT',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.ngay_ht' }),
 			align: 'center',
 			dataIndex: 'finishedAt',
 			sortable: true,
@@ -208,14 +209,14 @@ const HoaDonDienTuPage = () => {
 			hide: typeHoaDienDienTu === 'hoan-thanh',
 		},
 		{
-			title: 'Đợt thu',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.dot_thu' }),
 			dataIndex: 'idDotThu',
 			width: 180,
 			render: (val, rec) => <ExpandText>{rec.dotThu?.tenDot}</ExpandText>,
 			hide: !!recDotThu?._id,
 		},
 		{
-			title: 'Loại khoản thu',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.loai_khoan_thu' }),
 			width: 280,
 			render: (val, rec) => (
 				<ExpandText>
@@ -226,15 +227,20 @@ const HoaDonDienTuPage = () => {
 			),
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.thao_tac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
-					<ButtonExtend tooltip='Xem chi tiết' onClick={() => handleView(rec)} type='link' icon={<EyeOutlined />} />
 					<ButtonExtend
-						tooltip='Thông tin thanh toán'
+						tooltip={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.xem_chi_tiet' })}
+						onClick={() => handleView(rec)}
+						type='link'
+						icon={<EyeOutlined />}
+					/>
+					<ButtonExtend
+						tooltip={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.thong_tin_thanh_toan' })}
 						onClick={() => handleHoaDon(rec)}
 						type='link'
 						className='text-success'
@@ -247,7 +253,7 @@ const HoaDonDienTuPage = () => {
 
 	return (
 		<Card
-			title='Hóa đơn điện tử'
+			title={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.title' })}
 			extra={<ButtonExtend type='link' icon={<SettingOutlined />} onClick={() => setVisibleCauHinh(true)} />}
 		>
 			<TableBase
@@ -282,9 +288,23 @@ const HoaDonDienTuPage = () => {
 						value={loaiXuatHd}
 						onChange={(val) => setloaiXuatHd(val)}
 						options={[
-							{ key: 'all', value: 'all', label: 'Tất cả hóa đơn' },
-							{ key: 'nhap', value: 'nhap', label: 'Hóa đơn xuất nháp' },
-							{ key: 'tructiep', value: 'tructiep', label: 'Hóa đơn xuất trực tiếp' },
+							{
+								key: 'all',
+								value: 'all',
+								label: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.filter.tat_ca_hd' }),
+							},
+							{
+								key: 'nhap',
+								value: 'nhap',
+								label: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.filter.hd_xuat_nhap' }),
+							},
+							{
+								key: 'tructiep',
+								value: 'tructiep',
+								label: intl.formatMessage({
+									id: 'thongtinthu.hoadon.hoadondientu.filter.hd_xuat_truc_tiep',
+								}),
+							},
 						]}
 						style={{ width: 200 }}
 					/>,
@@ -293,13 +313,19 @@ const HoaDonDienTuPage = () => {
 						value={trangThaiPhatHanh}
 						onChange={(val) => setTrangThaiPhatHanh(val as any)}
 						options={[
-							{ value: 'all', label: 'Tất cả' },
-							{ value: ETrangThaiXuLyHoaDonDienTu.CHUA_XU_LY, label: 'Chưa phát hành' },
-							{ value: ETrangThaiXuLyHoaDonDienTu.DA_XU_LY, label: 'Đã phát hành' },
+							{ value: 'all', label: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.filter.tat_ca' }) },
+							{
+								value: ETrangThaiXuLyHoaDonDienTu.CHUA_XU_LY,
+								label: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.filter.chua_phat_hanh' }),
+							},
+							{
+								value: ETrangThaiXuLyHoaDonDienTu.DA_XU_LY,
+								label: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.filter.da_phat_hanh' }),
+							},
 						]}
 					/>,
 					<Checkbox key='ne' checked={locChenhLech} onChange={(val) => setLocChenhLech(val.target.checked)}>
-						Lọc chênh lệch
+						{intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.loc_chenh_lech' })}
 					</Checkbox>,
 					<ButtonExtend
 						key='publish'
@@ -313,13 +339,14 @@ const HoaDonDienTuPage = () => {
 						}
 						tooltip={
 							dataThongKe?.tongBill === dataThongKe?.tongDaPhatHanh
-								? 'Đã phát hành tất cả hóa đơn'
+								? intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.tooltip.da_phat_hanh_tat_ca' })
 								: // : !recDotThu?._id && !selectedIds?.length
 									// ? 'Chưa chọn Đợt thu hoặc Phiếu thu nào để xuất hóa đơn'
 									undefined
 						}
 					>
-						Phát hành hóa đơn ({selectedIds?.length || 'Tất cả'})
+						{intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.phat_hanh_hoa_don' })} (
+						{selectedIds?.length || intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.filter.tat_ca' })})
 					</ButtonExtend>,
 				]}
 			>
@@ -336,14 +363,22 @@ const HoaDonDienTuPage = () => {
 						/>
 
 						<span className='fw500 text-error' style={{ fontSize: 16 }}>
-							Lọc theo thời gian
+							{intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.loc_theo_thoi_gian' })}
 						</span>
 						<Select
 							value={typeHoaDienDienTu}
 							onChange={(val) => setTypeHoaDienDienTu(val as any)}
 							options={[
-								{ value: 'hoan-thanh', label: 'Ngày hoàn thành phiếu thu' },
-								{ value: 'doi-soat', label: 'Ngày đối soát giao dịch' },
+								{
+									value: 'hoan-thanh',
+									label: intl.formatMessage({
+										id: 'thongtinthu.hoadon.hoadondientu.ngay_hoan_thanh_pt',
+									}),
+								},
+								{
+									value: 'doi-soat',
+									label: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.ngay_doi_soat_gd' }),
+								},
 							]}
 							style={{ width: 200 }}
 						/>
@@ -356,7 +391,7 @@ const HoaDonDienTuPage = () => {
 						/>
 
 						<ButtonExtend icon={<ReloadOutlined />} onClick={onKhoiTao} loading={formSubmiting}>
-							Cập nhật thông tin hóa đơn
+							{intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.cap_nhat_thong_tin_hd' })}
 						</ButtonExtend>
 					</FilterHocKy>
 				</div>
@@ -366,8 +401,8 @@ const HoaDonDienTuPage = () => {
 
 			<div style={{ color: '#999' }}>
 				<ul>
-					<li>Mặc định hệ thống sẽ hiển thị các Phiếu thu đã hoàn thành trong ngày hôm qua</li>
-					<li>Chênh lệch giao dịch = Số tiền hóa đơn - Số tiền thu được đã đối soát trong ngày</li>
+					<li>{intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.note1' })}</li>
+					<li>{intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.note2' })}</li>
 				</ul>
 			</div>
 
@@ -375,9 +410,11 @@ const HoaDonDienTuPage = () => {
 				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				okButtonProps={{ style: { display: 'none' } }}
-				cancelText='Đóng'
+				cancelText={intl.formatMessage({ id: 'global.button.dong' })}
 				width={1100}
-				title={`Thanh toán phiếu thu ${record?.identityCode ?? ''}`}
+				title={`${intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.thanh_toan_phieu_thu' })} ${
+					record?.identityCode ?? ''
+				}`}
 			>
 				<ThongTinThanhToan getData={getData} />
 			</ModalExpandable>

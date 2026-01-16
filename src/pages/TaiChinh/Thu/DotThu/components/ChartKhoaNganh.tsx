@@ -3,9 +3,10 @@ import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
 import { Segmented, Spin } from 'antd';
 import _ from 'lodash';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ChartKhoaNganh = () => {
+	const intl = useIntl();
 	const { dataKhoaNganhDotThu, loading } = useModel('thu.hoadon');
 	const [view, setView] = useState<string>('1');
 	const dataHienThi = _.groupBy(dataKhoaNganhDotThu, (item) => (view === '1' ? item.maNganh : item.maKhoaSinhVien));
@@ -19,15 +20,15 @@ const ChartKhoaNganh = () => {
 					<Segmented
 						value={view}
 						options={[
-							{ value: '1', label: 'Theo ngành' },
-							{ value: '2', label: 'Theo khóa' },
+							{ value: '1', label: intl.formatMessage({ id: 'thongtinthu.dotthu.theonganh' }) },
+							{ value: '2', label: intl.formatMessage({ id: 'thongtinthu.dotthu.theokhoa' }) },
 						]}
 						onChange={(val) => setView(val.toString())}
 						style={{ marginBottom: 8 }}
 					/>
 					<ColumnChart
 						height={320}
-						yLabel={['Số tiền']}
+						yLabel={[intl.formatMessage({ id: 'thongtinthu.dotthu.sotien' })]}
 						series={[
 							{
 								name: 'Đã thu',
@@ -35,7 +36,7 @@ const ChartKhoaNganh = () => {
 								color: 'var(--ant-success-color)',
 							},
 							{
-								name: 'Chưa thu',
+								name: intl.formatMessage({ id: 'thongtinthu.dotthu.chuathu' }),
 								data: gHienThi.map((item) =>
 									_.sumBy(item, (j) => (j.soTienPhaiThu ?? 0) - (j.soTienKhuyenMai ?? 0) - j.soTienDaThu),
 								),

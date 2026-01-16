@@ -4,10 +4,11 @@ import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Col, Empty, Form, Row, Space, message } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FormItemDongBoMucThu from './FormItem';
 
 const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean) => void; getData: () => void }) => {
+	const intl = useIntl();
 	const [form] = Form.useForm();
 	const { dongBoMucThuModel, getAllService, setLoading } = useModel('thu.mucthu');
 	const { visible, setVisible, getData } = props;
@@ -56,7 +57,7 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 		const hasDuplicates = maValues.some((item: any, index: number) => maValues.indexOf(item) !== index);
 
 		if (hasDuplicates) {
-			return message.error('Đang có mã trùng nhau, vui lòng kiểm tra lại!');
+			return message.error(intl.formatMessage({ id: 'thongtinthu.mucthu.dongbo.error_trung_ma' }));
 		} else {
 			return dongBoMucThuModel(recNamHoc?.ma ?? '', updatedMucThuList)
 				.then(() => {
@@ -69,20 +70,20 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 
 	return (
 		<ModalExpandable
-			title={`Đồng bộ dữ liệu mức thu ${recNamHoc?.ten}`}
+			title={`${intl.formatMessage({ id: 'thongtinthu.mucthu.dongbo.title' })} ${recNamHoc?.ten}`}
 			open={visible}
 			width={1000}
 			onCancel={() => setVisible(false)}
 			footer={null}
 		>
 			<Space wrap style={{ marginBottom: 12 }}>
-				Đồng bộ mức thu năm học:{' '}
+				{intl.formatMessage({ id: 'thongtinthu.mucthu.dongbo.label' })}:{' '}
 				<SelectNamHocMucThu
 					style={{ width: 200 }}
 					value={selectNamHoc?.ma}
 					onChange={(val) => setSelectNamHoc(danhSachNamHoc.find((item) => item.ma === val))}
 					selectMa
-					placeholder='Chọn năm học nguồn'
+					placeholder={intl.formatMessage({ id: 'thongtinthu.mucthu.dongbo.placeholder' })}
 				/>
 			</Space>
 
@@ -102,13 +103,16 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 
 					<div className='form-footer'>
 						<Button htmlType='submit' type='primary'>
-							Đồng bộ
+							{intl.formatMessage({ id: 'thongtinthu.mucthu.dongbo.submit' })}
 						</Button>
-						<Button onClick={() => setVisible(false)}>Hủy</Button>
+						<Button onClick={() => setVisible(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 					</div>
 				</Form>
 			) : (
-				<Empty style={{ marginTop: 32, marginBottom: 32 }} description={'Chưa chọn năm học'} />
+				<Empty
+					style={{ marginTop: 32, marginBottom: 32 }}
+					description={intl.formatMessage({ id: 'thongtinthu.mucthu.dongbo.placeholder' })}
+				/>
 			)}
 		</ModalExpandable>
 	);

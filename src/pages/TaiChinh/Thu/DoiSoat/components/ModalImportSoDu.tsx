@@ -4,12 +4,13 @@ import { resetFieldsForm } from '@/utils/utils';
 import { DownloadOutlined } from '@ant-design/icons';
 import { Button, Col, Form, Modal, Row } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ModalImportSoDu = (props: { visible: boolean; onCancel: () => void; onOk: () => void }) => {
 	const { visible, onCancel, onOk } = props;
 	const { formSubmiting, importSoDuSinhVienModel, exportDoiSoatModel } = useModel('thu.doisoat');
 	const [form] = Form.useForm();
+	const intl = useIntl();
 
 	useEffect(() => {
 		if (!visible) resetFieldsForm(form);
@@ -26,7 +27,7 @@ const ModalImportSoDu = (props: { visible: boolean; onCancel: () => void; onOk: 
 
 	return (
 		<Modal
-			title='Nhập danh sách sinh viên rút tiền'
+			title={intl.formatMessage({ id: 'thongtinthu.doisoat.import.title' })}
 			open={visible}
 			onCancel={onCancel}
 			footer={null}
@@ -34,32 +35,35 @@ const ModalImportSoDu = (props: { visible: boolean; onCancel: () => void; onOk: 
 			width={600}
 		>
 			<div className='fw500' style={{ marginBottom: 12 }}>
-				Thực hiện rút tiền, gạch số dư cho sinh viên theo danh sách. Tải tập tin mẫu, lựa chọn sinh viên cần rút tiền và
-				nhập số tiền cần rút cho từng sinh viên.
+				{intl.formatMessage({ id: 'thongtinthu.doisoat.import.description' })}
 			</div>
 
 			<Form form={form} layout='vertical' onFinish={onFinish}>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
-						<Form.Item name='file' label='Tập tin' rules={[...rules.fileRequired]}>
+						<Form.Item
+							name='file'
+							label={intl.formatMessage({ id: 'thongtinthu.doisoat.import.taptin' })}
+							rules={[...rules.fileRequired]}
+						>
 							<UploadFile drag />
 						</Form.Item>
 					</Col>
 
 					<Col span={24} style={{ textAlign: 'center', margin: '8px auto 12px' }}>
-						<i>Sử dụng tập dữ liệu mẫu để việc xử lý được thực hiện nhanh chóng và chính xác</i>
+						<i>{intl.formatMessage({ id: 'thongtinthu.doisoat.import.instruction' })}</i>
 						<br />
 						<Button icon={<DownloadOutlined />} type='link' onClick={() => exportDoiSoatModel()}>
-							Tải tập tin mẫu
+							{intl.formatMessage({ id: 'thongtinthu.doisoat.import.taifilemau' })}
 						</Button>
 					</Col>
 				</Row>
 
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						Thực hiện
+						{intl.formatMessage({ id: 'thongtinthu.doisoat.import.thuchien' })}
 					</Button>
-					<Button onClick={() => onCancel()}>Hủy</Button>
+					<Button onClick={() => onCancel()}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Modal>

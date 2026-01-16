@@ -19,12 +19,13 @@ import { CloseOutlined, DollarOutlined, PrinterOutlined } from '@ant-design/icon
 import { Tag } from 'antd';
 import { useEffect, useRef, useState } from 'react';
 import { useReactToPrint } from 'react-to-print';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import ConfirmHuyGiaoDich from '../../GiaoDich/components/ConfirmHuy';
 import ModalThanhToanNganHang from '../ThanhToanKTM/ModalThanhToanNganHang';
 import PrintBienLai from './PrintBienLai';
 
 const LichSuThanhToan = (props: { getData?: () => void }) => {
+	const intl = useIntl();
 	const { record: recHoaDon } = useModel('thu.hoadon');
 	const { getAllModel, loading, setRecord, record } = useModel('thu.giaodich');
 	const { record: recDotThu, getByIdModel: getDotThu } = useModel('thu.dotthu');
@@ -64,28 +65,28 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
 		{
-			title: 'Mã GD',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.lichsu.magd' }),
 			dataIndex: 'identityCode',
 			width: 120,
 			align: 'center',
 			filterType: 'string',
 		},
 		{
-			title: 'Phân loại',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.lichsu.phanloai' }),
 			dataIndex: 'type',
 			align: 'center',
 			width: 100,
 			render: (val: ETransactionType) => val && <Tag color={colorTransactionType[val]}>{transactionType[val]}</Tag>,
 		},
 		{
-			title: 'Số tiền',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.lichsu.sotien' }),
 			dataIndex: 'amount',
 			align: 'right',
 			width: 120,
 			render: (val) => `${inputFormat(val)} VND`,
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.lichsu.trangthai' }),
 			dataIndex: 'status',
 			width: 140,
 			align: 'center',
@@ -94,13 +95,13 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 			),
 		},
 		{
-			title: 'Hình thức',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.lichsu.hinhthuc' }),
 			dataIndex: 'paymentType',
 			width: 140,
 			render: (val: ETransactionPaymentType) => transactionPaymentLabel?.[val as ETransactionPaymentType] ?? '',
 		},
 		{
-			title: 'Thực hiện',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.lichsu.thuchien' }),
 			dataIndex: 'createdAt',
 			width: 120,
 			align: 'center',
@@ -108,7 +109,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 			render: (val) => val && dayjs(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
-			title: 'Hoàn thành',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.lichsu.hoanthanh' }),
 			dataIndex: 'transactionDate',
 			width: 120,
 			align: 'center',
@@ -116,14 +117,19 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 			render: (val) => val && dayjs(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
-			title: 'Ghi chú',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.ghichu' }),
 			dataIndex: 'ghiChu',
 			width: 120,
 			render: (val) => <ExpandText>{val}</ExpandText>,
 		},
-		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.lichsu.nguoithuchien' }),
+			dataIndex: 'manualUserFullname',
+			width: 120,
+			filterType: 'string',
+		},
+		{
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.thaotac' }),
 			width: 60,
 			align: 'center',
 			fixed: 'right',
@@ -132,7 +138,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 					<ButtonExtend
 						disabled={rec.status === ETransactionStatus.CANCEL}
 						icon={<CloseOutlined />}
-						tooltip='Hủy giao dịch'
+						tooltip={intl.formatMessage({ id: 'thongtinthu.hoadon.lichsu.huygd' })}
 						danger
 						type='link'
 						onClick={onDelete(rec)}
@@ -141,7 +147,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 					<ButtonExtend
 						disabled={rec.status !== ETransactionStatus.PENDING}
 						icon={<DollarOutlined />}
-						tooltip='Thanh toán KTM'
+						tooltip={intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.thanhtoanktm' })}
 						className='btn-success'
 						type='link'
 						onClick={onPay(rec)}
@@ -163,7 +169,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 					rowKey: (rec: GiaoDich.IRecord) => rec._id,
 					rowSelection: {
 						type: 'radio',
-						selectedRowKeys: [record?._id],
+						selectedRowKeys: record?._id ? [record._id] : [],
 						onChange: (selectedRowKeys: any[]) =>
 							setRecord(danhSach.find((item) => item._id === selectedRowKeys?.at(-1))),
 						columnWidth: 40,
@@ -177,10 +183,10 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 					icon={<PrinterOutlined />}
 					size='small'
 					disabled={!record?._id}
-					tooltip='In biên lai giao dịch do chuyên viên cập nhật'
+					tooltip={intl.formatMessage({ id: 'thongtinthu.hoadon.lichsu.tooltipinbienlai' })}
 					onClick={() => handlePrintBienLai()}
 				>
-					In biên lai
+					{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.inbienlai' })}
 				</ButtonExtend>
 			</TableStaticData>
 

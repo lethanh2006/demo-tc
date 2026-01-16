@@ -10,7 +10,7 @@ import { CloseOutlined, PlusOutlined } from '@ant-design/icons';
 import { Col, Modal, Popconfirm, Row, Table, Tag } from 'antd';
 import _ from 'lodash';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FormHoaDonChiTiet from './Form';
 
 const FormItemHoaDonChiTiet = (props: {
@@ -20,6 +20,7 @@ const FormItemHoaDonChiTiet = (props: {
 	getData?: () => void;
 	xemRutGonChiTiet?: boolean;
 }) => {
+	const intl = useIntl();
 	const { record: recHoaDon } = useModel('thu.hoadon');
 	const {
 		visibleForm,
@@ -96,27 +97,37 @@ const FormItemHoaDonChiTiet = (props: {
 
 	const columns: IColumn<HoaDon.IBillItem & { index: number }>[] = [
 		{
-			title: 'Nội dung',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.noidung' }),
 			dataIndex: 'ten',
 			width: 180,
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'Loại khoản thu',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.loaikhoanthu' }),
 			dataIndex: 'maKhoanThu',
 			width: 120,
 		},
 		{
-			title: 'Đơn giá',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.dongia' }),
 			dataIndex: 'unitAmount',
 			width: 120,
 			align: 'right',
 			render: (val, rec) => `${inputFormat(val)} VND${rec.unitLabel ? `/${rec.unitLabel}` : ''}`,
 		},
-		{ title: 'Hệ số', dataIndex: 'heSo', width: 50, align: 'center' },
-		{ title: 'SL', dataIndex: 'quantity', width: 45, align: 'center' },
 		{
-			title: 'Thành tiền',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.heso' }),
+			dataIndex: 'heSo',
+			width: 50,
+			align: 'center',
+		},
+		{
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.sl' }),
+			dataIndex: 'quantity',
+			width: 45,
+			align: 'center',
+		},
+		{
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.thanhtien' }),
 			dataIndex: 'amountDue',
 			width: 110,
 			align: 'right',
@@ -127,7 +138,7 @@ const FormItemHoaDonChiTiet = (props: {
 			),
 		},
 		{
-			title: 'Ưu đãi',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.uudai' }),
 			dataIndex: 'amountDiscount',
 			align: 'right',
 			width: 110,
@@ -139,7 +150,7 @@ const FormItemHoaDonChiTiet = (props: {
 			hide: !isThanhToan,
 		},
 		{
-			title: 'Đã thanh toán',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.dathanhtoan' }),
 			dataIndex: 'amountPaid',
 			align: 'right',
 			width: 110,
@@ -150,7 +161,7 @@ const FormItemHoaDonChiTiet = (props: {
 			),
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.dathanhtoan' }),
 			dataIndex: 'status',
 			align: 'center',
 			width: 120,
@@ -159,38 +170,38 @@ const FormItemHoaDonChiTiet = (props: {
 			// hide: !isThanhToan,
 		},
 		{
-			title: 'Ghi chú',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.ghichu' }),
 			dataIndex: 'ghiChu',
 			width: 120,
 			render: (val, rec) => (
 				<ExpandText>
-					{rec.tamThu ? <div>Tạm thu</div> : null}
+					{rec.tamThu ? <div>{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.tamthu' })}</div> : null}
 					{val ?? null}
 				</ExpandText>
 			),
 		},
 		{
-			title: 'Thời gian tạo',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.thoigiantao' }),
 			dataIndex: 'createdAt',
 			width: 120,
 			render: (val) => dayjs(val).format('HH:mm DD/MM/YYYY'),
 			hide: !isThanhToan,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.thaotac' }),
 			width: 60,
 			align: 'center',
 			fixed: 'right',
 			hide: !onChange,
 			render: (val, rec) => (
 				<Popconfirm
-					title='Xác nhận đóng mục chi tiết này?'
+					title={intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.xacnhandong' })}
 					onConfirm={() => onDelete(rec.index - 1, rec)}
 					disabled={rec.status === EMaTrangThaiThanhToan.DONG}
 					placement='topRight'
 				>
 					<ButtonExtend
-						tooltip='Đóng'
+						tooltip={intl.formatMessage({ id: 'global.button.dong' })}
 						icon={<CloseOutlined />}
 						danger
 						type='link'
@@ -206,7 +217,7 @@ const FormItemHoaDonChiTiet = (props: {
 			{!!onChange ? (
 				<Col span={24}>
 					<ButtonExtend size='small' type='primary' icon={<PlusOutlined />} onClick={() => setVisibleForm(true)}>
-						Thêm mới
+						{intl.formatMessage({ id: 'global.button.themmoi' })}
 					</ButtonExtend>
 				</Col>
 			) : null}
@@ -219,7 +230,7 @@ const FormItemHoaDonChiTiet = (props: {
 					loading={loading}
 					size='small'
 					otherProps={{
-						summary: (data: HoaDon.IBillItem[]) => {
+						summary: (data: readonly HoaDon.IBillItem[]) => {
 							const dataFiltered = data.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG);
 							const sumDue = _.sumBy(dataFiltered, (item) => item.amountDue);
 							const sumDiscount = _.sumBy(dataFiltered, (item) => item.amountDiscount);
@@ -228,7 +239,7 @@ const FormItemHoaDonChiTiet = (props: {
 								<Table.Summary fixed>
 									<Table.Summary.Row>
 										<Table.Summary.Cell index={0} colSpan={isThanhToan ? 7 : 6} align='center'>
-											<b>Tổng cộng</b>
+											<b>{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.tongcong' })}</b>
 										</Table.Summary.Cell>
 										<Table.Summary.Cell index={1} align='right'>
 											<b>{inputFormat(sumDue)} VND</b>
@@ -252,7 +263,7 @@ const FormItemHoaDonChiTiet = (props: {
 									type: 'checkbox',
 									selectedRowKeys: selectedIds ?? [],
 									preserveSelectedRowKeys: true,
-									onChange: (selectedRowKeys: string[]) => setSelectedIds(selectedRowKeys),
+									onChange: (selectedRowKeys: any[]) => setSelectedIds(selectedRowKeys),
 									getCheckboxProps: (rec: HoaDon.IBillItem) => ({
 										disabled: ![
 											EMaTrangThaiThanhToan.CHUA_THANH_TOAN,
@@ -261,7 +272,7 @@ const FormItemHoaDonChiTiet = (props: {
 									}),
 									columnWidth: 40,
 								}
-							: null,
+							: undefined,
 						pagination: false,
 						scroll: { y: 400 },
 					}}
@@ -272,7 +283,7 @@ const FormItemHoaDonChiTiet = (props: {
 				open={visibleForm}
 				onCancel={() => setVisibleForm(false)}
 				footer={null}
-				title='Thêm mới'
+				title={intl.formatMessage({ id: 'global.button.themmoi' })}
 				width={600}
 				maskClosable={false}
 			>

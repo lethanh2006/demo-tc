@@ -5,9 +5,10 @@ import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import dayjs from '@/utils/dayjs';
 import { Button, Modal } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ModalCongNoChiTiet = (props: { visible: boolean; setVisible: (val: boolean) => void }) => {
+	const intl = useIntl();
 	const { record: recHocKy } = useModel('daotao.hocky');
 	const { danhSach, selectedIds, setSelectedIds, thongKeDotThuChiTietModel, formSubmiting } = useModel('thu.dotthu');
 	const [ketThuc, setKetThuc] = useState<string>();
@@ -33,13 +34,13 @@ const ModalCongNoChiTiet = (props: { visible: boolean; setVisible: (val: boolean
 
 	const columns: IColumn<DotThu.IRecord>[] = [
 		{
-			title: 'Tên đợt thu',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.ten_dot_thu' }),
 			dataIndex: 'tenDot',
 			width: 200,
 			filterType: 'string',
 		},
 		{
-			title: 'Thời gian',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.thoi_gian' }),
 			width: 150,
 			align: 'center',
 			render: (val, rec) =>
@@ -49,18 +50,25 @@ const ModalCongNoChiTiet = (props: { visible: boolean; setVisible: (val: boolean
 						dayjs(rec.thoiGianKetThuc).format('HH:mm DD/MM/YYYY'),
 					].join(' - ')
 				) : (
-					<i style={{ color: 'red' }}>Chưa có thời gian</i>
+					<i style={{ color: 'red' }}>{intl.formatMessage({ id: 'thongtinthu.phieuthu.chua_co_thoi_gian' })}</i>
 				),
 		},
 	];
 
 	return (
-		<Modal open={visible} onCancel={onCancel} title='Xuất bảng công nợ chi tiết' width={800} footer={null}>
+		<Modal
+			open={visible}
+			onCancel={onCancel}
+			title={intl.formatMessage({ id: 'thongtinthu.phieuthu.congno.title' })}
+			width={800}
+			footer={null}
+		>
 			<div style={{ marginBottom: 12 }}>
-				Kỳ học: <span className='fw500'>{recHocKy?.ten ?? '--'}</span>
+				{intl.formatMessage({ id: 'thongtinthu.phieuthu.ky_hoc' })}:{' '}
+				<span className='fw500'>{recHocKy?.ten ?? '--'}</span>
 			</div>
 			<div style={{ marginBottom: 12 }}>
-				Thống kê tính đến thời điểm{' '}
+				{intl.formatMessage({ id: 'thongtinthu.phieuthu.congno.thong_ke_den' })}{' '}
 				<MyDatePicker
 					value={ketThuc as any}
 					onChange={(val) => setKetThuc(val as any)}
@@ -71,7 +79,7 @@ const ModalCongNoChiTiet = (props: { visible: boolean; setVisible: (val: boolean
 			</div>
 
 			<div className='fw500' style={{ marginBottom: 8 }}>
-				Chọn các đợt thu cần thống kê
+				{intl.formatMessage({ id: 'thongtinthu.phieuthu.chon_dot_thu' })}
 			</div>
 			<TableStaticData
 				columns={columns}
@@ -86,19 +94,21 @@ const ModalCongNoChiTiet = (props: { visible: boolean; setVisible: (val: boolean
 					rowSelection: {
 						type: 'checkbox',
 						selectedRowKeys: selectedIds ?? [],
-						onChange: (selectedRowKeys: string[]) => setSelectedIds(selectedRowKeys),
+						onChange: (selectedRowKeys) => setSelectedIds(selectedRowKeys as string[]),
 						columnWidth: 40,
 					},
 				}}
 			>
-				<div>Đã chọn {selectedIds?.length ?? 0} đợt thu</div>
+				<div>
+					{intl.formatMessage({ id: 'thongtinthu.phieuthu.congno.da_chon' }, { val: selectedIds?.length ?? 0 })}
+				</div>
 			</TableStaticData>
 
 			<div className='form-footer'>
 				<Button type='primary' disabled={!selectedIds?.length} loading={formSubmiting} onClick={onExport}>
-					Xác nhận
+					{intl.formatMessage({ id: 'global.button.xacnhan' })}
 				</Button>
-				<Button onClick={onCancel}>Hủy</Button>
+				<Button onClick={onCancel}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 			</div>
 		</Modal>
 	);

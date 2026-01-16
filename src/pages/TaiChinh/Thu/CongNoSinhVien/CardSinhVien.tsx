@@ -9,12 +9,13 @@ import { inputFormat } from '@/utils/utils';
 import { CloseOutlined, EditOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { Popconfirm, Tabs, Tag } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import GiaoDichPage from '../GiaoDich';
 import ThongTinThanhToan from '../HoaDon/ThanhToan/ThongTinThanhToan';
 import Form from '../HoaDon/components/Form';
 
 const CardSinhVien = () => {
+	const intl = useIntl();
 	const { record: recSinhVien } = useModel('daotao.sinhvien');
 	const { getModel, page, limit, handleEdit, deleteModel, setRecord, record: recHoaDon } = useModel('thu.hoadon');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
@@ -29,20 +30,20 @@ const CardSinhVien = () => {
 
 	const columns: IColumn<HoaDon.IRecord>[] = [
 		{
-			title: 'Mã HĐ',
+			title: intl.formatMessage({ id: 'thongtinthu.congno.mahd' }),
 			dataIndex: 'identityCode',
 			align: 'center',
 			filterType: 'string',
 			width: 120,
 		},
 		{
-			title: 'Đợt thu',
+			title: intl.formatMessage({ id: 'thongtinthu.congno.dotthu' }),
 			dataIndex: 'idDotThu',
 			width: 180,
 			render: (val, rec) => rec.dotThu?.tenDot,
 		},
 		{
-			title: 'Loại khoản thu',
+			title: intl.formatMessage({ id: 'thongtinthu.congno.loaikhoanthu' }),
 			width: 280,
 			render: (val, rec) => (
 				<ExpandText>
@@ -51,7 +52,7 @@ const CardSinhVien = () => {
 			),
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinthu.congno.trangthai' }),
 			dataIndex: 'status',
 			align: 'center',
 			width: 150,
@@ -64,7 +65,7 @@ const CardSinhVien = () => {
 			})),
 		},
 		{
-			title: 'Số tiền phải thu',
+			title: intl.formatMessage({ id: 'thongtinthu.congno.sotienphaithu' }),
 			width: 120,
 			align: 'right',
 			render: (val, rec) => {
@@ -75,7 +76,7 @@ const CardSinhVien = () => {
 			},
 		},
 		{
-			title: 'Số tiền đã thu',
+			title: intl.formatMessage({ id: 'thongtinthu.congno.sotiendathu' }),
 			width: 120,
 			align: 'right',
 			render: (val, rec) => {
@@ -86,21 +87,21 @@ const CardSinhVien = () => {
 			},
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.congno.thaotac' }),
 			align: 'center',
 			width: 120,
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
 					<ButtonExtend
-						tooltip='Thông tin thanh toán'
+						tooltip={intl.formatMessage({ id: 'thongtinthu.congno.thongtinthanhtoan' })}
 						onClick={() => handleDetail(rec)}
 						type='link'
 						className='text-success'
 						icon={<UnorderedListOutlined />}
 					/>
 					<ButtonExtend
-						tooltip='Chỉnh sửa'
+						tooltip={intl.formatMessage({ id: 'global.button.chinhsua' })}
 						onClick={() => handleEdit(rec)}
 						type='link'
 						icon={<EditOutlined />}
@@ -112,18 +113,17 @@ const CardSinhVien = () => {
 						placement='topRight'
 						title={
 							<>
-								Bạn có chắc chắn muốn đóng phiếu thu này?
+								{intl.formatMessage({ id: 'thongtinthu.congno.confirmdong' })}
 								<br />
-								Lưu ý: Nếu phiếu thu đã thanh toán (đủ hoặc một phần), thì số tiền thanh toán sẽ được <b>
-									Hoàn trả
-								</b>{' '}
-								lại
+								{intl.formatMessage({ id: 'thongtinthu.congno.luuydong' })}{' '}
+								<b>{intl.formatMessage({ id: 'thongtinthu.congno.hoantra' })}</b>{' '}
+								{intl.formatMessage({ id: 'thongtinthu.congno.lai' })}
 							</>
 						}
 						disabled={rec.status === EMaTrangThaiThanhToan.DONG}
 					>
 						<ButtonExtend
-							tooltip='Đóng'
+							tooltip={intl.formatMessage({ id: 'global.button.dong' })}
 							danger
 							type='link'
 							icon={<CloseOutlined />}
@@ -138,8 +138,16 @@ const CardSinhVien = () => {
 	return (
 		<>
 			<Tabs activeKey={tabActive} onChange={(tab) => setTabActive(tab)}>
-				<Tabs.TabPane key='1' tab={<span style={{ fontSize: 16 }}>Danh sách phiếu thu</span>} />
-				<Tabs.TabPane key='2' tab={<span style={{ fontSize: 16 }}>Lịch sử giao dịch</span>} />
+				<Tabs.TabPane
+					key='1'
+					tab={
+						<span style={{ fontSize: 16 }}>{intl.formatMessage({ id: 'thongtinthu.congno.danhsachphieuthu' })}</span>
+					}
+				/>
+				<Tabs.TabPane
+					key='2'
+					tab={<span style={{ fontSize: 16 }}>{intl.formatMessage({ id: 'thongtinthu.congno.lichsugiaodich' })}</span>}
+				/>
 			</Tabs>
 
 			{tabActive === '1' ? (
@@ -152,7 +160,7 @@ const CardSinhVien = () => {
 						hideCard
 						dependencies={[page, limit, recSinhVien?.ssoId]}
 						modelName='thu.hoadon'
-						title='Phiếu thu'
+						title={intl.formatMessage({ id: 'thongtinthu.congno.phieuthu' })}
 						Form={Form}
 						formProps={{ getData }}
 						widthDrawer={1100}
@@ -162,9 +170,9 @@ const CardSinhVien = () => {
 						open={visibleModal}
 						onCancel={() => setVisibleModal(false)}
 						okButtonProps={{ style: { display: 'none' } }}
-						cancelText='Đóng'
+						cancelText={intl.formatMessage({ id: 'global.button.dong' })}
 						width={1100}
-						title={`Thanh toán phiếu thu ${recHoaDon?.identityCode ?? ''}`}
+						title={`${intl.formatMessage({ id: 'thongtinthu.congno.thanhtoanphieuthu' })} ${recHoaDon?.identityCode ?? ''}`}
 					>
 						<ThongTinThanhToan getData={getData} />
 					</ModalExpandable>

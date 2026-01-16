@@ -7,10 +7,11 @@ import { ELoaiMucPhiSlink, loaiDinhKyMucPhi, type ELoaiDinhKyMucPhi } from '@/se
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Popconfirm, Space } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import Form from './components/Form';
 
 const MucThuHocPhiPage = () => {
+	const intl = useIntl();
 	const { page, limit, handleEdit, deleteModel, getModel } = useModel('slink.mucthu');
 	const { record: recNamHoc, danhSach: danhSachNamHoc, setRecord: setNamHoc } = useModel('daotao.namhoc');
 
@@ -18,18 +19,18 @@ const MucThuHocPhiPage = () => {
 
 	const columns: IColumn<MucThuSlink.IRecord>[] = [
 		{
-			title: 'Nội dung',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.noidung' }),
 			dataIndex: 'ten',
 			width: 200,
 			filterType: 'string',
 		},
 		{
-			title: 'Mức thu',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.mucthu' }),
 			dataIndex: 'tenMucThu',
 			width: 150,
 		},
 		{
-			title: 'Đơn giá',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.dongia' }),
 			dataIndex: 'unitAmount',
 			align: 'right',
 			width: 120,
@@ -37,25 +38,35 @@ const MucThuHocPhiPage = () => {
 			render: (val, rec) => val && `${inputFormat(val)} ${rec.currency}`,
 		},
 		{
-			title: 'Định kỳ',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.dinhky' }),
 			dataIndex: ['cauHinh', 'loaiDinhKy'],
 			width: 120,
 			render: (val: ELoaiDinhKyMucPhi) => val && loaiDinhKyMucPhi[val],
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
 			render: (rec) => (
 				<>
-					<ButtonExtend tooltip='Chỉnh sửa' onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} />
+					<ButtonExtend
+						tooltip={intl.formatMessage({ id: 'global.button.chinhsua' })}
+						onClick={() => handleEdit(rec)}
+						type='link'
+						icon={<EditOutlined />}
+					/>
 					<Popconfirm
 						onConfirm={() => deleteModel(rec._id, getData)}
-						title='Bạn có chắc chắn muốn mức thu ký túc xá này?'
+						title={intl.formatMessage({ id: 'thongtinthu.mucthu.kytucxa.confirm' })}
 						placement='topRight'
 					>
-						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+						<ButtonExtend
+							tooltip={intl.formatMessage({ id: 'global.button.xoa' })}
+							danger
+							type='link'
+							icon={<DeleteOutlined />}
+						/>
 					</Popconfirm>
 				</>
 			),
@@ -69,7 +80,7 @@ const MucThuHocPhiPage = () => {
 				params={{ maNamHoc: recNamHoc?.ma, loai: ELoaiMucPhiSlink.KTX }}
 				dependencies={[page, limit, recNamHoc?.ma]}
 				modelName='slink.mucthu'
-				title='Chính sách ký túc xá'
+				title={intl.formatMessage({ id: 'thongtinthu.mucthu.kytucxa.chinhsach' })}
 				Form={Form}
 				widthDrawer={800}
 				deleteMany

@@ -11,34 +11,35 @@ import type { HoaDon } from '@/services/TaiChinh/Thu/HoaDon/typing';
 import dayjs from '@/utils/dayjs';
 import { inputFormat, numberToVietnameseWords } from '@/utils/utils';
 import { Button, Card, Collapse, Descriptions, Empty, Tag } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ChiTietHoaDonDienTu = () => {
 	const { record, setVisibleForm } = useModel('thu.hoadon');
+	const intl = useIntl();
 
 	const columns: IColumn<HoaDon.TInvoiceDetails>[] = [
 		{
-			title: 'Tên dịch vụ',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.ten_dich_vu' }),
 			dataIndex: 'Description',
 			width: 250,
 			filterType: 'string',
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'ĐVT',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.dvt' }),
 			dataIndex: 'UnitName',
 			width: 60,
 			align: 'center',
 		},
 		{
-			title: 'SL',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.sl' }),
 			align: 'center',
 			dataIndex: 'Quantity',
 			width: 60,
 			sortable: true,
 		},
 		{
-			title: 'Đơn giá',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.don_gia' }),
 			dataIndex: 'Amount',
 			align: 'right',
 			width: 120,
@@ -47,7 +48,7 @@ const ChiTietHoaDonDienTu = () => {
 			sortable: true,
 		},
 		{
-			title: 'Thành tiền',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.thanh_tien' }),
 			dataIndex: 'AmountOC',
 			width: 120,
 			render: (val) => `${inputFormat(val?.toFixed(2))} VNĐ`,
@@ -59,27 +60,27 @@ const ChiTietHoaDonDienTu = () => {
 
 	const columnsTrucTiep: IColumn<HoaDon.TOriginalInvoiceDetail>[] = [
 		{
-			title: 'Tên dịch vụ',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.ten_dich_vu' }),
 			dataIndex: 'ItemName',
 			width: 250,
 			filterType: 'string',
 			render: (val) => <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'ĐVT',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.dvt' }),
 			dataIndex: 'UnitName',
 			width: 60,
 			align: 'center',
 		},
 		{
-			title: 'SL',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.sl' }),
 			align: 'center',
 			dataIndex: 'Quantity',
 			width: 60,
 			sortable: true,
 		},
 		{
-			title: 'Đơn giá',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.don_gia' }),
 			dataIndex: 'Amount',
 			align: 'right',
 			width: 120,
@@ -88,7 +89,7 @@ const ChiTietHoaDonDienTu = () => {
 			sortable: true,
 		},
 		{
-			title: 'Thành tiền',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.thanh_tien' }),
 			dataIndex: 'AmountOC',
 			width: 120,
 			render: (val) => `${inputFormat(val?.toFixed(2))} VNĐ`,
@@ -97,7 +98,7 @@ const ChiTietHoaDonDienTu = () => {
 			sortable: true,
 		},
 		{
-			title: 'Thuế GTGT',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.thue_gtgt' }),
 			width: 200,
 			children: [
 				{
@@ -107,7 +108,7 @@ const ChiTietHoaDonDienTu = () => {
 					width: 60,
 				},
 				{
-					title: 'Thành tiền',
+					title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.thanh_tien' }),
 					dataIndex: 'VATAmount',
 					width: 120,
 					render: (val) => val && `${inputFormat(val?.toFixed(2))} VNĐ`,
@@ -124,17 +125,25 @@ const ChiTietHoaDonDienTu = () => {
 	};
 
 	return (
-		<Card title='Chi tiết hóa đơn điện tử'>
+		<Card title={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.title' })}>
 			<Descriptions
 				column={{ xs: 1, sm: 1, md: 2 }}
 				bordered
 				style={{ marginBottom: 18 }}
-				title='Thông tin người nộp tiền'
+				title={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.thong_tin_nguoi_nop' })}
 			>
-				<Descriptions.Item label='Mã SV/CCCD'>{record?.userCode ?? '--'}</Descriptions.Item>
-				<Descriptions.Item label='Họ tên'>{record?.userFullname ?? '--'}</Descriptions.Item>
-				<Descriptions.Item label='Số điện thoại'>{record?.userPhone ?? '--'}</Descriptions.Item>
-				<Descriptions.Item label='Email'>{record?.userEmail ?? '--'}</Descriptions.Item>
+				<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.ma_sv' })}>
+					{record?.userCode ?? '--'}
+				</Descriptions.Item>
+				<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.ho_ten' })}>
+					{record?.userFullname ?? '--'}
+				</Descriptions.Item>
+				<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.so_dien_thoai' })}>
+					{record?.userPhone ?? '--'}
+				</Descriptions.Item>
+				<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.email' })}>
+					{record?.userEmail ?? '--'}
+				</Descriptions.Item>
 			</Descriptions>
 
 			{record?.thongTinHoaDon?.length ? (
@@ -145,7 +154,8 @@ const ChiTietHoaDonDienTu = () => {
 							key={index}
 							header={
 								<>
-									Hóa đơn số {index + 1} ({item?.loaiXuatHoaDon}){' '}
+									{intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.hoa_don_so' })} {index + 1} (
+									{item?.loaiXuatHoaDon}){' '}
 									<Tag color={colorTrangThaiHoaDonDienTu[item?.trangThaiHoaDon as ETrangThaiHoaDonDienTu]}>
 										{item?.trangThaiHoaDon ?? '--'}
 									</Tag>
@@ -153,16 +163,24 @@ const ChiTietHoaDonDienTu = () => {
 							}
 						>
 							<Descriptions size='small'>
-								<Descriptions.Item label='Ngày xuất hóa đơn'>
+								<Descriptions.Item
+									label={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.ngay_xuat_hd' })}
+								>
 									{item?.ngayDoiSoat ? dayjs(item.ngayDoiSoat, 'DD-MM-YYYY').format('DD/MM/YYYY') : '--'}
 								</Descriptions.Item>
-								<Descriptions.Item label='Số hóa đơn'>{item?.soHoaDon ?? '--'}</Descriptions.Item>
+								<Descriptions.Item
+									label={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.so_hoa_don' })}
+								>
+									{item?.soHoaDon ?? '--'}
+								</Descriptions.Item>
 								{/* <Descriptions.Item label='Seri hóa đơn'>{item?.dataJson?.InvSeries ?? '--'}</Descriptions.Item> */}
-								<Descriptions.Item label='Mã giao dịch'>
+								<Descriptions.Item
+									label={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.ma_giao_dich' })}
+								>
 									{item?.transactionID ? (
 										<a
 											href='#!'
-											title='Xem chi tiết'
+											title={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.xem_chi_tiet' })}
 											onClick={(e) => {
 												e.preventDefault();
 												handleXemChiTiet(item.transactionID);
@@ -176,15 +194,21 @@ const ChiTietHoaDonDienTu = () => {
 								</Descriptions.Item>
 
 								{item.loaiXuatHoaDon === ELoaiXuatHoaDonDienTu.NHAP ? (
-									<Descriptions.Item label='Thuế'>
+									<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.thue' })}>
 										<b>{item?.dataJson?.VATRate > 0 ? `${item?.dataJson?.VATRate} %` : 'KTC'}</b>
 									</Descriptions.Item>
 								) : null}
-								<Descriptions.Item label='Tổng tiền'>
+								<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.tong_tien' })}>
 									<b>{inputFormat(item?.tongTien ?? 0)} VNĐ</b>
 								</Descriptions.Item>
-								<Descriptions.Item label='Bằng chữ' span={2}>
-									<b>{numberToVietnameseWords(item?.tongTien ?? 0, true)} Đồng</b>
+								<Descriptions.Item
+									label={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.bang_chu' })}
+									span={2}
+								>
+									<b>
+										{numberToVietnameseWords(item?.tongTien ?? 0, true)}{' '}
+										{intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.dong' })}
+									</b>
 								</Descriptions.Item>
 							</Descriptions>
 
@@ -204,11 +228,11 @@ const ChiTietHoaDonDienTu = () => {
 					))}
 				</Collapse>
 			) : (
-				<Empty description='Không có thông tin hóa đơn' />
+				<Empty description={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.khong_co_thong_tin' })} />
 			)}
 
 			<div className='form-footer'>
-				<Button onClick={() => setVisibleForm(false)}>Đóng</Button>
+				<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 			</div>
 		</Card>
 	);

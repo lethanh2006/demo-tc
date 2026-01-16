@@ -7,7 +7,7 @@ import { inputFormat } from '@/utils/utils';
 import { CheckOutlined, ExportOutlined, EyeOutlined, ImportOutlined, SearchOutlined } from '@ant-design/icons';
 import { Card, Modal } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import GiaoDichPage from '../GiaoDich';
 import ConfirmGachSoDu from './components/ConfirmGachSoDu';
 import ModalImportSoDu from './components/ModalImportSoDu';
@@ -33,6 +33,7 @@ const DoiSoatThanhToanPage = () => {
 	const [visibleKiemTra, setVisibleKiemTra] = useState<boolean>(false);
 	const { record: recKhoa } = useModel('daotao.khoasinhvien');
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
+	const intl = useIntl();
 
 	const getData = () => {
 		getModel(undefined, [
@@ -57,25 +58,25 @@ const DoiSoatThanhToanPage = () => {
 
 	const columns: IColumn<DoiSoatThanhToan.IBalance>[] = [
 		{
-			title: 'Mã SV/CCCD',
+			title: intl.formatMessage({ id: 'thongtinthu.doisoat.masvcccd' }),
 			dataIndex: 'userCode',
 			width: 120,
 			filterType: 'string',
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongtinthu.doisoat.hoten' }),
 			dataIndex: 'userFullname',
 			width: 160,
 			filterType: 'string',
 		},
 		{
-			title: 'Lớp',
+			title: intl.formatMessage({ id: 'thongtinthu.doisoat.lop' }),
 			dataIndex: 'userLopHanhChinh',
 			width: 120,
 			filterType: 'string',
 		},
 		{
-			title: 'Số dư hiện tại',
+			title: intl.formatMessage({ id: 'thongtinthu.doisoat.soduhientai' }),
 			dataIndex: 'balance',
 			align: 'right',
 			width: 140,
@@ -84,19 +85,19 @@ const DoiSoatThanhToanPage = () => {
 			render: (val) => val && `${inputFormat(val)} VND`,
 		},
 		{
-			title: 'Khóa',
+			title: intl.formatMessage({ id: 'thongtinthu.doisoat.khoa' }),
 			dataIndex: 'userMaKhoaSinhVien',
 			width: 120,
 			filterType: 'string',
 		},
 		{
-			title: 'Ngành',
+			title: intl.formatMessage({ id: 'thongtinthu.doisoat.nganh' }),
 			dataIndex: 'userMaNganh',
 			width: 160,
 			filterType: 'string',
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.doisoat.thaotac' }),
 			width: 90,
 			align: 'center',
 			fixed: 'right',
@@ -112,14 +113,14 @@ const DoiSoatThanhToanPage = () => {
 						}}
 						type='link'
 						icon={<CheckOutlined />}
-						tooltip='Gạch số dư'
+						tooltip={intl.formatMessage({ id: 'thongtinthu.doisoat.gachsodu' })}
 					/>
 
 					<ButtonExtend
 						onClick={() => handleView(rec)}
 						type='link'
 						icon={<EyeOutlined />}
-						tooltip='Lịch sử giao dịch'
+						tooltip={intl.formatMessage({ id: 'thongtinthu.doisoat.lichsugiaodich' })}
 					/>
 				</>
 			),
@@ -127,7 +128,7 @@ const DoiSoatThanhToanPage = () => {
 	];
 
 	return (
-		<Card title='Đối soát số dư'>
+		<Card title={intl.formatMessage({ id: 'thongtinthu.doisoat.title' })}>
 			<FilterKhoaNganh notDefault={true} />
 
 			<TableBase
@@ -136,10 +137,10 @@ const DoiSoatThanhToanPage = () => {
 				dependencies={[page, limit, recKhoa?.ma, recNganh?.ma]}
 				buttons={{ create: false }}
 				modelName='thu.doisoat'
-				title='Đối soát số dư'
+				title={intl.formatMessage({ id: 'thongtinthu.doisoat.title' })}
 				rowSelection
 				hideCard
-				otherProps={{ getData, rowKey: (rec: DoiSoatThanhToan.IBalance) => rec?.userSsoId }}
+				otherProps={{ rowKey: (rec: DoiSoatThanhToan.IBalance) => rec?.userSsoId }}
 				detailRow={{ getCheckboxProps: (rec: DoiSoatThanhToan.IBalance) => ({ disabled: rec?.balance === 0 }) }}
 				otherButtons={[
 					<ButtonExtend
@@ -149,10 +150,10 @@ const DoiSoatThanhToanPage = () => {
 						onClick={() => exportDoiSoatModel()}
 						loading={loading}
 					>
-						Xuất dữ liệu
+						{intl.formatMessage({ id: 'thongtinthu.doisoat.xuatdulieu' })}
 					</ButtonExtend>,
 					<ButtonExtend key='import' icon={<ImportOutlined />} notHideText onClick={() => setVisibleImport(true)}>
-						Gạch số dư hàng loạt
+						{intl.formatMessage({ id: 'thongtinthu.doisoat.gachsoduhangloat' })}
 					</ButtonExtend>,
 					<ButtonExtend
 						key='so_du'
@@ -162,13 +163,16 @@ const DoiSoatThanhToanPage = () => {
 						icon={<CheckOutlined />}
 						onClick={() => setVisibleHoanTien(true)}
 					>
-						Gạch số dư {!!selectedIds?.length && `(${selectedIds?.length})`}
+						{intl.formatMessage(
+							{ id: 'thongtinthu.doisoat.gachsoducount' },
+							{ count: !!selectedIds?.length ? selectedIds?.length : '' },
+						)}
 					</ButtonExtend>,
 					<ButtonExtend
 						key='kiem_tra'
 						icon={<SearchOutlined />}
 						onClick={() => setVisibleKiemTra(true)}
-						tooltip='Kiểm tra số dư'
+						tooltip={intl.formatMessage({ id: 'thongtinthu.doisoat.kiemtrasodu' })}
 					/>,
 				]}
 			/>
@@ -178,7 +182,7 @@ const DoiSoatThanhToanPage = () => {
 					open={visibleForm}
 					onCancel={() => setVisibleForm(false)}
 					okButtonProps={{ hidden: true }}
-					cancelText='Đóng'
+					cancelText={intl.formatMessage({ id: 'global.button.dong' })}
 					width={1000}
 					style={{ padding: 0 }}
 				>

@@ -2,7 +2,7 @@ import useCheckAccess from '@/hooks/useCheckAccess';
 import type { DotThu } from '@/services/TaiChinh/Thu/DotThu/typings';
 import { Select } from 'antd';
 import React, { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const SelectDotThu = (props: {
 	value?: string;
@@ -19,6 +19,7 @@ const SelectDotThu = (props: {
 	const { danhSach, getAllModel, loading, setDanhSach } = useModel('thu.dotthu');
 	const { record: recPhanVung } = useModel('core.phanvunguser');
 	const allPhanVung = useCheckAccess('tai-chinh|all-partition');
+	const intl = useIntl();
 
 	useEffect(() => {
 		const temp = condition ?? {};
@@ -47,7 +48,7 @@ const SelectDotThu = (props: {
 			style={style}
 			showSearch
 			optionFilterProp='label'
-			placeholder='Chọn đợt thu'
+			placeholder={intl.formatMessage({ id: 'thongtinthu.dotthu.chondotthu' })}
 			showArrow
 		/>
 	);

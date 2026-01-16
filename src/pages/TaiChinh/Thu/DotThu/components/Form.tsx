@@ -10,12 +10,13 @@ import rules from '@/utils/rules';
 import { blobToBase64, resetFieldsForm } from '@/utils/utils';
 import { Button, Checkbox, Col, Form, Input, Row } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectKhoanThu from '../../KhoanThu/components/Select';
 import SelectMucThu from '../../MucThu/components/Select';
 import SelectNguonThu from '../../NguonThu/components/Select';
 
 const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData?: () => void }) => {
+	const intl = useIntl();
 	const [form] = Form.useForm();
 	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm, setRecord, setEdit } =
 		useModel('thu.dotthu');
@@ -76,18 +77,26 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 		<Form onFinish={onFinish} form={form} layout='vertical'>
 			<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 				<Col span={24}>
-					<Form.Item name='tenDot' label='Tên đợt thu' rules={[...rules.required, ...rules.text, ...rules.length(150)]}>
-						<Input placeholder='Nhập tên đợt thu' />
+					<Form.Item
+						name='tenDot'
+						label={intl.formatMessage({ id: 'thongtinthu.dotthu.ten' })}
+						rules={[...rules.required, ...rules.text, ...rules.length(150)]}
+					>
+						<Input placeholder={intl.formatMessage({ id: 'thongtinthu.dotthu.nhapten' })} />
 					</Form.Item>
 				</Col>
 
 				<Col span={24} md={12}>
-					<Form.Item name='maHocKy' label='Kỳ học' rules={[...rules.required]}>
+					<Form.Item
+						name='maHocKy'
+						label={intl.formatMessage({ id: 'thongtinthu.dotthu.kyhoc' })}
+						rules={[...rules.required]}
+					>
 						<SelectHocKy selectMa />
 					</Form.Item>
 				</Col>
 				<Col span={24} md={12}>
-					<Form.Item name='thoiGian' label='Thời gian thu'>
+					<Form.Item name='thoiGian' label={intl.formatMessage({ id: 'thongtinthu.dotthu.thoigianthu' })}>
 						<MyDateRangePicker
 							showTime={{ showHour: true, showMinute: true, minuteStep: 15 }}
 							format='HH:mm DD/MM/YYYY'
@@ -97,7 +106,7 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 				</Col>
 
 				<Col span={24}>
-					<Form.Item name='danhSachMaNguonThu' label='Nguồn thu'>
+					<Form.Item name='danhSachMaNguonThu' label={intl.formatMessage({ id: 'thongtinthu.dotthu.nguonthu' })}>
 						<SelectNguonThu
 							multiple
 							selectMa
@@ -110,7 +119,7 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 				</Col>
 
 				<Col span={24}>
-					<Form.Item name='danhSachMaKhoanThu' label='Loại khoản thu'>
+					<Form.Item name='danhSachMaKhoanThu' label={intl.formatMessage({ id: 'thongtinthu.dotthu.loaikhoanthu' })}>
 						<SelectKhoanThu
 							multiple
 							selectMa
@@ -123,20 +132,24 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 					</Form.Item>
 				</Col>
 				<Col span={24}>
-					<Form.Item name='danhSachMaMucThu' label='Mức thu'>
+					<Form.Item name='danhSachMaMucThu' label={intl.formatMessage({ id: 'thongtinthu.dotthu.mucthu' })}>
 						<SelectMucThu multiple selectMa filters={{ khoanThus: danhSachMaKhoanThu }} hasCreate={false} allowClear />
 					</Form.Item>
 				</Col>
 
 				<Col span={24} md={12}>
-					<Form.Item name='kenhThanhToanId' label='Hình thức thanh toán KTM' rules={[...rules.required]}>
+					<Form.Item
+						name='kenhThanhToanId'
+						label={intl.formatMessage({ id: 'thongtinthu.dotthu.hinhthucktm' })}
+						rules={[...rules.required]}
+					>
 						<SelectHinhThucThanhToan />
 					</Form.Item>
 				</Col>
 				<Col span={24} md={12}>
 					<Form.Item
 						name='dataPartitionCode'
-						label='Phân vùng dữ liệu'
+						label={intl.formatMessage({ id: 'thongtinthu.dotthu.phanvung' })}
 						rules={allPhanVung ? undefined : [...rules.required]}
 					>
 						{allPhanVung ? <SelectPhanVungDuLieu hideAll allowClear /> : <SelectPhanVungCuaToi hideAll hasDefault />}
@@ -145,16 +158,18 @@ const FormDotThu = (props: { afterAddNew: (rec: DotThu.IRecord) => void; getData
 
 				<Col span={24} md={12}>
 					<Form.Item name='suDungVi' label='' valuePropName='checked'>
-						<Checkbox>Cho phép sinh viên sử dụng số dư ví để thanh toán?</Checkbox>
+						<Checkbox>{intl.formatMessage({ id: 'thongtinthu.dotthu.chophepsudungvi' })}</Checkbox>
 					</Form.Item>
 				</Col>
 			</Row>
 
 			<div className='form-footer'>
 				<Button loading={formSubmiting} htmlType='submit' type='primary'>
-					{!edit ? 'Thêm mới ' : 'Lưu lại'}
+					{!edit
+						? intl.formatMessage({ id: 'global.button.themmoi' })
+						: intl.formatMessage({ id: 'global.button.luulai' })}
 				</Button>
-				<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+				<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 			</div>
 		</Form>
 	);

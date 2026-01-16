@@ -7,10 +7,11 @@ import { ExportOutlined } from '@ant-design/icons';
 import { Col, Empty, Row, Select, Space, Spin } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import ChartKhoaNganh from './ChartKhoaNganh';
 
 const TabTongQuanDotThu = () => {
+	const intl = useIntl();
 	const { record: recDotThu } = useModel('thu.dotthu');
 	const {
 		thongKeDotThuModel,
@@ -56,12 +57,12 @@ const TabTongQuanDotThu = () => {
 						options={dsNganh.map((item) => ({
 							key: item.maNganh,
 							value: item.maNganh,
-							label: `${item.tenNganh ?? 'Không xác định'} - ${item.maNganh ?? ''}`,
+							label: `${item.tenNganh ?? intl.formatMessage({ id: 'thongtinthu.dotthu.khongxacdinh' })} - ${item.maNganh ?? ''}`,
 						}))}
 						onChange={(val) => setSelectNganh(val)}
 						allowClear
 						showSearch
-						placeholder='Lọc theo ngành đào tạo'
+						placeholder={intl.formatMessage({ id: 'thongtinthu.dotthu.locnganh' })}
 					/>
 					<Select
 						style={{ width: 200 }}
@@ -69,26 +70,30 @@ const TabTongQuanDotThu = () => {
 						options={dsKhoa.map((item) => ({
 							key: item.maKhoaSinhVien,
 							value: item.maKhoaSinhVien,
-							label: item.tenKhoaSinhVien ?? 'Không xác định',
+							label: item.tenKhoaSinhVien ?? intl.formatMessage({ id: 'thongtinthu.dotthu.khongxacdinh' }),
 						}))}
 						onChange={(val) => setSelectKhoa(val)}
 						allowClear
 						showSearch
-						placeholder='Lọc theo khóa sinh viên'
+						placeholder={intl.formatMessage({ id: 'thongtinthu.dotthu.lockhoa' })}
 					/>
 					<ButtonExtend loading={loading} onClick={() => onExportThongKeDotThu()} icon={<ExportOutlined />}>
-						Xuất dữ liệu
+						{intl.formatMessage({ id: 'global.button.xuatdulieu' })}
 					</ButtonExtend>
 				</Space>
 			</Col>
 
 			<Col span={24}>
-				Tổng thành tiền: <b>{tienVietNam(datathongKeDotThu?.totalAmountDue ?? 0)}</b> Tổng ưu đãi:{' '}
-				<b>{tienVietNam(datathongKeDotThu?.totalAmountDiscount ?? 0)}</b> Tổng phải thu:{' '}
+				{intl.formatMessage({ id: 'thongtinthu.dotthu.tongthanhtien' })}:{' '}
+				<b>{tienVietNam(datathongKeDotThu?.totalAmountDue ?? 0)}</b>{' '}
+				{intl.formatMessage({ id: 'thongtinthu.dotthu.tonguudai' })}:{' '}
+				<b>{tienVietNam(datathongKeDotThu?.totalAmountDiscount ?? 0)}</b>{' '}
+				{intl.formatMessage({ id: 'thongtinthu.dotthu.tongphaithu' })}:{' '}
 				<b>{tienVietNam((datathongKeDotThu?.totalAmountDue ?? 0) - (datathongKeDotThu?.totalAmountDiscount ?? 0))}</b>
 				<br />
-				Tổng đã thanh toán: <b>{tienVietNam(datathongKeDotThu?.totalAmountPaid ?? 0)}</b> (đã khấu trừ các khoản Hoàn
-				trả cho sinh viên)
+				{intl.formatMessage({ id: 'thongtinthu.dotthu.tongdathanhtoan' })}:{' '}
+				<b>{tienVietNam(datathongKeDotThu?.totalAmountPaid ?? 0)} </b>
+				{intl.formatMessage({ id: 'thongtinthu.dotthu.dakhautru' })}
 			</Col>
 
 			<Col span={24} md={12}>
@@ -96,27 +101,33 @@ const TabTongQuanDotThu = () => {
 					{datathongKeDotThu?.totalAmountDue ? (
 						<>
 							<div className='fw500' style={{ marginBottom: 12 }}>
-								Trạng thái thanh toán
+								{intl.formatMessage({ id: 'thongtinthu.dotthu.trangthaithanhtoan' })}
 							</div>
 							<DonutChart
 								height={320}
-								xAxis={['Đã thanh toán', 'Chưa thu']}
+								xAxis={[
+									intl.formatMessage({ id: 'thongtinthu.dotthu.dathanhtoan' }),
+									intl.formatMessage({ id: 'thongtinthu.dotthu.chuathu' }),
+								]}
 								colors={['var(--ant-success-color)', 'var(--ant-error-color)']}
 								yAxis={[[datathongKeDotThu?.totalAmountPaid ?? 0, datathongKeDotThu?.totalAmountRemaining ?? 0]]}
-								yLabel={['Số tiền']}
+								yLabel={[intl.formatMessage({ id: 'thongtinthu.dotthu.sotien' })]}
 								showTotal
 								otherOptions={{ legend: { position: 'bottom' } }}
 								formatY={tienVietNamRutGon}
 							/>
 						</>
 					) : (
-						<Empty description='Không có dữ liệu' style={{ margin: '32px 0' }} />
+						<Empty
+							description={intl.formatMessage({ id: 'thongtinthu.dotthu.khongcodulieu' })}
+							style={{ margin: '32px 0' }}
+						/>
 					)}
 				</Spin>
 			</Col>
 			<Col span={24} md={12}>
 				<div className='fw500' style={{ marginBottom: 12 }}>
-					Các loại khoản thu
+					{intl.formatMessage({ id: 'thongtinthu.dotthu.cacloaikhoanthu' })}
 				</div>
 				<ChartLoaiKhoanThu
 					idDotThu={recDotThu?._id}

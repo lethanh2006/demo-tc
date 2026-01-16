@@ -2,15 +2,21 @@ import MyDatePicker from '@/components/MyDatePicker';
 import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { Col, Form, Input, Row, Select } from 'antd';
+import { useIntl } from 'umi';
 
 const FormGachNoThuCong = () => {
+	const intl = useIntl();
 	return (
 		<>
 			<Row gutter={[12, 0]}>
 				<Col span={24} md={12}>
-					<Form.Item label='Ngân hàng thụ hưởng' name='bankName' rules={[...rules.required]}>
+					<Form.Item
+						label={intl.formatMessage({ id: 'thongtinthu.giaodich.modalgachno.nganhang' })}
+						name='bankName'
+						rules={[...rules.required]}
+					>
 						<Select
-							placeholder='Chọn ngân hàng'
+							placeholder={intl.formatMessage({ id: 'thongtinthu.giaodich.modalgachno.chonnganhang' })}
 							options={[
 								{ label: 'bidv', value: 'bidv' },
 								{ label: 'agribank', value: 'agribank' },
@@ -20,7 +26,7 @@ const FormGachNoThuCong = () => {
 				</Col>
 				<Col span={24} md={12}>
 					<Form.Item
-						label='Thời gian giao dịch'
+						label={intl.formatMessage({ id: 'thongtinthu.giaodich.modalgachno.thoigiangd' })}
 						name='transactionDate'
 						rules={[...rules.required]}
 						initialValue={dayjs()}
@@ -32,13 +38,19 @@ const FormGachNoThuCong = () => {
 					</Form.Item>
 				</Col>
 				<Col span={24}>
-					<Form.Item label='Ghi chú' name='ghiChu' rules={[...rules.required, ...rules.text, ...rules.length(200)]}>
-						<Input placeholder='Nhập ghi chú' />
+					<Form.Item
+						label={intl.formatMessage({ id: 'thongtinthu.giaodich.form.ghichu' })}
+						name='ghiChu'
+						rules={[...rules.required, ...rules.text, ...rules.length(200)]}
+					>
+						<Input placeholder={intl.formatMessage({ id: 'thongtinthu.giaodich.form.nhapghichu' })} />
 					</Form.Item>
 				</Col>
 			</Row>
 
-			<i style={{ color: 'red' }}>Chú ý: Hãy kiểm tra kỹ đối soát ngân hàng trước khi gạch nợ giao dịch!</i>
+			<i style={{ color: 'red' }}>
+				{intl.formatMessage({ id: 'thongtinthu.giaodich.modalgachno.notekiemtraky' })}
+			</i>
 		</>
 	);
 };

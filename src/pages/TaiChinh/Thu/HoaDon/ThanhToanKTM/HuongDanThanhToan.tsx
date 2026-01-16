@@ -2,7 +2,7 @@ import { ETransactionPaymentType } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { Col, Descriptions, Radio, Row, Spin } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import './style.less';
 
 /** Copy từ Phân hệ Connect */
@@ -15,6 +15,7 @@ const HuongDanThanhToan = (props: {
 }) => {
 	const { thanhToan, tongUuDai, amount, duNo, isRequired } = props;
 	const { paymentType, setPaymentType, momoConfig, getMomoConfigModel, loading } = useModel('thu.giaodich');
+	const intl = useIntl();
 	const [userFee, setUserFee] = useState<number>(0);
 
 	const onChangeType = async (type: ETransactionPaymentType) => {
@@ -44,12 +45,14 @@ const HuongDanThanhToan = (props: {
 						disabled={!amount}
 					>
 						{!amount && !isRequired ? (
-							<Radio value={ETransactionPaymentType.MANUAL}>Số dư ví hiện tại</Radio>
+							<Radio value={ETransactionPaymentType.MANUAL}>
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.soduvihientai' })}
+							</Radio>
 						) : (
 							<>
 								<Radio value={ETransactionPaymentType.BANK}>
 									<img src='/images/vietqr.png' alt='vietqr' />
-									Thẻ nội địa
+									{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.thenoidia' })}
 								</Radio>
 								{/* <Radio value={ETransactionPaymentType.MOMO_WALLET}>
 									<img src='/images/momo.svg' alt='momo' />
@@ -63,26 +66,48 @@ const HuongDanThanhToan = (props: {
 				<Col span={24} md={16}>
 					<Descriptions column={1} bordered labelStyle={{ width: '50%' }}>
 						{thanhToan ? (
-							<Descriptions.Item label='Số tiền thanh toán'>{inputFormat(thanhToan)} VNĐ</Descriptions.Item>
+							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.sotienthanhtoan' })}>
+								{inputFormat(thanhToan)} VNĐ
+							</Descriptions.Item>
 						) : null}
-						{tongUuDai ? <Descriptions.Item label='Tổng ưu đãi'>{inputFormat(tongUuDai)} VNĐ</Descriptions.Item> : null}
-						<Descriptions.Item label={thanhToan ? 'Số tiền cần nộp thêm' : 'Số tiền sinh viên nộp'}>
+						{tongUuDai ? (
+							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.tonguudai' })}>
+								{inputFormat(tongUuDai)} VNĐ
+							</Descriptions.Item>
+						) : null}
+						<Descriptions.Item
+							label={
+								thanhToan
+									? intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.sotiencannopthem' })
+									: intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.sotiensinhviennop' })
+							}
+						>
 							{inputFormat(amount)} VNĐ
 						</Descriptions.Item>
 						{duNo ? (
-							<Descriptions.Item label='Số tiền dư nợ sau khi thanh toán'>{inputFormat(duNo)} VNĐ</Descriptions.Item>
+							<Descriptions.Item
+								label={intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.sotiendunosaukhi' })}
+							>
+								{inputFormat(duNo)} VNĐ
+							</Descriptions.Item>
 						) : null}
 
 						{paymentType === ETransactionPaymentType.MOMO_WALLET && !!momoConfig ? (
 							<>
 								<Descriptions.Item
-									label={`Phí người dùng (${momoConfig?.userFeePercent ?? 0}%, tối đa ${inputFormat(
+									label={`${intl.formatMessage({
+										id: 'thongtinthu.hoadon.ktm.phinguoidung',
+									})} (${momoConfig?.userFeePercent ?? 0}%, tối đa ${inputFormat(
 										momoConfig?.userFeeMax ?? 0,
 									)} VNĐ)`}
 								>
 									{inputFormat(userFee)} VNĐ
 								</Descriptions.Item>
-								<Descriptions.Item label='Tổng tiền thanh toán'>{inputFormat(amount + userFee)} VNĐ</Descriptions.Item>
+								<Descriptions.Item
+									label={intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.tongtienthanhtoan' })}
+								>
+									{inputFormat(amount + userFee)} VNĐ
+								</Descriptions.Item>
 							</>
 						) : null}
 					</Descriptions>

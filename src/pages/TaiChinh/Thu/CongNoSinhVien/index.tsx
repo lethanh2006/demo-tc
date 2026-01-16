@@ -1,9 +1,10 @@
 import FilterSinhVien from '@/pages/DaoTao/SinhVien/FilterSinhVien';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import CardSinhVien from './CardSinhVien';
 
 const HoaDonSinhVienPage = () => {
+	const intl = useIntl();
 	const { setRecord: setKhoa } = useModel('daotao.khoasinhvien');
 	const { setRecord: setNganh } = useModel('daotao.nganhdaotao');
 
@@ -14,7 +15,7 @@ const HoaDonSinhVienPage = () => {
 		};
 	}, []);
 
-	return <FilterSinhVien title='Công nợ sinh viên' child={CardSinhVien} />;
+	return <FilterSinhVien title={intl.formatMessage({ id: 'thongtinthu.congno.title' })} child={CardSinhVien} />;
 };
 
 export default HoaDonSinhVienPage;

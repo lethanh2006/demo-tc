@@ -3,7 +3,7 @@ import { ELoaiHinhThucThanhToan } from '@/services/DanhMuc/HinhThucThanhToan/con
 import { removeVietnameseTones } from '@/utils/utils';
 import { Col, Modal, Row, Space } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) => {
 	const { visible, onOk } = props;
@@ -12,6 +12,7 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 	const { getByKeyModel, settings } = useModel('tienich.caidat');
 	const { getAllModel: getHinhThuc, defaultHinhThuc } = useModel('danhmuc.hinhthucthanhtoan');
 	const { initialState } = useModel('@@initialState');
+	const intl = useIntl();
 	// thông tin người nộp tiền
 	const userFullname =
 		record?.userFullname ??
@@ -48,12 +49,14 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 
 	const renderLopThuong = () => (
 		<Row gutter={[12, 12]}>
-			<Col span={24}>SINH VIÊN CÓ THỂ SỬ DỤNG PHƯƠNG THỨC THANH TOÁN QUA MÃ ĐỊNH DANH HOẶC MÃ QR</Col>
+			<Col span={24}>
+				{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.caption' })}
+			</Col>
 
 			<Col span={24} md={{ span: 10, push: 14 }}>
 				<Space direction='vertical' style={{ alignItems: 'center' }}>
 					<b>
-						<u>Mã thanh toán QR liên ngân hàng:</u>
+						<u>{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.maqr' })}:</u>
 					</b>
 					{hinhThucFinal.loaiKenhThanhToan === ELoaiHinhThucThanhToan.CO_DINH &&
 					hinhThucFinal.maNganHangVNPay &&
@@ -68,44 +71,49 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 							src={`https://img.vietqr.io/image/${hinhThucFinal.maNganHangVNPay}-${hinhThucFinal.tienToSTK}${record?.identityCode}-compact2.png?amount=${record?.amount}&addInfo=${addInfo}&accountName=${unitInfo}`}
 						/>
 					) : null}
-					<i>Sinh viên quét mã QR bằng Ứng dụng ngân hàng để thanh toán</i>
+					<i>{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.quetmaqr' })}</i>
 				</Space>
 			</Col>
 
 			<Col span={24} md={{ span: 14, pull: 10 }}>
 				<b>
-					<u>Hướng dẫn thanh toán:</u>
+					<u>{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.tieude' })}:</u>
 				</b>
 				<p>
-					1. QUÉT MÃ QR:
+					{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.b1' })}
 					<br />
-					Sinh viên sử dụng ứng dụng smartbanking của các ngân hàng hoặc ví điện tử và quét mã QR bên phải
+					{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.b1desc' })}
 				</p>
 				<p>
-					2. SỬ DỤNG ỨNG DỤNG SMARTBANKING CỦA NGÂN HÀNG HOẶC QUẦY GIAO DỊCH:
+					{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.b2' })}
 					<br />
 					{urlHuongDanThanhToan ? (
 						<>
-							Sinh viên thực hiện thanh toán theo hướng dẫn chi tiết{' '}
+							{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.chitiet' })}{' '}
 							<a target='_blank' href={urlHuongDanThanhToan} rel='noreferrer'>
-								tại đây
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.taiday' })}
 							</a>
 							<br />
 						</>
 					) : null}
 					{hinhThucFinal.loaiKenhThanhToan === ELoaiHinhThucThanhToan.CO_DINH ? (
 						<>
-							- Ngân hàng: {hinhThucFinal.maNganHang}
-							<br />- Tên tài khoản thụ hưởng: {unitInfo}
-							<br />- Số tài khoản: <b>{hinhThucFinal.soTaiKhoanThanhToanCoDinh}</b>
+							- {intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.nganhang' })}:{' '}
+							{hinhThucFinal.maNganHang}
+							<br />- {intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.tentk' })}:{' '}
+							{unitInfo}
+							<br />- {intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.sotk' })}:{' '}
+							<b>{hinhThucFinal.soTaiKhoanThanhToanCoDinh}</b>
 							<br />
-							- Nội dung chuyển khoản: [Mã sinh viên] [Họ tên] [Nội dung]
-							<br />- Ví dụ: <i>23123456P NGUYEN VAN A HocphiHK2NH20232024</i>
+							- {intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.noidungck' })}
+							<br />- {intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.vidu' })}:{' '}
+							<i>23123456P NGUYEN VAN A HocphiHK2NH20232024</i>
 						</>
 					) : (
 						<>
-							Mã thanh toán của sinh viên là: <b>{record?.identityCode}</b> <br />
-							Số tài khoản với sinh viên chuyển khoản 24/7:{' '}
+							{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.mathanhtoan' })}:{' '}
+							<b>{record?.identityCode}</b> <br />
+							{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.sotk247' })}:{' '}
 							<b>
 								{hinhThucFinal.tienToSTK}
 								{record?.identityCode}
@@ -116,18 +124,14 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 
 				<p>
 					<b>
-						Lưu ý: <br />
-						1. Sinh viên nên sử dụng thanh toán theo mã QR để thực hiện thanh toán được chính xác. Trong trường hợp sử
-						dụng hình thức còn lại, sinh viên lưu ý nhập chính xác số tiền yêu cầu (không làm tròn) để hệ thống ghi nhận
-						giao dịch là hợp lệ.
+						{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.luuy' })}: <br />
+						{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.luuy1' })}
 						<br />
-						2. Sau khi thanh toán thành công, sinh viên vui lòng đợi để hệ thống xác nhận thông tin thanh toán từ ngân
-						hàng.
+						{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.luuy2' })}
 						{hinhThucFinal.loaiKenhThanhToan === ELoaiHinhThucThanhToan.DONG ? (
 							<>
 								<br />
-								3. Mã QR được khởi tạo dành riêng cho cá nhân sinh viên và chỉ sử dụng để thanh toán một lần. Vui lòng
-								không sử dụng để thanh toán hộ người khác.
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.luuy3' })}
 							</>
 						) : null}
 					</b>
@@ -141,7 +145,7 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 		<Modal
 			open={visible}
 			onCancel={() => onOk()}
-			title='Hướng dẫn thanh toán không tiền mặt'
+			title={intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.tieude' })}
 			okButtonProps={{ hidden: true }}
 			width={1000}
 		>

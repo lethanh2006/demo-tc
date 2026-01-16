@@ -1,6 +1,6 @@
 import type { MucThu } from '@/services/TaiChinh/Thu/MucThu/typings';
 import { Card } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FormItem from './Form';
 
 const CardFormItem = (props: {
@@ -9,11 +9,16 @@ const CardFormItem = (props: {
 	[key: string]: any;
 	onOk?: (val: MucThu.IRecord) => void;
 }) => {
+	const intl = useIntl();
 	const { title, maKhoanThu } = props;
 	const { edit } = useModel('thu.mucthu');
 
 	return (
-		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
+		<Card
+			title={`${intl.formatMessage({
+				id: edit ? 'global.button.chinhsua' : 'global.button.themmoi',
+			})} ${title?.toLowerCase()}`}
+		>
 			<FormItem maKhoanThu={maKhoanThu} />
 		</Card>
 	);

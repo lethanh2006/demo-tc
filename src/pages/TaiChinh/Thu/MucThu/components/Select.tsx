@@ -4,7 +4,7 @@ import { inputFormat } from '@/utils/utils';
 import { PlusOutlined } from '@ant-design/icons';
 import { Button, Modal, Select } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import CardFormItem from './CardForm';
 
 const SelectMucThu = (props: {
@@ -18,6 +18,7 @@ const SelectMucThu = (props: {
 	selectMa?: boolean;
 	allowClear?: boolean;
 }) => {
+	const intl = useIntl();
 	const { value, onChange, hasCreate, multiple, disabled, condition, filters, selectMa, allowClear } = props;
 	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord, loading } = useModel('thu.mucthu');
 
@@ -62,7 +63,7 @@ const SelectMucThu = (props: {
 					}))}
 					showSearch
 					optionFilterProp='label'
-					placeholder='Chọn mức thu'
+					placeholder={intl.formatMessage({ id: 'thongtinthu.mucthu.chonmucthu' })}
 					showArrow
 					loading={loading}
 				/>
@@ -72,7 +73,7 @@ const SelectMucThu = (props: {
 				<>
 					<Button icon={<PlusOutlined />} onClick={onAddNew} />
 					<Modal open={visibleForm} style={{ padding: 0 }} footer={null} onCancel={() => setVisibleForm(false)}>
-						<CardFormItem title='mức thu' />
+						<CardFormItem title={intl.formatMessage({ id: 'thongtinthu.mucthu.mucthu' })} />
 					</Modal>
 				</>
 			) : null}

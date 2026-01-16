@@ -13,11 +13,12 @@ import { currencyFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, MenuOutlined, PieChartOutlined, ReloadOutlined } from '@ant-design/icons';
 import { Button, Card, Checkbox, Dropdown, message, Modal, Switch, Tag } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import ModalDotThu from './components/Modal';
 import ModalThongKeDotThu from './components/ModalThongKeDotThu';
 
 const TaiChinhDotThu = () => {
+	const intl = useIntl();
 	const { record: recHocKy } = useModel('daotao.hocky');
 	const { setRecord, getModel, page, limit, deleteModel, kichHoatDotThuModel, handleEdit, putModel, setDanhSach } =
 		useModel('thu.dotthu');
@@ -47,7 +48,7 @@ const TaiChinhDotThu = () => {
 
 	const handleKichHoat = (rec: DotThu.IRecord) => {
 		if (rec.thoiGianBatDau && rec.thoiGianKetThuc) kichHoatDotThuModel(rec?._id, 'active', getData);
-		else message.error('Chưa cấu hình thời gian thu');
+		else message.error(intl.formatMessage({ id: 'thongtinthu.dotthu.chuacauhinh' }));
 	};
 
 	const handleTatKichHoat = (rec: DotThu.IRecord) => kichHoatDotThuModel(rec?._id, 'inactive', getData);
@@ -62,9 +63,9 @@ const TaiChinhDotThu = () => {
 
 	const handleDelete = (rec: DotThu.IRecord) => {
 		Modal.confirm({
-			title: 'Xác nhận xóa đợt thu',
-			content: `Bạn có chắc chắn muốn xóa đợt thu "${rec.tenDot}" không?`,
-			okText: 'Xóa',
+			title: intl.formatMessage({ id: 'thongtinthu.dotthu.xoatitle' }),
+			content: intl.formatMessage({ id: 'thongtinthu.dotthu.xoaconfirm' }, { val: rec.tenDot }),
+			okText: intl.formatMessage({ id: 'global.button.xoa' }),
 			okType: 'danger',
 			onOk: () => deleteModel(rec._id, getData),
 		});
@@ -72,8 +73,8 @@ const TaiChinhDotThu = () => {
 
 	const handleRecall = (rec: DotThu.IRecord) => {
 		Modal.confirm({
-			title: 'Xác nhận cập nhật trạng thái thu',
-			content: `Bạn có chắc chắn muốn cập nhật trạng thái đợt thu "${rec.tenDot}" không?`,
+			title: intl.formatMessage({ id: 'thongtinthu.dotthu.capnhattitle' }),
+			content: intl.formatMessage({ id: 'thongtinthu.dotthu.capnhatconfirm' }, { val: rec.tenDot }),
 			onOk: () => capNhatTrangThaiCallbackModel('dot', rec._id),
 		});
 	};
@@ -85,14 +86,14 @@ const TaiChinhDotThu = () => {
 
 	const columns: IColumn<DotThu.IRecord>[] = [
 		{
-			title: 'Tên đợt thu',
+			title: intl.formatMessage({ id: 'thongtinthu.dotthu.ten' }),
 			dataIndex: 'tenDot',
 			width: 220,
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Thời gian',
+			title: intl.formatMessage({ id: 'thongtinthu.dotthu.thoigian' }),
 			width: 150,
 			align: 'center',
 			render: (val, rec) =>
@@ -102,30 +103,30 @@ const TaiChinhDotThu = () => {
 						dayjs(rec.thoiGianKetThuc).format('HH:mm DD/MM/YYYY'),
 					].join(' - ')
 				) : (
-					<i style={{ color: 'red' }}>Chưa có thời gian</i>
+					<i style={{ color: 'red' }}>{intl.formatMessage({ id: 'thongtinthu.dotthu.chuacothoigian' })}</i>
 				),
 			onCell,
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinthu.dotthu.trangthai' }),
 			width: 150,
 			render: (val, rec) =>
 				rec.thoiGianBatDau && rec.thoiGianKetThuc ? (
 					dayjs().isAfter(dayjs(rec.thoiGianKetThuc)) ? (
-						<Tag color='orange'>Đã kết thúc</Tag>
+						<Tag color='orange'>{intl.formatMessage({ id: 'thongtinthu.dotthu.trangthaiketthuc' })}</Tag>
 					) : dayjs().isBefore(dayjs(rec.thoiGianBatDau)) ? (
-						<Tag color='yellow'>Chưa bắt đầu</Tag>
+						<Tag color='yellow'>{intl.formatMessage({ id: 'thongtinthu.dotthu.trangthaichuabatdau' })}</Tag>
 					) : rec.kichHoat ? (
-						<Tag color='green'>Đang diễn ra</Tag>
+						<Tag color='green'>{intl.formatMessage({ id: 'thongtinthu.dotthu.trangthaidangdienra' })}</Tag>
 					) : (
-						<Tag color='blue'>Đang trong thời gian</Tag>
+						<Tag color='blue'>{intl.formatMessage({ id: 'thongtinthu.dotthu.trangthaitrongthoigian' })}</Tag>
 					)
 				) : null,
 			align: 'center',
 			onCell,
 		},
 		{
-			title: 'Kích hoạt',
+			title: intl.formatMessage({ id: 'thongtinthu.dotthu.kichhoat' }),
 			dataIndex: 'kichHoat',
 			align: 'center',
 			width: 80,
@@ -138,21 +139,21 @@ const TaiChinhDotThu = () => {
 			),
 		},
 		{
-			title: 'Được sử dụng ví',
+			title: intl.formatMessage({ id: 'thongtinthu.dotthu.sudungvi' }),
 			dataIndex: 'suDungVi',
 			align: 'center',
 			width: 80,
 			render: (val, rec) => <Checkbox checked={val} onChange={(i) => handleSoDuVi(rec, i.target.checked)} />,
 		},
 		{
-			title: 'Nguồn thu',
+			title: intl.formatMessage({ id: 'thongtinthu.dotthu.nguonthu' }),
 			dataIndex: 'danhSachNguonThu',
 			render: (val: NguonThu.IRecord[]) => val?.map((item) => item.name)?.join(', '),
 			width: 140,
 			onCell,
 		},
 		{
-			title: 'Loại khoản thu',
+			title: intl.formatMessage({ id: 'thongtinthu.dotthu.loaikhoanthu' }),
 			dataIndex: 'danhSachKhoanThu',
 			render: (val: KhoanThu.IRecord[]) => (
 				<ExpandText>{val?.map((item) => <div key={item._id}>- {item.name}</div>)}</ExpandText>
@@ -160,7 +161,7 @@ const TaiChinhDotThu = () => {
 			width: 180,
 		},
 		{
-			title: 'Mức thu',
+			title: intl.formatMessage({ id: 'thongtinthu.dotthu.mucthu' }),
 			dataIndex: 'danhSachMucThu',
 			width: 180,
 			render: (val: MucThu.IRecord[]) => (
@@ -174,7 +175,7 @@ const TaiChinhDotThu = () => {
 			),
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.dotthu.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
@@ -190,17 +191,22 @@ const TaiChinhDotThu = () => {
 					<Dropdown
 						menu={{
 							items: [
-								{ key: 'edit', icon: <EditOutlined />, label: 'Chỉnh sửa', onClick: () => handleEdit(record) },
+								{
+									key: 'edit',
+									icon: <EditOutlined />,
+									label: intl.formatMessage({ id: 'global.button.chinhsua' }),
+									onClick: () => handleEdit(record),
+								},
 								{
 									key: 'recall',
 									icon: <ReloadOutlined />,
-									label: 'Thông báo trạng thái',
+									label: intl.formatMessage({ id: 'thongtinthu.dotthu.thongbao' }),
 									onClick: () => handleRecall(record),
 								},
 								{
 									key: 'delete',
 									icon: <DeleteOutlined />,
-									label: 'Xóa đợt thu',
+									label: intl.formatMessage({ id: 'thongtinthu.dotthu.xoa' }),
 									onClick: () => handleDelete(record),
 									disabled: !!record.thoiGianBatDau && dayjs().isAfter(record.thoiGianBatDau),
 									danger: true,
@@ -217,7 +223,7 @@ const TaiChinhDotThu = () => {
 
 	return (
 		<Card
-			title='Đợt thu'
+			title={intl.formatMessage({ id: 'thongtinthu.dotthu.title' })}
 			extra={
 				<>
 					<SelectPhanVungCuaToi
@@ -236,7 +242,7 @@ const TaiChinhDotThu = () => {
 				getData={getData}
 				dependencies={[page, limit, recHocKy?.ma, recPhanVung?.dataPartitionCode]}
 				modelName='thu.dotthu'
-				title='Đợt thu'
+				title={intl.formatMessage({ id: 'thongtinthu.dotthu.title' })}
 				hideCard
 				Form={ModalDotThu}
 				formProps={{ getData }}

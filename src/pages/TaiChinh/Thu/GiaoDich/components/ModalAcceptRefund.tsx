@@ -2,12 +2,13 @@ import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { CheckCircleOutlined } from '@ant-design/icons';
 import { Button, Empty, Form, Input, Modal } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ModalAcceptRefund = (props: { visible: boolean; setVisible: (val: boolean) => void; getData?: () => void }) => {
 	const { xacNhanHoanTienModel, selectedIds, formSubmiting } = useModel('thu.giaodich');
 	const [form] = Form.useForm();
 	const { visible, setVisible, getData } = props;
+	const intl = useIntl();
 
 	const onFinish = (values: any) => {
 		if (selectedIds?.length) {
@@ -20,9 +21,15 @@ const ModalAcceptRefund = (props: { visible: boolean; setVisible: (val: boolean)
 	};
 
 	return (
-		<Modal open={visible} onCancel={() => setVisible(false)} footer={null} width={600} title='Xác nhận hoàn tiền'>
+		<Modal
+			open={visible}
+			onCancel={() => setVisible(false)}
+			footer={null}
+			width={600}
+			title={intl.formatMessage({ id: 'thongtinthu.giaodich.hoantien.title' })}
+		>
 			{!selectedIds?.length ? (
-				<Empty description='Chưa chọn giao dịch hoàn tiền nào' />
+				<Empty description={intl.formatMessage({ id: 'thongtinthu.giaodich.hoantien.empty' })} />
 			) : (
 				<Form form={form} layout='vertical' onFinish={onFinish}>
 					<div
@@ -38,21 +45,28 @@ const ModalAcceptRefund = (props: { visible: boolean; setVisible: (val: boolean)
 							<CheckCircleOutlined />
 						</div>
 						<div style={{ textAlign: 'center' }}>
-							Xác nhận hoàn tiền cho <b>{selectedIds.length}</b> giao dịch?
+							{intl.formatMessage(
+								{ id: 'thongtinthu.giaodich.hoantien.confirm' },
+								{ count: <b>{selectedIds.length}</b> },
+							)}
 						</div>
 						<div>
-							<i style={{ color: 'red' }}>Chú ý: Sau khi hoàn, số tiền sẽ được cộng vào số dư ví của sinh viên</i>
+							<i style={{ color: 'red' }}>{intl.formatMessage({ id: 'thongtinthu.giaodich.hoantien.warning' })}</i>
 						</div>
 					</div>
 
-					<Form.Item label='Ghi chú' name='ghiChu' rules={[...rules.text, ...rules.length(200)]}>
-						<Input placeholder='Nhập ghi chú' />
+					<Form.Item
+						label={intl.formatMessage({ id: 'thongtinthu.giaodich.hoantien.ghichu' })}
+						name='ghiChu'
+						rules={[...rules.text, ...rules.length(200)]}
+					>
+						<Input placeholder={intl.formatMessage({ id: 'thongtinthu.giaodich.hoantien.nhapghichu' })} />
 					</Form.Item>
 					<div className='form-footer' style={{ marginTop: 18 }}>
 						<Button type='primary' htmlType='submit' loading={formSubmiting}>
-							Xác nhận
+							{intl.formatMessage({ id: 'global.button.xacnhan' })}
 						</Button>
-						<Button onClick={() => setVisible(false)}>Hủy</Button>
+						<Button onClick={() => setVisible(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 					</div>
 				</Form>
 			)}

@@ -2,7 +2,7 @@ import { EOperatorType } from '@/components/Table/constant';
 import type { KhoanThu } from '@/services/TaiChinh/Thu/KhoanThu/typings';
 import { Select } from 'antd';
 import React, { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const SelectKhoanThu = (props: {
 	value?: string;
@@ -15,6 +15,7 @@ const SelectKhoanThu = (props: {
 	style?: React.CSSProperties;
 	selectMa?: boolean;
 }) => {
+	const intl = useIntl();
 	const { value, onChange, multiple, disabled, condition, filters, style, allowClear, selectMa } = props;
 	const { danhSach, getAllModel, loading } = useModel('thu.khoanthu');
 
@@ -51,7 +52,7 @@ const SelectKhoanThu = (props: {
 			}))}
 			showSearch
 			optionFilterProp='label'
-			placeholder='Chọn loại khoản thu'
+			placeholder={intl.formatMessage({ id: 'thongtinthu.khoanthu.chonkhoanthu' })}
 			showArrow
 			loading={loading}
 		/>

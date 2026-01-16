@@ -5,7 +5,7 @@ import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, Row } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectDotThu from '../../DotThu/components/Select';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 
@@ -15,6 +15,7 @@ const FormChiTietThu = (props: {
 	title?: string;
 	[key: string]: any;
 }) => {
+	const intl = useIntl();
 	const [form] = Form.useForm();
 	const { record: recDotThu } = useModel('thu.dotthu');
 	const { postModel, putModel, record, edit, setVisibleForm, formSubmiting, visibleForm } = useModel('thu.hoadon');
@@ -58,47 +59,71 @@ const FormChiTietThu = (props: {
 	};
 
 	return (
-		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()} ${record?.identityCode ?? ''}`}>
+		<Card
+			title={`${edit ? intl.formatMessage({ id: 'global.button.themmoi' }) : intl.formatMessage({ id: 'global.button.chinhsua' })} ${title?.toLowerCase()} ${record?.identityCode ?? ''}`}
+		>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={12}>
 						{isDotThuCoDinh ? (
-							<Form.Item label='Đợt thu'>
+							<Form.Item label={intl.formatMessage({ id: 'thongtinthu.phieuthu.tudong.dot_thu' })}>
 								<Input disabled value={recDotThu?.tenDot} />
 							</Form.Item>
 						) : (
-							<Form.Item name='idDotThu' label='Đợt thu' rules={[...rules.required]}>
+							<Form.Item
+								name='idDotThu'
+								label={intl.formatMessage({ id: 'thongtinthu.phieuthu.tudong.dot_thu' })}
+								rules={[...rules.required]}
+							>
 								<SelectDotThu disabled={edit} />
 							</Form.Item>
 						)}
 					</Col>
 					<Form.Item name='userFullname' hidden />
 					<Col span={12}>
-						<Form.Item name='userSsoId' label='Sinh viên' rules={[...rules.required]}>
+						<Form.Item
+							name='userSsoId'
+							label={intl.formatMessage({ id: 'thongtinthu.phieuthu.form.sinh_vien' })}
+							rules={[...rules.required]}
+						>
 							<SelectSinhVienDebounce onChange={onChangeSinhVien} disabled={edit} />
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
 						<Form.Item
 							name='userCode'
-							label='Mã sinh viên'
+							label={intl.formatMessage({ id: 'thongtinthu.phieuthu.kiemtra_congno.ma_sv' })}
 							rules={[...rules.required, ...rules.text, ...rules.length(20)]}
 						>
-							<Input placeholder='Nhập mã sinh viên' disabled={edit} />
+							<Input
+								placeholder={intl.formatMessage({ id: 'thongtinthu.phieuthu.kiemtra_congno.ma_sv' })}
+								disabled={edit}
+							/>
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
-						<Form.Item name='userEmail' label='Địa chỉ email' rules={[...rules.email]}>
-							<Input placeholder='Địa chỉ email' />
+						<Form.Item
+							name='userEmail'
+							label={intl.formatMessage({ id: 'thongtinthu.phieuthu.email' })}
+							rules={[...rules.email]}
+						>
+							<Input placeholder={intl.formatMessage({ id: 'thongtinthu.phieuthu.email' })} />
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
-						<Form.Item name='userPhone' label='Số điện thoại' rules={[...rules.soDienThoai]}>
-							<Input placeholder='Số điện thoại' />
+						<Form.Item
+							name='userPhone'
+							label={intl.formatMessage({ id: 'thongtinthu.phieuthu.phone' })}
+							rules={[...rules.soDienThoai]}
+						>
+							<Input placeholder={intl.formatMessage({ id: 'thongtinthu.phieuthu.phone' })} />
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
-						<Form.Item name='ngayHetHanThanhToan' label='Ngày hết hạn thanh toán'>
+						<Form.Item
+							name='ngayHetHanThanhToan'
+							label={intl.formatMessage({ id: 'thongtinthu.phieuthu.expired_date' })}
+						>
 							<MyDatePicker />
 						</Form.Item>
 					</Col>
@@ -106,7 +131,7 @@ const FormChiTietThu = (props: {
 					<Col span={24}>
 						<Form.Item
 							name='billItems'
-							label='Chi tiết thanh toán'
+							label={intl.formatMessage({ id: 'thongtinthu.phieuthu.payment_detail' })}
 							rules={!record?._id ? [...rules.required] : undefined}
 						>
 							<FormItemHoaDonChiTiet getData={getData} />
@@ -114,17 +139,23 @@ const FormChiTietThu = (props: {
 					</Col>
 
 					<Col span={24}>
-						<Form.Item name='ghiChu' label='Ghi chú phiếu thu' rules={[...rules.text, ...rules.length(250)]}>
-							<Input placeholder='Nhập ghi chú' />
+						<Form.Item
+							name='ghiChu'
+							label={intl.formatMessage({ id: 'thongtinthu.phieuthu.note' })}
+							rules={[...rules.text, ...rules.length(250)]}
+						>
+							<Input placeholder={intl.formatMessage({ id: 'thongtinthu.phieuthu.note_placeholder' })} />
 						</Form.Item>
 					</Col>
 				</Row>
 
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						{!edit ? 'Thêm mới ' : 'Lưu lại'}
+						{!edit
+							? intl.formatMessage({ id: 'global.button.themmoi' })
+							: intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
-					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+					<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Card>
