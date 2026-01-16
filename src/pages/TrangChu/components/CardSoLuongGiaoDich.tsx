@@ -4,9 +4,10 @@ import dayjs from '@/utils/dayjs';
 import { tienVietNam, tienVietNamRutGon } from '@/utils/utils';
 import { Empty } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const CardSoLuongGiaoDich = (props: { dateRange: any; kieuHienThi: EKieuHienThi; yearSelect: number }) => {
+	const intl = useIntl();
 	const { dateRange, kieuHienThi, yearSelect } = props;
 	const { thongKeSoLuongGiaoDichModel, dataTongTienGiaoDich } = useModel('thu.giaodich');
 	const { record: recDotThu } = useModel('thu.dotthu');
@@ -42,7 +43,7 @@ const CardSoLuongGiaoDich = (props: { dateRange: any; kieuHienThi: EKieuHienThi;
 		<>
 			{dataHienThi.length ? (
 				<ColumnChart
-					yLabel={['Số tiền']}
+					yLabel={[intl.formatMessage({ id: 'trangchu.thongke.sotien' })]}
 					xAxis={dataHienThi?.map((item) => item.title ?? '')}
 					yAxis={[dataHienThi?.map((item) => item.totalAmount ?? 0)]}
 					showTotal
@@ -72,7 +73,10 @@ const CardSoLuongGiaoDich = (props: { dateRange: any; kieuHienThi: EKieuHienThi;
 					}}
 				/>
 			) : (
-				<Empty description='Không có dữ liệu' style={{ marginBottom: 32, marginTop: 32 }} />
+				<Empty
+					description={intl.formatMessage({ id: 'trangchu.common.noData' })}
+					style={{ marginBottom: 32, marginTop: 32 }}
+				/>
 			)}
 		</>
 	);
