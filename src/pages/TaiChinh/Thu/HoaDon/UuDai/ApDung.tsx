@@ -2,9 +2,10 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { Button, Divider } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ApDungUuDaiHoaDon = (props: { getData: () => void; onCancel: () => void }) => {
+	const intl = useIntl();
 	const { record: recHoaDon, formSubmiting, applyDiscountModel } = useModel('thu.hoadon');
 	const { selectedIds, setSelectedIds, danhSach } = useModel('danhmuc.uudaiuser');
 	const { getData, onCancel } = props;
@@ -21,17 +22,17 @@ const ApDungUuDaiHoaDon = (props: { getData: () => void; onCancel: () => void })
 
 	const columns: IColumn<UuDaiThanhToan.IUuDaiUser>[] = [
 		{
-			title: 'Mã',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.uudai.ma' }),
 			dataIndex: 'maUuDai',
 			width: 120,
 		},
 		{
-			title: 'Tên ưu đãi',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.uudai.ten_uu_dai' }),
 			dataIndex: ['uuDai', 'ten'],
 			width: 200,
 		},
 		{
-			title: 'Giá trị',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.uudai.gia_tri' }),
 			dataIndex: ['uuDai', 'phanTramUuDai'],
 			align: 'center',
 			width: 80,
@@ -41,7 +42,7 @@ const ApDungUuDaiHoaDon = (props: { getData: () => void; onCancel: () => void })
 
 	return (
 		<>
-			<Divider>Danh sách ưu đãi khả dụng</Divider>
+			<Divider>{intl.formatMessage({ id: 'thongtinthu.phieuthu.uudai.danh_sach_kha_dung' })}</Divider>
 			<TableStaticData
 				columns={columns}
 				data={danhSach}
@@ -53,7 +54,7 @@ const ApDungUuDaiHoaDon = (props: { getData: () => void; onCancel: () => void })
 						type: 'checkbox',
 						selectedRowKeys: selectedIds ?? [],
 						preserveSelectedRowKeys: true,
-						onChange: (selectedRowKeys: string[]) => setSelectedIds(selectedRowKeys),
+						onChange: (selectedRowKeys) => setSelectedIds(selectedRowKeys as string[]),
 						columnWidth: 40,
 					},
 				}}
@@ -68,9 +69,9 @@ const ApDungUuDaiHoaDon = (props: { getData: () => void; onCancel: () => void })
 					onClick={onFinish}
 					disabled={!selectedIds?.length}
 				>
-					Áp dụng
+					{intl.formatMessage({ id: 'thongtinthu.phieuthu.uudai.ap_dung' })}
 				</Button>
-				<Button onClick={() => onCancel()}>Đóng</Button>
+				<Button onClick={() => onCancel()}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 			</div>
 		</>
 	);

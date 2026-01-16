@@ -13,11 +13,12 @@ import { Button, Col, Form, Input, InputNumber, Popconfirm, Radio, Row, Select, 
 import _ from 'lodash';
 import { useEffect, useRef, useState } from 'react';
 import { useReactToPrint } from 'react-to-print';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import ThanhToanKTMModal from '../ThanhToanKTM';
 import PrintBienLai from './PrintBienLai';
 
 const FormThanhToan = (props: { getData: () => void }) => {
+	const intl = useIntl();
 	const { getData } = props;
 	const { formSubmiting, danhSach, selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan, getAllModel } =
 		useModel('thu.hoadonchitiet');
@@ -85,7 +86,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 
 	const onFinish = (values: any) => {
 		if (!totalPay) {
-			message.warning('Chưa thanh toán cho khoản thu nào');
+			message.warning(intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.warningchuathanhtoan' }));
 			return;
 		}
 		const transactionBillItems = Object.entries(values?.payList).map(([billItemId, amount1]) => ({
@@ -110,40 +111,40 @@ const FormThanhToan = (props: { getData: () => void }) => {
 
 	const columns: IColumn<HoaDon.IBillItem & { index: number }>[] = [
 		{
-			title: 'Nội dung',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.noidung' }),
 			dataIndex: 'ten',
 			width: 240,
 		},
 		{
-			title: 'Thành tiền',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.thanhtien' }),
 			dataIndex: 'amountDue',
 			width: 120,
 			align: 'right',
 			render: (val) => `${inputFormat(val)} VND`,
 		},
 		{
-			title: 'Ưu đãi',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.uudai' }),
 			dataIndex: 'amountDiscount',
 			width: 120,
 			align: 'right',
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Đã TT',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.dathanhtoan' }),
 			dataIndex: 'amountPaid',
 			width: 120,
 			align: 'right',
 			render: (val) => `${inputFormat(val)} VND`,
 		},
 		{
-			title: 'Còn lại',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.sotienconlai' }),
 			dataIndex: 'amountRemaining',
 			width: 120,
 			align: 'right',
 			render: (val) => `${inputFormat(val)} VND`,
 		},
 		{
-			title: 'Thanh toán',
+			title: intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.thanhtoan' }),
 			width: 140,
 			align: 'right',
 			render: (val, rec) => (
@@ -156,7 +157,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 						formatter={inputFormat}
 						parser={inputParse}
 						style={{ width: '100%' }}
-						placeholder='Nhập số tiền'
+						placeholder={intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.nhapsotien' })}
 						// addonAfter='VND'
 					/>
 				</Form.Item>
@@ -170,7 +171,13 @@ const FormThanhToan = (props: { getData: () => void }) => {
 				{!!recHoaDon?.idDotThu ? (
 					<Row gutter={[12, 12]}>
 						<Col span={24} md={8}>
-							<Form.Item label={<b className='text-success'>Số dư ví sinh viên khả dụng (1)</b>}>
+							<Form.Item
+								label={
+									<b className='text-success'>
+										{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.soduvikhadung' })}
+									</b>
+								}
+							>
 								<InputNumber
 									value={soDuVi}
 									readOnly
@@ -187,7 +194,9 @@ const FormThanhToan = (props: { getData: () => void }) => {
 					<Col span={24} md={8}>
 						<Form.Item
 							name='topupAmount'
-							label={<b className='text-error'>Số tiền sinh viên nộp thêm cho chuyên viên (2)</b>}
+							label={
+								<b className='text-error'>{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.sotiennopthem' })}</b>
+							}
 						>
 							<InputNumber
 								step={1000}
@@ -195,26 +204,26 @@ const FormThanhToan = (props: { getData: () => void }) => {
 								formatter={inputFormat}
 								parser={inputParse}
 								style={{ width: '100%' }}
-								placeholder={'Nhập số tiền'}
+								placeholder={intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.nhapsotien' })}
 								min={0}
 							/>
 						</Form.Item>
 					</Col>
 					<Col span={24} md={16}>
-						<Form.Item name='typePay' label={'Chọn kiểu nộp'}>
+						<Form.Item name='typePay' label={intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.chonkieunop' })}>
 							<Radio.Group>
-								<Radio value={-1}>Nộp các khoản từ lớn đến nhỏ</Radio>
-								<Radio value={1}>Nộp các khoản từ nhỏ đến lớn</Radio>
+								<Radio value={-1}>{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.noplondenho' })}</Radio>
+								<Radio value={1}>{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.nopnhodenlon' })}</Radio>
 							</Radio.Group>
 						</Form.Item>
 					</Col>
 					<Col span={24}>
 						<Space style={{ marginBottom: 12, marginTop: 12 }}>
 							<Button icon={<DownOutlined />} onClick={() => onNop()}>
-								Nộp
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.nop' })}
 							</Button>
 							<Button icon={<UpOutlined />} onClick={onDien}>
-								Điền
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.dien' })}
 							</Button>
 						</Space>
 					</Col>
@@ -222,7 +231,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 
 				<Row gutter={[12, 12]}>
 					<Col span={24}>
-						<div className='fw500'>Danh sách khoản phí</div>
+						<div className='fw500'>{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.danhsachkhoanphi' })}</div>
 						<TableStaticData
 							data={dataHienThi}
 							addStt
@@ -230,7 +239,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 							size='small'
 							otherProps={{
 								pagination: false,
-								summary: (pageData: HoaDon.IBillItem[]) => {
+								summary: (pageData: readonly HoaDon.IBillItem[]) => {
 									const totalDue = _.sumBy(pageData, (item) => item.amountDue);
 									const totalUuDai = _.sumBy(pageData, (item) => item.amountDiscount);
 									const totalPaid = _.sumBy(pageData, (item) => item.amountPaid);
@@ -240,7 +249,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 										<>
 											<Table.Summary.Row>
 												<Table.Summary.Cell index={0} colSpan={2}>
-													<b>Tổng cộng</b>
+													<b>{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.tongcong' })}</b>
 												</Table.Summary.Cell>
 												<Table.Summary.Cell align={'right'} index={1}>
 													{inputFormat(totalDue ?? 0)} VND
@@ -265,7 +274,12 @@ const FormThanhToan = (props: { getData: () => void }) => {
 											{!!recHoaDon?.idDotThu ? (
 												<Table.Summary.Row>
 													<Table.Summary.Cell index={0} colSpan={2}>
-														<b>Số dư ví sau khi thanh toán</b> (1+2-3)
+														<b>
+															{intl.formatMessage({
+																id: 'thongtinthu.hoadon.thanhtoan.soduvisauthanhtoan',
+															})}
+														</b>{' '}
+														(1+2-3)
 													</Table.Summary.Cell>
 													<Table.Summary.Cell align={'right'} index={1}>
 														<b> {inputFormat(totalSauThanhToan ?? 0)} VND</b>
@@ -280,51 +294,67 @@ const FormThanhToan = (props: { getData: () => void }) => {
 					</Col>
 
 					<Col span={24} md={8}>
-						<Form.Item name='paymentType' rules={[...rules.required]} label='Phương thức thanh toán'>
+						<Form.Item
+							name='paymentType'
+							rules={[...rules.required]}
+							label={intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.phuongthucthanhtoan' })}
+						>
 							<Select
 								options={[ETransactionPaymentType.MANUAL, ETransactionPaymentType.BANK].map((item) => ({
 									key: item,
 									value: item,
 									label: transactionPaymentLabel[item],
 								}))}
-								placeholder='Chọn phương thức thanh toán'
+								placeholder={intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.chonphuongthucthanhtoan' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col span={24} md={8}>
-						<Form.Item name='transactionDate' rules={[...rules.required]} label='Thời gian thanh toán'>
+						<Form.Item
+							name='transactionDate'
+							rules={[...rules.required]}
+							label={intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.thoigianthanhtoan' })}
+						>
 							<MyDatePicker
 								showTime
 								format='HH:mm DD/MM/YYYY'
-								placeholder='Chọn thời gian'
+								placeholder={intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.chonthoigian' })}
 								disabledDate={(cur) => dayjs(cur).isAfter(dayjs())}
 							/>
 						</Form.Item>
 					</Col>
 					<Col span={24} md={8}>
-						<Form.Item name='ghiChu' rules={[...rules.text, ...rules.length(200)]} label='Ghi chú'>
-							<Input placeholder='Nhập ghi chú' />
+						<Form.Item
+							name='ghiChu'
+							rules={[...rules.text, ...rules.length(200)]}
+							label={intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.ghichu' })}
+						>
+							<Input placeholder={intl.formatMessage({ id: 'thongtinthu.phieuthu.note_placeholder' })} />
 						</Form.Item>
 					</Col>
 				</Row>
 
 				<div className='form-footer'>
 					<ButtonExtend disabled={!topupAmount} onClick={() => handlePrintBienLai()}>
-						In biên lai
+						{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.inbienlai' })}
 					</ButtonExtend>
 					<Popconfirm
 						disabled={totalSauThanhToan < 0 || !totalPay}
 						title={
 							<>
-								Số dư ví trước giao dịch: <b>{inputFormat(soDuVi)} VND</b>
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.confirmsodutruoc' })}:{' '}
+								<b>{inputFormat(soDuVi)} VND</b>
 								<br />
-								Số tiền nộp thêm: <b className='text-success'>{inputFormat(topupAmount)} VND</b>
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.confirmnopthem' })}:{' '}
+								<b className='text-success'>{inputFormat(topupAmount)} VND</b>
 								<br />
-								Tổng thanh toán: <b className='text-error'>{inputFormat(totalPay)} VND</b>
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.confirmtongthanhtoan' })}:{' '}
+								<b className='text-error'>{inputFormat(totalPay)} VND</b>
 								<br />
-								Số dư ví còn lại: <b>{inputFormat(totalSauThanhToan)} VND</b>
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.confirmsoducon' })}:{' '}
+								<b>{inputFormat(totalSauThanhToan)} VND</b>
 								<br />
-								Xác nhận giao dịch thanh toán?
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.confirmxacnhan' })}
 							</>
 						}
 						onConfirm={() => form.submit()}
@@ -335,7 +365,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 							type='primary'
 							icon={<SaveOutlined />}
 						>
-							Lưu lại
+							{intl.formatMessage({ id: 'global.button.luulai' })}
 						</Button>
 					</Popconfirm>
 
@@ -344,10 +374,10 @@ const FormThanhToan = (props: { getData: () => void }) => {
 						className='btn-success'
 						onClick={() => setVisibleKTM(true)}
 					>
-						Thanh toán không tiền mặt
+						{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.thanhtoanktm' })}
 					</Button>
 
-					<Button onClick={() => setVisibleThanhToan(false)}>Hủy</Button>
+					<Button onClick={() => setVisibleThanhToan(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 

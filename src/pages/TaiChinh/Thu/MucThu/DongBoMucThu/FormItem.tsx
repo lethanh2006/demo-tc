@@ -6,10 +6,11 @@ import { inputFormat, inputParse } from '@/utils/utils';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { Input, InputNumber, Modal } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FormItem from '../components/Form';
 
-const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (data: MucThu.IRecord[]) => void }) => {
+const FormItemDongBoMucThu = (props: any) => {
+	const intl = useIntl();
 	const { record: recNamHoc } = useModel('daotao.namhoc');
 	const { loading, setEdit, setRecord } = useModel('thu.mucthu');
 	const { value = [], onChange } = props;
@@ -45,13 +46,13 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (dat
 
 	const columns: IColumn<MucThu.IRecord & { index: number }>[] = [
 		{
-			title: 'Mã',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.ma' }),
 			dataIndex: 'ma',
 			width: 120,
 			render: (val, rec) => {
 				return (
 					<Input
-						placeholder='Nhập mã'
+						placeholder={intl.formatMessage({ id: 'thongtinthu.mucthu.nhapma' })}
 						style={{ width: '100%' }}
 						prefix={`${recNamHoc?.ma.slice(-2)}_`}
 						value={value?.[rec.index - 1].ma}
@@ -61,23 +62,23 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (dat
 			},
 		},
 		{
-			title: 'Tên mức thu',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.ten' }),
 			dataIndex: 'name',
 			width: 200,
 		},
 		{
-			title: 'Loại khoản thu',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.loaikhoanthu' }),
 			dataIndex: 'maKhoanThu',
 			width: 150,
 			render: (val, rec) => rec.khoanThu?.name ?? val,
 		},
 		{
-			title: 'Mức thu',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.mucthu' }),
 			dataIndex: 'unitAmount',
 			width: 150,
 			render: (val, rec) => (
 				<InputNumber
-					placeholder='Nhập mức thu'
+					placeholder={intl.formatMessage({ id: 'thongtinthu.mucthu.nhapmucthu' })}
 					min={0}
 					style={{ width: '100%' }}
 					formatter={inputFormat}
@@ -89,13 +90,13 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (dat
 			),
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.thaotac' }),
 			align: 'center',
 			width: 60,
 			fixed: 'right',
 			render: (val, rec) => (
 				<ButtonExtend
-					tooltip='Xóa'
+					tooltip={intl.formatMessage({ id: 'global.button.xoa' })}
 					type='link'
 					onClick={() => onDelete(rec.index - 1)}
 					danger
@@ -108,7 +109,7 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (dat
 	return (
 		<>
 			<div className='fw500' style={{ marginBottom: 8 }}>
-				Danh sách mức thu
+				{intl.formatMessage({ id: 'thongtinthu.mucthu.danhsach' })}
 			</div>
 			<TableStaticData loading={loading} columns={columns} data={value ?? []} addStt size='small' hasTotal>
 				<ButtonExtend
@@ -121,7 +122,7 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (dat
 					size='small'
 					type='primary'
 				>
-					Thêm mới
+					{intl.formatMessage({ id: 'global.button.themmoi' })}
 				</ButtonExtend>
 			</TableStaticData>
 
@@ -129,7 +130,7 @@ const FormItemDongBoMucThu = (props: { value?: MucThu.IRecord[]; onChange?: (dat
 				open={viewMucThuDongDo}
 				onCancel={() => setViewMucThuDongDo(false)}
 				footer={null}
-				title='Thêm mới mức thu'
+				title={intl.formatMessage({ id: 'thongtinthu.mucthu.themmoi.title' })}
 				width={800}
 				maskClosable={false}
 			>

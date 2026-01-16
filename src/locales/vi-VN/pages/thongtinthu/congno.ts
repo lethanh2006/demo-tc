@@ -1,0 +1,20 @@
+export default {
+	'thongtinthu.congno.title': 'Công nợ sinh viên',
+	'thongtinthu.congno.mahd': 'Mã HĐ',
+	'thongtinthu.congno.dotthu': 'Đợt thu',
+	'thongtinthu.congno.loaikhoanthu': 'Loại khoản thu',
+	'thongtinthu.congno.trangthai': 'Trạng thái',
+	'thongtinthu.congno.sotienphaithu': 'Số tiền phải thu',
+	'thongtinthu.congno.sotiendathu': 'Số tiền đã thu',
+	'thongtinthu.congno.thaotac': 'Thao tác',
+	'thongtinthu.congno.thongtinthanhtoan': 'Thông tin thanh toán',
+	'thongtinthu.congno.confirmdong': 'Bạn có chắc chắn muốn đóng phiếu thu này?',
+	'thongtinthu.congno.luuydong':
+		'Lưu ý: Nếu phiếu thu đã thanh toán (đủ hoặc một phần), thì số tiền thanh toán sẽ được',
+	'thongtinthu.congno.hoantra': 'Hoàn trả',
+	'thongtinthu.congno.lai': 'lại',
+	'thongtinthu.congno.danhsachphieuthu': 'Danh sách phiếu thu',
+	'thongtinthu.congno.lichsugiaodich': 'Lịch sử giao dịch',
+	'thongtinthu.congno.phieuthu': 'Phiếu thu',
+	'thongtinthu.congno.thanhtoanphieuthu': 'Thanh toán phiếu thu',
+};

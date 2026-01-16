@@ -1,6 +1,6 @@
 import { Select } from 'antd';
 import React, { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const SelectNguonThu = (props: {
 	value?: string;
@@ -13,6 +13,7 @@ const SelectNguonThu = (props: {
 }) => {
 	const { value, onChange, multiple, style, allowClear, selectMa, disabled } = props;
 	const { danhSach, getNguonThuKichHoatModel, loading } = useModel('thu.nguonthu');
+	const intl = useIntl();
 
 	useEffect(() => {
 		getNguonThuKichHoatModel();
@@ -33,7 +34,7 @@ const SelectNguonThu = (props: {
 			}))}
 			showSearch
 			optionFilterProp='label'
-			placeholder='Chọn nguồn thu'
+			placeholder={intl.formatMessage({ id: 'thongtinthu.nguonthu.select.placeholder' })}
 			showArrow
 			loading={loading}
 		/>

@@ -3,13 +3,14 @@ import { inputFormat, resetFieldsForm } from '@/utils/utils';
 import { CheckCircleOutlined } from '@ant-design/icons';
 import { Button, Form, Modal } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FormGachNoThuCong from './FormGachNo';
 
 const ModalGachNo = (props: { visible: boolean; setVisible: (val: boolean) => void; getData?: () => void }) => {
 	const { chuyenVienGachNoModel, formSubmiting, record } = useModel('thu.giaodich');
 	const [form] = Form.useForm();
 	const { visible, setVisible, getData } = props;
+	const intl = useIntl();
 
 	useEffect(() => {
 		if (!visible) resetFieldsForm(form, { transactionDate: dayjs() });
@@ -34,7 +35,7 @@ const ModalGachNo = (props: { visible: boolean; setVisible: (val: boolean) => vo
 			onCancel={() => setVisible(false)}
 			footer={null}
 			width={600}
-			title='Xác nhận gạch nợ giao dịch'
+			title={intl.formatMessage({ id: 'thongtinthu.giaodich.modalgachno.title' })}
 		>
 			<Form form={form} layout='vertical' onFinish={onFinish}>
 				<div
@@ -50,14 +51,14 @@ const ModalGachNo = (props: { visible: boolean; setVisible: (val: boolean) => vo
 						<CheckCircleOutlined />
 					</div>
 					<div style={{ textAlign: 'center', fontSize: 16 }}>
-						Xác nhận gạch nợ giao dịch: <b>{record?.identityCode ?? ''}</b>, số tiền:{' '}
-						<b>{inputFormat(record?.amount ?? 0)}</b> VND?
+						{intl.formatMessage(
+							{ id: 'thongtinthu.giaodich.modalgachno.confirm' },
+							{ code: <b>{record?.identityCode ?? ''}</b>, amount: <b>{inputFormat(record?.amount ?? 0)}</b> },
+						)}
 					</div>
 				</div>
 				<div style={{ marginBottom: 12 }}>
-					Trong một số trường hợp, phía ngân hàng không thực hiện gọi lệnh gạch nợ về hệ thống, thông tin giao dịch trên
-					hệ thống vẫn là &quot;Đang thực hiện&quot; hoặc &quot;Đã hủy&quot;. Sau khi xác nhận tiền đã về ngân hàng,
-					chuyên viên kế toán thực hiện <b>Gạch nợ thủ công</b> cho giao dịch tương ứng.
+					{intl.formatMessage({ id: 'thongtinthu.giaodich.modalgachno.note' })}
 					<br />
 				</div>
 
@@ -65,9 +66,9 @@ const ModalGachNo = (props: { visible: boolean; setVisible: (val: boolean) => vo
 
 				<div className='form-footer' style={{ marginTop: 18 }}>
 					<Button type='primary' htmlType='submit' loading={formSubmiting}>
-						Xác nhận
+						{intl.formatMessage({ id: 'global.button.xacnhan' })}
 					</Button>
-					<Button onClick={() => setVisible(false)}>Hủy</Button>
+					<Button onClick={() => setVisible(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Modal>

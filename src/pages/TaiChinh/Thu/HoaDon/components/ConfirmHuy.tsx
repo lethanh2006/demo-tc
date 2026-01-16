@@ -3,9 +3,10 @@ import { resetFieldsForm } from '@/utils/utils';
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Button, Form, Input, Modal } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ConfirmHuyHoaDon = (props: { visible: boolean; setVisible: (val: boolean) => void; getData?: () => void }) => {
+	const intl = useIntl();
 	const { dongHoaDonModel, record, formSubmiting } = useModel('thu.hoadon');
 	const [form] = Form.useForm();
 	const { visible, setVisible, getData } = props;
@@ -24,7 +25,13 @@ const ConfirmHuyHoaDon = (props: { visible: boolean; setVisible: (val: boolean) 
 	};
 
 	return (
-		<Modal open={visible} onCancel={() => setVisible(false)} footer={null} width={600} title='Đóng phiếu thu'>
+		<Modal
+			open={visible}
+			onCancel={() => setVisible(false)}
+			footer={null}
+			width={600}
+			title={intl.formatMessage({ id: 'thongtinthu.phieuthu.dong_phieu_thu' })}
+		>
 			<Form form={form} layout='vertical' onFinish={onFinish}>
 				<div
 					style={{
@@ -39,21 +46,28 @@ const ConfirmHuyHoaDon = (props: { visible: boolean; setVisible: (val: boolean) 
 						<ExclamationCircleFilled />
 					</div>
 					<div style={{ textAlign: 'center' }}>
-						<b>Xác nhận đóng phiếu thu này?</b>
+						<b>{intl.formatMessage({ id: 'thongtinthu.phieuthu.confirm_huy.content_full' })}</b>
 						<br />
-						Lưu ý: Nếu phiếu thu đã thanh toán (đủ hoặc một phần), thì số tiền thanh toán sẽ được <b>Hoàn trả</b> vào Số
-						dư ví
+						<span
+							dangerouslySetInnerHTML={{
+								__html: intl.formatMessage({ id: 'thongtinthu.phieuthu.confirm_huy.note_refund' }),
+							}}
+						/>
 					</div>
 				</div>
 
-				<Form.Item label='Ghi chú' name='ghiChu' rules={[...rules.text, ...rules.length(200)]}>
-					<Input placeholder='Nhập ghi chú' />
+				<Form.Item
+					label={intl.formatMessage({ id: 'thongtinthu.phieuthu.form.ghi_chu' })}
+					name='ghiChu'
+					rules={[...rules.text, ...rules.length(200)]}
+				>
+					<Input placeholder={intl.formatMessage({ id: 'thongtinthu.phieuthu.note_placeholder' })} />
 				</Form.Item>
 				<div className='form-footer' style={{ marginTop: 18 }}>
 					<Button type='primary' htmlType='submit' loading={formSubmiting}>
-						Xác nhận
+						{intl.formatMessage({ id: 'global.button.xacnhan' })}
 					</Button>
-					<Button onClick={() => setVisible(false)}>Hủy</Button>
+					<Button onClick={() => setVisible(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Modal>

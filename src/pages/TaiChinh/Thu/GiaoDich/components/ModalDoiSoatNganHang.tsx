@@ -14,7 +14,7 @@ import { CheckOutlined, DownloadOutlined, InfoCircleOutlined } from '@ant-design
 import { Button, Card, Checkbox, Col, Form, Row, Spin, Tag, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FormGachNoThuCong from './FormGachNo';
 
 const ModalDoiSoatNganHang = (props: {
@@ -29,6 +29,8 @@ const ModalDoiSoatNganHang = (props: {
 	const [loading, setLoading] = useState<boolean>(false);
 	const [dataResult, setDataResult] = useState<Record<string, any>[]>([]);
 	const [valueForm, setValueForm] = useState<any>();
+	const intl = useIntl();
+
 	const mapResult = Object.values(ETransactionStatus).reduce<Partial<Record<ETransactionStatus, number>>>(
 		(pre, cur) => {
 			pre[cur] = dataResult.filter((i) => i['Trạng thái thanh toán'] === cur).length ?? 0;
@@ -79,41 +81,46 @@ const ModalDoiSoatNganHang = (props: {
 	};
 
 	const columns: IColumn<any>[] = [
-		{ title: 'Ngày GD', dataIndex: 'Ngay Giao dich', width: 100, align: 'center' },
 		{
-			title: 'Số tiền',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.ngaygd' }),
+			dataIndex: 'Ngay Giao dich',
+			width: 100,
+			align: 'center',
+		},
+		{
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.sotien' }),
 			dataIndex: 'So Tien Giao dich',
 			width: 120,
 			align: 'right',
 			render: (val) => val && `${inputFormat(val)} VND`,
 		},
 		{
-			title: 'Diễn giải',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.diengiai' }),
 			dataIndex: 'Dien Giai',
 			width: 250,
 			filterType: 'string',
 			render: (val) => val && <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'Kết quả tra soát',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.ketquatrasoat' }),
 			dataIndex: 'Kết quả tra soát',
 			width: 140,
 			render: (val) => val && <ExpandText>{val}</ExpandText>,
 			filterType: 'string',
 		},
 		{
-			title: 'Thông tin trên hệ thống',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.thongtintrenhethong' }),
 			width: 480,
 			children: [
 				{
-					title: 'Mã GD',
+					title: intl.formatMessage({ id: 'thongtinthu.giaodich.magd' }),
 					dataIndex: 'Mã giao dịch',
 					align: 'center',
 					width: 120,
 					filterType: 'string',
 				},
 				{
-					title: 'Trạng thái thanh toán',
+					title: intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.trangthaithanhtoan' }),
 					dataIndex: 'Trạng thái thanh toán',
 					width: 140,
 					align: 'center',
@@ -127,7 +134,7 @@ const ModalDoiSoatNganHang = (props: {
 					),
 				},
 				{
-					title: 'Tên sản phẩm',
+					title: intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.tensanpham' }),
 					dataIndex: 'Tên sản phẩm',
 					width: 220,
 					render: (val) => val && <ExpandText>{val}</ExpandText>,
@@ -163,24 +170,28 @@ const ModalDoiSoatNganHang = (props: {
 			<Form form={form} layout='vertical' onFinish={onFinish}>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
-						<Form.Item name='file' label='Tập tin' rules={[...rules.fileRequired]}>
+						<Form.Item
+							name='file'
+							label={intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.taptin' })}
+							rules={[...rules.fileRequired]}
+						>
 							<UploadFile drag />
 						</Form.Item>
 					</Col>
 
 					<Col span={24} style={{ textAlign: 'center', margin: '8px auto 12px' }}>
-						<i>Sử dụng tập dữ liệu mẫu để việc xử lý được thực hiện nhanh chóng và chính xác</i>
+						<i>{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.sudungtapdulieumau' })}</i>
 						<br />
 						<Button icon={<DownloadOutlined />} type='link' onClick={() => onDownloadTemplate()}>
-							Tải tập tin mẫu
+							{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.taitaptinmau' })}
 						</Button>
 					</Col>
 
 					<Col span={24}>
 						<Form.Item name='luuDoiSoat' valuePropName='checked' initialValue={true}>
 							<Checkbox>
-								Lưu lịch sử đối soát với các giao dịch thành công{' '}
-								<Tooltip title='Dùng để tính tổng tiền thu được trong ngày khi xuất Hóa đơn điện tử'>
+								{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.luulichsu' })}{' '}
+								<Tooltip title={intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.luulichsutooltip' })}>
 									<InfoCircleOutlined />
 								</Tooltip>
 							</Checkbox>
@@ -190,9 +201,9 @@ const ModalDoiSoatNganHang = (props: {
 
 				<div className='form-footer'>
 					<Button type='primary' htmlType='submit' loading={loading}>
-						Xác nhận
+						{intl.formatMessage({ id: 'global.button.xacnhan' })}
 					</Button>
-					<Button onClick={() => setVisible(false)}>Hủy</Button>
+					<Button onClick={() => setVisible(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Spin>
@@ -210,7 +221,7 @@ const ModalDoiSoatNganHang = (props: {
 				<Col span={24} md={6}>
 					<Card className='card-stat-small'>
 						<span className='num'>{dataResult.filter((i) => !!i['Mã giao dịch']).length}</span>
-						<span>GD có thông tin trên hệ thống</span>
+						<span>{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.gdcothongtin' })}</span>
 					</Card>
 				</Col>
 				<Col span={24} md={6}>
@@ -218,7 +229,7 @@ const ModalDoiSoatNganHang = (props: {
 						<span className='num' style={{ color: 'green' }}>
 							{mapResult[ETransactionStatus.SUCCESS]}
 						</span>
-						<span>GD thành công</span>
+						<span>{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.gdthanhcong' })}</span>
 					</Card>
 				</Col>
 				<Col span={24} md={6}>
@@ -226,7 +237,7 @@ const ModalDoiSoatNganHang = (props: {
 						<span className='num' style={{ color: 'blue' }}>
 							{mapResult[ETransactionStatus.PENDING]}
 						</span>
-						<span>GD chưa thành công</span>
+						<span>{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.gdchuathanhcong' })}</span>
 					</Card>
 				</Col>
 				<Col span={24} md={6}>
@@ -234,7 +245,7 @@ const ModalDoiSoatNganHang = (props: {
 						<span className='num' style={{ color: 'orange' }}>
 							{mapResult[ETransactionStatus.CANCEL]}
 						</span>
-						<span>GD đã hủy</span>
+						<span>{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.gddahuy' })}</span>
 					</Card>
 				</Col>
 			</Row>
@@ -242,31 +253,26 @@ const ModalDoiSoatNganHang = (props: {
 			<TableStaticData data={dataResult} columns={columns} addStt size='small' hasTotal />
 
 			<div>
-				<b className='text-error'>CHÚ THÍCH:</b>
+				<b className='text-error'>{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.chuthich' })}:</b>
 				<br />
 				<ul>
 					<li>
-						<u>Giao dịch có thông tin trên hệ thống</u>: Những giao dịch mà sinh viên/người dùng thực hiện thông qua hệ
-						thống Thanh toán Không tiền mặt (quét QR). Những giao dịch khác có thể do sinh viên tự chuyển khoản hoặc
-						những khoản thu khác của đơn vị.
+						<u>{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.gdcothongtin' })}</u>:{' '}
+						{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.chuthich1' }).split(':')[1]}
 					</li>
 					<li>
-						<u>Giao dịch thành công</u>: Đã được ngân hàng gọi lệnh gạch nợ và cập nhật trạng thái &quot;Thành
-						công&quot; trên hệ thống.
+						<u>{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.gdthanhcong' })}</u>:{' '}
+						{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.chuthich2' }).split(':')[1]}
 					</li>
 					<li>
-						<u>Giao dịch chưa thành công</u>: Ngân hàng chưa thực hiện gạch nợ về hệ thống.
+						<u>{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.gdchuathanhcong' })}</u>:{' '}
+						{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.chuthich3' }).split(':')[1]}
 					</li>
 					<li>
-						<u>Giao dịch đã hủy</u>: Trường hợp sinh viên đã quét mã QR, đã thanh toán thành công nhưng lại chủ động ấn
-						Hủy giao dịch. Ngoài ra với những giao dịch chưa thành công, hệ thống sẽ tự động HỦY sau 1 khoảng thời gian
-						nhất định.
+						<u>{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.gddahuy' })}</u>:{' '}
+						{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.chuthich4' }).split(':')[1]}
 					</li>
-					<li>
-						Đối với các giao dịch chưa thành công hoặc đã hủy, chuyên viên kế toán vui lòng kiểm tra lại dữ liệu từ phía
-						ngân hàng, so sánh với dữ liệu trên hệ thống. Trường hợp xác nhận tiền đã về ngân hàng, chuyên viên thực
-						hiện <b>Gạch nợ thủ công</b> những giao dịch này để đảm bảo sự đồng nhất trên hệ thống.
-					</li>
+					<li>{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.chuthich5' })}</li>
 				</ul>
 			</div>
 
@@ -281,14 +287,20 @@ const ModalDoiSoatNganHang = (props: {
 						loading={formSubmiting}
 						icon={<CheckOutlined />}
 						notHideText
-						tooltip={!hasFailure ? 'Toàn bộ giao dịch tra soát có trong hệ thống đã hoàn thành' : undefined}
+						tooltip={
+							!hasFailure
+								? intl.formatMessage({
+										id: 'thongtinthu.giaodich.modaldoisoat.giaodichhoanthanhmessage',
+									})
+								: undefined
+						}
 					>
-						Gạch nợ thủ công ({cntFailure})
+						{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.gachnothucong' })} ({cntFailure})
 					</ButtonExtend>
 					<Button icon={<DownloadOutlined />} onClick={() => onDownloadResult()} loading={loading}>
-						Tải xuống kết quả chi tiết
+						{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.taixuongketqua' })}
 					</Button>
-					<Button onClick={() => setVisible(false)}>Đóng</Button>
+					<Button onClick={() => setVisible(false)}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 				</div>
 			</Form>
 		</>
@@ -296,7 +308,7 @@ const ModalDoiSoatNganHang = (props: {
 
 	return (
 		<ModalExpandable
-			title='Tra cứu đối soát ngân hàng'
+			title={intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.title' })}
 			open={visible}
 			onCancel={() => setVisible(false)}
 			footer={null}

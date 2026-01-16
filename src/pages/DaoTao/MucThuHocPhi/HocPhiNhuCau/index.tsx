@@ -5,11 +5,12 @@ import type { MucThuHocPhi } from '@/services/DaoTao/MucThuHocPhi/typing';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Popconfirm, Space } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectNamHoc from '../../NamHoc/Select';
 import Form from './Form';
 
 const HocPhiNhuCauPage = () => {
+	const intl = useIntl();
 	const { handleEdit, deleteModel, getModel, page, limit } = useModel('daotao.hocphinhucau');
 	const { record: recNamHoc, setRecord: setNamHoc, danhSach: danhSachNamHoc } = useModel('daotao.namhoc');
 
@@ -17,56 +18,66 @@ const HocPhiNhuCauPage = () => {
 
 	const columns: IColumn<MucThuHocPhi.IHocPhiNhuCau>[] = [
 		{
-			title: 'Ngành đào tạo',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.nganh' }),
 			dataIndex: 'listMaNganh',
 			width: 180,
-			render: (val: string[]) => val?.join(', ') ?? <i>Mặc định</i>,
+			render: (val: string[]) => val?.join(', ') ?? <i>{intl.formatMessage({ id: 'thongtinthu.mucthu.macdinh' })}</i>,
 		},
 		{
-			title: 'Trình độ',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.trinhdo' }),
 			dataIndex: 'maTrinhDo',
 			width: 100,
 			render: (val, rec) => rec.trinhDo?.ten ?? val,
 		},
 		{
-			title: 'Hình thức',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.hinhthuc' }),
 			dataIndex: 'maHinhThuc',
 			width: 100,
 			render: (val, rec) => rec.hinhThuc?.ten ?? val,
 		},
 		{
-			title: 'Tính chất CTĐT',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.tinhchatctdt' }),
 			dataIndex: 'maTinhChat',
 			width: 100,
 			render: (val, rec) => rec.tinhChat?.ten ?? val,
 		},
 		{
-			title: 'CSĐT',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.csdt' }),
 			dataIndex: 'maCSDT',
 			width: 100,
 			render: (val, rec) => rec.csdt?.ten ?? val,
 		},
 		{
-			title: 'Mức thu chuẩn',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.mucthuchuan' }),
 			dataIndex: 'mucThuGoc',
 			align: 'right',
 			width: 150,
 			render: (val) => val && `${inputFormat(val)} VND`,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
-					<ButtonExtend tooltip='Chỉnh sửa' onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} />
+					<ButtonExtend
+						tooltip={intl.formatMessage({ id: 'global.button.chinhsua' })}
+						onClick={() => handleEdit(rec)}
+						type='link'
+						icon={<EditOutlined />}
+					/>
 					<Popconfirm
 						onConfirm={() => deleteModel(rec._id, getData)}
-						title='Bạn có chắc chắn muốn xóa nguồn thu này?'
+						title={intl.formatMessage({ id: 'global.button.xoa.confirm_nguonthu' })}
 						placement='topLeft'
 					>
-						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+						<ButtonExtend
+							tooltip={intl.formatMessage({ id: 'global.button.xoa' })}
+							danger
+							type='link'
+							icon={<DeleteOutlined />}
+						/>
 					</Popconfirm>
 				</>
 			),
@@ -80,7 +91,7 @@ const HocPhiNhuCauPage = () => {
 				getData={getData}
 				dependencies={[page, limit, recNamHoc?.ma]}
 				modelName='daotao.hocphinhucau'
-				title='Học phí học theo nhu cầu'
+				title={intl.formatMessage({ id: 'thongtinthu.mucthu.hocphinhucau' })}
 				Form={Form}
 				formProps={{ getData }}
 				widthDrawer={1000}

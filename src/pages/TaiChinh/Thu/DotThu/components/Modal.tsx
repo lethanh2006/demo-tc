@@ -1,10 +1,11 @@
 import { Button, Card, Steps } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import UuDaiDotThuPage from '../UuDaiDot';
 import FormDotThu from './Form';
 
 const ModalDotThu = (props: { title?: string; getData?: () => void; [key: string]: any }) => {
+	const intl = useIntl();
 	const { record, edit, setVisibleForm } = useModel('thu.dotthu');
 	const title = props?.title ?? '';
 	const [currentStep, setCurrentStep] = useState(0);
@@ -18,15 +19,19 @@ const ModalDotThu = (props: { title?: string; getData?: () => void; [key: string
 	};
 
 	return (
-		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
+		<Card
+			title={`${intl.formatMessage({
+				id: edit ? 'global.button.chinhsua' : 'global.button.themmoi',
+			})} ${title?.toLowerCase()}`}
+		>
 			<Steps
 				current={currentStep}
 				style={{ marginBottom: 18, paddingTop: 0 }}
 				onChange={record?._id ? onChangeStep : undefined}
 				type='navigation'
 			>
-				<Steps.Step title='Thông tin chung' />
-				<Steps.Step title='Ưu đãi áp dụng' disabled={!record?._id} />
+				<Steps.Step title={intl.formatMessage({ id: 'thongtinthu.dotthu.thongtinchung' })} />
+				<Steps.Step title={intl.formatMessage({ id: 'thongtinthu.dotthu.uudaiapdung' })} disabled={!record?._id} />
 			</Steps>
 
 			{currentStep === 0 ? (
@@ -37,7 +42,9 @@ const ModalDotThu = (props: { title?: string; getData?: () => void; [key: string
 
 			{currentStep !== 0 ? (
 				<div style={{ textAlign: 'center', marginBottom: 0, marginTop: 18 }}>
-					<Button onClick={() => setVisibleForm(false)}>Hoàn thành</Button>
+					<Button onClick={() => setVisibleForm(false)}>
+						{intl.formatMessage({ id: 'thongtinthu.dotthu.hoanthanh' })}
+					</Button>
 				</div>
 			) : null}
 		</Card>

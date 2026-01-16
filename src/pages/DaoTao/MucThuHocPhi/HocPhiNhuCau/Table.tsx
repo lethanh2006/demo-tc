@@ -6,8 +6,10 @@ import { inputFormat } from '@/utils/utils';
 import { QuestionCircleOutlined } from '@ant-design/icons';
 import { Form, InputNumber, Tooltip } from 'antd';
 import _ from 'lodash';
+import { useIntl } from 'umi';
 
 const TableHocPhiNhuCau = (props: { input?: Partial<MucThuHocPhi.IHocPhiNhuCau>; setInput?: (input: any) => void }) => {
+	const intl = useIntl();
 	const { input, setInput } = props;
 
 	const renderHocPhi = (soTinChi: number, siSo: number, isMienGiam?: boolean) => {
@@ -30,7 +32,7 @@ const TableHocPhiNhuCau = (props: { input?: Partial<MucThuHocPhi.IHocPhiNhuCau>;
 
 	const columns: IColumn<{ index: number }>[] = [
 		{
-			title: 'Số sinh viên / lớp',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.sosinhvienlop' }),
 			dataIndex: 'index',
 			align: 'center',
 			width: 90,
@@ -41,13 +43,13 @@ const TableHocPhiNhuCau = (props: { input?: Partial<MucThuHocPhi.IHocPhiNhuCau>;
 	_.range(0, 4).forEach((stc) => {
 		const cols: IColumn<{ index: number }>[] = [
 			{
-				title: 'Cơ sở',
+				title: intl.formatMessage({ id: 'thongtinthu.mucthu.coso' }),
 				width: 100,
 				align: 'right',
 				render: (__, rec) => renderHocPhi(stc + 1, rec.index),
 			},
 			{
-				title: 'Miễn giảm',
+				title: intl.formatMessage({ id: 'thongtinthu.mucthu.miengiam' }),
 				width: 110,
 				render: (__, rec) =>
 					rec.index <= 30 ? (
@@ -75,14 +77,14 @@ const TableHocPhiNhuCau = (props: { input?: Partial<MucThuHocPhi.IHocPhiNhuCau>;
 					),
 			},
 			{
-				title: 'Thực tế',
+				title: intl.formatMessage({ id: 'thongtinthu.mucthu.thucte' }),
 				width: 100,
 				align: 'right',
 				render: (__, rec) => <span className='text-success'>{renderHocPhi(stc + 1, rec.index, true)}</span>,
 			},
 		];
 		columns.splice(2 + stc, 0, {
-			title: `Lớp ${stc + 1} tín chỉ`,
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.loptinchi' }, { val: stc + 1 }),
 			width: 310,
 			children: cols,
 		});
@@ -91,8 +93,8 @@ const TableHocPhiNhuCau = (props: { input?: Partial<MucThuHocPhi.IHocPhiNhuCau>;
 	return (
 		<>
 			<div className='fw500'>
-				Bảng chi tiết học phí / sinh viên{' '}
-				<Tooltip title='Tỉ lệ miễn giảm theo từng số lượng sinh viên, số tín chỉ. Nhập số nhỏ hơn 0 để tăng mức phí'>
+				{intl.formatMessage({ id: 'thongtinthu.mucthu.bangchitiet' })}{' '}
+				<Tooltip title={intl.formatMessage({ id: 'thongtinthu.mucthu.tilemiengiam' })}>
 					<QuestionCircleOutlined />
 				</Tooltip>
 			</div>

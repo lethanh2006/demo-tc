@@ -2,7 +2,7 @@ import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import { ETransactionPaymentType } from '@/services/TaiChinh/constant';
 import { Button, Modal, Popconfirm, type FormInstance } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import HuongDanThanhToan from './HuongDanThanhToan';
 import ModalThanhToanNganHang from './ModalThanhToanNganHang';
 
@@ -21,6 +21,7 @@ const ThanhToanKTMModal = (props: {
 		useModel('thu.giaodich');
 	const { record: recDotThu, getByIdModel: getDotThu } = useModel('thu.dotthu');
 	const [visibleHuongDan, setVisibleHuongDan] = useState<boolean>(false);
+	const intl = useIntl();
 
 	const handleShowModalThanhToan = async (tran: GiaoDich.IRecord) => {
 		// Get đợt thu trước khi hiển thị modal để lấy thông tin kênh thanh toán
@@ -59,21 +60,27 @@ const ThanhToanKTMModal = (props: {
 
 	return (
 		<>
-			<Modal open={visible} onCancel={() => onCancel()} title='Thanh toán không tiền mặt' width={800} footer={null}>
+			<Modal
+				open={visible}
+				onCancel={() => onCancel()}
+				title={intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.tieudethanhtoankhongtienmat' })}
+				width={800}
+				footer={null}
+			>
 				<HuongDanThanhToan {...props} />
 
 				<div className='form-footer' style={{ marginTop: 18 }}>
 					<Popconfirm
 						disabled={!amount}
-						title='Xác nhận thanh toán?'
+						title={intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.xacnhan' })}
 						onConfirm={() => form.validateFields().then((values) => onPay(values))}
 					>
 						<Button disabled={!amount} loading={formSubmiting} type='primary'>
-							Thanh toán
+							{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.thanhtoan' })}
 						</Button>
 					</Popconfirm>
 
-					<Button onClick={() => onCancel()}>Hủy</Button>
+					<Button onClick={() => onCancel()}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Modal>
 

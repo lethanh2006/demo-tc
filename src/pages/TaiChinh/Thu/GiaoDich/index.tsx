@@ -23,7 +23,7 @@ import { inputFormat } from '@/utils/utils';
 import { BankOutlined, CheckOutlined, CloseOutlined, DollarOutlined, SwapOutlined } from '@ant-design/icons';
 import { Button, Card, Segmented, Space, Tag } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import ThongTinThanhToan from '../HoaDon/ThanhToan/ThongTinThanhToan';
 import ModalThanhToanNganHang from '../HoaDon/ThanhToanKTM/ModalThanhToanNganHang';
 import ConfirmHuyGiaoDich from './components/ConfirmHuy';
@@ -46,6 +46,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 	const [visibleGachNo, setVisibleGachNo] = useState<boolean>(false);
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 	const { idDotThu, userSsoId, hideCard, isHoanTien } = props;
+	const intl = useIntl();
 	const filterDate = filters?.find(
 		(item) => item.field === 'transactionDate' && item.operator === EOperatorType.BETWEEN,
 	)?.values;
@@ -101,14 +102,14 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 
 	const columns: IColumn<GiaoDich.IRecord>[] = [
 		{
-			title: 'Mã GD',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.magd' }),
 			dataIndex: 'identityCode',
 			width: 120,
 			align: 'center',
 			filterType: 'string',
 		},
 		{
-			title: 'Mã SV/CCCD',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.masvcccd' }),
 			dataIndex: 'userCode',
 			width: 120,
 			align: 'center',
@@ -116,7 +117,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			hide: !!userSsoId,
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.hoten' }),
 			dataIndex: 'userFullname',
 			width: 160,
 			filterType: 'string',
@@ -131,7 +132,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 		// 	hide: !!userSsoId,
 		// },
 		{
-			title: 'Phân loại',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.phanloai' }),
 			dataIndex: 'type',
 			align: 'center',
 			width: 100,
@@ -139,7 +140,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			hide: !!kieuThanhToan,
 		},
 		{
-			title: 'Số tiền',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.sotiengiaodich' }),
 			dataIndex: 'amount',
 			width: 120,
 			filterType: 'number',
@@ -148,7 +149,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			render: (val) => `${inputFormat(val)} VND`,
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.trangthai' }),
 			dataIndex: 'status',
 			width: 140,
 			align: 'center',
@@ -162,13 +163,13 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			),
 		},
 		{
-			title: 'Nội dung',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.noidung' }),
 			dataIndex: 'name',
 			width: 220,
 			filterType: 'string',
 		},
 		{
-			title: 'Mã HĐ',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.mahd' }),
 			dataIndex: 'billIdentityCode',
 			align: 'center',
 			width: 120,
@@ -186,7 +187,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			filterType: 'string',
 		},
 		{
-			title: 'Hình thức',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.hinhthuc' }),
 			dataIndex: 'paymentType',
 			width: 140,
 			filterType: 'select',
@@ -198,7 +199,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			hide: isHoanTien,
 		},
 		{
-			title: 'Thực hiện',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.thuchien' }),
 			dataIndex: 'createdAt',
 			width: 120,
 			align: 'center',
@@ -207,7 +208,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			render: (val) => val && dayjs(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
-			title: 'Hoàn thành',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.hoanthanh' }),
 			dataIndex: 'transactionDate',
 			width: 120,
 			align: 'center',
@@ -216,25 +217,40 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			render: (val) => val && dayjs(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
-			title: 'Đối soát',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.doisoat' }),
 			dataIndex: 'ngayDoiSoat',
 			width: 100,
 			align: 'center',
 			filterType: 'date',
 			sortable: true,
-			render: (val) => (val ? dayjs(val, 'DD-MM-YYYY').format('DD/MM/YYYY') : <i>Chưa đối soát</i>),
+			render: (val) =>
+				val ? (
+					dayjs(val, 'DD-MM-YYYY').format('DD/MM/YYYY')
+				) : (
+					<i>{intl.formatMessage({ id: 'thongtinthu.giaodich.chuadoisoat' })}</i>
+				),
 		},
 		{
-			title: 'Ghi chú',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.ghichu' }),
 			dataIndex: 'ghiChu',
 			filterType: 'string',
 			width: 160,
 			render: (val) => <ExpandText>{val}</ExpandText>,
 		},
-		{ title: 'Người thực hiện', dataIndex: 'manualUserFullname', width: 120, filterType: 'string' },
-		{ title: 'Ngân hàng', dataIndex: 'bankName', width: 80, filterType: 'string' },
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.nguoithuchien' }),
+			dataIndex: 'manualUserFullname',
+			width: 120,
+			filterType: 'string',
+		},
+		{
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.nganhang' }),
+			dataIndex: 'bankName',
+			width: 80,
+			filterType: 'string',
+		},
+		{
+			title: intl.formatMessage({ id: 'thongtinthu.giaodich.thaotac' }),
 			width: isHoanTien || kieuThanhToan === ETransactionType.REFUND ? 60 : 90,
 			align: 'center',
 			fixed: 'right',
@@ -244,7 +260,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 						<ButtonExtend
 							disabled={rec.status === ETransactionStatus.SUCCESS || rec.type !== ETransactionType.DEPOSIT}
 							icon={<SwapOutlined />}
-							tooltip='Gạch nợ giao dịch'
+							tooltip={intl.formatMessage({ id: 'thongtinthu.giaodich.gachnogiaodich' })}
 							type='link'
 							onClick={() => {
 								setRecord(rec);
@@ -257,7 +273,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 						<ButtonExtend
 							disabled={rec.status === ETransactionStatus.CANCEL}
 							icon={<CloseOutlined />}
-							tooltip='Hủy giao dịch'
+							tooltip={intl.formatMessage({ id: 'thongtinthu.giaodich.huygiaodich' })}
 							danger
 							type='link'
 							onClick={onDelete(rec)}
@@ -266,7 +282,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 						<ButtonExtend
 							disabled={rec.status !== ETransactionStatus.PENDING}
 							icon={<DollarOutlined />}
-							tooltip='Thanh toán KTM'
+							tooltip={intl.formatMessage({ id: 'thongtinthu.giaodich.thanhtoanktm' })}
 							className='btn-success'
 							type='link'
 							onClick={onPay(rec)}
@@ -275,7 +291,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 						<ButtonExtend
 							disabled={rec.status !== ETransactionStatus.PENDING}
 							icon={<CheckOutlined />}
-							tooltip='Chấp nhận'
+							tooltip={intl.formatMessage({ id: 'thongtinthu.giaodich.chapnhan' })}
 							className='btn-success'
 							type='link'
 							onClick={onAcceptRefund(rec)}
@@ -312,13 +328,13 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 									disabled={!selectedIds?.length}
 									className='btn-success'
 								>
-									Hoàn trả ({selectedIds?.length ?? 0})
+									{intl.formatMessage({ id: 'thongtinthu.giaodich.hoantra' })} ({selectedIds?.length ?? 0})
 								</Button>,
 							]
 						: !userSsoId
 							? [
 									<Button icon={<BankOutlined />} onClick={() => setVisibleTraCuu(true)} key='doi-soat'>
-										Đối soát ngân hàng
+										{intl.formatMessage({ id: 'thongtinthu.giaodich.doisoatnganhang' })}
 									</Button>,
 								]
 							: undefined
@@ -331,7 +347,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			>
 				{!isHoanTien ? (
 					<Space wrap style={{ marginBottom: 12 }}>
-						<span>Thời gian giao dịch thành công</span>
+						<span>{intl.formatMessage({ id: 'thongtinthu.giaodich.thoigiangiaodichthanhcong' })}</span>
 						<MyDateRangePicker value={filterDate as any} onChange={(val: any) => onChangeDate(val)} allowClear />
 						<Segmented
 							value={kieuThanhToan || '1'}
@@ -346,7 +362,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 									value: item,
 									label: transactionType[item],
 								})),
-								{ value: '1', label: 'Tất cả giao dịch' },
+								{ value: '1', label: intl.formatMessage({ id: 'thongtinthu.giaodich.tatcagiaodich' }) },
 							]}
 						/>
 					</Space>
@@ -380,9 +396,11 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				okButtonProps={{ style: { display: 'none' } }}
-				cancelText='Đóng'
+				cancelText={intl.formatMessage({ id: 'global.button.dong' })}
 				width={1100}
-				title={`Thanh toán phiếu thu ${recHoaDon?.identityCode ?? ''}`}
+				title={`${intl.formatMessage({ id: 'thongtinthu.giaodich.thanhtoanphieuthu' })} ${
+					recHoaDon?.identityCode ?? ''
+				}`}
 			>
 				<ThongTinThanhToan getData={getData} />
 			</ModalExpandable>
@@ -392,7 +410,14 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 	if (hideCard) return mainContent();
 	return (
 		<Card
-			title={`Lịch sử giao dịch${isHoanTien ? ' hoàn trả' : ''}`}
+			title={
+				isHoanTien
+					? intl.formatMessage(
+							{ id: 'thongtinthu.giaodich.lichsugiaodich' },
+							{ title: intl.formatMessage({ id: 'thongtinthu.giaodich.hoantrabtn' }) },
+						)
+					: intl.formatMessage({ id: 'thongtinthu.giaodich.lichsugiaodich' }, { title: '' })
+			}
 			extra={
 				<>
 					<SelectPhanVungCuaToi

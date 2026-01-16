@@ -9,7 +9,7 @@ import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined, SettingOutlined } from '@ant-design/icons';
 import { Popconfirm, Space } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectCoSoDaoTao from '../CoSoDaoTao/Select';
 import SelectKhoaSinhVien from '../KhoaSinhVien/Select';
 import SelectNganhCoSo from '../Nganh/Select';
@@ -19,6 +19,7 @@ import FormMucThuHocPhi from './components/Form';
 import ModalCauHinhThuTruocHP from './components/ModalThuTruocHP';
 
 const MucThuHocPhiPage = () => {
+	const intl = useIntl();
 	const {
 		page,
 		limit,
@@ -67,7 +68,7 @@ const MucThuHocPhiPage = () => {
 
 	const columns: IColumn<MucThuHocPhi.IRecord>[] = [
 		{
-			title: 'Cơ sở đào tạo',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.csdt' }),
 			dataIndex: 'maCSDT',
 			width: 140,
 			render: (val) => dsCsdt.find((item) => item.ma === val)?.ten,
@@ -75,7 +76,7 @@ const MucThuHocPhiPage = () => {
 			filterCustomSelect: <SelectCoSoDaoTao multiple />,
 		},
 		{
-			title: 'Tính chất đào tạo',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.tinhchat' }),
 			dataIndex: 'maTinhChat',
 			width: 140,
 			render: (val) => dsTcct.find((item) => item.ma === val)?.ten,
@@ -83,7 +84,7 @@ const MucThuHocPhiPage = () => {
 			filterCustomSelect: <SelectTinhChatCt multiple />,
 		},
 		{
-			title: 'Ngành đào tạo',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.nganh' }),
 			dataIndex: 'maNganh',
 			width: 200,
 			render: (val, rec) => `${val} - ${rec.nganh?.ten ?? ''}`,
@@ -91,15 +92,16 @@ const MucThuHocPhiPage = () => {
 			filterCustomSelect: <SelectNganhCoSo multiple selectMa />,
 		},
 		{
-			title: 'Khóa sinh viên',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.khoa' }),
 			dataIndex: 'maKhoaSinhVien',
 			width: 120,
-			render: (val, rec) => rec.khoaSinhVien?.ten ?? val ?? <i>Khóa khác</i>,
+			render: (val, rec) =>
+				rec.khoaSinhVien?.ten ?? val ?? <i>{intl.formatMessage({ id: 'thongtinthu.mucthu.khoakhac' })}</i>,
 			filterType: 'customselect',
 			filterCustomSelect: <SelectKhoaSinhVien multiple selectMa />,
 		},
 		{
-			title: 'Mức thu cơ bản',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.mucthucoban' }),
 			dataIndex: 'unitAmount',
 			align: 'right',
 			width: 120,
@@ -107,19 +109,29 @@ const MucThuHocPhiPage = () => {
 			render: (val, rec) => val && `${inputFormat(val)} ${rec.currency}`,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
 			render: (rec) => (
 				<>
-					<ButtonExtend tooltip='Chỉnh sửa' onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} />
+					<ButtonExtend
+						tooltip={intl.formatMessage({ id: 'global.button.chinhsua' })}
+						onClick={() => handleEdit(rec)}
+						type='link'
+						icon={<EditOutlined />}
+					/>
 					<Popconfirm
 						onConfirm={() => deleteModel(rec._id, getData)}
-						title='Bạn có chắc chắn muốn mức thu học phí này?'
+						title={intl.formatMessage({ id: 'global.button.xoa.confirm_hocphi' })}
 						placement='topRight'
 					>
-						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+						<ButtonExtend
+							tooltip={intl.formatMessage({ id: 'global.button.xoa' })}
+							danger
+							type='link'
+							icon={<DeleteOutlined />}
+						/>
 					</Popconfirm>
 				</>
 			),
@@ -133,7 +145,7 @@ const MucThuHocPhiPage = () => {
 		sortable: true,
 	}));
 	columns.splice(5, 0, {
-		title: 'Hệ số thu',
+		title: intl.formatMessage({ id: 'thongtinthu.mucthu.hesothu' }),
 		width: cols.length * 100,
 		children: cols,
 	});
@@ -151,7 +163,7 @@ const MucThuHocPhiPage = () => {
 				}}
 				dependencies={[page, limit, recCsdt?.ma, recTcct?.ma, recNamHoc?.ma, recKhoa?.ma, recNganh?.ma]}
 				modelName='daotao.mucthuhocphi'
-				title='Chính sách học phí'
+				title={intl.formatMessage({ id: 'thongtinthu.mucthu.chinhsach' })}
 				Form={FormMucThuHocPhi}
 				widthDrawer={800}
 				deleteMany
@@ -178,7 +190,7 @@ const MucThuHocPhiPage = () => {
 							key='update'
 							notHideText
 						>
-							Cập nhật mức thu
+							{intl.formatMessage({ id: 'thongtinthu.mucthu.capnhat' })}
 						</ButtonExtend>
 						<ButtonExtend
 							onClick={() => {
@@ -189,7 +201,7 @@ const MucThuHocPhiPage = () => {
 							key='setting'
 							notHideText
 						>
-							Cấu hình nộp trước học phí
+							{intl.formatMessage({ id: 'thongtinthu.mucthu.cauhinh' })}
 						</ButtonExtend>
 					</>,
 				]}

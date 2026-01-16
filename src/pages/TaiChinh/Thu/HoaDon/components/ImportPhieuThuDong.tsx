@@ -6,12 +6,13 @@ import { DownloadOutlined } from '@ant-design/icons';
 import { Button, Col, Form, Modal, Row } from 'antd';
 import fileDownload from 'js-file-download';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ImportCloseBill = (props: { visible: boolean; setVisible: (val: boolean) => void; getData: () => void }) => {
 	const { visible, setVisible, getData } = props;
 	const [form] = Form.useForm();
 	const { importCloseBillModel, formSubmiting } = useModel('thu.hoadon');
+	const intl = useIntl();
 
 	useEffect(() => {
 		if (!visible) resetFieldsForm(form);
@@ -19,7 +20,9 @@ const ImportCloseBill = (props: { visible: boolean; setVisible: (val: boolean) =
 
 	const onDownloadTemplate = () => {
 		try {
-			exportBieuMauCloseBill().then((res: any) => fileDownload(res.data, 'File biểu mẫu.xlsx'));
+			exportBieuMauCloseBill().then((res: any) =>
+				fileDownload(res.data, intl.formatMessage({ id: 'thongtinthu.phieuthu.import_dong.file_mau' })),
+			);
 		} catch (er) {
 			console.log('🚀 er:', er);
 		}
@@ -37,7 +40,7 @@ const ImportCloseBill = (props: { visible: boolean; setVisible: (val: boolean) =
 
 	return (
 		<Modal
-			title='Đóng phiếu thu theo danh sách'
+			title={intl.formatMessage({ id: 'thongtinthu.phieuthu.import_dong.title' })}
 			open={visible}
 			onCancel={() => setVisible(false)}
 			footer={null}
@@ -47,24 +50,31 @@ const ImportCloseBill = (props: { visible: boolean; setVisible: (val: boolean) =
 			<Form layout='vertical' onFinish={onFinish} form={form}>
 				<Row gutter={[12, 0]}>
 					<Col span={24}>
-						<Form.Item name='file' label='Tập tin dữ liệu' rules={[...rules.fileRequired]}>
-							<UploadFile accept='.xls, .xlsx' drag buttonDescription='Chọn tập tin dữ liệu để nhập vào hệ thống' />
+						<Form.Item
+							name='file'
+							label={intl.formatMessage({ id: 'thongtinthu.phieuthu.file_data' })}
+							rules={[...rules.fileRequired]}
+						>
+							<UploadFile
+								accept='.xls, .xlsx'
+								drag
+								buttonDescription={intl.formatMessage({ id: 'thongtinthu.phieuthu.choose_file' })}
+							/>
 						</Form.Item>
 					</Col>
 					<Col span={24} style={{ textAlign: 'center', marginTop: 8 }}>
-						<i>Sử dụng tập dữ liệu mẫu để việc xử lý được thực hiện nhanh chóng và chính xác</i>
+						<i>{intl.formatMessage({ id: 'thongtinthu.phieuthu.use_sample_file' })}</i>
 						<br />
 						<Button icon={<DownloadOutlined />} type='link' onClick={onDownloadTemplate}>
-							Tải tập tin mẫu
+							{intl.formatMessage({ id: 'thongtinthu.phieuthu.download_sample' })}
 						</Button>
 					</Col>
 				</Row>
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						Lưu lại
+						{intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
-
-					<Button onClick={() => setVisible(false)}>Hủy</Button>
+					<Button onClick={() => setVisible(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Modal>

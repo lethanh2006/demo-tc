@@ -6,9 +6,10 @@ import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Col, Form, Modal, Row } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ModalThongKeChiTietKhoanThu = (props: { visible: boolean; setVisible: (val: boolean) => void }) => {
+	const intl = useIntl();
 	const [form] = Form.useForm();
 	const { thongKeKhoanThuChiTietModel, formSubmiting, selectedIds, page, limit, setSelectedIds } =
 		useModel('thu.khoanthu');
@@ -31,19 +32,19 @@ const ModalThongKeChiTietKhoanThu = (props: { visible: boolean; setVisible: (val
 
 	const columns: IColumn<KhoanThu.IRecord>[] = [
 		{
-			title: 'Mã',
+			title: intl.formatMessage({ id: 'thongtinthu.khoanthu.ma' }),
 			dataIndex: 'ma',
 			width: 120,
 			filterType: 'string',
 		},
 		{
-			title: 'Tên loại khoản thu',
+			title: intl.formatMessage({ id: 'thongtinthu.khoanthu.ten' }),
 			dataIndex: 'name',
 			width: 200,
 			filterType: 'string',
 		},
 		{
-			title: 'Nguồn thu',
+			title: intl.formatMessage({ id: 'thongtinthu.khoanthu.nguonthu' }),
 			dataIndex: 'maNguonThu',
 			width: 160,
 			render: (val, rec) => rec.nguonThuChiTiet?.name ?? val,
@@ -51,18 +52,28 @@ const ModalThongKeChiTietKhoanThu = (props: { visible: boolean; setVisible: (val
 	];
 
 	return (
-		<Modal open={visible} onCancel={onCancel} footer={null} width={800} title='Thống kê chi tiết loại khoản thu'>
+		<Modal
+			open={visible}
+			onCancel={onCancel}
+			footer={null}
+			width={800}
+			title={intl.formatMessage({ id: 'thongtinthu.khoanthu.thongketitle' })}
+		>
 			<Form layout='vertical' onFinish={onFinish} form={form}>
 				<Row gutter={[12, 0]}>
 					<Col span={24} md={12}>
-						<Form.Item name='thoiGianBatDau' label='Thời gian bắt đầu' rules={[...rules.required]}>
+						<Form.Item
+							name='thoiGianBatDau'
+							label={intl.formatMessage({ id: 'thongtinthu.khoanthu.thoigianbatdau' })}
+							rules={[...rules.required]}
+						>
 							<MyDatePicker format='HH:mm DD/MM/YYYY' showTime={{ showHour: true, showMinute: true }} />
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
 						<Form.Item
 							name='thoiGianKetThuc'
-							label='Thời gian kết thúc'
+							label={intl.formatMessage({ id: 'thongtinthu.khoanthu.thoigianketthuc' })}
 							rules={[...rules.sauThoiDiem(thoiGianBatDau, 'Thời gian bắt đầu')]}
 						>
 							<MyDatePicker
@@ -73,13 +84,13 @@ const ModalThongKeChiTietKhoanThu = (props: { visible: boolean; setVisible: (val
 						</Form.Item>
 					</Col>
 
-					<Col span={24}>Chọn các loại khoản thu cần thống kê</Col>
+					<Col span={24}>{intl.formatMessage({ id: 'thongtinthu.khoanthu.chonkhoanthuthongke' })}</Col>
 					<Col span={24}>
 						<TableBase
 							columns={columns}
 							dependencies={[page, limit]}
 							modelName='thu.khoanthu'
-							title='Loại khoản thu'
+							title={intl.formatMessage({ id: 'thongtinthu.khoanthu.title' })}
 							rowSelection
 							hideCard
 							buttons={{ create: false, filter: false }}
@@ -93,9 +104,9 @@ const ModalThongKeChiTietKhoanThu = (props: { visible: boolean; setVisible: (val
 
 				<div className='form-footer'>
 					<Button loading={formSubmiting} type='primary' htmlType='submit' disabled={!selectedIds?.length}>
-						Xác nhận
+						{intl.formatMessage({ id: 'global.button.xacnhan' })}
 					</Button>
-					<Button onClick={onCancel}>Hủy</Button>
+					<Button onClick={onCancel}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Modal>

@@ -12,10 +12,11 @@ import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
 import Pane from 'react-split-pane/lib/Pane';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import CardSoLuongGiaoDich from './CardSoLuongGiaoDich';
 
 const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
+	const intl = useIntl();
 	const { isDotThu } = props;
 	const { loading, dataThongKe, thongKeGiaoDichdModel, thongKeSoLuongGiaoDichNganHangModel, dataTongTienNganHang } =
 		useModel('thu.giaodich');
@@ -75,8 +76,8 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 		<Card
 			title={
 				<>
-					Thống kê giao dịch thu (Nộp tiền){' '}
-					<Tooltip title='Thống kê các giao dịch nộp tiền đã thực hiện thành công trong khoảng thời gian người dùng chọn (dựa theo ngày giao dịch).'>
+					{intl.formatMessage({ id: 'trangchu.hinhthuc.title' })}{' '}
+					<Tooltip title={intl.formatMessage({ id: 'trangchu.tooltip.giaodichnop' })}>
 						<InfoCircleOutlined />
 					</Tooltip>
 				</>
@@ -111,14 +112,14 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 						value={[dayjs(dateRange[0]), dayjs(dateRange[1])]}
 						onChange={(val: any) => setDateRange(val)}
 						ranges={{
-							'Hôm nay': [dayjs(), dayjs()],
-							'Tuần này': [dayjs().startOf('week'), dayjs().endOf('week')],
-							'Tháng này': [dayjs().startOf('M'), dayjs().endOf('M')],
+							[intl.formatMessage({ id: 'trangchu.date.homnay' })]: [dayjs(), dayjs()],
+							[intl.formatMessage({ id: 'trangchu.date.tuannay' })]: [dayjs().startOf('week'), dayjs().endOf('week')],
+							[intl.formatMessage({ id: 'trangchu.date.thangnay' })]: [dayjs().startOf('M'), dayjs().endOf('M')],
 						}}
 					/>
 				) : kieuHienThi === EKieuHienThi.THANG ? (
 					<Select
-						placeholder='Chọn năm'
+						placeholder={intl.formatMessage({ id: 'trangchu.date.chonnam' })}
 						style={{ width: 150 }}
 						value={yearSelect}
 						options={_.range(2020, dayjs().year() + 1).map((item) => ({
@@ -135,35 +136,38 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 				<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
 					<Pane initialSize={paneSize} minSize='40%'>
 						<div className='fw500' style={{ marginBottom: 8 }}>
-							Tổng quan
+							{intl.formatMessage({ id: 'trangchu.thongtinchung' })}
 						</div>
 						<CardSoLuongGiaoDich dateRange={dateRange} kieuHienThi={kieuHienThi} yearSelect={yearSelect} />
 					</Pane>
 
 					<Pane minSize='20%'>
 						<div className='fw500' style={{ marginBottom: 8 }}>
-							Theo hình thức thanh toán{' '}
+							{intl.formatMessage({ id: 'trangchu.hinhthuc.thanhtoan' })}{' '}
 							{dateRange.length && kieuHienThi === EKieuHienThi.NGAY
 								? `(${dayjs(dateRange?.[0]).format('DD/MM/YYYY')} - ${dayjs(dateRange?.[1]).format('DD/MM/YYYY')})`
-								: '(Tất cả khoảng thời gian)'}
+								: intl.formatMessage({ id: 'trangchu.date.tatca' })}
 						</div>
 						{dataThongKe.length ? (
 							<DonutChart
 								showTotal
 								xAxis={dataThongKe.map((item) => transactionPaymentLabel[item.paymentType])}
 								yAxis={[dataThongKe.map((item) => item?.tongThu)]}
-								yLabel={['Số tiền']}
+								yLabel={[intl.formatMessage({ id: 'trangchu.thongke.sotien' })]}
 								height={300}
 								otherOptions={{ legend: { position: 'bottom' } }}
 								formatY={tienVietNamRutGon}
 							/>
 						) : (
-							<Empty description='Không có dữ liệu' style={{ marginBottom: 32, marginTop: 32 }} />
+							<Empty
+								description={intl.formatMessage({ id: 'trangchu.common.noData' })}
+								style={{ marginBottom: 32, marginTop: 32 }}
+							/>
 						)}
 
 						{isDotThu && !!dataTongTienNganHang.length ? (
 							<>
-								<Divider>Chi tiết chuyển khoản ngân hàng</Divider>
+								<Divider>{intl.formatMessage({ id: 'trangchu.hinhthuc.chitietnganhang' })}</Divider>
 
 								{dataTongTienNganHang.map((item, index) => {
 									const randomColor = colors[index % colors.length];
@@ -182,7 +186,7 @@ const ChartHinhThuc = (props: { isDotThu?: boolean }) => {
 													}}
 												/>
 											</Col>
-											<Col flex='auto'>{item?.bank ?? 'Khác'}</Col>
+											<Col flex='auto'>{item?.bank ?? intl.formatMessage({ id: 'trangchu.hinhthuc.khac' })}</Col>
 											<Col>
 												<span style={{ color: randomColor, fontWeight: 'bold' }}>
 													{tienVietNam(item?.totalAmount ?? 0)}

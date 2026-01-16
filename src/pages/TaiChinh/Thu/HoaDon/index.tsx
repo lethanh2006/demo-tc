@@ -23,7 +23,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Card, Dropdown, Modal, Tag, notification } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectDotThu from '../DotThu/components/Select';
 import ModalThongKeChiTietKhoanThu from '../KhoanThu/components/ModalThongKe';
 import ThongTinThanhToan from './ThanhToan/ThongTinThanhToan';
@@ -37,6 +37,7 @@ import ModalCongNoChiTietLoaiKhoanThu from './components/ModalCongNoLoaiKhoanThu
 import ModalTuDongThanhToan from './components/ModalTuDong';
 
 const HoaDonThuPage = (props: { idDotThu?: string }) => {
+	const intl = useIntl();
 	const { record: recHocKy } = useModel('daotao.hocky');
 	const { getModel, page, limit, handleEdit, record, setRecord, capNhatTrangThaiCallbackModel } =
 		useModel('thu.hoadon');
@@ -62,8 +63,15 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	useEffect(() => {
 		if (window.location.href.includes('orderType=momo_wallet'))
 			if (window.location.href.includes('resultCode=0'))
-				notification.success({ message: 'Thành công', description: 'Thanh toán công nợ thành công' });
-			else notification.warning({ message: 'Thất bại', description: 'Thanh toán thất bại' });
+				notification.success({
+					message: intl.formatMessage({ id: 'thongtinthu.phieuthu.thanh_cong' }),
+					description: intl.formatMessage({ id: 'thongtinthu.phieuthu.thanh_toan_success' }),
+				});
+			else
+				notification.warning({
+					message: intl.formatMessage({ id: 'thongtinthu.phieuthu.that_bai' }),
+					description: intl.formatMessage({ id: 'thongtinthu.phieuthu.thanh_toan_fail' }),
+				});
 	}, []);
 
 	const getData = () =>
@@ -101,35 +109,35 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 
 	const handleRecall = (rec: HoaDon.IRecord) => {
 		Modal.confirm({
-			title: 'Xác nhận cập nhật trạng thái thu',
-			content: `Bạn có chắc chắn muốn cập nhật trạng thái phiếu thu "${rec.identityCode}" không?`,
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.capnhat_trangthai.title' }),
+			content: intl.formatMessage({ id: 'thongtinthu.phieuthu.capnhat_trangthai.confirm' }, { val: rec.identityCode }),
 			onOk: () => capNhatTrangThaiCallbackModel('bill', rec.identityCode),
 		});
 	};
 
 	const columns: IColumn<HoaDon.IRecord>[] = [
 		{
-			title: 'Mã HĐ',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.ma_hd' }),
 			dataIndex: 'identityCode',
 			align: 'center',
 			filterType: 'string',
 			width: 130,
 		},
 		{
-			title: 'Mã SV/CCCD',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.ma_sv' }),
 			width: 130,
 			dataIndex: 'userCode',
 			align: 'center',
 			filterType: 'string',
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.ho_ten' }),
 			width: 160,
 			dataIndex: 'userFullname',
 			filterType: 'string',
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.trang_thai' }),
 			dataIndex: 'status',
 			align: 'center',
 			width: 150,
@@ -142,7 +150,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			})),
 		},
 		{
-			title: 'Số tiền phải thu',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.so_tien_phai_thu' }),
 			width: 120,
 			align: 'right',
 			render: (val, rec) => {
@@ -153,7 +161,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			},
 		},
 		{
-			title: 'Số tiền đã thu',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.so_tien_da_thu' }),
 			width: 120,
 			align: 'right',
 			render: (val, rec) => {
@@ -164,7 +172,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			},
 		},
 		{
-			title: 'Đợt thu',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.dot_thu' }),
 			dataIndex: 'idDotThu',
 			width: 180,
 			render: (val, rec) => <ExpandText>{rec.dotThu?.tenDot}</ExpandText>,
@@ -173,7 +181,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			// filterCustomSelect: <SelectDotThu multiple />,
 		},
 		{
-			title: 'Loại khoản thu',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.loai_khoan_thu' }),
 			width: 280,
 			render: (val, rec) => (
 				<ExpandText>
@@ -184,26 +192,26 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 			),
 		},
 		{
-			title: 'Lớp',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.lop' }),
 			width: 120,
 			dataIndex: 'userLopHanhChinh',
 			filterType: 'string',
 		},
 		{
-			title: 'Mã ngành',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.ma_nganh' }),
 			width: 120,
 			dataIndex: 'userMaNganh',
 			filterType: 'string',
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.thao_tac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
 					<ButtonExtend
-						tooltip='Thông tin thanh toán'
+						tooltip={intl.formatMessage({ id: 'thongtinthu.phieuthu.thong_tin_thanh_toan' })}
 						onClick={() => handleDetail(rec)}
 						type='link'
 						className='text-success'
@@ -215,20 +223,20 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 								{
 									key: 'edit',
 									icon: <EditOutlined />,
-									label: 'Chỉnh sửa',
+									label: intl.formatMessage({ id: 'global.button.chinhsua' }),
 									onClick: () => handleEdit(rec),
 									disabled: [EMaTrangThaiThanhToan.DONG].includes(rec.status),
 								},
 								{
 									key: 'recall',
 									icon: <ReloadOutlined />,
-									label: 'Thông báo trạng thái',
+									label: intl.formatMessage({ id: 'thongtinthu.phieuthu.thong_bao_trang_thai' }),
 									onClick: () => handleRecall(rec),
 								},
 								{
 									key: 'close',
 									icon: <CloseOutlined />,
-									label: 'Đóng phiếu thu',
+									label: intl.formatMessage({ id: 'thongtinthu.phieuthu.dong_phieu_thu' }),
 									onClick: onDelete(rec),
 									disabled: rec.status === EMaTrangThaiThanhToan.DONG,
 									danger: true,
@@ -265,7 +273,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 					recPhanVung?.dataPartitionCode,
 				]}
 				modelName='thu.hoadon'
-				title='Phiếu thu'
+				title={intl.formatMessage({ id: 'thongtinthu.phieuthu.title' })}
 				Form={Form}
 				formProps={{ getData, isDotThuCoDinh: !!dotThuCoDinh }}
 				widthDrawer={1200}
@@ -275,7 +283,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 							items: [
 								{
 									key: 'invoice',
-									label: 'Xuất hóa đơn',
+									label: intl.formatMessage({ id: 'thongtinthu.phieuthu.xuat_hoa_don' }),
 									onClick: () => {
 										setCheckHoaDon(true);
 										setVisibleExport(true);
@@ -283,7 +291,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 								},
 								{
 									key: 'all',
-									label: 'Toàn bộ dữ liệu',
+									label: intl.formatMessage({ id: 'thongtinthu.phieuthu.toan_bo_du_lieu' }),
 									onClick: () => {
 										setCheckHoaDon(undefined);
 										setVisibleExport(true);
@@ -291,24 +299,26 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 								},
 								{
 									key: 'debt',
-									label: 'Bảng công nợ chi tiết',
+									label: intl.formatMessage({ id: 'thongtinthu.phieuthu.bang_cong_no' }),
 									onClick: () => setVisibleCongNo(true),
 								},
 								{
 									key: 'debt_type',
-									label: 'Bảng công nợ chi tiết (theo loại khoản thu)',
+									label: intl.formatMessage({ id: 'thongtinthu.phieuthu.bang_cong_no_loai_khoan_thu' }),
 									onClick: () => setVisibleLoaiKhoanThu(true),
 								},
 								{
 									key: 'debt_statistic',
-									label: 'Thống kê theo loại khoản thu',
+									label: intl.formatMessage({ id: 'thongtinthu.phieuthu.thong_ke_loai_khoan_thu' }),
 									onClick: () => setVisibleKhoanThu(true),
 								},
 							],
 						}}
 						key='1'
 					>
-						<ButtonExtend icon={<ExportOutlined />}>Xuất dữ liệu</ButtonExtend>
+						<ButtonExtend icon={<ExportOutlined />}>
+							{intl.formatMessage({ id: 'global.button.xuatdulieu' })}
+						</ButtonExtend>
 					</Dropdown>,
 
 					<ButtonExtend
@@ -319,20 +329,24 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						className='btn-success'
 						tooltip={
 							!recDotThu?._id
-								? 'Chưa chọn đợt thu'
-								: 'Xem phiếu thu, số dư sinh viên và tự động thanh toán theo đợt thu'
+								? intl.formatMessage({ id: 'thongtinthu.phieuthu.chua_chon_dot_thu' })
+								: intl.formatMessage({ id: 'thongtinthu.phieuthu.tooltip_tu_dong' })
 						}
 					>
-						Tất toán công nợ
+						{intl.formatMessage({ id: 'thongtinthu.phieuthu.tat_toan' })}
 					</ButtonExtend>,
 
 					<Dropdown
 						menu={{
 							items: [
-								{ key: 'close', label: 'Theo danh sách', onClick: () => setVisibleCloseBill(true) },
+								{
+									key: 'close',
+									label: intl.formatMessage({ id: 'thongtinthu.phieuthu.theo_danh_sach' }),
+									onClick: () => setVisibleCloseBill(true),
+								},
 								{
 									key: 'end',
-									label: 'Kết thúc đợt thu',
+									label: intl.formatMessage({ id: 'thongtinthu.phieuthu.ket_thuc_dot_thu' }),
 									danger: true,
 									onClick: () => setVisibleKTDotThu(true),
 									disabled: !recDotThu?._id,
@@ -341,14 +355,18 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 						}}
 						key='3'
 					>
-						<ButtonExtend danger icon={<CloseOutlined />} tooltip='Đóng phiếu thu' />
+						<ButtonExtend
+							danger
+							icon={<CloseOutlined />}
+							tooltip={intl.formatMessage({ id: 'thongtinthu.phieuthu.dong_phieu_thu' })}
+						/>
 					</Dropdown>,
 
 					<ButtonExtend
 						key='4'
 						icon={<SearchOutlined />}
 						onClick={() => setVisibleKiemTraCongNo(true)}
-						tooltip='Kiểm tra công nợ sinh viên'
+						tooltip={intl.formatMessage({ id: 'thongtinthu.phieuthu.kiem_tra_cong_no' })}
 						hidden={!!dotThuCoDinh}
 					/>,
 				]}
@@ -375,9 +393,9 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				okButtonProps={{ style: { display: 'none' } }}
-				cancelText='Đóng'
+				cancelText={intl.formatMessage({ id: 'thongtinthu.phieuthu.close' })}
 				width={1100}
-				title={`Thanh toán phiếu thu ${record?.identityCode ?? ''}`}
+				title={`${intl.formatMessage({ id: 'thongtinthu.phieuthu.thanh_toan_title' })} ${record?.identityCode ?? ''}`}
 			>
 				<ThongTinThanhToan getData={getData} />
 			</ModalExpandable>
@@ -386,7 +404,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				visible={visibleExport}
 				modelName='thu.hoadon'
 				onCancel={() => setVisibleExport(false)}
-				fileName='Danh sách phiếu thu.xlsx'
+				fileName={intl.formatMessage({ id: 'thongtinthu.phieuthu.file_name' })}
 				condition={{
 					idDotThu: dotThuCoDinh ?? recDotThu?._id,
 					userMaKhoaSinhVien: recKhoa?.ma,
@@ -416,7 +434,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 	if (!!dotThuCoDinh) return mainContent();
 	return (
 		<Card
-			title='Phiếu thu'
+			title={intl.formatMessage({ id: 'thongtinthu.phieuthu.title' })}
 			extra={
 				<>
 					<SelectPhanVungCuaToi

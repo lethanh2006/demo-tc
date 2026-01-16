@@ -7,13 +7,14 @@ import { inputFormat } from '@/utils/utils';
 import { CheckOutlined } from '@ant-design/icons';
 import { Button, Modal, Popconfirm, Space, Tag } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ModalTuDongThanhToan = (props: {
 	visible: boolean;
 	setVisible: (val: boolean) => void;
 	getData?: () => void;
 }) => {
+	const intl = useIntl();
 	const { record: recDot } = useModel('thu.dotthu');
 	const { selectedIds, setSelectedIds, getAllModel, loading } = useModel('thu.hoadon');
 	const { formSubmiting, thanhToanTuDongModel } = useModel('thu.giaodich');
@@ -57,20 +58,20 @@ const ModalTuDongThanhToan = (props: {
 
 	const columns: IColumn<HoaDon.IRecord>[] = [
 		{
-			title: 'Mã SV',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.ma_sv' }),
 			width: 120,
 			dataIndex: 'userCode',
 			align: 'center',
 			filterType: 'string',
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.ho_ten' }),
 			width: 160,
 			dataIndex: 'userFullname',
 			filterType: 'string',
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.trang_thai' }),
 			dataIndex: 'status',
 			align: 'center',
 			width: 150,
@@ -83,7 +84,7 @@ const ModalTuDongThanhToan = (props: {
 			})),
 		},
 		{
-			title: 'Số tiền phải thu',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.so_tien_phai_thu' }),
 			width: 120,
 			align: 'right',
 			render: (val, rec) => {
@@ -94,7 +95,7 @@ const ModalTuDongThanhToan = (props: {
 			},
 		},
 		{
-			title: 'Số tiền đã thu',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.so_tien_da_thu' }),
 			width: 120,
 			align: 'right',
 			render: (val, rec) => {
@@ -105,7 +106,7 @@ const ModalTuDongThanhToan = (props: {
 			},
 		},
 		{
-			title: 'Số dư ví',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.so_du_vi' }),
 			dataIndex: 'wallet',
 			width: 120,
 			align: 'right',
@@ -121,7 +122,7 @@ const ModalTuDongThanhToan = (props: {
 			},
 		},
 		{
-			title: 'Lớp',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.lop' }),
 			width: 120,
 			dataIndex: 'userLopHanhChinh',
 			filterType: 'string',
@@ -129,10 +130,17 @@ const ModalTuDongThanhToan = (props: {
 	];
 
 	return (
-		<Modal open={visible} onCancel={onCancel} title='Thanh toán công nợ' width={1000} footer={null}>
-			<div style={{ marginBottom: 8 }}>Danh sách phiếu thu kèm số dư ví khả dụng của sinh viên</div>
+		<Modal
+			open={visible}
+			onCancel={onCancel}
+			title={intl.formatMessage({ id: 'thongtinthu.phieuthu.tudong.modal_title' })}
+			width={1000}
+			footer={null}
+		>
+			<div style={{ marginBottom: 8 }}>{intl.formatMessage({ id: 'thongtinthu.phieuthu.tudong.title_desc' })}</div>
 			<div style={{ marginBottom: 12 }}>
-				Đợt thu: <span className='fw500'>{recDot?.tenDot ?? '--'}</span>
+				{intl.formatMessage({ id: 'thongtinthu.phieuthu.tudong.dot_thu' })}:{' '}
+				<span className='fw500'>{recDot?.tenDot ?? '--'}</span>
 			</div>
 
 			<TableStaticData
@@ -159,7 +167,10 @@ const ModalTuDongThanhToan = (props: {
 						</ButtonExtend>
 					</Popconfirm> */}
 					<Popconfirm
-						title={`Xác nhận thanh toán cho ${selectedIds?.length ?? 0} sinh viên?`}
+						title={intl.formatMessage(
+							{ id: 'thongtinthu.phieuthu.tudong.thanh_toan_confirm' },
+							{ val: selectedIds?.length ?? 0 },
+						)}
 						onConfirm={handleThanhToan}
 					>
 						<ButtonExtend
@@ -168,7 +179,10 @@ const ModalTuDongThanhToan = (props: {
 							className='btn-success'
 							disabled={!selectedIds?.length}
 						>
-							Thanh toán ({selectedIds?.length ?? 0})
+							{intl.formatMessage(
+								{ id: 'thongtinthu.phieuthu.tudong.thanh_toan_btn' },
+								{ val: selectedIds?.length ?? 0 },
+							)}
 						</ButtonExtend>
 					</Popconfirm>
 					{/* <Popconfirm
@@ -183,7 +197,7 @@ const ModalTuDongThanhToan = (props: {
 			</TableStaticData>
 
 			<div className='form-footer'>
-				<Button onClick={onCancel}>Hủy</Button>
+				<Button onClick={onCancel}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 			</div>
 		</Modal>
 	);

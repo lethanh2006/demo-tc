@@ -11,6 +11,8 @@ import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
 import Pane from 'react-split-pane/lib/Pane';
+import { useIntl } from 'umi';
+
 interface IDataThongKe {
 	tongTien1: number;
 	luongCoBan: number;
@@ -27,6 +29,7 @@ const ChartLuong = (
 		hideDetail?: boolean;
 	},
 ) => {
+	const intl = useIntl();
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
 	const [paneSize, setPaneSize] = useState('35%');
 	const [dataThang, setDataThang] = useState(dayjs().month());
@@ -88,7 +91,7 @@ const ChartLuong = (
 			return +value?.[0] - +value2?.[0];
 		})
 		?.map((value, index, array) => {
-			return `Tháng ${value?.[0]}`;
+			return `${intl.formatMessage({ id: 'trangchu.chedochinhsach.table.thang' })} ${value?.[0]}`;
 		});
 
 	const dataLuongCoBan = Object?.entries(dataThongKeByNam)
@@ -151,7 +154,7 @@ const ChartLuong = (
 	return (
 		<Card
 			className='card-thong-ke'
-			title='Thống kê lương'
+			title={intl.formatMessage({ id: 'trangchu.chedochinhsach.thongkeluong' })}
 			style={{ height: 'auto' }}
 			bordered={props.idDotThu ? false : true}
 		>
@@ -161,10 +164,10 @@ const ChartLuong = (
 					onChange={(value) => {
 						setDataThang(value - 1);
 					}}
-					placeholder={'Chọn tháng'}
+					placeholder={intl.formatMessage({ id: 'trangchu.thongkedon.chonthang' })}
 					options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
 						value: val,
-						label: `Tháng ${val}`,
+						label: intl.formatMessage({ id: 'trangchu.thongkedon.thang' }, { thang: val }),
 					}))}
 					style={{ width: 150 }}
 				/>
@@ -178,7 +181,7 @@ const ChartLuong = (
 					}}
 				/>
 			</Space>
-			<Divider style={{ marginTop: 24 }}>Lương cơ sở và làm thêm giờ</Divider>
+			<Divider style={{ marginTop: 24 }}>{intl.formatMessage({ id: 'trangchu.chedochinhsach.luong1' })}</Divider>
 			{/*<div style={{fontSize:18,fontWeight:600,marginBottom:8}}>*/}
 			{/*  Thanh toán Lương cơ sở và làm thêm giờ*/}
 			{/*</div>*/}
@@ -187,11 +190,15 @@ const ChartLuong = (
 				<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
 					<Pane initialSize={paneSize} minSize='20%'>
 						<div className='fw500' style={{ marginBottom: 8 }}>
-							Thống kê theo tháng
+							{intl.formatMessage({ id: 'trangchu.thongke.thang' })}
 						</div>
 						<DonutChart
 							showTotal
-							xAxis={['Lương cơ sở', 'Làm thêm giờ', 'Tiền PC và trợ cấp khác']}
+							xAxis={[
+								intl.formatMessage({ id: 'trangchu.chedochinhsach.table.luongcoso' }),
+								intl.formatMessage({ id: 'trangchu.chedochinhsach.table.luonglamthem' }),
+								intl.formatMessage({ id: 'trangchu.chedochinhsach.table.phucap' }),
+							]}
 							yAxis={[
 								[
 									dataThongKeByThang?.luongCoBan ?? 0,
@@ -199,7 +206,7 @@ const ChartLuong = (
 									dataThongKeByThang?.tienPhuCapKhac ?? 0,
 								],
 							]}
-							yLabel={['Số tiền']}
+							yLabel={[intl.formatMessage({ id: 'trangchu.thongke.sotien' })]}
 							height={320}
 							otherOptions={{ legend: { position: 'bottom', show: true } }}
 							formatY={tienVietNam}
@@ -208,25 +215,25 @@ const ChartLuong = (
 
 					<Pane minSize='40%'>
 						<div className='fw500' style={{ marginBottom: 8 }}>
-							Thống kê theo năm
+							{intl.formatMessage({ id: 'trangchu.thongke.nam' })}
 						</div>
 						<ColumnChart
 							height={320}
-							yLabel={['Số tiền']}
+							yLabel={[intl.formatMessage({ id: 'trangchu.thongke.sotien' })]}
 							xAxis={[...dataHienThiNam]}
 							series={[
 								{
-									name: 'Lương cơ sở',
+									name: intl.formatMessage({ id: 'trangchu.chedochinhsach.table.luongcoso' }),
 									data: dataLuongCoBan,
 									// color: 'var(--ant-success-color)',
 								},
 								{
-									name: 'Làm thêm giờ',
+									name: intl.formatMessage({ id: 'trangchu.chedochinhsach.table.luonglamthem' }),
 									data: dataLuongOT,
 									// color: 'var(--ant-error-color)',
 								},
 								{
-									name: 'Tiền PC và trợ cấp khác',
+									name: intl.formatMessage({ id: 'trangchu.chedochinhsach.table.phucap' }),
 									data: dataLuongPC,
 									// color: 'blue',
 								},
@@ -265,7 +272,7 @@ const ChartLuong = (
 					</Pane>
 				</SplitPane>
 			</Spin>
-			<Divider style={{ marginTop: 24 }}>Lương tăng thêm</Divider>
+			<Divider style={{ marginTop: 24 }}>{intl.formatMessage({ id: 'trangchu.chedochinhsach.luong2' })}</Divider>
 			{/*<div style={{fontSize:18,fontWeight:600,marginBottom:8}}>*/}
 			{/*  Thanh toán lương tăng thêm*/}
 			{/*</div>*/}
@@ -273,11 +280,16 @@ const ChartLuong = (
 				<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
 					<Pane initialSize={paneSize} minSize='20%'>
 						<div className='fw500' style={{ marginBottom: 8 }}>
-							Thống kê theo tháng
+							{intl.formatMessage({ id: 'trangchu.thongke.thang' })}
 						</div>
 						<DonutChart
 							showTotal
-							xAxis={['Phụ cấp ăn trưa', 'Phụ cấp tăng thêm', 'Phụ cấp học viện', 'Phụ cấp quy chế khoán']}
+							xAxis={[
+								intl.formatMessage({ id: 'trangchu.chedochinhsach.table.antrua' }),
+								intl.formatMessage({ id: 'trangchu.chedochinhsach.table.tangthem' }),
+								intl.formatMessage({ id: 'trangchu.chedochinhsach.table.hocvien' }),
+								intl.formatMessage({ id: 'trangchu.chedochinhsach.table.quyche' }),
+							]}
 							yAxis={[
 								[
 									dataThongKeByThang?.tienPhuCapAnTrua ?? 0,
@@ -286,7 +298,7 @@ const ChartLuong = (
 									dataThongKeByThang?.tienPhuCapQuyCheKhoan ?? 0,
 								],
 							]}
-							yLabel={['Số tiền']}
+							yLabel={[intl.formatMessage({ id: 'trangchu.thongke.sotien' })]}
 							height={320}
 							otherOptions={{ legend: { position: 'bottom', show: true } }}
 							formatY={tienVietNam}
@@ -295,30 +307,30 @@ const ChartLuong = (
 
 					<Pane minSize='40%'>
 						<div className='fw500' style={{ marginBottom: 8 }}>
-							Thống kê theo năm
+							{intl.formatMessage({ id: 'trangchu.thongke.nam' })}
 						</div>
 						<ColumnChart
 							height={320}
-							yLabel={['Số tiền']}
+							yLabel={[intl.formatMessage({ id: 'trangchu.thongke.sotien' })]}
 							xAxis={[...dataHienThiNam]}
 							series={[
 								{
-									name: 'Phụ cấp ăn trưa',
+									name: intl.formatMessage({ id: 'trangchu.chedochinhsach.table.antrua' }),
 									data: dataLuongPCAnTrua,
 									// color: 'var(--ant-success-color)',
 								},
 								{
-									name: 'Phụ cấp tăng thêm',
+									name: intl.formatMessage({ id: 'trangchu.chedochinhsach.table.tangthem' }),
 									data: dataLuongPCTangThem,
 									// color: 'var(--ant-error-color)',
 								},
 								{
-									name: 'Phụ cấp học viện',
+									name: intl.formatMessage({ id: 'trangchu.chedochinhsach.table.hocvien' }),
 									data: dataLuongPCHocVien,
 									// color: 'blue',
 								},
 								{
-									name: 'Phụ cấp quy chế khoán',
+									name: intl.formatMessage({ id: 'trangchu.chedochinhsach.table.quyche' }),
 									data: dataLuongPCKhoan,
 									// color: 'orange',
 								},

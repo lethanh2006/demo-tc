@@ -3,9 +3,10 @@ import SelectDotKeHoachNam from '@/pages/KeHoachHoatDong/DotKeHoachNam/Select';
 import { tienVietNamRutGon } from '@/utils/utils';
 import { Card, Carousel, Col, Row, Spin } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const CharThongKeKHHĐ = () => {
+	const intl = useIntl();
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
 	const { thongKeTaiChinhKHHĐModel, thongKeTaiChinhKHHĐ, loading } = useModel('kehoachnam.kehoachhoatdong');
 
@@ -16,7 +17,11 @@ const CharThongKeKHHĐ = () => {
 	}, [recDotKeHoachNam?._id]);
 
 	return (
-		<Card title='Thống kê kế hoạch hoạt động' className='card-thong-ke' style={{ height: 'auto' }}>
+		<Card
+			title={intl.formatMessage({ id: 'trangchu.khhd.title' })}
+			className='card-thong-ke'
+			style={{ height: 'auto' }}
+		>
 			<div style={{ marginBottom: 12 }}>
 				<SelectDotKeHoachNam
 					allowClear
@@ -28,13 +33,13 @@ const CharThongKeKHHĐ = () => {
 			<Spin spinning={loading}>
 				<Carousel autoplay pauseOnDotsHover>
 					<div>
-						<div className='fw500'>Thống kê theo lĩnh vực</div>
+						<div className='fw500'>{intl.formatMessage({ id: 'trangchu.khhd.linhvuc' })}</div>
 						<div style={{ marginBottom: 8 }}>
 							<DonutChart
 								showTotal
 								xAxis={thongKeTaiChinhKHHĐ?.danhSachLinhVuc?.map((item: any) => item?.tenLinhVuc) ?? []}
 								yAxis={[thongKeTaiChinhKHHĐ?.danhSachLinhVuc?.map((item: any) => item?.tongTien) ?? []]}
-								yLabel={['Số tiền']}
+								yLabel={[intl.formatMessage({ id: 'trangchu.thongke.sotien' })]}
 								height={300}
 								otherOptions={{ legend: { position: 'right' } }}
 								formatY={tienVietNamRutGon}
@@ -43,13 +48,13 @@ const CharThongKeKHHĐ = () => {
 					</div>
 
 					<div>
-						<div className='fw500'>Thống kê theo nguồn kinh phí</div>
+						<div className='fw500'>{intl.formatMessage({ id: 'trangchu.khhd.nguonkinhphi' })}</div>
 						<div style={{ marginBottom: 8 }}>
 							<DonutChart
 								showTotal
 								xAxis={thongKeTaiChinhKHHĐ?.danhSachNguonKinhPhi?.map((item: any) => item?.ten) ?? []}
 								yAxis={[thongKeTaiChinhKHHĐ?.danhSachNguonKinhPhi?.map((item: any) => item?.soTien) ?? []]}
-								yLabel={['Số tiền']}
+								yLabel={[intl.formatMessage({ id: 'trangchu.thongke.sotien' })]}
 								height={300}
 								otherOptions={{ legend: { position: 'right' } }}
 								formatY={tienVietNamRutGon}
@@ -60,10 +65,15 @@ const CharThongKeKHHĐ = () => {
 					<div>
 						<Row gutter={[12, 12]} style={{ marginBottom: 8 }}>
 							<Col span={24} md={12}>
-								<div className='fw500'>Thống kê theo trạng thái</div>
+								<div className='fw500'>{intl.formatMessage({ id: 'trangchu.khhd.trangthai' })}</div>
 								<DonutChart
 									showTotal
-									xAxis={['Chờ duyệt', 'Đã duyệt', 'Dự thảo', 'Yêu cầu chỉnh sửa']}
+									xAxis={[
+										intl.formatMessage({ id: 'trangchu.khhd.choduyet' }),
+										intl.formatMessage({ id: 'trangchu.khhd.daduyet' }),
+										intl.formatMessage({ id: 'trangchu.khhd.duthao' }),
+										intl.formatMessage({ id: 'trangchu.khhd.yeucauchinhsua' }),
+									]}
 									yAxis={[
 										[
 											thongKeTaiChinhKHHĐ?.choDuyet ?? 0,
@@ -72,7 +82,7 @@ const CharThongKeKHHĐ = () => {
 											thongKeTaiChinhKHHĐ?.yeuCauChinhSua ?? 0,
 										],
 									]}
-									yLabel={['Số tiền']}
+									yLabel={[intl.formatMessage({ id: 'trangchu.thongke.sotien' })]}
 									height={300}
 									otherOptions={{ legend: { position: 'right' } }}
 									formatY={tienVietNamRutGon}
@@ -80,10 +90,15 @@ const CharThongKeKHHĐ = () => {
 							</Col>
 
 							<Col span={24} md={12}>
-								<div className='fw500'>Thống kê theo đối tượng</div>
+								<div className='fw500'>{intl.formatMessage({ id: 'trangchu.khhd.doituong' })}</div>
 								<DonutChart
 									showTotal
-									xAxis={['Cán bộ', 'Giảng viên', 'Sinh viên', 'Khác']}
+									xAxis={[
+										intl.formatMessage({ id: 'trangchu.khhd.canbo' }),
+										intl.formatMessage({ id: 'trangchu.khhd.giangvien' }),
+										intl.formatMessage({ id: 'trangchu.khhd.sinhvien' }),
+										intl.formatMessage({ id: 'trangchu.khhd.khac' }),
+									]}
 									yAxis={[
 										[
 											thongKeTaiChinhKHHĐ?.thongKeTheoDoiTuong?.chiCanBo ?? 0,
@@ -92,7 +107,7 @@ const CharThongKeKHHĐ = () => {
 											thongKeTaiChinhKHHĐ?.thongKeTheoDoiTuong?.chiKhac ?? 0,
 										],
 									]}
-									yLabel={['Số tiền']}
+									yLabel={[intl.formatMessage({ id: 'trangchu.thongke.sotien' })]}
 									height={300}
 									otherOptions={{ legend: { position: 'right' } }}
 									formatY={tienVietNamRutGon}

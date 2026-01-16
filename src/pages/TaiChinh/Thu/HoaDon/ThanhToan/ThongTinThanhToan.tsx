@@ -7,7 +7,7 @@ import { Checkbox, Col, Descriptions, Modal, Row, Space, Tabs, Tag } from 'antd'
 import _ from 'lodash';
 import { useEffect, useRef, useState } from 'react';
 import { useReactToPrint } from 'react-to-print';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FormItemHoaDonChiTiet from '../ChiTiet/FormItem';
 import UuDaiHoaDonModal from '../UuDai';
 import FormThanhToan from './FormThanhToan';
@@ -15,6 +15,7 @@ import LichSuThanhToan from './LichSuThanhToan';
 import PrintBienLai from './PrintBienLai';
 
 const ThongTinThanhToan = (props: { getData: () => void }) => {
+	const intl = useIntl();
 	const { getData } = props;
 	const { record } = useModel('thu.hoadon');
 	const { selectedIds, setSelectedIds, visibleThanhToan, setVisibleThanhToan, danhSach } =
@@ -42,29 +43,37 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 			<Row gutter={[12, 12]} style={{ marginBottom: 12 }}>
 				<Col span={24}>
 					<Descriptions column={{ xs: 1, sm: 1, md: 2, lg: 2, xl: 2, xxl: 2 }} bordered>
-						<Descriptions.Item label='Đợt thu'>{record?.dotThu?.tenDot ?? <i>Đang cập nhật</i>}</Descriptions.Item>
-						<Descriptions.Item label='Thời gian thu'>
+						<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.dotthu' })}>
+							{record?.dotThu?.tenDot ?? (
+								<i>{intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.dangcapnhat' })}</i>
+							)}
+						</Descriptions.Item>
+						<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.thoigianthu' })}>
 							{record?.dotThu?.thoiGianBatDau ? (
 								`${dayjs(record.dotThu.thoiGianBatDau).format('DD/MM/YYYY')} - ${dayjs(
 									record.dotThu.thoiGianKetThuc,
 								).format('DD/MM/YYYY')}`
 							) : (
-								<i>Đang cập nhật</i>
+								<i>{intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.dangcapnhat' })}</i>
 							)}
 						</Descriptions.Item>
-						<Descriptions.Item label='Trạng thái'>
+						<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.trangthai' })}>
 							{record?.status ? (
 								<Tag color={EMauTrangThaiThanhToanTable?.[record.status]}>
 									{ETrangThaiThanhToan?.[record.status] ?? ''}
 								</Tag>
 							) : (
-								<i>Đang cập nhật</i>
+								<i>{intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.dangcapnhat' })}</i>
 							)}
 						</Descriptions.Item>
-						<Descriptions.Item label='Người nộp tiền'>
-							{record?.userFullname ? `${record.userFullname} - ${record.userCode}` : <i>Đang cập nhật</i>}
+						<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.bienlai.nguoinoptien' })}>
+							{record?.userFullname ? (
+								`${record.userFullname} - ${record.userCode}`
+							) : (
+								<i>{intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.dangcapnhat' })}</i>
+							)}
 						</Descriptions.Item>
-						<Descriptions.Item label='Tổng thành tiền'>
+						<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.tongthanhtien' })}>
 							{inputFormat(
 								record?.billItems
 									?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
@@ -72,7 +81,7 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 							)}{' '}
 							VNĐ
 						</Descriptions.Item>
-						<Descriptions.Item label='Số tiền ưu đãi'>
+						<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.sotienuudai' })}>
 							{inputFormat(
 								record?.billItems
 									?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
@@ -80,7 +89,9 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 							)}{' '}
 							VNĐ
 						</Descriptions.Item>
-						<Descriptions.Item label='Số tiền đã thanh toán'>
+						<Descriptions.Item
+							label={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.sotiendathanhtoan' })}
+						>
 							{inputFormat(
 								record?.billItems
 									?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
@@ -88,7 +99,7 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 							)}{' '}
 							VNĐ
 						</Descriptions.Item>
-						<Descriptions.Item label='Số tiền còn lại phải thu'>
+						<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.sotienconlai' })}>
 							{inputFormat(
 								record?.billItems
 									?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
@@ -96,17 +107,25 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 							)}{' '}
 							VNĐ
 						</Descriptions.Item>
-						<Descriptions.Item label='Thời gian hoàn thành'>
+						<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.thoigianhoanthanh' })}>
 							{record?.finishedAt ? dayjs(record.finishedAt).format('HH:mm DD/MM/YYYY') : '--'}
 						</Descriptions.Item>
-						<Descriptions.Item label='Ghi chú'>{record?.ghiChu}</Descriptions.Item>
+						<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.ghichu' })}>
+							{record?.ghiChu}
+						</Descriptions.Item>
 					</Descriptions>
 				</Col>
 
 				<Col span={24}>
 					<Tabs activeKey={activeTab} onChange={(tab) => setActiveTab(tab)}>
-						<Tabs.TabPane key={'1'} tab='Chi tiết' />
-						<Tabs.TabPane key={'2'} tab='Lịch sử thanh toán' />
+						<Tabs.TabPane
+							key={'1'}
+							tab={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.chitietphieuthu' })}
+						/>
+						<Tabs.TabPane
+							key={'2'}
+							tab={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.lichsuthanhtoan' })}
+						/>
 					</Tabs>
 
 					{activeTab === '1' ? (
@@ -123,17 +142,17 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 									type='primary'
 									className='btn-success'
 								>
-									Thông tin thanh toán
+									{intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.thongtinthanhtoan' })}
 								</ButtonExtend>
 								<ButtonExtend icon={<PrinterOutlined />} onClick={() => handlePrintBienLai()}>
-									In biên lai
+									{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.inbienlai' })}
 								</ButtonExtend>
 								<ButtonExtend onClick={() => setVisibleUuDai(true)} icon={<ContainerOutlined />}>
-									Áp dụng ưu đãi
+									{intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.apdunguudai' })}
 								</ButtonExtend>
 
 								<Checkbox checked={xemRutGonChiTiet} onChange={(e) => setXemRutGonChiTiet(e.target.checked)}>
-									Ẩn các mục đã đóng
+									{intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.ancacmucdadong' })}
 								</Checkbox>
 							</Space>
 
@@ -146,7 +165,7 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 			</Row>
 
 			<Modal
-				title='Thông tin thanh toán'
+				title={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.thongtinthanhtoan' })}
 				open={visibleThanhToan}
 				onCancel={() => setVisibleThanhToan(false)}
 				footer={null}

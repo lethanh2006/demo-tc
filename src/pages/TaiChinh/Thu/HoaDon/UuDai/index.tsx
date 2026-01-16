@@ -7,10 +7,11 @@ import dayjs from '@/utils/dayjs';
 import { DeleteOutlined } from '@ant-design/icons';
 import { Button, Modal, Popconfirm } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import ApDungUuDaiHoaDon from './ApDung';
 
 const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getData?: () => void }) => {
+	const intl = useIntl();
 	const { record: recHoaDon } = useModel('thu.hoadon');
 	const { getAllModel } = useModel('thu.hoadonchitiet');
 	const { danhSach, getUuDaiHoaDonModel, deleteModel, loading } = useModel('danhmuc.uudaiuserbill');
@@ -44,35 +45,35 @@ const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getDa
 
 	const columns: IColumn<UuDaiThanhToan.IUuDaiUserBill>[] = [
 		{
-			title: 'Mã',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.uudai.ma' }),
 			width: 120,
 			render: (val, rec) => rec.userUuDai?.maUuDai,
 		},
 		{
-			title: 'Tên ưu đãi',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.uudai.ten_uu_dai' }),
 			width: 180,
 			render: (val, rec) => rec.userUuDai?.uuDai?.ten,
 		},
 		{
-			title: 'Loại khoản thu',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.uudai.loai_khoan_thu' }),
 			width: 120,
 			render: (val, rec) => rec.userUuDai?.uuDai?.maKhoanThuApDung,
 		},
 		{
-			title: 'Giá trị',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.uudai.gia_tri' }),
 			align: 'center',
 			width: 80,
 			render: (val, rec) => `${rec.userUuDai?.uuDai?.phanTramUuDai ?? 0}%`,
 		},
 		{
-			title: 'Thời gian áp dụng',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.uudai.thoi_gian_ap_dung' }),
 			dataIndex: 'createdAt',
 			align: 'center',
 			width: 120,
 			render: (val) => val && dayjs(val).format('HH:mm DD/MM/YYYY'),
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.phieuthu.uudai.thao_tac' }),
 			align: 'center',
 			width: 60,
 			fixed: 'right',
@@ -80,10 +81,15 @@ const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getDa
 				<>
 					<Popconfirm
 						onConfirm={() => deleteModel(rec._id, getDataHoaDon)}
-						title='Bạn có chắc chắn muốn xóa ưu đãi này?'
+						title={intl.formatMessage({ id: 'thongtinthu.phieuthu.uudai.confirm_delete' })}
 						placement='topRight'
 					>
-						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+						<ButtonExtend
+							tooltip={intl.formatMessage({ id: 'global.button.xoa' })}
+							danger
+							type='link'
+							icon={<DeleteOutlined />}
+						/>
 					</Popconfirm>
 				</>
 			),
@@ -93,7 +99,13 @@ const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getDa
 
 	return (
 		<>
-			<Modal open={visible} onCancel={() => onCancel()} width={1000} title='Ưu đãi áp dụng' footer={null}>
+			<Modal
+				open={visible}
+				onCancel={() => onCancel()}
+				width={1000}
+				title={intl.formatMessage({ id: 'thongtinthu.phieuthu.uudai.title' })}
+				footer={null}
+			>
 				<TableStaticData columns={columns} data={danhSach} size='small' addStt loading={loading} />
 
 				{recHoaDon?.status !== EMaTrangThaiThanhToan.DONG ? (
@@ -108,7 +120,7 @@ const UuDaiHoaDonModal = (props: { visible: boolean; onCancel: () => void; getDa
 					</>
 				) : (
 					<div className='form-footer'>
-						<Button onClick={() => onCancel()}>Đóng</Button>
+						<Button onClick={() => onCancel()}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 					</div>
 				)}
 			</Modal>

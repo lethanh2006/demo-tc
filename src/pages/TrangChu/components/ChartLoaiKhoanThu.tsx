@@ -13,13 +13,14 @@ import { useEffect, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
 import Pane from 'react-split-pane/lib/Pane';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ChartLoaiKhoanThu = (
 	props: HoaDon.TCondition & {
 		hideDetail?: boolean;
 	},
 ) => {
+	const intl = useIntl();
 	const { dataThongKe, thongKeDashboardModel, loading } = useModel('thu.hoadonchitiet');
 	const { record: recNguonThu, setRecord: setNguonThu, danhSach: danhSachNguonThu } = useModel('thu.nguonthu');
 	const { getAllModel: getKhoanThu, loading: loadingKhoanThu } = useModel('thu.khoanthu');
@@ -67,15 +68,20 @@ const ChartLoaiKhoanThu = (
 				{dataThongKe.length ? (
 					<DonutChart
 						showTotal
-						xAxis={dataThongKe.map((item) => item?.khoanThu?.name ?? item.maKhoanThu ?? 'Không xác định')}
+						xAxis={dataThongKe.map(
+							(item) =>
+								item?.khoanThu?.name ??
+								item.maKhoanThu ??
+								intl.formatMessage({ id: 'trangchu.loaikhoanthu.khongxacdinh' }),
+						)}
 						yAxis={[dataThongKe.map((item) => (item.totalAmountDue ?? 0) - (item.totalAmountDiscount ?? 0))]}
-						yLabel={['Số tiền']}
+						yLabel={[intl.formatMessage({ id: 'trangchu.thongke.sotien' })]}
 						height={320}
 						otherOptions={{ legend: { position: 'bottom' } }}
 						formatY={tienVietNamRutGon}
 					/>
 				) : (
-					<Empty description='Không có dữ liệu' style={{ margin: '32px 0' }} />
+					<Empty description={intl.formatMessage({ id: 'trangchu.common.noData' })} style={{ margin: '32px 0' }} />
 				)}
 			</Spin>
 		);
@@ -100,8 +106,8 @@ const ChartLoaiKhoanThu = (
 		<Card
 			title={
 				<>
-					Thống kê thu theo loại khoản thu{' '}
-					<Tooltip title='Tổng hợp các khoản thu được ghi nhận trong các mục Phiếu thu có ngày tạo nằm trong khoảng thời gian được chọn. Kết quả thống kê được phân nhóm theo mã Loại khoản thu.'>
+					{intl.formatMessage({ id: 'trangchu.loaikhoanthu.title' })}{' '}
+					<Tooltip title={intl.formatMessage({ id: 'trangchu.tooltip.loaikhoanthu' })}>
 						<InfoCircleOutlined />
 					</Tooltip>
 				</>
@@ -122,10 +128,16 @@ const ChartLoaiKhoanThu = (
 					value={[dayjs(dateRange[0]), dayjs(dateRange[1])]}
 					onChange={(val: any) => setDateRange(val)}
 					ranges={{
-						'Tháng này': [dayjs().startOf('M'), dayjs().endOf('M')],
-						'6T đầu năm': [dayjs().startOf('year'), dayjs().startOf('year').add(6, 'months').add(-1, 'd')],
-						'6T cuối năm': [dayjs().startOf('year').add(6, 'months'), dayjs().endOf('year')],
-						'Năm nay': [dayjs().startOf('year'), dayjs().endOf('year')],
+						[intl.formatMessage({ id: 'trangchu.date.thangnay' })]: [dayjs().startOf('M'), dayjs().endOf('M')],
+						[intl.formatMessage({ id: 'trangchu.date.6tdau' })]: [
+							dayjs().startOf('year'),
+							dayjs().startOf('year').add(6, 'months').add(-1, 'd'),
+						],
+						[intl.formatMessage({ id: 'trangchu.date.6tcuoi' })]: [
+							dayjs().startOf('year').add(6, 'months'),
+							dayjs().endOf('year'),
+						],
+						[intl.formatMessage({ id: 'trangchu.date.namnay' })]: [dayjs().startOf('year'), dayjs().endOf('year')],
 					}}
 				/>
 			</Space>
@@ -135,15 +147,15 @@ const ChartLoaiKhoanThu = (
 					<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
 						<Pane initialSize={paneSize} minSize='20%'>
 							<div className='fw500' style={{ marginBottom: 8 }}>
-								Tổng quan
+								{intl.formatMessage({ id: 'trangchu.thongtinchung' })}
 							</div>
 
 							<div style={{ marginBottom: 8 }}>
 								<Segmented
 									options={[
-										{ value: 'all', label: 'Tổng số' },
-										{ value: 'collected', label: 'Đã thu' },
-										{ value: 'uncollected', label: 'Chưa thu' },
+										{ value: 'all', label: intl.formatMessage({ id: 'trangchu.chedochinhsach.tongcong' }) },
+										{ value: 'collected', label: intl.formatMessage({ id: 'trangchu.loaikhoanthu.dathu' }) },
+										{ value: 'uncollected', label: intl.formatMessage({ id: 'trangchu.loaikhoanthu.chuathu' }) },
 									]}
 									value={segmented}
 									onChange={(val) => setSegmented(val.toString())}
@@ -166,7 +178,7 @@ const ChartLoaiKhoanThu = (
 										showTotal
 										xAxis={filteredLabels}
 										yAxis={[filteredValues]}
-										yLabel={['Số tiền']}
+										yLabel={[intl.formatMessage({ id: 'trangchu.thongke.sotien' })]}
 										height={320}
 										otherOptions={{
 											legend: { position: 'bottom', show: filteredLabels.length <= 5 },
@@ -179,19 +191,19 @@ const ChartLoaiKhoanThu = (
 
 						<Pane minSize='40%'>
 							<div className='fw500' style={{ marginBottom: 8 }}>
-								Thống kê chi tiết
+								{intl.formatMessage({ id: 'trangchu.loaikhoanthu.chitiet' })}
 							</div>
 							<ColumnChart
 								height={320}
-								yLabel={['Số tiền']}
+								yLabel={[intl.formatMessage({ id: 'trangchu.thongke.sotien' })]}
 								series={[
 									{
-										name: 'Đã thu',
+										name: intl.formatMessage({ id: 'trangchu.loaikhoanthu.dathu' }),
 										data: dataHienThi.map((item) => item.totalAmountPaid),
 										color: 'var(--ant-success-color)',
 									},
 									{
-										name: 'Chưa thu',
+										name: intl.formatMessage({ id: 'trangchu.loaikhoanthu.chuathu' }),
 										data: dataHienThi.map(
 											(item) => (item.totalAmountDue ?? 0) - (item.totalAmountDiscount ?? 0) - item.totalAmountPaid,
 										),
@@ -242,7 +254,7 @@ const ChartLoaiKhoanThu = (
 						</Pane>
 					</SplitPane>
 				) : (
-					<Empty description='Không có dữ liệu' style={{ margin: '32px 0' }} />
+					<Empty description={intl.formatMessage({ id: 'trangchu.common.noData' })} style={{ margin: '32px 0' }} />
 				)}
 			</Spin>
 		</Card>
