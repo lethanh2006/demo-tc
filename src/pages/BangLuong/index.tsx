@@ -2,10 +2,10 @@ import MyDatePicker from '@/components/MyDatePicker';
 import BangTongHop from '@/pages/BangLuong/components/BangTongHop';
 import ViewQuyTrinh from '@/pages/BangLuong/QuyTrinh';
 import { ETypeView, MapETypeView } from '@/services/DanhMuc/LoaiBangLuong/constants';
+import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { history } from '@@/core/history';
 import { Button, Card, Form, Input, Modal, Select, Space, Tabs } from 'antd';
-import moment from 'moment/moment';
 import { useEffect, useState } from 'react';
 import { useModel, useSearchParams } from 'umi';
 
@@ -17,26 +17,26 @@ const BangLuongPage = () => {
 	const [visibleModalDuyet, setVisibleModalDuyet] = useState<boolean>(false);
 	const [currentStep, setCurrenStep] = useState<ETypeView>(ETypeView.BANG_LUONG);
 
-	const [dataThang, setDataThang] = useState<number>(moment().month());
-	const [dataNam, setDataNam] = useState<number>(moment().year());
+	const [dataThang, setDataThang] = useState<number>(dayjs().month() + 1);
+	const [dataNam, setDataNam] = useState<number>(dayjs().year());
 
-	const thang = Number(searchParams.get('thang'));
-	const nam = Number(searchParams.get('nam'));
+	const thang = searchParams.get('thang');
+	const nam = searchParams.get('nam');
+
+	const thangNumber = Number(thang);
+	const namNumber = Number(nam);
 
 	useEffect(() => {
-		history.push(`/chi/bang-luong?thang=${dataThang + 1}&nam=${dataNam}`);
-	}, [dataThang, dataNam]);
+		if (thangNumber && namNumber) {
+			setDataThang(thangNumber);
+			setDataNam(namNumber);
+		}
+	}, [thangNumber, namNumber]);
 
 	useEffect(() => {
-		// const { query } = history?.location;
 		if (thang && nam) {
-			//@ts-ignore
 			handleGetDetailData(thang, nam);
 		}
-
-		// if (!dataQuyen) {
-		// 	handleCheckQuyenGiamDoc();
-		// }
 	}, [thang, nam]);
 
 	return (
@@ -50,26 +50,25 @@ const BangLuongPage = () => {
 						<Space>
 							<Select
 								style={{ width: 120 }}
-								//@ts-ignore
-								value={+thang}
+								value={dataThang}
 								onChange={(value) => {
-									history.push(`/chi/bang-luong?thang=${value}&nam=${nam}`);
+									history.push(`/chi/bang-luong?thang=${value}&nam=${dataNam}`);
 								}}
-								placeholder={'Chọn tháng'}
-								options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
+								placeholder='Chọn tháng'
+								options={Array.from({ length: 12 }, (_, index) => index + 1).map((val) => ({
 									value: val,
 									label: `Tháng ${val}`,
 								}))}
 							/>
+
 							<MyDatePicker
 								style={{ width: 120 }}
-								//@ts-ignore
-								value={moment().set({ year: +nam })}
-								pickerStyle={'year'}
-								format={'YYYY'}
+								value={dayjs().set('year', dataNam)}
+								pickerStyle='year'
+								format='YYYY'
 								onChange={(val) => {
-									const year = moment(val).year();
-									history.push(`/chi/bang-luong?thang=${thang}&nam=${year}`);
+									const year = dayjs(val).year();
+									history.push(`/chi/bang-luong?thang=${dataThang}&nam=${year}`);
 								}}
 							/>
 						</Space>
