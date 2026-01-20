@@ -6,9 +6,10 @@ import { inputFormat, inputParse } from '@/utils/utils';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button, Col, Form, InputNumber, Modal, Popconfirm, Row, Select, Table } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const TableDanhSachKhoanChi = (props: any) => {
+	const intl = useIntl();
 	const value: ChiTietChi.IThongTinSanPham[] = props.value;
 	const onChange: (data: Partial<ChiTietChi.IThongTinSanPham>[]) => any | undefined = props.onChange;
 	const {
@@ -79,26 +80,49 @@ const TableDanhSachKhoanChi = (props: any) => {
 	};
 
 	const columns: IColumn<ChiTietChi.IThongTinSanPham>[] = [
-		{ title: 'STT', dataIndex: 'stt', width: 60, align: 'center' },
-		{ title: 'Nguồn chi', dataIndex: ['nguonChi', 'name'], width: 100, align: 'center' },
-		{ title: 'Khoản chi', dataIndex: ['khoanChi', 'ten'], width: 120, align: 'center' },
-		{ title: 'Mức chi', dataIndex: ['mucChi', 'ten'], width: 120, align: 'center' },
+		{ title: intl.formatMessage({ id: 'thongtinchi.chitietchi.stt' }), dataIndex: 'stt', width: 60, align: 'center' },
 		{
-			title: 'Số tiền phải chi',
+			title: intl.formatMessage({ id: 'thongtinchi.chitietchi.nguonchi' }),
+			dataIndex: ['nguonChi', 'name'],
+			width: 100,
+			align: 'center',
+		},
+		{
+			title: intl.formatMessage({ id: 'thongtinchi.chitietchi.khoanchi' }),
+			dataIndex: ['khoanChi', 'ten'],
+			width: 120,
+			align: 'center',
+		},
+		{
+			title: intl.formatMessage({ id: 'thongtinchi.chitietchi.mucchi' }),
+			dataIndex: ['mucChi', 'ten'],
+			width: 120,
+			align: 'center',
+		},
+		{
+			title: intl.formatMessage({ id: 'thongtinchi.chitietchi.sotienphaichi' }),
 			dataIndex: 'giaTien',
 			width: 80,
 			align: 'center',
 			render: (val) => inputFormat(val),
 		},
-		{ title: 'Số lượng', dataIndex: 'soLuong', width: 60, align: 'center' },
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.chitietchi.soluong' }),
+			dataIndex: 'soLuong',
+			width: 60,
+			align: 'center',
+		},
+		{
+			title: intl.formatMessage({ id: 'thongtinchi.chitietchi.thaotac' }),
 			width: 60,
 			align: 'center',
 			hide: !onChange,
 			render: (val, rec) => (
 				<>
-					<Popconfirm title='Xác nhận xóa mục chi tiết này?' onConfirm={() => onDelete(rec)}>
+					<Popconfirm
+						title={intl.formatMessage({ id: 'thongtinchi.chitietchi.xacnhanxoamucchitietnay' })}
+						onConfirm={() => onDelete(rec)}
+					>
 						<Button icon={<DeleteOutlined />} danger />
 					</Popconfirm>
 				</>
@@ -111,7 +135,7 @@ const TableDanhSachKhoanChi = (props: any) => {
 			{!!onChange ? (
 				<Col span={24}>
 					<Button size='small' type='link' icon={<PlusOutlined />} onClick={() => setVisibleModal(true)}>
-						Thêm mới
+						{intl.formatMessage({ id: 'global.button.themmoi' }, { title: '' })}
 					</Button>
 				</Col>
 			) : null}
@@ -129,7 +153,7 @@ const TableDanhSachKhoanChi = (props: any) => {
 							<Table.Summary fixed>
 								<Table.Summary.Row>
 									<Table.Summary.Cell index={0} colSpan={4} align='center'>
-										<b>Tổng cộng</b>
+										<b>{intl.formatMessage({ id: 'thongtinchi.chitietchi.tongcong' })}</b>
 									</Table.Summary.Cell>
 									<Table.Summary.Cell index={1} align='center'>
 										<b>{inputFormat(sum)}</b>
@@ -147,12 +171,16 @@ const TableDanhSachKhoanChi = (props: any) => {
 				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
-				title='Thêm mới'
+				title={intl.formatMessage({ id: 'global.button.themmoi' }, { title: '' })}
 				width={500}
 				style={{ paddingTop: 12 }}
 			>
 				<Form form={form} layout='vertical' onFinish={onFinish}>
-					<Form.Item name={'nguonChi'} label='Nguồn chi' rules={[...rules.required]}>
+					<Form.Item
+						name={'nguonChi'}
+						label={intl.formatMessage({ id: 'thongtinchi.chitietchi.nguonchi' })}
+						rules={[...rules.required]}
+					>
 						<Select
 							showSearch
 							optionFilterProp='label'
@@ -162,11 +190,15 @@ const TableDanhSachKhoanChi = (props: any) => {
 								label: item.ma + ' - ' + item.ten,
 							}))}
 							onChange={onChangeNguonChi}
-							placeholder='Chọn nguồn chi'
+							placeholder={intl.formatMessage({ id: 'thongtinchi.chitietchi.chonnguonchi' })}
 						/>
 					</Form.Item>
 
-					<Form.Item name={'khoanChi'} label='Khoản chi' rules={[...rules.required]}>
+					<Form.Item
+						name={'khoanChi'}
+						label={intl.formatMessage({ id: 'thongtinchi.chitietchi.khoanchi' })}
+						rules={[...rules.required]}
+					>
 						<Select
 							showSearch
 							optionFilterProp='label'
@@ -176,12 +208,16 @@ const TableDanhSachKhoanChi = (props: any) => {
 								label: item.ma + ' - ' + item.ten,
 							}))}
 							onChange={onChangeKhoanChi}
-							placeholder='Chọn khoản chi'
+							placeholder={intl.formatMessage({ id: 'thongtinchi.chitietchi.chonkhoanchi' })}
 						/>
 					</Form.Item>
 
 					{danhSachMucChi?.length ? (
-						<Form.Item name={'mucChi'} label='Mức chi' rules={[...rules.required]}>
+						<Form.Item
+							name={'mucChi'}
+							label={intl.formatMessage({ id: 'thongtinchi.chitietchi.mucchi' })}
+							rules={[...rules.required]}
+						>
 							<Select
 								showSearch
 								optionFilterProp='label'
@@ -191,14 +227,18 @@ const TableDanhSachKhoanChi = (props: any) => {
 									label: item.ma + ' - ' + item.ten,
 								}))}
 								onChange={onChangeMucChi}
-								placeholder='Chọn mức chi'
+								placeholder={intl.formatMessage({ id: 'thongtinchi.chitietchi.chonmucchi' })}
 							/>
 						</Form.Item>
 					) : null}
 
-					<Form.Item name='giaTien' label='Số tiền phải chi' rules={[...rules.required]}>
+					<Form.Item
+						name='giaTien'
+						label={intl.formatMessage({ id: 'thongtinchi.chitietchi.sotienphaichi' })}
+						rules={[...rules.required]}
+					>
 						<InputNumber
-							placeholder='Số tiền phải chi'
+							placeholder={intl.formatMessage({ id: 'thongtinchi.chitietchi.sotienphaichi' })}
 							min={0}
 							// addonAfter={selectAfter}
 							style={{ width: '100%' }}
@@ -208,15 +248,23 @@ const TableDanhSachKhoanChi = (props: any) => {
 						/>
 					</Form.Item>
 
-					<Form.Item name='soLuong' label='Số lượng' rules={[...rules.required]}>
-						<InputNumber placeholder='Số lượng' min={1} style={{ width: '100%' }} />
+					<Form.Item
+						name='soLuong'
+						label={intl.formatMessage({ id: 'thongtinchi.chitietchi.soluong' })}
+						rules={[...rules.required]}
+					>
+						<InputNumber
+							placeholder={intl.formatMessage({ id: 'thongtinchi.chitietchi.soluong' })}
+							min={1}
+							style={{ width: '100%' }}
+						/>
 					</Form.Item>
 
 					<Form.Item style={{ textAlign: 'center', marginBottom: 0, marginTop: 18 }}>
 						<Button style={{ marginRight: 8 }} htmlType='submit' type='primary'>
-							Thêm mới
+							{intl.formatMessage({ id: 'global.button.themmoi' })}
 						</Button>
-						<Button onClick={() => setVisibleModal(false)}>Đóng</Button>
+						<Button onClick={() => setVisibleModal(false)}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 					</Form.Item>
 				</Form>
 			</Modal>

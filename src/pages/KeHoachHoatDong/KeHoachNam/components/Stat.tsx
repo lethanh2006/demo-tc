@@ -2,9 +2,10 @@ import { EOperatorType } from '@/components/Table/constant';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { Card, Col, Row, Spin } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const StatKeHoachNam = () => {
+	const intl = useIntl();
 	const { record } = useModel('kehoachnam.dotkehoachnam');
 	const { loading, getAllModel, filters, setFilters } = useModel('kehoachnam.kehoachnam');
 	const [danhSachAll, setDanhSachAll] = useState<KeHoachNam.IRecord[]>([]);
@@ -59,7 +60,7 @@ const StatKeHoachNam = () => {
 							{/* {danhSachAll?.filter((item) => item?.maNguonKinhPhi?.length !== 0)?.length ?? 0} */}
 							{danhSachAll?.length ?? 0}
 						</span>
-						<span>Tổng số</span>
+						<span>{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tongso' })}</span>
 					</Card>
 				</Col>
 				<Col style={{ cursor: 'pointer' }} span={24} md={8} onClick={() => filterTrangThaiDuyet('Đã phân công')}>
@@ -72,7 +73,7 @@ const StatKeHoachNam = () => {
 							} */}
 							{danhSachAll?.filter((item) => item?.thongTinChuyenVienDuyet?.ssoId).length ?? 0}
 						</span>
-						<span>Đã phân công</span>
+						<span>{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.daphancong' })}</span>
 					</Card>
 				</Col>
 				<Col style={{ cursor: 'pointer' }} span={24} md={8} onClick={() => filterTrangThaiDuyet('Chưa phân công')}>
@@ -85,7 +86,7 @@ const StatKeHoachNam = () => {
 							} */}
 							{danhSachAll?.filter((item) => !item?.thongTinChuyenVienDuyet?.ssoId).length ?? 0}
 						</span>
-						<span>Chưa phân công</span>
+						<span>{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.chuaphancong' })}</span>
 					</Card>
 				</Col>
 			</Row>

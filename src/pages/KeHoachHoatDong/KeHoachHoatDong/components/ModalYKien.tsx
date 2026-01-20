@@ -5,9 +5,10 @@ import { ELoaiPhongBan } from '@/services/KeHoachNam/constants';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import dayjs from '@/utils/dayjs';
 import { Modal } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ModalYKienHeHoachHoatDong = (props: { visibleForm: boolean; setVisibleForm: (val: boolean) => void }) => {
+	const intl = useIntl();
 	const { visibleForm, setVisibleForm } = props;
 	const { page, limit, getModel } = useModel('kehoachnam.ykienkehoachhoatdong');
 	const { record: recKeHoachHoatDong } = useModel('kehoachnam.kehoachhoatdong');
@@ -17,25 +18,25 @@ const ModalYKienHeHoachHoatDong = (props: { visibleForm: boolean; setVisibleForm
 
 	const columns: IColumn<KeHoachNam.IYKienKeHoachHoatDong>[] = [
 		{
-			title: 'Mã',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ma' }),
 			dataIndex: 'maCanBo',
 			width: 90,
 			filterType: 'string',
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.hoten' }),
 			dataIndex: 'tenCanBo',
 			width: 150,
 			filterType: 'string',
 		},
 		{
-			title: 'Nội dung',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.noidung' }),
 			dataIndex: 'noiDung',
 			width: 180,
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'Thời gian',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.thoigian' }),
 			dataIndex: 'thoiGianChoYKien',
 			align: 'center',
 			width: 90,
@@ -45,7 +46,7 @@ const ModalYKienHeHoachHoatDong = (props: { visibleForm: boolean; setVisibleForm
 
 	return (
 		<Modal
-			title='Danh sách ý kiến kế hoạch hoạt động'
+			title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.danhsachykientitle' })}
 			open={visibleForm}
 			onCancel={() => setVisibleForm(false)}
 			width={800}

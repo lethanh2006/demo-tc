@@ -112,7 +112,7 @@ const FormItemHoaDonChiTiet = (props: {
 			dataIndex: 'unitAmount',
 			width: 120,
 			align: 'right',
-			render: (val, rec) => `${inputFormat(val)} VND${rec.unitLabel ? `/${rec.unitLabel}` : ''}`,
+			render: (val, rec) => `${inputFormat(val)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}${rec.unitLabel ? `/${rec.unitLabel}` : ''}`,
 		},
 		{
 			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.heso' }),
@@ -133,7 +133,7 @@ const FormItemHoaDonChiTiet = (props: {
 			align: 'right',
 			render: (val, rec) => (
 				<span className={rec.status === EMaTrangThaiThanhToan.DONG ? 'text-line' : undefined}>
-					{inputFormat(val)} VND
+					{inputFormat(val)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 				</span>
 			),
 		},
@@ -144,7 +144,7 @@ const FormItemHoaDonChiTiet = (props: {
 			width: 110,
 			render: (val, rec) => (
 				<span className={rec.status === EMaTrangThaiThanhToan.DONG ? 'text-line' : undefined}>
-					{inputFormat(val)} VND
+					{inputFormat(val)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 				</span>
 			),
 			hide: !isThanhToan,
@@ -156,7 +156,7 @@ const FormItemHoaDonChiTiet = (props: {
 			width: 110,
 			render: (val, rec) => (
 				<span className={rec.status === EMaTrangThaiThanhToan.DONG ? 'text-line' : undefined}>
-					{inputFormat(val)} VND
+					{inputFormat(val)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 				</span>
 			),
 		},
@@ -242,15 +242,15 @@ const FormItemHoaDonChiTiet = (props: {
 											<b>{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.tongcong' })}</b>
 										</Table.Summary.Cell>
 										<Table.Summary.Cell index={1} align='right'>
-											<b>{inputFormat(sumDue)} VND</b>
+											<b>{inputFormat(sumDue)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}</b>
 										</Table.Summary.Cell>
 										{isThanhToan ? (
 											<Table.Summary.Cell index={2} align='right'>
-												<b>{inputFormat(sumDiscount)} VND</b>
+												<b>{inputFormat(sumDiscount)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}</b>
 											</Table.Summary.Cell>
 										) : null}
 										<Table.Summary.Cell index={3} align='right'>
-											<b>{inputFormat(sumPaid)} VND</b>
+											<b>{inputFormat(sumPaid)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}</b>
 										</Table.Summary.Cell>
 										<Table.Summary.Cell index={4} colSpan={isThanhToan ? 3 : 4} />
 									</Table.Summary.Row>

@@ -15,7 +15,7 @@ import { EditOutlined, ExportOutlined, PlayCircleOutlined } from '@ant-design/ic
 import { Dropdown, Form, InputNumber, Menu, Modal, Popconfirm } from 'antd';
 import fileDownload from 'js-file-download';
 import { useState } from 'react';
-import { useModel, useSearchParams } from 'umi';
+import { useIntl, useModel, useSearchParams } from 'umi';
 
 interface IProps {
 	modalName: any;
@@ -26,6 +26,7 @@ interface IProps {
 }
 
 const PhuCapPage = (props: IProps) => {
+	const intl = useIntl();
 	const [searchParams] = useSearchParams();
 	const { modalName, Form: FormThemMoi, type, idDonVi } = props;
 	const modal = useModel(modalName);
@@ -62,21 +63,21 @@ const PhuCapPage = (props: IProps) => {
 
 	const columns: IColumn<PhuCapAnTrua.IRecord>[] = [
 		{
-			title: 'Mã cán bộ',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.macanbo' }),
 			dataIndex: 'maCanBo',
 			width: 120,
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.hoten' }),
 			dataIndex: 'hoTen',
 			width: 150,
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Đơn vị',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.donvi' }),
 			dataIndex: 'idDonVi',
 			width: 220,
 			filterType: 'customselect',
@@ -87,7 +88,7 @@ const PhuCapPage = (props: IProps) => {
 
 		//Phu cap an trua
 		{
-			title: 'Tổng tiền',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tongtien' }),
 			dataIndex: 'thanhTien',
 			width: 120,
 			hide: type !== ELoaiPhuCap.AN_TRUA,
@@ -97,7 +98,7 @@ const PhuCapPage = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Định mức',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.dinhmuc' }),
 			dataIndex: 'dinhMuc',
 			width: 120,
 			align: 'right',
@@ -106,7 +107,7 @@ const PhuCapPage = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Mức phụ cấp',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.mucphucap' }),
 			dataIndex: 'mucPhuCap',
 			width: 120,
 			hide: type !== ELoaiPhuCap.AN_TRUA,
@@ -116,7 +117,7 @@ const PhuCapPage = (props: IProps) => {
 			render: (val) => `${val ? val : ''}`,
 		},
 		{
-			title: 'Ngày làm thực tế',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.ngaylamthucte' }),
 			dataIndex: 'ngayLamThucTe',
 			width: 150,
 			hide: type !== ELoaiPhuCap.AN_TRUA,
@@ -128,7 +129,7 @@ const PhuCapPage = (props: IProps) => {
 
 		//tang them
 		{
-			title: 'Tổng tiền',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tongtien' }),
 			dataIndex: 'thanhTien',
 			width: 120,
 			hide: type !== ELoaiPhuCap.TANG_THEM,
@@ -138,7 +139,7 @@ const PhuCapPage = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Mức tạm ứng tiền phụ cấp tăng thêm',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.muctamungtienphucaptangthem' }),
 			dataIndex: 'mucChi',
 			width: 120,
 			align: 'right',
@@ -147,7 +148,7 @@ const PhuCapPage = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Tỷ lệ hưởng',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tylehuong' }),
 			dataIndex: 'tyLe',
 			width: 120,
 			hide: type !== ELoaiPhuCap.TANG_THEM,
@@ -159,7 +160,7 @@ const PhuCapPage = (props: IProps) => {
 
 		//hoc vien
 		{
-			title: 'Tổng tiền',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tongtien' }),
 			dataIndex: 'thanhTien',
 			width: 120,
 			hide: type !== ELoaiPhuCap.HOC_VIEN,
@@ -170,7 +171,7 @@ const PhuCapPage = (props: IProps) => {
 		},
 
 		{
-			title: 'Phụ cấp Học viện',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.phucaphocvienTitle' }),
 			dataIndex: 'tyLe',
 			width: 150,
 			hide: type !== ELoaiPhuCap.HOC_VIEN,
@@ -180,7 +181,7 @@ const PhuCapPage = (props: IProps) => {
 			render: (val) => `${val}%`,
 		},
 		{
-			title: 'Số tháng được hưởng',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.sothangduochuong' }),
 			dataIndex: 'soThangDuocHuong',
 			width: 150,
 			align: 'center',
@@ -192,7 +193,7 @@ const PhuCapPage = (props: IProps) => {
 		//quy che khoan
 
 		{
-			title: 'Tổng tiền',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tongtien' }),
 			dataIndex: 'thanhTien',
 			width: 120,
 			hide: type !== ELoaiPhuCap.QUY_CHE,
@@ -203,14 +204,14 @@ const PhuCapPage = (props: IProps) => {
 		},
 
 		{
-			title: 'Ghi chú',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.ghichu' }),
 			dataIndex: 'ghiChu',
 			width: 150,
 			onCell,
 			render: (val) => <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
@@ -229,8 +230,8 @@ const PhuCapPage = (props: IProps) => {
 							![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 								trangThaiBangLuong as ETrangThaiDuyetLuong,
 							)
-								? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-								: 'Chỉnh sửa'
+								? intl.formatMessage({ id: 'thongtinchi.bangluong.bangluongdadcduyet' })
+								: intl.formatMessage({ id: 'global.button.chinhsua' })
 						}
 						onClick={() => {
 							handleEdit(rec);
@@ -264,7 +265,7 @@ const PhuCapPage = (props: IProps) => {
 	const handleExportBasic = async () => {
 		try {
 			if (type === ELoaiPhuCap.AN_TRUA) {
-				FormWaiting('Hệ thống đang xuất mẫu');
+				FormWaiting(intl.formatMessage({ id: 'thongtinchi.bangluong.hethongdangxuatmau' }));
 				const res = await handleExportMauNganHang('phu-cap-an-trua-v2', +(thang ?? 0), +(nam ?? dayjs().year()));
 				if (res) {
 					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
@@ -272,7 +273,7 @@ const PhuCapPage = (props: IProps) => {
 				return;
 			}
 			if (type === ELoaiPhuCap.HOC_VIEN) {
-				FormWaiting('Hệ thống đang xuất mẫu');
+				FormWaiting(intl.formatMessage({ id: 'thongtinchi.bangluong.hethongdangxuatmau' }));
 				const res = await handleExportMauNganHang('phu-cap-hoc-vien-v2', +(thang ?? 0), +(nam ?? dayjs().year()));
 				if (res) {
 					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
@@ -280,7 +281,7 @@ const PhuCapPage = (props: IProps) => {
 				return;
 			}
 			if (type === ELoaiPhuCap.QUY_CHE) {
-				FormWaiting('Hệ thống đang xuất mẫu');
+				FormWaiting(intl.formatMessage({ id: 'thongtinchi.bangluong.hethongdangxuatmau' }));
 				const res = await handleExportMauNganHang('phu-cap-quy-che-khoan-v2', +(thang ?? 0), +(nam ?? dayjs().year()));
 				if (res) {
 					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
@@ -288,7 +289,7 @@ const PhuCapPage = (props: IProps) => {
 				return;
 			}
 			if (type === ELoaiPhuCap.TANG_THEM) {
-				FormWaiting('Hệ thống đang xuất mẫu');
+				FormWaiting(intl.formatMessage({ id: 'thongtinchi.bangluong.hethongdangxuatmau' }));
 				const res = await handleExportMauNganHang('phu-cap-tang-them-v2', +(thang ?? 0), +(nam ?? dayjs().year()));
 				if (res) {
 					fileDownload(res?.data, `Mẫu co_ban_bang_luong.xlsx`);
@@ -324,7 +325,7 @@ const PhuCapPage = (props: IProps) => {
 								<Menu
 									items={[
 										{
-											label: 'Mẫu 09',
+											label: intl.formatMessage({ id: 'thongtinchi.bangluong.mau09' }),
 											key: '1',
 											icon: <ExportOutlined />,
 											onClick: () => {
@@ -332,7 +333,7 @@ const PhuCapPage = (props: IProps) => {
 											},
 										},
 										{
-											label: 'Mẫu cơ bản',
+											label: intl.formatMessage({ id: 'thongtinchi.bangluong.maucoban' }),
 											key: '2',
 											icon: <ExportOutlined />,
 											onClick: () => {
@@ -361,7 +362,7 @@ const PhuCapPage = (props: IProps) => {
 								//   handleExportBangLuong();
 								// }}
 							>
-								Xuất dữ liệu
+								{intl.formatMessage({ id: 'global.button.xuatdulieu' })}
 							</ButtonExtend>
 						</Dropdown>
 
@@ -372,7 +373,7 @@ const PhuCapPage = (props: IProps) => {
 									trangThaiBangLuong as ETrangThaiDuyetLuong,
 								)
 							}
-							title={'Trong quá trình khởi tạo có thể dữ liệu đã khởi tạo trước bị xoá, bạn muốn khởi tạo lại?'}
+							title={intl.formatMessage({ id: 'thongtinchi.bangluong.xacnhankhoitao' })}
 							onConfirm={() => {
 								if ([ELoaiPhuCap.TANG_THEM].includes(type as ELoaiPhuCap)) {
 									setVisibleMucChi(true);
@@ -391,9 +392,13 @@ const PhuCapPage = (props: IProps) => {
 								}
 								className={'btn-success'}
 								icon={<PlayCircleOutlined />}
-								tooltip={disableThaoTac ? 'Bảng lương đã được duyệt hoặc không có quyền thao tác' : 'Khởi tạo'}
+								tooltip={
+									disableThaoTac
+										? intl.formatMessage({ id: 'thongtinchi.bangluong.bangluongdadcduyet' })
+										: intl.formatMessage({ id: 'thongtinchi.bangluong.khoitao' })
+								}
 							>
-								Khởi tạo
+								{intl.formatMessage({ id: 'thongtinchi.bangluong.khoitao' })}
 							</ButtonExtend>
 						</Popconfirm>
 					</>,
@@ -401,7 +406,7 @@ const PhuCapPage = (props: IProps) => {
 			>
 				<Modal
 					destroyOnClose
-					title={'Nhập mức chi'}
+					title={intl.formatMessage({ id: 'thongtinchi.bangluong.nhapmucchi' })}
 					open={visibleMucChi}
 					onCancel={() => setVisibleMucChi(false)}
 					footer={null}
@@ -414,14 +419,30 @@ const PhuCapPage = (props: IProps) => {
 						}}
 						layout={'vertical'}
 					>
-						<Form.Item name={'mucChi'} label={'Mức chi'} rules={[...rules.required]}>
-							<InputNumber placeholder={'Nhập mức chi'} style={{ width: '100%' }} formatter={inputFormat} min={0} />
+						<Form.Item
+							name={'mucChi'}
+							label={intl.formatMessage({ id: 'thongtinchi.bangluong.mucchi' })}
+							rules={[...rules.required]}
+						>
+							<InputNumber
+								placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.nhapmucchi' })}
+								style={{ width: '100%' }}
+								formatter={inputFormat}
+								min={0}
+							/>
 						</Form.Item>
 						<div style={{ display: 'flex', justifyContent: 'center' }}>
-							<ButtonExtend style={{ marginRight: 8 }} htmlType={'submit'} type={'primary'} title={'Khởi tạo'}>
-								Khởi tạo
+							<ButtonExtend
+								style={{ marginRight: 8 }}
+								htmlType={'submit'}
+								type={'primary'}
+								title={intl.formatMessage({ id: 'thongtinchi.bangluong.khoitao' })}
+							>
+								{intl.formatMessage({ id: 'thongtinchi.bangluong.khoitao' })}
 							</ButtonExtend>
-							<ButtonExtend onClick={() => setVisibleMucChi(false)}>Đóng</ButtonExtend>
+							<ButtonExtend onClick={() => setVisibleMucChi(false)}>
+								{intl.formatMessage({ id: 'global.button.dong' })}
+							</ButtonExtend>
 						</div>
 					</Form>
 				</Modal>
@@ -430,7 +451,7 @@ const PhuCapPage = (props: IProps) => {
 				visible={visibleExport}
 				modelName={modalName}
 				onCancel={() => setVisibleExport(false)}
-				fileName={`Danh sách ${'dữ liệu'}.xlsx`}
+				fileName={`${intl.formatMessage({ id: 'thongtinchi.bangluong.danhsachdulieu' })}.xlsx`}
 				condition={{ thang: +thang, nam: +nam }}
 			/>
 		</>

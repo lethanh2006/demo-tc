@@ -31,7 +31,7 @@ const ChartKhoaNganh = () => {
 						yLabel={[intl.formatMessage({ id: 'thongtinthu.dotthu.sotien' })]}
 						series={[
 							{
-								name: 'Đã thu',
+								name: intl.formatMessage({ id: 'thongtinthu.dotthu.dathu' }),
 								data: gHienThi.map((item) => _.sumBy(item, (j) => j.soTienDaThu)),
 								color: 'var(--ant-success-color)',
 							},

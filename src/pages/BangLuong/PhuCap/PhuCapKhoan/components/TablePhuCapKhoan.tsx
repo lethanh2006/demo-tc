@@ -6,12 +6,14 @@ import { ETrangThaiChinhSuaNhanSu } from '@/services/ToChucNhanSu/constant';
 import { DienBienKhoan } from '@/services/ToChucNhanSu/Khoan/DienBienKhoan/typing';
 import dayjs from '@/utils/dayjs';
 import { inputFormat } from '@/utils/utils';
+import { useIntl } from 'umi';
 
 interface Props {
 	disabled?: boolean;
 	data?: DienBienKhoan.IRecord[];
 }
 export const TablePhuCapKhoan = ({ disabled, data }: Props) => {
+	const intl = useIntl();
 	const { record: recPhuCap } = useModel('tochucnhansu.phucap.phucapkhoan');
 	const { getOneModel } = useModel('tochucnhansu.nhansu');
 	const { getModel, page, limit, condition } = useModel('tochucnhansu.khoan.dienbiekhoan');
@@ -35,7 +37,7 @@ export const TablePhuCapKhoan = ({ disabled, data }: Props) => {
 
 	const columns: IColumn<DienBienKhoan.IRecord>[] = [
 		{
-			title: 'Loại khoán',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.loaikhoan' }),
 			// align: 'center',
 			width: 120,
 			dataIndex: 'loaiKhoanId',
@@ -57,7 +59,7 @@ export const TablePhuCapKhoan = ({ disabled, data }: Props) => {
 			},
 		},
 		{
-			title: 'Mức khoán',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.muckhoan' }),
 			// align: 'center',
 			width: 120,
 			dataIndex: 'mucKhoanId',
@@ -79,7 +81,7 @@ export const TablePhuCapKhoan = ({ disabled, data }: Props) => {
 			},
 		},
 		{
-			title: 'Hệ số/Phần trăm hưởng/Giá trị',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.heso_phantram_giatri' }),
 			width: 120,
 			dataIndex: 'heSo',
 			align: 'center',
@@ -91,7 +93,7 @@ export const TablePhuCapKhoan = ({ disabled, data }: Props) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Từ ngày',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tungay' }),
 			dataIndex: 'tuNgay',
 			width: 120,
 			filterType: 'date',
@@ -104,7 +106,7 @@ export const TablePhuCapKhoan = ({ disabled, data }: Props) => {
 		},
 
 		{
-			title: 'Đến ngày',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.denngay' }),
 			dataIndex: 'denNgay',
 			width: 120,
 			filterType: 'date',
@@ -117,7 +119,7 @@ export const TablePhuCapKhoan = ({ disabled, data }: Props) => {
 		},
 
 		{
-			title: 'Mức hưởng (%)',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.muchuong' }),
 			// align: 'center',
 			dataIndex: 'mucHuong',
 			filterType: 'number',
@@ -133,7 +135,7 @@ export const TablePhuCapKhoan = ({ disabled, data }: Props) => {
 
 	return (
 		<>
-			<div>Diễn biến khoán</div>
+			<div>{intl.formatMessage({ id: 'thongtinchi.bangluong.dienbienkhoan' })}</div>
 			<TableStaticData data={data ?? []} columns={columns} otherProps={{ pagination: false }} />
 			{/*<TableBase*/}
 			{/*	columns={columns}*/}

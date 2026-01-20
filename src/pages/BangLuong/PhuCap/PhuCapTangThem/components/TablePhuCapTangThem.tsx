@@ -1,16 +1,18 @@
+import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import { DienBienPhuCapTangThem } from '@/services/ToChucNhanSu/PhuCap/DienBienPhuCapTangThem/typing';
 import { useModel } from 'umi';
 
-import TableStaticData from '@/components/Table/TableStaticData';
 import { ETrangThaiChinhSuaNhanSu } from '@/services/ToChucNhanSu/constant';
 import dayjs from '@/utils/dayjs';
+import { useIntl } from 'umi';
 
 interface Props {
 	disabled?: boolean;
 	data?: DienBienPhuCapTangThem.IRecord[];
 }
 export const TablePhuCapTangThem = ({ disabled, data }: Props) => {
+	const intl = useIntl();
 	const { record: recPhuCap } = useModel('tochucnhansu.phucap.phucaptangthem');
 	const { getOneModel } = useModel('tochucnhansu.nhansu');
 	const { getModel, page, limit, condition } = useModel('tochucnhansu.phucaptangthem.dienbienphucaptangthem');
@@ -34,7 +36,7 @@ export const TablePhuCapTangThem = ({ disabled, data }: Props) => {
 
 	const columns: IColumn<DienBienPhuCapTangThem.IRecord>[] = [
 		{
-			title: 'Loại phụ cấp tăng thêm',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.loaiphucaptangthem' }),
 			// align: 'center',
 			width: 120,
 			dataIndex: 'loaiPhuCapTangThemId',
@@ -56,7 +58,7 @@ export const TablePhuCapTangThem = ({ disabled, data }: Props) => {
 			},
 		},
 		{
-			title: 'Mức phụ cấp tăng thêm',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.mucphucaptangthem' }),
 			// align: 'center',
 			width: 150,
 			dataIndex: 'mucPhuCapTangThemId',
@@ -78,7 +80,7 @@ export const TablePhuCapTangThem = ({ disabled, data }: Props) => {
 			},
 		},
 		{
-			title: 'Hệ số/Phần trăm hưởng/Giá trị',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.heso_phantram_giatri' }),
 			width: 120,
 			dataIndex: 'heSo',
 			align: 'center',
@@ -88,7 +90,7 @@ export const TablePhuCapTangThem = ({ disabled, data }: Props) => {
 			},
 		},
 		{
-			title: 'Từ ngày',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tungay' }),
 			dataIndex: 'tuNgay',
 			width: 120,
 			filterType: 'date',
@@ -101,7 +103,7 @@ export const TablePhuCapTangThem = ({ disabled, data }: Props) => {
 		},
 
 		{
-			title: 'Đến ngày',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.denngay' }),
 			dataIndex: 'denNgay',
 			width: 120,
 			filterType: 'date',
@@ -114,7 +116,7 @@ export const TablePhuCapTangThem = ({ disabled, data }: Props) => {
 		},
 
 		{
-			title: 'Mức hưởng (%)',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.muchuong' }),
 			// align: 'center',
 			dataIndex: 'mucHuong',
 			filterType: 'number',
@@ -130,7 +132,7 @@ export const TablePhuCapTangThem = ({ disabled, data }: Props) => {
 
 	return (
 		<>
-			<div>Diễn biến phụ cấp tăng thêm</div>
+			<div>{intl.formatMessage({ id: 'thongtinchi.bangluong.dienbienphucaptangthem' })}</div>
 			<TableStaticData data={data ?? []} columns={columns} otherProps={{ pagination: false }} />
 			{/*<TableBase*/}
 			{/*	columns={columns}*/}

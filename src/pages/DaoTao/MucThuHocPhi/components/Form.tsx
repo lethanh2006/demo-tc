@@ -6,7 +6,7 @@ import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, InputNumber, Row } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectMucThu from '../../../TaiChinh/Thu/MucThu/components/Select';
 import SelectCoSoDaoTao from '../../CoSoDaoTao/Select';
 import SelectKhoaSinhVien from '../../KhoaSinhVien/Select';
@@ -19,6 +19,7 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 		useModel('daotao.mucthuhocphi');
 	const { record: recNamHoc } = useModel('daotao.namhoc');
 	const { danhSach: danhSachMucThu } = useModel('thu.mucthu');
+	const intl = useIntl();
 	const { title } = props;
 	const maMucThuCoBan: string = Form.useWatch('maMucThuCoBan', form);
 	const maNamHoc: string = Form.useWatch('maNamHoc', form);
@@ -52,38 +53,61 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 	};
 
 	return (
-		<Card title={`Cập nhật ${title?.toLowerCase()}`}>
+		<Card title={`${intl.formatMessage({ id: 'thongtinthu.mucthu.capnhat' })} ${title?.toLowerCase()}`}>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24} md={12}>
-						<Form.Item name='maNamHoc' label='Năm học' rules={[...rules.required]}>
+						<Form.Item
+							name='maNamHoc'
+							label={intl.formatMessage({ id: 'thongtinthu.mucthu.namhoc' })}
+							rules={[...rules.required]}
+						>
 							<SelectNamHoc selectMa disabled />
 						</Form.Item>
 					</Col>
 
 					<Col span={24}>
-						<div className='fw500'>Đối tượng sinh viên áp dụng</div>
+						<div className='fw500'>{intl.formatMessage({ id: 'thongtinthu.mucthu.doituongsinhvien' })}</div>
 					</Col>
 
 					<Col span={12}>
-						<Form.Item name='maTinhChat' label='Tính chất CTDT' rules={[...rules.required]}>
+						<Form.Item
+							name='maTinhChat'
+							label={intl.formatMessage({ id: 'thongtinthu.mucthu.tinhchatCTDT' })}
+							rules={[...rules.required]}
+						>
 							<SelectTinhChatCt hideAll />
 						</Form.Item>
 					</Col>
 
 					<Col span={12}>
-						<Form.Item name='maCSDT' label='Cơ sở đào tạo' rules={[...rules.required]}>
+						<Form.Item
+							name='maCSDT'
+							label={intl.formatMessage({ id: 'thongtinthu.mucthu.csdt' })}
+							rules={[...rules.required]}
+						>
 							<SelectCoSoDaoTao hideAll />
 						</Form.Item>
 					</Col>
 
 					<Col span={24}>
-						<Form.Item name='danhSachMaNganh' label='Ngành đào tạo' rules={[...rules.required]}>
+						<Form.Item
+							name='danhSachMaNganh'
+							label={intl.formatMessage({ id: 'thongtinthu.mucthu.nganh' })}
+							rules={[...rules.required]}
+						>
 							<SelectNganhCoSo allowClear selectMa multiple disabled={edit} />
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item name='danhSachMaKhoa' label='Khóa sinh viên' extra='Để trống là mặc định theo ngành'>
+						<Form.Item
+							name='danhSachMaKhoa'
+							label={intl.formatMessage({ id: 'thongtinthu.mucthu.khoa' })}
+							extra={intl.formatMessage(
+								{ id: 'thongtinthu.mucthu.khoa_extra' },
+								{ default: 'Để trống là mặc định theo ngành' },
+							)}
+						>
 							<SelectKhoaSinhVien allowClear selectMa multiple disabled={edit} />
 						</Form.Item>
 					</Col>
@@ -91,7 +115,7 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 					<Col span={24}>
 						<Form.Item
 							name='maMucThuCoBan'
-							label={<div className='fw500'>Mức thu cơ bản</div>}
+							label={<div className='fw500'>{intl.formatMessage({ id: 'thongtinthu.mucthu.mucthucoban' })}</div>}
 							rules={[...rules.required]}
 						>
 							<SelectMucThu selectMa condition={{ maKhoanThu: maKhoanThuHocPhi, namHoc: maNamHoc }} />
@@ -99,13 +123,18 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 					</Col>
 					<Col span={24}>
 						<div className='fw500' style={{ marginTop: 8 }}>
-							Chi tiết các hệ số thu
+							{intl.formatMessage({ id: 'thongtinthu.mucthu.hesothu' })}
 						</div>
 					</Col>
 					{Object.entries(titleMucThuTaiChinh).map(([field, name]) => (
 						<Col span={12} md={8} key={field}>
 							<Form.Item name={field} label={`${name}`} rules={[...rules.number(10, 0, true), ...rules.required]}>
-								<InputNumber placeholder='Nhập hệ số thu' min={0} max={10} style={{ width: '100%' }} />
+								<InputNumber
+									placeholder={intl.formatMessage({ id: 'thongtinthu.mucthu.nhaphesothu' })}
+									min={0}
+									max={10}
+									style={{ width: '100%' }}
+								/>
 							</Form.Item>
 						</Col>
 					))}
@@ -113,9 +142,9 @@ const FormMucThuHocPhi = (props: { getData?: () => void; title?: string; [key: s
 
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						Cập nhật
+						{intl.formatMessage({ id: 'global.button.capnhat' })}
 					</Button>
-					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+					<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Card>

@@ -1,7 +1,7 @@
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { Select } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 /**
  * Secect Căn cứ pháp lý để cho vào FormItem
@@ -33,6 +33,7 @@ const SelectUuDai = (props: {
 		condition,
 	} = props;
 	const { danhSach, getAllModel, loading } = useModel('danhmuc.uudai');
+	const intl = useIntl();
 
 	useEffect(() => {
 		getAllModel(isSetRecord, undefined, condition).then((data) => {
@@ -57,7 +58,7 @@ const SelectUuDai = (props: {
 			}))}
 			showSearch
 			optionFilterProp='label'
-			placeholder={placeholder ?? 'Chọn ưu đãi thanh toán'}
+			placeholder={placeholder ?? intl.formatMessage({ id: 'danhmuc.uudai.chonuudai' })}
 			style={{ width: '100%', ...style }}
 			showArrow
 		/>

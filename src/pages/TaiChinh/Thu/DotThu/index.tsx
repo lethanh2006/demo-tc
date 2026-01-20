@@ -182,7 +182,7 @@ const TaiChinhDotThu = () => {
 			render: (record: DotThu.IRecord) => (
 				<>
 					<ButtonExtend
-						tooltip='Thống kê'
+						tooltip={intl.formatMessage({ id: 'thongtinthu.dotthu.thongke' })}
 						type='link'
 						className='text-success'
 						onClick={() => handleReport(record)}

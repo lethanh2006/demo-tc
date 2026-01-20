@@ -120,28 +120,28 @@ const FormThanhToan = (props: { getData: () => void }) => {
 			dataIndex: 'amountDue',
 			width: 120,
 			align: 'right',
-			render: (val) => `${inputFormat(val)} VND`,
+			render: (val) => `${inputFormat(val)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
 			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.uudai' }),
 			dataIndex: 'amountDiscount',
 			width: 120,
 			align: 'right',
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => val && `${inputFormat(val)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
 			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.dathanhtoan' }),
 			dataIndex: 'amountPaid',
 			width: 120,
 			align: 'right',
-			render: (val) => `${inputFormat(val)} VND`,
+			render: (val) => `${inputFormat(val)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
 			title: intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.sotienconlai' }),
 			dataIndex: 'amountRemaining',
 			width: 120,
 			align: 'right',
-			render: (val) => `${inputFormat(val)} VND`,
+			render: (val) => `${inputFormat(val)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
 			title: intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.thanhtoan' }),
@@ -181,7 +181,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 								<InputNumber
 									value={soDuVi}
 									readOnly
-									addonAfter='VND'
+									addonAfter={intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 									formatter={inputFormat}
 									style={{ width: '100%' }}
 								/>
@@ -200,7 +200,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 						>
 							<InputNumber
 								step={1000}
-								addonAfter='VND'
+								addonAfter={intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 								formatter={inputFormat}
 								parser={inputParse}
 								style={{ width: '100%' }}
@@ -252,20 +252,20 @@ const FormThanhToan = (props: { getData: () => void }) => {
 													<b>{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.tongcong' })}</b>
 												</Table.Summary.Cell>
 												<Table.Summary.Cell align={'right'} index={1}>
-													{inputFormat(totalDue ?? 0)} VND
+													{inputFormat(totalDue ?? 0)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 												</Table.Summary.Cell>
 												<Table.Summary.Cell align={'right'} index={2}>
-													{inputFormat(totalUuDai ?? 0)} VND
+													{inputFormat(totalUuDai ?? 0)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 												</Table.Summary.Cell>
 												<Table.Summary.Cell align={'right'} index={3}>
-													{inputFormat(totalPaid ?? 0)} VND
+													{inputFormat(totalPaid ?? 0)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 												</Table.Summary.Cell>
 												<Table.Summary.Cell align={'right'} index={4}>
-													<b>{inputFormat(totalRemain ?? 0)} VND</b>
+													<b>{inputFormat(totalRemain ?? 0)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}</b>
 												</Table.Summary.Cell>
 												<Table.Summary.Cell align={'right'} index={5}>
 													<b className={totalRemain === totalPay ? 'text-success' : 'text-error'}>
-														{inputFormat(totalPay ?? 0)} VND
+														{inputFormat(totalPay ?? 0)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 													</b>{' '}
 													(3)
 												</Table.Summary.Cell>
@@ -282,7 +282,7 @@ const FormThanhToan = (props: { getData: () => void }) => {
 														(1+2-3)
 													</Table.Summary.Cell>
 													<Table.Summary.Cell align={'right'} index={1}>
-														<b> {inputFormat(totalSauThanhToan ?? 0)} VND</b>
+														<b> {inputFormat(totalSauThanhToan ?? 0)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}</b>
 													</Table.Summary.Cell>
 												</Table.Summary.Row>
 											) : null}
@@ -343,16 +343,16 @@ const FormThanhToan = (props: { getData: () => void }) => {
 						title={
 							<>
 								{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.confirmsodutruoc' })}:{' '}
-								<b>{inputFormat(soDuVi)} VND</b>
+								<b>{inputFormat(soDuVi)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}</b>
 								<br />
 								{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.confirmnopthem' })}:{' '}
-								<b className='text-success'>{inputFormat(topupAmount)} VND</b>
+								<b className='text-success'>{inputFormat(topupAmount)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}</b>
 								<br />
 								{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.confirmtongthanhtoan' })}:{' '}
-								<b className='text-error'>{inputFormat(totalPay)} VND</b>
+								<b className='text-error'>{inputFormat(totalPay)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}</b>
 								<br />
 								{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.confirmsoducon' })}:{' '}
-								<b>{inputFormat(totalSauThanhToan)} VND</b>
+								<b>{inputFormat(totalSauThanhToan)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}</b>
 								<br />
 								{intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.confirmxacnhan' })}
 							</>

@@ -4,30 +4,44 @@ import { type IColumn } from '@/components/Table/typing';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Popconfirm } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import ModalChiKHHD from './components/ModalForm';
 
 const KeHoachHoatDongChi = () => {
+	const intl = useIntl();
 	const { handleEdit, page, limit, deleteModel } = useModel('kehoachnam.chikehoachhoatdong');
 
 	const columns: IColumn<KeHoachNam.IChiKeHoachHoatDong>[] = [
 		{
-			title: 'Tên hoạt động',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tenhoatdong' }),
 			dataIndex: 'tenKeHoach',
 			width: 220,
 			filterType: 'string',
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.thaotac' }),
 			align: 'center',
 			width: 60,
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
-					<ButtonExtend tooltip='Chỉnh sửa' type='link' icon={<EditOutlined />} onClick={() => handleEdit(rec)} />
+					<ButtonExtend
+						tooltip={intl.formatMessage({ id: 'global.button.chinhsua' })}
+						type='link'
+						icon={<EditOutlined />}
+						onClick={() => handleEdit(rec)}
+					/>
 
-					<Popconfirm title='Bạn có chắc chắn muốn thông tin này?' onConfirm={() => deleteModel(rec._id)}>
-						<ButtonExtend tooltip='Xóa' type='link' icon={<DeleteOutlined />} danger />
+					<Popconfirm
+						title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.xoaconfirm' })}
+						onConfirm={() => deleteModel(rec._id)}
+					>
+						<ButtonExtend
+							tooltip={intl.formatMessage({ id: 'global.button.xoa' })}
+							type='link'
+							icon={<DeleteOutlined />}
+							danger
+						/>
 					</Popconfirm>
 				</>
 			),
@@ -40,7 +54,7 @@ const KeHoachHoatDongChi = () => {
 				columns={columns}
 				dependencies={[page, limit]}
 				modelName='kehoachnam.chikehoachhoatdong'
-				title='Chi kế hoạch hoạt động'
+				title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.title' })}
 				Form={ModalChiKHHD}
 				widthDrawer={1000}
 			/>

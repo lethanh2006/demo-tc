@@ -12,7 +12,7 @@ export default {
 	'thongtinthu.hoadon.chitiet.nhapheso': 'Nhập hệ số',
 	'thongtinthu.hoadon.chitiet.nhapsoluong': 'Nhập số lượng',
 	'thongtinthu.hoadon.chitiet.nhapghichu': 'Nhập ghi chú',
-	'thongtinthu.hoadon.chitiet.vnd': 'VND',
+	'thongtinthu.hoadon.chitiet.vnd': 'VNĐ',
 	'thongtinthu.hoadon.chitiet.dongia': 'Đơn giá',
 	'thongtinthu.hoadon.chitiet.sl': 'SL',
 	'thongtinthu.hoadon.chitiet.thanhtien': 'Thành tiền',
@@ -222,4 +222,6 @@ export default {
 	'thongtinthu.hoadon.donvi.ty': 'Tỷ',
 	'thongtinthu.hoadon.donvi.muoi': 'Mươi',
 	'thongtinthu.hoadon.donvi.muoi_10': 'Mười',
+	'thongtinthu.hoadon.hddt.chuatao': 'Chưa tạo',
+	'thongtinthu.hoadon.modaltudong.confirm': 'Xác nhận thanh toán cho các phiếu thu trong khoảng thời gian đã chọn?',
 };

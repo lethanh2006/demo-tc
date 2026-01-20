@@ -28,10 +28,10 @@ const FormItemDongBoMucThu = (props: any) => {
 		setViewMucThuDongDo(false);
 	};
 
-	const onChangeAmount = (index: number, amount: number) => {
+	const onChangeAmount = (index: number, amount: number | string | null) => {
 		const data = [...value];
 		if (data.length && index >= 0 && index < data.length && onChange) {
-			data[index].unitAmount = amount;
+			data[index].unitAmount = Number(amount);
 			onChange(data);
 		}
 	};
@@ -83,7 +83,7 @@ const FormItemDongBoMucThu = (props: any) => {
 					style={{ width: '100%' }}
 					formatter={inputFormat}
 					parser={inputParse}
-					addonAfter='VND'
+					addonAfter={intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 					value={value?.[rec.index - 1].unitAmount}
 					onChange={(amount) => onChangeAmount(rec.index - 1, amount ?? 0)}
 				/>

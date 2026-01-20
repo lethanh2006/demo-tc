@@ -14,4 +14,6 @@ export default {
 	'global.button.tongso': 'Tổng số',
 	'global.button.chinhsua': 'Chỉnh sửa',
 	'global.button.xoa': 'Xóa',
+	'global.button.xemchitiet': 'Xem chi tiết',
+	'global.button.capnhat': 'Cập nhật',
 };

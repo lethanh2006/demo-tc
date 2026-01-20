@@ -5,12 +5,13 @@ import dayjs from '@/utils/dayjs';
 import { DeleteOutlined, EditOutlined, MenuOutlined, PieChartOutlined } from '@ant-design/icons';
 import { Button, Divider, Popconfirm, Popover, Switch, Tooltip } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectKhoanChi from '../KhoanChi/components/SelectKhoanChi';
 import Form from './components/Form';
 import ModalThongKeDotChi from './components/ModalThongKeDotChi';
 
 const TaiChinhDotChi = () => {
+	const intl = useIntl();
 	const {
 		setEdit,
 		setVisibleForm,
@@ -41,13 +42,13 @@ const TaiChinhDotChi = () => {
 
 	const columns: IColumn<DotChi.Record>[] = [
 		{
-			title: 'Tên đợt chi',
+			title: intl.formatMessage({ id: 'thongtinchi.dotchi.ten' }),
 			dataIndex: 'tenDot',
 			width: 150,
 			filterType: 'string',
 		},
 		{
-			title: 'Khoản chi',
+			title: intl.formatMessage({ id: 'thongtinchi.dotchi.khoanchi' }),
 			dataIndex: 'khoanChiId',
 			width: 100,
 			render: (val, rec) => rec.khoanChi?.ten,
@@ -55,14 +56,14 @@ const TaiChinhDotChi = () => {
 			filterCustomSelect: <SelectKhoanChi hasCreate={false} multiple />,
 		},
 		{
-			title: 'Thời gian',
+			title: intl.formatMessage({ id: 'thongtinchi.dotchi.thoigian' }),
 			align: 'center',
 			width: 150,
 			render: (val, rec) =>
 				[dayjs(rec.thoiGianBatDau).format('DD/MM/YYYY'), dayjs(rec.thoiGianKetThuc).format('DD/MM/YYYY')].join(' - '),
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinchi.dotchi.trangthai' }),
 			dataIndex: 'kichHoat',
 			align: 'center',
 			width: 60,
@@ -83,7 +84,7 @@ const TaiChinhDotChi = () => {
 			),
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.dotchi.thaotac' }),
 			align: 'center',
 			width: 60,
 			fixed: 'right',
@@ -92,13 +93,13 @@ const TaiChinhDotChi = () => {
 					placement='left'
 					content={
 						<>
-							<Tooltip title='Thống kê'>
+							<Tooltip title={intl.formatMessage({ id: 'thongtinchi.dotchi.thongke' })}>
 								<Button onClick={() => handleReport(record)} shape={'circle'}>
 									<PieChartOutlined />
 								</Button>
 							</Tooltip>
 							<Divider type={'vertical'} />
-							<Tooltip title='Chỉnh sửa'>
+							<Tooltip title={intl.formatMessage({ id: 'global.button.chinhsua' })}>
 								<Button
 									type={'primary'}
 									shape={'circle'}
@@ -109,11 +110,11 @@ const TaiChinhDotChi = () => {
 								</Button>
 							</Tooltip>
 							<Divider type={'vertical'} />
-							<Tooltip title='Xóa'>
+							<Tooltip title={intl.formatMessage({ id: 'global.button.xoa' })}>
 								<Popconfirm
 									disabled={record?.kichHoat || dayjs().isAfter(record.thoiGianBatDau)}
 									onConfirm={() => deleteModel(record._id, getModel)}
-									title='Bạn có chắc chắn muốn xóa đợt chi này?'
+									title={intl.formatMessage({ id: 'thongtinchi.dotchi.xoaconfirm' })}
 									placement='topLeft'
 								>
 									<Button shape={'circle'} danger disabled={record?.kichHoat || dayjs().isAfter(record.thoiGianBatDau)}>
@@ -136,7 +137,7 @@ const TaiChinhDotChi = () => {
 				columns={columns}
 				dependencies={[page, limit]}
 				modelName='chi.dotchi'
-				title='Đợt chi'
+				title={intl.formatMessage({ id: 'thongtinchi.dotchi.title' })}
 				Form={Form}
 				widthDrawer={600}
 			/>

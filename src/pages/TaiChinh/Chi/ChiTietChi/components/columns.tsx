@@ -6,16 +6,16 @@ import {inputFormat} from "@/utils/utils";
 import { type IColumn } from '@/components/Table/typing';
 import type {ChiTietChi} from '@/services/TaiChinh/Chi/ChiTietChi/typings';
 
-const columns: IColumn<ChiTietChi.Record>[] = [
+const columns = (intl: any): IColumn<ChiTietChi.Record>[] => [
   {
-    title: 'Họ và tên',
+    title: intl.formatMessage({ id: 'thongtinchi.chitietchi.hovaten' }),
     width: 120,
     filterType: 'string',
     dataIndex: ['khachHang.hoTen'],
     render: (val, rec) => rec.khachHang.hoTen,
   },
   {
-    title: 'Nguồn chi',
+    title: intl.formatMessage({ id: 'thongtinchi.chitietchi.nguonchi' }),
     dataIndex: 'nguonChiId',
     align: 'center',
     width: 100,
@@ -24,7 +24,7 @@ const columns: IColumn<ChiTietChi.Record>[] = [
     filterCustomSelect: <SelectNguonChi hasCreate={false} multiple />,
   },
   {
-    title: 'Khoản chi',
+    title: intl.formatMessage({ id: 'thongtinchi.chitietchi.khoanchi' }),
     dataIndex: 'khoanChiId',
     align: 'center',
     width: 150,
@@ -34,7 +34,7 @@ const columns: IColumn<ChiTietChi.Record>[] = [
   },
 
   {
-    title: 'Trạng thái',
+    title: intl.formatMessage({ id: 'thongtinchi.chitietchi.trangthai' }),
     dataIndex: 'trangThai',
     align: 'center',
     width: 150,
@@ -45,13 +45,13 @@ const columns: IColumn<ChiTietChi.Record>[] = [
     filterData: Object.values(EMaTrangThaiThanhToan).map((item) => ({ label: ETrangThaiThanhToan[item], value: item })),
   },
   {
-    title: 'Số tiền phải chi',
+    title: intl.formatMessage({ id: 'thongtinchi.chitietchi.sotienphaichi' }),
     dataIndex: 'soTienPhaiChi',
     width: 100,
     render: (val) => `${inputFormat(val ?? 0)} VNĐ`,
   },
   {
-    title: 'Số tiền đã chi',
+    title: intl.formatMessage({ id: 'thongtinchi.chitietchi.sotiendachi' }),
     dataIndex: 'soTienDaChi',
     width: 100,
     render: (val) => `${inputFormat(val ?? 0)} VNĐ`,

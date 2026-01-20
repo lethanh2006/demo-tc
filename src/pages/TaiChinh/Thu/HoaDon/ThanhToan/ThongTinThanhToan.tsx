@@ -79,7 +79,7 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 									?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
 									?.reduce((acc, item) => acc + (item.amountDue || 0), 0),
 							)}{' '}
-							VNĐ
+							{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 						</Descriptions.Item>
 						<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.sotienuudai' })}>
 							{inputFormat(
@@ -87,7 +87,7 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 									?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
 									?.reduce((acc, item) => acc + (item.amountDiscount || 0), 0),
 							)}{' '}
-							VNĐ
+							{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 						</Descriptions.Item>
 						<Descriptions.Item
 							label={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.sotiendathanhtoan' })}
@@ -97,7 +97,7 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 									?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
 									?.reduce((acc, item) => acc + (item.amountPaid || 0), 0),
 							)}{' '}
-							VNĐ
+							{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 						</Descriptions.Item>
 						<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.sotienconlai' })}>
 							{inputFormat(
@@ -105,7 +105,7 @@ const ThongTinThanhToan = (props: { getData: () => void }) => {
 									?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
 									?.reduce((acc, item) => acc + (item.amountRemaining || 0), 0),
 							)}{' '}
-							VNĐ
+							{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 						</Descriptions.Item>
 						<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.thongtin.thoigianhoanthanh' })}>
 							{record?.finishedAt ? dayjs(record.finishedAt).format('HH:mm DD/MM/YYYY') : '--'}

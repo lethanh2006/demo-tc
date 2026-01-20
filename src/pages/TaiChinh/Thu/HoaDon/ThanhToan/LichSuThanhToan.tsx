@@ -83,7 +83,7 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 			dataIndex: 'amount',
 			align: 'right',
 			width: 120,
-			render: (val) => `${inputFormat(val)} VND`,
+			render: (val) => `${inputFormat(val)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
 			title: intl.formatMessage({ id: 'thongtinthu.hoadon.lichsu.trangthai' }),

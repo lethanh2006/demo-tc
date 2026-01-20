@@ -56,9 +56,7 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 				if (remainder < 10) {
 					result += words[remainder];
 				} else if (remainder < 20) {
-					result += `${intl.formatMessage({ id: 'thongtinthu.hoadon.donvi.muoi_10' })} ${
-						words[remainder % 10]
-					}`;
+					result += `${intl.formatMessage({ id: 'thongtinthu.hoadon.donvi.muoi_10' })} ${words[remainder % 10]}`;
 				} else {
 					const tens = Math.floor(remainder / 10);
 					const ones = remainder % 10;
@@ -147,8 +145,7 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 						<div>
 							<div style={{ textAlign: 'left' }}>
 								<span>
-									{intl.formatMessage({ id: 'thongtinthu.hoadon.bienlai.masv' })}:{' '}
-									<b>{record?.userCode ?? ''}</b>
+									{intl.formatMessage({ id: 'thongtinthu.hoadon.bienlai.masv' })}: <b>{record?.userCode ?? ''}</b>
 								</span>
 								<br />
 								<span>
@@ -174,9 +171,7 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 				</div>
 
 				<div className='to-print'>
-					<i className='fw500'>
-						{intl.formatMessage({ id: 'thongtinthu.hoadon.bienlai.cackhoandonggop' })}:
-					</i>
+					<i className='fw500'>{intl.formatMessage({ id: 'thongtinthu.hoadon.bienlai.cackhoandonggop' })}:</i>
 					<TableStaticData
 						data={[
 							...dataHienThi,
@@ -198,21 +193,21 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 						]}
 						columns={columns}
 						size='small'
-						otherProps={{ scroll: false, pagination: false }}
+						otherProps={{ scroll: {}, pagination: false }}
 					/>
 					<Row style={{ marginTop: 8 }} gutter={[8, 0]}>
 						{/* <Col span={12}>
-							<b>Tổng tiền: {inputFormat(tongTien)} VND.</b>
+							<b>{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.tong_cong' })}: {inputFormat(tongTien)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}.</b>
 						</Col>
 						<Col span={12}>
-							<b>Giảm trừ: {inputFormat(Math.max(tongTien - topupAmount, 0))} VND.</b>
+							<b>Giảm trừ: {inputFormat(Math.max(tongTien - topupAmount, 0))} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}.</b>
 						</Col> */}
 						<Col span={24}>
 							<span>
-								{intl.formatMessage({ id: 'thongtinthu.hoadon.bienlai.sotienthu' })}:{' '}
-								{inputFormat(topupAmount)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
-								, {intl.formatMessage({ id: 'thongtinthu.hoadon.bienlai.bangchu' })}:{' '}
-								{numberToWords(topupAmount)} {intl.formatMessage({ id: 'thongtinthu.hoadon.bienlai.dong' })}
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.bienlai.sotienthu' })}: {inputFormat(topupAmount)}{' '}
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })},{' '}
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.bienlai.bangchu' })}: {numberToWords(topupAmount)}{' '}
+								{intl.formatMessage({ id: 'thongtinthu.hoadon.bienlai.dong' })}
 								./.
 							</span>
 						</Col>

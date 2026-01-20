@@ -4,12 +4,13 @@ import type { IColumn } from '@/components/Table/typing';
 import type { SvMienKhoanThu } from '@/services/DaoTao/SvMienKhoanThu/typing';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Popconfirm } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FilterHocKy from '../HocKy/Filter';
 import Form from './components/Form';
 import ExpandText from '@/components/ExpandText';
 
 const SvMienKhoanThuPage = () => {
+	const intl = useIntl();
 	const { page, limit, deleteModel, getModel, handleEdit } = useModel('daotao.svmienkhoanthu');
 	const { record: recHocKy } = useModel('daotao.hocky');
 
@@ -17,45 +18,50 @@ const SvMienKhoanThuPage = () => {
 
 	const columns: IColumn<SvMienKhoanThu.IRecord>[] = [
 		{
-			title: 'Mã SV',
+			title: intl.formatMessage({ id: 'thongtinthu.svmienkhoanthu.ma_sv' }),
 			dataIndex: ['sinhVien', 'ma'],
 			align: 'center',
 			width: 120,
 			filterType: 'string',
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongtinthu.svmienkhoanthu.ho_ten' }),
 			dataIndex: ['sinhVien', 'ten'],
 			width: 170,
 			filterType: 'string',
 		},
 		{
-			title: 'Loại khoản thu được hoãn nộp',
+			title: intl.formatMessage({ id: 'thongtinthu.svmienkhoanthu.loai_khoan_thu_duoc_hoan_nop' }),
 			dataIndex: 'dsMaKhoanThu',
 			width: 170,
 			render: (val: string[]) => val?.join(', '),
 		},
 		{
-			title: 'Ghi chú',
+			title: intl.formatMessage({ id: 'thongtinthu.svmienkhoanthu.ghi_chu' }),
 			dataIndex: 'ghiChu',
 			width: 170,
 			filterType: 'string',
 			render: (val) => val && <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinthu.mucthu.thaotac' }),
 			align: 'center',
 			width: 60,
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
-					<ButtonExtend tooltip='Chỉnh sửa' onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} />
+					<ButtonExtend
+						tooltip={intl.formatMessage({ id: 'global.button.chinhsua' })}
+						onClick={() => handleEdit(rec)}
+						type='link'
+						icon={<EditOutlined />}
+					/>
 					<Popconfirm
 						onConfirm={() => deleteModel(rec._id, getData)}
-						title='Bạn có chắc chắn muốn xóa thông tin này?'
+						title={intl.formatMessage({ id: 'thongtinthu.svmienkhoanthu.confirm_delete' })}
 						placement='topRight'
 					>
-						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+						<ButtonExtend tooltip={intl.formatMessage({ id: 'global.button.xoa' })} danger type='link' icon={<DeleteOutlined />} />
 					</Popconfirm>
 				</>
 			),
@@ -70,14 +76,13 @@ const SvMienKhoanThuPage = () => {
 			formProps={{ getData }}
 			params={{ maHocKy: recHocKy?.ma }}
 			modelName='daotao.svmienkhoanthu'
-			title='Sinh viên được hoãn nộp tiền'
+			title={intl.formatMessage({ id: 'thongtinthu.svmienkhoanthu.title' })}
 			Form={Form}
 			buttons={{ import: true, export: true }}
 		>
 			<div style={{ marginBottom: 12 }}>
 				<div style={{ marginBottom: 12 }}>
-					Sinh viên được xét hoãn nộp một số loại khoản thu (VD: Học phí...), khi thực hiện xét tư cách dự thi trong học
-					kỳ.
+					{intl.formatMessage({ id: 'thongtinthu.svmienkhoanthu.description' })}
 				</div>
 
 				<FilterHocKy isSetHocKy />

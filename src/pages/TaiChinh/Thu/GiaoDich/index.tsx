@@ -146,7 +146,7 @@ const GiaoDichPage = (props: { idDotThu?: string; userSsoId?: string; hideCard?:
 			filterType: 'number',
 			align: 'right',
 			sortable: true,
-			render: (val) => `${inputFormat(val)} VND`,
+			render: (val) => `${inputFormat(val)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
 			title: intl.formatMessage({ id: 'thongtinthu.giaodich.trangthai' }),

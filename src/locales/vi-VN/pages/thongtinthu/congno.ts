@@ -17,4 +17,11 @@ export default {
 	'thongtinthu.congno.lichsugiaodich': 'Lịch sử giao dịch',
 	'thongtinthu.congno.phieuthu': 'Phiếu thu',
 	'thongtinthu.congno.thanhtoanphieuthu': 'Thanh toán phiếu thu',
+	'thongtinthu.congno.masv': 'Mã SV',
+	'thongtinthu.congno.hoten': 'Họ và tên',
+	'thongtinthu.congno.trangthaihoc': 'Trạng thái học',
+	'thongtinthu.congno.kiemtra': 'Kiểm tra công nợ',
+	'thongtinthu.congno.kiemtra_tooltip': 'Kiểm tra công nợ sinh viên',
+	'thongtinthu.congno.sinhvien': 'Sinh viên',
+	'thongtinthu.congno.stt': 'TT',
 };

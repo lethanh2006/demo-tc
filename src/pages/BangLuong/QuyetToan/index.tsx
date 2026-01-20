@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useModel, useSearchParams } from 'umi';
+import { useIntl, useModel, useSearchParams } from 'umi';
 
 import MyDatePicker from '@/components/MyDatePicker';
 import DanhSachQuyetToan from '@/pages/BangLuong/QuyetToan/components/DanhSachQuyetToan';
@@ -9,6 +9,7 @@ import { history } from '@@/core/history';
 import { Card, Space } from 'antd';
 
 const QuyetToan = () => {
+	const intl = useIntl();
 	const [searchParams] = useSearchParams();
 	//@ts-ignore
 	const [dataThang, setDataThang] = useState(dayjs().month());
@@ -37,7 +38,7 @@ const QuyetToan = () => {
 			title={
 				<>
 					<div style={{ display: 'flex', justifyContent: 'space-between' }}>
-						<div>Quyết toán lương tăng thêm</div>
+						<div>{intl.formatMessage({ id: 'thongtinchi.bangluong.quyettoanluongtangthem.title' })}</div>
 						<Space>
 							{/*<Select*/}
 							{/*	style={{ width: 120 }}*/}

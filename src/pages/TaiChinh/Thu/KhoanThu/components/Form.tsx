@@ -81,9 +81,9 @@ const FormKhoanThu = (props: any) => {
 					</Col>
 
 					{/* <Col span={24} md={12}>
-						<Form.Item name='dinhKy' label='Định kỳ'>
+						<Form.Item name='dinhKy' label={intl.formatMessage({ id: 'thongtinthu.khoanthu.form.dinh_ky' })}>
 							<Select
-								placeholder='Chọn loại định kỳ'
+								placeholder={intl.formatMessage({ id: 'thongtinthu.khoanthu.form.chon_loai_dinh_ky' })}
 								allowClear
 								options={Object.values(EDinhKy)?.map((item) => ({
 									key: item,
@@ -154,10 +154,10 @@ const FormKhoanThu = (props: any) => {
 						</Form.Item>
 					</Col>
 					{/* <Col span={24}>
-						<Form.Item name='thuocTinhLoc' label='Đối tượng áp dụng'>
+						<Form.Item name='thuocTinhLoc' label={intl.formatMessage({ id: 'thongtinthu.khoanthu.form.doi_tuong_ap_dung' })}>
 							<Select
 								mode='multiple'
-								placeholder='Chọn đối tượng áp dụng'
+								placeholder={intl.formatMessage({ id: 'thongtinthu.khoanthu.form.chon_doi_tuong_ap_dung' })}
 								options={Object.values(EMaDoiTuongApDung)?.map((item) => ({
 									key: item,
 									value: item,

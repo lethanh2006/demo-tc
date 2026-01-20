@@ -19,7 +19,7 @@ import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { CheckOutlined, MenuOutlined, RollbackOutlined, UserOutlined } from '@ant-design/icons';
 import { Card, Checkbox, Popover, Space, Tag } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectDotKeHoachNam from '../DotKeHoachNam/Select';
 import ModalGuiChuyenVien from '../KeHoachHoatDong/components/ModalChuyenVien';
 import Form from './components/Form';
@@ -27,6 +27,7 @@ import ConfirmDuyetKeHoachNam from './components/ModalDuyet';
 import StatKeHoachNam from './components/Stat';
 
 const KeHoachNamPage = () => {
+	const intl = useIntl();
 	const { record: recDotKeHoachNam, setRecord: setRecDotKeKhoachNam, danhSach } = useModel('kehoachnam.dotkehoachnam');
 	const { getModel, page, limit, setRecord, handleView } = useModel('kehoachnam.kehoachnam');
 	const { setVisibleGuiChuyenVien } = useModel('kehoachnam.kehoachhoatdong');
@@ -64,14 +65,14 @@ const KeHoachNamPage = () => {
 
 	const columns: IColumn<any>[] = [
 		{
-			title: 'Mã hoạt động',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.mahoatdong' }),
 			dataIndex: 'maHoatDong',
 			width: 120,
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Lĩnh vực chung',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.linhvucchung' }),
 			dataIndex: 'maLinhVucChung',
 			width: 120,
 			render: (val, rec) => rec?.linhVucChung?.ten,
@@ -80,7 +81,7 @@ const KeHoachNamPage = () => {
 			onCell,
 		},
 		{
-			title: 'Lĩnh vực chi tiết',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.linhvucchitiet' }),
 			dataIndex: 'maLinhVucChiTiet',
 			width: 180,
 			render: (val, rec) => rec?.linhVucChiTiet?.ten,
@@ -89,14 +90,14 @@ const KeHoachNamPage = () => {
 			onCell,
 		},
 		{
-			title: 'Tên kế hoạch chuyên môn',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tenkehoachchuyenmon' }),
 			dataIndex: 'noiDung',
 			width: 180,
 			filterType: 'string',
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'Cán bộ xử lý',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.canboxuly' }),
 			dataIndex: 'thongTinChuyenVienDuyet.ssoId',
 			align: 'center',
 			width: 150,
@@ -106,19 +107,19 @@ const KeHoachNamPage = () => {
 			onCell,
 		},
 		{
-			title: 'Thời gian',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.thoigian' }),
 			dataIndex: 'tuThang',
 			align: 'center',
 			width: 120,
 			render: (val, rec) => (
 				<>
-					Tháng {val}-{rec.denThang}
+					{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.thang' })} {val}-{rec.denThang}
 				</>
 			),
 			onCell,
 		},
 		{
-			title: 'Đơn vị đầu mối',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvidauMoi' }),
 			dataIndex: 'donViDauMoi.maDonVi',
 			width: 150,
 			render: (val, rec) => rec?.donViDauMoi?.tenDonVi,
@@ -127,7 +128,7 @@ const KeHoachNamPage = () => {
 			onCell,
 		},
 		{
-			title: 'Đơn vị phối hợp',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donviphoihop' }),
 			dataIndex: 'donViPhoiHop',
 			width: 150,
 			render: (val, rec) => (
@@ -140,7 +141,7 @@ const KeHoachNamPage = () => {
 			onCell,
 		},
 		{
-			title: 'Nguồn kinh phí',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nguonkinhphi' }),
 			dataIndex: 'yeuCauNguonKinhPhi',
 			align: 'center',
 			width: 100,
@@ -148,7 +149,7 @@ const KeHoachNamPage = () => {
 			onCell,
 		},
 		{
-			title: 'Yêu cầu chi tiết',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.yeucauchitiet' }),
 			dataIndex: 'danhSachYeuCau',
 			width: 250,
 			render: (val, rec) => (
@@ -162,26 +163,26 @@ const KeHoachNamPage = () => {
 			),
 		},
 		{
-			title: 'Đính kèm',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.dinhkem' }),
 			dataIndex: 'url',
 			align: 'center',
 			width: 120,
 			render: (val, rec) =>
 				val && (
 					<a href={val} target='_blank' rel='noreferrer'>
-						Xem tệp
+						{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.xemtep' })}
 					</a>
 				),
 		},
 		{
-			title: 'Ghi chú',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ghichunoibo' }),
 			dataIndex: 'ghiChu',
 			width: 180,
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
 			onCell,
 		},
 		{
-			title: 'Trạng thái kế hoạch',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.trangthaikehoach' }),
 			dataIndex: 'lanhDaoDuyet',
 			align: 'center',
 			width: 130,
@@ -202,7 +203,7 @@ const KeHoachNamPage = () => {
 			onCell,
 		},
 		{
-			title: 'Trạng thái dự toán',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.trangthaidutoan' }),
 			dataIndex: 'phongKeToanDuyet',
 			align: 'center',
 			width: 130,
@@ -223,7 +224,7 @@ const KeHoachNamPage = () => {
 			onCell,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.thaotac' }),
 			align: 'center',
 			width: 60,
 			fixed: 'right',
@@ -243,7 +244,7 @@ const KeHoachNamPage = () => {
 										setVisibleDuyet(true);
 										setTrangThaiDuyet(ETrangThaiPhongTaiChinhKHN.DA_DUYET);
 									}}
-									tooltip='Duyệt'
+									tooltip={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.duyet' })}
 									disabled={!isDuyet}
 									type='link'
 									icon={<CheckOutlined />}
@@ -255,7 +256,7 @@ const KeHoachNamPage = () => {
 										setVisibleDuyet(true);
 										setTrangThaiDuyet(ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA);
 									}}
-									tooltip='Yêu cầu chỉnh sửa'
+									tooltip={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.yeucauchinhsua' })}
 									disabled={!isYKien}
 									type='link'
 									danger
@@ -263,7 +264,7 @@ const KeHoachNamPage = () => {
 								/>
 
 								<ButtonExtend
-									tooltip='Phân công xử lý'
+									tooltip={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.phancongxuly' })}
 									onClick={() => {
 										setRecord(record);
 										setVisibleGuiChuyenVien(true);
@@ -282,7 +283,7 @@ const KeHoachNamPage = () => {
 	];
 
 	return (
-		<Card title='Kế hoạch năm'>
+		<Card title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.kehoachnam.title' })}>
 			<Space wrap style={{ marginBottom: 12 }}>
 				<SelectDotKeHoachNam
 					isSetRecord
@@ -292,8 +293,12 @@ const KeHoachNamPage = () => {
 				/>
 
 				<span>
-					Trạng thái BGĐ:{' '}
-					{recDotKeHoachNam?.banGiamDocDuyet ? <Tag color='green'>Đã duyệt</Tag> : <Tag color='blue'>Chưa duyệt</Tag>}
+					{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.trangthaibgd' })}:{' '}
+					{recDotKeHoachNam?.banGiamDocDuyet ? (
+						<Tag color='green'>{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.daduyet' })}</Tag>
+					) : (
+						<Tag color='blue'>{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.chuaduyet' })}</Tag>
+					)}
 				</span>
 			</Space>
 
@@ -307,7 +312,7 @@ const KeHoachNamPage = () => {
 				params={{ idDotXayDungKeHoachNam: recDotKeHoachNam?._id }}
 				dependencies={[page, limit, recDotKeHoachNam?._id]}
 				modelName='kehoachnam.kehoachnam'
-				title='Kế hoạch năm'
+				title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.kehoachnam.title' })}
 				Form={Form}
 				formProps={{ getData }}
 				widthDrawer={1000}

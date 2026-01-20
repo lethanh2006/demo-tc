@@ -32,7 +32,7 @@ export default {
 	'thongtinthu.giaodich.huytitle': 'Hủy giao dịch',
 	'thongtinthu.giaodich.huydescriptionempty': 'Chỉ được hủy các giao dịch do chuyên viên cập nhật',
 	'thongtinthu.giaodich.huyconfirm':
-		'Xác nhận hủy giao dịch tạo lúc {date}, số tiền giao dịch: {amount} VND, do {user} thực hiện?',
+		'Xác nhận hủy giao dịch tạo lúc {date}, số tiền giao dịch: {amount} VNĐ, do {user} thực hiện?',
 	'thongtinthu.giaodich.huywarning':
 		'Chú ý: Khi hủy giao dịch có ảnh hưởng tới trạng thái thanh toán của các phiếu thu',
 	'thongtinthu.giaodich.huyghichuplaceholder': 'Nhập ghi chú',
@@ -92,7 +92,7 @@ export default {
 	'thongtinthu.giaodich.modaldoisoat.chuthich5':
 		'Đối với các giao dịch chưa thành công hoặc đã hủy, chuyên viên kế toán vui lòng kiểm tra lại dữ liệu từ phía ngân hàng, so sánh với dữ liệu trên hệ thống. Trường hợp xác nhận tiền đã về ngân hàng, chuyên viên thực hiện Gạch nợ thủ công những giao dịch này để đảm bảo sự đồng nhất trên hệ thống.',
 	'thongtinthu.giaodich.modalgachno.title': 'Xác nhận gạch nợ giao dịch',
-	'thongtinthu.giaodich.modalgachno.confirm': 'Xác nhận gạch nợ giao dịch: {code}, số tiền: {amount} VND?',
+	'thongtinthu.giaodich.modalgachno.confirm': 'Xác nhận gạch nợ giao dịch: {code}, số tiền: {amount} VNĐ?',
 	'thongtinthu.giaodich.modalgachno.note':
 		'Trong một số trường hợp, phía ngân hàng không thực hiện gọi lệnh gạch nợ về hệ thống, thông tin giao dịch trên hệ thống vẫn là "Đang thực hiện" hoặc "Đã hủy". Sau khi xác nhận tiền đã về ngân hàng, chuyên viên kế toán thực hiện Gạch nợ thủ công cho giao dịch tương ứng.',
 	'thongtinthu.giaodich.modalgachno.notekiemtraky':
@@ -103,4 +103,11 @@ export default {
 	'thongtinthu.giaodich.modalgachno.nhapmachuanchi': 'Nhập mã chuẩn chi',
 	'thongtinthu.giaodich.modalgachno.thoigiangd': 'Thời gian giao dịch',
 	'thongtinthu.giaodich.modalgachno.chonthoigiangd': 'Chọn thời gian GD',
+	'thongtinthu.giaodich.modaldoisoat.tonggiaodich': 'Tổng giao dịch',
+	'thongtinthu.giaodich.modaldoisoat.stt': 'STT',
+	'thongtinthu.giaodich.modaldoisoat.ngaygiaodich': 'Ngày Giao dịch',
+	'thongtinthu.giaodich.modaldoisoat.sotiengiaodich': 'Số Tiền Giao dịch',
+	'thongtinthu.giaodich.modaldoisoat.filename_mau': 'BIỂU MẪU ĐỐI SOÁT NGÂN HÀNG.xlsx',
+	'thongtinthu.giaodich.modaldoisoat.filename_ketqua': 'KẾT QUẢ ĐỐI SOÁT NGÂN HÀNG_{val}.xlsx',
+	'thongtinthu.hoadon.thanhtoanktm.noptien': 'Nộp tiền',
 };

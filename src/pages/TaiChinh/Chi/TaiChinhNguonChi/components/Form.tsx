@@ -2,9 +2,10 @@ import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, Row } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const FormNguonChi = (props: any) => {
+	const intl = useIntl();
 	const { title } = props;
 	const [form] = Form.useForm();
 	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm } = useModel('chi.nguonchi');
@@ -26,36 +27,52 @@ const FormNguonChi = (props: any) => {
 	};
 
 	return (
-		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
+		<Card
+			title={`${
+				edit
+					? intl.formatMessage({ id: 'global.button.chinhsua' })
+					: intl.formatMessage({ id: 'global.button.themmoi' })
+			} ${title?.toLowerCase()}`}
+		>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col xs={24}>
 						<Form.Item
 							name='ten'
-							label='Tên nguồn chi'
+							label={intl.formatMessage({ id: 'thongtinchi.taichinhnguonchi.ten' })}
 							rules={[...rules.required, ...rules.text, ...rules.length(250)]}
 						>
-							<Input placeholder='Tên nguồn chi' />
+							<Input placeholder={intl.formatMessage({ id: 'thongtinchi.taichinhnguonchi.ten' })} />
 						</Form.Item>
 					</Col>
 					<Col xs={24}>
-						<Form.Item name='ma' label='Mã nguồn chi' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
-							<Input placeholder='Mã nguồn chi' />
+						<Form.Item
+							name='ma'
+							label={intl.formatMessage({ id: 'thongtinchi.taichinhnguonchi.manguonchi' })}
+							rules={[...rules.required, ...rules.text, ...rules.length(20)]}
+						>
+							<Input placeholder={intl.formatMessage({ id: 'thongtinchi.taichinhnguonchi.manguonchi' })} />
 						</Form.Item>
 					</Col>
 
 					<Col xs={24}>
-						<Form.Item name='moTa' label='Mô tả' rules={[...rules.text, ...rules.length(1000)]}>
-							<Input.TextArea placeholder='Nhập mô tả' />
+						<Form.Item
+							name='moTa'
+							label={intl.formatMessage({ id: 'thongtinchi.taichinhnguonchi.mota' })}
+							rules={[...rules.text, ...rules.length(1000)]}
+						>
+							<Input.TextArea placeholder={intl.formatMessage({ id: 'thongtinchi.taichinhnguonchi.nhapmota' })} />
 						</Form.Item>
 					</Col>
 				</Row>
 
 				<Form.Item style={{ textAlign: 'center', marginBottom: 0 }}>
 					<Button loading={formSubmiting} style={{ marginRight: 8 }} htmlType='submit' type='primary'>
-						{!edit ? 'Thêm nguồn chi' : 'Lưu lại'}
+						{!edit
+							? intl.formatMessage({ id: 'thongtinchi.taichinhnguonchi.themnguonchi' })
+							: intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
-					<Button onClick={() => setVisibleForm(false)}>Đóng</Button>
+					<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 				</Form.Item>
 			</Form>
 		</Card>

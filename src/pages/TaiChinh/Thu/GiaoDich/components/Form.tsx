@@ -81,7 +81,7 @@ const FormGiaoDich = (props: { title?: string; idDotThu?: string; [key: string]:
 								min={1}
 								max={1000000000}
 								placeholder={intl.formatMessage({ id: 'thongtinthu.giaodich.form.nhapsotien' })}
-								addonAfter='VND'
+								addonAfter={intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 								formatter={inputFormat}
 								parser={inputParse}
 							/>

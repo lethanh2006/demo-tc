@@ -10,6 +10,7 @@ import { EditOutlined } from '@ant-design/icons';
 import { Button, Form, FormInstance, Modal } from 'antd';
 import { useForm } from 'antd/es/form/Form';
 import { useState } from 'react';
+import { useIntl } from 'umi';
 
 interface IProps {
 	value?: any;
@@ -18,6 +19,7 @@ interface IProps {
 }
 
 const DanhSachLuongTangThem = (props: IProps) => {
+	const intl = useIntl();
 	const { value, formProps, disabled } = props;
 	const [form] = useForm();
 	const [visibleInit, setVisibleInit] = useState<boolean>(false);
@@ -38,14 +40,14 @@ const DanhSachLuongTangThem = (props: IProps) => {
 
 	const columns: IColumn<PhuCapTangThem.IRecord>[] = [
 		{
-			title: 'Tháng',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.thang' }),
 			dataIndex: 'thang',
 			width: 90,
 			align: 'center',
 			onCell,
 		},
 		{
-			title: 'Tỉ lệ hưởng',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tylehuong' }),
 			dataIndex: 'tyLe',
 			width: 120,
 			align: 'center',
@@ -53,19 +55,19 @@ const DanhSachLuongTangThem = (props: IProps) => {
 			render: (val) => (val ? `${val}%` : ''),
 		},
 		{
-			title: 'Số tiền',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.sotien' }),
 			dataIndex: 'thanhTien',
 			width: 150,
 			onCell,
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Ghi chú',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.ghichu' }),
 			dataIndex: 'ghiChu',
 			width: 150,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
@@ -99,7 +101,7 @@ const DanhSachLuongTangThem = (props: IProps) => {
 				setShowEdit={(val) => {
 					setVisibleForm(val);
 				}}
-				Form={FormDanhSachLuongTangThem}
+				Form={FormDanhSachLuongTangThem as any}
 				formProps={{
 					formProps: formProps,
 					edit: edit,
@@ -110,14 +112,14 @@ const DanhSachLuongTangThem = (props: IProps) => {
 				otherButtons={[
 					<>
 						<Button disabled={disabled} size={'small'} onClick={() => setVisibleInit(true)}>
-							Nhập hệ số
+							{intl.formatMessage({ id: 'thongtinchi.bangluong.nhapheso' })}
 						</Button>
 					</>,
 				]}
 			/>
 			<Modal
 				destroyOnClose
-				title={'Nhập hệ số'}
+				title={intl.formatMessage({ id: 'thongtinchi.bangluong.nhapheso' })}
 				open={visibleInit}
 				onCancel={() => setVisibleInit(false)}
 				footer={null}
@@ -148,7 +150,11 @@ const DanhSachLuongTangThem = (props: IProps) => {
 				>
 					<Form.Item name={'tenHeSoDanhGia'} hidden />
 					<Form.Item name={'heSoDanhGia'} hidden />
-					<Form.Item name={'heSoDanhGiaId'} label={'Hệ số đánh giá kết quả công việc'} rules={[...rules.required]}>
+					<Form.Item
+						name={'heSoDanhGiaId'}
+						label={intl.formatMessage({ id: 'thongtinchi.bangluong.hesodanhgiakketquacongviec' })}
+						rules={[...rules.required]}
+					>
 						<SelectHeSoHieuQua
 							onChange={(vals, option) => {
 								const rawData: HeSoDanhGiaHieuQuaCongViec.IRecord =
@@ -164,9 +170,9 @@ const DanhSachLuongTangThem = (props: IProps) => {
 					</Form.Item>
 					<div className='form-footer'>
 						<Button htmlType='submit' type='primary'>
-							Khởi tạo
+							{intl.formatMessage({ id: 'thongtinchi.bangluong.khoitao' })}
 						</Button>
-						<Button onClick={() => setVisibleInit(false)}>Đóng</Button>
+						<Button onClick={() => setVisibleInit(false)}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 					</div>
 				</Form>
 			</Modal>

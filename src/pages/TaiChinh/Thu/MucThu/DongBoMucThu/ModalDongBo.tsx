@@ -42,9 +42,9 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 		}
 	}, [selectNamHoc?.ma]);
 
-	const onFinish = (val: any) => {
+	const onFinish = async (val: any) => {
 		const updatedMucThuList = val.mucThuList.map((item: any) => {
-			const { _id, ...rest } = item;
+			const { _id: _idMucThu, ...rest } = item;
 			const newMa = `${recNamHoc?.ma.slice(-2)}_${item.ma}`;
 			return {
 				...rest,
@@ -57,14 +57,16 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 		const hasDuplicates = maValues.some((item: any, index: number) => maValues.indexOf(item) !== index);
 
 		if (hasDuplicates) {
-			return message.error(intl.formatMessage({ id: 'thongtinthu.mucthu.dongbo.error_trung_ma' }));
-		} else {
-			return dongBoMucThuModel(recNamHoc?.ma ?? '', updatedMucThuList)
-				.then(() => {
-					getData();
-					setVisible(false);
-				})
-				.catch((er) => console.log(er));
+			message.error(intl.formatMessage({ id: 'thongtinthu.mucthu.dongbo.error_trung_ma' }));
+			return;
+		}
+
+		try {
+			await dongBoMucThuModel(recNamHoc?.ma ?? '', updatedMucThuList);
+			getData();
+			setVisible(false);
+		} catch (er) {
+			console.log(er);
 		}
 	};
 
@@ -97,7 +99,9 @@ const ModalDongBoMucThu = (props: { visible: boolean; setVisible: (val: boolean)
 						</Col>
 
 						{/* <Col span={24}>
-							<i style={{ color: 'red' }}>Lưu ý: Khi đồng bộ, mức thu hiện tại sẽ bị thay thế bằng mức thu mới</i>
+							<i style={{ color: 'red' }}>
+								{intl.formatMessage({ id: 'thongtinthu.mucthu.dongbo.warning_replace' })}
+							</i>
 						</Col> */}
 					</Row>
 

@@ -4,14 +4,15 @@ import { SettingKey } from '@/services/Setting/constants';
 import dayjs from '@/utils/dayjs';
 import { Card, Select, Space } from 'antd';
 import { useEffect, useState } from 'react';
-import { history, useModel, useSearchParams } from 'umi';
+import { history, useIntl, useModel, useSearchParams } from 'umi';
 
 const LuongTangThem = () => {
+	const intl = useIntl();
 	const [searchParams] = useSearchParams();
 	//@ts-ignore
-	const [dataThang, setDataThang] = useState(moment().month());
+	const [dataThang, setDataThang] = useState(dayjs().month());
 	//@ts-ignore
-	const [dataNam, setDataNam] = useState(moment().year());
+	const [dataNam, setDataNam] = useState(dayjs().year());
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
 
 	const thang = Number(searchParams.get('thang'));
@@ -34,7 +35,7 @@ const LuongTangThem = () => {
 		<Card
 			title={
 				<div style={{ display: 'flex', justifyContent: 'space-between' }}>
-					<div>Thanh toán lương tăng thêm</div>
+					<div>{intl.formatMessage({ id: 'thongtinchi.bangluong.luongtangthem.title' })}</div>
 					<Space>
 						<Select
 							style={{ width: 120 }}
@@ -42,10 +43,10 @@ const LuongTangThem = () => {
 							onChange={(value) => {
 								history.push(`/chi/luong-tang-them?thang=${value}&nam=${dataNam}`);
 							}}
-							placeholder={'Chọn tháng'}
+							placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.chonthang' })}
 							options={Array.from({ length: 12 }, (_, index) => index + 1).map((val) => ({
 								value: val,
-								label: `Tháng ${val}`,
+								label: intl.formatMessage({ id: 'thongtinchi.bangluong.thang' }, { val }),
 							}))}
 						/>
 

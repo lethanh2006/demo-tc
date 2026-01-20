@@ -10,10 +10,11 @@ import { JSX, useState } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import SplitPane from 'react-split-pane';
 import Pane from 'react-split-pane/lib/Pane';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FilterKhoaSinhVien from '../KhoaSinhVien/FilterKhoaSinhVien';
 
 const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
+	const intl = useIntl();
 	const { page, limit, setRecord, record, getModel } = useModel('daotao.sinhvien');
 	const { record: recKhoa } = useModel('daotao.khoasinhvien');
 	const { record: recNganh } = useModel('daotao.nganhdaotao');
@@ -51,14 +52,14 @@ const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 
 	const columns: IColumn<SinhVien.IRecord>[] = [
 		{
-			title: 'TT',
+			title: intl.formatMessage({ id: 'thongtinthu.congno.stt' }),
 			dataIndex: 'index',
 			width: 50,
 			align: 'center',
 			onCell,
 		},
 		{
-			title: 'Mã SV',
+			title: intl.formatMessage({ id: 'thongtinthu.congno.masv' }),
 			dataIndex: 'ma',
 			width: 120,
 			filterType: 'string',
@@ -66,14 +67,14 @@ const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 			onCell,
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongtinthu.congno.hoten' }),
 			dataIndex: 'ten',
 			width: 160,
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Trạng thái học',
+			title: intl.formatMessage({ id: 'thongtinthu.congno.trangthaihoc' }),
 			dataIndex: 'trangThaiHoc',
 			align: 'center',
 			width: 120,
@@ -91,9 +92,9 @@ const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 				<ButtonExtend
 					icon={<SearchOutlined />}
 					onClick={() => setVisibleKiemTraCongNo(true)}
-					tooltip='Kiểm tra công nợ sinh viên'
+					tooltip={intl.formatMessage({ id: 'thongtinthu.congno.kiemtra_tooltip' })}
 				>
-					Kiểm tra công nợ
+					{intl.formatMessage({ id: 'thongtinthu.congno.kiemtra' })}
 				</ButtonExtend>
 			</Space>
 
@@ -102,7 +103,7 @@ const FilterSinhVien = (props: { child: () => JSX.Element; title: string }) => {
 					<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
 						<Pane initialSize={paneSize} minSize='20%'>
 							<Card
-								title='Sinh viên'
+								title={intl.formatMessage({ id: 'thongtinthu.congno.sinhvien' })}
 								styles={{ header: { padding: 0 }, body: { padding: '8px 0 0 0' } }}
 								variant='borderless'
 								className='card-borderless'

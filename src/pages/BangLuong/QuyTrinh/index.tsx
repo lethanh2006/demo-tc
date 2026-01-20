@@ -3,6 +3,7 @@ import dayjs from '@/utils/dayjs';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Space, Steps, Tag, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
+import { useIntl } from 'umi';
 const { Step } = Steps;
 
 interface IProps {
@@ -11,6 +12,7 @@ interface IProps {
 }
 
 const ViewQuyTrinh = (props: IProps) => {
+	const intl = useIntl();
 	const { dataQuyTrinh } = props;
 	const [currentStep, setCurrentStep] = useState<number>(0);
 	// const { fetchSettingMapModel, settingMap, updateSettingModel } = useModel('danhmuc.loaibangluong');
@@ -59,7 +61,13 @@ const ViewQuyTrinh = (props: IProps) => {
 							}
 							description={
 								<>
-									<div>({val?.yeuCauTruongDonVi ? 'Trưởng đơn vị duyệt' : 'Nhân sự duyệt'})</div>
+									<div>
+										(
+										{val?.yeuCauTruongDonVi
+											? intl.formatMessage({ id: 'thongtinchi.bangluong.truongdonviduyet' })
+											: intl.formatMessage({ id: 'thongtinchi.bangluong.nhansuduyet' })}
+										)
+									</div>
 									{val?.trangThaiDuyet && (
 										<Space>
 											<div>
@@ -74,12 +82,21 @@ const ViewQuyTrinh = (props: IProps) => {
 											<Tooltip
 												title={
 													<>
-														<div>Người duyệt: {val?.nguoiDuyet}</div>
+														<div>
+															{intl.formatMessage({ id: 'thongtinchi.bangluong.nguoiduyet' })}: {val?.nguoiDuyet}
+														</div>
 														{val?.thoiGianDuyet && (
-															<div>Thời gian duyệt: {dayjs(val?.thoiGianDuyet).format('DD/MM/YYYY HH:mm')}</div>
+															<div>
+																{intl.formatMessage({ id: 'thongtinchi.bangluong.thoigianduyet' })}:{' '}
+																{dayjs(val?.thoiGianDuyet).format('DD/MM/YYYY HH:mm')}
+															</div>
 														)}
 
-														{val?.ghiChu && <div>Ghi chú: {val?.ghiChu}</div>}
+														{val?.ghiChu && (
+															<div>
+																{intl.formatMessage({ id: 'thongtinchi.bangluong.ghichu' })}: {val?.ghiChu}
+															</div>
+														)}
 													</>
 												}
 											>
