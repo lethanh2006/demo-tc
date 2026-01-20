@@ -6,12 +6,13 @@ import { EDinhKy } from '@/services/TaiChinh/constant';
 import { DeleteOutlined, EditOutlined, MenuOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button, Divider, Modal, Popconfirm, Popover } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import MucChiPage from '../MucChi';
 import SelectNguonChi from '../TaiChinhNguonChi/components/SelectnguonChi';
 import Form from './components/Form';
 
 const KhoanChiPage = () => {
+	const intl = useIntl();
 	const { setEdit, setVisibleForm, setRecord, getModel, record, page, limit, deleteModel } = useModel('chi.khoanchi');
 	const [visibleModal, setVisibleModal] = useState<boolean>(false);
 
@@ -23,20 +24,20 @@ const KhoanChiPage = () => {
 
 	const columns: IColumn<KhoanChi.IRecord>[] = [
 		{
-			title: 'Mã',
+			title: intl.formatMessage({ id: 'thongtinchi.khoanchi.ma' }),
 			dataIndex: 'ma',
 			align: 'center',
 			width: 80,
 			filterType: 'string',
 		},
 		{
-			title: 'Tên khoản chi',
+			title: intl.formatMessage({ id: 'thongtinchi.khoanchi.ten' }),
 			dataIndex: 'ten',
 			width: 150,
 			filterType: 'string',
 		},
 		{
-			title: 'Nguồn chi',
+			title: intl.formatMessage({ id: 'thongtinchi.khoanchi.nguonchi' }),
 			dataIndex: 'maNguonChi',
 			width: 150,
 			render: (val, rec) => rec.nguonChi?.ten,
@@ -44,14 +45,14 @@ const KhoanChiPage = () => {
 			filterCustomSelect: <SelectNguonChi hasCreate={false} multiple />,
 		},
 		{
-			title: 'Định kỳ',
+			title: intl.formatMessage({ id: 'thongtinchi.khoanchi.dinhky' }),
 			dataIndex: 'dinhKy',
 			width: 80,
 			filterType: 'select',
 			filterData: Object.values(EDinhKy),
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.khoanchi.thaotac' }),
 			align: 'center',
 			width: 60,
 			fixed: 'right',
@@ -61,7 +62,7 @@ const KhoanChiPage = () => {
 					content={
 						<>
 							<ButtonExtend
-								tooltip='Thêm mức chi'
+								tooltip={intl.formatMessage({ id: 'thongtinchi.khoanchi.themmucchi' })}
 								onClick={() => {
 									setRecord(rec);
 									setVisibleModal(true);
@@ -72,7 +73,7 @@ const KhoanChiPage = () => {
 							<Divider type='vertical' />
 
 							<ButtonExtend
-								tooltip='Chỉnh sửa'
+								tooltip={intl.formatMessage({ id: 'global.button.chinhsua' })}
 								type={'primary'}
 								shape={'circle'}
 								icon={<EditOutlined />}
@@ -80,8 +81,16 @@ const KhoanChiPage = () => {
 							/>
 							<Divider type='vertical' />
 
-							<Popconfirm onConfirm={() => deleteModel(rec._id, getModel)} title='Bạn có chắc chắn muốn khoản chi này?'>
-								<ButtonExtend tooltip='Xóa' shape={'circle'} icon={<DeleteOutlined />} danger />
+							<Popconfirm
+								onConfirm={() => deleteModel(rec._id, getModel)}
+								title={intl.formatMessage({ id: 'thongtinchi.khoanchi.xoaconfirm' })}
+							>
+								<ButtonExtend
+									tooltip={intl.formatMessage({ id: 'global.button.xoa' })}
+									shape={'circle'}
+									icon={<DeleteOutlined />}
+									danger
+								/>
 							</Popconfirm>
 						</>
 					}
@@ -98,7 +107,7 @@ const KhoanChiPage = () => {
 				columns={columns}
 				dependencies={[page, limit]}
 				modelName='chi.khoanchi'
-				title='Khoản chi'
+				title={intl.formatMessage({ id: 'thongtinchi.khoanchi.titlepage' })}
 				Form={Form}
 				widthDrawer={600}
 			/>

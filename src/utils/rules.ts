@@ -111,7 +111,7 @@ const createRules = () => {
 			},
 		] as Rule[],
 
-		number: (max: number, min: number = 0, hasDecimal: boolean = true): Rule[] => [
+		number: (max?: number, min: number = 0, hasDecimal: boolean = true): Rule[] => [
 			{
 				pattern: hasDecimal ? new RegExp('^[0-9-.]+$') : new RegExp('^[0-9-]+$'),
 				message: hasDecimal
@@ -120,7 +120,7 @@ const createRules = () => {
 			},
 			{
 				validator: (__, value, callback) => {
-					if (parseFloat(value) > max) callback('');
+					if (max !== undefined && parseFloat(value) > max) callback('');
 					callback();
 				},
 				message: getMessage('global.validation.number.max', { max: String(max) }),

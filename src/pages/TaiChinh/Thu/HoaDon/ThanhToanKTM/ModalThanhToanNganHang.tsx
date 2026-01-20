@@ -22,7 +22,7 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 	const userCode = record?.userCode ?? initialState?.currentUser?.preferred_username ?? '';
 	/** Nội dung chuyển khoản */
 	const addInfo = removeVietnameseTones(
-		`${userCode ?? ''} ${userFullname ?? ''} ${record?.name ?? 'Nộp tiền'}`,
+		`${userCode ?? ''} ${userFullname ?? ''} ${record?.name ?? intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoanktm.noptien' })}`
 	).toUpperCase();
 
 	// Thông tin thanh toán từ cài đặt

@@ -6,10 +6,11 @@ import SelectKhoanThu from '@/pages/TaiChinh/Thu/KhoanThu/components/Select';
 import type { UuDaiThanhToan } from '@/services/DanhMuc/UuDai/typing';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Popconfirm, Switch } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import Form from './components/Form';
 
 const UuDaiThanhToanPage = () => {
+	const intl = useIntl();
 	const { getModel, page, limit, deleteModel, handleEdit, putModel } = useModel('danhmuc.uudai');
 	const { record: recNamHoc } = useModel('daotao.namhoc');
 
@@ -23,21 +24,21 @@ const UuDaiThanhToanPage = () => {
 
 	const columns: IColumn<UuDaiThanhToan.IRecord>[] = [
 		{
-			title: 'Mã',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.ma' }),
 			dataIndex: 'ma',
 			width: 120,
 			filterType: 'string',
 			sortable: true,
 		},
 		{
-			title: 'Tên ưu đãi',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.ten' }),
 			dataIndex: 'ten',
 			width: 170,
 			filterType: 'string',
 			sortable: true,
 		},
 		{
-			title: 'Loại khoản thu áp dụng',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.loai_khoan_thu_ap_dung' }),
 			dataIndex: 'maKhoanThuApDung',
 			width: 150,
 			filterType: 'customselect',
@@ -45,7 +46,7 @@ const UuDaiThanhToanPage = () => {
 			render: (val, rec) => rec.khoanThuApDung?.name ?? val,
 		},
 		{
-			title: 'Giá trị ưu đãi',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.gia_tri_uu_dai' }),
 			dataIndex: 'phanTramUuDai',
 			align: 'center',
 			width: 80,
@@ -63,20 +64,20 @@ const UuDaiThanhToanPage = () => {
 		// 	render: (val, rec) => val && `${inputFormat(val)} VND`,
 		// },
 		{
-			title: 'Mô tả',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.mo_ta' }),
 			dataIndex: 'moTa',
 			width: 220,
 			render: (val) => val && <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.trang_thai' }),
 			dataIndex: 'active',
 			align: 'center',
 			width: 80,
 			render: (val, rec) => <Switch checked={!!val} size='small' onChange={(active) => onChangeActive(rec, active)} />,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.user.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
@@ -84,7 +85,7 @@ const UuDaiThanhToanPage = () => {
 				<>
 					<ButtonExtend
 						disabled={rec.active}
-						tooltip='Chỉnh sửa'
+						tooltip={intl.formatMessage({ id: 'global.button.chinhsua' })}
 						onClick={() => handleEdit(rec)}
 						type='link'
 						icon={<EditOutlined />}
@@ -92,10 +93,16 @@ const UuDaiThanhToanPage = () => {
 					<Popconfirm
 						disabled={rec.active}
 						onConfirm={() => deleteModel(rec._id)}
-						title='Bạn có chắc chắn muốn xóa ưu đãi này?'
+						title={intl.formatMessage({ id: 'danhmuc.uudai.confirm_delete' })}
 						placement='topRight'
 					>
-						<ButtonExtend disabled={rec.active} tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+						<ButtonExtend
+							disabled={rec.active}
+							tooltip={intl.formatMessage({ id: 'global.button.xoa' })}
+							danger
+							type='link'
+							icon={<DeleteOutlined />}
+						/>
 					</Popconfirm>
 				</>
 			),
@@ -108,7 +115,7 @@ const UuDaiThanhToanPage = () => {
 			columns={columns}
 			dependencies={[page, limit, recNamHoc?._id]}
 			modelName='danhmuc.uudai'
-			title='Ưu đãi thanh toán'
+			title={intl.formatMessage({ id: 'danhmuc.uudai.title' })}
 			Form={Form}
 			formProps={{ getData }}
 			rowSelection

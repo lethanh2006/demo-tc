@@ -20,9 +20,10 @@ import {
 import { Button, Dropdown, Form, Input, Menu, Modal, Popconfirm, Space, Tooltip } from 'antd';
 import { isEmpty } from 'lodash';
 import { useEffect, useState } from 'react';
-import { useModel, useSearchParams } from 'umi';
+import { useIntl, useModel, useSearchParams } from 'umi';
 
 const BangLuongP2 = (props: { idDonVi?: string }) => {
+	const intl = useIntl();
 	const [searchParams] = useSearchParams();
 	const { dataBangLuong, handleDuyetBangLuongDotHai } = useModel('tochucnhansu.bangluong');
 	const {
@@ -70,21 +71,21 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 
 	const columns: IColumn<BangLuongPhaseSecond.IRecord>[] = [
 		{
-			title: 'Mã cán bộ',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.macanbo' }),
 			dataIndex: 'maCanBo',
 			width: 120,
 			onCell,
 			filterType: 'string',
 		},
 		{
-			title: 'Họ và tên',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.hoten' }),
 			dataIndex: 'hoTen',
 			width: 150,
 			onCell,
 			filterType: 'string',
 		},
 		{
-			title: 'Đơn vị',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.donvi' }),
 			dataIndex: 'idDonVi',
 			width: 220,
 			onCell,
@@ -122,7 +123,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 										confirm();
 									}}
 								>
-									Tạo lại
+									{intl.formatMessage({ id: 'thongtinchi.bangluong.taolai' })}
 								</Button>
 							)}
 						</div>
@@ -132,7 +133,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			render: (val, recordVal) => recordVal?.tenDonVi,
 		},
 		{
-			title: 'Thực lĩnh',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.thuclinh' }),
 			dataIndex: 'tongTien',
 			width: 160,
 			onCell,
@@ -141,7 +142,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			render: (val, recordVal) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Tổng tiền phụ cấp',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tongtienphucap' }),
 			dataIndex: 'tongTien',
 			width: 160,
 			onCell,
@@ -150,7 +151,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			render: (val, recordVal) => `${inputFormat((val ?? 0) + (recordVal?.thueTNCN ?? 0))} VND`,
 		},
 		{
-			title: 'Phụ cấp ăn trưa',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.phucapantrua' }),
 			dataIndex: 'tienPhuCapAnTrua',
 			width: 160,
 			onCell,
@@ -159,7 +160,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Phụ cấp tăng thêm',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.phucaptangthem' }),
 			dataIndex: 'tienPhuCapTangThem',
 			width: 160,
 			onCell,
@@ -168,7 +169,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Phụ cấp học viện',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.phucaophocvien' }),
 			dataIndex: 'tienPhuCapHocVien',
 			width: 160,
 			onCell,
@@ -177,7 +178,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Phụ cấp quy chế, khoán',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.phucapquychekhoan' }),
 			dataIndex: 'tienPhuCapQuyCheKhoan',
 			width: 160,
 			onCell,
@@ -186,7 +187,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Thu nhập khác',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.thunhapkhac' }),
 			dataIndex: 'thuNhapKhac',
 			width: 160,
 			onCell,
@@ -195,7 +196,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Thuế TNCN',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.thueTNCN' }),
 			dataIndex: 'thueTNCN',
 			width: 160,
 			onCell,
@@ -204,7 +205,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
@@ -223,8 +224,8 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 							![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 								trangThaiBangLuong as ETrangThaiDuyetLuong,
 							)
-								? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-								: 'Chỉnh sửa'
+								? intl.formatMessage({ id: 'thongtinchi.bangluong.bangluongdadcduyet' })
+								: intl.formatMessage({ id: 'global.button.chinhsua' })
 						}
 						onClick={() => {
 							handleEdit(rec);
@@ -275,7 +276,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 								setVisibleImport(true);
 							}}
 						>
-							Nhập dữ liệu
+							{intl.formatMessage({ id: 'thongtinchi.bangluong.nhapdulieu' })}
 						</ButtonExtend>
 
 						<Dropdown
@@ -283,7 +284,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 								<Menu
 									items={[
 										{
-											label: 'Mẫu cơ bản',
+											label: intl.formatMessage({ id: 'thongtinchi.bangluong.maucoban' }),
 											key: '1',
 											icon: <ExportOutlined />,
 											onClick: () => {
@@ -303,7 +304,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 										//   onClick: () => {},
 										// },
 										{
-											label: 'Mẫu ngân hàng',
+											label: intl.formatMessage({ id: 'thongtinchi.bangluong.maunganhang' }),
 											key: '4',
 											icon: <ExportOutlined />,
 											onClick: () => {
@@ -322,7 +323,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 								//   handleExportBangLuong();
 								// }}
 							>
-								Xuất dữ liệu
+								{intl.formatMessage({ id: 'global.button.xuatdulieu' })}
 							</ButtonExtend>
 						</Dropdown>
 
@@ -331,7 +332,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 								{dataBangLuong?.buocHienTaiDotHai > 1 ? (
 									<>
 										<Popconfirm
-											title={`Bạn có chắc chắn muốn duyệt bảng lương tăng thêm ?`}
+											title={intl.formatMessage({ id: 'thongtinchi.bangluong.xacnhanduyetbangluongtangthem' })}
 											disabled={
 												![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 													trangThaiBangLuong as ETrangThaiDuyetLuong,
@@ -348,8 +349,8 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 													![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 														trangThaiBangLuong as ETrangThaiDuyetLuong,
 													)
-														? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-														: 'Duyệt bảng lương'
+														? intl.formatMessage({ id: 'thongtinchi.bangluong.bangluongdadcduyet' })
+														: intl.formatMessage({ id: 'thongtinchi.bangluong.duyetbangluong' })
 												}
 											>
 												<Button
@@ -361,7 +362,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 													type={'primary'}
 													icon={<CheckOutlined />}
 												>
-													Duyệt
+													{intl.formatMessage({ id: 'thongtinchi.bangluong.duyet' })}
 												</Button>
 											</Tooltip>
 										</Popconfirm>
@@ -381,8 +382,8 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 												![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 													trangThaiBangLuong as ETrangThaiDuyetLuong,
 												)
-													? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-													: 'Yêu cầu chỉnh sửa'
+													? intl.formatMessage({ id: 'thongtinchi.bangluong.bangluongdadcduyet' })
+													: intl.formatMessage({ id: 'thongtinchi.bangluong.yeucauchinhsua' })
 											}
 										>
 											<Button
@@ -396,7 +397,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 												}
 												icon={<CloseOutlined />}
 											>
-												Yêu cầu chỉnh sửa
+												{intl.formatMessage({ id: 'thongtinchi.bangluong.yeucauchinhsua' })}
 											</Button>
 										</Tooltip>
 										{/*</Popconfirm>*/}
@@ -404,7 +405,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 								) : (
 									<>
 										<Popconfirm
-											title={`Bạn có chắc chắn muốn gửi duyệt bảng lương tăng thêm ?`}
+											title={intl.formatMessage({ id: 'thongtinchi.bangluong.xacnhanguiduyetbangluongtangthem' })}
 											disabled={
 												![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 													trangThaiBangLuong as ETrangThaiDuyetLuong,
@@ -421,8 +422,8 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 													![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 														trangThaiBangLuong as ETrangThaiDuyetLuong,
 													)
-														? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-														: 'Gửi bảng lương'
+														? intl.formatMessage({ id: 'thongtinchi.bangluong.bangluongdadcduyet' })
+														: intl.formatMessage({ id: 'thongtinchi.bangluong.guibangluong' })
 												}
 											>
 												<Button
@@ -434,7 +435,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 													type={'primary'}
 													icon={<CheckOutlined />}
 												>
-													Tổng hợp và xin xét duyệt
+													{intl.formatMessage({ id: 'thongtinchi.bangluong.tonghopvaxinxetduyet' })}
 												</Button>
 											</Tooltip>
 										</Popconfirm>
@@ -449,7 +450,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 			></TableStaticData>
 
 			<Modal
-				title={'Yêu cầu chỉnh sửa'}
+				title={intl.formatMessage({ id: 'thongtinchi.bangluong.yeucauchinhsua' })}
 				open={visibleFormYeuCau}
 				onCancel={() => setVisbleFormYeuCau(false)}
 				footer={null}
@@ -465,19 +466,23 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 						});
 					}}
 				>
-					<Form.Item name={'ghiChu'} label={'Lý do'} rules={[...rules?.required]}>
-						<Input.TextArea placeholder={'Nhập lý do'} />
+					<Form.Item
+						name={'ghiChu'}
+						label={intl.formatMessage({ id: 'thongtinchi.bangluong.lydo' })}
+						rules={[...rules?.required]}
+					>
+						<Input.TextArea placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.nhaplydo' })} />
 					</Form.Item>
 					<div style={{ textAlign: 'center', marginTop: 24 }}>
 						<Button style={{ marginRight: 8 }} htmlType='submit' type='primary'>
-							Lưu
+							{intl.formatMessage({ id: 'thongtinchi.bangluong.luu' })}
 						</Button>
 						<Button
 							onClick={() => {
 								setVisbleFormYeuCau(false);
 							}}
 						>
-							Đóng
+							{intl.formatMessage({ id: 'global.button.dong' })}
 						</Button>
 					</div>
 				</Form>
@@ -486,7 +491,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				visible={visibleExport}
 				modelName={'tochucnhansu.bangluongphasesecond'}
 				onCancel={() => setVisibleExport(false)}
-				fileName={`Danh sách ${'dữ liệu'}.xlsx`}
+				fileName={`${intl.formatMessage({ id: 'thongtinchi.bangluong.danhsachdulieu' })}.xlsx`}
 				//@ts-ignore
 				condition={{ thang: +thang, nam: +nam }}
 			/>
@@ -495,7 +500,7 @@ const BangLuongP2 = (props: { idDonVi?: string }) => {
 				modelName={'tochucnhansu.bangluongphasesecond'}
 				onCancel={() => setVisibleImport(false)}
 				onOk={() => getData()}
-				titleTemplate={`Biểu mẫu .xlsx`}
+				titleTemplate={`${intl.formatMessage({ id: 'thongtinchi.bangluong.bieumau' })}.xlsx`}
 			/>
 			<Modal
 				open={visibleForm}

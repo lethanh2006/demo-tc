@@ -99,7 +99,7 @@ const FormHoaDonChiTiet = (props: { onOk: (val: HoaDon.IBillItem) => void }) => 
 						<InputNumber
 							placeholder={intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.nhapdongiathu' })}
 							min={0}
-							addonAfter='VND'
+							addonAfter={intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 							style={{ width: '100%' }}
 							formatter={inputFormat}
 							parser={inputParse}

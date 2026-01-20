@@ -67,12 +67,12 @@ const HuongDanThanhToan = (props: {
 					<Descriptions column={1} bordered labelStyle={{ width: '50%' }}>
 						{thanhToan ? (
 							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.sotienthanhtoan' })}>
-								{inputFormat(thanhToan)} VNĐ
+								{inputFormat(thanhToan)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 							</Descriptions.Item>
 						) : null}
 						{tongUuDai ? (
 							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.tonguudai' })}>
-								{inputFormat(tongUuDai)} VNĐ
+								{inputFormat(tongUuDai)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 							</Descriptions.Item>
 						) : null}
 						<Descriptions.Item
@@ -82,13 +82,11 @@ const HuongDanThanhToan = (props: {
 									: intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.sotiensinhviennop' })
 							}
 						>
-							{inputFormat(amount)} VNĐ
+							{inputFormat(amount)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 						</Descriptions.Item>
 						{duNo ? (
-							<Descriptions.Item
-								label={intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.sotiendunosaukhi' })}
-							>
-								{inputFormat(duNo)} VNĐ
+							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.sotiendunosaukhi' })}>
+								{inputFormat(duNo)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 							</Descriptions.Item>
 						) : null}
 
@@ -97,16 +95,16 @@ const HuongDanThanhToan = (props: {
 								<Descriptions.Item
 									label={`${intl.formatMessage({
 										id: 'thongtinthu.hoadon.ktm.phinguoidung',
-									})} (${momoConfig?.userFeePercent ?? 0}%, tối đa ${inputFormat(
+									})} (${momoConfig?.userFeePercent ?? 0}%, ${intl.formatMessage({
+										id: 'thongtinthu.hoadon.ktm.toida',
+									})} ${inputFormat(
 										momoConfig?.userFeeMax ?? 0,
-									)} VNĐ)`}
+									)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })})`}
 								>
-									{inputFormat(userFee)} VNĐ
+									{inputFormat(userFee)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 								</Descriptions.Item>
-								<Descriptions.Item
-									label={intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.tongtienthanhtoan' })}
-								>
-									{inputFormat(amount + userFee)} VNĐ
+								<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.tongtienthanhtoan' })}>
+									{inputFormat(amount + userFee)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 								</Descriptions.Item>
 							</>
 						) : null}

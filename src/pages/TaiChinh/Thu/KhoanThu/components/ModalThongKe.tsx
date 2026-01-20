@@ -74,7 +74,12 @@ const ModalThongKeChiTietKhoanThu = (props: { visible: boolean; setVisible: (val
 						<Form.Item
 							name='thoiGianKetThuc'
 							label={intl.formatMessage({ id: 'thongtinthu.khoanthu.thoigianketthuc' })}
-							rules={[...rules.sauThoiDiem(thoiGianBatDau, 'Thời gian bắt đầu')]}
+							rules={[
+								...rules.sauThoiDiem(
+									thoiGianBatDau,
+									intl.formatMessage({ id: 'thongtinthu.khoanthu.thongke.thoigianbatdau' }),
+								),
+							]}
 						>
 							<MyDatePicker
 								format='HH:mm DD/MM/YYYY'

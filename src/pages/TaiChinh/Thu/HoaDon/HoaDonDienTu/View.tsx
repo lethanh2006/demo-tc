@@ -43,7 +43,8 @@ const ChiTietHoaDonDienTu = () => {
 			dataIndex: 'Amount',
 			align: 'right',
 			width: 120,
-			render: (val) => `${inputFormat(val?.toFixed(2))} VNĐ`,
+			render: (val) =>
+				`${inputFormat(val?.toFixed(2))} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 			filterType: 'number',
 			sortable: true,
 		},
@@ -51,7 +52,8 @@ const ChiTietHoaDonDienTu = () => {
 			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.thanh_tien' }),
 			dataIndex: 'AmountOC',
 			width: 120,
-			render: (val) => `${inputFormat(val?.toFixed(2))} VNĐ`,
+			render: (val) =>
+				`${inputFormat(val?.toFixed(2))} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 			filterType: 'number',
 			align: 'right',
 			sortable: true,
@@ -84,7 +86,8 @@ const ChiTietHoaDonDienTu = () => {
 			dataIndex: 'Amount',
 			align: 'right',
 			width: 120,
-			render: (val) => `${inputFormat(val?.toFixed(2))} VNĐ`,
+			render: (val) =>
+				`${inputFormat(val?.toFixed(2))} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 			filterType: 'number',
 			sortable: true,
 		},
@@ -92,7 +95,8 @@ const ChiTietHoaDonDienTu = () => {
 			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.thanh_tien' }),
 			dataIndex: 'AmountOC',
 			width: 120,
-			render: (val) => `${inputFormat(val?.toFixed(2))} VNĐ`,
+			render: (val) =>
+				`${inputFormat(val?.toFixed(2))} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 			filterType: 'number',
 			align: 'right',
 			sortable: true,
@@ -111,7 +115,8 @@ const ChiTietHoaDonDienTu = () => {
 					title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.thanh_tien' }),
 					dataIndex: 'VATAmount',
 					width: 120,
-					render: (val) => val && `${inputFormat(val?.toFixed(2))} VNĐ`,
+					render: (val) =>
+						val && `${inputFormat(val?.toFixed(2))} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 					filterType: 'number',
 					align: 'right',
 					sortable: true,
@@ -199,7 +204,9 @@ const ChiTietHoaDonDienTu = () => {
 									</Descriptions.Item>
 								) : null}
 								<Descriptions.Item label={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.tong_tien' })}>
-									<b>{inputFormat(item?.tongTien ?? 0)} VNĐ</b>
+									<b>
+										{inputFormat(item?.tongTien ?? 0)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+									</b>
 								</Descriptions.Item>
 								<Descriptions.Item
 									label={intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.view.bang_chu' })}

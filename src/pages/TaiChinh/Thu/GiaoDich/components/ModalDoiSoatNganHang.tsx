@@ -5,7 +5,7 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import UploadFile from '@/components/Upload/UploadFile';
 import { colorTransactionStatus, ETransactionStatus, transactionStatus } from '@/services/TaiChinh/constant';
-import { doiSoatNganHang, xemTruocDoiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
+import { xemTruocDoiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
@@ -33,7 +33,10 @@ const ModalDoiSoatNganHang = (props: {
 
 	const mapResult = Object.values(ETransactionStatus).reduce<Partial<Record<ETransactionStatus, number>>>(
 		(pre, cur) => {
-			pre[cur] = dataResult.filter((i) => i['Trạng thái thanh toán'] === cur).length ?? 0;
+			pre[cur] =
+				dataResult.filter(
+					(i) => i[intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.trangthaithanhtoan' })] === cur,
+				).length ?? 0;
 			return pre;
 		},
 		{},
@@ -92,7 +95,7 @@ const ModalDoiSoatNganHang = (props: {
 			dataIndex: 'So Tien Giao dich',
 			width: 120,
 			align: 'right',
-			render: (val) => val && `${inputFormat(val)} VND`,
+			render: (val) => val && `${inputFormat(val)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
 			title: intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.diengiai' }),
@@ -151,7 +154,13 @@ const ModalDoiSoatNganHang = (props: {
 		if (!dataResult.length) return;
 		const headers = Array.from(new Set(dataResult.map((item) => Object.keys(item)).flat()));
 		const data = dataResult.map((item) => headers.map((key) => item[key]));
-		genExcelFile([headers, ...data], `KẾT QUẢ ĐỐI SOÁT NGÂN HÀNG_${dayjs().format('DDMMYYYY')}.xlsx`);
+		genExcelFile(
+			[headers, ...data],
+			intl.formatMessage(
+				{ id: 'thongtinthu.giaodich.modaldoisoat.filename_ketqua' },
+				{ val: dayjs().format('DDMMYYYY') },
+			),
+		);
 		// setVisible(false);
 	};
 
@@ -215,7 +224,7 @@ const ModalDoiSoatNganHang = (props: {
 				{/* <Col span={24} md={6}>
 					<Card className='card-stat-small'>
 						<span className='num'>{dataResult.length ?? 0}</span>
-						<span>Tổng giao dịch</span>
+						<span>{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.tonggiaodich' })}</span>
 					</Card>
 				</Col> */}
 				<Col span={24} md={6}>

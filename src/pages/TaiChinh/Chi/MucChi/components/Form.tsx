@@ -15,10 +15,11 @@ import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectKhoanChi from '../../KhoanChi/components/SelectKhoanChi';
 
 const FormItem = (props: any) => {
+	const intl = useIntl();
 	const [form] = Form.useForm();
 	const { maKhoanChi, title } = props;
 	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm, getModel } =
@@ -100,18 +101,18 @@ const FormItem = (props: any) => {
 								key: item,
 								value: item,
 								label: item.toString(),
-						  }))
+							}))
 						: dinhKy === EDinhKy.QUY
-						? _.range(1, 5).map((item) => ({
-								key: item,
-								value: item,
-								label: item.toString(),
-						  }))
-						: _.range(1, 13).map((item) => ({
-								key: item,
-								value: item,
-								label: item.toString(),
-						  }))
+							? _.range(1, 5).map((item) => ({
+									key: item,
+									value: item,
+									label: item.toString(),
+								}))
+							: _.range(1, 13).map((item) => ({
+									key: item,
+									value: item,
+									label: item.toString(),
+								}))
 				}
 				placeholder={`Chọn ${dinhKy?.toLowerCase()}`}
 				showSearch
@@ -121,29 +122,47 @@ const FormItem = (props: any) => {
 	);
 
 	return (
-		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
+		<Card
+			title={
+				edit
+					? intl.formatMessage({ id: 'thongtinchi.mucchi.chinhsuatitle' }, { title: title?.toLowerCase() })
+					: intl.formatMessage({ id: 'thongtinchi.mucchi.themmoititle' }, { title: title?.toLowerCase() })
+			}
+		>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col md={24}>
-						<Form.Item label='Năm học' rules={[...rules.required]}>
+						<Form.Item label={intl.formatMessage({ id: 'thongtinchi.mucchi.namhoc' })} rules={[...rules.required]}>
 							<Input value={recNamHoc?.ten} disabled />
 						</Form.Item>
 					</Col>
 					<Col md={12}>
-						<Form.Item name='ten' label='Tên mức chi' rules={[...rules.required, ...rules.text, ...rules.length(250)]}>
-							<Input placeholder='Tên mức chi' />
+						<Form.Item
+							name='ten'
+							label={intl.formatMessage({ id: 'thongtinchi.mucchi.ten' })}
+							rules={[...rules.required, ...rules.text, ...rules.length(250)]}
+						>
+							<Input placeholder={intl.formatMessage({ id: 'thongtinchi.mucchi.tenplaceholder' })} />
 						</Form.Item>
 					</Col>
 					<Col md={12}>
-						<Form.Item name='ma' label='Mã mức chi' rules={[...rules.required, ...rules.text, ...rules.length(20)]}>
-							<Input placeholder='Mã mức chi' />
+						<Form.Item
+							name='ma'
+							label={intl.formatMessage({ id: 'thongtinchi.mucchi.ma' })}
+							rules={[...rules.required, ...rules.text, ...rules.length(20)]}
+						>
+							<Input placeholder={intl.formatMessage({ id: 'thongtinchi.mucchi.maplaceholder' })} />
 						</Form.Item>
 					</Col>
 
 					<Col md={12}>
-						<Form.Item name='donGia' label='Mức chi' rules={[...rules.required]}>
+						<Form.Item
+							name='donGia'
+							label={intl.formatMessage({ id: 'thongtinchi.mucchi.mucchi' })}
+							rules={[...rules.required]}
+						>
 							<InputNumber
-								placeholder='Mức chi'
+								placeholder={intl.formatMessage({ id: 'thongtinchi.mucchi.mucchisplaceholder' })}
 								min={0}
 								addonAfter={selectAfter}
 								style={{ width: '100%' }}
@@ -155,14 +174,18 @@ const FormItem = (props: any) => {
 
 					<Col md={12}>
 						{maKhoanChi ? (
-							<Form.Item label='Khoản chi'>
+							<Form.Item label={intl.formatMessage({ id: 'thongtinchi.mucchi.khoanchi' })}>
 								<Input
 									value={recordKhoanChi?._id ? `${recordKhoanChi?.ten ?? ''} - ${recordKhoanChi.ma ?? ''}` : maKhoanChi}
 									disabled
 								/>
 							</Form.Item>
 						) : (
-							<Form.Item name='maKhoanChi' label='Khoản chi' rules={[...rules.required]}>
+							<Form.Item
+								name='maKhoanChi'
+								label={intl.formatMessage({ id: 'thongtinchi.mucchi.khoanchi' })}
+								rules={[...rules.required]}
+							>
 								<SelectKhoanChi hasCreate={false} selectMa />
 							</Form.Item>
 						)}
@@ -172,7 +195,7 @@ const FormItem = (props: any) => {
 				{recordKhoanChi?.dinhKy ? (
 					<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 						<Col span={24}>
-							<b>Định kỳ</b>
+							<b>{intl.formatMessage({ id: 'thongtinchi.mucchi.dinhky' })}</b>
 						</Col>
 						<Col md={12}>{selectDinhKy(recordKhoanChi.dinhKy)}</Col>
 					</Row>
@@ -181,7 +204,7 @@ const FormItem = (props: any) => {
 				{recordKhoanChi?.thuocTinhLoc ? (
 					<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 						<Col span={24}>
-							<b>Đối tượng áp dụng</b>
+							<b>{intl.formatMessage({ id: 'thongtinchi.mucchi.doituongapdung' })}</b>
 						</Col>
 						{Object.entries(EMaDoiTuongApDung).map(([val, item]) =>
 							recordKhoanChi?.thuocTinhLoc?.includes(item) ? selectDoiTuongApDung(item) : null,
@@ -191,9 +214,11 @@ const FormItem = (props: any) => {
 
 				<Form.Item style={{ textAlign: 'center', marginBottom: 0 }}>
 					<Button loading={formSubmiting} style={{ marginRight: 8 }} htmlType='submit' type='primary'>
-						{!edit ? 'Thêm mức chi' : 'Lưu lại'}
+						{!edit
+							? intl.formatMessage({ id: 'thongtinchi.mucchi.themmoi' })
+							: intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
-					<Button onClick={() => setVisibleForm(false)}>Đóng</Button>
+					<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 				</Form.Item>
 			</Form>
 		</Card>

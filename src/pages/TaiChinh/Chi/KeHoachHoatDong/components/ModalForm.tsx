@@ -1,10 +1,11 @@
 import { Button, Card, Steps } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import DanhSachMucChiPage from '../DanhSachMucChi';
 import FormKHHD from './Form';
 
 const ModalChiKHHD = (props: { title?: string; [key: string]: any }) => {
+	const intl = useIntl();
 	const { record, edit, setVisibleForm } = useModel('kehoachnam.chikehoachhoatdong');
 	const title = props?.title ?? '';
 	const [currentStep, setCurrentStep] = useState(0);
@@ -18,15 +19,24 @@ const ModalChiKHHD = (props: { title?: string; [key: string]: any }) => {
 	};
 
 	return (
-		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
+		<Card
+			title={`${
+				edit
+					? intl.formatMessage({ id: 'global.button.chinhsua' })
+					: intl.formatMessage({ id: 'global.button.themmoi' })
+			} ${title?.toLowerCase()}`}
+		>
 			<Steps
 				current={currentStep}
 				style={{ marginBottom: 18, paddingTop: 0 }}
 				onChange={record?._id ? onChangeStep : undefined}
 				type='navigation'
 			>
-				<Steps.Step title='Thông tin chung' />
-				<Steps.Step title='Danh sách mức chi' disabled={!record?._id} />
+				<Steps.Step title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.thongtinchung' })} />
+				<Steps.Step
+					title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.danhsachmucchi' })}
+					disabled={!record?._id}
+				/>
 			</Steps>
 
 			{currentStep === 0 ? (
@@ -37,7 +47,7 @@ const ModalChiKHHD = (props: { title?: string; [key: string]: any }) => {
 
 			{currentStep !== 0 ? (
 				<div style={{ textAlign: 'center', marginBottom: 0, marginTop: 18 }}>
-					<Button onClick={() => setVisibleForm(false)}>Đóng</Button>
+					<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 				</div>
 			) : null}
 		</Card>

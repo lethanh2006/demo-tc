@@ -82,7 +82,7 @@ const DoiSoatThanhToanPage = () => {
 			width: 140,
 			sortable: true,
 			filterType: 'number',
-			render: (val) => val && `${inputFormat(val)} VND`,
+			render: (val) => val && `${inputFormat(val)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
 			title: intl.formatMessage({ id: 'thongtinthu.doisoat.khoa' }),

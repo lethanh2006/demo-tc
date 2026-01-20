@@ -123,7 +123,7 @@ const MucThuHocPhiPage = () => {
 					/>
 					<Popconfirm
 						onConfirm={() => deleteModel(rec._id, getData)}
-						title={intl.formatMessage({ id: 'global.button.xoa.confirm_hocphi' })}
+						title={intl.formatMessage({ id: 'thongtinthu.button.xoa.confirm_hocphi' })}
 						placement='topRight'
 					>
 						<ButtonExtend
@@ -181,7 +181,6 @@ const MucThuHocPhiPage = () => {
 						>
 							Khởi tạo
 						</ButtonExtend> */}
-
 						<ButtonExtend
 							onClick={handleUpate}
 							icon={<EditOutlined />}
@@ -190,8 +189,9 @@ const MucThuHocPhiPage = () => {
 							key='update'
 							notHideText
 						>
-							{intl.formatMessage({ id: 'thongtinthu.mucthu.capnhat' })}
+							{intl.formatMessage({ id: 'thongtinthu.mucthu.capnhatmucthu' })}
 						</ButtonExtend>
+						,
 						<ButtonExtend
 							onClick={() => {
 								getNopTruocHp({ maNamHoc: recNamHoc?.ma }).then(() => setVisibleDotThu(true));
@@ -203,6 +203,7 @@ const MucThuHocPhiPage = () => {
 						>
 							{intl.formatMessage({ id: 'thongtinthu.mucthu.cauhinh' })}
 						</ButtonExtend>
+						,
 					</>,
 				]}
 			>

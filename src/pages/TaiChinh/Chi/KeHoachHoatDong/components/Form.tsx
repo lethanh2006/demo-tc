@@ -3,9 +3,10 @@ import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Col, Form, Input, Row } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const FormKHHD = (props: { afterAddNew: (rec: KeHoachNam.IChiKeHoachHoatDong) => void }) => {
+	const intl = useIntl();
 	const { afterAddNew } = props;
 	const [form] = Form.useForm();
 	const { postModel, putModel, setRecord, record, edit, setEdit, setVisibleForm, formSubmiting, visibleForm } =
@@ -38,18 +39,20 @@ const FormKHHD = (props: { afterAddNew: (rec: KeHoachNam.IChiKeHoachHoatDong) =>
 				<Col xs={24}>
 					<Form.Item
 						name='tenKeHoach'
-						label='Tên hoạt động'
+						label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tenhoatdong' })}
 						rules={[...rules.required, ...rules.text, ...rules.length(250)]}
 					>
-						<Input placeholder='Nhập tên hoạt động' />
+						<Input placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nhaptenhoatdong' })} />
 					</Form.Item>
 				</Col>
 			</Row>
 			<div className='form-footer'>
 				<Button loading={formSubmiting} htmlType='submit' type='primary'>
-					{!edit ? 'Thêm mới ' : 'Lưu lại'}
+					{!edit
+						? intl.formatMessage({ id: 'global.button.themmoi' }) + ' '
+						: intl.formatMessage({ id: 'global.button.luulai' })}
 				</Button>
-				<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+				<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 			</div>
 		</Form>
 	);

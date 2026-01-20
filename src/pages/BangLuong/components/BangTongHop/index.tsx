@@ -31,7 +31,7 @@ import {
 import { Button, Dropdown, Form, Input, Menu, message, Modal, Popconfirm, Select, Space, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
 import { useEffect, useState } from 'react';
-import { history, useModel, useSearchParams } from 'umi';
+import { history, useIntl, useModel, useSearchParams } from 'umi';
 import FormBangLuong from './components/FormBangLuong';
 
 interface IProps {
@@ -45,6 +45,7 @@ interface IProps {
 }
 const BangTongHop = (props: IProps) => {
 	const [searchParams] = useSearchParams();
+	const intl = useIntl();
 
 	const { idDonVi, typeView, dataBangLuong, hideSelectTime, notHasInit } = props;
 	const { getModel, handleView, handleEdit, page, limit, condition, handleDuyetBangLuongDotMot } =
@@ -72,10 +73,10 @@ const BangTongHop = (props: IProps) => {
 
 	const handleInitDataPage = async () => {
 		try {
-			FormWaiting('Đang khởi tạo bảng lương');
+			FormWaiting(intl.formatMessage({ id: 'thongtinchi.bangluong.dangkhoitao' }));
 			const res = await handleInitData(thang, nam, { idDonVi: idDonVi });
 			if (res) {
-				message.success('Khởi tạo thành công');
+				message.success(intl.formatMessage({ id: 'thongtinchi.bangluong.khoitaothanhcong' }));
 				getData();
 			}
 		} catch (e) {
@@ -87,7 +88,7 @@ const BangTongHop = (props: IProps) => {
 
 	const handleExportBangLuong = async () => {
 		try {
-			FormWaiting('Hệ thống đang xuất bảng lương');
+			FormWaiting(intl.formatMessage({ id: 'thongtinchi.bangluong.dangxuatbangluong' }));
 			// @ts-ignore
 			const res = await exportBangLuong(idDonVi, thang, nam);
 			if (res) {
@@ -107,7 +108,7 @@ const BangTongHop = (props: IProps) => {
 
 	const handleExportBangLuongMauNganHang = async () => {
 		try {
-			FormWaiting('Hệ thống đang xuất bảng lương');
+			FormWaiting(intl.formatMessage({ id: 'thongtinchi.bangluong.dangxuatbangluong' }));
 			// @ts-ignore
 			const res = await exportBangLuongMauNganHang(idDonVi, thang, nam);
 			if (res) {
@@ -127,7 +128,7 @@ const BangTongHop = (props: IProps) => {
 
 	const handleExportBangLuongMau07 = async () => {
 		try {
-			FormWaiting('Hệ thống đang xuất bảng lương');
+			FormWaiting(intl.formatMessage({ id: 'thongtinchi.bangluong.dangxuatbangluong' }));
 			// @ts-ignore
 			const res = await exportBangLuongMau07(idDonVi, thang, nam);
 			if (res) {
@@ -147,7 +148,7 @@ const BangTongHop = (props: IProps) => {
 
 	const handleExportBangLuongLamNgoaiGio = async () => {
 		try {
-			FormWaiting('Hệ thống đang xuất bảng thanh toán tiền làm ngoài giờ');
+			FormWaiting(intl.formatMessage({ id: 'thongtinchi.bangluong.dangxuatbanglamthem' }));
 			// @ts-ignore
 			const res = await exportBangLamThemGio(idDonVi, +thang, +nam);
 			if (res) {
@@ -167,7 +168,7 @@ const BangTongHop = (props: IProps) => {
 
 	const handleExportBangLuongNgachBac = async () => {
 		try {
-			FormWaiting('Hệ thống đang xuất bảng thanh toán tiền lương theo ngạch');
+			FormWaiting(intl.formatMessage({ id: 'thongtinchi.bangluong.dangxuatbangluongngachbac' }));
 
 			const res = await exportBangLuongNgachBac(
 				idDonVi,
@@ -208,21 +209,21 @@ const BangTongHop = (props: IProps) => {
 
 	const columns: IColumn<BangLuong.Record>[] = [
 		{
-			title: 'Mã cán bộ',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.macanbo' }),
 			dataIndex: 'maCanBo',
 			width: 120,
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.hoten' }),
 			dataIndex: 'hoTen',
 			width: 150,
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Đơn vị',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.donvi' }),
 			dataIndex: 'idDonVi',
 			width: 220,
 			filterType: 'customselect',
@@ -232,7 +233,7 @@ const BangTongHop = (props: IProps) => {
 		},
 
 		{
-			title: 'Tổng tiền',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tongtien' }),
 			dataIndex: 'tongThuNhap',
 			width: 150,
 			align: 'right',
@@ -242,7 +243,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Tổng tiền',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tongtien' }),
 			dataIndex: 'tienOT',
 			width: 150,
 			sortable: true,
@@ -252,7 +253,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Tổng khấu trừ',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tongkhautru' }),
 			dataIndex: 'tienKhauTru',
 			width: 150,
 			align: 'right',
@@ -262,7 +263,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Số tiền thực nhận được thanh toán',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.sotienthucnhan' }),
 			dataIndex: 'thucLinh',
 			width: 150,
 			align: 'right',
@@ -273,7 +274,7 @@ const BangTongHop = (props: IProps) => {
 		},
 
 		{
-			title: 'Tiền lương tháng',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tienluongthang' }),
 			dataIndex: 'luongBaseThang',
 			width: 150,
 			align: 'right',
@@ -294,7 +295,7 @@ const BangTongHop = (props: IProps) => {
 		// },
 
 		{
-			title: 'Tổng tiền',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tongtien' }),
 			dataIndex: 'tongSo',
 			sortable: true,
 			width: 150,
@@ -304,7 +305,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Lương cơ bản',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.luongcoban' }),
 			dataIndex: 'thucLinh',
 			sortable: true,
 			width: 150,
@@ -314,7 +315,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Lương làm thêm giờ',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.luonglamthemgio' }),
 			dataIndex: 'tienOT',
 			width: 150,
 			sortable: true,
@@ -324,7 +325,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Tiền phụ cấp và trợ cấp khác',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tienphucapvatrocapkhac' }),
 			dataIndex: 'tienPhuCapKhac',
 			sortable: true,
 			width: 150,
@@ -334,7 +335,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Tiền truy lĩnh',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tientruylinh' }),
 			dataIndex: 'truyLinh',
 			sortable: true,
 			width: 150,
@@ -344,7 +345,7 @@ const BangTongHop = (props: IProps) => {
 			render: (val) => `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Ghi chú',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.ghichu' }),
 			dataIndex: 'ghiChu',
 			width: 150,
 			hide: typeView !== ETypeView.BANG_LUONG,
@@ -353,7 +354,7 @@ const BangTongHop = (props: IProps) => {
 		},
 
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
@@ -361,7 +362,7 @@ const BangTongHop = (props: IProps) => {
 				<>
 					{[ETypeView.BANG_LUONG, ETypeView.BANG_THANH_TOAN_LAM_NGOAI_GIO].includes(typeView) ? (
 						<>
-							<Tooltip title='Xem chi tiết'>
+							<Tooltip title={intl.formatMessage({ id: 'global.button.xemchitiet' })}>
 								<Button
 									onClick={() => {
 										handleView(record);
@@ -376,8 +377,8 @@ const BangTongHop = (props: IProps) => {
 									![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 										trangThaiBangLuong as ETrangThaiDuyetLuong,
 									)
-										? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-										: 'Chỉnh sửa'
+										? intl.formatMessage({ id: 'thongtinchi.bangluong.daduyethoackhongcoquyen' })
+										: intl.formatMessage({ id: 'global.button.chinhsua' })
 								}
 							>
 								<Button
@@ -399,7 +400,7 @@ const BangTongHop = (props: IProps) => {
 						</>
 					) : (
 						<>
-							<Tooltip title='Xem chi tiết'>
+							<Tooltip title={intl.formatMessage({ id: 'global.button.xemchitiet' })}>
 								<Button
 									onClick={() => {
 										handleView(record);
@@ -414,8 +415,8 @@ const BangTongHop = (props: IProps) => {
 									![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 										trangThaiBangLuong as ETrangThaiDuyetLuong,
 									)
-										? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-										: 'Chỉnh sửa'
+										? intl.formatMessage({ id: 'thongtinchi.bangluong.daduyethoackhongcoquyen' })
+										: intl.formatMessage({ id: 'global.button.chinhsua' })
 								}
 							>
 								<Button
@@ -469,7 +470,7 @@ const BangTongHop = (props: IProps) => {
 										<Menu
 											items={[
 												{
-													label: 'Mẫu 09',
+													label: intl.formatMessage({ id: 'thongtinchi.bangluong.mau09' }),
 													key: '1',
 													icon: <ExportOutlined />,
 													onClick: () => {
@@ -477,7 +478,7 @@ const BangTongHop = (props: IProps) => {
 													},
 												},
 												{
-													label: 'Mẫu 07',
+													label: intl.formatMessage({ id: 'thongtinchi.bangluong.mau07' }),
 													key: '2',
 													icon: <ExportOutlined />,
 													onClick: () => {
@@ -485,7 +486,7 @@ const BangTongHop = (props: IProps) => {
 													},
 												},
 												{
-													label: 'Mẫu ngân hàng',
+													label: intl.formatMessage({ id: 'thongtinchi.bangluong.maunganhang' }),
 													key: '3',
 													icon: <ExportOutlined />,
 													onClick: () => {
@@ -502,7 +503,7 @@ const BangTongHop = (props: IProps) => {
 										//   handleExportBangLuong();
 										// }}
 									>
-										Xuất dữ liệu
+										{intl.formatMessage({ id: 'global.button.xuatdulieu' })}
 									</ButtonExtend>
 								</Dropdown>
 
@@ -512,7 +513,7 @@ const BangTongHop = (props: IProps) => {
 											<>
 												<>
 													<Popconfirm
-														title={`Bạn có chắc chắn muốn duyệt bảng lương ?`}
+														title={intl.formatMessage({ id: 'thongtinchi.bangluong.xacnhanduyet' })}
 														disabled={
 															![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 																trangThaiBangLuong as ETrangThaiDuyetLuong,
@@ -531,8 +532,8 @@ const BangTongHop = (props: IProps) => {
 																![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 																	trangThaiBangLuong as ETrangThaiDuyetLuong,
 																)
-																	? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-																	: 'Duyệt bảng lương'
+																	? intl.formatMessage({ id: 'thongtinchi.bangluong.daduyethoackhongcoquyen' })
+																	: intl.formatMessage({ id: 'thongtinchi.bangluong.duyetbangluong' })
 															}
 														>
 															<Button
@@ -544,7 +545,7 @@ const BangTongHop = (props: IProps) => {
 																type={'primary'}
 																icon={<CheckOutlined />}
 															>
-																Duyệt
+																{intl.formatMessage({ id: 'thongtinchi.bangluong.duyet' })}
 															</Button>
 														</Tooltip>
 													</Popconfirm>
@@ -564,8 +565,8 @@ const BangTongHop = (props: IProps) => {
 															![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 																trangThaiBangLuong as ETrangThaiDuyetLuong,
 															)
-																? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-																: 'Yêu cầu chỉnh sửa'
+																? intl.formatMessage({ id: 'thongtinchi.bangluong.daduyethoackhongcoquyen' })
+																: intl.formatMessage({ id: 'thongtinchi.bangluong.yeucauchinhsua' })
 														}
 													>
 														<Button
@@ -577,7 +578,7 @@ const BangTongHop = (props: IProps) => {
 															}
 															icon={<CloseOutlined />}
 														>
-															Yêu cầu chỉnh sửa
+															{intl.formatMessage({ id: 'thongtinchi.bangluong.yeucauchinhsua' })}
 														</Button>
 													</Tooltip>
 													{/*</Popconfirm>*/}
@@ -587,7 +588,7 @@ const BangTongHop = (props: IProps) => {
 											<>
 												<>
 													<Popconfirm
-														title={`Bạn có chắc chắn muốn gửi duyệt bảng lương ?`}
+														title={intl.formatMessage({ id: 'thongtinchi.bangluong.xacnhangui' })}
 														disabled={
 															![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 																trangThaiBangLuong as ETrangThaiDuyetLuong,
@@ -606,8 +607,8 @@ const BangTongHop = (props: IProps) => {
 																![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 																	trangThaiBangLuong as ETrangThaiDuyetLuong,
 																)
-																	? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-																	: 'Duyệt bảng lương'
+																	? intl.formatMessage({ id: 'thongtinchi.bangluong.daduyethoackhongcoquyen' })
+																	: intl.formatMessage({ id: 'thongtinchi.bangluong.duyetbangluong' })
 															}
 														>
 															<Button
@@ -619,7 +620,7 @@ const BangTongHop = (props: IProps) => {
 																type={'primary'}
 																icon={<CheckOutlined />}
 															>
-																Tổng hợp và xin xét duyệt
+																{intl.formatMessage({ id: 'thongtinchi.bangluong.tonghopvaxinxetduyet' })}
 															</Button>
 														</Tooltip>
 													</Popconfirm>
@@ -639,7 +640,7 @@ const BangTongHop = (props: IProps) => {
 										handleExportBangLuongNgachBac();
 									}}
 								>
-									Xuất dữ liệu
+									{intl.formatMessage({ id: 'global.button.xuatdulieu' })}
 								</ButtonExtend>
 							</>
 						)}
@@ -652,7 +653,7 @@ const BangTongHop = (props: IProps) => {
 										handleExportBangLuongLamNgoaiGio();
 									}}
 								>
-									Xuất dữ liệu
+									{intl.formatMessage({ id: 'global.button.xuatdulieu' })}
 								</ButtonExtend>
 							</>
 						)}
@@ -666,10 +667,10 @@ const BangTongHop = (props: IProps) => {
 									onChange={(value) => {
 										history.push(`${history?.location?.pathname}?thang=${value}&nam=${nam}`);
 									}}
-									placeholder={'Chọn tháng'}
+									placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.chonthang' })}
 									options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
 										value: val,
-										label: `Tháng ${val}`,
+										label: intl.formatMessage({ id: 'thongtinchi.bangluong.thang' }, { val }),
 									}))}
 								/>
 								<MyDatePicker
@@ -688,7 +689,7 @@ const BangTongHop = (props: IProps) => {
 						{!notHasInit && (
 							<>
 								<Popconfirm
-									title={'Trong quá trình khởi tạo có thể dữ liệu đã khởi tạo trước bị xoá, bạn muốn khởi tạo lại?'}
+									title={intl.formatMessage({ id: 'thongtinchi.bangluong.hoitruockhikhoitao' })}
 									disabled={
 										!dataBangLuong?.quyenSua ||
 										![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
@@ -713,11 +714,11 @@ const BangTongHop = (props: IProps) => {
 											![ETrangThaiDuyetLuong.CHO_XY_LY, ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA].includes(
 												trangThaiBangLuong as ETrangThaiDuyetLuong,
 											)
-												? 'Bảng lương đã được duyệt hoặc không có quyền thao tác'
-												: 'Khởi tạo'
+												? intl.formatMessage({ id: 'thongtinchi.bangluong.daduyethoackhongcoquyen' })
+												: intl.formatMessage({ id: 'thongtinchi.bangluong.khoitao' })
 										}
 									>
-										Khởi tạo
+										{intl.formatMessage({ id: 'thongtinchi.bangluong.khoitao' })}
 									</ButtonExtend>
 								</Popconfirm>
 							</>
@@ -727,7 +728,7 @@ const BangTongHop = (props: IProps) => {
 			></TableBase>
 
 			<Modal
-				title={'Yêu cầu chỉnh sửa'}
+				title={intl.formatMessage({ id: 'thongtinchi.bangluong.yeucauchinhsua' })}
 				open={visibleFormYeuCau}
 				onCancel={() => setVisibleFormYeuCau(false)}
 				footer={null}
@@ -743,19 +744,23 @@ const BangTongHop = (props: IProps) => {
 						});
 					}}
 				>
-					<Form.Item name={'ghiChu'} label={'Lý do'} rules={[...rules?.required]}>
-						<Input.TextArea placeholder={'Nhập lý do'} />
+					<Form.Item
+						name={'ghiChu'}
+						label={intl.formatMessage({ id: 'thongtinchi.bangluong.lydo' })}
+						rules={[...rules?.required]}
+					>
+						<Input.TextArea placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.nhaplydo' })} />
 					</Form.Item>
 					<div style={{ textAlign: 'center', marginTop: 24 }}>
 						<Button style={{ marginRight: 8 }} htmlType='submit' type='primary'>
-							Lưu
+							{intl.formatMessage({ id: 'thongtinchi.bangluong.luu' })}
 						</Button>
 						<Button
 							onClick={() => {
 								setVisibleFormYeuCau(false);
 							}}
 						>
-							Đóng
+							{intl.formatMessage({ id: 'global.button.dong' })}
 						</Button>
 					</div>
 				</Form>

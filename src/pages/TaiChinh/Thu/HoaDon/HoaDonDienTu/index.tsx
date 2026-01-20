@@ -148,7 +148,7 @@ const HoaDonDienTuPage = () => {
 				const totalAmountDue = rec?.billItems
 					?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
 					?.reduce((acc, item) => acc + ((item.amountDue ?? 0) - (item.amountDiscount ?? 0)), 0);
-				return `${inputFormat(totalAmountDue ?? 0)} VND`;
+				return `${inputFormat(totalAmountDue ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`;
 			},
 		},
 		{
@@ -156,7 +156,7 @@ const HoaDonDienTuPage = () => {
 			dataIndex: 'soTienChenhLech',
 			width: 120,
 			align: 'right',
-			render: (val) => val && <span className='text-error'>{inputFormat(val)} VND</span>,
+			render: (val) => val && <span className='text-error'>{inputFormat(val)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}</span>,
 		},
 		{
 			title: intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.gia_tri_xuat_hd' }),
@@ -170,7 +170,7 @@ const HoaDonDienTuPage = () => {
 					render: (val, rec) =>
 						rec.choPhepXuatTrucTiep && val ? (
 							rec.trangThaiXuLy !== ETrangThaiXuLyHoaDonDienTu.CHUA_TAO ? (
-								`${inputFormat(val)} VND`
+								`${inputFormat(val)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`
 							) : (
 								<i>{intl.formatMessage({ id: 'thongtinthu.hoadon.hoadondientu.chua_tao' })}</i>
 							)
@@ -184,9 +184,9 @@ const HoaDonDienTuPage = () => {
 					render: (val, rec) =>
 						rec.choPhepXuatNhap && val ? (
 							rec.trangThaiXuLy !== ETrangThaiXuLyHoaDonDienTu.CHUA_TAO ? (
-								`${inputFormat(val)} VND`
+								`${inputFormat(val)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`
 							) : (
-								<i>Chưa tạo</i>
+								<i>{intl.formatMessage({ id: 'thongtinthu.hoadon.hddt.chuatao' })}</i>
 							)
 						) : null,
 				},

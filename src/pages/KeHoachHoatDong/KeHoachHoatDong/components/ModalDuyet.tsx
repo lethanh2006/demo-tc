@@ -4,7 +4,7 @@ import { resetFieldsForm } from '@/utils/utils';
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Button, Col, Form, Input, Modal, Row } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import YKienNoiBoDuToanPage from '../DuToanKinhPhi/YKienNoiBoDuToan';
 
 const ConfirmDuyetKeHoachHoatDong = (props: {
@@ -13,6 +13,7 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 	setVisibleForm: (val: boolean) => void;
 	trangThai?: ETrangThaiKeHoachHoatDong;
 }) => {
+	const intl = useIntl();
 	const { onOk, visibleForm, setVisibleForm, trangThai } = props;
 	const [form] = Form.useForm();
 	const { record, formSubmiting, duyetKeHoachHoatDongModel } = useModel('kehoachnam.kehoachhoatdong');
@@ -33,13 +34,17 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 			.catch((er) => console.log(er));
 	};
 
+	const isYeuCauChinhSua = trangThai === ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA;
+
 	return (
 		<Modal
 			open={visibleForm}
 			onCancel={() => setVisibleForm(false)}
-			title={`Xác nhận ${
-				trangThai === ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA ? 'yêu cầu chỉnh sửa' : 'duyệt'
-			} dự toán`}
+			title={intl.formatMessage({
+				id: isYeuCauChinhSua
+					? 'thongtinchi.kehoachhoatdong.xacnhanycchinhsuadutoan'
+					: 'thongtinchi.kehoachhoatdong.xacnhanduyetdutoan',
+			})}
 			footer={null}
 			width={700}
 			destroyOnClose
@@ -60,19 +65,26 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 								<ExclamationCircleFilled />
 							</div>
 							<div>
-								Bạn có chắc chắn{' '}
-								{trangThai === ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA
-									? 'gửi yêu cầu chỉnh sửa'
-									: 'muốn duyệt'}{' '}
-								dự toán ?
+								{intl.formatMessage({
+									id: isYeuCauChinhSua
+										? 'thongtinchi.kehoachhoatdong.confirmycchinhsua'
+										: 'thongtinchi.kehoachhoatdong.confirmduyet',
+								})}
 							</div>
 						</div>
 					</Col>
-					{trangThai === ETrangThaiKeHoachHoatDong.YEU_CAU_DON_VI_CHINH_SUA ? (
+					{isYeuCauChinhSua ? (
 						<>
 							<Col xs={24} md={24}>
-								<Form.Item name='noiDungGopY' label='Ý kiến' rules={[...rules.required]}>
-									<Input.TextArea rows={3} placeholder='Nhập ý kiến' />
+								<Form.Item
+									name='noiDungGopY'
+									label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ykien' })}
+									rules={[...rules.required]}
+								>
+									<Input.TextArea
+										rows={3}
+										placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nhapykien' })}
+									/>
 								</Form.Item>
 							</Col>
 							<Col xs={24} md={24}>
@@ -84,9 +96,11 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						Xác nhận
+						{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.xacnhan' })}
 					</Button>
-					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+					<Button onClick={() => setVisibleForm(false)}>
+						{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.huy' })}
+					</Button>
 				</div>
 			</Form>
 		</Modal>

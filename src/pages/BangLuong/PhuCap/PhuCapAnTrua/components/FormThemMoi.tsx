@@ -6,9 +6,10 @@ import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
 import _ from 'lodash';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const FormThemMoi = (props: { getData?: () => void }) => {
+	const intl = useIntl();
 	const { getData } = props;
 	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
 	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel, formSubmiting } = useModel(
@@ -69,14 +70,20 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 	}, [truyLinh, record]);
 
 	return (
-		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
+		<Card
+			title={
+				edit
+					? intl.formatMessage({ id: 'global.button.chinhsua' })
+					: intl.formatMessage({ id: 'global.button.themmoi' })
+			}
+		>
 			{/*<Typography.Text italic style={{color:'red'}}>(Lưu ý: Không thêm mới những cán bộ đã được khởi tạo bởi hệ thống)</Typography.Text>*/}
 			<Form id={'FormPCAnTrua'} onFinish={onFinish} layout={'vertical'} form={form}>
 				<Row gutter={[12, 0]}>
 					<Col sm={24} xl={12}>
 						<Form.Item name={'ssoId'} hidden />
 						<Form.Item name={'maCanBo'} hidden />
-						<Form.Item name={'canBo'} label={'Mã cán bộ'}>
+						<Form.Item name={'canBo'} label={intl.formatMessage({ id: 'thongtinchi.bangluong.macanbo' })}>
 							<AutoCompleteCanBo
 								disabled={isView || edit}
 								onChange={(value, option) => {
@@ -93,29 +100,29 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'hoTen'} label={'Họ và tên'}>
-							<Input disabled placeholder={'Họ và tên'} />
+						<Form.Item name={'hoTen'} label={intl.formatMessage({ id: 'thongtinchi.bangluong.hoten' })}>
+							<Input disabled placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.hoten' })} />
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
 						<Form.Item name={'idDonVi'} hidden />
-						<Form.Item name={'tenDonVi'} label={'Đơn vị'}>
-							<Input disabled placeholder={'Đơn vị'} />
+						<Form.Item name={'tenDonVi'} label={intl.formatMessage({ id: 'thongtinchi.bangluong.donvi' })}>
+							<Input disabled placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.donvi' })} />
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'dinhMuc'} label={'Định mức'}>
+						<Form.Item name={'dinhMuc'} label={intl.formatMessage({ id: 'thongtinchi.bangluong.dinhmuc' })}>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
-								placeholder={'Định mức'}
+								placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.dinhmuc' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'mucPhuCap'} label={'Mức phụ cấp'}>
+						<Form.Item name={'mucPhuCap'} label={intl.formatMessage({ id: 'thongtinchi.bangluong.mucphucap' })}>
 							<InputNumber
 								disabled={true}
 								style={{ width: '100%' }}
@@ -124,12 +131,12 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 								min={0}
 								max={100}
 								step={0.1}
-								placeholder={'Mức phụ cấp'}
+								placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.mucphucap' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'ngayLamThucTe'} label={'Ngày làm thực tế'}>
+						<Form.Item name={'ngayLamThucTe'} label={intl.formatMessage({ id: 'thongtinchi.bangluong.ngaylamthucte' })}>
 							<InputNumber
 								disabled={true}
 								style={{ width: '100%' }}
@@ -137,12 +144,12 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 								// parser={inputParse}
 								min={0}
 								step={0.1}
-								placeholder={'Ngày làm thực tế'}
+								placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.ngaylamthucte' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'ngayCongBase'} label={'Ngày công cơ bản'}>
+						<Form.Item name={'ngayCongBase'} label={intl.formatMessage({ id: 'thongtinchi.bangluong.ngaycongcoban' })}>
 							<InputNumber
 								disabled={true}
 								style={{ width: '100%' }}
@@ -150,35 +157,39 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 								// parser={inputParse}
 								min={0}
 								step={0.1}
-								placeholder={'Ngày công cơ bản'}
+								placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.ngaycongcoban' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'truyLinh'} label={'Truy lĩnh'}>
+						<Form.Item name={'truyLinh'} label={intl.formatMessage({ id: 'thongtinchi.bangluong.truylinh' })}>
 							<InputNumber
 								disabled={isView}
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
-								placeholder={'Truy lĩnh'}
+								placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.truylinh' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={12}>
-						<Form.Item name={'thanhTien'} label={'Tổng tiền'}>
+						<Form.Item name={'thanhTien'} label={intl.formatMessage({ id: 'thongtinchi.bangluong.tongtien' })}>
 							<InputNumber
 								disabled={isView || record?.thanhTien !== undefined}
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
-								placeholder={'Tổng tiền'}
+								placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.tongtien' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col sm={24} xl={24}>
-						<Form.Item name={'ghiChu'} label={'Ghi chú'}>
-							<Input.TextArea disabled={isView} rows={3} placeholder={'Ghi chú'} />
+						<Form.Item name={'ghiChu'} label={intl.formatMessage({ id: 'thongtinchi.bangluong.ghichu' })}>
+							<Input.TextArea
+								disabled={isView}
+								rows={3}
+								placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.ghichu' })}
+							/>
 						</Form.Item>
 					</Col>
 				</Row>
@@ -192,7 +203,9 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						htmlType='submit'
 						type='primary'
 					>
-						{!edit ? 'Thêm mới ' : 'Lưu lại'}
+						{!edit
+							? intl.formatMessage({ id: 'global.button.themmoi' })
+							: intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
 				)}
 				<Button
@@ -201,7 +214,7 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 						resetFieldsForm(form);
 					}}
 				>
-					Đóng
+					{intl.formatMessage({ id: 'global.button.dong' })}
 				</Button>
 			</div>
 		</Card>

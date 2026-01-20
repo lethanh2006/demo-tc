@@ -8,6 +8,7 @@ import khoanthu from './khoanthu';
 import mucthu from './mucthu';
 import nguonthu from './nguonthu';
 import phieuthu from './phieuthu';
+import svmienkhoanthu from './svmienkhoanthu';
 
 export default {
 	...mucthu,
@@ -20,4 +21,5 @@ export default {
 	...doisoat,
 	...caidat,
 	...hoadon,
+	...svmienkhoanthu,
 };

@@ -91,7 +91,7 @@ const ModalTuDongThanhToan = (props: {
 				const totalAmountDue = rec?.billItems
 					?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
 					?.reduce((acc, item) => acc + ((item.amountDue ?? 0) - (item.amountDiscount ?? 0)), 0);
-				return `${inputFormat(totalAmountDue ?? 0)} VND`;
+				return `${inputFormat(totalAmountDue ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`;
 			},
 		},
 		{
@@ -102,7 +102,7 @@ const ModalTuDongThanhToan = (props: {
 				const totalAmountDue = rec?.billItems
 					?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
 					?.reduce((acc, item) => acc + (item.amountPaid || 0), 0);
-				return `${inputFormat(totalAmountDue ?? 0)} VND`;
+				return `${inputFormat(totalAmountDue ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`;
 			},
 		},
 		{
@@ -118,7 +118,13 @@ const ModalTuDongThanhToan = (props: {
 							(acc, item) => acc + ((item.amountDue ?? 0) - (item.amountDiscount ?? 0) - (item.amountPaid ?? 0)),
 							0,
 						) ?? 0;
-				return val && <span className={val >= remain ? 'text-success' : undefined}>{inputFormat(val)} VND</span>;
+				return (
+					val && (
+						<span className={val >= remain ? 'text-success' : undefined}>
+							{inputFormat(val)} {intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+						</span>
+					)
+				);
 			},
 		},
 		{
@@ -151,11 +157,13 @@ const ModalTuDongThanhToan = (props: {
 				hasTotal
 				loading={loading}
 				otherProps={{
+					pagination: false,
+					scroll: { x: 'max-content' },
 					rowKey: (rec: HoaDon.IRecord) => rec.identityCode,
 					rowSelection: {
 						type: 'checkbox',
 						selectedRowKeys: selectedIds ?? [],
-						onChange: (selectedRowKeys: string[]) => setSelectedIds(selectedRowKeys),
+						onChange: (selectedRowKeys: any[]) => setSelectedIds(selectedRowKeys),
 						columnWidth: 40,
 					},
 				}}

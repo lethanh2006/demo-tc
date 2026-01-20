@@ -1,19 +1,30 @@
 import { TabViewPage } from '@/components/TabViewPage';
 import SelectNamHoc from '@/pages/DaoTao/NamHoc/Select';
 import { OrderedListOutlined, UserOutlined } from '@ant-design/icons';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import UuDaiThanhToanPage from '.';
 import UuDaiUserPage from './UuDaiUser';
 
 const UuDaiThanhToanMenuPage = () => {
+	const intl = useIntl();
 	const { record: recNamHoc, setRecord: setNamHoc, danhSach: danhSachNamHoc } = useModel('daotao.namhoc');
 
 	return (
 		<TabViewPage
-			cardTitle='Ưu đãi thanh toán'
+			cardTitle={intl.formatMessage({ id: 'danhmuc.uudai.title' })}
 			menu={[
-				{ title: 'DS Ưu đãi', menuKey: 'danh-sach', icon: <OrderedListOutlined />, content: <UuDaiThanhToanPage /> },
-				{ title: 'Sinh viên hưởng ưu đãi', menuKey: 'sinh-vien', icon: <UserOutlined />, content: <UuDaiUserPage /> },
+				{
+					title: intl.formatMessage({ id: 'danhmuc.uudai.ds_uu_dai' }),
+					menuKey: 'danh-sach',
+					icon: <OrderedListOutlined />,
+					content: <UuDaiThanhToanPage />,
+				},
+				{
+					title: intl.formatMessage({ id: 'danhmuc.uudai.sinh_vien_huong_uu_dai' }),
+					menuKey: 'sinh-vien',
+					icon: <UserOutlined />,
+					content: <UuDaiUserPage />,
+				},
 			]}
 		>
 			<div style={{ marginBottom: 12 }}>

@@ -3,9 +3,10 @@ import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { Button, Card, Col, DatePicker, Form, Input, Row, Select } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const FormDotChi = () => {
+	const intl = useIntl();
 	const [form] = Form.useForm();
 	const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting } = useModel('chi.dotchi');
 	const { danhSach: danhSachKhoanChi, getAllModel: getAllKhoanChi } = useModel('chi.khoanchi');
@@ -58,26 +59,40 @@ const FormDotChi = () => {
 	};
 
 	return (
-		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
+		<Card
+			title={
+				edit
+					? intl.formatMessage({ id: 'global.button.chinhsua' })
+					: intl.formatMessage({ id: 'global.button.themmoi' })
+			}
+		>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
 						<Form.Item
 							name='tenDot'
-							label='Tên đợt chi'
+							label={intl.formatMessage({ id: 'thongtinchi.dotchi.ten' })}
 							rules={[...rules.required, ...rules.text, ...rules.length(250)]}
 						>
-							<Input placeholder='Tên đợt chi' />
+							<Input placeholder={intl.formatMessage({ id: 'thongtinchi.dotchi.tenplaceholder' })} />
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item name='thoiGian' label='Thời gian' rules={[...rules.required]}>
+						<Form.Item
+							name='thoiGian'
+							label={intl.formatMessage({ id: 'thongtinchi.dotchi.thoigian' })}
+							rules={[...rules.required]}
+						>
 							<DatePicker.RangePicker style={{ width: '100%' }} format='DD/MM/YYYY' />
 						</Form.Item>
 					</Col>
 
 					<Col span={24}>
-						<Form.Item name={'khoanChi'} label='Khoản chi' rules={[...rules.required]}>
+						<Form.Item
+							name={'khoanChi'}
+							label={intl.formatMessage({ id: 'thongtinchi.dotchi.khoanchi' })}
+							rules={[...rules.required]}
+						>
 							<Select
 								options={danhSachKhoanChi?.map((item) => ({
 									key: item._id,
@@ -85,12 +100,16 @@ const FormDotChi = () => {
 									label: [item.ma, item.ten].join(' - '),
 								}))}
 								onChange={onChangeKhoanChi}
-								placeholder='Chọn khoản chi'
+								placeholder={intl.formatMessage({ id: 'thongtinchi.dotchi.chonkhoanchi' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item name={'danhSachMucChi'} label='Mức chi' rules={[...rules.required]}>
+						<Form.Item
+							name={'danhSachMucChi'}
+							label={intl.formatMessage({ id: 'thongtinchi.dotchi.mucchi' })}
+							rules={[...rules.required]}
+						>
 							<Select
 								options={danhSachMucChi?.map((item) => ({
 									key: item._id,
@@ -98,7 +117,7 @@ const FormDotChi = () => {
 									label: [item.ma, item.ten].join(' - '),
 								}))}
 								mode='multiple'
-								placeholder='Chọn mức chi'
+								placeholder={intl.formatMessage({ id: 'thongtinchi.dotchi.chonmucchi' })}
 							/>
 						</Form.Item>
 					</Col>
@@ -106,9 +125,11 @@ const FormDotChi = () => {
 
 				<Form.Item style={{ textAlign: 'center', marginBottom: 0 }}>
 					<Button loading={formSubmiting} style={{ marginRight: 8 }} htmlType='submit' type='primary'>
-						{!edit ? 'Thêm đợt chi' : 'Lưu lại'}
+						{!edit
+							? intl.formatMessage({ id: 'thongtinchi.dotchi.themdotchi' })
+							: intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
-					<Button onClick={() => setVisibleForm(false)}>Đóng</Button>
+					<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 				</Form.Item>
 			</Form>
 		</Card>

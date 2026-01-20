@@ -52,7 +52,7 @@ const HocPhiNhuCauPage = () => {
 			dataIndex: 'mucThuGoc',
 			align: 'right',
 			width: 150,
-			render: (val) => val && `${inputFormat(val)} VND`,
+			render: (val) => val && `${inputFormat(val)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
 			title: intl.formatMessage({ id: 'thongtinthu.mucthu.thaotac' }),
@@ -69,7 +69,7 @@ const HocPhiNhuCauPage = () => {
 					/>
 					<Popconfirm
 						onConfirm={() => deleteModel(rec._id, getData)}
-						title={intl.formatMessage({ id: 'global.button.xoa.confirm_nguonthu' })}
+						title={intl.formatMessage({ id: 'thongtinthu.button.xoa.confirm_nguonthu' })}
 						placement='topLeft'
 					>
 						<ButtonExtend

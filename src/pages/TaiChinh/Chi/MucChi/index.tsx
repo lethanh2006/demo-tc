@@ -5,11 +5,12 @@ import type { MucChi } from '@/services/TaiChinh/Chi/MucChi/typings';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Popconfirm, Switch, Tooltip } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectKhoanChi from '../KhoanChi/components/SelectKhoanChi';
 import FormItem from './components/Form';
 
 const MucChiPage = (props: { maKhoanChi?: string }) => {
+	const intl = useIntl();
 	const { handleEdit, getModel, page, limit, deleteModel, kichHoatMucChiModel, tatKichHoatMucChiModel } =
 		useModel('chi.mucchi');
 	const { maKhoanChi } = props;
@@ -24,27 +25,27 @@ const MucChiPage = (props: { maKhoanChi?: string }) => {
 
 	const columns: IColumn<MucChi.Record>[] = [
 		{
-			title: 'Mã',
+			title: intl.formatMessage({ id: 'thongtinchi.mucchi.ma' }),
 			dataIndex: 'ma',
 			align: 'center',
 			width: 80,
 			filterType: 'string',
 		},
 		{
-			title: 'Tên mức chi',
+			title: intl.formatMessage({ id: 'thongtinchi.mucchi.ten' }),
 			dataIndex: 'ten',
 			width: 150,
 			filterType: 'string',
 		},
 		{
-			title: 'Mức chi',
+			title: intl.formatMessage({ id: 'thongtinchi.mucchi.mucchi' }),
 			dataIndex: 'donGia',
 			width: 80,
 			render: (val, rec) => inputFormat(val) + ' ' + rec.donViTienTe,
 		},
 
 		{
-			title: 'Khoản chi',
+			title: intl.formatMessage({ id: 'thongtinchi.mucchi.khoanchi' }),
 			dataIndex: 'maKhoanChi',
 			width: 150,
 			render: (val, rec) => rec.khoanChi?.ten,
@@ -52,7 +53,7 @@ const MucChiPage = (props: { maKhoanChi?: string }) => {
 			filterCustomSelect: <SelectKhoanChi hasCreate={false} multiple selectMa />,
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinchi.mucchi.trangthai' }),
 			dataIndex: 'kichHoat',
 			align: 'center',
 			width: 60,
@@ -73,13 +74,13 @@ const MucChiPage = (props: { maKhoanChi?: string }) => {
 			),
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.mucchi.thaotac' }),
 			align: 'center',
 			width: 80,
 			fixed: 'right',
 			render: (val, record) => (
 				<>
-					<Tooltip title='Chỉnh sửa'>
+					<Tooltip title={intl.formatMessage({ id: 'global.button.chinhsua' })}>
 						<Button
 							icon={<EditOutlined />}
 							onClick={() => handleEdit(record)}
@@ -87,11 +88,11 @@ const MucChiPage = (props: { maKhoanChi?: string }) => {
 							disabled={record?.kichHoat}
 						/>
 					</Tooltip>
-					<Tooltip title='Xóa'>
+					<Tooltip title={intl.formatMessage({ id: 'global.button.xoa' })}>
 						<Popconfirm
 							disabled={record?.kichHoat}
 							onConfirm={() => deleteModel(record._id, getData)}
-							title='Bạn có chắc chắn muốn xóa mức chi này?'
+							title={intl.formatMessage({ id: 'thongtinchi.mucchi.xoaconfirm' })}
 							placement='topLeft'
 						>
 							<Button icon={<DeleteOutlined />} danger type='link' disabled={record?.kichHoat} />
@@ -108,7 +109,19 @@ const MucChiPage = (props: { maKhoanChi?: string }) => {
 			getData={getData}
 			dependencies={[page, limit, recNamHoc?._id, maKhoanChi]}
 			modelName='chi.mucchi'
-			title={`Mức chi ${maKhoanChi && recordKhoanChi ? 'cho khoản chi ' + recordKhoanChi.ten : ''}`}
+			title={
+				maKhoanChi && recordKhoanChi
+					? intl.formatMessage(
+							{ id: 'thongtinchi.mucchi.titleparam' },
+							{
+								name: intl.formatMessage(
+									{ id: 'thongtinchi.mucchi.titlechokhoanchi' },
+									{ name: recordKhoanChi.ten },
+								),
+							},
+					  )
+					: intl.formatMessage({ id: 'thongtinchi.mucchi.title' })
+			}
 			Form={FormItem}
 			widthDrawer={800}
 			formProps={{ maKhoanChi, getData }}

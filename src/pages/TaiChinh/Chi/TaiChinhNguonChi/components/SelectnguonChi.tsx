@@ -1,7 +1,7 @@
 import { PlusOutlined } from '@ant-design/icons';
 import { Button, Modal, Select } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FormNguonChi from './Form';
 
 const SelectNguonChi = (props: {
@@ -12,6 +12,7 @@ const SelectNguonChi = (props: {
 	selectMa?: boolean;
 	style?: React.CSSProperties;
 }) => {
+	const intl = useIntl();
 	const { value, onChange, hasCreate, multiple, selectMa, style } = props;
 	const { danhSach, getAllModel, setVisibleForm, visibleForm, setEdit, setRecord } = useModel('chi.nguonchi');
 
@@ -38,7 +39,7 @@ const SelectNguonChi = (props: {
 					}))}
 					showSearch
 					optionFilterProp='label'
-					placeholder='Chọn nguồn chi'
+					placeholder={intl.formatMessage({ id: 'thongtinchi.taichinhnguonchi.chonnguonchi' })}
 					style={{ width: '100%', ...style }}
 					showArrow
 				/>
@@ -48,7 +49,7 @@ const SelectNguonChi = (props: {
 				<>
 					<Button icon={<PlusOutlined />} onClick={onAddNew} />
 					<Modal open={visibleForm} style={{ padding: 0 }} footer={null} onCancel={() => setVisibleForm(false)}>
-						<FormNguonChi title='Nguồn chi' />
+						<FormNguonChi title={intl.formatMessage({ id: 'thongtinchi.taichinhnguonchi.title' })} />
 					</Modal>
 				</>
 			) : null}

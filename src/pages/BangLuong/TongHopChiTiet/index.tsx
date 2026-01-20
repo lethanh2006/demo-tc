@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
-import {getAllNhanSu, getAllNhanSuDuocTinhLuong} from '@/services/ToChucNhanSu/NhanSu';
+import {getAllNhanSuDuocTinhLuong} from '@/services/ToChucNhanSu/NhanSu';
 import { Button, Card, Space, Tag, Tooltip } from 'antd';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { IColumn } from '@/components/Table/typing';
@@ -13,7 +13,7 @@ import {
 	ETrangThaiNhanSu,
 	MapColorETrangThaiNhanSu,
 } from '@/services/ToChucNhanSu/NhanSu/constants';
-import { history } from '@@/core/history';
+import { history, useIntl } from 'umi';
 
 export interface FormViTriNhanSuValues {
 	donViId?: string;
@@ -76,6 +76,7 @@ const TongHopChiTiet = () => {
     }
 	};
 
+	const intl = useIntl();
 	const onCell = (rec: TableNhanSuRecord) => ({
 		onClick: () => {
 			history.push(`${history?.location?.pathname}/${rec?.ssoId}`);
@@ -85,7 +86,7 @@ const TongHopChiTiet = () => {
 
 	const columns: IColumn<TableNhanSuRecord>[] = [
 		{
-			title: 'Mã cán bộ',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.macanbo' }),
 			width: 120,
 			dataIndex: 'maCanBo',
 			filterType: 'string',
@@ -93,28 +94,28 @@ const TongHopChiTiet = () => {
 			align: 'center',
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.hoten' }),
 			width: 150,
 			dataIndex: 'hoTen',
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Email Office 365',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.emailoffice' }),
 			width: 150,
 			dataIndex: 'emailCanBo',
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'CCCD/CMND',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.cccd' }),
 			dataIndex: 'cccd',
 			width: 150,
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Đơn vị',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.donvi' }),
 			width: 170,
 			dataIndex: 'donViId',
 			filterType: 'select',
@@ -144,7 +145,7 @@ const TongHopChiTiet = () => {
 										confirm();
 									}}
 								>
-									Tạo lại
+									{intl.formatMessage({ id: 'thongtinchi.bangluong.taolai' })}
 								</Button>
 							)}
 						</div>
@@ -157,7 +158,7 @@ const TongHopChiTiet = () => {
 			},
 		},
 		{
-			title: 'Mã đơn vị',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.madonvi' }),
 			width: 150,
 			dataIndex: 'maDonVi',
 			filterType: 'string',
@@ -165,7 +166,7 @@ const TongHopChiTiet = () => {
 			render: (val, rec) => rec?.maDonVi,
 		},
 		{
-			title: 'Vị trí việc làm',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.vitrivieclam' }),
 			width: 200,
 			dataIndex: 'viTriChucDanh',
 			filterType: 'string',
@@ -173,7 +174,7 @@ const TongHopChiTiet = () => {
 			onCell,
 		},
 		{
-			title: 'Loại viên chức',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.loaivienchuc' }),
 			width: 170,
 			dataIndex: 'loai',
 
@@ -189,7 +190,7 @@ const TongHopChiTiet = () => {
 		// 	render: (val) => 'Chuyên trách',
 		// },
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.trangthai' }),
 			width: 120,
 			align: 'center',
 			dataIndex: 'trangThai',
@@ -200,14 +201,14 @@ const TongHopChiTiet = () => {
 			render: (val) => <Tag color={MapColorETrangThaiNhanSu?.[val as ETrangThaiNhanSu]}>{val}</Tag>,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.thaotac' }),
 			width: 80,
 			align: 'center',
 			fixed: 'right',
 			render: (rec: TableNhanSuRecord) => {
 				return (
 					<>
-						<Tooltip title='Xem chi tiết'>
+						<Tooltip title={intl.formatMessage({ id: 'global.button.xemchitiet' })}>
 							<Button
 								onClick={() => {
 									history.push(`${history?.location?.pathname}/${rec?.ssoId}`);
@@ -227,7 +228,7 @@ const TongHopChiTiet = () => {
 	}, []);
 
 	return (
-		<Card title='Danh sách nhân sự'>
+		<Card title={intl.formatMessage({ id: 'thongtinchi.bangluong.danhsachnhansu' })}>
 			<TableStaticData loading={loading} addStt hasTotal data={dataNhaSu} columns={columns} />
 		</Card>
 	);

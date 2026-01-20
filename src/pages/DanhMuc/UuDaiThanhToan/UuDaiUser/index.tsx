@@ -6,10 +6,11 @@ import dayjs from '@/utils/dayjs';
 import { inputFormat } from '@/utils/utils';
 import { DeleteOutlined } from '@ant-design/icons';
 import { Popconfirm, Space } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import SelectUuDai from '../components/Select';
 
 const UuDaiUserPage = (props: { idDotThu?: string }) => {
+	const intl = useIntl();
 	const { page, limit, deleteModel, getModel } = useModel('danhmuc.uudaiuser');
 	const { record: recUuDai, danhSach: danhSachUuDai, setRecord: setUuDai } = useModel('danhmuc.uudai');
 	const { record: recNamHoc } = useModel('daotao.namhoc');
@@ -20,20 +21,20 @@ const UuDaiUserPage = (props: { idDotThu?: string }) => {
 
 	const columns: IColumn<UuDaiThanhToan.IUuDaiUser>[] = [
 		{
-			title: 'Mã SV',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.user.ma_sv' }),
 			dataIndex: 'userCode',
 			width: 120,
 			align: 'center',
 			filterType: 'string',
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.user.ho_ten' }),
 			dataIndex: 'userFullname',
 			width: 160,
 			filterType: 'string',
 		},
 		{
-			title: 'Ưu đãi',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.user.uu_dai' }),
 			dataIndex: 'maUuDai',
 			width: 200,
 			filterType: 'customselect',
@@ -42,20 +43,20 @@ const UuDaiUserPage = (props: { idDotThu?: string }) => {
 			hide: !!recUuDai?.ma && !idDotThu,
 		},
 		{
-			title: 'Loại khoản thu',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.loai_khoan_thu_ap_dung' }),
 			dataIndex: ['uuDai', 'maKhoanThuApDung'],
 			width: 120,
 			render: (val, rec) => rec.uuDai?.khoanThuApDung?.name ?? val,
 		},
 		{
-			title: 'Giá trị',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.gia_tri_uu_dai' }),
 			dataIndex: ['uuDai', 'phanTramUuDai'],
 			align: 'center',
 			width: 80,
 			render: (val) => val && `${val}%`,
 		},
 		{
-			title: 'Ngày nhận',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.user.ngay_nhan' }),
 			dataIndex: 'createdAt',
 			align: 'center',
 			width: 100,
@@ -64,30 +65,34 @@ const UuDaiUserPage = (props: { idDotThu?: string }) => {
 			render: (val) => val && dayjs(val).format('DD/MM/YYYY'),
 		},
 		{
-			title: 'Số lần áp dụng',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.user.so_lan_ap_dung' }),
 			dataIndex: 'soLanApDungToiDa',
 			align: 'center',
 			width: 80,
 		},
 		{
-			title: 'Tổng tiền ưu đãi tối đa',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.user.tong_tien_toi_da' }),
 			dataIndex: 'tongTienUuDai',
 			align: 'right',
 			width: 140,
 			render: (val) => val && `${inputFormat(val ?? 0)} VND`,
 		},
 		{
-			title: 'Sử dụng',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.user.su_dung' }),
 			dataIndex: 'thoiGianSuDung',
 			align: 'center',
 			width: 120,
 			filterType: 'datetime',
 			sortable: true,
 			render: (val, rec) =>
-				val ? dayjs(val).format('HH:mm DD/MM/YYYY') : rec.daSuDung ? 'Đã sử dụng' : <i>Chưa sử dụng</i>,
+				val
+					? dayjs(val).format('HH:mm DD/MM/YYYY')
+					: rec.daSuDung
+						? intl.formatMessage({ id: 'danhmuc.uudai.user.da_su_dung' })
+						: <i>{intl.formatMessage({ id: 'danhmuc.uudai.user.chua_su_dung' })}</i>,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'danhmuc.uudai.user.thaotac' }),
 			align: 'center',
 			width: 60,
 			fixed: 'right',
@@ -96,12 +101,12 @@ const UuDaiUserPage = (props: { idDotThu?: string }) => {
 					{/* <ButtonExtend tooltip='Chỉnh sửa' onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} /> */}
 					<Popconfirm
 						onConfirm={() => deleteModel(rec._id, getData)}
-						title='Bạn có chắc chắn muốn xóa sinh viên ưu đãi này?'
+						title={intl.formatMessage({ id: 'danhmuc.uudai.user.confirm_delete' })}
 						placement='topRight'
 						disabled={rec.daSuDung || !!rec.thoiGianSuDung}
 					>
 						<ButtonExtend
-							tooltip='Xóa'
+							tooltip={intl.formatMessage({ id: 'global.button.xoa' })}
 							danger
 							type='link'
 							icon={<DeleteOutlined />}
@@ -122,7 +127,7 @@ const UuDaiUserPage = (props: { idDotThu?: string }) => {
 			params={cond}
 			getData={getData}
 			modelName='danhmuc.uudaiuser'
-			title='Sinh viên hưởng ưu đãi'
+			title={intl.formatMessage({ id: 'danhmuc.uudai.sinh_vien_huong_uu_dai' })}
 			hideCard
 			rowSelection={!idDotThu}
 			deleteMany={!idDotThu}

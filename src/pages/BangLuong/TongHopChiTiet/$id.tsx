@@ -11,10 +11,11 @@ import { LeftOutlined } from '@ant-design/icons';
 import { Button, Card, Col, Row, Space, Spin, Table, Tabs } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
-import { useModel, useParams } from 'umi';
+import { useIntl, useModel, useParams } from 'umi';
 
 // const { Step } = Steps;
 const DetailThongKe = () => {
+	const intl = useIntl();
 	const { id } = useParams<{ id: string }>();
 	const { getOneModel: getOneNhanSu, record: recNhanSu, loading } = useModel('tochucnhansu.nhansu');
 	const { getAllModel: getAllBangLuong } = useModel('tochucnhansu.bangluong');
@@ -87,129 +88,130 @@ const DetailThongKe = () => {
 
 	const columns: IColumn<BangLuong.Record>[] = [
 		{
-			title: 'Tháng',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tonghopchitiet.thang' }),
 			dataIndex: 'thang',
 			sortable: true,
 			width: 150,
 			align: 'center',
-			render: (val) => `Tháng ${val}`,
+			render: (val) => intl.formatMessage({ id: 'thongtinchi.bangluong.thang' }, { val }),
 		},
 		{
-			title: 'Tổng tiền',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tongtien' }),
 			dataIndex: 'tongSo',
 			sortable: true,
 			width: 150,
 			align: 'right',
 
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
-			title: 'Lương cơ bản',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.luongcoban' }),
 			dataIndex: 'thucLinh',
 			sortable: true,
 			width: 150,
 			align: 'right',
 
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
-			title: 'Lương làm thêm giờ',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.luonglamthemgio' }),
 			dataIndex: 'tienOT',
 			width: 150,
 			sortable: true,
 			align: 'right',
 
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
-			title: 'Tiền phụ cấp và trợ cấp khác',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tienphucapvatrocapkhac' }),
 			dataIndex: 'tienPhuCapKhac',
 			sortable: true,
 			width: 150,
 			align: 'right',
 
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
-			title: 'Tiền truy lĩnh',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tientruylinh' }),
 			dataIndex: 'truyLinh',
 			sortable: true,
 			width: 150,
 			align: 'right',
 
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 	];
 
 	const columns2: IColumn<BangLuongPhaseSecond.IRecord>[] = [
 		{
-			title: 'Tháng',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tonghopchitiet.thang' }),
 			dataIndex: 'thang',
 			sortable: true,
 			width: 150,
 			align: 'center',
-			render: (val) => `Tháng ${val}`,
+			render: (val) => intl.formatMessage({ id: 'thongtinchi.bangluong.thang' }, { val }),
 		},
 		{
-			title: 'Tổng tiền',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.tongtien' }),
 			dataIndex: 'tongTien',
 			width: 160,
 
 			align: 'right',
 			sortable: true,
-			render: (val, recordVal) => `${inputFormat(val ?? 0)} VND`,
+			render: (val, recordVal) =>
+				`${inputFormat(val ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
-			title: 'Phụ cấp ăn trưa',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.phucapantrua' }),
 			dataIndex: 'tienPhuCapAnTrua',
 			width: 160,
 
 			align: 'right',
 			sortable: true,
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
-			title: 'Phụ cấp tăng thêm',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.phucaptangthem' }),
 			dataIndex: 'tienPhuCapTangThem',
 			width: 160,
 
 			align: 'right',
 			sortable: true,
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
-			title: 'Phụ cấp học viện',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.phucaophocvien' }),
 			dataIndex: 'tienPhuCapHocVien',
 			width: 160,
 
 			align: 'right',
 			sortable: true,
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
-			title: 'Phụ cấp quy chế, khoán',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.phucapquychekhoan' }),
 			dataIndex: 'tienPhuCapQuyCheKhoan',
 			width: 160,
 
 			align: 'right',
 			sortable: true,
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
-			title: 'Thu nhập khác',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.thunhapkhac' }),
 			dataIndex: 'thuNhapKhac',
 			width: 160,
 			align: 'right',
 			sortable: true,
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 		{
-			title: 'Thuế TNCN',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.thueTNCN' }),
 			dataIndex: 'thueTNCN',
 			width: 160,
 			align: 'right',
 			sortable: true,
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`,
 		},
 	];
 
@@ -258,11 +260,12 @@ const DetailThongKe = () => {
 											window.history.back();
 										}}
 									>
-										Quay lại
+										{intl.formatMessage({ id: 'thongtinchi.bangluong.quaylai' })}
 									</Button>
 								</div>
 								<div>
-									Thống kê lương cán bộ {recNhanSu?.hoTen} - {recNhanSu?.maCanBo}
+									{intl.formatMessage({ id: 'thongtinchi.bangluong.thongkeluongcanbo' })}{' '}
+									{recNhanSu?.hoTen} - {recNhanSu?.maCanBo}
 								</div>
 							</Space>
 						</Space>
@@ -287,17 +290,17 @@ const DetailThongKe = () => {
 						<div>
 							<ColumnChart
 								height={320}
-								yLabel={['VND']}
+								yLabel={[intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })]}
 								// yAxis={[combinedArr?.map((val) => val?.tongLuongMotVaHai)]}
-								xAxis={combinedArr?.map((val) => `Tháng ${val?.thang}`)}
+								xAxis={combinedArr?.map((val) => intl.formatMessage({ id: 'thongtinchi.bangluong.thang' }, { val: val?.thang }))}
 								colors={['#27AE60', '#3498DB']}
 								series={[
 									{
-										name: 'Lương 1',
+										name: intl.formatMessage({ id: 'thongtinchi.bangluong.luong1' }),
 										data: combinedArr.map((item) => item.luong1),
 									},
 									{
-										name: 'Lương 2',
+										name: intl.formatMessage({ id: 'thongtinchi.bangluong.luong2' }),
 										data: combinedArr.map((item) => item?.luong2),
 									},
 								]}
@@ -339,14 +342,14 @@ const DetailThongKe = () => {
 
 				<div>
 					<Tabs destroyInactiveTabPane>
-						<Tabs.TabPane tab='Lương 1' key={1}>
+						<Tabs.TabPane tab={intl.formatMessage({ id: 'thongtinchi.bangluong.luong1' })} key={1}>
 							<TableStaticData
 								addStt
 								hasTotal
 								data={dataLuong1}
 								columns={columns}
 								otherProps={{
-									summary: (data: any[]) => {
+									summary: (data: readonly any[]) => {
 										const dataFiltered: BangLuong.Record[] = dataLuong1 as BangLuong.Record[];
 										const sumTongTien = _.sumBy(dataFiltered, (item) => item?.tongThuNhap ?? 0);
 										const sumPCAnTrua = _.sumBy(dataFiltered, (item) => item?.thucLinh ?? 0);
@@ -358,23 +361,38 @@ const DetailThongKe = () => {
 											<Table.Summary fixed>
 												<Table.Summary.Row>
 													<Table.Summary.Cell index={0} colSpan={2} align='center'>
-														<b>Tổng cộng</b>
+														<b>{intl.formatMessage({ id: 'thongtinchi.bangluong.tongcong' })}</b>
 													</Table.Summary.Cell>
 
 													<Table.Summary.Cell index={4} align='right'>
-														<b>{inputFormat(sumTongTien ?? 0)} VND</b>
+														<b>
+															{inputFormat(sumTongTien ?? 0)}{' '}
+															{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+														</b>
 													</Table.Summary.Cell>
 													<Table.Summary.Cell index={4} align='right'>
-														<b>{inputFormat(sumPCAnTrua ?? 0)} VND</b>
+														<b>
+															{inputFormat(sumPCAnTrua ?? 0)}{' '}
+															{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+														</b>
 													</Table.Summary.Cell>
 													<Table.Summary.Cell index={4} align='right'>
-														<b>{inputFormat(sumPCTangThem ?? 0)} VND</b>
+														<b>
+															{inputFormat(sumPCTangThem ?? 0)}{' '}
+															{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+														</b>
 													</Table.Summary.Cell>
 													<Table.Summary.Cell index={4} align='right'>
-														<b>{inputFormat(sumPCHocVien ?? 0)} VND</b>
+														<b>
+															{inputFormat(sumPCHocVien ?? 0)}{' '}
+															{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+														</b>
 													</Table.Summary.Cell>
 													<Table.Summary.Cell index={4} align='right'>
-														<b>{inputFormat(sumPCKhoan ?? 0)} VND</b>
+														<b>
+															{inputFormat(sumPCKhoan ?? 0)}{' '}
+															{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+														</b>
 													</Table.Summary.Cell>
 												</Table.Summary.Row>
 											</Table.Summary>
@@ -384,14 +402,14 @@ const DetailThongKe = () => {
 							/>
 						</Tabs.TabPane>
 
-						<Tabs.TabPane tab='Lương 2' key={2}>
+						<Tabs.TabPane tab={intl.formatMessage({ id: 'thongtinchi.bangluong.luong2' })} key={2}>
 							<TableStaticData
 								addStt
 								hasTotal
 								data={dataLuong2}
 								columns={columns2}
 								otherProps={{
-									summary: (data: any[]) => {
+									summary: (data: readonly any[]) => {
 										const dataFiltered: BangLuongPhaseSecond.IRecord[] = dataLuong2 as BangLuongPhaseSecond.IRecord[];
 										const sumTongTien = _.sumBy(dataFiltered, (item) => item?.tongTien ?? 0);
 										const sumPCAnTrua = _.sumBy(dataFiltered, (item) => item?.tienPhuCapAnTrua ?? 0);
@@ -405,29 +423,50 @@ const DetailThongKe = () => {
 											<Table.Summary fixed>
 												<Table.Summary.Row>
 													<Table.Summary.Cell index={0} colSpan={2} align='center'>
-														<b>Tổng cộng</b>
+														<b>{intl.formatMessage({ id: 'thongtinchi.bangluong.tongcong' })}</b>
 													</Table.Summary.Cell>
 
 													<Table.Summary.Cell index={4} align='right'>
-														<b>{inputFormat(sumTongTien ?? 0)} VND</b>
+														<b>
+															{inputFormat(sumTongTien ?? 0)}{' '}
+															{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+														</b>
 													</Table.Summary.Cell>
 													<Table.Summary.Cell index={4} align='right'>
-														<b>{inputFormat(sumPCAnTrua ?? 0)} VND</b>
+														<b>
+															{inputFormat(sumPCAnTrua ?? 0)}{' '}
+															{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+														</b>
 													</Table.Summary.Cell>
 													<Table.Summary.Cell index={4} align='right'>
-														<b>{inputFormat(sumPCTangThem ?? 0)} VND</b>
+														<b>
+															{inputFormat(sumPCTangThem ?? 0)}{' '}
+															{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+														</b>
 													</Table.Summary.Cell>
 													<Table.Summary.Cell index={4} align='right'>
-														<b>{inputFormat(sumPCHocVien ?? 0)} VND</b>
+														<b>
+															{inputFormat(sumPCHocVien ?? 0)}{' '}
+															{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+														</b>
 													</Table.Summary.Cell>
 													<Table.Summary.Cell index={4} align='right'>
-														<b>{inputFormat(sumPCKhoan ?? 0)} VND</b>
+														<b>
+															{inputFormat(sumPCKhoan ?? 0)}{' '}
+															{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+														</b>
 													</Table.Summary.Cell>
 													<Table.Summary.Cell index={4} align='right'>
-														<b>{inputFormat(sumThuNhapKhac ?? 0)} VND</b>
+														<b>
+															{inputFormat(sumThuNhapKhac ?? 0)}{' '}
+															{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+														</b>
 													</Table.Summary.Cell>
 													<Table.Summary.Cell index={4} align='right'>
-														<b>{inputFormat(sumTNCN ?? 0)} VND</b>
+														<b>
+															{inputFormat(sumTNCN ?? 0)}{' '}
+															{intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
+														</b>
 													</Table.Summary.Cell>
 												</Table.Summary.Row>
 											</Table.Summary>

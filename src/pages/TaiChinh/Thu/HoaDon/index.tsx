@@ -157,7 +157,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				const totalAmountDue = rec?.billItems
 					?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
 					?.reduce((acc, item) => acc + ((item.amountDue ?? 0) - (item.amountDiscount ?? 0)), 0);
-				return `${inputFormat(totalAmountDue ?? 0)} VND`;
+				return `${inputFormat(totalAmountDue ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`;
 			},
 		},
 		{
@@ -168,7 +168,7 @@ const HoaDonThuPage = (props: { idDotThu?: string }) => {
 				const totalAmountDue = rec?.billItems
 					?.filter((item) => item.status !== EMaTrangThaiThanhToan.DONG)
 					?.reduce((acc, item) => acc + (item.amountPaid || 0), 0);
-				return `${inputFormat(totalAmountDue ?? 0)} VND`;
+				return `${inputFormat(totalAmountDue ?? 0)} ${intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}`;
 			},
 		},
 		{

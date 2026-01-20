@@ -4,7 +4,7 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import { IColumn } from '@/components/Table/typing';
 import { Button, Card, Form, Input, Modal, Popconfirm, Select, Space, Tag, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
-import { history, useModel } from 'umi';
+import { history, useIntl, useModel } from 'umi';
 
 import { ETrangThaiDuyetLuong, MapColorETrangThaiDuyetLuong } from '@/services/DanhMuc/LoaiBangLuong/constants';
 import { ELoaiBangLuong } from '@/services/ToChucNhanSu/BangLuong/constants';
@@ -14,6 +14,7 @@ import rules from '@/utils/rules';
 import { CheckOutlined, CloseOutlined, EyeOutlined, UndoOutlined } from '@ant-design/icons';
 
 const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
+	const intl = useIntl();
 	const {
 		danhSachDonVi,
 		getDataDonVi,
@@ -51,7 +52,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 
 	const columns: IColumn<BangLuong.IDsDonVi>[] = [
 		{
-			title: 'Mã đơn vị',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.madonvi' }),
 			dataIndex: 'maDonVi',
 			width: 120,
 			align: 'center',
@@ -59,7 +60,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 			onCell,
 		},
 		{
-			title: 'Đơn vị',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.donvi' }),
 			dataIndex: 'ten',
 			width: 220,
 			filterType: 'string',
@@ -68,7 +69,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 			render: (val, rec) => rec?.ten,
 		},
 		{
-			title: 'Số lượng nhân sự',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.soluongnhansu' }),
 			dataIndex: 'soLuongNhanSu',
 			width: 120,
 			filterType: 'number',
@@ -77,7 +78,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 			sortable: true,
 		},
 		{
-			title: 'Ghi chú',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.ghichu' }),
 			dataIndex: 'ghiChu',
 			width: 220,
 			render: (val, recordVal) => {
@@ -92,7 +93,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 			filterType: 'string',
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.trangthai' }),
 			dataIndex: 'trangThaiDuyet',
 			onCell,
 			align: 'center',
@@ -108,7 +109,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 			},
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.bangluong.thaotac' }),
 			align: 'center',
 			width: 120,
 			fixed: 'right',
@@ -124,7 +125,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 						{dataQuyen?.isGiamDoc ? (
 							<>
 								<Popconfirm
-									title={'Bạn có chắc chắn duyệt bảng lương cho đơn vị này'}
+									title={intl.formatMessage({ id: 'thongtinchi.bangluong.xacnhanduyetdonvi' })}
 									onConfirm={() => {
 										if (type === ELoaiBangLuong.LUONG_CO_BAN) {
 											handleUpdateTrangThaiBangLuong(
@@ -161,7 +162,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 										}
 									}}
 								>
-									<Tooltip title='Duyệt'>
+									<Tooltip title={intl.formatMessage({ id: 'thongtinchi.bangluong.duyet' })}>
 										<Button
 											disabled={[
 												ETrangThaiDuyetLuong.DUYET,
@@ -174,7 +175,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 									</Tooltip>
 								</Popconfirm>
 
-								<Tooltip title='Yêu cầu chỉnh sửa'>
+								<Tooltip title={intl.formatMessage({ id: 'thongtinchi.bangluong.yeucauchinhsua' })}>
 									<Button
 										disabled={[
 											ETrangThaiDuyetLuong.DUYET,
@@ -192,7 +193,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 								</Tooltip>
 								<Popconfirm
 									disabled={trangThai !== ETrangThaiDuyetLuong.DUYET}
-									title={'Bạn có chắc chắn đổi lại trạng thái bảng lương cho đơn vị này'}
+									title={intl.formatMessage({ id: 'thongtinchi.bangluong.xacnhandoitrangthai' })}
 									onConfirm={() => {
 										if (type === ELoaiBangLuong.LUONG_CO_BAN) {
 											handleUpdateTrangThaiBangLuong(
@@ -229,7 +230,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 										}
 									}}
 								>
-									<Tooltip title='Đổi lại trạng thái chờ duyệt'>
+									<Tooltip title={intl.formatMessage({ id: 'thongtinchi.bangluong.doitrangthai' })}>
 										<Button
 											disabled={trangThai !== ETrangThaiDuyetLuong.DUYET}
 											onClick={() => {}}
@@ -240,7 +241,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 								</Popconfirm>
 							</>
 						) : (
-							<Tooltip title='Xem chi tiết'>
+							<Tooltip title={intl.formatMessage({ id: 'thongtinchi.bangluong.xemchitiet' })}>
 								<Button
 									onClick={() => {
 										history.push(`/bang-luong/bang-luong-page/${recordVal?._id}?thang=${dataThang + 1}&nam=${dataNam}`);
@@ -265,7 +266,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 
 	return (
 		<>
-			<Card title={'Bảng lương'}>
+			<Card title={intl.formatMessage({ id: 'thongtinchi.bangluong.genericTitle' })}>
 				<TableStaticData addStt data={danhSachDonVi} columns={columns} loading={loading}>
 					<Space>
 						{/*<Popconfirm*/}
@@ -290,14 +291,14 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 							onChange={(value) => {
 								setDataThang(value - 1);
 							}}
-							placeholder={'Chọn tháng'}
+							placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.chonthang' })}
 							options={Array.from({ length: 12 }, (_, index) => index + 1)?.map((val) => ({
 								value: val,
-								label: `Tháng ${val}`,
+								label: intl.formatMessage({ id: 'thongtinchi.bangluong.thang' }, { val }),
 							}))}
 						/>
 						<MyDatePicker
-							value={dayjs().set({ year: dataNam })}
+							value={dayjs().set('year', dataNam)}
 							pickerStyle={'year'}
 							format={'YYYY'}
 							onChange={(val) => {
@@ -309,7 +310,7 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 				</TableStaticData>
 			</Card>
 			<Modal
-				title={'Yêu cầu chỉnh sửa'}
+				title={intl.formatMessage({ id: 'thongtinchi.bangluong.yeucauchinhsua' })}
 				open={visibleModal}
 				onCancel={() => setVisibleModal(false)}
 				footer={null}
@@ -359,16 +360,20 @@ const DanhSachDonVi = (props: { type?: ELoaiBangLuong }) => {
 						}
 					}}
 				>
-					<Form.Item name={'ghiChu'} label={'Lý do'} rules={[...rules.required]}>
+					<Form.Item
+						name={'ghiChu'}
+						label={intl.formatMessage({ id: 'thongtinchi.bangluong.lydo' })}
+						rules={[...rules.required]}
+					>
 						<Input.TextArea rows={3} />
 					</Form.Item>
 
 					<Form.Item>
 						<div style={{ display: 'flex', justifyContent: 'center' }}>
 							<Button style={{ marginRight: 8 }} type={'primary'} htmlType={'submit'}>
-								Lưu
+								{intl.formatMessage({ id: 'thongtinchi.bangluong.luu' })}
 							</Button>
-							<Button onClick={() => setVisibleModal(false)}>Đóng</Button>
+							<Button onClick={() => setVisibleModal(false)}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 						</div>
 					</Form.Item>
 				</Form>

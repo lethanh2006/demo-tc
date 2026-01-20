@@ -1,8 +1,9 @@
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Button, Modal } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ConfirmKhoiTao = (props: { visibleForm: boolean; setVisibleForm: (val: boolean) => void; onOk: () => void }) => {
+	const intl = useIntl();
 	const { formSubmiting, khoiTaoMucThuHocPhiModel } = useModel('daotao.mucthuhocphi');
 	const { record: recNamHoc, getAllModel: getModelNamHoc, setRecord: setNamHoc } = useModel('daotao.namhoc');
 	const { visibleForm, setVisibleForm, onOk } = props;
@@ -23,7 +24,7 @@ const ConfirmKhoiTao = (props: { visibleForm: boolean; setVisibleForm: (val: boo
 		<Modal
 			open={visibleForm}
 			onCancel={() => setVisibleForm(false)}
-			title='Khởi tạo lại mức thu học phí'
+			title={intl.formatMessage({ id: 'thongtinthu.mucthu.khoitao.title' }, { default: 'Khởi tạo lại mức thu học phí' })}
 			footer={null}
 			maskClosable={false}
 			width={800}
@@ -41,18 +42,18 @@ const ConfirmKhoiTao = (props: { visibleForm: boolean; setVisibleForm: (val: boo
 					<ExclamationCircleFilled />
 				</div>
 				<div>
-					Xác nhận khởi tạo lại mức thu học phí cho <b>{recNamHoc?.ten}</b>?
+					{intl.formatMessage({ id: 'thongtinthu.mucthu.khoitao.confirm' }, { default: 'Xác nhận khởi tạo lại mức thu học phí cho' })} <b>{recNamHoc?.ten}</b>?
 				</div>
 				<div>
-					<i style={{ color: 'red' }}>Chú ý: Khi khởi tạo lại, toàn bộ dữ liệu cũ sẽ bị xóa hết !!!</i>
+					<i style={{ color: 'red' }}>{intl.formatMessage({ id: 'thongtinthu.mucthu.khoitao.warning' }, { default: 'Chú ý: Khi khởi tạo lại, toàn bộ dữ liệu cũ sẽ bị xóa hết !!!' })}</i>
 				</div>
 			</div>
 
 			<div className='form-footer'>
 				<Button type='primary' loading={formSubmiting} onClick={onFinish}>
-					Xác nhận
+					{intl.formatMessage({ id: 'global.button.xacnhan' })}
 				</Button>
-				<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+				<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 			</div>
 		</Modal>
 	);

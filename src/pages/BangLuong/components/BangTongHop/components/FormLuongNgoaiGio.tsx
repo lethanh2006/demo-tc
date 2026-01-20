@@ -1,20 +1,22 @@
-import { Button, Card, Col, Divider, Form, Input, InputNumber, Row, Typography } from 'antd';
-import { useEffect } from 'react';
-import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
-import { useModel } from 'umi';
 import { ELoaiLamThemGio } from '@/services/ToChucNhanSu/BangLuong/constants';
-import _, { last } from 'lodash';
 import type { BangLuong } from '@/services/ToChucNhanSu/BangLuong/typings';
+import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
 import { InfoCircleOutlined } from '@ant-design/icons';
+import { Button, Card, Col, Divider, Form, Input, InputNumber, Row, Typography } from 'antd';
+import _, { last } from 'lodash';
+import { useEffect } from 'react';
+import { useIntl, useModel } from 'umi';
 
 const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?: any; [key: string]: any }) => {
-	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel,formSubmiting } = useModel('tochucnhansu.bangluong');
+	const intl = useIntl();
+	const { visibleForm, setVisibleForm, record, edit, isView, putModel, getModel, formSubmiting } =
+		useModel('tochucnhansu.bangluong');
 
 	const [form] = Form.useForm();
 
 	const getData = () => {
 		// @ts-ignore
-    getModel({ idDonVi: props?.idDonVi, thang: props?.dataThang, nam: props?.dataNam });
+		getModel({ idDonVi: props?.idDonVi, thang: props?.dataThang, nam: props?.dataNam });
 		// getModel();
 	};
 
@@ -60,7 +62,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 		} catch (e) {
 			console.log(e);
 		}
-	},200);
+	}, 200);
 
 	useEffect(() => {
 		if (!visibleForm) resetFieldsForm(form);
@@ -68,10 +70,10 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 	}, [record, visibleForm]);
 
 	return (
-		<Card title={'Bảng thanh toán tiền làm ngoài giờ'}>
+		<Card title={intl.formatMessage({ id: 'thongtinchi.bangluong.bangthanhtoantienlamngoaigio' })}>
 			{!isHasLuongThang && (
 				<Typography.Text italic={true} style={{ color: 'red' }}>
-					(Vui lòng duyệt bảng chấm công để hệ thống tính toán tiền lương tháng của đơn vị)
+					{intl.formatMessage({ id: 'thongtinchi.bangluong.vuilongduyetbangchamcong' })}
 				</Typography.Text>
 			)}
 
@@ -89,17 +91,17 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 									form.setFieldsValue({
 										[`soTien|${arrFields?.[1]}`]: val?.[`soGio|${arrFields?.[1]}`] * (record?.luongGioCongBase * 1.5),
 									});
-                  break;
+									break;
 								case ELoaiLamThemGio.CUOI_TUAN:
 									form.setFieldsValue({
 										[`soTien|${arrFields?.[1]}`]: val?.[`soGio|${arrFields?.[1]}`] * (record?.luongGioCongBase * 2),
 									});
-                  break;
+									break;
 								case ELoaiLamThemGio.LE:
 									form.setFieldsValue({
 										[`soTien|${arrFields?.[1]}`]: val?.[`soGio|${arrFields?.[1]}`] * (record?.luongGioCongBase * 3),
 									});
-                  break;
+									break;
 								case ELoaiLamThemGio.DEM:
 									form.setFieldsValue({
 										[`soTien|${arrFields?.[1]}`]:
@@ -108,21 +110,21 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 												record?.luongGioCongBase * 0.2 +
 												record?.luongGioCongBase * 0.3),
 									});
-                  break;
+									break;
 								case ELoaiLamThemGio.DEM_CUOI_TUAN:
 									form.setFieldsValue({
 										[`soTien|${arrFields?.[1]}`]:
 											val?.[`soGio|${arrFields?.[1]}`] *
 											(record?.luongGioCongBase * 2 + record?.luongGioCongBase * 0.2 + record?.luongGioCongBase * 0.3),
 									});
-                  break;
+									break;
 								case ELoaiLamThemGio.DEM_LE:
 									form.setFieldsValue({
 										[`soTien|${arrFields?.[1]}`]:
 											val?.[`soGio|${arrFields?.[1]}`] *
 											(record?.luongGioCongBase * 3 + record?.luongGioCongBase * 0.2 + record?.luongGioCongBase * 0.3),
 									});
-                  break;
+									break;
 								default:
 									break;
 							}
@@ -142,50 +144,59 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 			>
 				<Row gutter={[12, 0]}>
 					<Col span={12} sm={24} lg={12}>
-						<Form.Item name={'maCanBo'} label={'Mã cán bộ'}>
-							<Input placeholder={'Mã cán bộ'} disabled />
+						<Form.Item name={'maCanBo'} label={intl.formatMessage({ id: 'thongtinchi.bangluong.macanbo' })}>
+							<Input placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.macanbo' })} disabled />
 						</Form.Item>
 					</Col>
 					<Col span={12} sm={24} lg={12}>
-						<Form.Item name={'hoTen'} label={'Họ và tên'}>
-							<Input placeholder={'Họ và tên'} disabled />
+						<Form.Item name={'hoTen'} label={intl.formatMessage({ id: 'thongtinchi.bangluong.hoten' })}>
+							<Input placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.hoten' })} disabled />
 						</Form.Item>
 					</Col>
 					<Col span={12} sm={24} lg={12}>
-						<Form.Item name={'tenDonVi'} label={'Đơn vị'}>
-							<Input placeholder={'Đơn vị'} disabled />
+						<Form.Item name={'tenDonVi'} label={intl.formatMessage({ id: 'thongtinchi.bangluong.donvi' })}>
+							<Input placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.donvi' })} disabled />
 						</Form.Item>
 					</Col>
 					<Col span={12} sm={24} lg={12}>
-						<Form.Item name={'luongBaseThang'} label={'Tiền lương tháng'}>
+						<Form.Item
+							name={'luongBaseThang'}
+							label={intl.formatMessage({ id: 'thongtinchi.bangluong.tienluongthang' })}
+						>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
-								placeholder={'Tiền lương tháng'}
+								placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.tienluongthang' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col span={12} sm={24} lg={12}>
-						<Form.Item name={'luongNgayCongBase'} label={'Mức lương ngày'}>
+						<Form.Item
+							name={'luongNgayCongBase'}
+							label={intl.formatMessage({ id: 'thongtinchi.bangluong.mucluongngay' })}
+						>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
-								placeholder={'Mức lương ngày'}
+								placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.mucluongngay' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col span={12} sm={24} lg={12}>
-						<Form.Item name={'luongGioCongBase'} label={'Mức lương giờ'}>
+						<Form.Item
+							name={'luongGioCongBase'}
+							label={intl.formatMessage({ id: 'thongtinchi.bangluong.mucluonggio' })}
+						>
 							<InputNumber
 								disabled
 								style={{ width: '100%' }}
 								formatter={inputFormat}
 								parser={inputParse}
-								placeholder={'Mức lương giờ'}
+								placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.mucluonggio' })}
 							/>
 						</Form.Item>
 					</Col>
@@ -209,7 +220,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 												formatter={inputFormat}
 												parser={inputParse}
 												disabled
-												placeholder={'Thành tiền'}
+												placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.thanhtien' })}
 											/>
 										</Form.Item>
 									</Col>
@@ -222,14 +233,21 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 								<Divider orientation={'left'}>{val?.loai}</Divider>
 								<Row gutter={[12, 0]}>
 									<Col span={12} sm={24} lg={12}>
-										<Form.Item name={`soGio|${val?.loai}`} label={'Số giờ'}>
-											<InputNumber style={{ width: '100%' }} placeholder={'Số giờ'} disabled={isView} />
+										<Form.Item
+											name={`soGio|${val?.loai}`}
+											label={intl.formatMessage({ id: 'thongtinchi.bangluong.sogio' })}
+										>
+											<InputNumber
+												style={{ width: '100%' }}
+												placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.sogio' })}
+												disabled={isView}
+											/>
 										</Form.Item>
 									</Col>
 									<Col span={12} sm={24} lg={12}>
 										<Form.Item
 											name={`soTien|${val?.loai}`}
-											label={'Thành tiền'}
+											label={intl.formatMessage({ id: 'thongtinchi.bangluong.thanhtien' })}
 											tooltip={{
 												title: <div>{val?.congThuc}</div>,
 												icon: <InfoCircleOutlined />,
@@ -240,7 +258,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 												formatter={inputFormat}
 												parser={inputParse}
 												disabled
-												placeholder={'Thành tiền'}
+												placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.thanhtien' })}
 											/>
 										</Form.Item>
 									</Col>
@@ -252,8 +270,16 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 			</Form>
 			<div style={{ textAlign: 'center', marginTop: 24 }}>
 				{!isView && (
-					<Button disabled={formSubmiting} form='FormLuongTheoNgach' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
-						{!edit ? 'Thêm mới ' : 'Lưu lại'}
+					<Button
+						disabled={formSubmiting}
+						form='FormLuongTheoNgach'
+						style={{ marginRight: 8 }}
+						htmlType='submit'
+						type='primary'
+					>
+						{!edit
+							? intl.formatMessage({ id: 'global.button.themmoi' })
+							: intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
 				)}
 				<Button
@@ -262,7 +288,7 @@ const FormLuongTheoNgach = (props: { idDonVi?: string; dataThang?: any; dataNam?
 						resetFieldsForm(form);
 					}}
 				>
-					Đóng
+					{intl.formatMessage({ id: 'global.button.dong' })}
 				</Button>
 			</div>
 		</Card>

@@ -134,7 +134,7 @@ const FormHocPhiNhuCau = (props: { title?: string; getData?: () => void; [key: s
 								style={{ width: '100%' }}
 								min={0}
 								max={10000000}
-								addonAfter='VND'
+								addonAfter={intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.vnd' })}
 								formatter={inputFormat}
 								parser={inputParse}
 								placeholder={intl.formatMessage({ id: 'thongtinthu.mucthu.nhapmucthuchuan' })}
@@ -159,7 +159,7 @@ const FormHocPhiNhuCau = (props: { title?: string; getData?: () => void; [key: s
 									style={{ width: '100%' }}
 									min={0}
 									max={100}
-									addonAfter='SV'
+									addonAfter={intl.formatMessage({ id: 'thongtinthu.mucthu.sv' })}
 									placeholder={intl.formatMessage({ id: 'thongtinthu.mucthu.nhapsiso' })}
 									onChange={(val) => onChangeSiSo(val || 0, i)}
 								/>

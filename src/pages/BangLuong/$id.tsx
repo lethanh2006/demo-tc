@@ -10,10 +10,11 @@ import rules from '@/utils/rules';
 import { LeftOutlined } from '@ant-design/icons';
 import { Button, Card, Descriptions, Form, Input, Modal, Space, Tag } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel, useParams, useSearchParams } from 'umi';
+import { useIntl, useModel, useParams, useSearchParams } from 'umi';
 
 // const { Step } = Steps;
 const DetailBangChamCong = () => {
+	const intl = useIntl();
 	const { id } = useParams<{ id: string }>();
 	const [searchParams] = useSearchParams();
 	const { recordChamCong, handleCheckQuyenGiamDoc, dataQuyen, handleGetDetailData, dataBangLuong } =
@@ -67,21 +68,24 @@ const DetailBangChamCong = () => {
 										window.history.back();
 									}}
 								>
-									Quay lại
+									{intl.formatMessage({ id: 'thongtinchi.bangluong.quaylai' })}
 								</Button>
 							</div>
-							<div>Bảng lương</div>
+							<div>{intl.formatMessage({ id: 'thongtinchi.bangluong.genericTitle' })}</div>
 						</Space>
 					</Space>
 				</>
 			}
 		>
 			<Descriptions>
-				<Descriptions.Item label='Đơn vị'>{dataBangLuong?.ten}</Descriptions.Item>
-				<Descriptions.Item label='Thời gian'>
-					Tháng {dataBangLuong?.thang}/{dataBangLuong?.nam}
+				<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.bangluong.donvi' })}>
+					{dataBangLuong?.ten}
 				</Descriptions.Item>
-				<Descriptions.Item label='Trạng thái'>
+				<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.bangluong.tonghopchitiet.thoigian' })}>
+					{intl.formatMessage({ id: 'thongtinchi.bangluong.thang' }, { val: dataBangLuong?.thang })}/
+					{dataBangLuong?.nam}
+				</Descriptions.Item>
+				<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.bangluong.trangthai' })}>
 					<Tag
 						color={
 							MapColorETrangThaiDuyetLuong?.[
@@ -101,7 +105,7 @@ const DetailBangChamCong = () => {
 					</Tag>
 				</Descriptions.Item>
 				{dataGhiChu && trangThaiBangLuong === ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA && (
-					<Descriptions.Item label='Lý do' span={24}>
+					<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.bangluong.lydo' })} span={24}>
 						{type === ELoaiBangLuong.LUONG_CO_BAN
 							? dataBangLuong?.ghiChu
 							: type === ELoaiBangLuong.LAM_THEM_GIO
@@ -125,14 +129,17 @@ const DetailBangChamCong = () => {
 
 			<Modal
 				open={visibleModalChamCong}
-				title={`Chi tiết bảng chấm công tháng ${recordChamCong?.thang} năm ${recordChamCong?.nam}`}
+				title={intl.formatMessage(
+					{ id: 'thongtinchi.bangluong.chitietchamcong' },
+					{ thang: recordChamCong?.thang, nam: recordChamCong?.nam },
+				)}
 				onCancel={() => setVisibleModalChamCong(false)}
 				footer={null}
 				width={1000}
 			></Modal>
 
 			<Modal
-				title={'Không duyệt bảng chấm công'}
+				title={intl.formatMessage({ id: 'thongtinchi.bangluong.khongduyetchamcong' })}
 				open={visibleModalDuyet}
 				onCancel={() => setVisibleModalDuyet(false)}
 				footer={null}
@@ -144,16 +151,22 @@ const DetailBangChamCong = () => {
 						// handleUpdateTrangThai(id ?? '', ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA, values?.ghiChu);
 					}}
 				>
-					<Form.Item name={'ghiChu'} label={'Ghi chú'} rules={[...rules.required]}>
+					<Form.Item
+						name={'ghiChu'}
+						label={intl.formatMessage({ id: 'thongtinchi.bangluong.ghichu' })}
+						rules={[...rules.required]}
+					>
 						<Input.TextArea rows={3} />
 					</Form.Item>
 
 					<Form.Item>
 						<div style={{ display: 'flex', justifyContent: 'center' }}>
 							<Button style={{ marginRight: 8 }} type={'primary'} htmlType={'submit'}>
-								Lưu
+								{intl.formatMessage({ id: 'thongtinchi.bangluong.luu' })}
 							</Button>
-							<Button onClick={() => setVisibleModalDuyet(false)}>Đóng</Button>
+							<Button onClick={() => setVisibleModalDuyet(false)}>
+								{intl.formatMessage({ id: 'global.button.dong' })}
+							</Button>
 						</div>
 					</Form.Item>
 				</Form>

@@ -7,9 +7,10 @@ import rules from '@/utils/rules';
 import { history } from '@@/core/history';
 import { Button, Card, Form, Input, Modal, Select, Space, Tabs } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel, useSearchParams } from 'umi';
+import { useIntl, useModel, useSearchParams } from 'umi';
 
 const BangLuongPage = () => {
+	const intl = useIntl();
 	const [searchParams] = useSearchParams();
 	const { recordChamCong, handleGetDetailData, dataBangLuong } = useModel('tochucnhansu.bangluong');
 
@@ -45,7 +46,7 @@ const BangLuongPage = () => {
 				<>
 					<Space style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 						<Space style={{ alignItems: 'center' }}>
-							<div>Thanh toán Lương cơ bản và làm thêm giờ</div>
+							<div>{intl.formatMessage({ id: 'thongtinchi.bangluong.bangluong.title' })}</div>
 						</Space>
 						<Space>
 							<Select
@@ -54,10 +55,10 @@ const BangLuongPage = () => {
 								onChange={(value) => {
 									history.push(`/chi/bang-luong?thang=${value}&nam=${dataNam}`);
 								}}
-								placeholder='Chọn tháng'
+								placeholder={intl.formatMessage({ id: 'thongtinchi.bangluong.chonthang' })}
 								options={Array.from({ length: 12 }, (_, index) => index + 1).map((val) => ({
 									value: val,
-									label: `Tháng ${val}`,
+									label: intl.formatMessage({ id: 'thongtinchi.bangluong.thang' }, { val }),
 								}))}
 							/>
 
@@ -120,14 +121,17 @@ const BangLuongPage = () => {
 
 			<Modal
 				open={visibleModalChamCong}
-				title={`Chi tiết bảng chấm công tháng ${recordChamCong?.thang} năm ${recordChamCong?.nam}`}
+				title={intl.formatMessage(
+					{ id: 'thongtinchi.bangluong.chitietchamcong' },
+					{ thang: recordChamCong?.thang, nam: recordChamCong?.nam },
+				)}
 				onCancel={() => setVisibleModalChamCong(false)}
 				footer={null}
 				width={1000}
 			></Modal>
 
 			<Modal
-				title={'Không duyệt bảng chấm công'}
+				title={intl.formatMessage({ id: 'thongtinchi.bangluong.khongduyetchamcong' })}
 				open={visibleModalDuyet}
 				onCancel={() => setVisibleModalDuyet(false)}
 				footer={null}
@@ -139,16 +143,22 @@ const BangLuongPage = () => {
 						// handleUpdateTrangThai(id ?? '', ETrangThaiDuyetLuong.YEU_CAU_CHINH_SUA, values?.ghiChu);
 					}}
 				>
-					<Form.Item name={'ghiChu'} label={'Ghi chú'} rules={[...rules.required]}>
+					<Form.Item
+						name={'ghiChu'}
+						label={intl.formatMessage({ id: 'thongtinchi.bangluong.ghichu' })}
+						rules={[...rules.required]}
+					>
 						<Input.TextArea rows={3} />
 					</Form.Item>
 
 					<Form.Item>
 						<div style={{ display: 'flex', justifyContent: 'center' }}>
 							<Button style={{ marginRight: 8 }} type={'primary'} htmlType={'submit'}>
-								Lưu
+								{intl.formatMessage({ id: 'thongtinchi.bangluong.luu' })}
 							</Button>
-							<Button onClick={() => setVisibleModalDuyet(false)}>Đóng</Button>
+							<Button onClick={() => setVisibleModalDuyet(false)}>
+								{intl.formatMessage({ id: 'global.button.dong' })}
+							</Button>
 						</div>
 					</Form.Item>
 				</Form>

@@ -4,9 +4,10 @@ import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Col, Form, Modal, Row, Select } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ModalGuiChuyenVien = (props: { onOk: () => void; isKeHoachNam?: boolean }) => {
+	const intl = useIntl();
 	const { onOk, isKeHoachNam } = props;
 	const [form] = Form.useForm();
 	const { record: recKHHĐ, visibleGuiChuyenVien, setVisibleGuiChuyenVien } = useModel('kehoachnam.kehoachhoatdong');
@@ -60,14 +61,18 @@ const ModalGuiChuyenVien = (props: { onOk: () => void; isKeHoachNam?: boolean })
 		<Modal
 			open={visibleGuiChuyenVien}
 			onCancel={() => setVisibleGuiChuyenVien(false)}
-			title='Chọn cán bộ xử lý'
+			title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.choncanboxuly' })}
 			footer={null}
 			destroyOnClose
 		>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]}>
 					<Col xs={24} md={24}>
-						<Form.Item name={['thongTinChuyenVienDuyet', 'ssoId']} label='Cán bộ' rules={[...rules.required]}>
+						<Form.Item
+							name={['thongTinChuyenVienDuyet', 'ssoId']}
+							label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.canbo' })}
+							rules={[...rules.required]}
+						>
 							<SelectAllNhanSu
 								condition={{ maDonViChinh: '08' }}
 								onChange={(val) => {
@@ -79,7 +84,7 @@ const ModalGuiChuyenVien = (props: { onOk: () => void; isKeHoachNam?: boolean })
 									};
 									setTruongPhoDonVi(obj);
 								}}
-								placeholder='Chọn cán bộ'
+								placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.choncanbo' })}
 							/>
 						</Form.Item>
 					</Col>
@@ -88,11 +93,11 @@ const ModalGuiChuyenVien = (props: { onOk: () => void; isKeHoachNam?: boolean })
 							<Form.Item
 								initialValue={ETrangThaiDieuPhoiPhongTaiChinh.CHUA_XU_LY}
 								name='trangThaiDieuPhoiPhongTaiChinh'
-								label='Trạng thái xử lý'
+								label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.trangthaixuly' })}
 								rules={[...rules.required]}
 							>
 								<Select
-									placeholder='Chọn trạng thái'
+									placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.chontrangthai' })}
 									options={Object.values(ETrangThaiDieuPhoiPhongTaiChinh).map((item) => ({
 										label: mapTrangThaiDieuPhoiPhongTaiChinh[item],
 										value: item,
@@ -105,9 +110,11 @@ const ModalGuiChuyenVien = (props: { onOk: () => void; isKeHoachNam?: boolean })
 
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						Xác nhận
+						{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.xacnhan' })}
 					</Button>
-					<Button onClick={() => setVisibleGuiChuyenVien(false)}>Hủy</Button>
+					<Button onClick={() => setVisibleGuiChuyenVien(false)}>
+						{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.huy' })}
+					</Button>
 				</div>
 			</Form>
 		</Modal>
