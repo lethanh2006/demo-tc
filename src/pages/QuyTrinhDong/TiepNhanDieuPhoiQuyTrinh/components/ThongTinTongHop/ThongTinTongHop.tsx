@@ -1,8 +1,8 @@
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 
-import { chiTietDonQuaHan, thongKeDon, thongKeDonQuaHan } from '@/services/QuyTrinhDong/ThongKe/thongke';
-import { useModel } from 'umi';
+import { thongKeDon, thongKeDonQuaHan } from '@/services/QuyTrinhDong/ThongKe/thongke';
+import { useIntl, useModel } from 'umi';
 
 import dayjs from '@/utils/dayjs';
 import { Button, Card, Col, Modal, Row, Spin } from 'antd';
@@ -23,6 +23,7 @@ interface IProps {
 }
 
 const ThongTinTongHop = (props: IProps) => {
+	const intl = useIntl();
 	const { type } = props;
 	const { quyTrinhSelect, maBuoc } = useModel('quytrinh.khaibaoquytrinh');
 	const isMobile = useMediaQuery({ query: '(max-width: 767px)' });
@@ -105,13 +106,13 @@ const ThongTinTongHop = (props: IProps) => {
 
 	const columns: IColumn<any>[] = [
 		{
-			title: 'Tên đơn',
+			title: intl.formatMessage({ id: 'quytrinhdong.tendon' }),
 			dataIndex: 'ten',
 			width: 150,
 			onCell,
 		},
 		{
-			title: 'Số đơn đã tiếp nhận/ tổng',
+			title: intl.formatMessage({ id: 'quytrinhdong.sodontiepnhantong' }),
 			dataIndex: typeBuoc === 'BUOC_HIEN_TAI' ? 'daTiepNhan' : 'buocDaTiepNhan',
 			width: 80,
 			align: 'center',
@@ -168,13 +169,13 @@ const ThongTinTongHop = (props: IProps) => {
 	];
 	const columnsBuoc: IColumn<any>[] = [
 		{
-			title: 'Bước',
+			title: intl.formatMessage({ id: 'quytrinhdong.buoc' }),
 			dataIndex: 'tenBuoc',
 			align: 'center',
 			width: 150,
 		},
 		{
-			title: 'Đã tiếp nhận',
+			title: intl.formatMessage({ id: 'quytrinhdong.datiepnhan' }),
 			dataIndex: 'daTiepNhan',
 			width: 80,
 			align: 'center',
@@ -188,7 +189,7 @@ const ThongTinTongHop = (props: IProps) => {
 			// },
 		},
 		{
-			title: 'Đã tiếp nhận',
+			title: intl.formatMessage({ id: 'quytrinhdong.chuatiepnhan' }),
 			dataIndex: 'chuaTiepNhan',
 			width: 80,
 			align: 'center',
@@ -207,7 +208,7 @@ const ThongTinTongHop = (props: IProps) => {
 		<>
 			<SplitPane split={isMobile ? 'horizontal' : 'vertical'} onChange={handlePaneSizeChange}>
 				<Pane initialSize={paneSize} minSize='10%'>
-					<Card title={'Danh sách dịch vụ'}>
+					<Card title={intl.formatMessage({ id: 'quytrinhdong.danhsachdichvu' })}>
 						<DanhSachQuyTrinh type={type} />
 					</Card>
 				</Pane>
@@ -220,16 +221,28 @@ const ThongTinTongHop = (props: IProps) => {
 										<Col span={24}>
 											<Row gutter={[12, 12]}>
 												<Col xs={24} md={12} lg={12} xl={6} xxl={6}>
-													<BlockSoLuongDon title='Tổng số đơn' data={tongSoDon || []} />
+													<BlockSoLuongDon
+														title={intl.formatMessage({ id: 'quytrinhdong.tongsodon' })}
+														data={tongSoDon || []}
+													/>
 												</Col>
 												<Col xs={24} md={12} lg={12} xl={6} xxl={6}>
-													<BlockSoLuongDon title='Số lượng đơn hôm nay' data={donHomNay || []} />
+													<BlockSoLuongDon
+														title={intl.formatMessage({ id: 'quytrinhdong.soluongdonhomnay' })}
+														data={donHomNay || []}
+													/>
 												</Col>
 												<Col xs={24} md={12} lg={12} xl={6} xxl={6}>
-													<BlockSoLuongDon title='Số lượng đơn tuần này' data={donTuanNay || []} />
+													<BlockSoLuongDon
+														title={intl.formatMessage({ id: 'quytrinhdong.soluongdontuannay' })}
+														data={donTuanNay || []}
+													/>
 												</Col>
 												<Col xs={24} md={12} lg={12} xl={6} xxl={6}>
-													<BlockSoLuongDon title='Số lượng đơn tháng này' data={donThangNay || []} />
+													<BlockSoLuongDon
+														title={intl.formatMessage({ id: 'quytrinhdong.soluongdonthangnay' })}
+														data={donThangNay || []}
+													/>
 												</Col>
 											</Row>
 										</Col>
@@ -288,13 +301,13 @@ const ThongTinTongHop = (props: IProps) => {
 			</SplitPane>
 
 			<Modal
-				title={'Chi tiết'}
+				title={intl.formatMessage({ id: 'quytrinhdong.chitiet' })}
 				open={visibleChiTiet}
 				onCancel={() => setVisibleChiTiet(false)}
 				destroyOnClose
 				footer={
 					<>
-						<Button onClick={() => setVisibleChiTiet(false)}>Đóng</Button>
+						<Button onClick={() => setVisibleChiTiet(false)}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 					</>
 				}
 			>

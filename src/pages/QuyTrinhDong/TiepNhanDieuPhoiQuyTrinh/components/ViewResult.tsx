@@ -1,13 +1,14 @@
 import { Card, Form, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 import type { LoaiHinh } from '@/services/QuyTrinhDong/LoaiHinh/typing';
 import { TrangThaiKhaiBao } from '@/services/QuyTrinhDong/TiepNhanDeuPhoi/constants';
 import FormRender from '../../QuanLyQuyTrinh/components/MauDon/FormRender';
 
 const ViewResult = (props: { danhSachKhaiBao: any }) => {
+	const intl = useIntl();
 	const { danhSachKhaiBao } = props;
 	const { currentFormKhaiBao, current } = useModel('quytrinh.donquytrinh');
 
@@ -23,7 +24,7 @@ const ViewResult = (props: { danhSachKhaiBao: any }) => {
 		<div>
 			<div style={{ marginBottom: 16, display: 'flex' }}>
 				<div style={{ marginRight: 8 }}>
-					<b>Khai báo: </b>
+					<b>{intl.formatMessage({ id: 'quytrinhdong.khaibao' })}: </b>
 					{danhSachKhaiBao?.ten}
 					{danhSachKhaiBao?.ma ? ` (${danhSachKhaiBao?.ma})` : ''}
 				</div>

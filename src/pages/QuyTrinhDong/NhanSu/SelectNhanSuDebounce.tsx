@@ -3,7 +3,7 @@ import { ETrangThaiChinhSuaNhanSu } from '@/services/ToChucNhanSu/constant';
 import { Empty, Select, Spin } from 'antd';
 import _ from 'lodash';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const SelectNhanSuDebounce = (props: {
 	value?: string | string[];
@@ -13,6 +13,7 @@ const SelectNhanSuDebounce = (props: {
 	disabled?: boolean;
 	isView?: boolean;
 }): any => {
+	const intl = useIntl();
 	const { value, onChange, multiple, placeholder } = props;
 	const { danhSach, getModel, setFilters, filters, loading } = useModel('quytrinh.tochucnhansu.nhansu');
 
@@ -53,9 +54,9 @@ const SelectNhanSuDebounce = (props: {
 			onSearch={(val) => searchDebounceSinhVien(val)}
 			notFoundContent={
 				loading ? (
-					<Spin spinning={true} tip='Đang tìm kiếm...' style={{ width: '100%', margin: 10 }} />
+					<Spin spinning={true} tip={intl.formatMessage({ id: 'quytrinhdong.dangtimkiem' })} style={{ width: '100%', margin: 10 }} />
 				) : (
-					<Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description='Không có dữ liệu, hãy thử nhập từ khóa khác!' />
+					<Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={intl.formatMessage({ id: 'quytrinhdong.khongcodulieu_timkhac' })} />
 				)
 			}
 			options={danhSach.map((item) => ({
@@ -65,7 +66,7 @@ const SelectNhanSuDebounce = (props: {
 			}))}
 			showSearch
 			optionFilterProp='label'
-			placeholder={placeholder || 'Chọn cán bộ, giảng viên (tìm kiếm theo tên)'}
+			placeholder={placeholder || intl.formatMessage({ id: 'quytrinhdong.choncabogiangvien' })}
 		/>
 	);
 };

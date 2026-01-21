@@ -7,10 +7,11 @@ import { inputFormat, inputParse } from '@/utils/utils';
 import { Button, Col, Form, InputNumber, Popconfirm, Row, Table } from 'antd';
 import _ from 'lodash';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import HuongDanThanhToan from './HuongDanThanhToan';
 
 const FormThanhToan = (props: { getData?: () => void }) => {
+	const intl = useIntl();
 	const { getData } = props;
 	const { record: recHoaDon } = useModel('quytrinh.taichinh.hoadon');
 	const { danhSach, visibleThanhToan, setVisibleThanhToan, getAllModel } = useModel('quytrinh.taichinh.hoadonchitiet');
@@ -79,40 +80,40 @@ const FormThanhToan = (props: { getData?: () => void }) => {
 
 	const columns: IColumn<HoaDon.IBillItem & { index: number }>[] = [
 		{
-			title: 'Nội dung',
+			title: intl.formatMessage({ id: 'quytrinhdong.noidung' }),
 			dataIndex: 'ten',
 			width: 200,
 		},
 		{
-			title: 'Thành tiền',
+			title: intl.formatMessage({ id: 'quytrinhdong.thanhtien' }),
 			dataIndex: 'amountDue',
 			width: 110,
 			align: 'right',
-			render: (val) => `${inputFormat(val)} VND`,
+			render: (val) => `${inputFormat(val)} ${intl.formatMessage({ id: 'quytrinhdong.vnd' })}`,
 		},
 		{
-			title: 'Ưu đãi',
+			title: intl.formatMessage({ id: 'quytrinhdong.uudai' }),
 			dataIndex: 'amountDiscount',
 			width: 110,
 			align: 'right',
-			render: (val) => `${inputFormat(val ?? 0)} VND`,
+			render: (val) => `${inputFormat(val ?? 0)} ${intl.formatMessage({ id: 'quytrinhdong.vnd' })}`,
 		},
 		{
-			title: 'Đã nộp',
+			title: intl.formatMessage({ id: 'quytrinhdong.danop' }),
 			dataIndex: 'amountPaid',
 			width: 110,
 			align: 'right',
-			render: (val) => `${inputFormat(val)} VND`,
+			render: (val) => `${inputFormat(val)} ${intl.formatMessage({ id: 'quytrinhdong.vnd' })}`,
 		},
 		{
-			title: 'Còn lại',
+			title: intl.formatMessage({ id: 'quytrinhdong.conlai' }),
 			dataIndex: 'amountRemaining',
 			width: 110,
 			align: 'right',
-			render: (val) => `${inputFormat(val)} VND`,
+			render: (val) => `${inputFormat(val)} ${intl.formatMessage({ id: 'quytrinhdong.vnd' })}`,
 		},
 		{
-			title: 'Thanh toán',
+			title: intl.formatMessage({ id: 'quytrinhdong.thanhtoan' }),
 			width: 140,
 			align: 'right',
 			render: (val, rec) => (
@@ -124,8 +125,8 @@ const FormThanhToan = (props: { getData?: () => void }) => {
 						formatter={inputFormat}
 						parser={inputParse}
 						style={{ width: '100%' }}
-						placeholder='Nhập số tiền'
-						addonAfter='VND'
+						placeholder={intl.formatMessage({ id: 'quytrinhdong.nhapsotien' })}
+						addonAfter={intl.formatMessage({ id: 'quytrinhdong.vnd' })}
 						disabled
 					/>
 				</Form.Item>
@@ -138,11 +139,11 @@ const FormThanhToan = (props: { getData?: () => void }) => {
 			<Form layout='vertical' form={form} onFinish={onFinish}>
 				<Row gutter={[12, 12]}>
 					<Col span={24} md={8}>
-						<Form.Item label='Số dư hiện tại'>
+						<Form.Item label={intl.formatMessage({ id: 'quytrinhdong.soduhientai' })}>
 							<InputNumber
 								value={soDuVi?.totalRemain ?? 0}
 								disabled
-								addonAfter='VND'
+								addonAfter={intl.formatMessage({ id: 'quytrinhdong.vnd' })}
 								formatter={inputFormat}
 								style={{ width: '100%' }}
 							/>
@@ -153,7 +154,7 @@ const FormThanhToan = (props: { getData?: () => void }) => {
 				<Row gutter={[12, 8]}>
 					<Col span={24}>
 						<div className='fw500' style={{ marginTop: 12 }}>
-							Danh sách khoản phí
+							{intl.formatMessage({ id: 'quytrinhdong.danhsachkhoanphi' })}
 						</div>
 						<TableStaticData
 							data={dataHienThi}
@@ -162,30 +163,41 @@ const FormThanhToan = (props: { getData?: () => void }) => {
 							size='small'
 							otherProps={{
 								pagination: false,
-								summary: (pageData: HoaDon.IBillItem[]) => {
-									const totalDue = _.sumBy(pageData, (item) => item.amountDue);
+								summary: (pageData: any) => {
+									const totalDue = _.sumBy(pageData, (item: any) => item.amountDue);
 									const totalPaid = _.sumBy(pageData, (item) => item.amountPaid);
 									const totalRemain = _.sumBy(pageData, (item) => item.amountRemaining);
 
 									return (
 										<Table.Summary.Row>
 											<Table.Summary.Cell index={0} colSpan={2}>
-												<b>Tổng</b>
+												<b>{intl.formatMessage({ id: 'quytrinhdong.tong' })}</b>
 											</Table.Summary.Cell>
 											<Table.Summary.Cell align={'right'} index={1}>
-												<b> {inputFormat(totalDue ?? 0)} VND</b>
+												<b>
+													{' '}
+													{inputFormat(totalDue ?? 0)} {intl.formatMessage({ id: 'quytrinhdong.vnd' })}
+												</b>
 											</Table.Summary.Cell>
 											<Table.Summary.Cell align={'right'} index={2}>
-												<b>{inputFormat(totalUuDai ?? 0)} VND</b>
+												<b>
+													{inputFormat(totalUuDai ?? 0)} {intl.formatMessage({ id: 'quytrinhdong.vnd' })}
+												</b>
 											</Table.Summary.Cell>
 											<Table.Summary.Cell align={'right'} index={3}>
-												<b>{inputFormat(totalPaid ?? 0)} VND</b>
+												<b>
+													{inputFormat(totalPaid ?? 0)} {intl.formatMessage({ id: 'quytrinhdong.vnd' })}
+												</b>
 											</Table.Summary.Cell>
 											<Table.Summary.Cell align={'right'} index={4}>
-												<b>{inputFormat(totalRemain ?? 0)} VND</b>
+												<b>
+													{inputFormat(totalRemain ?? 0)} {intl.formatMessage({ id: 'quytrinhdong.vnd' })}
+												</b>
 											</Table.Summary.Cell>
 											<Table.Summary.Cell align={'right'} index={5}>
-												<b>{inputFormat(totalPay ?? 0)} VND</b>
+												<b>
+													{inputFormat(totalPay ?? 0)} {intl.formatMessage({ id: 'quytrinhdong.vnd' })}
+												</b>
 											</Table.Summary.Cell>
 										</Table.Summary.Row>
 									);
@@ -196,7 +208,7 @@ const FormThanhToan = (props: { getData?: () => void }) => {
 
 					<Col span={24}>
 						<div className='fw500' style={{ marginTop: 12 }}>
-							Hình thức thanh toán
+							{intl.formatMessage({ id: 'quytrinhdong.hinhthucthanhtoan' })}
 						</div>
 					</Col>
 					<Col span={24}>
@@ -210,13 +222,16 @@ const FormThanhToan = (props: { getData?: () => void }) => {
 				</Row>
 
 				<div className='form-footer' style={{ marginTop: 18 }}>
-					<Popconfirm title='Xác nhận thanh toán?' onConfirm={() => form.submit()}>
+					<Popconfirm
+						title={intl.formatMessage({ id: 'quytrinhdong.xacnhanthanhtoan' })}
+						onConfirm={() => form.submit()}
+					>
 						<Button loading={formSubmiting} type='primary' htmlType='submit'>
-							Thanh toán
+							{intl.formatMessage({ id: 'quytrinhdong.thanhtoan' })}
 						</Button>
 					</Popconfirm>
 
-					<Button onClick={() => setVisibleThanhToan(false)}>Hủy</Button>
+					<Button onClick={() => setVisibleThanhToan(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</>

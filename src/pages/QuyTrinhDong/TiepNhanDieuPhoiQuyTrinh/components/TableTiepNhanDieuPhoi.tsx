@@ -1,6 +1,6 @@
 import TableBase from '@/components/Table';
 import type { IColumn } from '@/components/Table/typing';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 import View from '@/pages/QuyTrinhDong/QuanLyQuyTrinh/ViewQuyTrinh/components/View';
 import SelectDotKhaiBao from '@/pages/QuyTrinhDong/QuanLyQuyTrinh/components/DotKhaiBao/Select';
@@ -28,6 +28,7 @@ interface IProps {
 	title?: string;
 }
 const TableTiepNhanDieuPhoi = (props: IProps) => {
+	const intl = useIntl();
 	const { type, title } = props;
 	const {
 		getQuyTrinhChuyenVienModel,
@@ -111,7 +112,7 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 		// 	onCell,
 		// },
 		{
-			title: 'Họ và tên',
+			title: intl.formatMessage({ id: 'quytrinhdong.hovaten' }),
 			dataIndex: 'nguoiKhaiBao.ten',
 			width: 150,
 			filterType: 'string',
@@ -128,7 +129,7 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 							style={{ padding: 0 }}
 							type='link'
 						>
-							Chi tiết
+							{intl.formatMessage({ id: 'quytrinhdong.chitiet' })}
 						</Button>
 					</div>
 				);
@@ -136,18 +137,20 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 			// onCell,
 		},
 		{
-			title: 'Mã sinh viên',
+			title: intl.formatMessage({ id: 'quytrinhdong.masinhvien' }),
 			dataIndex: 'nguoiKhaiBao.ma',
 			width: 120,
 			filterType: 'string',
 			align: 'center',
 			render: (val, recordVal) => {
-				return recordVal?.nguoiKhaiBao?.ma ? recordVal?.nguoiKhaiBao?.ma : 'Không có dữ liệu';
+				return recordVal?.nguoiKhaiBao?.ma
+					? recordVal?.nguoiKhaiBao?.ma
+					: intl.formatMessage({ id: 'quytrinhdong.khongcodulieu' });
 			},
 			onCell,
 		},
 		{
-			title: 'Tiến trình',
+			title: intl.formatMessage({ id: 'quytrinhdong.tientrinh' }),
 			dataIndex: 'quyTrinh',
 			width: 180,
 			align: 'center',
@@ -155,14 +158,15 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 				const buocHienTai = recordVal?.danhSachBuocXuLy?.[recordVal?.danhSachBuocXuLy?.length - 1];
 				return (
 					<>
-						Bước {recordVal?.danhSachBuocXuLy?.length}/{val?.danhSachBuocXuLy?.length} : {buocHienTai.ten}
+						{intl.formatMessage({ id: 'quytrinhdong.buoc' })} {recordVal?.danhSachBuocXuLy?.length}/
+						{val?.danhSachBuocXuLy?.length} : {buocHienTai.ten}
 					</>
 				);
 			},
 			onCell,
 		},
 		{
-			title: 'Trạng thái xử lý',
+			title: intl.formatMessage({ id: 'quytrinhdong.trangthaixuly' }),
 			dataIndex: 'trangThaiTiepNhan',
 			width: 200,
 			align: 'center',
@@ -181,13 +185,13 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 			onCell,
 		},
 		{
-			title: 'Trạng thái thanh toán',
+			title: intl.formatMessage({ id: 'quytrinhdong.trangthaithanhtoan' }),
 			dataIndex: 'trangThaiThanhToan',
 			width: 200,
 			align: 'center',
 			render: (val: EMaTrangThaiThanhToan) => (
 				<Tag color={EMauTrangThaiThanhToanTable?.[val] ?? 'gray'}>
-					{val ? ETrangThaiThanhToan[val] : 'Dịch vụ không tính phí'}
+					{val ? ETrangThaiThanhToan[val] : intl.formatMessage({ id: 'quytrinhdong.dichvukhongtinhphi' })}
 				</Tag>
 			),
 			onCell,
@@ -206,18 +210,22 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 		// 	onCell,
 		// },
 		{
-			title: !isTabTraKetQua ? 'Hạn xử lý' : 'Ngày hẹn trả kết quả',
+			title: !isTabTraKetQua
+				? intl.formatMessage({ id: 'quytrinhdong.hanxuly' })
+				: intl.formatMessage({ id: 'quytrinhdong.ngayhentraketqua' }),
 			width: 120,
 			align: 'center',
 			render: (val, recordVal) => {
 				const buocHienTai = recordVal?.danhSachBuocXuLy?.[recordVal?.danhSachBuocXuLy?.length - 1];
 				const thoiGianTemp = isTabTraKetQua ? recordVal?.ngayHenTraKetQua : buocHienTai?.hanCuoiTiepNhan;
-				return thoiGianTemp ? dayjs(thoiGianTemp).format('DD/MM/YYYY') : 'Không có dữ liệu';
+				return thoiGianTemp
+					? dayjs(thoiGianTemp).format('DD/MM/YYYY')
+					: intl.formatMessage({ id: 'quytrinhdong.khongcodulieu' });
 			},
 			onCell,
 		},
 		{
-			title: 'Người trả kết quả',
+			title: intl.formatMessage({ id: 'quytrinhdong.nguoitraketqua' }),
 			width: 140,
 			align: 'center',
 			hide: !condition?.daTraKetQua === true,
@@ -226,13 +234,13 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 					{recordVal?.hoTenNguoiTraKetQua} (
 					{recordVal?.thoiGianTraKetQua
 						? dayjs(recordVal?.thoiGianTraKetQua).format('HH:mm DD/MM/YYYY')
-						: 'Không có dữ liệu về thời gian trả kết quả'}
+						: intl.formatMessage({ id: 'quytrinhdong.thoigiantraketqua' })}
 					)
 				</div>
 			),
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'quytrinhdong.thaotac' }),
 			align: 'center',
 			width: 100,
 			fixed: 'right',
@@ -260,7 +268,7 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 						: formTiepNhan;
 				return (
 					<>
-						<Tooltip title='Xem chi tiết'>
+						<Tooltip title={intl.formatMessage({ id: 'quytrinhdong.xemchitiet' })}>
 							<Button
 								onClick={() => {
 									setCurrentRecord(recordVal);
@@ -273,7 +281,11 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 							/>
 						</Tooltip>
 						{recordVal.idHoaDon && (
-							<Tooltip title={<div style={{ maxWidth: 100 }}>Thông tin thanh toán</div>}>
+							<Tooltip
+								title={
+									<div style={{ maxWidth: 100 }}>{intl.formatMessage({ id: 'quytrinhdong.thongtinthanhtoan' })}</div>
+								}
+							>
 								<Button
 									onClick={() => {
 										getByIdModel(recordVal.idHoaDon);
@@ -285,7 +297,7 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 							</Tooltip>
 						)}
 						{(formKhai?.fileId || formTiepNhan?.fileId) && (
-							<Tooltip title='Xuất mẫu đơn'>
+							<Tooltip title={intl.formatMessage({ id: 'quytrinhdong.xuatmaudon' })}>
 								<Dropdown
 									overlay={
 										<Menu
@@ -295,8 +307,14 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 												else exportMauTraKetQuaTheoBuocModel(recordVal._id, buocFinal?.ma ?? '', formFinal?.ten ?? '');
 											}}
 										>
-											{formKhai?.fileId && <Menu.Item key={'MAU_DON'}>Mẫu đơn</Menu.Item>}
-											{formFinal?.fileId && <Menu.Item key={'MAU_TRA_KET_QUA'}>Mẫu trả kết quả</Menu.Item>}
+											{formKhai?.fileId && (
+												<Menu.Item key={'MAU_DON'}>{intl.formatMessage({ id: 'quytrinhdong.maudon' })}</Menu.Item>
+											)}
+											{formFinal?.fileId && (
+												<Menu.Item key={'MAU_TRA_KET_QUA'}>
+													{intl.formatMessage({ id: 'quytrinhdong.mautraketqua' })}
+												</Menu.Item>
+											)}
 										</Menu>
 									}
 									placement='bottomLeft'
@@ -308,7 +326,9 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 						{buocHienTai?.laBuocCuoi &&
 							recordVal?.daTraKetQua === false &&
 							buocHienTai?.trangThaiTiepNhan === TrangThaiTiepNhan.DA_DUYET && (
-								<Tooltip title={<div style={{ maxWidth: 100 }}>Trả kết quả</div>}>
+								<Tooltip
+									title={<div style={{ maxWidth: 100 }}>{intl.formatMessage({ id: 'quytrinhdong.traketqua' })}</div>}
+								>
 									<Button
 										loading={loading}
 										onClick={() => {
@@ -348,7 +368,7 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 										setVisibleTiepNhanNhieuDon(true);
 									}}
 								>
-									Tiếp nhận nhiều đơn
+									{intl.formatMessage({ id: 'quytrinhdong.tiepnhannhieudon' })}
 								</Button>
 							)}
 						</div>
@@ -406,7 +426,7 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 						/> */}
 						<Select
 							size={'small'}
-							placeholder={'Chọn trạng thái'}
+							placeholder={intl.formatMessage({ id: 'quytrinhdong.chontrangthai' })}
 							style={{ width: 220 }}
 							allowClear
 							onChange={(val) => {
@@ -434,7 +454,10 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 								});
 							}}
 							format={'DD/MM/YYYY'}
-							placeholder={['Từ ngày', 'đến ngày']}
+							placeholder={[
+								intl.formatMessage({ id: 'quytrinhdong.tungay' }),
+								intl.formatMessage({ id: 'quytrinhdong.denngay' }),
+							]}
 						/>
 					</>,
 				]}
@@ -447,14 +470,22 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 							...condition,
 							danhSachBuocXuLy: [ELoaiTinhTrangDon.CAN_XU_LY, ELoaiTinhTrangDon.TAT_CA].includes(val)
 								? undefined
-								: { $elemMatch: { laBuocCuoi: true, trangThaiTiepNhan: TrangThaiTiepNhan.DA_DUYET } },
+								: ({ $elemMatch: { laBuocCuoi: true, trangThaiTiepNhan: TrangThaiTiepNhan.DA_DUYET } } as any),
 							daTraKetQua: [ELoaiTinhTrangDon.CAN_XU_LY, ELoaiTinhTrangDon.TAT_CA].includes(val)
 								? undefined
 								: val === ELoaiTinhTrangDon.DA_TRA_KET_QUA,
 						});
 					}}
 				>
-					{Object.values(ELoaiTinhTrangDon)?.map((val) => <Tabs.TabPane tab={val} key={val} />)}
+					{Object.values(ELoaiTinhTrangDon)?.map((val) => {
+						const mapTab: any = {
+							[ELoaiTinhTrangDon.TAT_CA]: 'quytrinhdong.tatca',
+							[ELoaiTinhTrangDon.CAN_XU_LY]: 'quytrinhdong.canxuly',
+							[ELoaiTinhTrangDon.CHUA_TRA_KET_QUA]: 'quytrinhdong.chuatraketqua',
+							[ELoaiTinhTrangDon.DA_TRA_KET_QUA]: 'quytrinhdong.datraketqua',
+						};
+						return <Tabs.TabPane tab={intl.formatMessage({ id: mapTab[val] })} key={val} />;
+					})}
 				</Tabs>
 			</TableBase>
 			<Modal
@@ -476,7 +507,7 @@ const TableTiepNhanDieuPhoi = (props: IProps) => {
 				)}
 			</Modal>
 			<Modal
-				title={'Tiếp nhận nhiều đơn'}
+				title={intl.formatMessage({ id: 'quytrinhdong.tiepnhannhieudon' })}
 				open={visibleTiepNhanNhieuDon}
 				onCancel={() => setVisibleTiepNhanNhieuDon(false)}
 				width={800}

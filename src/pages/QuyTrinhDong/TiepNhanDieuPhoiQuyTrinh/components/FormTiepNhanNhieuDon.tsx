@@ -1,7 +1,7 @@
 import { Button, Col, Form, Input, message, Modal, Row, Select, Spin, Tooltip } from 'antd';
 
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
@@ -16,6 +16,7 @@ import { nanoid } from 'nanoid';
 import ImportExcel from '../../ImportExcel';
 const { TextArea } = Input;
 const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
+	const intl = useIntl();
 	const { handleCancel } = props;
 	const { danhSach } = useModel('quytrinh.quanlyquytrinh');
 	const [curentQuyTrinhSelect, setCurentQuyTrinhSelect] = useState<QuyTrinh.IRecord>();
@@ -31,7 +32,7 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 	const onFinish = async (values: any) => {
 		try {
 			if (dataDanhSachThamChieu?.length < 1) {
-				message.warning('Vui lòng thêm danh sách tham chiếu đơn');
+				message.warning(intl.formatMessage({ id: 'quytrinhdong.vulongthemdanhsach' }));
 				return;
 			}
 			setLoadingDuyet(true);
@@ -41,7 +42,7 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 			};
 			const res = await chuyenVienTiepNhanImport(payload);
 			if (res) {
-				message.success('Tiếp nhận thành công');
+				message.success(intl.formatMessage({ id: 'quytrinhdong.tiepnhanthanhcong' }));
 				handleCancel();
 			}
 		} catch (e) {
@@ -52,18 +53,18 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 	};
 	const columns: IColumn<any>[] = [
 		{
-			title: 'Tên',
+			title: intl.formatMessage({ id: 'quytrinhdong.ten' }),
 			dataIndex: 'ten',
 			width: 150,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'quytrinhdong.thaotac' }),
 			width: 150,
 			align: 'center',
 			render: (recordVal) => {
 				return (
 					<>
-						<Tooltip title='Chỉnh sửa'>
+						<Tooltip title={intl.formatMessage({ id: 'global.button.chinhsua' })}>
 							<Button
 								onClick={() => {
 									setRecordThamChieu(recordVal);
@@ -75,7 +76,7 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 								icon={<EditOutlined />}
 							/>
 						</Tooltip>
-						<Tooltip title='Xoá'>
+						<Tooltip title={intl.formatMessage({ id: 'global.button.xoa' })}>
 							<Button
 								onClick={() => {
 									if (dataDanhSachThamChieu) {
@@ -119,7 +120,11 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 				<Form layout={'vertical'} onFinish={onFinish}>
 					<Row>
 						<Col span={24}>
-							<Form.Item name={'quyTrinhId'} label={'Quy trình'} rules={[...rules.required]}>
+							<Form.Item
+								name={'quyTrinhId'}
+								label={intl.formatMessage({ id: 'quytrinhdong.quytrinh' })}
+								rules={[...rules.required]}
+							>
 								<SelectQuyTrinh
 									allowClear
 									onChange={(val: any) => {
@@ -130,9 +135,13 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 							</Form.Item>
 						</Col>
 						<Col span={24}>
-							<Form.Item name={'maBuoc'} label={'Bước'} rules={[...rules.required]}>
+							<Form.Item
+								name={'maBuoc'}
+								label={intl.formatMessage({ id: 'quytrinhdong.buoc' })}
+								rules={[...rules.required]}
+							>
 								<Select
-									placeholder={'Chọn bước'}
+									placeholder={intl.formatMessage({ id: 'quytrinhdong.chonbuoc' })}
 									style={{ width: '100%' }}
 									allowClear
 									onChange={(val) => {
@@ -145,7 +154,7 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 										//   maBuoc: val,
 										// });
 									}}
-									notFoundContent={'Vui lòng chọn quy trình trước'}
+									notFoundContent={intl.formatMessage({ id: 'quytrinhdong.vulongchonquytrinh' })}
 									options={curentQuyTrinhSelect?.danhSachBuocXuLy?.map((val) => {
 										return {
 											value: val?.ma,
@@ -156,9 +165,13 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 							</Form.Item>
 						</Col>
 						<Col span={24}>
-							<Form.Item name={'trangThaiTiepNhan'} label={'Kết quả tiếp nhận'} rules={[...rules.required]}>
+							<Form.Item
+								name={'trangThaiTiepNhan'}
+								label={intl.formatMessage({ id: 'quytrinhdong.ketquatiepnhan' })}
+								rules={[...rules.required]}
+							>
 								<Select
-									placeholder={'Chọn trạng thái'}
+									placeholder={intl.formatMessage({ id: 'quytrinhdong.chontrangthai' })}
 									style={{ width: '100%' }}
 									allowClear
 									onChange={(val) => {
@@ -176,7 +189,7 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 						{currentTypeDuyet === TrangThaiTiepNhanDon.DUYET && (
 							<Col span={24}>
 								<Form.Item
-									label={'Văn bản đính kèm'}
+									label={intl.formatMessage({ id: 'quytrinhdong.vanbandinhkem' })}
 									name={'maVanBan'}
 									rules={currentTypeDuyet !== TrangThaiTiepNhanDon.DUYET ? [...rules.required] : []}
 								>
@@ -185,12 +198,12 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 							</Col>
 						)}
 						<Col span={24}>
-							<Form.Item name={'ghiChu'} label={'Ghi chú'}>
-								<TextArea rows={4} placeholder={'Nhập ghi chú'} />
+							<Form.Item name={'ghiChu'} label={intl.formatMessage({ id: 'quytrinhdong.ghichu' })}>
+								<TextArea rows={4} placeholder={intl.formatMessage({ id: 'quytrinhdong.nhapghichu' })} />
 							</Form.Item>
 						</Col>
 						<Col span={24}>
-							<Form.Item name={'quyTrinhId'} label={'Danh sách tham chiếu đơn'}>
+							<Form.Item name={'quyTrinhId'} label={intl.formatMessage({ id: 'quytrinhdong.danhsachthamchieudon' })}>
 								<TableStaticData
 									setShowEdit={() => {
 										setVisbleThamChieu(true);
@@ -205,15 +218,19 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 											setImportExcelType('MaThanToan');
 										}}
 									>
-										Nhập dữ liệu
+										{intl.formatMessage({ id: 'global.button.nhapdulieu' })}
 									</Button>
 								</TableStaticData>
 							</Form.Item>
 						</Col>
 						<Col span={24}>
-							<Form.Item name={'maTruongThamChieu'} label={'Trường thông tin tham chiếu'} rules={[...rules.required]}>
+							<Form.Item
+								name={'maTruongThamChieu'}
+								label={intl.formatMessage({ id: 'quytrinhdong.truongthongtinthamchieu' })}
+								rules={[...rules.required]}
+							>
 								<Select
-									placeholder={'Chọn trường thông tin'}
+									placeholder={intl.formatMessage({ id: 'quytrinhdong.chontruongthongtin' })}
 									style={{ width: '100%' }}
 									allowClear
 									onChange={(val) => {
@@ -222,7 +239,7 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 										//   maBuoc: val,
 										// });
 									}}
-									notFoundContent={'Vui lòng chọn bước'}
+									notFoundContent={intl.formatMessage({ id: 'quytrinhdong.vulongchonbuoc' })}
 									options={curentQuyTrinhSelect?.danhSachFormKhaiBao
 										?.find((item) => item?.ma === maFormKhaiBaoSelect)
 										?.cauHinhLoaiHinh?.map((val) => {
@@ -238,14 +255,14 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 							<Form.Item>
 								<div style={{ display: 'flex', justifyContent: 'center' }}>
 									<Button style={{ marginRight: 8 }} type={'primary'} htmlType={'submit'}>
-										Tiếp nhận
+										{intl.formatMessage({ id: 'quytrinhdong.tiepnhan' })}
 									</Button>
 									<Button
 										onClick={() => {
 											handleCancel();
 										}}
 									>
-										Đóng
+										{intl.formatMessage({ id: 'global.button.dong' })}
 									</Button>
 								</div>
 							</Form.Item>
@@ -255,7 +272,7 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 			</Spin>
 
 			<Modal
-				title={'Thêm mới'}
+				title={intl.formatMessage({ id: 'global.button.themmoi' })}
 				open={visibleThamChieu}
 				onCancel={() => setVisbleThamChieu(false)}
 				width={800}
@@ -297,15 +314,17 @@ const FormTiepNhanNhieuDon = (props: { handleCancel: () => void }) => {
 					}}
 					initialValues={editThamChieu ? recordThamChieu : undefined}
 				>
-					<Form.Item label={'Tên'} name={'ten'}>
-						<Input placeholder={'Nhập tên'} />
+					<Form.Item label={intl.formatMessage({ id: 'quytrinhdong.ten' })} name={'ten'}>
+						<Input placeholder={intl.formatMessage({ id: 'quytrinhdong.nhapten' })} />
 					</Form.Item>
 					<Form.Item>
 						<div style={{ display: 'flex', justifyContent: 'center' }}>
 							<Button style={{ marginRight: 8 }} type={'primary'} htmlType={'submit'}>
-								Thêm mới
+								{intl.formatMessage({ id: 'global.button.themmoi' })}
 							</Button>
-							<Button onClick={() => setVisbleThamChieu(false)}>Đóng</Button>
+							<Button onClick={() => setVisbleThamChieu(false)}>
+								{intl.formatMessage({ id: 'global.button.dong' })}
+							</Button>
 						</div>
 					</Form.Item>
 				</Form>

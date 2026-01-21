@@ -35,7 +35,7 @@ import {
 } from 'antd';
 import _ from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FormTable from './FormTable';
 import ViewRender from './ViewRender';
 
@@ -45,17 +45,18 @@ const FormRender = (props: {
 	form?: FormInstance;
 	danhSachCauHinh?: LoaiHinh.Cot[];
 }) => {
+	const intl = useIntl();
 	const { cauHinh, form } = props;
 	const [visibleFormTable, setVisibleFormTable] = useState<boolean>(false);
 	const [editFormTable, setEditFormTable] = useState<boolean>(false);
 	const [recordTable, setRecordTable] = useState<any>({});
 
-	const { danhSach } = useModel('quytrinh.danhmuc');
-	const { record: recordLoaiHinh } = useModel('quytrinh.loaihinh');
-	const { recordQuyTrinhForm, setRecordQuyTrinhForm } = useModel('quytrinh.quanlyquytrinh');
-	const { dataQuyTrinh, editFormKhaiBao } = useModel('quytrinh.khaibaoquytrinh');
-	const { danhSach: danhSachNhanSu, getModel: getCanBo } = useModel('tochucnhansu.nhansu');
-	const { danhSach: danhSachSinhVien, getModel: getSinhVien } = useModel('sinhvien.sinhvien');
+	const { danhSach } = useModel('quytrinh.danhmuc' as any);
+	const { record: recordLoaiHinh } = useModel('quytrinh.loaihinh' as any);
+	const { recordQuyTrinhForm, setRecordQuyTrinhForm } = useModel('quytrinh.quanlyquytrinh' as any);
+	const { dataQuyTrinh, editFormKhaiBao } = useModel('quytrinh.khaibaoquytrinh' as any);
+	const { danhSach: danhSachNhanSu, getModel: getCanBo } = useModel('tochucnhansu.nhansu' as any);
+	const { danhSach: danhSachSinhVien, getModel: getSinhVien } = useModel('sinhvien.sinhvien' as any);
 	let component = <div />;
 	let rule: any[] = [...rules.required];
 
@@ -65,14 +66,14 @@ const FormRender = (props: {
 
 	const cauHinhLoaiHinh = props?.danhSachCauHinh || recordLoaiHinh?.cauHinhLoaiHinh;
 
-	const listCauHinhPhuThuocDuLieu = cauHinhLoaiHinh?.filter((item) => item.layDuLieuTu === cauHinh.ma);
+	const listCauHinhPhuThuocDuLieu = cauHinhLoaiHinh?.filter((item: any) => item.layDuLieuTu === cauHinh.ma);
 
 	const onChangeNhanSu: any = async (val: string, type: 'SV' | 'CB') => {
 		if (!val) return;
 		let recNhanSu: any =
 			type === 'CB'
-				? danhSachNhanSu.find((item) => item.ssoId === val)
-				: danhSachSinhVien.find((item) => item.ssoId === val);
+				? (danhSachNhanSu as any[]).find((item: any) => item.ssoId === val)
+				: (danhSachSinhVien as any[]).find((item: any) => item.ssoId === val);
 		if (!recNhanSu) {
 			const getData: any = type === 'CB' ? getCanBo : getSinhVien;
 			const danhSachTemp: any[] = await getData(
@@ -93,11 +94,11 @@ const FormRender = (props: {
 		}
 		if (props.form && listCauHinhPhuThuocDuLieu?.length) {
 			const objDuLieuPhuThuoc: any = {};
-			listCauHinhPhuThuocDuLieu.map((item) => {
+			listCauHinhPhuThuocDuLieu.map((item: any) => {
 				if (item.truongLayDuLieu.includes('||')) {
 					let value: any;
 					const arrKey = item.truongLayDuLieu.split('||');
-					arrKey.map((ele) => {
+					arrKey.map((ele: any) => {
 						const valueTemp = _.get(recNhanSu, ele, undefined);
 						if (!value && valueTemp) {
 							value = valueTemp;
@@ -112,6 +113,10 @@ const FormRender = (props: {
 			});
 			props.form.setFieldsValue(objDuLieuPhuThuoc);
 		}
+	};
+
+	const onChangeNhanSuTable = (val: string, type: 'SV' | 'CB') => {
+		onChangeNhanSu(val, type);
 	};
 
 	// const handleRenderDefaultValue = async (type: LoaiDefaultValue) => {
@@ -140,7 +145,7 @@ const FormRender = (props: {
 					[cauHinh.kieuDuLieu !== EKieuDuLieu.TABLE ? cauHinh.ma : `table||${cauHinh.ma}`]: cauHinh?.customDefaultValue,
 				});
 			} else if (cauHinh?.loaiDefaultValue === LoaiDefaultValue.LAY_TU_KHAI_BAO && !editFormKhaiBao) {
-				const khaiBao = dataQuyTrinh?.danhSachKhaiBao.find((item) => item.ma === cauHinh.maFormLayDefaultValue)
+				const khaiBao = dataQuyTrinh?.danhSachKhaiBao.find((item: any) => item.ma === cauHinh.maFormLayDefaultValue)
 					?.thongTinKhaiBao?.[cauHinh.maFieldLayDefaultValue]?.value;
 				if (cauHinh.kieuDuLieu !== EKieuDuLieu.TABLE) {
 					// const isDate = cauHinh.kieuDuLieu === EKieuDuLieu.DATE;
@@ -191,8 +196,8 @@ const FormRender = (props: {
 				<Radio.Group
 					disabled={cauHinh?.readonly}
 					options={[
-						{ value: true, label: 'Có' },
-						{ value: false, label: 'Không' },
+						{ value: true, label: intl.formatMessage({ id: 'quytrinhdong.co' }) },
+						{ value: false, label: intl.formatMessage({ id: 'quytrinhdong.khong' }) },
 					]}
 				/>
 			);
@@ -205,9 +210,9 @@ const FormRender = (props: {
 					<Select
 						mode={'multiple'}
 						allowClear
-						placeholder='Chọn giá trị'
+						placeholder={intl.formatMessage({ id: 'quytrinhdong.chongiatri' })}
 						options={danhSach
-							.find((item) => item.maDanhMuc === cauHinh.maDanhMuc)
+							.find((item: any) => item.maDanhMuc === cauHinh.maDanhMuc)
 							?.danhSachGiaTri.map((item: { value: string }) => ({ value: item.value, label: item.value }))}
 					/>
 				);
@@ -215,9 +220,9 @@ const FormRender = (props: {
 				component = (
 					<AutoComplete
 						allowClear
-						placeholder='Chọn giá trị'
+						placeholder={intl.formatMessage({ id: 'quytrinhdong.chongiatri' })}
 						options={danhSach
-							.find((item) => item.maDanhMuc === cauHinh.maDanhMuc)
+							.find((item: any) => item.maDanhMuc === cauHinh.maDanhMuc)
 							?.danhSachGiaTri.map((item: { value: string }) => ({ value: item.value, label: item.value }))}
 					/>
 				);
@@ -233,7 +238,7 @@ const FormRender = (props: {
 					disabled={cauHinh?.readonly}
 					formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
 					style={{ width: '100%' }}
-					placeholder='Nhập giá trị'
+					placeholder={intl.formatMessage({ id: 'quytrinhdong.nhapgiatri' })}
 				/>
 			);
 			rule = [
@@ -245,7 +250,11 @@ const FormRender = (props: {
 			component = cauHinh.laDangMang ? (
 				<Select disabled={cauHinh?.readonly} mode='tags' placeholder={cauHinh.ten} />
 			) : (
-				<InputNumber disabled={cauHinh?.readonly} style={{ width: '100%' }} placeholder='Nhập giá trị' />
+				<InputNumber
+					disabled={cauHinh?.readonly}
+					style={{ width: '100%' }}
+					placeholder={intl.formatMessage({ id: 'quytrinhdong.nhapgiatri' })}
+				/>
 			);
 			rule = [
 				...(cauHinh.laDangMang ? rules.arrNumber(1000000000, 0) : []),
@@ -311,7 +320,7 @@ const FormRender = (props: {
 				?.filter((item) =>
 					cauHinh?.danhSachCotHienThi?.length ? cauHinh?.danhSachCotHienThi?.includes(item.ma) : item,
 				)
-				?.map((item) => {
+				?.map((item: any) => {
 					columns.push({
 						title: item.ten,
 						dataIndex: item.ma,
@@ -324,13 +333,13 @@ const FormRender = (props: {
 					});
 				});
 			columns.push({
-				title: 'Thao tác',
+				title: intl.formatMessage({ id: 'quytrinhdong.thaotac' }),
 				align: 'center',
 				width: 60,
 				fixed: 'right',
 				render: (rec: any) => (
 					<>
-						<Tooltip title='Chỉnh sửa'>
+						<Tooltip title={intl.formatMessage({ id: 'global.button.chinhsua' })}>
 							<Button
 								disabled={cauHinh?.readonly}
 								size='small'
@@ -344,7 +353,7 @@ const FormRender = (props: {
 							/>
 						</Tooltip>
 
-						<Tooltip title='Xóa'>
+						<Tooltip title={intl.formatMessage({ id: 'quytrinhdong.xoatruong' })}>
 							<Popconfirm
 								disabled={cauHinh?.readonly}
 								onConfirm={() => {
@@ -360,7 +369,7 @@ const FormRender = (props: {
 										});
 									}
 								}}
-								title='Bạn có chắc chắn muốn xóa lớp này khỏi danh sách đăng ký sinh viên?'
+								title={intl.formatMessage({ id: 'quytrinhdong.xacnhanxoa' })}
 								placement='topRight'
 							>
 								<Button disabled={cauHinh?.readonly} size='small' danger type='link' icon={<DeleteOutlined />} />
@@ -377,7 +386,7 @@ const FormRender = (props: {
 								if (!recordQuyTrinhForm?.thongTinKhaiBao?.[cauHinh.ma]?.length) callback('');
 								callback();
 							},
-							message: 'Bắt buộc',
+							message: intl.formatMessage({ id: 'quytrinhdong.batbuoc' }),
 							required: true,
 						},
 					]
@@ -397,7 +406,7 @@ const FormRender = (props: {
 								setEditFormTable(false);
 							}}
 						>
-							Thêm mới
+							{intl.formatMessage({ id: 'global.button.themmoi' })}
 						</Button>
 					</Space>
 
@@ -415,7 +424,11 @@ const FormRender = (props: {
 						destroyOnClose
 						width={700}
 						footer={false}
-						title={`${editFormTable ? 'Chỉnh sửa' : 'Thêm mới'} ${cauHinh.ten}`}
+						title={`${
+							editFormTable
+								? intl.formatMessage({ id: 'global.button.chinhsua' })
+								: intl.formatMessage({ id: 'global.button.themmoi' })
+						} ${cauHinh.ten}`}
 						open={visibleFormTable}
 						onCancel={onCancelFormTable}
 					>
@@ -475,14 +488,18 @@ const FormRender = (props: {
 			</Col>
 			{truongThongTinTinh && truongThongTinTinh.loaiTruongThongTinTinh === ELoaiTruongThongTinTinh.VAI_TRO && (
 				<Col xs={24} sm={24} md={truongThongTinTinh?.colspan ? +truongThongTinTinh.colspan : undefined}>
-					<Form.Item name='vaiTro' label={truongThongTinTinh?.label ?? 'Vai trò'} rules={[...rules.required]}>
+					<Form.Item
+						name='vaiTro'
+						label={truongThongTinTinh?.label ?? intl.formatMessage({ id: 'quytrinhdong.vaitro' })}
+						rules={[...rules.required]}
+					>
 						<Select
 							options={recordLoaiHinh?.danhSachVaiTroThanhVienKhaDung?.map((item: any) => ({
 								label: item,
 								value: item,
 							}))}
 							mode='multiple'
-							placeholder='Vai trò'
+							placeholder={intl.formatMessage({ id: 'quytrinhdong.vaitro' })}
 						/>
 					</Form.Item>
 				</Col>
@@ -505,7 +522,10 @@ const FormRender = (props: {
 											? 'MM/YYYY'
 											: 'DD/MM/YYYY'
 								}
-								placeholder={['Từ', 'đến']}
+								placeholder={[
+									intl.formatMessage({ id: 'quytrinhdong.tungay' }),
+									intl.formatMessage({ id: 'quytrinhdong.denngay' }),
+								]}
 								picker={
 									recordLoaiHinh?.loaiThoiGianThucHien === ELoaiThoiGianThucHien.NAM
 										? 'year'
@@ -540,7 +560,7 @@ const FormRender = (props: {
 											? 'month'
 											: 'date'
 								}
-								placeholder={'Chọn thời gian'}
+								placeholder={intl.formatMessage({ id: 'quytrinhdong.chonthoigian' })}
 							/>
 						</Form.Item>
 					</Col>
@@ -549,14 +569,23 @@ const FormRender = (props: {
 				truongThongTinTinh.loaiTruongThongTinTinh === ELoaiTruongThongTinTinh.DANH_SACH_THANH_VIEN && (
 					<>
 						<Col xs={24} sm={24} md={24}>
-							<Form.Item name='soLuongThanhVien' label='Số lượng thành viên' rules={[...rules.required]}>
-								<InputNumber style={{ width: '100%' }} min={1} max={100} placeholder='Số lượng thành viên' />
+							<Form.Item
+								name='soLuongThanhVien'
+								label={intl.formatMessage({ id: 'quytrinhdong.soluongthanhvien' })}
+								rules={[...rules.required]}
+							>
+								<InputNumber
+									style={{ width: '100%' }}
+									min={1}
+									max={100}
+									placeholder={intl.formatMessage({ id: 'quytrinhdong.soluongthanhvien' })}
+								/>
 							</Form.Item>
 						</Col>
 
 						<Col span={24}>
 							<div className='ant-descriptions-title' style={{ marginBottom: 12 }}>
-								{truongThongTinTinh?.label ?? 'Danh sách thành viên'}
+								{truongThongTinTinh?.label ?? intl.formatMessage({ id: 'quytrinhdong.danhsachthanhvien' })}
 							</div>
 							{/*<TableThanhVien mode='edit' />*/}
 						</Col>

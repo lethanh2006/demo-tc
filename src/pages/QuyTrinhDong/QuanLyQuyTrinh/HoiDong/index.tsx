@@ -5,11 +5,12 @@ import dayjs from '@/utils/dayjs';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Modal, Popconfirm, Tooltip } from 'antd';
 import { useCallback, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FormHoiDong from './components/Form';
 import TableThanhVien from './components/TableThanhVien';
 
 const QuanLyHoiDong = () => {
+	const intl = useIntl();
 	const { getModel, page, limit, condition, deleteModel, setRecord, setEdit, setVisibleForm } =
 		useModel('quytrinh.hoidong');
 	const { record: recordQuyTrinh } = useModel('quytrinh.quanlyquytrinh');
@@ -22,13 +23,13 @@ const QuanLyHoiDong = () => {
 
 	const columns: IColumn<HoiDong.IRecord>[] = [
 		{
-			title: 'Tên hội đồng',
+			title: intl.formatMessage({ id: 'quytrinhdong.tenhoidong' }),
 			dataIndex: 'ten',
 			width: 150,
 			filterType: 'string',
 		},
 		{
-			title: 'Thời gian',
+			title: intl.formatMessage({ id: 'quytrinhdong.thoigian' }),
 			width: 150,
 			render: (record: HoiDong.IRecord) => (
 				<div>
@@ -37,7 +38,7 @@ const QuanLyHoiDong = () => {
 			),
 		},
 		{
-			title: 'Danh sách thành viên',
+			title: intl.formatMessage({ id: 'quytrinhdong.danhsachthanhvien' }),
 			width: 150,
 			align: 'center',
 			render: (record: HoiDong.IRecord) => (
@@ -48,25 +49,25 @@ const QuanLyHoiDong = () => {
 					}}
 					type='link'
 				>
-					{record.danhSachThanhVien.length} thành viên
+					{record.danhSachThanhVien.length} {intl.formatMessage({ id: 'quytrinhdong.thanhvien' })}
 				</Button>
 			),
 		},
 		{
-			title: 'Bước',
+			title: intl.formatMessage({ id: 'quytrinhdong.buoc' }),
 			width: 200,
 			align: 'center',
 			render: (record: HoiDong.IRecord) =>
 				recordQuyTrinh?.danhSachBuocXuLy?.find((item) => item.ma === record.maBuoc)?.ten,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'quytrinhdong.thaotac' }),
 			align: 'center',
 			width: 120,
 			fixed: 'right',
 			render: (rec: HoiDong.IRecord) => (
 				<>
-					<Tooltip title='Chỉnh sửa'>
+					<Tooltip title={intl.formatMessage({ id: 'global.button.chinhsua' })}>
 						<Button
 							onClick={() => {
 								setRecord(rec);
@@ -77,10 +78,10 @@ const QuanLyHoiDong = () => {
 							icon={<EditOutlined />}
 						/>
 					</Tooltip>
-					<Tooltip title='Xóa'>
+					<Tooltip title={intl.formatMessage({ id: 'global.button.xoa' })}>
 						<Popconfirm
 							onConfirm={() => deleteModel(rec._id ?? '', getModel)}
-							title='Bạn có chắc chắn muốn xóa?'
+							title={intl.formatMessage({ id: 'quytrinhdong.xacnhanxoa' })}
 							placement='topLeft'
 						>
 							<Button danger type='link' icon={<DeleteOutlined />} />
@@ -93,7 +94,7 @@ const QuanLyHoiDong = () => {
 	return (
 		<>
 			<TableBase
-				title={'Danh sách hội đồng'}
+				title={intl.formatMessage({ id: 'quytrinhdong.danhsachhoidong' })}
 				modelName={'quytrinh.hoidong'}
 				columns={columns}
 				dependencies={[page, limit, condition]}
@@ -104,10 +105,10 @@ const QuanLyHoiDong = () => {
 			/>
 			<Modal
 				width={900}
-				title='Danh sách thành viên'
+				title={intl.formatMessage({ id: 'quytrinhdong.danhsachthanhvien' })}
 				footer={
 					<Button type='primary' onClick={onCancelViewThanhVien}>
-						Đóng
+						{intl.formatMessage({ id: 'global.button.dong' })}
 					</Button>
 				}
 				open={visibleViewThanhVien}

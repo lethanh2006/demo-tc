@@ -6,9 +6,10 @@ import { ExportOutlined } from '@ant-design/icons';
 import { Button, Card, Col, Row } from 'antd';
 import fileDownload from 'js-file-download';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ThongKeDichVuHanhChinh = (props: { isTrangChu?: boolean }) => {
+	const intl = useIntl();
 	const [data, setData] = useState<any[]>([]);
 	const { record: recHocKy, setRecord: setRecHocKy, danhSach } = useModel('daotaov2.hocky.hocky');
 	const [loading, setLoading] = useState(false);
@@ -21,7 +22,10 @@ const ThongKeDichVuHanhChinh = (props: { isTrangChu?: boolean }) => {
 					? []
 					: res?.data?.data?.map((item: any) => ({
 							...item,
-							['Loại đơn']: item?.STT === 'Tổng cộng' ? item?.STT : item?.['Loại đơn'],
+							[intl.formatMessage({ id: 'quytrinhdong.loaidon' })]:
+								item?.STT === intl.formatMessage({ id: 'quytrinhdong.tongcong' })
+									? item?.STT
+									: item?.[intl.formatMessage({ id: 'quytrinhdong.loaidon' })],
 					  })) ?? [],
 			);
 		}
@@ -32,7 +36,10 @@ const ThongKeDichVuHanhChinh = (props: { isTrangChu?: boolean }) => {
 		if (!recHocKy?.ma) return;
 		setLoading(true);
 		const res = await exportThongKeLuotGiaiQuyetDon(recHocKy?.ma);
-		fileDownload(res?.data, `Thống kê lượt giải quyết DVHC cho SV ${recHocKy.ten}.xlsx`);
+		fileDownload(
+			res?.data,
+			`${intl.formatMessage({ id: 'quytrinhdong.thongkeluotgiaiquyetdvhc' })} ${recHocKy.ten}.xlsx`,
+		);
 		setLoading(false);
 	};
 
@@ -45,13 +52,13 @@ const ThongKeDichVuHanhChinh = (props: { isTrangChu?: boolean }) => {
 		?.map((item) => ({
 			title: item,
 			dataIndex: item,
-			fixed: item === 'Tổng cộng' ? 'right' : undefined,
-			width: item === 'Tổng cộng' ? 100 : 200,
-			align: item === 'Loại đơn' ? 'left' : 'center',
+			fixed: item === intl.formatMessage({ id: 'quytrinhdong.tongcong' }) ? 'right' : undefined,
+			width: item === intl.formatMessage({ id: 'quytrinhdong.tongcong' }) ? 100 : 200,
+			align: item === intl.formatMessage({ id: 'quytrinhdong.loaidon' }) ? 'left' : 'center',
 		}));
 
 	return (
-		<Card title='Thống kê lượt giải quyết dịch vụ hành chính cho sinh viên'>
+		<Card title={intl.formatMessage({ id: 'quytrinhdong.thongkeluotgiaiquyetdvhc' })}>
 			<Row gutter={[8, 8]}>
 				<Col span={24}>
 					<SelectHocKy
@@ -67,7 +74,7 @@ const ThongKeDichVuHanhChinh = (props: { isTrangChu?: boolean }) => {
 						icon={<ExportOutlined />}
 						style={{ marginLeft: 8 }}
 					>
-						Xuất dữ liệu
+						{intl.formatMessage({ id: 'quytrinhdong.xuatdulieu' })}
 					</Button>
 				</Col>
 				<Col span={24}>

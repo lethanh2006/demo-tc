@@ -3,12 +3,13 @@ import SelectTags from '@/pages/QuyTrinhDong/QuanLyTag/select';
 import { buildUpLoadFile } from '@/services/uploadFile';
 import rules from '@/utils/rules';
 import { renderFileListUrl } from '@/utils/utils';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 import { Button, Card, Col, Form, Input, Row, Spin } from 'antd';
 import { useEffect } from 'react';
 
 const FormVanBan = () => {
+	const intl = useIntl();
 	const { record, edit, postModel, putModel, setVisibleForm, loading } = useModel('quytrinh.quanlyvanban');
 	const [form] = Form.useForm();
 	const onFinish = async (val: any) => {
@@ -29,28 +30,46 @@ const FormVanBan = () => {
 		}
 	}, [edit, record]);
 	return (
-		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
+		<Card
+			title={
+				edit
+					? intl.formatMessage({ id: 'global.button.chinhsua' })
+					: intl.formatMessage({ id: 'global.button.themmoi' })
+			}
+		>
 			<Spin spinning={loading}>
 				<Form onFinish={onFinish} layout={'vertical'} form={form}>
 					<Row gutter={[16, 16]}>
 						<Col span={24}>
-							<Form.Item label={'Tên văn bản'} name={'ten'} rules={[...rules.required, ...rules.length(200)]}>
-								<Input placeholder={'Nhập tên văn bản'} autoFocus />
+							<Form.Item
+								label={intl.formatMessage({ id: 'quytrinhdong.tenvanban' })}
+								name={'ten'}
+								rules={[...rules.required, ...rules.length(200)]}
+							>
+								<Input placeholder={intl.formatMessage({ id: 'quytrinhdong.nhaptenvanban' })} autoFocus />
 							</Form.Item>
 						</Col>
 						<Col span={24}>
-							<Form.Item label={'Số'} name={'ma'} rules={[...rules.required, ...rules.length(50)]}>
-								<Input placeholder={'Nhập số'} />
+							<Form.Item
+								label={intl.formatMessage({ id: 'quytrinhdong.so' })}
+								name={'ma'}
+								rules={[...rules.required, ...rules.length(50)]}
+							>
+								<Input placeholder={intl.formatMessage({ id: 'quytrinhdong.nhapso' })} />
 							</Form.Item>
 						</Col>
 						<Col span={24}>
-							<Form.Item label={'Phân loại'} name={'tags'} rules={[...rules.required]}>
+							<Form.Item
+								label={intl.formatMessage({ id: 'quytrinhdong.phanloai' })}
+								name={'tags'}
+								rules={[...rules.required]}
+							>
 								<SelectTags multiple valueGet={'ten'} />
 							</Form.Item>
 						</Col>
 						<Col span={24}>
 							<Form.Item
-								label={'File đính kèm'}
+								label={intl.formatMessage({ id: 'quytrinhdong.filedinhkem' })}
 								name={'url'}
 								rules={[...rules.required, ...rules.fileRequired]}
 								initialValue={renderFileListUrl(record?.url ?? '')}
@@ -62,14 +81,16 @@ const FormVanBan = () => {
 							<Form.Item>
 								<div style={{ display: 'flex', justifyContent: 'center' }}>
 									<Button type={'primary'} htmlType={'submit'} style={{ marginRight: 8 }}>
-										{edit ? 'Chỉnh sửa' : 'Thêm mới'}
+										{edit
+											? intl.formatMessage({ id: 'global.button.chinhsua' })
+											: intl.formatMessage({ id: 'global.button.themmoi' })}
 									</Button>
 									<Button
 										onClick={() => {
 											setVisibleForm(false);
 										}}
 									>
-										Đóng
+										{intl.formatMessage({ id: 'global.button.dong' })}
 									</Button>
 								</div>
 							</Form.Item>

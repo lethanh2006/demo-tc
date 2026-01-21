@@ -10,11 +10,12 @@ import { inputFormat } from '@/utils/utils';
 import { Col, Row, Table, Tag } from 'antd';
 import _ from 'lodash';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const FormItemHoaDonChiTiet = () => {
-	const { record } = useModel('taichinh.hoadon');
-	const { getAllModel, danhSach, loading } = useModel('taichinh.hoadonchitiet');
+	const intl = useIntl();
+	const { record } = useModel('taichinh.hoadon' as any);
+	const { getAllModel, danhSach, loading } = useModel('taichinh.hoadonchitiet' as any);
 
 	const getData = () => record?._id && getAllModel(undefined, undefined, { billIdentityCode: record?.identityCode });
 
@@ -24,35 +25,45 @@ const FormItemHoaDonChiTiet = () => {
 
 	const columns: IColumn<HoaDon.IBillItem & { index: number }>[] = [
 		{
-			title: 'Nội dung',
+			title: intl.formatMessage({ id: 'quytrinhdong.noidung' }),
 			dataIndex: 'ten',
 			width: 180,
 		},
 		{
-			title: 'Đơn giá',
+			title: intl.formatMessage({ id: 'quytrinhdong.dongia' }),
 			dataIndex: 'unitAmount',
 			width: 120,
 			align: 'right',
-			render: (val, rec) => `${inputFormat(val)} VND${rec.unitLabel ? `/${rec.unitLabel}` : ''}`,
+			render: (val, rec) => `${inputFormat(val)} ${intl.formatMessage({ id: 'quytrinhdong.vnd' })}${rec.unitLabel ? `/${rec.unitLabel}` : ''}`,
 		},
-		{ title: 'Hệ số', dataIndex: 'heSo', width: 50, align: 'center' },
-		{ title: 'Số lượng', dataIndex: 'quantity', width: 50, align: 'center' },
 		{
-			title: 'Thành tiền',
+			title: intl.formatMessage({ id: 'quytrinhdong.heso' }),
+			dataIndex: 'heSo',
+			width: 50,
+			align: 'center',
+		},
+		{
+			title: intl.formatMessage({ id: 'quytrinhdong.soluong' }),
+			dataIndex: 'quantity',
+			width: 50,
+			align: 'center',
+		},
+		{
+			title: intl.formatMessage({ id: 'quytrinhdong.thanhtien' }),
 			dataIndex: 'amountDue',
 			width: 100,
 			align: 'right',
-			render: (val) => `${inputFormat(val)} VND`,
+			render: (val) => `${inputFormat(val)} ${intl.formatMessage({ id: 'quytrinhdong.vnd' })}`,
 		},
 		{
-			title: 'Ưu đãi',
+			title: intl.formatMessage({ id: 'quytrinhdong.uudai' }),
 			dataIndex: 'amountDiscount',
 			width: 100,
 			align: 'right',
-			render: (val) => `${inputFormat(val)} VND`,
+			render: (val) => `${inputFormat(val)} ${intl.formatMessage({ id: 'quytrinhdong.vnd' })}`,
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'quytrinhdong.trangthai' }),
 			dataIndex: 'status',
 			align: 'center',
 			width: 120,
@@ -71,20 +82,24 @@ const FormItemHoaDonChiTiet = () => {
 					addStt
 					size='small'
 					otherProps={{
-						summary: (data: HoaDon.IBillItem[]) => {
-							const sumDue = _.sumBy(data, (item) => item.amountDue);
+						summary: (data: any) => {
+							const sumDue = _.sumBy(data, (item: any) => item.amountDue);
 							const sumDiscount = _.sumBy(data, (item) => item.amountDiscount);
 							return (
 								<Table.Summary fixed>
 									<Table.Summary.Row>
 										<Table.Summary.Cell index={0} colSpan={5} align='center'>
-											<b>Tổng cộng</b>
+											<b>{intl.formatMessage({ id: 'quytrinhdong.tongcong' })}</b>
 										</Table.Summary.Cell>
 										<Table.Summary.Cell index={1} align='right'>
-											<b>{inputFormat(sumDue)} VND</b>
+											<b>
+												{inputFormat(sumDue)} {intl.formatMessage({ id: 'quytrinhdong.vnd' })}
+											</b>
 										</Table.Summary.Cell>
 										<Table.Summary.Cell index={2} align='right'>
-											<b>{inputFormat(sumDiscount)} VND</b>
+											<b>
+												{inputFormat(sumDiscount)} {intl.formatMessage({ id: 'quytrinhdong.vnd' })}
+											</b>
 										</Table.Summary.Cell>
 										<Table.Summary.Cell index={3} />
 									</Table.Summary.Row>

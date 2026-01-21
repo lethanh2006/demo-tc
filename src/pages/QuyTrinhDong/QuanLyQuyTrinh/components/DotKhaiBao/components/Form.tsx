@@ -3,9 +3,10 @@ import rules from '@/utils/rules';
 import { Button, Card, Col, DatePicker, Form, Input, Row } from 'antd';
 import { RangePickerProps } from 'antd/lib/date-picker';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const FormDotQuyTrinh = () => {
+	const intl = useIntl();
 	const { postModel, getModel, edit, record, putModel, setVisibleForm } = useModel('quytrinh.dotquytrinh');
 	const { record: recordQuyTrinh } = useModel('quytrinh.quanlyquytrinh');
 	const [form] = Form.useForm();
@@ -50,16 +51,24 @@ const FormDotQuyTrinh = () => {
 		}
 	}, [record, edit]);
 	return (
-		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
+		<Card title={intl.formatMessage({ id: edit ? 'global.button.chinhsua' : 'global.button.themmoi' })}>
 			<Form onFinish={onFinish} layout={'vertical'} form={form}>
 				<Row gutter={16}>
 					<Col span={24}>
-						<Form.Item name={'ten'} label={'Tên đợt'} rules={[...rules.required, ...rules.length(200)]}>
-							<Input placeholder={'Nhập tên đợt'} />
+						<Form.Item
+							name={'ten'}
+							label={intl.formatMessage({ id: 'quytrinhdong.tendot' })}
+							rules={[...rules.required, ...rules.length(200)]}
+						>
+							<Input placeholder={intl.formatMessage({ id: 'quytrinhdong.nhaptendot' })} />
 						</Form.Item>
 					</Col>
 					<Col span={12}>
-						<Form.Item name={'thoiGianBatDau'} label={'Thời gian bắt đầu'} rules={[...rules.required]}>
+						<Form.Item
+							name={'thoiGianBatDau'}
+							label={intl.formatMessage({ id: 'quytrinhdong.thoigianbatdau' })}
+							rules={[...rules.required]}
+						>
 							<DatePicker
 								style={{ width: '100%' }}
 								disabledDate={disabledDate}
@@ -70,7 +79,11 @@ const FormDotQuyTrinh = () => {
 						</Form.Item>
 					</Col>
 					<Col span={12}>
-						<Form.Item name={'thoiGianKetThuc'} label={'Thời gian kết thúc'} rules={[...rules.required]}>
+						<Form.Item
+							name={'thoiGianKetThuc'}
+							label={intl.formatMessage({ id: 'quytrinhdong.thoigianketthuc' })}
+							rules={[...rules.required]}
+						>
 							<DatePicker
 								style={{ width: '100%' }}
 								disabledDate={disabledEndDate}
@@ -84,14 +97,14 @@ const FormDotQuyTrinh = () => {
 						<Form.Item>
 							<div style={{ display: 'flex', justifyContent: 'center' }}>
 								<Button type={'primary'} htmlType={'submit'} style={{ marginRight: 8 }}>
-									{edit ? 'Lưu' : 'Thêm mới'}
+									{intl.formatMessage({ id: edit ? 'global.button.luulai' : 'global.button.themmoi' })}
 								</Button>
 								<Button
 									onClick={() => {
 										setVisibleForm(false);
 									}}
 								>
-									Đóng
+									{intl.formatMessage({ id: 'global.button.dong' })}
 								</Button>
 							</div>
 						</Form.Item>

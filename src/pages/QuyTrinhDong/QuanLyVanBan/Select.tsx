@@ -2,7 +2,7 @@ import FormVanBan from '@/pages/QuyTrinhDong/QuanLyVanBan/components/Form';
 import { PlusOutlined } from '@ant-design/icons';
 import { Button, Modal, Select, Spin } from 'antd';
 import { CSSProperties, useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 /**
  * Secect Căn cứ pháp lý để cho vào FormItem
@@ -20,7 +20,19 @@ const SelectVanBan = (props: {
 	dataState?: string;
 	style?: CSSProperties;
 }) => {
-	const { value, onChange, multiple, loadData, allowClear, placeholder, disabled, style, dataState, hasCreate } = props;
+	const intl = useIntl();
+	const {
+		value,
+		onChange,
+		multiple,
+		loadData,
+		allowClear,
+		placeholder,
+		disabled,
+		style,
+		dataState,
+		hasCreate,
+	} = props;
 	const { danhSach, getAllModel, loading, setRecord, setEdit, setVisibleForm, visibleForm } =
 		useModel('quytrinh.quanlyvanban');
 
@@ -50,7 +62,7 @@ const SelectVanBan = (props: {
 					style={style}
 					showSearch
 					optionFilterProp='label'
-					placeholder={placeholder ?? 'Chọn văn bản'}
+					placeholder={placeholder ?? intl.formatMessage({ id: 'quytrinhdong.chonvanban' })}
 				/>
 				{hasCreate ? (
 					<>
