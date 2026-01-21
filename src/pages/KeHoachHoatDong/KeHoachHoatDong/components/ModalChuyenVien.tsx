@@ -110,10 +110,10 @@ const ModalGuiChuyenVien = (props: { onOk: () => void; isKeHoachNam?: boolean })
 
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.xacnhan' })}
+						{intl.formatMessage({ id: 'global.button.xacnhan' })}
 					</Button>
 					<Button onClick={() => setVisibleGuiChuyenVien(false)}>
-						{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.huy' })}
+						{intl.formatMessage({ id: 'global.button.huy' })}
 					</Button>
 				</div>
 			</Form>

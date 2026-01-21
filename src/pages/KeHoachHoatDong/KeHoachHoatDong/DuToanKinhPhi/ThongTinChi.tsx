@@ -7,9 +7,10 @@ import { EyeOutlined } from '@ant-design/icons';
 import { Col, Descriptions, Form, Modal, Row, type FormInstance } from 'antd';
 import { useWatch } from 'antd/lib/form/Form';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ThongTinChi = (props: { form: FormInstance }) => {
+	const intl = useIntl();
 	const { form } = props;
 	const { danhSach: danhSachMucChi, setRecord: setRecMucChi, record: recMucChi } = useModel('kehoachnam.danhsachchi');
 	const idThongTinChiKeHoachHoatDong: string = useWatch('idThongTinChiKeHoachHoatDong', form);
@@ -19,14 +20,22 @@ const ThongTinChi = (props: { form: FormInstance }) => {
 	return (
 		<>
 			<Col span={24}>
-				<Form.Item name='idChi' label='Hoạt động' rules={[...rules.required]}>
+				<Form.Item
+					name='idChi'
+					label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.hoatdongtitle' })}
+					rules={[...rules.required]}
+				>
 					<SelectChiKHHD onChange={() => form.resetFields(['idThongTinChiKeHoachHoatDong'])} />
 				</Form.Item>
 			</Col>
 			<Col span={24}>
 				<Row gutter={[5, 0]}>
 					<Col xs={24} md={23}>
-						<Form.Item name='idThongTinChiKeHoachHoatDong' label='Mức chi' rules={[...rules.required]}>
+						<Form.Item
+							name='idThongTinChiKeHoachHoatDong'
+							label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.mucchi' })}
+							rules={[...rules.required]}
+						>
 							<SelectMucChiKHHD
 								disabled={!idChi}
 								condition={{ chiKeHoachHoatDongId: idChi }}
@@ -42,7 +51,7 @@ const ThongTinChi = (props: { form: FormInstance }) => {
 						<Form.Item label=' ' style={{ marginTop: 7 }}>
 							<ButtonExtend
 								disabled={!idThongTinChiKeHoachHoatDong}
-								tooltip='Chi tiết'
+								tooltip={intl.formatMessage({ id: 'global.button.xemchitiet' })}
 								type='link'
 								icon={<EyeOutlined />}
 								onClick={() => {
@@ -55,23 +64,39 @@ const ThongTinChi = (props: { form: FormInstance }) => {
 			</Col>
 
 			<Modal
-				title='Chi tiết mức chi kế hoạch'
+				title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.chitiitmucchititle' })}
 				open={visibleFormView}
 				onCancel={() => setVisibleFormView(false)}
 				footer={null}
 			>
 				<Descriptions column={1}>
-					<Descriptions.Item label='Mức chi'>{recMucChi?.mucChi ?? ''}</Descriptions.Item>
-					<Descriptions.Item label='Kế hoạch'>{recMucChi?.chiKeHoachHoatDong?.tenKeHoach ?? ''}</Descriptions.Item>
-					<Descriptions.Item label='Trình độ'>{recMucChi?.trinhDo ?? ''}</Descriptions.Item>
-					<Descriptions.Item label='Hình thức'>{recMucChi?.hinhThuc ?? ''}</Descriptions.Item>
-					<Descriptions.Item label='Tính chất'>{recMucChi?.tinhChat ?? ''}</Descriptions.Item>
-					<Descriptions.Item label='Đối tượng'>{recMucChi?.doiTuong ?? ''}</Descriptions.Item>
-					<Descriptions.Item label='Đơn vị'>{recMucChi?.donVi ?? ''}</Descriptions.Item>
-					<Descriptions.Item label='Định mức'>
+					<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.mucchi' })}>
+						{recMucChi?.mucChi ?? ''}
+					</Descriptions.Item>
+					<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.kehoach' })}>
+						{recMucChi?.chiKeHoachHoatDong?.tenKeHoach ?? ''}
+					</Descriptions.Item>
+					<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.trinhdo' })}>
+						{recMucChi?.trinhDo ?? ''}
+					</Descriptions.Item>
+					<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.hinhthuc' })}>
+						{recMucChi?.hinhThuc ?? ''}
+					</Descriptions.Item>
+					<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tinhchat' })}>
+						{recMucChi?.tinhChat ?? ''}
+					</Descriptions.Item>
+					<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.doituong' })}>
+						{recMucChi?.doiTuong ?? ''}
+					</Descriptions.Item>
+					<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvi' })}>
+						{recMucChi?.donVi ?? ''}
+					</Descriptions.Item>
+					<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.dinhmuc' })}>
 						{recMucChi?.dinhMuc ? `${inputFormat(recMucChi?.dinhMuc)} VNĐ` : ''}
 					</Descriptions.Item>
-					<Descriptions.Item label='Ghi chú'>{recMucChi?.ghiChu}</Descriptions.Item>
+					<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ghichu' })}>
+						{recMucChi?.ghiChu}
+					</Descriptions.Item>
 				</Descriptions>
 			</Modal>
 		</>

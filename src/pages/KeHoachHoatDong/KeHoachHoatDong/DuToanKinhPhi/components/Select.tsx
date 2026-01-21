@@ -1,6 +1,6 @@
 import { Select } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 /**
  * Secect Căn cứ pháp lý để cho vào FormItem
@@ -15,6 +15,7 @@ const SelectDuToanKinhPhi = (props: {
 	idKHHĐ: string;
 	disabled?: boolean;
 }) => {
+	const intl = useIntl();
 	const { value, onChange, multiple, allowClear, style, isSetRecord, idKHHĐ, disabled } = props;
 	const { danhSach, getAllModel } = useModel('kehoachnam.dutoankinhphi');
 
@@ -36,7 +37,7 @@ const SelectDuToanKinhPhi = (props: {
 			}))}
 			showSearch
 			optionFilterProp='label'
-			placeholder='Chọn dự toán kinh phí'
+			placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.chondutoankinhphi' })}
 			style={{ width: '100%', ...style }}
 			showArrow
 		/>

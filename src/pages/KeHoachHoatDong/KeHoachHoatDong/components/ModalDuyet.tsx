@@ -96,11 +96,9 @@ const ConfirmDuyetKeHoachHoatDong = (props: {
 
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.xacnhan' })}
+						{intl.formatMessage({ id: 'global.button.xacnhan' })}
 					</Button>
-					<Button onClick={() => setVisibleForm(false)}>
-						{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.huy' })}
-					</Button>
+					<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Modal>

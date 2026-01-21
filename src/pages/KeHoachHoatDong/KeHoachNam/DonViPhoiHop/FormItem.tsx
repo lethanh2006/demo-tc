@@ -3,34 +3,41 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import { type IColumn } from '@/components/Table/typing';
 import type { KeHoachNam } from '@/services/KeHoachNam/typing';
 import { Tag } from 'antd';
+import { useIntl } from 'umi';
 
 const FormItemDonViPhoiHop = (props: { data: KeHoachNam.TDonViPhoiHop[] }) => {
+	const intl = useIntl();
 	const { data } = props;
 
 	const columns: IColumn<KeHoachNam.TDonViPhoiHop>[] = [
 		{
-			title: 'Mã đơn vị',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.madonvi' }),
 			dataIndex: 'maDonVi',
 			align: 'center',
 			width: 100,
 		},
 		{
-			title: 'Tên đơn vị',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tendonvi' }),
 			dataIndex: 'tenDonVi',
 			width: 180,
 		},
 		{
-			title: 'Ghi chú',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ghichu' }),
 			dataIndex: 'ghiChuDonViPhoiHop',
 			width: 200,
 			render: (val) => <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.trangthai' }),
 			dataIndex: 'xacNhan',
 			width: 120,
 			align: 'center',
-			render: (val) => (val ? <Tag color='green'>Đã xác nhận</Tag> : <Tag color='red'>Chưa xác nhận</Tag>),
+			render: (val) =>
+				val ? (
+					<Tag color='green'>{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.daxacnhan' })}</Tag>
+				) : (
+					<Tag color='red'>{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.chuaxacnhan' })}</Tag>
+				),
 		},
 	];
 
