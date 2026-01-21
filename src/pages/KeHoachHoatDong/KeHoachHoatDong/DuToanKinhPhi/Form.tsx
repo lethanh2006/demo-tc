@@ -7,10 +7,11 @@ import { Button, Checkbox, Col, Descriptions, Form, Input, InputNumber, Row, Spa
 import { useWatch } from 'antd/lib/form/Form';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import ThongTinChi from './ThongTinChi';
 
 const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => void }) => {
+	const intl = useIntl();
 	const [form] = Form.useForm();
 	const { onOk } = props;
 	const { formSubmiting, setVisibleForm, visibleForm, record, edit, isView, setFormSubmiting } =
@@ -64,21 +65,34 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 				{isView ? (
 					<>
 						<Descriptions column={{ xs: 1, sm: 1, md: 2 }}>
-							<Descriptions.Item label='Hoạt động' span={24}>
+							<Descriptions.Item
+								label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.hoatdongtitle' })}
+								span={24}
+							>
 								{!!record?.idThongTinChiKeHoachHoatDong
 									? danhSachMucChi?.find((item) => item?._id === record?.idThongTinChiKeHoachHoatDong)
 											?.chiKeHoachHoatDong?.tenKeHoach
 									: record?.hoatDong}
 							</Descriptions.Item>
-							<Descriptions.Item label='Mức chi' span={24}>
+							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.mucchi' })} span={24}>
 								{danhSachMucChi?.find((item) => item?._id === record?.idThongTinChiKeHoachHoatDong)?.mucChi ?? '--'}
 							</Descriptions.Item>
-							<Descriptions.Item label='Đơn vị tính'>{record?.donViTinh ?? '--'}</Descriptions.Item>
-							<Descriptions.Item label='Số lượng người'>{record?.soLuongNguoi ?? '--'}</Descriptions.Item>
-							<Descriptions.Item label='Số lượng ngày'>{record?.soLuongNgay ?? '--'}</Descriptions.Item>
-							<Descriptions.Item label='Số lượng khác'>{record?.soLuongKhac ?? '--'}</Descriptions.Item>
-							<Descriptions.Item label='Định mức (VNĐ)'>{inputFormat(record?.dinhMuc) ?? '--'}</Descriptions.Item>
-							<Descriptions.Item label='Thành tiền (VNĐ)'>
+							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvitinh' })}>
+								{record?.donViTinh ?? '--'}
+							</Descriptions.Item>
+							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.soluongnguoi' })}>
+								{record?.soLuongNguoi ?? '--'}
+							</Descriptions.Item>
+							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.soluongngay' })}>
+								{record?.soLuongNgay ?? '--'}
+							</Descriptions.Item>
+							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.soluongkhac' })}>
+								{record?.soLuongKhac ?? '--'}
+							</Descriptions.Item>
+							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.dinhmucvnd' })}>
+								{inputFormat(record?.dinhMuc) ?? '--'}
+							</Descriptions.Item>
+							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.thanhtien' })}>
 								{inputFormat(
 									(record?.soLuongNguoi ?? 1) *
 										(record?.soLuongNgay ?? 1) *
@@ -86,20 +100,25 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 										(record?.dinhMuc ?? 0),
 								)}
 							</Descriptions.Item>
-							<Descriptions.Item label='Tiến độ hoàn thành'>{record?.tienDoHoanThanh ?? '--'}</Descriptions.Item>
-							<Descriptions.Item span={2} label='Chứng từ yêu cầu'>
+							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tiendohoanthanh' })}>
+								{record?.tienDoHoanThanh ?? '--'}
+							</Descriptions.Item>
+							<Descriptions.Item
+								span={2}
+								label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.chungtuyeuCau' })}
+							>
 								{record?.chungTuYeuCau ?? '--'}
 							</Descriptions.Item>
-							<Descriptions.Item span={2} label='Tệp đính kèm'>
+							<Descriptions.Item span={2} label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tepdinhkem' })}>
 								{record?.tepDinhKem?.map((item, index) => (
 									<Space key={item}>
 										<a href={item} target='_blank' rel='noreferrer'>
-											Xem tệp {index + 1}
+											{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.xemtepindex' }, { index: index + 1 })}
 										</a>
 									</Space>
 								))}
 							</Descriptions.Item>
-							<Descriptions.Item span={2} label='Ghi chú'>
+							<Descriptions.Item span={2} label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ghichu' })}>
 								{record?.ghiChu ?? '--'}
 							</Descriptions.Item>
 						</Descriptions>
@@ -108,14 +127,18 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 					<>
 						<Col span={24}>
 							<Checkbox checked={checkBox} onChange={(val) => setCheckBox(val.target.checked)}>
-								Phụ lục số 05 (quy chế chi tiêu nội bộ)
+								{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.phuluc05' })}
 							</Checkbox>
 						</Col>
 
 						{!checkBox ? (
 							<Col xs={24}>
-								<Form.Item name='hoatDong' label='Hoạt động' rules={[...rules.required, ...rules.text]}>
-									<Input placeholder='Nhập hoạt động' />
+								<Form.Item
+									name='hoatDong'
+									label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.hoatdongtitle' })}
+									rules={[...rules.required, ...rules.text]}
+								>
+									<Input placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nhaphoatdong' })} />
 								</Form.Item>
 							</Col>
 						) : (
@@ -123,53 +146,66 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 						)}
 
 						<Col xs={24}>
-							<Form.Item name='donViTinh' label='Đơn vị tính'>
-								<Input placeholder='Nhập đơn vị tính' />
+							<Form.Item name='donViTinh' label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvitinh' })}>
+								<Input placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nhapdonvitinh' })} />
 							</Form.Item>
 						</Col>
 						<Col xs={24} md={8}>
-							<Form.Item name='soLuongNguoi' label='Số lượng người'>
+							<Form.Item
+								name='soLuongNguoi'
+								label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.soluongnguoi' })}
+							>
 								<InputNumber
 									formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
 									style={{ width: '100%' }}
-									placeholder='Nhập số lượng'
+									placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nhapsoluong' })}
 									min={0}
 								/>
 							</Form.Item>
 						</Col>
 						<Col xs={24} md={8}>
-							<Form.Item name='soLuongNgay' label='Số lượng ngày'>
+							<Form.Item
+								name='soLuongNgay'
+								label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.soluongngay' })}
+							>
 								<InputNumber
 									formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
 									style={{ width: '100%' }}
-									placeholder='Nhập số lượng'
+									placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nhapsoluong' })}
 									min={0}
 								/>
 							</Form.Item>
 						</Col>
 						<Col xs={24} md={8}>
-							<Form.Item name='soLuongKhac' label='Số lượng khác'>
+							<Form.Item
+								name='soLuongKhac'
+								label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.soluongkhac' })}
+							>
 								<InputNumber
 									formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
 									style={{ width: '100%' }}
-									placeholder='Nhập số lượng'
+									placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nhapsoluong' })}
 									min={0}
 								/>
 							</Form.Item>
 						</Col>
 						<Col xs={24} md={12}>
-							<Form.Item name='dinhMuc' label='Định mức (VNĐ)' rules={[...rules.required]}>
+							<Form.Item
+								name='dinhMuc'
+								label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.dinhmucvnd' })}
+								rules={[...rules.required]}
+							>
 								<InputNumber
 									disabled={checkBox === true}
 									formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
 									style={{ width: '100%' }}
-									placeholder='Nhập định mức'
+									placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nhapdinhmuc' })}
 									min={0}
 								/>
 							</Form.Item>
 						</Col>
 						<Col xs={24} md={12}>
-							<Form.Item label='Thành tiền (VNĐ)'>
+							<Form.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.thanhtien' })}>
 								<Input
 									value={
 										dinhMuc
@@ -181,23 +217,35 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 							</Form.Item>
 						</Col>
 						<Col xs={24} md={12}>
-							<Form.Item label='Tiến độ hoàn thành' name='tienDoHoanThanh'>
-								<Input placeholder='Nhập tiến độ hoàn thành' />
+							<Form.Item
+								label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tiendohoanthanh' })}
+								name='tienDoHoanThanh'
+							>
+								<Input placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nhaptiendo' })} />
 							</Form.Item>
 						</Col>
 						<Col xs={24}>
-							<Form.Item label='Chứng từ yêu cầu' name='chungTuYeuCau'>
-								<Input.TextArea placeholder='Nhập chứng từ yêu cầu' rows={3} />
+							<Form.Item
+								label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.chungtuyeuCau' })}
+								name='chungTuYeuCau'
+							>
+								<Input.TextArea
+									placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nhapchungtu' })}
+									rows={3}
+								/>
 							</Form.Item>
 						</Col>
 						<Col xs={24}>
-							<Form.Item label='Tệp đính kèm' name='tepDinhKem'>
+							<Form.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tepdinhkem' })} name='tepDinhKem'>
 								<UploadFile maxCount={5} />
 							</Form.Item>
 						</Col>
 						<Col xs={24}>
-							<Form.Item name='ghiChu' label='Ghi chú'>
-								<Input.TextArea placeholder='Nhập ghi chú' rows={3} />
+							<Form.Item name='ghiChu' label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ghichu' })}>
+								<Input.TextArea
+									placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nhapghichu' })}
+									rows={3}
+								/>
 							</Form.Item>
 						</Col>
 					</>
@@ -207,10 +255,12 @@ const FormDuToanKinhPhi = (props: { onOk: (val: KeHoachNam.IDuToanKinhPhi) => vo
 			<div className='form-footer'>
 				{!isView ? (
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						{!record?.index ? 'Thêm mới ' : 'Lưu lại'}
+						{!record?.index
+							? intl.formatMessage({ id: 'global.button.themmoi' })
+							: intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
 				) : null}
-				<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+				<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 			</div>
 		</Form>
 	);

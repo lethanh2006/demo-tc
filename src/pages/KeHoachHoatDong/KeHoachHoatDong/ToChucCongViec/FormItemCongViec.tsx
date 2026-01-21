@@ -7,7 +7,7 @@ import dayjs from '@/utils/dayjs';
 import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { Modal, Popconfirm } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FormToChucCongViec from './Form';
 
 const FormItemToChucCongViec = (props: {
@@ -16,6 +16,7 @@ const FormItemToChucCongViec = (props: {
 	getData?: () => void;
 	disabled?: boolean;
 }) => {
+	const intl = useIntl();
 	const { record: recKeHoachHoatDong } = useModel('kehoachnam.kehoachhoatdong');
 	const {
 		handleEdit,
@@ -66,28 +67,28 @@ const FormItemToChucCongViec = (props: {
 
 	const columns: IColumn<KeHoachNam.IToChucCongViec & { index: number }>[] = [
 		{
-			title: 'Tên công việc',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tencongviec' }),
 			dataIndex: 'ten',
 			width: 120,
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Đơn vị đầu mối',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvIdauMoi' }),
 			dataIndex: 'donViDauMoi',
 			width: 150,
 			render: (val, rec) => rec.donViDauMoi?.tenDonVi,
 			onCell,
 		},
 		{
-			title: 'Cá nhân phụ trách',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.canhaphutrach' }),
 			dataIndex: 'caNhanPhuTrach',
 			width: 150,
 			render: (val, rec) => rec.caNhanPhuTrach?.ten,
 			onCell,
 		},
 		{
-			title: 'Thời gian hoàn thành',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.thoigianhoanthanh' }),
 			dataIndex: 'thoiGianKetThuc',
 			width: 120,
 			render: (val, rec) => val && dayjs(val).format('DD/MM/YYYY'),
@@ -96,7 +97,7 @@ const FormItemToChucCongViec = (props: {
 			onCell,
 		},
 		{
-			title: 'Yêu cầu, kết quả chính cần đạt',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.yeucauketqua' }),
 			dataIndex: 'thongTinYeuCauCanDat',
 			width: 150,
 			render: (val, rec) => <ExpandText>{val?.map((item: any) => item?.yeuCauCanDat).join(', ')}</ExpandText>,
@@ -104,13 +105,18 @@ const FormItemToChucCongViec = (props: {
 			onCell,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
-					<ButtonExtend tooltip='Chỉnh sửa' type='link' onClick={() => handleEdit(rec)} icon={<EditOutlined />} />
+					<ButtonExtend
+						tooltip={intl.formatMessage({ id: 'global.button.chinhsua' })}
+						type='link'
+						onClick={() => handleEdit(rec)}
+						icon={<EditOutlined />}
+					/>
 					<Popconfirm
 						onConfirm={() =>
 							recKeHoachHoatDong?._id
@@ -119,10 +125,15 @@ const FormItemToChucCongViec = (props: {
 									})
 								: onDelete(rec.index - 1)
 						}
-						title='Bạn có chắc chắn muốn xóa công việc này?'
+						title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.confirmxoacongviec' })}
 						placement='topRight'
 					>
-						<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+						<ButtonExtend
+							tooltip={intl.formatMessage({ id: 'global.button.xoa' })}
+							danger
+							type='link'
+							icon={<DeleteOutlined />}
+						/>
 					</Popconfirm>
 				</>
 			),
@@ -132,14 +143,14 @@ const FormItemToChucCongViec = (props: {
 
 	return (
 		<>
-			<div>2. Tổ chức các công việc cụ thể</div>
+			<div>{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tochuccongvieccuthe' })}</div>
 
 			<TableStaticData
 				data={recKeHoachHoatDong?._id ? danhSach : value}
 				columns={columns}
 				size='small'
 				addStt
-				otherProps={{ pagination: true }}
+				otherProps={{ pagination: {} }}
 				hasTotal
 			>
 				{!disabled ? (
@@ -154,13 +165,19 @@ const FormItemToChucCongViec = (props: {
 						size='small'
 						type='primary'
 					>
-						Thêm mới
+						{intl.formatMessage({ id: 'global.button.themmoi' })}
 					</ButtonExtend>
 				) : null}
 			</TableStaticData>
 
 			<Modal
-				title={`${edit ? 'Chỉnh sửa' : isView ? 'Chi tiết' : 'Thêm mới'} công việc`}
+				title={`${
+					edit
+						? intl.formatMessage({ id: 'global.button.chinhsua' })
+						: isView
+						? intl.formatMessage({ id: 'global.button.xemchitiet' })
+						: intl.formatMessage({ id: 'global.button.themmoi' })
+				} ${intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.congviectitle' })}`}
 				open={visibleForm}
 				width={600}
 				footer={null}

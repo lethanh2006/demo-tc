@@ -3,7 +3,7 @@ import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Col, Form, Modal, Row } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ModalImportDuToanKinhPhi = (props: {
 	visible: boolean;
@@ -11,6 +11,7 @@ const ModalImportDuToanKinhPhi = (props: {
 	onChange?: (data: any[]) => void;
 	value: any[];
 }) => {
+	const intl = useIntl();
 	const { visible, setVisible, onChange, value } = props;
 	const [form] = Form.useForm();
 	const { importToChucDuToanModel, formSubmiting } = useModel('kehoachnam.dutoankinhphi');
@@ -36,7 +37,7 @@ const ModalImportDuToanKinhPhi = (props: {
 
 	return (
 		<Modal
-			title='Nhập dữ liệu'
+			title={intl.formatMessage({ id: 'global.button.nhapdulieu' })}
 			open={visible}
 			onCancel={() => setVisible(false)}
 			footer={null}
@@ -46,17 +47,25 @@ const ModalImportDuToanKinhPhi = (props: {
 			<Form layout='vertical' onFinish={onFinish} form={form}>
 				<Row gutter={[12, 0]}>
 					<Col span={24}>
-						<Form.Item name='file' label='Tập tin dữ liệu' rules={[...rules.fileRequired]}>
-							<UploadFile accept='.xls, .xlsx' drag buttonDescription='Chọn tập tin dữ liệu để nhập vào hệ thống' />
+						<Form.Item
+							name='file'
+							label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.taptindulieu' })}
+							rules={[...rules.fileRequired]}
+						>
+							<UploadFile
+								accept='.xls, .xlsx'
+								drag
+								buttonDescription={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.chontaptindulieu' })}
+							/>
 						</Form.Item>
 					</Col>
 				</Row>
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						Lưu lại
+						{intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
 
-					<Button onClick={() => setVisible(false)}>Hủy</Button>
+					<Button onClick={() => setVisible(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Modal>

@@ -19,7 +19,7 @@ import { Modal, Popconfirm, Popover, Space, Table } from 'antd';
 import fileDownload from 'js-file-download';
 import _ from 'lodash';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FormDuToanKinhPhi from './Form';
 import ModalGhiChu from './components/ModalGhiChu';
 import ModalImportDuToanKinhPhi from './components/ModalImport';
@@ -29,6 +29,7 @@ const FormItemDuToanKinhPhi = (props: {
 	onChange?: (data: KeHoachNam.IDuToanKinhPhi[]) => void;
 	disabled?: boolean;
 }) => {
+	const intl = useIntl();
 	const { record: recKeHoachHoatDong, isView: isViewKHHĐ } = useModel('kehoachnam.kehoachhoatdong');
 	const { handleEdit, setVisibleForm, visibleForm, setEdit, edit, record, setRecord, setIsView, isView, handleView } =
 		useModel('kehoachnam.dutoankinhphi');
@@ -101,7 +102,7 @@ const FormItemDuToanKinhPhi = (props: {
 
 	const columns: IColumn<KeHoachNam.IDuToanKinhPhi & { index: number }>[] = [
 		{
-			title: 'Hoạt động',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.hoatdongtitle' }),
 			dataIndex: 'hoatDong',
 			width: 180,
 			render: (val, rec) =>
@@ -113,39 +114,39 @@ const FormItemDuToanKinhPhi = (props: {
 			onCell,
 		},
 		{
-			title: 'Mức chi',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.mucchi' }),
 			dataIndex: 'idThongTinChiKeHoachHoatDong',
 			width: 150,
 			render: (val, rec) => <ExpandText>{rec?.thongTinChiKeHoachHoatDong?.mucChi}</ExpandText>,
 			onCell,
 		},
 		{
-			title: 'ĐVT',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvitinh' }),
 			dataIndex: 'donViTinh',
 			align: 'center',
 			width: 120,
 			onCell,
 		},
 		{
-			title: 'Số lượng',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.soluong' }),
 			width: 260,
 			children: [
 				{
-					title: 'Người',
+					title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.soluongnguoi' }),
 					dataIndex: 'soLuongNguoi',
 					align: 'center',
 					width: 80,
 					onCell,
 				},
 				{
-					title: 'Ngày',
+					title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.soluongngay' }),
 					dataIndex: 'soLuongNgay',
 					align: 'center',
 					width: 80,
 					onCell,
 				},
 				{
-					title: 'Khác',
+					title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.soluongkhac' }),
 					dataIndex: 'soLuongKhac',
 					align: 'center',
 					width: 80,
@@ -155,7 +156,7 @@ const FormItemDuToanKinhPhi = (props: {
 			],
 		},
 		{
-			title: 'Định mức (VNĐ)',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.dinhmucvnd' }),
 			dataIndex: 'dinhMuc',
 			align: 'center',
 			width: 100,
@@ -165,7 +166,7 @@ const FormItemDuToanKinhPhi = (props: {
 			onCell,
 		},
 		{
-			title: 'Thành tiền (VNĐ)',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.thanhtien' }),
 			align: 'center',
 			width: 140,
 			render: (val, rec) =>
@@ -177,19 +178,19 @@ const FormItemDuToanKinhPhi = (props: {
 			onCell,
 		},
 		{
-			title: 'Tiến độ hoàn thành',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tiendohoanthanh' }),
 			dataIndex: 'tienDoHoanThanh',
 			width: 120,
 			onCell,
 		},
 		{
-			title: 'Chứng từ yêu cầu',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.chungtuyeuCau' }),
 			dataIndex: 'chungTuYeuCau',
 			width: 150,
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'Ghi chú',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ghichu' }),
 			dataIndex: 'ghiChu',
 			width: 150,
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
@@ -197,14 +198,14 @@ const FormItemDuToanKinhPhi = (props: {
 			onCell,
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.thaotac' }),
 			align: 'center',
 			width: 60,
 			fixed: 'right',
 			render: (val, rec) =>
 				isViewKHHĐ ? (
 					<ButtonExtend
-						tooltip='Ghi chú nội bộ'
+						tooltip={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ghichunoibo' })}
 						type='link'
 						onClick={() => {
 							setRecord(rec);
@@ -219,7 +220,7 @@ const FormItemDuToanKinhPhi = (props: {
 						content={
 							<>
 								<ButtonExtend
-									tooltip='Ghi chú nội bộ'
+									tooltip={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ghichunoibo' })}
 									type='link'
 									onClick={() => {
 										setRecord(rec);
@@ -228,13 +229,23 @@ const FormItemDuToanKinhPhi = (props: {
 									icon={<UnorderedListOutlined />}
 									className='text-success'
 								/>
-								<ButtonExtend tooltip='Chỉnh sửa' type='link' onClick={() => handleEdit(rec)} icon={<EditOutlined />} />
+								<ButtonExtend
+									tooltip={intl.formatMessage({ id: 'global.button.chinhsua' })}
+									type='link'
+									onClick={() => handleEdit(rec)}
+									icon={<EditOutlined />}
+								/>
 								<Popconfirm
 									onConfirm={() => onDelete(rec.index - 1)}
-									title='Bạn có chắc chắn muốn xóa dự toán này?'
+									title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.confirmxoadutoan' })}
 									placement='topRight'
 								>
-									<ButtonExtend tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+									<ButtonExtend
+										tooltip={intl.formatMessage({ id: 'global.button.xoa' })}
+										danger
+										type='link'
+										icon={<DeleteOutlined />}
+									/>
 								</Popconfirm>
 							</>
 						}
@@ -255,7 +266,7 @@ const FormItemDuToanKinhPhi = (props: {
 				otherProps={{
 					pagination: false,
 					scroll: { y: 250 },
-					summary: (pageData: KeHoachNam.IDuToanKinhPhi[]) => {
+					summary: (pageData: readonly KeHoachNam.IDuToanKinhPhi[]) => {
 						const tongTien = _.sumBy(
 							pageData,
 							(item) => (item?.soLuongNguoi ?? 1) * (item?.soLuongNgay ?? 1) * (item?.soLuongKhac ?? 1) * item?.dinhMuc,
@@ -264,7 +275,7 @@ const FormItemDuToanKinhPhi = (props: {
 							<Table.Summary fixed>
 								<Table.Summary.Row>
 									<Table.Summary.Cell align='center' index={0} colSpan={9}>
-										<b>Tổng tiền</b>
+										<b>{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tongtien' })}</b>
 									</Table.Summary.Cell>
 									<Table.Summary.Cell align='right' index={1}>
 										<b> {inputFormat(_.round(tongTien) ?? 0)} VNĐ</b>
@@ -295,7 +306,7 @@ const FormItemDuToanKinhPhi = (props: {
 								size='small'
 								type='primary'
 							>
-								Thêm mới
+								{intl.formatMessage({ id: 'global.button.themmoi' })}
 							</ButtonExtend>
 							<ButtonExtend
 								loading={loadingDowLoad}
@@ -304,7 +315,7 @@ const FormItemDuToanKinhPhi = (props: {
 								type='default'
 								size='small'
 							>
-								Tải biểu mẫu
+								{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.taibieumau' })}
 							</ButtonExtend>
 							<ButtonExtend
 								icon={<ImportOutlined />}
@@ -312,7 +323,7 @@ const FormItemDuToanKinhPhi = (props: {
 								type='default'
 								size='small'
 							>
-								Nhập dữ liệu
+								{intl.formatMessage({ id: 'global.button.nhapdulieu' })}
 							</ButtonExtend>
 						</>
 					) : null}
@@ -324,14 +335,20 @@ const FormItemDuToanKinhPhi = (props: {
 							type='default'
 							size='small'
 						>
-							Xuất dữ liệu
+							{intl.formatMessage({ id: 'global.button.xuatdulieu' })}
 						</ButtonExtend>
 					) : null}
 				</Space>
 			</TableStaticData>
 
 			<Modal
-				title={`${edit ? 'Chỉnh sửa' : isView ? 'Chi tiết' : 'Thêm mới'} dự toán kinh phí`}
+				title={`${
+					edit
+						? intl.formatMessage({ id: 'global.button.chinhsua' })
+						: isView
+						? intl.formatMessage({ id: 'global.button.xemchitiet' })
+						: intl.formatMessage({ id: 'global.button.themmoi' })
+				} ${intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.dutoankinhphititle' })}`}
 				open={visibleForm}
 				width={800}
 				footer={null}

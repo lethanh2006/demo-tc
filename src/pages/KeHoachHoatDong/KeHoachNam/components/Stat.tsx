@@ -60,7 +60,7 @@ const StatKeHoachNam = () => {
 							{/* {danhSachAll?.filter((item) => item?.maNguonKinhPhi?.length !== 0)?.length ?? 0} */}
 							{danhSachAll?.length ?? 0}
 						</span>
-						<span>{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tongso' })}</span>
+						<span>{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tongsohoatdong' })}</span>
 					</Card>
 				</Col>
 				<Col style={{ cursor: 'pointer' }} span={24} md={8} onClick={() => filterTrangThaiDuyet('Đã phân công')}>

@@ -5,7 +5,7 @@ import { resetFieldsForm } from '@/utils/utils';
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { Button, Col, Form, Input, Modal, Row } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ConfirmDuyetKeHoachNam = (props: {
 	visibleForm: boolean;
@@ -13,6 +13,7 @@ const ConfirmDuyetKeHoachNam = (props: {
 	onOk: () => void;
 	trangThai?: ETrangThaiPhongTaiChinhKHN;
 }) => {
+	const intl = useIntl();
 	const { onOk, visibleForm, setVisibleForm, trangThai } = props;
 	const [form] = Form.useForm();
 	const { record, formSubmiting, duyetKeHoachNamModel } = useModel('kehoachnam.kehoachnam');
@@ -50,13 +51,13 @@ const ConfirmDuyetKeHoachNam = (props: {
 
 	const columns: IColumn<NguonKinhPhi.IRecord>[] = [
 		{
-			title: 'Mã nguồn kinh phí',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.manguonkinhphi' }),
 			dataIndex: 'ma',
 			width: 90,
 			filterType: 'string',
 		},
 		{
-			title: 'Tên nguồn kinh phí',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tennguonkinhphi' }),
 			dataIndex: 'ten',
 			width: 250,
 			filterType: 'string',
@@ -68,7 +69,9 @@ const ConfirmDuyetKeHoachNam = (props: {
 			open={visibleForm}
 			onCancel={() => setVisibleForm(false)}
 			title={`${
-				trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA ? 'Yêu cầu chỉnh sửa' : 'Xác nhận duyệt dự toán'
+				trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA
+					? intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.yeucauchinhsua' })
+					: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.xacnhanduyetdutoan' })
 			}`}
 			footer={null}
 			maskClosable={false}
@@ -90,26 +93,32 @@ const ConfirmDuyetKeHoachNam = (props: {
 								<ExclamationCircleFilled />
 							</div>
 							<div>
-								Bạn có chắc chắn{' '}
-								{trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA ? 'gửi yêu cầu chỉnh sửa' : 'duyệt kế'}{' '}
-								hoạch năm này ?
+								{trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA
+									? intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.confirmyeucauchinhsuakhn' })
+									: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.confirmduyetkhn' })}
+								?
 							</div>
 						</div>
 					</Col>
 					{trangThai === ETrangThaiPhongTaiChinhKHN.YEU_CAU_CHINH_SUA ? (
 						<Col xs={24} md={24}>
-							<Form.Item name='ghiChu' label='Ghi chú'>
-								<Input.TextArea rows={3} placeholder='Nhập ghi chú' />
+							<Form.Item name='ghiChu' label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ghichu' })}>
+								<Input.TextArea
+									rows={3}
+									placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nhapghichu' })}
+								/>
 							</Form.Item>
 						</Col>
 					) : (
 						<Col xs={24}>
-							<div className='fw500'>Danh sách nguồn kinh phí</div>
+							<div className='fw500'>
+								{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.danhsachnguonkinhphi' })}
+							</div>
 							<TableBase
 								columns={columns}
 								dependencies={[page, limit]}
 								modelName='slink.nguonkinhphi'
-								title='Nguồn kinh phí'
+								title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nguonkinhphi' })}
 								buttons={{ create: false }}
 								hideCard
 								otherProps={{
@@ -117,7 +126,7 @@ const ConfirmDuyetKeHoachNam = (props: {
 									rowSelection: {
 										type: 'checkbox',
 										selectedRowKeys: selectedIds ?? [],
-										onChange: (selectedRowKeys: string[]) => setSelectedIds(selectedRowKeys),
+										onChange: (selectedRowKeys: any[]) => setSelectedIds(selectedRowKeys),
 										columnWidth: 40,
 									},
 								}}
@@ -128,9 +137,9 @@ const ConfirmDuyetKeHoachNam = (props: {
 
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						Xác nhận
+						{intl.formatMessage({ id: 'global.button.xacnhan' })}
 					</Button>
-					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+					<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Modal>

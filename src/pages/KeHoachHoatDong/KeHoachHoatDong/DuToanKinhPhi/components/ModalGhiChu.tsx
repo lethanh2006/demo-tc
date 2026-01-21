@@ -14,9 +14,10 @@ import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Alert, Button, Col, Form, Input, Modal, Row, Tag } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const ModalGhiChu = (props: { visibleForm: boolean; setVisibleForm: (val: boolean) => void }) => {
+	const intl = useIntl();
 	const { visibleForm, setVisibleForm } = props;
 	const [form] = Form.useForm();
 	const { record: recKHHĐ } = useModel('kehoachnam.kehoachhoatdong');
@@ -50,29 +51,29 @@ const ModalGhiChu = (props: { visibleForm: boolean; setVisibleForm: (val: boolea
 
 	const columns: IColumn<KeHoachNam.IYKienDuToanKinhPhi>[] = [
 		{
-			title: 'Mã cán bộ',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.macanbo' }),
 			dataIndex: 'maCanBoNguoiGopY',
 			width: 120,
 		},
 		{
-			title: 'Tên cán bộ',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tencanbo' }),
 			dataIndex: 'tenNguoiChoGopY',
 			width: 150,
 		},
 		{
-			title: 'Nội dung',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.noidung' }),
 			dataIndex: 'noiDung',
 			width: 200,
 			render: (val, rec) => <ExpandText>{val}</ExpandText>,
 		},
 		{
-			title: 'Thời gian',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.thoigian' }),
 			dataIndex: 'thoiGianGopY',
 			width: 150,
 			render: (val, rec) => val && dayjs(val).format('HH:ss DD/MM/YYYY'),
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.trangthai' }),
 			dataIndex: 'trangThai',
 			align: 'center',
 			width: 120,
@@ -89,7 +90,7 @@ const ModalGhiChu = (props: { visibleForm: boolean; setVisibleForm: (val: boolea
 		<Modal
 			open={visibleForm}
 			onCancel={() => setVisibleForm(false)}
-			title='Ghi chú nội bộ dự toán kinh phí'
+			title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ghichunoibodutoantitle' })}
 			footer={null}
 			maskClosable={false}
 			width={900}
@@ -99,17 +100,29 @@ const ModalGhiChu = (props: { visibleForm: boolean; setVisibleForm: (val: boolea
 				<Row gutter={[12, 0]}>
 					{disabledGhiChu ? (
 						<Col xs={24} md={24}>
-							<Alert type='success' showIcon message='Đã xử lý dự toán' />
+							<Alert
+								type='success'
+								showIcon
+								message={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.daxulydutoan' })}
+							/>
 						</Col>
 					) : null}
 					<Col xs={24} md={24}>
-						<Form.Item name='noiDung' label='Ý kiến' rules={[...rules.required]}>
-							<Input.TextArea disabled={disabledGhiChu} rows={3} placeholder='Nhập ý kiến' />
+						<Form.Item
+							name='noiDung'
+							label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ykien' })}
+							rules={[...rules.required]}
+						>
+							<Input.TextArea
+								disabled={disabledGhiChu}
+								rows={3}
+								placeholder={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.nhapykien' })}
+							/>
 						</Form.Item>
 					</Col>
 					<Col xs={24} md={24}>
 						<div className='fw500' style={{ marginBottom: 12 }}>
-							Danh sách ý kiến dự toán
+							{intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.danhsachykiedutoantitle' })}
 						</div>
 						<TableBase
 							getData={getData}
@@ -117,7 +130,7 @@ const ModalGhiChu = (props: { visibleForm: boolean; setVisibleForm: (val: boolea
 							dependencies={[page, limit, recKHHĐ?._id, record?._id]}
 							Form={Form}
 							modelName='kehoachnam.ykiendutoankinhphi'
-							title='Ý kiến dự toán kinh phí'
+							title={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.ykiendutoankinhphi' })}
 							hideCard
 							buttons={{ create: false }}
 						/>
@@ -126,9 +139,9 @@ const ModalGhiChu = (props: { visibleForm: boolean; setVisibleForm: (val: boolea
 
 				<div className='form-footer'>
 					<Button loading={formSubmiting} disabled={disabledGhiChu} htmlType='submit' type='primary'>
-						Xác nhận
+						{intl.formatMessage({ id: 'global.button.xacnhan' })}
 					</Button>
-					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+					<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Modal>
