@@ -1,7 +1,7 @@
 import { Select } from 'antd';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 /**
  * Secect Căn cứ pháp lý để cho vào FormItem
@@ -20,6 +20,7 @@ const SelectLinhVucChung = (props: {
 }) => {
 	const { value, onChange, multiple, allowClear, placeholder, disabled, hasDefault, selectMa, style } = props;
 	const { getAllModel, visibleForm } = useModel('danhmuc.linhvuc');
+    const intl = useIntl();
 	const [danhSach, setDanhSach] = useState<LinhVuc.IRecord[]>();
 
 	useEffect(() => {
@@ -48,7 +49,7 @@ const SelectLinhVucChung = (props: {
 				}))}
 			showSearch
 			optionFilterProp='label'
-			placeholder={placeholder ?? 'Chọn lĩnh vực chung'}
+			placeholder={placeholder ?? intl.formatMessage({ id: 'danhmuc.linhvuc.select.chung' })}
 			style={{ width: '100%', ...style }}
 			showArrow
 		/>

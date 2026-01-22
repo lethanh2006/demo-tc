@@ -4,8 +4,10 @@ import { SettingKey } from '@/services/Setting/constants';
 import rules from '@/utils/rules';
 import { Button, Col, Form, Input, Row } from 'antd';
 import { useEffect } from 'react';
+import { useIntl } from 'umi';
 
 const NguoiKy = () => {
+    const intl = useIntl();
 	const { fetchSettingMapModel, settingMap, updateSettingModel } = useModel('danhmuc.loaibangluong');
 	const [form] = Form.useForm();
 
@@ -34,39 +36,39 @@ const NguoiKy = () => {
 					<Col span={8}>
 						<Form.Item
 							name={[SettingKey.NGUOI_KY, 'phongTCHC']}
-							label={'Phòng tổ chức hành chính'}
+							label={intl.formatMessage({ id: 'bangluong.nguoiky.phongtchc' })}
 							rules={[...rules.required]}
 						>
-							<Input placeholder={'Phòng tổ chức hành chính'} />
+							<Input placeholder={intl.formatMessage({ id: 'bangluong.nguoiky.phongtchc' })} />
 						</Form.Item>
 					</Col>
 					<Col span={8}>
-						<Form.Item name={[SettingKey.NGUOI_KY, 'lapBang']} label={'Người lập bảng'} rules={[...rules.required]}>
-							<Input placeholder={'Người lập bảng'} />
+						<Form.Item name={[SettingKey.NGUOI_KY, 'lapBang']} label={intl.formatMessage({ id: 'bangluong.nguoiky.lapbang' })} rules={[...rules.required]}>
+							<Input placeholder={intl.formatMessage({ id: 'bangluong.nguoiky.lapbang' })} />
 						</Form.Item>
 					</Col>
 					<Col span={8}>
 						<Form.Item
 							name={[SettingKey.NGUOI_KY, 'thuTruongDonVi']}
-							label={'Thủ trưởng đơn vị'}
+							label={intl.formatMessage({ id: 'bangluong.nguoiky.thutruong' })}
 							rules={[...rules.required]}
 						>
-							<Input placeholder={'Thủ trưởng đơn vị'} />
+							<Input placeholder={intl.formatMessage({ id: 'bangluong.nguoiky.thutruong' })} />
 						</Form.Item>
 					</Col>{' '}
 					<Col span={8}>
 						<Form.Item
 							name={[SettingKey.NGUOI_KY, 'keToanTruong']}
-							label={'Kế toán trưởng'}
+							label={intl.formatMessage({ id: 'bangluong.nguoiky.ketoantruong' })}
 							rules={[...rules.required]}
 						>
-							<Input placeholder={'Kế toán trưởng'} />
+							<Input placeholder={intl.formatMessage({ id: 'bangluong.nguoiky.ketoantruong' })} />
 						</Form.Item>
 					</Col>
 				</Row>
 				<div className='form-footer'>
 					<Button htmlType='submit' type='primary'>
-						Lưu lại
+						{intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
 				</div>
 			</Form>

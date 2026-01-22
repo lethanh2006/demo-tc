@@ -1,6 +1,6 @@
 import { Select } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 /**
  * Secect Căn cứ pháp lý để cho vào FormItem
@@ -33,6 +33,7 @@ const SelectLinhVucChiTiet = (props: {
 		isSetRecord,
 	} = props;
 	const { getAllModel } = useModel('danhmuc.linhvuc');
+    const intl = useIntl();
 	const [danhSach, setDanhSach] = useState<LinhVuc.IRecord[]>();
 
 	useEffect(() => {
@@ -58,7 +59,7 @@ const SelectLinhVucChiTiet = (props: {
 			}))}
 			showSearch
 			optionFilterProp='label'
-			placeholder={placeholder ?? 'Chọn lĩnh vực chi tiết'}
+			placeholder={placeholder ?? intl.formatMessage({ id: 'danhmuc.linhvuc.select.chitiet' })}
 			style={{ width: '100%', ...style }}
 			showArrow
 		/>

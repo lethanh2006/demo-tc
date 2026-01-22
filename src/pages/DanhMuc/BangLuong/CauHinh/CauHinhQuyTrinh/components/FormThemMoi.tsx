@@ -1,6 +1,6 @@
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, InputNumber, Row, Select } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
 import { SettingKey } from '@/services/Setting/constants';
@@ -10,6 +10,7 @@ import { nanoid } from 'nanoid';
 import { useEffect } from 'react';
 
 const FormThemMoi = () => {
+	const intl = useIntl();
 	const { updateSettingModel } = useModel('danhmuc.loaibangluong');
 	const {
 		recordCauHinhQuyTrinhThanhToan,
@@ -52,17 +53,32 @@ const FormThemMoi = () => {
 	}, [recordCauHinhQuyTrinhThanhToan, visibleCauHinhQuyTrinhThanhToan]);
 	return (
 		<>
-			<Card title={editCauHinhQuyTrinhThanhToan ? 'Chỉnh sửa' : 'Thêm mới'}>
+			<Card
+				title={
+					editCauHinhQuyTrinhThanhToan
+						? intl.formatMessage({ id: 'global.button.chinhsua' })
+						: intl.formatMessage({ id: 'global.button.themmoi' })
+				}
+			>
 				<Form id={'CauHinhQuyTrinh'} onFinish={onFinish} layout={'vertical'} form={form}>
 					<Row gutter={[12, 0]}>
 						<Col span={24}>
-							<Form.Item label={'Bước'} name={'buoc'}>
-								<InputNumber style={{ width: '100%' }} disabled min={0} placeholder={'Bước'} />
+							<Form.Item label={intl.formatMessage({ id: 'bangluong.cauhinh.buoc' })} name={'buoc'}>
+								<InputNumber
+									style={{ width: '100%' }}
+									disabled
+									min={0}
+									placeholder={intl.formatMessage({ id: 'bangluong.cauhinh.buoc' })}
+								/>
 							</Form.Item>
 						</Col>
 						<Col span={24}>
 							<Form.Item name={'tenDonVi'} hidden />
-							<Form.Item name={'idDonVi'} label={'Đơn vị'} rules={[...rules.required]}>
+							<Form.Item
+								name={'idDonVi'}
+								label={intl.formatMessage({ id: 'bangluong.cauhinh.donvi' })}
+								rules={[...rules.required]}
+							>
 								<SelectDonVi
 									selectId
 									onChange={(val, option) => {
@@ -75,28 +91,28 @@ const FormThemMoi = () => {
 							</Form.Item>
 						</Col>
 						<Col span={12}>
-							<Form.Item name={'yeuCauTruongDonVi'} label={'Chức vụ duyệt'}>
+							<Form.Item name={'yeuCauTruongDonVi'} label={intl.formatMessage({ id: 'bangluong.cauhinh.chucvuduyet' })}>
 								<Select
 									options={[
-										{ value: true, label: 'Trưởng đơn vị' },
-										{ value: false, label: 'Nhân sự khác' },
+										{ value: true, label: intl.formatMessage({ id: 'bangluong.cauhinh.truongdonvi' }) },
+										{ value: false, label: intl.formatMessage({ id: 'bangluong.cauhinh.nhansukhac' }) },
 									]}
-									placeholder={'Chọn chức vụ duyệt'}
+									placeholder={intl.formatMessage({ id: 'bangluong.cauhinh.chonchucvuduyet' })}
 								/>
 							</Form.Item>
 						</Col>
 						<Col span={12}>
 							<Form.Item
 								name={'quyenSua'}
-								label={'Quyền chỉnh sửa thông tin'}
-								tooltip='Khi có quyền sửa thông tin cán bộ có thể chỉnh sửa thông tin của bảng lương.'
+								label={intl.formatMessage({ id: 'bangluong.cauhinh.quyensuathongtin' })}
+								tooltip={intl.formatMessage({ id: 'bangluong.cauhinh.quyensuatooltip' })}
 							>
 								<Select
 									options={[
-										{ value: true, label: 'Có quyền' },
-										{ value: false, label: 'Không có quyền' },
+										{ value: true, label: intl.formatMessage({ id: 'bangluong.cauhinh.coquyen' }) },
+										{ value: false, label: intl.formatMessage({ id: 'bangluong.cauhinh.khongcoquyen' }) },
 									]}
-									placeholder={'Chọn quyền'}
+									placeholder={intl.formatMessage({ id: 'bangluong.cauhinh.chonquyen' })}
 								/>
 							</Form.Item>
 						</Col>
@@ -104,7 +120,9 @@ const FormThemMoi = () => {
 				</Form>
 				<div style={{ textAlign: 'center', marginTop: 24 }}>
 					<Button form='CauHinhQuyTrinh' style={{ marginRight: 8 }} htmlType='submit' type='primary'>
-						{!editCauHinhQuyTrinhThanhToan ? 'Thêm mới ' : 'Lưu lại'}
+						{!editCauHinhQuyTrinhThanhToan
+							? intl.formatMessage({ id: 'global.button.themmoi' }) + ' '
+							: intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
 
 					<Button
@@ -113,7 +131,7 @@ const FormThemMoi = () => {
 							resetFieldsForm(form);
 						}}
 					>
-						Đóng
+						{intl.formatMessage({ id: 'global.button.dong' })}
 					</Button>
 				</div>
 			</Card>

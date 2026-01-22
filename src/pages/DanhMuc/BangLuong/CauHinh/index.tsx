@@ -6,10 +6,11 @@ import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { Button, Card, Col, Collapse, Form, InputNumber, message, Row, Spin } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 const { Panel } = Collapse;
 
 const CauHinh = () => {
+    const intl = useIntl();
 	const { fetchSettingMapModel, settingMap, updateSettingModel, loading } = useModel('danhmuc.loaibangluong');
 	const [form] = Form.useForm();
 
@@ -56,7 +57,7 @@ const CauHinh = () => {
 					noNotif: true,
 				}),
 			]).then(() => {
-				message.success('Lưu thành công');
+				message.success(intl.formatMessage({ id: 'bangluong.msg.luuthanhcong' }));
 				getData();
 			});
 			// await updateSettingModel({
@@ -88,62 +89,62 @@ const CauHinh = () => {
 
 	return (
 		<>
-			<Card title={'Cấu hình bảng lương'}>
+			<Card title={intl.formatMessage({ id: 'bangluong.cauhinh.title' })}>
 				<Spin spinning={loading}>
 					<Collapse defaultActiveKey={['1']} onChange={onChange}>
-						<Panel header='Thông tin lương' key='1'>
+						<Panel header={intl.formatMessage({ id: 'bangluong.cauhinh.thongtinluong' })} key='1'>
 							<Form onFinish={onFinish} layout={'vertical'} form={form}>
 								<Row gutter={[12, 12]}>
 									<Col span={24} md={6}>
-										<Form.Item name={SettingKey.LUONG_CO_BAN} label={'Lương cơ sở'} rules={[...rules.required]}>
+										<Form.Item name={SettingKey.LUONG_CO_BAN} label={intl.formatMessage({ id: 'bangluong.field.luongcoban' })} rules={[...rules.required]}>
 											<InputNumber
 												formatter={inputFormat}
 												parser={inputParse}
 												style={{ width: '100%' }}
 												min={0}
-												placeholder={'Nhập Lương cơ sở'}
+												placeholder={intl.formatMessage({ id: 'bangluong.placeholder.nhapluongcoban' })}
 											/>
 										</Form.Item>
 									</Col>
 									<Col span={24} md={6}>
-										<Form.Item name={SettingKey.LUONG_CO_BAN_2} label={'Lương cơ sở 2'} rules={[...rules.required]}>
+										<Form.Item name={SettingKey.LUONG_CO_BAN_2} label={intl.formatMessage({ id: 'bangluong.field.luongcoban2' })} rules={[...rules.required]}>
 											<InputNumber
 												formatter={inputFormat}
 												parser={inputParse}
 												style={{ width: '100%' }}
 												min={0}
-												placeholder={'Nhập Lương cơ sở 2'}
+												placeholder={intl.formatMessage({ id: 'bangluong.placeholder.nhapluongcoban' })}
 											/>
 										</Form.Item>
 									</Col>
 									<Col span={24} md={6}>
-										<Form.Item name={SettingKey.KHAU_TRU} label={'Khấu trừ(%)'} rules={[...rules.required]}>
+										<Form.Item name={SettingKey.KHAU_TRU} label={intl.formatMessage({ id: 'bangluong.field.khautruphantram' })} rules={[...rules.required]}>
 											<InputNumber
 												// formatter={inputFormat}
 												// parser={inputParse}
 												style={{ width: '100%' }}
 												max={100}
 												min={0}
-												placeholder={'Nhập khấu trừ'}
+												placeholder={intl.formatMessage({ id: 'bangluong.placeholder.nhapkhautru' })}
 											/>
 										</Form.Item>
 									</Col>
 									<Col span={24} md={6}>
-										<Form.Item name={SettingKey.NGAY_QUYET_TOAN} label={'Ngày quyết toán'} rules={[...rules.required]}>
+										<Form.Item name={SettingKey.NGAY_QUYET_TOAN} label={intl.formatMessage({ id: 'bangluong.field.ngayquyettoan' })} rules={[...rules.required]}>
 											<InputNumber
 												// formatter={inputFormat}
 												// parser={inputParse}
 												style={{ width: '100%' }}
 												max={29}
 												min={0}
-												placeholder={'Nhập ngày quyết toán'}
+												placeholder={intl.formatMessage({ id: 'bangluong.placeholder.nhapngayquyettoan' })}
 											/>
 										</Form.Item>
 									</Col>
 									<Col span={24} md={6}>
 										<Form.Item
 											name={SettingKey.PHU_CAP_KHAC}
-											label='Chênh lệch phụ cấp và trợ cấp khác'
+											label={intl.formatMessage({ id: 'bangluong.field.chenhlech' })}
 											rules={[...rules.required]}
 										>
 											<InputNumber
@@ -151,26 +152,26 @@ const CauHinh = () => {
 												parser={inputParse}
 												style={{ width: '100%' }}
 												min={0}
-												placeholder='Nhập chênh lệch'
+												placeholder={intl.formatMessage({ id: 'bangluong.placeholder.nhapchenhlech' })}
 											/>
 										</Form.Item>
 									</Col>
 								</Row>
 								<div className='form-footer'>
 									<Button htmlType='submit' type='primary'>
-										Lưu lại
+										{intl.formatMessage({ id: 'global.button.luulai' })}
 									</Button>
 								</div>
 							</Form>
 						</Panel>
 
-						<Panel header='Phụ cấp ăn trưa' key='2'>
+						<Panel header={intl.formatMessage({ id: 'bangluong.cauhinh.phucapantrua' })} key='2'>
 							<CauHinhPhuCap />
 						</Panel>
-						<Panel header='Cấu hình quy trình' key='3'>
+						<Panel header={intl.formatMessage({ id: 'bangluong.cauhinh.cauhinquytrinh' })} key='3'>
 							<CauHinhQuyTrinh />
 						</Panel>
-						<Panel header='Người ký' key='4'>
+						<Panel header={intl.formatMessage({ id: 'bangluong.cauhinh.nguoiky' })} key='4'>
 							<NguoiKy />
 						</Panel>
 					</Collapse>

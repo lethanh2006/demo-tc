@@ -10,9 +10,10 @@ import { resetFieldsForm } from '@/utils/utils';
 import { InfoCircleOutlined, SearchOutlined } from '@ant-design/icons';
 import { Button, Card, Checkbox, Col, Form, Input, InputNumber, message, Modal, Row } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const FormThemMoi = () => {
+    const intl = useIntl();
 	const { edit, formSubmiting, setVisibleForm, record, visibleForm, postModel, putModel, getAllModel, isView } =
 		useModel('danhmuc.loaibangluong');
 	const [form] = Form.useForm();
@@ -197,7 +198,7 @@ const FormThemMoi = () => {
 					postModel({ ...payload });
 				}
 			} else {
-				message.error('Công thức không hợp lệ vui lòng kiểm tra lại cú pháp');
+				message.error(intl.formatMessage({ id: 'bangluong.msg.congthuckhonghople' }));
 			}
 		} catch (e) {
 			console.log(e);
@@ -233,7 +234,7 @@ const FormThemMoi = () => {
 
 	const columns: IColumn<DMBangLuong.IRecord>[] = [
 		{
-			title: 'Ký hiệu',
+			title: intl.formatMessage({ id: 'bangluong.field.kyhieu' }),
 			dataIndex: 'ma',
 			filterType: 'string',
 			width: 80,
@@ -241,7 +242,7 @@ const FormThemMoi = () => {
 			render: (val) => <>{val}</>,
 		},
 		{
-			title: 'Tên',
+			title: intl.formatMessage({ id: 'bangluong.field.ten' }),
 			dataIndex: 'tenPhuCap',
 			filterType: 'string',
 			width: 120,
@@ -261,13 +262,13 @@ const FormThemMoi = () => {
 							const res = await kiemTraCongThuc(congThuc);
 							if (res) {
 								if (res?.data?.data === true) {
-									message.success('Công thức hợp lệ');
+									message.success(intl.formatMessage({ id: 'bangluong.msg.congthuchople' }));
 								} else {
-									message.error('Công thức không hợp lệ vui lòng kiểm tra lại cú pháp');
+									message.error(intl.formatMessage({ id: 'bangluong.msg.congthuckhonghople' }));
 								}
 							}
 						} else {
-							message.warning('Vui lòng nhập công thức');
+							message.warning(intl.formatMessage({ id: 'bangluong.msg.nhapcongthuc' }));
 						}
 					} else {
 						Modal.info({
@@ -277,8 +278,7 @@ const FormThemMoi = () => {
 							okButtonProps: { hidden: false },
 							content: (
 								<div>
-									Công thức của bạn đang bị sai kí tự toán tử sử dụng trong bảng công thức. Các toán tử được sử dụng
-									trong bảng công thức: + , - , * , / , ( , )
+									{intl.formatMessage({ id: 'bangluong.msg.saitoantu' })}
 								</div>
 							),
 						});
@@ -291,8 +291,7 @@ const FormThemMoi = () => {
 						okButtonProps: { hidden: false },
 						content: (
 							<div>
-								Công thức của bạn đang bị sai kí tự sử dụng trong công thức, yêu cầu bắt buộc phải sử dụng các ký tự
-								trong bảng công thức bên phải màn hình thêm mới.
+								{intl.formatMessage({ id: 'bangluong.msg.saikytu' })}
 							</div>
 						),
 					});
@@ -306,9 +305,7 @@ const FormThemMoi = () => {
 					okButtonProps: { hidden: false },
 					content: (
 						<div>
-							Công thức của bạn đang bị sai vị trí các dấu ( , ) trong công thức. Chú ý đóng mở của các dấu phải đầy đủ
-							cả đóng và mở.
-							<br /> VD: ( heSo * lcb ) là đúng còn ( heSo * lcb là sai do thiếu thẻ đóng.
+							{intl.formatMessage({ id: 'bangluong.msg.saivitri' })}
 						</div>
 					),
 				});
@@ -320,24 +317,24 @@ const FormThemMoi = () => {
 
 	return (
 		<>
-			<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
+			<Card title={edit ? intl.formatMessage({ id: 'global.button.chinhsua' }) : intl.formatMessage({ id: 'global.button.themmoi' })}>
 				<Form onFinish={onFinish} layout={'vertical'} form={form}>
 					<Row gutter={[12, 12]}>
 						<Col span={12}>
 							<Row gutter={[12, 0]}>
 								<Col span={12}>
-									<Form.Item name={'tenPhuCap'} label={'Tên'} rules={[...rules.required]}>
-										<Input placeholder={'Tên phụ cấp'} disabled={isView} />
+									<Form.Item name={'tenPhuCap'} label={intl.formatMessage({ id: 'bangluong.field.ten' })} rules={[...rules.required]}>
+										<Input placeholder={intl.formatMessage({ id: 'bangluong.placeholder.nhapten' })} disabled={isView} />
 									</Form.Item>
 								</Col>
 								<Col span={12}>
-									<Form.Item name={'ma'} label={'Mã'} rules={[...rules.required, ...rules.notTiengViet]}>
-										<Input placeholder={'Mã phụ cấp'} disabled={isView} />
+									<Form.Item name={'ma'} label={intl.formatMessage({ id: 'bangluong.field.ma' })} rules={[...rules.required, ...rules.notTiengViet]}>
+										<Input placeholder={intl.formatMessage({ id: 'bangluong.placeholder.nhapma' })} disabled={isView} />
 									</Form.Item>
 								</Col>
 								<Col span={12}>
 									<Form.Item name={'tenLoaiPhuCap'} hidden />
-									<Form.Item name={'loaiPhuCapId'} label={'Loại phụ cấp'} rules={[...rules.required]}>
+									<Form.Item name={'loaiPhuCapId'} label={intl.formatMessage({ id: 'bangluong.field.loaiphucap' })} rules={[...rules.required]}>
 										<SelectLoaiPhuCap
 											disabled={isView}
 											onChange={(value, option) => {
@@ -351,8 +348,8 @@ const FormThemMoi = () => {
 									</Form.Item>
 								</Col>
 								<Col span={12}>
-									<Form.Item name={'soThuTu'} label={'Số thứ tự'} rules={[...rules.required]}>
-										<InputNumber style={{ width: '100%' }} placeholder={'Số thứ tự'} min={0} disabled={isView} />
+									<Form.Item name={'soThuTu'} label={intl.formatMessage({ id: 'bangluong.field.sothutu' })} rules={[...rules.required]}>
+										<InputNumber style={{ width: '100%' }} placeholder={intl.formatMessage({ id: 'bangluong.placeholder.nhapsothutu' })} min={0} disabled={isView} />
 									</Form.Item>
 								</Col>
 								{/*<Col span={12}>*/}
@@ -361,8 +358,8 @@ const FormThemMoi = () => {
 								{/*	</Form.Item>*/}
 								{/*</Col>*/}
 								<Col span={12}>
-									<Form.Item name={'tyLe'} label={'Tỷ lệ'}>
-										<InputNumber style={{ width: '100%' }} placeholder={'Tỷ lệ'} min={0} disabled={isView} />
+									<Form.Item name={'tyLe'} label={intl.formatMessage({ id: 'bangluong.field.tyle' })}>
+										<InputNumber style={{ width: '100%' }} placeholder={intl.formatMessage({ id: 'bangluong.placeholder.nhaptyle' })} min={0} disabled={isView} />
 									</Form.Item>
 								</Col>
 								<Col span={12}></Col>
@@ -374,7 +371,7 @@ const FormThemMoi = () => {
 									>
 										{/*<Switch />*/}
 
-										<Checkbox>Khấu trừ</Checkbox>
+										<Checkbox>{intl.formatMessage({ id: 'bangluong.field.khautru' })}</Checkbox>
 
 										{/*<Select*/}
 										{/*	disabled={isView}*/}
@@ -401,7 +398,7 @@ const FormThemMoi = () => {
 										// 	icon: <InfoCircleOutlined />,
 										// }}
 									>
-										<Checkbox>Phụ cấp chức vụ</Checkbox>
+										<Checkbox>{intl.formatMessage({ id: 'bangluong.field.phucapchucvu' })}</Checkbox>
 
 										{/*<Select*/}
 										{/*	disabled={isView}*/}
@@ -428,7 +425,7 @@ const FormThemMoi = () => {
 										// 	icon: <InfoCircleOutlined />,
 										// }}
 									>
-										<Checkbox>Lương học phí</Checkbox>
+										<Checkbox>{intl.formatMessage({ id: 'bangluong.field.luonghocphi' })}</Checkbox>
 
 										{/*<Select*/}
 										{/*	disabled={isView}*/}
@@ -455,7 +452,7 @@ const FormThemMoi = () => {
 										// 	icon: <InfoCircleOutlined />,
 										// }}
 									>
-										<Checkbox>Lương ngân sách</Checkbox>
+										<Checkbox>{intl.formatMessage({ id: 'bangluong.field.luongngansach' })}</Checkbox>
 
 										{/*<Select*/}
 										{/*	disabled={isView}*/}
@@ -480,10 +477,10 @@ const FormThemMoi = () => {
 											icon: <InfoCircleOutlined />,
 										}}
 										name={'congThuc'}
-										label={'Công thức'}
+										label={intl.formatMessage({ id: 'bangluong.field.congthuc' })}
 										rules={[...rules.required]}
 									>
-										<Input.TextArea placeholder={'Nhập công thức. VD: heSo * lcb'} disabled={isView} />
+										<Input.TextArea placeholder={intl.formatMessage({ id: 'bangluong.placeholder.nhapcongthuc' })} disabled={isView} />
 									</Form.Item>
 								</Col>
 							</Row>
@@ -491,19 +488,19 @@ const FormThemMoi = () => {
 								{!isView && (
 									<>
 										<Button loading={formSubmiting} htmlType='submit' type='primary'>
-											{!edit ? 'Thêm mới' : 'Lưu lại'}
+											{!edit ? intl.formatMessage({ id: 'global.button.themmoi' }) : intl.formatMessage({ id: 'global.button.luulai' })}
 										</Button>{' '}
 										<Button onClick={() => handleCheckCongThuc()} icon={<SearchOutlined />}>
-											Kiểm tra công thức
+											{intl.formatMessage({ id: 'bangluong.button.kiemtracongthuc' })}
 										</Button>
 									</>
 								)}
 
-								<Button onClick={() => setVisibleForm(false)}>Đóng</Button>
+								<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 							</div>
 						</Col>
 						<Col span={12}>
-							<div>Bảng ký hiệu dùng trong công thức</div>
+							<div>{intl.formatMessage({ id: 'bangluong.bangkyhieu' })}</div>
 							<TableStaticData
 								otherProps={{ pagination: false, scroll: { y: 500 } }}
 								size={'small'}

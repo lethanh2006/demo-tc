@@ -5,9 +5,10 @@ import FormThemMoi from '@/pages/DanhMuc/BangLuong/components/Form';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Checkbox, Popconfirm, Switch } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const Bangluong = () => {
+    const intl = useIntl();
 	const { handleEdit, deleteModel, handleChangeStatus, handleView } = useModel('danhmuc.loaibangluong');
 
 	const onCell = (rec: DMBangLuong.IRecord) => ({
@@ -19,28 +20,28 @@ const Bangluong = () => {
 
 	const columns: IColumn<DMBangLuong.IRecord>[] = [
 		{
-			title: 'Mã',
+			title: intl.formatMessage({ id: 'bangluong.field.ma' }),
 			dataIndex: 'ma',
 			width: 80,
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Tên phụ cấp',
+			title: intl.formatMessage({ id: 'bangluong.field.tenphucap' }),
 			dataIndex: 'tenPhuCap',
 			width: 120,
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Loại phụ cấp',
+			title: intl.formatMessage({ id: 'bangluong.field.loaiphucap' }),
 			dataIndex: 'tenLoaiPhuCap',
 			width: 120,
 			filterType: 'string',
 			onCell,
 		},
 		{
-			title: 'Khấu trừ',
+			title: intl.formatMessage({ id: 'bangluong.field.khautru' }),
 			dataIndex: 'khauTru',
 			width: 60,
       align:'center',
@@ -48,7 +49,7 @@ const Bangluong = () => {
 			render: (val) => <Checkbox checked={val} />,
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'bangluong.field.trangthai' }),
 			dataIndex: 'active',
 			width: 80,
 			align: 'center',
@@ -57,7 +58,7 @@ const Bangluong = () => {
 			},
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'bangluong.field.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
@@ -65,7 +66,7 @@ const Bangluong = () => {
 				<>
 					<ButtonExtend
 						disabled={rec.active}
-						tooltip={rec?.active ? 'Trạng thái đang kích hoạt không được sửa bản ghi' : 'Chỉnh sửa'}
+						tooltip={rec?.active ? intl.formatMessage({ id: 'bangluong.tooltip.active.edit' }) : intl.formatMessage({ id: 'global.button.chinhsua' })}
 						onClick={() => handleEdit(rec)}
 						type='link'
 						icon={<EditOutlined />}
@@ -73,12 +74,12 @@ const Bangluong = () => {
 					<Popconfirm
 						disabled={rec.active}
 						onConfirm={() => deleteModel(rec._id)}
-						title='Bạn có chắc chắn muốn xóa ưu đãi này?'
+						title={intl.formatMessage({ id: 'bangluong.confirm.delete' })}
 						placement='topRight'
 					>
 						<ButtonExtend
 							disabled={rec.active}
-							tooltip={rec?.active ? 'Trạng thái đang kích hoạt không được xoá bản ghi' : 'Xoá'}
+							tooltip={rec?.active ? intl.formatMessage({ id: 'bangluong.tooltip.active.delete' }) : intl.formatMessage({ id: 'global.button.xoa' })}
 							danger
 							type='link'
 							icon={<DeleteOutlined />}
@@ -93,7 +94,7 @@ const Bangluong = () => {
 			<TableBase
 				widthDrawer={1000}
 				Form={FormThemMoi}
-				title={'Danh mục lương'}
+				title={intl.formatMessage({ id: 'bangluong.title' })}
 				modelName={'danhmuc.loaibangluong'}
 				columns={columns}
 			/>

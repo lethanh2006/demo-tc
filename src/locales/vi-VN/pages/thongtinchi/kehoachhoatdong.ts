@@ -212,4 +212,6 @@ export default {
 	'thongtinchi.kehoachhoatdong.danhsachyeucau': 'Danh sách yêu cầu',
 	'thongtinchi.kehoachhoatdong.taptindulieu': 'Tập tin dữ liệu',
 	'thongtinchi.kehoachhoatdong.chontaptindulieu': 'Chọn tập tin dữ liệu để nhập vào hệ thống',
+    'thongtinchi.kehoachhoatdong.chonhoatdong': 'Chọn hoạt động',
+    'thongtinchi.kehoachhoatdong.chonmucchihd': 'Chọn mức chi hoạt động',
 };
