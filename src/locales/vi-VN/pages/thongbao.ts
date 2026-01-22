@@ -70,11 +70,11 @@ export default {
 	'thongbao.nguoidungcuthe': 'Người dùng cụ thể',
 	'thongbao.warning.chonnguoinhan': 'Vui lòng chọn người nhận',
 	'thongbao.help.syntax':
-		'Các giá trị trong cú pháp <strong>{{..}}</strong> tương ứng với tên cột trong file Excel bạn tải lên.',
+		'Các giá trị trong cú pháp <strong>&#123;&#123;..&#125;&#125;</strong> tương ứng với tên cột trong file Excel bạn tải lên.',
 	'thongbao.help.excelheader':
 		'Đảm bảo file Excel có tiêu đề cột chính xác và đầy đủ ở hàng đầu tiên (A1, B1, ...). Lưu ý viết liền không dấu',
 	'thongbao.help.example':
-		'Ví dụ: Nếu file Excel có cột <strong>HOTEN</strong>, bạn có thể sử dụng <strong>{{HOTEN}}</strong> để hiển thị giá trị từ cột đó.',
+		'Ví dụ: Nếu file Excel có cột <strong>HOTEN</strong>, bạn có thể sử dụng <strong>&#123;&#123;HOTEN&#125;&#125;</strong> để hiển thị giá trị từ cột đó.',
 	'thongbao.help.checkfile': 'Hãy kiểm tra file Excel để tránh lỗi trong quá trình xử lý.',
 	'thongbao.processing': 'Đang xử lý dữ liệu',
 	'thongbao.tepdinhkem': 'Tệp đính kèm',
