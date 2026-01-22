@@ -5,11 +5,12 @@ import { inputFormat, inputParse } from '@/utils/utils';
 import { AutoComplete, Button, Card, Col, Form, Input, InputNumber, Row, Select } from 'antd';
 import _ from 'lodash';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const FormQuy = () => {
 	const [form] = Form.useForm();
 	const { record, setVisibleForm, edit, postModel, putModel, getModel, formSubmiting } = useModel('quytaichinh');
+	const intl = useIntl();
 
 	useEffect(() => {
 		if (record?._id) form.setFieldsValue(record);
@@ -36,13 +37,15 @@ const FormQuy = () => {
 	};
 
 	return (
-		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
+		<Card
+			title={edit ? intl.formatMessage({ id: 'global.button.chinhsua' }) : intl.formatMessage({ id: 'quy.title.add' })}
+		>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col xs={24}>
 						<Form.Item
 							name='maKhoanTrichLapQuy'
-							label='Mã khoản trích lập quỹ'
+							label={intl.formatMessage({ id: 'quy.ma' })}
 							rules={[...rules.required, ...rules.text, ...rules.length(20)]}
 						>
 							<AutoComplete
@@ -52,24 +55,24 @@ const FormQuy = () => {
 									title,
 								}))}
 								onSelect={(val, option) => form.setFieldsValue({ tenKhoanTrichQuy: option.title })}
-								placeholder='Mã khoản trích lập quỹ'
+								placeholder={intl.formatMessage({ id: 'quy.ma' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col xs={24}>
 						<Form.Item
 							name='tenKhoanTrichQuy'
-							label='Tên khoản trích lập quỹ'
+							label={intl.formatMessage({ id: 'quy.ten' })}
 							rules={[...rules.required, ...rules.text, ...rules.length(250)]}
 						>
-							<Input placeholder='Tên khoản trích lập quỹ' />
+							<Input placeholder={intl.formatMessage({ id: 'quy.ten' })} />
 						</Form.Item>
 					</Col>
 
 					<Col xs={12}>
-						<Form.Item name='namTaiChinh' label='Năm tài chính' rules={[...rules.required]}>
+						<Form.Item name='namTaiChinh' label={intl.formatMessage({ id: 'quy.nam' })} rules={[...rules.required]}>
 							<Select
-								placeholder='Chọn năm tài chính'
+								placeholder={intl.formatMessage({ id: 'quy.chonNam' })}
 								options={_.range(2023, 2033).map((item) => ({
 									key: item,
 									value: item,
@@ -80,9 +83,9 @@ const FormQuy = () => {
 						</Form.Item>
 					</Col>
 					<Col xs={12}>
-						<Form.Item name='soTienQuy' label='Số tiền' rules={[...rules.required]}>
+						<Form.Item name='soTienQuy' label={intl.formatMessage({ id: 'quy.soTien' })} rules={[...rules.required]}>
 							<InputNumber
-								placeholder='Số tiền'
+								placeholder={intl.formatMessage({ id: 'quy.soTien' })}
 								min={0}
 								// addonAfter={selectAfter}
 								style={{ width: '100%' }}
@@ -95,9 +98,11 @@ const FormQuy = () => {
 
 				<Form.Item style={{ textAlign: 'center', marginBottom: 0 }}>
 					<Button loading={formSubmiting} style={{ marginRight: 8 }} htmlType='submit' type='primary'>
-						{!edit ? 'Thêm mới quỹ' : 'Lưu lại'}
+						{!edit
+							? intl.formatMessage({ id: 'quy.button.themmoiquy' })
+							: intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
-					<Button onClick={() => setVisibleForm(false)}>Đóng</Button>
+					<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 				</Form.Item>
 			</Form>
 		</Card>

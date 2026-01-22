@@ -1,0 +1,16 @@
+export default {
+  'baocaothongke.baocaothu.title': 'Thống kê thu',
+  'baocaothongke.baocaothu.xuatThongKe': 'Xuất thống kê',
+  'baocaothongke.baocaothu.tongPhaiThu': 'Tổng phải thu',
+  'baocaothongke.baocaothu.tongDaThu': 'Tổng đã thu',
+  'baocaothongke.baocaothu.fileName': 'Thống kê thu',
+  'baocaothongke.baocaothu.theoDichVu': 'Thống kê số tiền đã thu theo dịch vụ',
+  'baocaothongke.baocaothu.khongCoDuLieu': 'Không có dữ liệu thống kê',
+  'baocaothongke.baocaothu.theoThoiGian': 'Thống kê theo thời gian',
+  'baocaothongke.baocaothu.theoTrangThai': 'Thống kê theo trạng thái',
+  'baocaothongke.baocaothu.soTien': 'Số tiền',
+  'baocaothongke.title': 'Báo cáo thống kê',
+  'baocaothongke.tab.thu': 'Thu',
+  'baocaothongke.tab.chi': 'Chi',
+  'baocaothongke.tab.quy': 'Quỹ',
+};
