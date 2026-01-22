@@ -1,10 +1,12 @@
 import { NotificationType } from '@/services/ThongBao/constant';
 import { Card } from 'antd';
+import { useIntl } from 'umi';
 import TabViewThongBao from './TabViewThongBao';
 
 const ThongBaoPage = () => {
+    const intl = useIntl();
 	return (
-		<Card title='Thông báo ứng dụng'>
+		<Card title={intl.formatMessage({ id: 'thongbao.ungdung' })}>
 			<TabViewThongBao notiType={NotificationType.ONESIGNAL} />
 		</Card>
 	);

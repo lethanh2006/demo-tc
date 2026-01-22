@@ -9,7 +9,7 @@ import { ImportOutlined } from '@ant-design/icons';
 import { Checkbox, Col, Empty, Row, Tag } from 'antd';
 import _ from 'lodash';
 import { Key, useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import GroupTagUsers from './GroupTagUsers';
 import ModalImport from './ModalImport';
 
@@ -20,6 +20,7 @@ const TableSelectUser = (props: {
 	danhSachDoiTuong?: Record<string, string[]>;
 	receiverType?: EReceiverType;
 }) => {
+    const intl = useIntl();
 	const { selectedUsers = [], setSelectedUsers, danhSachDoiTuong, type, receiverType } = props;
 	const { page, limit } = useModel(type === EVaiTroKhaoSat.SINH_VIEN ? 'thongbao.sinhvien' : 'thongbao.nhansu');
 	const { getCanBoChuChotModel, danhSachCanBo, loading } = useModel('thongbao.nhansu');
@@ -94,7 +95,7 @@ const TableSelectUser = (props: {
 
 	const columns: IColumn<ThongBao.IUser>[] = [
 		{
-			title: type === EVaiTroKhaoSat.SINH_VIEN ? 'Mã sinh viên' : 'Mã cán bộ',
+			title: type === EVaiTroKhaoSat.SINH_VIEN ? intl.formatMessage({ id: 'thongbao.select.masinhvien' }) : intl.formatMessage({ id: 'thongbao.select.macanbo' }),
 			dataIndex: 'code',
 			filterType: 'string',
 			width: 80,
@@ -102,7 +103,7 @@ const TableSelectUser = (props: {
 			onCell,
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongbao.select.hoten' }),
 			dataIndex: 'fullname',
 			filterType: 'string',
 			width: 180,
@@ -110,7 +111,7 @@ const TableSelectUser = (props: {
 		},
 		type === EVaiTroKhaoSat.SINH_VIEN
 			? {
-					title: 'Trạng thái học',
+					title: intl.formatMessage({ id: 'thongbao.select.trangthaihoc' }),
 					dataIndex: 'trangThaiSinhVien',
 					align: 'center',
 					width: 120,
@@ -120,7 +121,7 @@ const TableSelectUser = (props: {
 					onCell,
 				}
 			: {
-					title: 'Trạng thái',
+					title: intl.formatMessage({ id: 'thongbao.select.trangthai' }),
 					dataIndex: 'trangThai',
 					align: 'center',
 					width: 120,
@@ -159,7 +160,7 @@ const TableSelectUser = (props: {
 									checked={checked}
 									onChange={(e) => handleCheckBox(e.target.checked)}
 								>
-									Cán bộ chủ chốt
+									{intl.formatMessage({ id: 'thongbao.select.canbochuchot' })}
 								</Checkbox>
 							) : (
 								<></>
@@ -171,7 +172,7 @@ const TableSelectUser = (props: {
 								type='default'
 								size='small'
 							>
-								Nhập dữ liệu
+								{intl.formatMessage({ id: 'thongbao.select.nhapdulieu' })}
 							</ButtonExtend>,
 						]}
 					/>
@@ -181,7 +182,7 @@ const TableSelectUser = (props: {
 						{selectedUsers?.length ? (
 							<GroupTagUsers users={selectedUsers} setUsers={setSelectedUsers} type={type} />
 						) : (
-							<Empty style={{ marginTop: 32, marginBottom: 32 }} description='Không có dữ liệu' />
+							<Empty style={{ marginTop: 32, marginBottom: 32 }} description={intl.formatMessage({ id: 'thongbao.select.khongcodulieu' })} />
 						)}
 					</div>
 				</Col>
