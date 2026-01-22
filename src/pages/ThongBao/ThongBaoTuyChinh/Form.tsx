@@ -10,9 +10,10 @@ import { DownloadOutlined } from '@ant-design/icons';
 import { Button, Col, Form, Input, Row, Select, Space } from 'antd';
 import fileDownload from 'js-file-download';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const FormThongBaoTuyChinh = (props: any) => {
+	const intl = useIntl();
 	const { afterAddNew, type } = props;
 	const [form] = Form.useForm();
 	const {
@@ -60,14 +61,22 @@ const FormThongBaoTuyChinh = (props: any) => {
 		<Form layout='vertical' onFinish={onFinish} form={form}>
 			<Row gutter={[12, 0]}>
 				<Col span={24}>
-					<Form.Item name='title' label='Tiêu đề' rules={[...rules.required, ...rules.text, ...rules.length(250)]}>
-						<Input placeholder='Nhập tiêu đề' />
+					<Form.Item
+						name='title'
+						label={intl.formatMessage({ id: 'thongbao.tuychinh.tieude' })}
+						rules={[...rules.required, ...rules.text, ...rules.length(250)]}
+					>
+						<Input placeholder={intl.formatMessage({ id: 'thongbao.tuychinh.nhaptieude' })} />
 					</Form.Item>
 				</Col>
 				<Col span={24} md={12}>
-					<Form.Item name='vaiTroNguoiNhan' label='Vai trò người nhận' rules={[...rules.required]}>
+					<Form.Item
+						name='vaiTroNguoiNhan'
+						label={intl.formatMessage({ id: 'thongbao.tuychinh.vaitronguoinhan' })}
+						rules={[...rules.required]}
+					>
 						<Select
-							placeholder='Chọn vai trò người nhận'
+							placeholder={intl.formatMessage({ id: 'thongbao.tuychinh.chonvaitro' })}
 							options={Object.values([EVaiTroKhaoSat.SINH_VIEN, EVaiTroKhaoSat.NHAN_VIEN]).map((item) => ({
 								value: item,
 								label: TenVaiTroKhaoSat[item],
@@ -80,10 +89,10 @@ const FormThongBaoTuyChinh = (props: any) => {
 						name='file'
 						label={
 							<Space>
-								<span>Danh sách người nhận thông báo</span>
+								<span>{intl.formatMessage({ id: 'thongbao.tuychinh.danhsachnguoinhan' })}</span>
 
 								<Button icon={<DownloadOutlined />} type='link' onClick={onDownloadTemplate}>
-									Tải tập tin mẫu
+									{intl.formatMessage({ id: 'thongbao.tuychinh.taifilemau' })}
 								</Button>
 							</Space>
 						}
@@ -94,25 +103,16 @@ const FormThongBaoTuyChinh = (props: any) => {
 				</Col>
 				<Form.Item
 					name='content'
-					label='Nội dung chi tiết thông báo'
+					label={intl.formatMessage({ id: 'thongbao.tuychinh.noidungchitiet' })}
 					rules={[...rules.requiredHtml]}
 					extra={
 						<div>
-							<p>Hướng dẫn:</p>
+							<p>{intl.formatMessage({ id: 'thongbao.tuychinh.huongdan' })}</p>
 							<ul style={{ margin: 0, paddingLeft: '20px', marginTop: -10 }}>
-								<li>
-									Các giá trị trong cú pháp <strong>{'{{..}}'}</strong> tương ứng với tên cột trong file Excel bạn tải
-									lên.
-								</li>
-								<li>
-									Đảm bảo file Excel có tiêu đề cột chính xác và đầy đủ ở hàng đầu tiên (A1, B1, ...). Lưu ý viết liền
-									không dấu
-								</li>
-								<li>
-									Ví dụ: Nếu file Excel có cột <strong>HOTEN</strong>, bạn có thể sử dụng <strong>{'{{HOTEN}}'}</strong>{' '}
-									để hiển thị giá trị từ cột đó.
-								</li>
-								<li>Hãy kiểm tra file Excel để tránh lỗi trong quá trình xử lý.</li>
+								<li dangerouslySetInnerHTML={{ __html: intl.formatMessage({ id: 'thongbao.help.syntax' }) }} />
+								<li dangerouslySetInnerHTML={{ __html: intl.formatMessage({ id: 'thongbao.help.excelheader' }) }} />
+								<li dangerouslySetInnerHTML={{ __html: intl.formatMessage({ id: 'thongbao.help.example' }) }} />
+								<li dangerouslySetInnerHTML={{ __html: intl.formatMessage({ id: 'thongbao.help.checkfile' }) }} />
 							</ul>
 						</div>
 					}
@@ -123,9 +123,11 @@ const FormThongBaoTuyChinh = (props: any) => {
 
 			<div className='form-footer'>
 				<Button loading={formSubmiting} htmlType='submit' type='primary'>
-					Xem trước
+					{intl.formatMessage({ id: 'thongbao.tuychinh.xemtruoc' })}
 				</Button>
-				<Button onClick={() => setVisibleThongBaoDanhSach(false)}>Hủy</Button>
+				<Button onClick={() => setVisibleThongBaoDanhSach(false)}>
+					{intl.formatMessage({ id: 'global.button.huy' })}
+				</Button>
 			</div>
 		</Form>
 	);

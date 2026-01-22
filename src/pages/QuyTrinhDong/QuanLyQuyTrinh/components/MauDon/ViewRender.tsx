@@ -9,6 +9,7 @@ import dayjs from '@/utils/dayjs';
 import { currencyFormat } from '@/utils/utils';
 import { Modal, Tag } from 'antd';
 import { useState } from 'react';
+import { useIntl } from 'umi';
 import FormTable from './FormTable';
 
 const ViewRender = (props: {
@@ -16,6 +17,7 @@ const ViewRender = (props: {
 	recordSanPham?: any;
 	isCot?: boolean;
 }): any => {
+	const intl = useIntl();
 	// const { danhSach } = useModel('quanlykhoahoc.danhmuc.chung');
 	// const { danhSach: danhSachLoaiHinh } = useModel('quanlykhoahoc.loaihinhnckh');
 	const { cauHinh, recordSanPham, isCot } = props;
@@ -56,7 +58,13 @@ const ViewRender = (props: {
 			break;
 
 		case EKieuDuLieu.BOOLEAN:
-			value = <div>{valueFinal ? 'Có' : 'Không'}</div>;
+			value = (
+				<div>
+					{valueFinal
+						? intl.formatMessage({ id: 'quytrinhdong.co' })
+						: intl.formatMessage({ id: 'quytrinhdong.khong' })}
+				</div>
+			);
 			break;
 
 		case EKieuDuLieu.DANHMUC:
@@ -99,7 +107,7 @@ const ViewRender = (props: {
 						valueFinal?.map((item: string) => (
 							<Tag color={'red'} key={cauHinh.ma}>
 								<a href={item} target='_blank' rel='noreferrer'>
-									Xem tập tin
+									{intl.formatMessage({ id: 'quytrinhdong.xemtaptin' })}
 								</a>
 							</Tag>
 						))}
@@ -141,7 +149,11 @@ const ViewRender = (props: {
 						destroyOnClose
 						width={700}
 						footer={false}
-						title={`${editFormTable ? 'Chỉnh sửa' : 'Thêm mới'} ${cauHinh.ten}`}
+						title={`${
+							editFormTable
+								? intl.formatMessage({ id: 'global.button.chinhsua' })
+								: intl.formatMessage({ id: 'global.button.themmoi' })
+						} ${cauHinh.ten}`}
 						open={visibleFormTable}
 						onCancel={() => setVisibleFormTable(false)}
 					>

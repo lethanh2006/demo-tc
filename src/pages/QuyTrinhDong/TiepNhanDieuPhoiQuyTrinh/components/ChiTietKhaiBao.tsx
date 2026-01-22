@@ -8,7 +8,7 @@ import {
 import { CheckOutlined, CloseOutlined, UndoOutlined } from '@ant-design/icons';
 import { Button, Col, Form, Input, message, Modal, Row, Spin, Steps, Tag } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import ThongTinTiepNhan from './thongTinTiepNhan';
 
 import { chuyenVienTiepNhanDuyet } from '@/services/QuyTrinhDong/TiepNhanDeuPhoi/donquytrinh';
@@ -20,6 +20,7 @@ interface IProps {
 	type?: 'dieu_phoi' | 'tiep_nhan';
 }
 const ChiTietKhaiBao = (props: IProps) => {
+	const intl = useIntl();
 	const { dataQuyTrinh } = props;
 	const [currentStep, setCurrentStep] = useState<number>(0);
 	const [loadingForm, setLoadingForm] = useState<boolean>(false);
@@ -48,7 +49,7 @@ const ChiTietKhaiBao = (props: IProps) => {
 			};
 			const res = await chuyenVienTiepNhanDuyet(dataQuyTrinh?._id, payload);
 			if (res) {
-				message.success('Xử lý thành công');
+				message.success(intl.formatMessage({ id: 'quytrinhdong.xulythanhcong' }));
 				setVisibleDuyet(false);
 			}
 		} catch (e) {
@@ -79,7 +80,7 @@ const ChiTietKhaiBao = (props: IProps) => {
 				{/*			// setVisibleFormKhaiBaoQuyTrinh(true);*/}
 				{/*		}}*/}
 				{/*	>*/}
-				{/*		Hoàn thiện thông tin*/}
+				{/*		{intl.formatMessage({ id: 'quytrinhdong.hoanthienthongtin' })}*/}
 				{/*	</Button>*/}
 				{/*)}*/}
 			</>
@@ -93,7 +94,7 @@ const ChiTietKhaiBao = (props: IProps) => {
 				<Row gutter={[16, 16]}>
 					<Col xs={24} sm={24} md={6} lg={6} xl={6}>
 						<Steps direction={'vertical'} current={currentStep} onChange={onChange}>
-							{dataQuyTrinh?.danhSachBuocXuLy?.map((value) => {
+							{dataQuyTrinh?.danhSachBuocXuLy?.map((value: any) => {
 								return (
 									<Step
 										key={value.ten}
@@ -130,7 +131,7 @@ const ChiTietKhaiBao = (props: IProps) => {
 										setVisibleDuyet(true);
 									}}
 								>
-									Duyệt
+									{intl.formatMessage({ id: 'quytrinhdong.duyet' })}
 								</Button>
 								<Button
 									style={{ marginRight: 8 }}
@@ -141,7 +142,7 @@ const ChiTietKhaiBao = (props: IProps) => {
 										setVisibleDuyet(true);
 									}}
 								>
-									Không duyệt
+									{intl.formatMessage({ id: 'quytrinhdong.khongduyet' })}
 								</Button>
 								<Button
 									style={{ marginRight: 8 }}
@@ -151,14 +152,14 @@ const ChiTietKhaiBao = (props: IProps) => {
 										setVisibleDuyet(true);
 									}}
 								>
-									Chỉnh sửa lại
+									{intl.formatMessage({ id: 'quytrinhdong.chinhsualai' })}
 								</Button>
 								<Button
 									onClick={() => {
 										setVisibleForm(false);
 									}}
 								>
-									Đóng
+									{intl.formatMessage({ id: 'global.button.dong' })}
 								</Button>
 							</div>
 						</Col>
@@ -166,7 +167,7 @@ const ChiTietKhaiBao = (props: IProps) => {
 				</Row>
 			</Spin>
 			<Modal
-				title={'Xử lý đơn'}
+				title={intl.formatMessage({ id: 'quytrinhdong.xulydon' })}
 				open={visibleDuyet}
 				onCancel={() => {
 					setVisibleDuyet(false);
@@ -175,20 +176,20 @@ const ChiTietKhaiBao = (props: IProps) => {
 				footer={null}
 			>
 				<Form onFinish={handleSubmitDon} layout={'vertical'}>
-					<Form.Item label={'Ghi chú'} name={'ghiChu'}>
-						<TextArea rows={4} placeholder='Nhập ghi chú' />
+					<Form.Item label={intl.formatMessage({ id: 'quytrinhdong.ghichu' })} name={'ghiChu'}>
+						<TextArea rows={4} placeholder={intl.formatMessage({ id: 'quytrinhdong.nhapghichu' })} />
 					</Form.Item>
 					<Form.Item>
 						<div style={{ display: 'flex', justifyContent: 'center' }}>
 							<Button style={{ marginRight: 8 }} type={'primary'} htmlType={'submit'}>
-								Xác nhận
+								{intl.formatMessage({ id: 'quytrinhdong.xacnhan' })}
 							</Button>
 							<Button
 								onClick={() => {
 									setVisibleDuyet(false);
 								}}
 							>
-								Đóng
+								{intl.formatMessage({ id: 'global.button.dong' })}
 							</Button>
 						</div>
 					</Form.Item>

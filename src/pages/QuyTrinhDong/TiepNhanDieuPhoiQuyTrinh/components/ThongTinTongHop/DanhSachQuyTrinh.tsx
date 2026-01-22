@@ -3,7 +3,7 @@ import { MapCurrentRoles } from '@/services/QuyTrinhDong/TiepNhanDeuPhoi/constan
 import { getQuyTrinhLinhVuc } from '@/services/QuyTrinhDong/quytrinh';
 import type { QuyTrinh } from '@/services/QuyTrinhDong/typings';
 import { currentRole } from '@/utils/ip';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 import { DownOutlined, FileAddOutlined, FolderOutlined } from '@ant-design/icons';
 import type { TreeProps } from 'antd';
@@ -13,6 +13,7 @@ import { nanoid } from 'nanoid';
 import { useEffect, useMemo, useState } from 'react';
 import Highlighter from 'react-highlight-words';
 const DanhSachQuyTrinh = (props: { type: string }) => {
+	const intl = useIntl();
 	const { dataQuyTrinh, getDataByChuyenVien } = useModel('quytrinh.quanlyquytrinh');
 	const { setQuyTrinhSelect, setMaBuoc } = useModel('quytrinh.khaibaoquytrinh');
 	const [selectedKey, setselectedKeys] = useState<any>([]);
@@ -156,7 +157,7 @@ const DanhSachQuyTrinh = (props: { type: string }) => {
 			<Input.Search
 				value={includeSearch}
 				style={{ marginBottom: 8 }}
-				placeholder='Tìm kiếm quy trình'
+				placeholder={intl.formatMessage({ id: 'quytrinhdong.timkiemquytrinh' })}
 				onChange={onChange}
 				allowClear
 			/>

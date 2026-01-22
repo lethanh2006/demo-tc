@@ -3,9 +3,10 @@ import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { Button, Col, Form, InputNumber, Row } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const CauHinhPhuCap = () => {
+    const intl = useIntl();
 	const { fetchSettingMapModel, settingMap, updateSettingModel } = useModel('danhmuc.loaibangluong');
 	const [form] = Form.useForm();
 
@@ -32,20 +33,20 @@ const CauHinhPhuCap = () => {
 			<Form onFinish={onFinish} layout={'vertical'} form={form}>
 				<Row gutter={[12, 12]}>
 					<Col span={8}>
-						<Form.Item name={[SettingKey.PHU_CAP_AN_TRUA, 'dinhMuc']} label={'Định mức'} rules={[...rules.required]}>
+						<Form.Item name={[SettingKey.PHU_CAP_AN_TRUA, 'dinhMuc']} label={intl.formatMessage({ id: 'bangluong.cauhinh.dinhmuc' })} rules={[...rules.required]}>
 							<InputNumber
 								formatter={inputFormat}
 								parser={inputParse}
 								style={{ width: '100%' }}
 								min={0}
-								placeholder={'Nhập Lương cơ sở'}
+								placeholder={intl.formatMessage({ id: 'bangluong.placeholder.nhapluongcoban' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col span={8}>
 						<Form.Item
 							name={[SettingKey.PHU_CAP_AN_TRUA, 'tyLeNgayCongToiThieu']}
-							label={'Số ngày công / tháng tối thiểu(%)'}
+							label={intl.formatMessage({ id: 'bangluong.cauhinh.songaycongtoithieu' })}
 							rules={[...rules.required]}
 						>
 							<InputNumber
@@ -54,14 +55,14 @@ const CauHinhPhuCap = () => {
 								style={{ width: '100%' }}
 								max={100}
 								min={0}
-								placeholder={'Nhập khấu trừ'}
+								placeholder={intl.formatMessage({ id: 'bangluong.placeholder.nhapkhautru' })}
 							/>
 						</Form.Item>
 					</Col>
 				</Row>
 				<div className='form-footer'>
 					<Button htmlType='submit' type='primary'>
-						Lưu lại
+						{intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
 				</div>
 			</Form>

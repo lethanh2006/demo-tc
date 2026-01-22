@@ -1,10 +1,11 @@
 import rules from '@/utils/rules';
 import { Button, Card, Col, Form, Input, Row, Spin } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 import { useEffect } from 'react';
 
 const FormTag = () => {
+	const intl = useIntl();
 	const [form] = Form.useForm();
 	const { record, edit, postModel, putModel, setVisibleForm, loading } = useModel('quytrinh.quanlytag');
 	const onFinish = async (values: any) => {
@@ -27,13 +28,23 @@ const FormTag = () => {
 		}
 	}, [record, edit]);
 	return (
-		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
+		<Card
+			title={
+				edit
+					? intl.formatMessage({ id: 'global.button.chinhsua' })
+					: intl.formatMessage({ id: 'global.button.themmoi' })
+			}
+		>
 			<Spin spinning={loading}>
 				<Form onFinish={onFinish} layout={'vertical'} form={form}>
 					<Row gutter={[16, 16]}>
 						<Col span={24}>
-							<Form.Item label={'Tên nhãn'} name={'ten'} rules={[...rules.required, ...rules.length(100)]}>
-								<Input placeholder={'Nhập tên nhãn'} autoFocus />
+							<Form.Item
+								label={intl.formatMessage({ id: 'quytrinhdong.tennhan' })}
+								name={'ten'}
+								rules={[...rules.required, ...rules.length(100)]}
+							>
+								<Input placeholder={intl.formatMessage({ id: 'quytrinhdong.nhaptennhan' })} autoFocus />
 							</Form.Item>
 						</Col>
 
@@ -41,14 +52,16 @@ const FormTag = () => {
 							<Form.Item>
 								<div style={{ display: 'flex', justifyContent: 'center' }}>
 									<Button style={{ marginRight: 8 }} type={'primary'} htmlType={'submit'}>
-										{edit ? 'Lưu' : 'Thêm mới'}
+										{edit
+											? intl.formatMessage({ id: 'global.button.luulai' })
+											: intl.formatMessage({ id: 'global.button.themmoi' })}
 									</Button>
 									<Button
 										onClick={() => {
 											setVisibleForm(false);
 										}}
 									>
-										Đóng
+										{intl.formatMessage({ id: 'global.button.dong' })}
 									</Button>
 								</div>
 							</Form.Item>

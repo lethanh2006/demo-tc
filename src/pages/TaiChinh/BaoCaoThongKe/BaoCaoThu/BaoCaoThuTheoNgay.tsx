@@ -5,12 +5,13 @@ import { getThongKeThu } from '@/services/TaiChinh/ThongKe';
 import { type ThongKeTaiChinh } from '@/services/TaiChinh/ThongKe/typing';
 import {Col, Empty, Row, Segmented, Spin} from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const BaoCaoThuTheoNgay = (props: { height?: number }) => {
 	const { filterParams, kieuHienThi, setKieuHienThi } = useModel('thongketaichinh');
 	const [loading, setLoading] = useState(false);
 	const [record, setRecord] = useState<ThongKeTaiChinh.IRecord>();
+	const intl = useIntl();
 
 	const fetchData = async () => {
 		setLoading(true);
@@ -45,7 +46,7 @@ const BaoCaoThuTheoNgay = (props: { height?: number }) => {
 	return (
 		<Row gutter={[8, 8]}>
 			<Col span={24} md={12}>
-				<h3 style={{ margin: 0 }}>Thống kê theo thời gian</h3>
+				<h3 style={{ margin: 0 }}>{intl.formatMessage({ id: 'baocaothongke.baocaothu.theoThoiGian' })}</h3>
 			</Col>
 			<Col span={24} md={12} style={{ textAlign: 'right' }}>
 				<Segmented
@@ -82,7 +83,7 @@ const BaoCaoThuTheoNgay = (props: { height?: number }) => {
 							)}
 						</>
 					) : (
-						<Empty description='Không có dữ liệu thống kê' style={{ margin: '32px 0' }} />
+						<Empty description={intl.formatMessage({ id: 'baocaothongke.baocaothu.khongCoDuLieu' })} style={{ margin: '32px 0' }} />
 					)}
 				</Spin>
 			</Col>

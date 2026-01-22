@@ -16,9 +16,10 @@ import { renderUrlWithFileId, resetFieldsForm } from '@/utils/utils';
 import { CloseOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button, Card, Col, Form, Input, Popover, Row, Select } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const FormThongKe = (props: { isQuyTrinh?: boolean; modelName: any }) => {
+	const intl = useIntl();
 	const [form] = Form.useForm();
 	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm } = useModel(props.modelName);
 	const { getAllModel: getAllDanhMucChung, loading: loadingDanhMucChung, danhSach } = useModel('quytrinh.danhmuc');
@@ -63,50 +64,78 @@ const FormThongKe = (props: { isQuyTrinh?: boolean; modelName: any }) => {
 	};
 
 	return (
-		<Card title={(edit ? 'Chỉnh sửa ' : 'Thêm mới ') + 'mẫu thống kê'}>
+		<Card
+			title={
+				(edit
+					? intl.formatMessage({ id: 'global.button.chinhsua' })
+					: intl.formatMessage({ id: 'global.button.themmoi' })) +
+				' ' +
+				intl.formatMessage({ id: 'quytrinhdong.mauthongke' })
+			}
+		>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]}>
 					<Col xs={24} md={12}>
-						<Form.Item name='ma' label='Mã' rules={[...rules.required, ...rules.text]}>
-							<Input placeholder='Mã' />
+						<Form.Item
+							name='ma'
+							label={intl.formatMessage({ id: 'quytrinhdong.ma' })}
+							rules={[...rules.required, ...rules.text]}
+						>
+							<Input placeholder={intl.formatMessage({ id: 'quytrinhdong.ma' })} />
 						</Form.Item>
 					</Col>
 
 					<Col xs={24} md={12}>
-						<Form.Item name='loaiThongKe' label='Loại thống kê' rules={[...rules.required]}>
+						<Form.Item
+							name='loaiThongKe'
+							label={intl.formatMessage({ id: 'quytrinhdong.loaitongke' })}
+							rules={[...rules.required]}
+						>
 							<Select
 								options={Object.values(ELoaiThongKeQuyTrinhDong).map((item) => ({
 									value: item,
 									label: MapKeyLoaiThongKe[item],
 								}))}
-								placeholder='Loại thống kê'
+								placeholder={intl.formatMessage({ id: 'quytrinhdong.loaitongke' })}
 							/>
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item name='ten' label='Tên' rules={[...rules.required, ...rules.text]}>
-							<Input placeholder='Tên' />
+						<Form.Item
+							name='ten'
+							label={intl.formatMessage({ id: 'quytrinhdong.ten' })}
+							rules={[...rules.required, ...rules.text]}
+						>
+							<Input placeholder={intl.formatMessage({ id: 'quytrinhdong.ten' })} />
 						</Form.Item>
 					</Col>
 					<Col xs={24} md={24}>
-						<Form.Item name='loaiBieuDoThongKe' label='Loại biểu đồ thống kê' rules={[...rules.required]}>
+						<Form.Item
+							name='loaiBieuDoThongKe'
+							label={intl.formatMessage({ id: 'quytrinhdong.loaibieudothongke' })}
+							rules={[...rules.required]}
+						>
 							<Select
 								options={Object.values(ELoaiBieuDoThongKe).map((item) => ({
 									value: item,
 									label: item,
 								}))}
-								placeholder='Loại biểu đồ thống kê'
+								placeholder={intl.formatMessage({ id: 'quytrinhdong.loaibieudothongke' })}
 							/>
 						</Form.Item>
 					</Col>
 
 					<Col span={24}>
-						<Form.Item label='Cấu hình biểu mẫu' name={'aggregationArray'} rules={[...rules.required, ...rules.json]}>
+						<Form.Item
+							label={intl.formatMessage({ id: 'quytrinhdong.cauhinhibieumau' })}
+							name={'aggregationArray'}
+							rules={[...rules.required, ...rules.json]}
+						>
 							<JsonEditor />
 						</Form.Item>
 					</Col>
 					<Col span={24}>
-						<Form.Item label={'Mẫu xuất dữ liệu'} name={'fileId'}>
+						<Form.Item label={intl.formatMessage({ id: 'quytrinhdong.mauxuatdulieu' })} name={'fileId'}>
 							<UploadFile
 								maxCount={1}
 								accept='.docx'
@@ -119,7 +148,7 @@ const FormThongKe = (props: { isQuyTrinh?: boolean; modelName: any }) => {
 					</Col>
 				</Row>
 
-				<div>Danh sách bộ lọc</div>
+				<div>{intl.formatMessage({ id: 'quytrinhdong.danhsachboloc' })}</div>
 				<Form.List name='danhSachFilterThongKe'>
 					{(fields, { add, remove }, { errors }) => (
 						<>
@@ -130,7 +159,9 @@ const FormThongKe = (props: { isQuyTrinh?: boolean; modelName: any }) => {
 									size='small'
 									title={
 										<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-											<div>Bộ lọc {index + 1}</div>
+											<div>
+												{intl.formatMessage({ id: 'quytrinhdong.boloc' })} {index + 1}
+											</div>
 											<div>
 												<CloseOutlined className='dynamic-delete-button' onClick={() => remove(field.name)} />
 											</div>{' '}
@@ -142,16 +173,21 @@ const FormThongKe = (props: { isQuyTrinh?: boolean; modelName: any }) => {
 											<Form.Item
 												{...field}
 												rules={[...rules.required]}
-												label={'Tên bộ lọc'}
+												label={intl.formatMessage({ id: 'quytrinhdong.tenboloc' })}
 												name={[index, 'tenThongKe']}
 											>
-												<Input placeholder='Tên bộ lọc' />
+												<Input placeholder={intl.formatMessage({ id: 'quytrinhdong.tenboloc' })} />
 											</Form.Item>
 										</Col>
 										<Col span={8}>
-											<Form.Item {...field} rules={[...rules.required]} label='Loại bộ lọc' name={[index, 'loai']}>
+											<Form.Item
+												{...field}
+												rules={[...rules.required]}
+												label={intl.formatMessage({ id: 'quytrinhdong.loaiboloc' })}
+												name={[index, 'loai']}
+											>
 												<Select
-													placeholder='Loại bộ lọc'
+													placeholder={intl.formatMessage({ id: 'quytrinhdong.loaiboloc' })}
 													options={Object.values(ELoaiBoLoc).map((item) => ({ value: item, label: item }))}
 												/>
 											</Form.Item>
@@ -171,10 +207,10 @@ const FormThongKe = (props: { isQuyTrinh?: boolean; modelName: any }) => {
 												<Form.Item
 													{...field}
 													rules={[...rules.required]}
-													label='Danh sách giá trị'
+													label={intl.formatMessage({ id: 'quytrinhdong.danhsachgiatri' })}
 													name={[index, 'danhSachGiaTri']}
 												>
-													<Select placeholder='Danh sách giá trị' mode='tags' />
+													<Select placeholder={intl.formatMessage({ id: 'quytrinhdong.danhsachgiatri' })} mode='tags' />
 												</Form.Item>
 											</Col>
 										)}
@@ -184,12 +220,15 @@ const FormThongKe = (props: { isQuyTrinh?: boolean; modelName: any }) => {
 													<Form.Item
 														{...field}
 														rules={[...rules.required]}
-														label='Mã Module danh mục'
+														label={intl.formatMessage({ id: 'quytrinhdong.mamoduledanhmuc' })}
 														name={[index, 'maModule']}
 													>
 														<Select
-															placeholder='Mã module'
-															options={Object.values(ELoaiDanhMucChung).map((item) => ({ value: item, label: item }))}
+															placeholder={intl.formatMessage({ id: 'quytrinhdong.mamodule' })}
+															options={Object.values(ELoaiDanhMucChung).map((item) => ({
+																value: item,
+																label: item,
+															}))}
 														/>
 													</Form.Item>
 												</Col>
@@ -200,7 +239,7 @@ const FormThongKe = (props: { isQuyTrinh?: boolean; modelName: any }) => {
 														rules={[...rules.required]}
 														label={
 															<span>
-																Danh mục (
+																{intl.formatMessage({ id: 'quytrinhdong.danhmuc' })} (
 																<Button
 																	loading={loadingDanhMucChung}
 																	onClick={() => {
@@ -211,7 +250,7 @@ const FormThongKe = (props: { isQuyTrinh?: boolean; modelName: any }) => {
 																	style={{ padding: 0 }}
 																	type='link'
 																>
-																	Làm mới
+																	{intl.formatMessage({ id: 'quytrinhdong.lammoi' })}
 																</Button>
 																)
 															</span>
@@ -239,7 +278,7 @@ const FormThongKe = (props: { isQuyTrinh?: boolean; modelName: any }) => {
 																),
 																value: item.maDanhMuc,
 															}))}
-															placeholder='Danh mục'
+															placeholder={intl.formatMessage({ id: 'quytrinhdong.danhmuc' })}
 														/>
 													</Form.Item>
 												</Col>

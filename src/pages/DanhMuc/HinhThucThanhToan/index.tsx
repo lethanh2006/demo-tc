@@ -4,10 +4,11 @@ import { type IColumn } from '@/components/Table/typing';
 import type { HinhThucThanhToan } from '@/services/DanhMuc/HinhThucThanhToan/typing';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Popconfirm, Switch } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import Form from './components/Form';
 
 const HinhThucThanhToanPage = () => {
+	const intl = useIntl();
 	const { page, limit, deleteModel, handleEdit, putModel } = useModel('danhmuc.hinhthucthanhtoan');
 
 	const onChangeActive = (rec: HinhThucThanhToan.IRecord, isMacDinh: boolean) => {
@@ -16,57 +17,68 @@ const HinhThucThanhToanPage = () => {
 
 	const columns: IColumn<HinhThucThanhToan.IRecord>[] = [
 		{
-			title: 'Tên ngân hàng',
+			title: intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.tennganhang' }),
 			dataIndex: 'maNganHang',
 			width: 170,
 			filterType: 'string',
 		},
 		{
-			title: 'Tên tài khoản',
+			title: intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.tentaikhoan' }),
 			dataIndex: 'tenNganHang',
 			width: 170,
 			filterType: 'string',
 		},
 		{
-			title: 'Loại thanh toán',
+			title: intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.loaithanhtoan' }),
 			dataIndex: 'loaiKenhThanhToan',
 			align: 'center',
 			width: 100,
 		},
 		{
-			title: 'Mặc định',
+			title: intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.macdinh' }),
 			dataIndex: 'isMacDinh',
 			align: 'center',
 			width: 80,
 			render: (val, rec) => <Switch checked={!!val} size='small' onChange={(active) => onChangeActive(rec, active)} />,
 		},
 		{
-			title: 'Hướng dẫn TT',
+			title: intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.huongdantt' }),
 			dataIndex: 'huongDanThanhToan',
 			align: 'center',
 			width: 120,
 			render: (val, rec) =>
 				val && (
 					<a href={val} target='_blank' rel='noreferrer'>
-						Xem chi tiết
+						{intl.formatMessage({ id: 'global.button.xemchitiet' })}
 					</a>
 				),
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
 			render: (val, rec) => (
 				<>
-					<ButtonExtend tooltip='Chỉnh sửa' onClick={() => handleEdit(rec)} type='link' icon={<EditOutlined />} />
+					<ButtonExtend
+						tooltip={intl.formatMessage({ id: 'global.button.chinhsua' })}
+						onClick={() => handleEdit(rec)}
+						type='link'
+						icon={<EditOutlined />}
+					/>
 					<Popconfirm
 						disabled={rec.isMacDinh}
 						onConfirm={() => deleteModel(rec._id)}
-						title='Bạn có chắc chắn muốn xóa hình thức này?'
+						title={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.delete_confirm' })}
 						placement='topRight'
 					>
-						<ButtonExtend disabled={rec.isMacDinh} tooltip='Xóa' danger type='link' icon={<DeleteOutlined />} />
+						<ButtonExtend
+							disabled={rec.isMacDinh}
+							tooltip={intl.formatMessage({ id: 'global.button.xoa' })}
+							danger
+							type='link'
+							icon={<DeleteOutlined />}
+						/>
 					</Popconfirm>
 				</>
 			),
@@ -79,7 +91,7 @@ const HinhThucThanhToanPage = () => {
 				columns={columns}
 				dependencies={[page, limit]}
 				modelName='danhmuc.hinhthucthanhtoan'
-				title='Hình thức thanh toán'
+				title={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.title' })}
 				Form={Form}
 				widthDrawer={800}
 			/>

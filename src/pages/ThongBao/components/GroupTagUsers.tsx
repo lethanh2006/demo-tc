@@ -5,11 +5,14 @@ import { type ThongBao } from '@/services/ThongBao/typing';
 import { EVaiTroKhaoSat } from '@/services/ThongBao/constant';
 import { CloseOutlined } from '@ant-design/icons';
 
+import { useIntl } from 'umi';
+
 const GroupTagUsers = (props: {
 	users?: ThongBao.IUser[];
 	setUsers?: (users: ThongBao.IUser[]) => void;
 	type?: string;
 }) => {
+    const intl = useIntl();
 	const { users, setUsers, type } = props;
 
 	const onClose = (username: string) => {
@@ -19,19 +22,19 @@ const GroupTagUsers = (props: {
 
 	const columns: IColumn<ThongBao.IUser>[] = [
 		{
-			title: type === EVaiTroKhaoSat.SINH_VIEN ? 'Mã sinh viên' : 'Mã cán bộ',
+			title: type === EVaiTroKhaoSat.SINH_VIEN ? intl.formatMessage({ id: 'thongbao.select.masinhvien' }) : intl.formatMessage({ id: 'thongbao.select.macanbo' }),
 			dataIndex: 'username',
 			width: 100,
 			filterType: 'string',
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongbao.select.hoten' }),
 			dataIndex: 'fullname',
 			width: 180,
 			filterType: 'string',
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'thongbao.thaotac' }),
 			align: 'center',
 			width: 60,
 			render: (val, rec) => (
@@ -49,7 +52,7 @@ const GroupTagUsers = (props: {
 			otherProps={{ scroll: { y: 360 }, pagination: true }}
 			hasTotal
 		>
-			<div className='fw500'>Đã chọn</div>
+			<div className='fw500'>{intl.formatMessage({ id: 'thongbao.dachon' })}</div>
 		</TableStaticData>
 	);
 };

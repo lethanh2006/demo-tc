@@ -8,8 +8,10 @@ import { SettingKey } from '@/services/Setting/constants';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Popconfirm } from 'antd';
 import { useEffect } from 'react';
+import { useIntl } from 'umi';
 
 const CauHinhQuyTrinh = () => {
+    const intl = useIntl();
 	const { fetchSettingMapModel, settingMap, updateSettingModel } = useModel('danhmuc.loaibangluong');
 	const {
 		dataCauHinhQuyTrinhThanhToan,
@@ -29,21 +31,21 @@ const CauHinhQuyTrinh = () => {
 
 	const columns: IColumn<Setting.IRecordDataCauHinh>[] = [
 		{
-			title: 'Bước',
+			title: intl.formatMessage({ id: 'bangluong.cauhinh.buoc' }),
 			dataIndex: 'buoc',
 			width: 120,
 			align: 'center',
 			filterType: 'string',
 		},
 		{
-			title: 'Đơn vị',
+			title: intl.formatMessage({ id: 'bangluong.cauhinh.donvi' }),
 			dataIndex: 'tenDonVi',
 			width: 120,
 			align: 'center',
 			filterType: 'string',
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'bangluong.field.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
@@ -51,7 +53,7 @@ const CauHinhQuyTrinh = () => {
 				<>
 					<ButtonExtend
 						// disabled={rec.active}
-						tooltip={'Chỉnh sửa'}
+						tooltip={intl.formatMessage({ id: 'global.button.chinhsua' })}
 						onClick={() => {
 							setEditCauHinhQuyTrinhThanhToan(true);
 							setRecordCauHinhQuyTrinhThanhToan(rec);
@@ -61,7 +63,7 @@ const CauHinhQuyTrinh = () => {
 						icon={<EditOutlined />}
 					/>
 					<Popconfirm
-						title={'Bạn có chắc muốn xoá?'}
+						title={intl.formatMessage({ id: 'bangluong.confirm.delete_generic' })}
 						onConfirm={() => {
 							const data = [...dataCauHinhQuyTrinhThanhToan]?.filter((item) => item?.id !== rec?.id);
 							setDataCauHinhQuyTrinhThanhToan(data);
@@ -70,7 +72,7 @@ const CauHinhQuyTrinh = () => {
 					>
 						<ButtonExtend
 							// disabled={rec.active}
-							tooltip={'Xoá'}
+							tooltip={intl.formatMessage({ id: 'global.button.xoa' })}
 							type='link'
 							danger
 							icon={<DeleteOutlined />}

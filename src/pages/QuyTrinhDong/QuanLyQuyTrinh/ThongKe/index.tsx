@@ -2,11 +2,12 @@ import { EPhanHe } from '@/services/QuyTrinhDong/constant';
 import { DeleteOutlined, EditOutlined, ExportOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button, Card, Collapse, Empty, Modal, Popconfirm, Select, Spin, Tooltip } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import Form from './components/Form';
 import ViewThongKe from './components/ViewThongKe';
 
 const ThongKeBaoCao = () => {
+	const intl = useIntl();
 	const {
 		getAllModel,
 		setEdit,
@@ -40,7 +41,7 @@ const ThongKeBaoCao = () => {
 	}, []);
 
 	return (
-		<Card title='Thống kê'>
+		<Card title={intl.formatMessage({ id: 'quytrinhdong.thongke' })}>
 			<div style={{ marginBottom: 8 }}>
 				<Select
 					allowClear
@@ -49,7 +50,7 @@ const ThongKeBaoCao = () => {
 					onChange={(val) => {
 						setRecord(danhSach.find((item) => item._id === val));
 					}}
-					placeholder={'Lọc theo dịch vụ'}
+					placeholder={intl.formatMessage({ id: 'quytrinhdong.loctheodichvu' })}
 					options={danhSach
 						.filter((item) => item.phanHe.includes(EPhanHe.CONG_TAC_SINH_VIEN))
 						.map((item) => ({ value: item._id, label: item.ten }))}
@@ -64,7 +65,7 @@ const ThongKeBaoCao = () => {
 					type='primary'
 					icon={<PlusOutlined />}
 				>
-					Thêm mới
+					{intl.formatMessage({ id: 'global.button.themmoi' })}
 				</Button>
 			</div>
 			<Spin spinning={loading}>
@@ -76,7 +77,7 @@ const ThongKeBaoCao = () => {
 									style={{ border: 'none', backgroundColor: '#f2f2f2', marginBottom: 8, borderRadius: 10 }}
 									extra={
 										<div style={{ display: 'flex', width: 100, justifyContent: 'space-between' }}>
-											<Tooltip title='Xuất excel'>
+											<Tooltip title={intl.formatMessage({ id: 'quytrinhdong.xuatexcel' })}>
 												<Button
 													loading={loading}
 													onClick={(e) => {
@@ -88,7 +89,7 @@ const ThongKeBaoCao = () => {
 													type='link'
 												/>
 											</Tooltip>
-											<Tooltip title='Chỉnh sửa'>
+											<Tooltip title={intl.formatMessage({ id: 'global.button.chinhsua' })}>
 												<Button
 													onClick={(e) => {
 														e.stopPropagation();
@@ -99,9 +100,9 @@ const ThongKeBaoCao = () => {
 													type='link'
 												/>
 											</Tooltip>
-											<Tooltip placement='bottom' title='Xóa'>
+											<Tooltip placement='bottom' title={intl.formatMessage({ id: 'quytrinhdong.xoatruong' })}>
 												<Popconfirm
-													title='Bạn có chắc chắn muốn xóa?'
+													title={intl.formatMessage({ id: 'quytrinhdong.xacnhanxoa' })}
 													onConfirm={() => {
 														deleteModel(item._id, getData);
 													}}

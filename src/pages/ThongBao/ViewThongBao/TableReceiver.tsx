@@ -2,11 +2,12 @@ import TableBase from '@/components/Table';
 import type { IColumn } from '@/components/Table/typing';
 import type { ThongBao } from '@/services/ThongBao/typing';
 import { Select, Tag } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import { thongKeNotificationNguoiNhan } from '@/services/ThongBao';
 import { useEffect, useState } from 'react';
 
 const TableReceiverThongBao = (props: { record?: ThongBao.IRecord }) => {
+    const intl = useIntl();
 	const { page, limit, getModel } = useModel('thongbao.receiver');
 	const { record } = props;
 	const [dataThongKeNguoiNhan, setDataThongKeNguoiNhan] = useState<ThongBao.IThongKeNguoiNhan>();
@@ -28,24 +29,24 @@ const TableReceiverThongBao = (props: { record?: ThongBao.IRecord }) => {
 	};
 	const columns: IColumn<ThongBao.TReceiver>[] = [
 		{
-			title: 'Mã giảng viên / sinh viên',
+			title: intl.formatMessage({ id: 'thongbao.select.magvsv' }),
 			dataIndex: 'username',
 			width: 150,
 			filterType: 'string',
 		},
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'thongbao.select.hoten' }),
 			dataIndex: 'fullname',
 			width: 180,
 			filterType: 'string',
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'thongbao.select.trangthai' }),
 			dataIndex: 'read',
 			width: 100,
 			align: 'center',
 			render: (val) => {
-				return <>{val ? <Tag color={'green'}>Đã đọc</Tag> : <Tag color={'red'}>Chưa đọc</Tag>}</>;
+				return <>{val ? <Tag color={'green'}>{intl.formatMessage({ id: 'thongbao.select.dadoc' })}</Tag> : <Tag color={'red'}>{intl.formatMessage({ id: 'thongbao.select.chuadoc' })}</Tag>}</>;
 			},
 		},
 	];
@@ -65,22 +66,22 @@ const TableReceiverThongBao = (props: { record?: ThongBao.IRecord }) => {
 				otherButtons={[
 					<Select
 						key={'1'}
-						placeholder={'Chọn trạng thái'}
+						placeholder={intl.formatMessage({ id: 'thongbao.select.chontrangthai' })}
 						onChange={(val) => {
 							setTrangThaiSelect(val);
 						}}
 						allowClear
 						style={{ width: 160 }}
 						options={[
-							{ value: 1, label: 'Đã đọc' },
-							{ value: 0, label: 'Chưa đọc' },
+							{ value: 1, label: intl.formatMessage({ id: 'thongbao.select.dadoc' }) },
+							{ value: 0, label: intl.formatMessage({ id: 'thongbao.select.chuadoc' }) },
 						]}
 					/>,
 				]}
 			>
 				{dataThongKeNguoiNhan && (
 					<div style={{ marginBottom: 16 }}>
-						Tỉ lệ :{' '}
+						{intl.formatMessage({ id: 'thongbao.view.tile' })} :{' '}
 						<b>
 							{dataThongKeNguoiNhan?.daDoc}/{+dataThongKeNguoiNhan?.daDoc + +dataThongKeNguoiNhan?.chuaDoc}
 						</b>{' '}
@@ -91,10 +92,10 @@ const TableReceiverThongBao = (props: { record?: ThongBao.IRecord }) => {
 									(dataThongKeNguoiNhan?.daDoc / (+dataThongKeNguoiNhan?.daDoc + +dataThongKeNguoiNhan?.chuaDoc)) *
 									100
 								).toFixed(2)}
-								% đã đọc thông báo)
+								% {intl.formatMessage({ id: 'thongbao.view.dadoc' })})
 							</>
 						) : (
-							'(0% đã đọc thông báo)'
+							`(0% ${intl.formatMessage({ id: 'thongbao.view.dadoc' })})`
 						)}
 					</div>
 				)}

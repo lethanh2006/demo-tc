@@ -98,7 +98,19 @@ const ColumnChart = (props: DataChartType) => {
 		}));
 
 	return (
-		<Chart options={{ ...options, ...otherOptions }} series={series} type={type ?? 'bar'} height={height ?? 350} />
+		<Chart
+			options={{
+				...options,
+				...otherOptions,
+				chart: {
+					...options.chart,
+					...otherOptions?.chart,
+				},
+			}}
+			series={series}
+			type={type ?? 'bar'}
+			height={height ?? 350}
+		/>
 	);
 };
 

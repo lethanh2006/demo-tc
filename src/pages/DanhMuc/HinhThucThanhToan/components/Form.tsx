@@ -6,9 +6,10 @@ import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Divider, Form, Input, Row, Select, Space, Switch } from 'antd';
 import { useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const FormHinhThucThanhToan = (props: { title?: string; [key: string]: any }) => {
+    const intl = useIntl();
 	const [form] = Form.useForm();
 	const { record, setVisibleForm, edit, postModel, putModel, formSubmiting, visibleForm, setFormSubmiting } =
 		useModel('danhmuc.hinhthucthanhtoan');
@@ -66,16 +67,16 @@ const FormHinhThucThanhToan = (props: { title?: string; [key: string]: any }) =>
 	};
 
 	return (
-		<Card title={`${edit ? 'Chỉnh sửa' : 'Thêm mới'} ${title?.toLowerCase()}`}>
+		<Card title={`${edit ? intl.formatMessage({ id: 'global.button.chinhsua' }) : intl.formatMessage({ id: 'global.button.themmoi' })} ${title?.toLowerCase()}`}>
 			<Form onFinish={onFinish} form={form} layout='vertical'>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
 						<Form.Item name='maNganHang' hidden />
 						<Form.Item name='kyHieuBank' hidden />
-						<Form.Item name='maNganHangVNPay' label='Ngân hàng' rules={[...rules.required]}>
+						<Form.Item name='maNganHangVNPay' label={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.nganhang' })} rules={[...rules.required]}>
 							{/* <Input placeholder='Nhập mã ngân hàng' /> */}
 							<Select
-								placeholder='Chọn ngân hàng'
+								placeholder={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.chonnganhang' })}
 								onChange={onChangeBank}
 								options={bankList.map((item) => ({
 									value: item.bin,
@@ -100,22 +101,22 @@ const FormHinhThucThanhToan = (props: { title?: string; [key: string]: any }) =>
 					<Col span={24} md={12}>
 						<Form.Item
 							name='tenNganHang'
-							label='Tên tài khoản thụ hưởng'
+							label={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.tentaikhoanthuhuong' })}
 							rules={[...rules.required, ...rules.text, ...rules.length(512)]}
 						>
-							<Input placeholder='Nhập tên tài khoản' />
+							<Input placeholder={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.nhaptentaikhoan' })} />
 						</Form.Item>
 					</Col>
 
 					<Col span={24} md={12}>
 						<Form.Item
 							name='loaiKenhThanhToan'
-							label='QR thanh toán'
+							label={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.qrthanhtoan' })}
 							rules={[...rules.required]}
-							tooltip='Nếu loại thanh toán là Động, hệ thống sẽ tự động sinh Số tài khoản và Mã QR thanh toán cho từng giao dịch'
+							tooltip={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.qr_tooltip' })}
 						>
 							<Select
-								placeholder='Chọn hình thức QR'
+								placeholder={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.chonhinhthucqr' })}
 								options={Object.values(ELoaiHinhThucThanhToan).map((i) => ({ key: i, value: i, label: i }))}
 							></Select>
 						</Form.Item>
@@ -126,10 +127,10 @@ const FormHinhThucThanhToan = (props: { title?: string; [key: string]: any }) =>
 							<Col span={24} md={12}>
 								<Form.Item
 									name='soTaiKhoanThanhToanCoDinh'
-									label='Số tài khoản nhận tiền cố định'
+									label={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.stkcodinh' })}
 									rules={[...rules.required, ...rules.length(15), ...rules.text]}
 								>
-									<Input placeholder='Nhập số tài khoản' />
+									<Input placeholder={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.nhapstk' })} />
 								</Form.Item>
 							</Col>
 							{/* <Col span={24} md={12}>
@@ -138,33 +139,33 @@ const FormHinhThucThanhToan = (props: { title?: string; [key: string]: any }) =>
 						</>
 					)}
 					<Col span={24} md={12}>
-						<FormItemUrlOrUpload form={form} accept='.pdf' field='huongDanThanhToan' label='Hướng dẫn thanh toán' />
+						<FormItemUrlOrUpload form={form} accept='.pdf' field='huongDanThanhToan' label={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.huongdanthanhtoan' })} />
 					</Col>
 					<Col span={24} md={12}>
-						<Form.Item name='isMacDinh' label='Hình thức thanh toán mặc định?' valuePropName='checked'>
+						<Form.Item name='isMacDinh' label={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.ismacdinh' })} valuePropName='checked'>
 							<Switch />
 						</Form.Item>
 					</Col>
-					<Divider>Cấu hình kỹ thuật</Divider>
+					<Divider>{intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.cauhinhkythuat' })}</Divider>
 					<Col span={24} md={12}>
 						<Form.Item
 							name='code'
-							label='Mã kênh thanh toán'
-							tooltip='Mã định danh cho các kênh thanh toán trong hệ thống'
+							label={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.makenhthanhtoan' })}
+							tooltip={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.makenh_tooltip' })}
 							rules={[...rules.required, ...rules.text, ...rules.length(32)]}
 						>
-							<Input placeholder='Nhập mã kênh' />
+							<Input placeholder={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.nhapmakenh' })} />
 						</Form.Item>
 					</Col>
 					{loaiKenhThanhToan === ELoaiHinhThucThanhToan.DONG && (
 						<Col span={24} md={12}>
 							<Form.Item
 								name='tienToSTK'
-								label='Mã tiền tố tài khoản'
+								label={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.matientostk' })}
 								rules={[...rules.length(15), ...rules.text]}
-								tooltip='Tiền tố tài khoản ngân hàng khi sinh mã QR động'
+								tooltip={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.matiento_tooltip' })}
 							>
-								<Input placeholder='Nhập tiền tố tài khoản' />
+								<Input placeholder={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.nhaptientostk' })} />
 							</Form.Item>
 						</Col>
 					)}
@@ -173,10 +174,10 @@ const FormHinhThucThanhToan = (props: { title?: string; [key: string]: any }) =>
 							<Col span={24} md={12}>
 								<Form.Item
 									name='serviceProfileBidv'
-									label='BIDV service profile'
+									label={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.bidv_service_profile' })}
 									rules={[...rules.required, ...rules.text]}
 								>
-									<Input placeholder='Nhập service profile' />
+									<Input placeholder={intl.formatMessage({ id: 'danhmuc.hinhthucthanhtoan.form.nhap_bidv_service_profile' })} />
 								</Form.Item>
 							</Col>
 						</>
@@ -186,9 +187,9 @@ const FormHinhThucThanhToan = (props: { title?: string; [key: string]: any }) =>
 
 				<div className='form-footer'>
 					<Button loading={formSubmiting} htmlType='submit' type='primary'>
-						{!edit ? 'Thêm mới' : 'Lưu lại'}
+						{!edit ? intl.formatMessage({ id: 'global.button.themmoi' }) : intl.formatMessage({ id: 'global.button.luulai' })}
 					</Button>
-					<Button onClick={() => setVisibleForm(false)}>Hủy</Button>
+					<Button onClick={() => setVisibleForm(false)}>{intl.formatMessage({ id: 'global.button.huy' })}</Button>
 				</div>
 			</Form>
 		</Card>

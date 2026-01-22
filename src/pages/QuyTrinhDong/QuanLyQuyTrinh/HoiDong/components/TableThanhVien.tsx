@@ -1,15 +1,16 @@
 import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
-import type { HoiDong } from '@/services/QuyTrinh/HoiDong/typings';
+import type { HoiDong } from '@/services/QuyTrinhDong/HoiDong/typings';
 
 import { DeleteOutlined, EditOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import { Button, Divider, Modal, Popconfirm, Space, Tooltip } from 'antd';
 import { useCallback, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import FormThanhVien from './FormThanhVien';
 
 const TableThanhVien = (props: { mode: 'view' | 'edit'; data?: HoiDong.ThanhVienHoiDong[] }) => {
-	const { record: recordHoiDong, setRecord: setRecordHoiDong } = useModel('quytrinh.hoidong');
+	const intl = useIntl();
+	const { record: recordHoiDong, setRecord: setRecordHoiDong } = useModel('quytrinh.hoidong' as any);
 
 	const [edit, setEdit] = useState<boolean>(false);
 	const [visibleForm, setVisibleForm] = useState<boolean>(false);
@@ -21,32 +22,32 @@ const TableThanhVien = (props: { mode: 'view' | 'edit'; data?: HoiDong.ThanhVien
 
 	const columns: IColumn<HoiDong.ThanhVienHoiDong>[] = [
 		{
-			title: 'Họ tên',
+			title: intl.formatMessage({ id: 'quytrinhdong.hoten' }),
 			dataIndex: 'ten',
 			width: 120,
 			align: 'center',
 		},
 		{
-			title: 'Đơn vị công tác',
+			title: intl.formatMessage({ id: 'quytrinhdong.donvicongtac' }),
 			width: 120,
 			dataIndex: 'donVi',
 		},
 		{
-			title: 'Vai trò',
+			title: intl.formatMessage({ id: 'quytrinhdong.vaitro' }),
 			dataIndex: 'vaiTroHoiDong',
 			width: 120,
 			align: 'center',
 		},
 
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'quytrinhdong.thaotac' }),
 			align: 'center',
 			width: 80,
 			fixed: 'right',
 			hide: props.mode === 'view',
 			render: (rec: HoiDong.ThanhVienHoiDong) => (
 				<>
-					<Tooltip title='Chỉnh sửa'>
+					<Tooltip title={intl.formatMessage({ id: 'global.button.chinhsua' })}>
 						<Button
 							size='small'
 							onClick={() => {
@@ -60,18 +61,18 @@ const TableThanhVien = (props: { mode: 'view' | 'edit'; data?: HoiDong.ThanhVien
 						/>
 					</Tooltip>
 					<Divider type='vertical' />
-					<Tooltip title='Xóa'>
+					<Tooltip title={intl.formatMessage({ id: 'global.button.xoa' })}>
 						<Popconfirm
 							onConfirm={() => {
 								setRecordHoiDong({
 									...recordHoiDong,
 									danhSachThanhVien:
 										recordHoiDong?.danhSachThanhVien
-											?.map((item, index) => ({ ...item, index: index + 1 }))
-											.filter((item) => item.index !== rec.index) ?? [],
-								} as HoiDong.IRecord);
+											?.map((item: any, index: number) => ({ ...item, index: index + 1 }))
+											.filter((item: any) => item.index !== rec.index) ?? [],
+								} as any);
 							}}
-							title='Bạn có chắc chắn muốn xóa?'
+							title={intl.formatMessage({ id: 'quytrinhdong.xacnhanxoa' })}
 						>
 							<Button size='small' shape='circle' type={'link'} danger icon={<DeleteOutlined />} />
 						</Popconfirm>
@@ -88,7 +89,8 @@ const TableThanhVien = (props: { mode: 'view' | 'edit'; data?: HoiDong.ThanhVien
 				data={
 					props?.data
 						? props.data
-						: (recordHoiDong?.danhSachThanhVien?.map((item, index) => ({ ...item, index: index + 1 })) ?? [])
+						: (recordHoiDong?.danhSachThanhVien?.map((item: any, index: number) => ({ ...item, index: index + 1 })) ??
+							[])
 				}
 				otherProps={{
 					pagination: false,
@@ -108,7 +110,7 @@ const TableThanhVien = (props: { mode: 'view' | 'edit'; data?: HoiDong.ThanhVien
 								setRecord(undefined);
 							}}
 						>
-							Thêm mới
+							{intl.formatMessage({ id: 'global.button.themmoi' })}
 						</Button>
 					</Space>
 				)}

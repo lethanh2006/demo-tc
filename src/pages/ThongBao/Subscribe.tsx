@@ -9,7 +9,7 @@ const SubscribeOneSignal = () => {
 	const auth = useAuth();
 	const intl = useIntl();
 	useEffect(() => {
-		document.title = `Đăng ký nhận thông báo | ${intl.formatMessage({ id: unitName }).toUpperCase()}`;
+		document.title = `${intl.formatMessage({ id: 'thongbao.subscribe.title' })} | ${intl.formatMessage({ id: unitName }).toUpperCase()}`;
 	}, []);
 
 	/**

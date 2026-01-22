@@ -1,6 +1,6 @@
 import { ENguonDot, EPhanHe, MapKeyPhanHe } from '@/services/QuyTrinh/constant';
 import rules from '@/utils/rules';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 import { Col, Form, Input, Row, Select } from 'antd';
 import type { FormInstance } from 'antd/es/form/Form';
@@ -9,6 +9,7 @@ interface IProps {
 	form: FormInstance;
 }
 const DotQuyTrinh = (props: IProps) => {
+	const intl = useIntl();
 	const { form } = props;
 	const { editBoPhan, record } = useModel('quytrinh.quanlyquytrinh');
 
@@ -24,9 +25,13 @@ const DotQuyTrinh = (props: IProps) => {
 		<Form layout={'vertical'} form={form}>
 			<Row gutter={16}>
 				<Col span={12}>
-					<Form.Item label={'Nguồn đợt'} name={['cauHinhDotQuyTrinh', 'nguonDot']} rules={[...rules.required]}>
+					<Form.Item
+						label={intl.formatMessage({ id: 'quytrinhdong.nguondot' })}
+						name={['cauHinhDotQuyTrinh', 'nguonDot']}
+						rules={[...rules.required]}
+					>
 						<Select
-							placeholder={'Chọn nguồn đợt'}
+							placeholder={intl.formatMessage({ id: 'quytrinhdong.chonnguondot' })}
 							style={{ width: '100%' }}
 							options={Object.values(ENguonDot).map((val) => {
 								return {
@@ -38,9 +43,12 @@ const DotQuyTrinh = (props: IProps) => {
 					</Form.Item>
 				</Col>
 				<Col span={12}>
-					<Form.Item name={['cauHinhDotQuyTrinh', 'phanHeNguon']} label={'Phân hệ nguồn'}>
+					<Form.Item
+						name={['cauHinhDotQuyTrinh', 'phanHeNguon']}
+						label={intl.formatMessage({ id: 'quytrinhdong.phanhenguon' })}
+					>
 						<Select
-							placeholder={'Chọn nguồn đợt'}
+							placeholder={intl.formatMessage({ id: 'quytrinhdong.chonphanhenguon' })}
 							style={{ width: '100%' }}
 							options={Object.values(EPhanHe).map((val) => {
 								return {
@@ -53,7 +61,7 @@ const DotQuyTrinh = (props: IProps) => {
 				</Col>
 				<Col span={12}>
 					<Form.Item name={['cauHinhDotQuyTrinh', 'internalPath']} label={'Internal path'}>
-						<Input placeholder={'Nhập internal path'} />
+						<Input placeholder={intl.formatMessage({ id: 'quytrinhdong.nhapinternalpath' })} />
 					</Form.Item>
 				</Col>
 			</Row>

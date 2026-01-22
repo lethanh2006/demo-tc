@@ -1,6 +1,6 @@
 import rules from '@/utils/rules';
 import { Button, Card, Col, Form, Input, Row, Select, Spin } from 'antd';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 import MyDateRangePicker from '@/components/MyDatePicker/RangePicker';
 import dayjs from '@/utils/dayjs';
@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 import TableThanhVien from './TableThanhVien';
 
 const FormHoiDong = () => {
+	const intl = useIntl();
 	const [form] = Form.useForm();
 	const { record, edit, postModel, putModel, setVisibleForm, loading } = useModel('quytrinh.hoidong');
 	const { record: recordDot } = useModel('quytrinh.dotquytrinh');
@@ -38,31 +39,49 @@ const FormHoiDong = () => {
 		}
 	}, [record, edit]);
 	return (
-		<Card title={edit ? 'Chỉnh sửa' : 'Thêm mới'}>
+		<Card
+			title={
+				edit
+					? intl.formatMessage({ id: 'global.button.chinhsua' })
+					: intl.formatMessage({ id: 'global.button.themmoi' })
+			}
+		>
 			<Spin spinning={loading}>
 				<Form onFinish={onFinish} layout={'vertical'} form={form}>
 					<Row gutter={[16, 16]}>
 						<Col span={24}>
-							<Form.Item label={'Tên hội đồng'} name={'ten'} rules={[...rules.required, ...rules.length(500)]}>
-								<Input placeholder={'Nhập tên hội đồng'} autoFocus />
+							<Form.Item
+								label={intl.formatMessage({ id: 'quytrinhdong.tenhoidong' })}
+								name={'ten'}
+								rules={[...rules.required, ...rules.length(500)]}
+							>
+								<Input placeholder={intl.formatMessage({ id: 'quytrinhdong.nhaptenhoidong' })} autoFocus />
 							</Form.Item>
 						</Col>
 						<Col span={12}>
-							<Form.Item label={'Thời gian diễn ra'} name={'thoiGian'} rules={[...rules.required]}>
+							<Form.Item
+								label={intl.formatMessage({ id: 'quytrinhdong.thoigiandienra' })}
+								name={'thoiGian'}
+								rules={[...rules.required]}
+							>
 								<MyDateRangePicker showTime format={'HH:mm DD/MM/YYYY'} />
 							</Form.Item>
 						</Col>
 						<Col span={12}>
-							<Form.Item label={'Bước xử lý'} name={'maBuoc'} rules={[...rules.required]}>
+							<Form.Item
+								label={intl.formatMessage({ id: 'quytrinhdong.buocxuly' })}
+								name={'maBuoc'}
+								rules={[...rules.required]}
+							>
 								<Select
-									placeholder='Chọn bước xử lý'
+									placeholder={intl.formatMessage({ id: 'quytrinhdong.chonbuocxuly' })}
 									options={recordQuyTrinh?.danhSachBuocXuLy?.map((item) => ({ value: item.ma, label: item.ten }))}
 								/>
 							</Form.Item>
 						</Col>
 						<Col span={24}>
 							<div className='ant-descriptions-title' style={{ marginBottom: 12 }}>
-								Danh sách thành viên
+								{intl.formatMessage({ id: 'quytrinhdong.danhsachthanhvien' })}
 							</div>
 							<TableThanhVien mode='edit' />
 						</Col>
@@ -71,14 +90,16 @@ const FormHoiDong = () => {
 							<Form.Item>
 								<div style={{ display: 'flex', justifyContent: 'center' }}>
 									<Button style={{ marginRight: 8 }} type={'primary'} htmlType={'submit'}>
-										{edit ? 'Lưu' : 'Thêm mới'}
+										{edit
+											? intl.formatMessage({ id: 'global.button.luulai' })
+											: intl.formatMessage({ id: 'global.button.themmoi' })}
 									</Button>
 									<Button
 										onClick={() => {
 											setVisibleForm(false);
 										}}
 									>
-										Đóng
+										{intl.formatMessage({ id: 'global.button.dong' })}
 									</Button>
 								</div>
 							</Form.Item>

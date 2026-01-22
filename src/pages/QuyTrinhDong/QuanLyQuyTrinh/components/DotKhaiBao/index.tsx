@@ -7,10 +7,11 @@ import dayjs from '@/utils/dayjs';
 import { DeleteOutlined, EditOutlined, TeamOutlined } from '@ant-design/icons';
 import { Button, message, Modal, Popconfirm, Switch, Tooltip } from 'antd';
 import { useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import QuanLyHoiDong from '../../HoiDong';
 
 const DotKhaiBao = () => {
+	const intl = useIntl();
 	const { getModel, page, limit, condition, setRecord, deleteModel, setEdit, setVisibleForm } =
 		useModel('quytrinh.dotquytrinh');
 	const { record: recordKhaiBao } = useModel('quytrinh.quanlyquytrinh');
@@ -26,31 +27,31 @@ const DotKhaiBao = () => {
 
 	const columns: IColumn<DotQuyTrinh.IRecord>[] = [
 		{
-			title: 'Tên đợt',
+			title: intl.formatMessage({ id: 'quytrinhdong.tendot' }),
 			dataIndex: 'ten',
 			width: 280,
 			filterType: 'string',
 		},
 		{
-			title: 'Thời gian bắt đầu',
+			title: intl.formatMessage({ id: 'quytrinhdong.thoigianbatdau' }),
 			dataIndex: 'thoiGianBatDau',
 			width: 150,
 			align: 'center',
 			render: (val) => {
-				return <>{val ? dayjs(val).format('DD/MM/YYYY') : 'Không có dữ liệu'}</>;
+				return <>{val ? dayjs(val).format('DD/MM/YYYY') : intl.formatMessage({ id: 'quytrinhdong.khongcodulieu' })}</>;
 			},
 		},
 		{
-			title: 'Thời gian kết thúc',
+			title: intl.formatMessage({ id: 'quytrinhdong.thoigianketthuc' }),
 			dataIndex: 'thoiGianKetThuc',
 			width: 150,
 			align: 'center',
 			render: (val) => {
-				return <>{val ? dayjs(val).format('DD/MM/YYYY') : 'Không có dữ liệu'}</>;
+				return <>{val ? dayjs(val).format('DD/MM/YYYY') : intl.formatMessage({ id: 'quytrinhdong.khongcodulieu' })}</>;
 			},
 		},
 		{
-			title: 'Trạng thái',
+			title: intl.formatMessage({ id: 'quytrinhdong.trangthai' }),
 			dataIndex: 'active',
 			width: 150,
 			align: 'center',
@@ -58,10 +59,10 @@ const DotKhaiBao = () => {
 				return (
 					<Switch
 						checked={val}
-						onChange={async (e) => {
+						onChange={async () => {
 							const res = await activeDot(recordVal?._id);
 							if (res) {
-								message.success('Chuyển trạng thái thành công');
+								message.success(intl.formatMessage({ id: 'quytrinhdong.chuyentrangthaithanhcong' }));
 								getData();
 							}
 						}}
@@ -70,13 +71,13 @@ const DotKhaiBao = () => {
 			},
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'quytrinhdong.thaotac' }),
 			align: 'center',
 			width: 120,
 			fixed: 'right',
 			render: (recordVal: DotQuyTrinh.IRecord) => (
 				<>
-					<Tooltip title='Chỉnh sửa'>
+					<Tooltip title={intl.formatMessage({ id: 'global.button.chinhsua' })}>
 						<Button
 							onClick={() => {
 								setRecord(recordVal);
@@ -87,16 +88,16 @@ const DotKhaiBao = () => {
 							icon={<EditOutlined />}
 						/>
 					</Tooltip>
-					<Tooltip title='Xóa'>
+					<Tooltip title={intl.formatMessage({ id: 'quytrinhdong.xoatruong' })}>
 						<Popconfirm
 							onConfirm={() => deleteModel(recordVal._id ?? '', getData)}
-							title='Bạn có chắc chắn muốn xóa?'
+							title={intl.formatMessage({ id: 'quytrinhdong.xacnhanxoa' })}
 							placement='topLeft'
 						>
 							<Button danger type='link' icon={<DeleteOutlined />} />
 						</Popconfirm>
 					</Tooltip>
-					<Tooltip title='Hội đồng'>
+					<Tooltip title={intl.formatMessage({ id: 'quytrinhdong.hoidong' })}>
 						<Button
 							type='link'
 							shape={'circle'}
@@ -128,7 +129,7 @@ const DotKhaiBao = () => {
 				style={{ padding: 0 }}
 				onCancel={handleCancelHoiDong}
 				open={visibleHoiDong}
-				footer={<Button onClick={handleCancelHoiDong}>Đóng</Button>}
+				footer={<Button onClick={handleCancelHoiDong}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>}
 			>
 				<QuanLyHoiDong />
 			</Modal>

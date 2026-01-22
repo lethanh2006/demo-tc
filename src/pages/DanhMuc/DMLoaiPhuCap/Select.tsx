@@ -1,7 +1,7 @@
 
 import {  Select } from 'antd';
 import { type CSSProperties, useEffect } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import { type BaseOptionType } from 'antd/lib/select';
 
 export const SelectLoaiPhuCap = (props: {
@@ -14,6 +14,7 @@ export const SelectLoaiPhuCap = (props: {
 	placeholder?: string;
 	style?: CSSProperties;
 }) => {
+	const intl = useIntl();
 	const { value, onChange, multiple, disabled, placeholder, style, allowClear } = props;
 	const { danhSach, getAllModel, visibleForm } = useModel('danhmuc.loaiphucap');
 
@@ -37,7 +38,7 @@ export const SelectLoaiPhuCap = (props: {
 			}))}
 			showSearch
 			optionFilterProp='label'
-			placeholder={placeholder ?? 'Chọn loại phụ cấp'}
+			placeholder={placeholder ?? intl.formatMessage({ id: 'danhmuc.loaiphucap.select.placeholder' })}
 		/>
 	);
 };

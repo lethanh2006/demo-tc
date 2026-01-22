@@ -2,7 +2,7 @@ import { ETransactionPaymentType } from '@/services/TaiChinh/constant';
 import { inputFormat } from '@/utils/utils';
 import { Col, Descriptions, Radio, Row, Spin } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import './style.less';
 
 const HuongDanThanhToan = (props: {
@@ -12,6 +12,7 @@ const HuongDanThanhToan = (props: {
 	duNo?: number;
 	isRequired?: boolean;
 }) => {
+	const intl = useIntl();
 	const { thanhToan, tongUuDai, amount, duNo, isRequired } = props;
 	const { paymentType, setPaymentType, momoConfig, getMomoConfigModel, loading } = useModel('quytrinh.taichinh.giaodich');
 	const [userFee, setUserFee] = useState<number>(0);
@@ -43,12 +44,12 @@ const HuongDanThanhToan = (props: {
 						disabled={!amount}
 					>
 						{!amount && !isRequired ? (
-							<Radio value={ETransactionPaymentType.MANUAL}>Số dư ví hiện tại</Radio>
+							<Radio value={ETransactionPaymentType.MANUAL}>{intl.formatMessage({ id: 'quytrinhdong.soduvihientai' })}</Radio>
 						) : (
 							<>
 								<Radio value={ETransactionPaymentType.BANK}>
 									<img src='/images/vietqr.png' alt='vietqr' />
-									Thẻ nội địa
+									{intl.formatMessage({ id: 'quytrinhdong.thenoidia' })}
 								</Radio>
 								{/* <Radio value={ETransactionPaymentType.MOMO_WALLET}>
 									<img src='/images/momo.svg' alt='momo' />
@@ -62,26 +63,36 @@ const HuongDanThanhToan = (props: {
 				<Col span={24} md={16}>
 					<Descriptions column={1} bordered labelStyle={{ width: '50%' }}>
 						{thanhToan ? (
-							<Descriptions.Item label='Số tiền thanh toán'>{inputFormat(thanhToan)} VNĐ</Descriptions.Item>
+							<Descriptions.Item label={intl.formatMessage({ id: 'quytrinhdong.sotienthanhtoan' })}>
+								{inputFormat(thanhToan)} {intl.formatMessage({ id: 'quytrinhdong.vnd' })}
+							</Descriptions.Item>
 						) : null}
-						{tongUuDai ? <Descriptions.Item label='Tổng ưu đãi'>{inputFormat(tongUuDai)} VNĐ</Descriptions.Item> : null}
-						<Descriptions.Item label={thanhToan ? 'Số tiền cần nộp thêm' : 'Số tiền sinh viên nộp'}>
-							{inputFormat(amount)} VNĐ
+						{tongUuDai ? (
+							<Descriptions.Item label={intl.formatMessage({ id: 'quytrinhdong.tonguudai' })}>
+								{inputFormat(tongUuDai)} {intl.formatMessage({ id: 'quytrinhdong.vnd' })}
+							</Descriptions.Item>
+						) : null}
+						<Descriptions.Item label={thanhToan ? intl.formatMessage({ id: 'quytrinhdong.sotiencannopthem' }) : intl.formatMessage({ id: 'quytrinhdong.sotiensinhviennop' })}>
+							{inputFormat(amount)} {intl.formatMessage({ id: 'quytrinhdong.vnd' })}
 						</Descriptions.Item>
 						{duNo ? (
-							<Descriptions.Item label='Số tiền dư nợ sau khi thanh toán'>{inputFormat(duNo)} VNĐ</Descriptions.Item>
+							<Descriptions.Item label={intl.formatMessage({ id: 'quytrinhdong.sotiendunosauthanhtoan' })}>
+								{inputFormat(duNo)} {intl.formatMessage({ id: 'quytrinhdong.vnd' })}
+							</Descriptions.Item>
 						) : null}
 
 						{paymentType === ETransactionPaymentType.MOMO_WALLET && !!momoConfig ? (
 							<>
 								<Descriptions.Item
-									label={`Phí người dùng (${momoConfig?.userFeePercent ?? 0}%, tối đa ${inputFormat(
+									label={`${intl.formatMessage({ id: 'quytrinhdong.phinguoidung' })} (${momoConfig?.userFeePercent ?? 0}%, ${intl.formatMessage({ id: 'quytrinhdong.toida' })} ${inputFormat(
 										momoConfig?.userFeeMax ?? 0,
-									)} VNĐ)`}
+									)} ${intl.formatMessage({ id: 'quytrinhdong.vnd' })})`}
 								>
-									{inputFormat(userFee)} VNĐ
+									{inputFormat(userFee)} {intl.formatMessage({ id: 'quytrinhdong.vnd' })}
 								</Descriptions.Item>
-								<Descriptions.Item label='Tổng tiền thanh toán'>{inputFormat(amount + userFee)} VNĐ</Descriptions.Item>
+								<Descriptions.Item label={intl.formatMessage({ id: 'quytrinhdong.tongtienthanhtoan' })}>
+									{inputFormat(amount + userFee)} {intl.formatMessage({ id: 'quytrinhdong.vnd' })}
+								</Descriptions.Item>
 							</>
 						) : null}
 					</Descriptions>

@@ -7,7 +7,7 @@ import {
 import { getThongKeThuTrangThai } from '@/services/TaiChinh/ThongKe';
 import { Col, Empty, Row, Spin } from 'antd';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 type TThongKeTrangThai = {
   trangThai: EMaTrangThaiThanhToan;
@@ -17,6 +17,7 @@ type TThongKeTrangThai = {
 const BaoCaoThuTheoTrangThai = () => {
   const { loading, setLoading, filterParams } = useModel('thongketaichinh');
   const [record, setRecord] = useState<TThongKeTrangThai[]>([]);
+  const intl = useIntl();
 
   const fetchData = async () => {
     setLoading(true);
@@ -37,7 +38,7 @@ const BaoCaoThuTheoTrangThai = () => {
   return (
     <Row gutter={[8, 8]}>
       <Col span={24}>
-        <h3 style={{ margin: 0 }}>Thống kê theo trạng thái</h3>
+        <h3 style={{ margin: 0 }}>{intl.formatMessage({ id: 'baocaothongke.baocaothu.theoTrangThai' })}</h3>
       </Col>
 
       <Col span={24}>
@@ -46,11 +47,11 @@ const BaoCaoThuTheoTrangThai = () => {
             <DonutChart
               xAxis={record.map((item) => ETrangThaiThanhToan?.[item.trangThai] ?? item.trangThai)}
               yAxis={[record.map((item) => item.giaTri ?? 0)]}
-              yLabel={['Số tiền']}
+              yLabel={[intl.formatMessage({ id: 'baocaothongke.baocaothu.soTien' })]}
               colors={record?.map((item) => EMauTrangThaiThanhToan?.[item.trangThai] ?? '#007EB9')}
             />
           ) : (
-            <Empty description="Không có dữ liệu thống kê" style={{ margin: '32px 0' }} />
+            <Empty description={intl.formatMessage({ id: 'baocaothongke.baocaothu.khongCoDuLieu' })} style={{ margin: '32px 0' }} />
           )}
         </Spin>
       </Col>

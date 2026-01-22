@@ -1,8 +1,10 @@
-import { Button, Card, Form } from 'antd';
-import * as XLSX from 'xlsx';
 import UploadFile from '@/components/Upload/UploadFile';
+import { Button, Card, Form } from 'antd';
+import { useIntl } from 'umi';
+import * as XLSX from 'xlsx';
 
 const ImportExcel = (props: { onCancel: any; title?: string; handleData: any }) => {
+	const intl = useIntl();
 	const [form] = Form.useForm();
 
 	const handleFile = (file: any) => {
@@ -20,14 +22,14 @@ const ImportExcel = (props: { onCancel: any; title?: string; handleData: any }) 
 	};
 
 	return (
-		<Card title={props?.title ?? 'Import dữ liệu'}>
+		<Card title={props?.title ?? intl.formatMessage({ id: 'quytrinhdong.importdulieu' })}>
 			<Form
 				onFinish={async (values) => {
 					handleFile(values?.file?.fileList?.[0]?.originFileObj);
 				}}
 				form={form}
 			>
-				<Form.Item label='File excel' name='file'>
+				<Form.Item label={intl.formatMessage({ id: 'quytrinhdong.fileexcel' })} name='file'>
 					<UploadFile
 						maxCount={1}
 						accept='.xls, .xlsx, .ods'
@@ -40,9 +42,9 @@ const ImportExcel = (props: { onCancel: any; title?: string; handleData: any }) 
 
 				<Form.Item style={{ textAlign: 'center', marginBottom: 0 }}>
 					<Button style={{ marginRight: 8 }} htmlType='submit' type='primary'>
-						Import
+						{intl.formatMessage({ id: 'quytrinhdong.import' })}
 					</Button>
-					<Button onClick={() => props?.onCancel()}>Đóng</Button>
+					<Button onClick={() => props?.onCancel()}>{intl.formatMessage({ id: 'global.button.dong' })}</Button>
 				</Form.Item>
 			</Form>
 		</Card>

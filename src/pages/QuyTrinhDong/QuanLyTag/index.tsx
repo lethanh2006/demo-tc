@@ -1,29 +1,30 @@
-import { useModel } from 'umi';
 import TableBase from '@/components/Table';
-import FormTag from '@/pages/QuyTrinhDong/QuanLyTag/components/Form';
 import type { IColumn } from '@/components/Table/typing';
-import type { QuyTrinh } from '@/services/QuyTrinh/typings';
-import { Button, Popconfirm, Tooltip } from 'antd';
+import FormTag from '@/pages/QuyTrinhDong/QuanLyTag/components/Form';
+import type { QuyTrinh } from '@/services/QuyTrinhDong/typings';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { Button, Popconfirm, Tooltip } from 'antd';
+import { useIntl, useModel } from 'umi';
 
 const QuanLyTag = () => {
+	const intl = useIntl();
 	const { getModel, page, limit, condition, deleteModel, setRecord, setEdit, setVisibleForm } =
 		useModel('quytrinh.quanlytag');
 	const columns: IColumn<Tag.IRecord>[] = [
 		{
-			title: 'Tên nhãn',
+			title: intl.formatMessage({ id: 'quytrinhdong.tennhan' }),
 			dataIndex: 'ten',
 			width: 150,
 			filterType: 'string',
 		},
 		{
-			title: 'Thao tác',
+			title: intl.formatMessage({ id: 'quytrinhdong.thaotac' }),
 			align: 'center',
 			width: 90,
 			fixed: 'right',
 			render: (recordVal: QuyTrinh.IRecord) => (
 				<>
-					<Tooltip title='Chỉnh sửa'>
+					<Tooltip title={intl.formatMessage({ id: 'global.button.chinhsua' })}>
 						<Button
 							onClick={() => {
 								setRecord(recordVal);
@@ -34,10 +35,10 @@ const QuanLyTag = () => {
 							icon={<EditOutlined />}
 						/>
 					</Tooltip>
-					<Tooltip title='Xóa'>
+					<Tooltip title={intl.formatMessage({ id: 'global.button.xoa' })}>
 						<Popconfirm
 							onConfirm={() => deleteModel(recordVal._id ?? '', getModel)}
-							title='Bạn có chắc chắn muốn xóa?'
+							title={intl.formatMessage({ id: 'quytrinhdong.xacnhanxoa' })}
 							placement='topLeft'
 						>
 							<Button danger type='link' icon={<DeleteOutlined />} />
@@ -50,7 +51,7 @@ const QuanLyTag = () => {
 	return (
 		<>
 			<TableBase
-				title={'Quản lý nhãn'}
+				title={intl.formatMessage({ id: 'quytrinhdong.quanlynhan' })}
 				modelName={'quytrinh.quanlytag'}
 				columns={columns}
 				dependencies={[page, limit, condition]}

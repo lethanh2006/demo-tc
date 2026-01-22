@@ -17,4 +17,5 @@ export default {
 	'thongtinchi.khoanchi.doituongapdung': 'Đối tượng áp dụng',
 	'thongtinchi.khoanchi.themmoi': 'Thêm khoản chi',
 	'thongtinchi.khoanchi.titlepage': 'Khoản chi',
+	'thongtinchi.khoanchi.chonKhoanChi': 'Chọn khoản chi',
 };

@@ -11,7 +11,7 @@ import { Button, Col, DatePicker, Form, Row, Select } from 'antd';
 import fileDownload from 'js-file-download';
 import _ from 'lodash';
 import { useEffect, useState } from 'react';
-import { useModel } from 'umi';
+import { useIntl, useModel } from 'umi';
 import BaoCaoThuTheoDichVu from './BaoCaoThuTheoDichVu';
 import BaoCaoThuTheoNgay from './BaoCaoThuTheoNgay';
 import BaoCaoThuTheoTrangThai from './BaoCaoThuTheoTrangThai';
@@ -23,6 +23,7 @@ const BaoCaoThu = () => {
 	const { getAllModel: getAllDotThu } = useModel('thu.dotthu');
 	const [form] = Form.useForm<ThongKeTaiChinh.TFilterBaoCao>();
 	const currentYear = dayjs().year();
+	const intl = useIntl();
 
 	const getParams = (values: ThongKeTaiChinh.TFilterBaoCao) => {
 		const { thoiGian, kieuHienThi, ...val } = values;
@@ -53,7 +54,7 @@ const BaoCaoThu = () => {
 		form.validateFields().then((values) => {
 			const params = getParams(values);
 			getExportThongKeThu(params).then((response) => {
-				fileDownload(response.data, 'Thống kê thu.xlsx');
+				fileDownload(response.data, `${intl.formatMessage({ id: 'baocaothongke.baocaothu.fileName' })}.xlsx`);
 			});
 		});
 	};
@@ -113,16 +114,18 @@ const BaoCaoThu = () => {
 					</Form.Item>
 
 					<Button icon={<ExportOutlined />} onClick={onExport}>
-						Xuất thống kê
+						{intl.formatMessage({ id: 'baocaothongke.baocaothu.xuatThongKe' })}
 					</Button>
 				</Row>
 			</Form>
 
 			<Row gutter={[16, 16]}>
 				<Col span={24}>
-					Tổng phải thu: <b>{tienVietNam(dataTongHop?.tongPhaiThu ?? 0)}</b>
+					{intl.formatMessage({ id: 'baocaothongke.baocaothu.tongPhaiThu' })}:{' '}
+					<b>{tienVietNam(dataTongHop?.tongPhaiThu ?? 0)}</b>
 					<br />
-					Tổng đã thu: <b>{tienVietNam(dataTongHop?.tongDaThu ?? 0)}</b>
+					{intl.formatMessage({ id: 'baocaothongke.baocaothu.tongDaThu' })}:{' '}
+					<b>{tienVietNam(dataTongHop?.tongDaThu ?? 0)}</b>
 				</Col>
 
 				<Col span={24}>
