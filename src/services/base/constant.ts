@@ -143,6 +143,14 @@ export const tenTruongVietTatTiengAnh = APP_CONFIG_TEN_TRUONG_VIET_TAT_TIENG_ANH
 /** Cài đặt hệ thống */
 export enum ESettingKey {
 	THONG_TIN_THANH_TOAN = 'THONG_TIN_THANH_TOAN',
+	LUONG_CO_BAN = 'LUONG_CO_BAN',
+	LUONG_CO_BAN_2 = 'LUONG_CO_BAN_2',
+	KHAU_TRU = 'KHAU_TRU',
+	NGAY_QUYET_TOAN = 'NGAY_QUYET_TOAN',
+	PHU_CAP_KHAC = 'PHU_CAP_KHAC',
+	PHU_CAP_AN_TRUA = 'PHU_CAP_AN_TRUA',
+	QUY_TRINH_DUYET_LUONG = 'QUY_TRINH_DUYET_LUONG',
+	NGUOI_KY = 'NGUOI_KY',
 }
 
 /** Định dạng file */
@@ -204,20 +212,19 @@ export const colorList: { [key in keyof typeof ETagColor]: ColorType } = {
 };
 
 export enum BankNameV2 {
-    AGRIBANK = "agribank",
-    BIDV = "bidv",
-    VIETINBANK = "vietinbank",
-    VCB = "vcb",
-    SHB = "shb",
-    MB = "mb",
+	AGRIBANK = 'agribank',
+	BIDV = 'bidv',
+	VIETINBANK = 'vietinbank',
+	VCB = 'vcb',
+	SHB = 'shb',
+	MB = 'mb',
 }
-
 
 export const SupportBankTypeMap: Record<string, BankNameV2> = {
-	"BIDV": BankNameV2.BIDV,
-	"VBA": BankNameV2.AGRIBANK,
-	"MB": BankNameV2.MB,
-	"VCB": BankNameV2.VCB,
-	"SHB": BankNameV2.SHB,
-	"ICB": BankNameV2.VIETINBANK
-}
+	BIDV: BankNameV2.BIDV,
+	VBA: BankNameV2.AGRIBANK,
+	MB: BankNameV2.MB,
+	VCB: BankNameV2.VCB,
+	SHB: BankNameV2.SHB,
+	ICB: BankNameV2.VIETINBANK,
+};

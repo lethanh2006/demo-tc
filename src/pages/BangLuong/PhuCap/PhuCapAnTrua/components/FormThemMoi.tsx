@@ -1,5 +1,5 @@
 import { AutoCompleteCanBo } from '@/pages/ToChucNhanSu/NhanSu/Select';
-import { SettingKey } from '@/services/Setting/constants';
+import { ESettingKey } from '@/services/base/constant';
 import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import dayjs from '@/utils/dayjs';
 import { inputFormat, inputParse, resetFieldsForm } from '@/utils/utils';
@@ -11,7 +11,7 @@ import { useIntl, useModel } from 'umi';
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const intl = useIntl();
 	const { getData } = props;
-	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
+	const { getByKeyModel, settings } = useModel('tienich.caidat');
 	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel, formSubmiting } = useModel(
 		'tochucnhansu.phucap.phucapantrua',
 	);
@@ -24,8 +24,8 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 	const thanhTien = Form.useWatch('thanhTien', form);
 
 	const getDataDinhMuc = () => {
-		fetchSettingMapModel(SettingKey.PHU_CAP_AN_TRUA).then(() => {
-			form.setFieldsValue({ dinhMuc: settingMap?.PHU_CAP_AN_TRUA?.value?.dinhMuc });
+		getByKeyModel(ESettingKey.PHU_CAP_AN_TRUA).then(() => {
+			form.setFieldsValue({ dinhMuc: settings?.PHU_CAP_AN_TRUA?.value?.dinhMuc });
 		});
 	};
 
@@ -56,8 +56,8 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 
 	useEffect(() => {
 		if (!edit) {
-			if (!settingMap?.PHU_CAP_AN_TRUA?.value) getDataDinhMuc();
-			else form.setFieldsValue({ dinhMuc: settingMap?.PHU_CAP_AN_TRUA?.value?.dinhMuc });
+			if (!settings?.PHU_CAP_AN_TRUA?.value) getDataDinhMuc();
+			else form.setFieldsValue({ dinhMuc: settings?.PHU_CAP_AN_TRUA?.value?.dinhMuc });
 		}
 	}, [edit, isView, visibleForm]);
 

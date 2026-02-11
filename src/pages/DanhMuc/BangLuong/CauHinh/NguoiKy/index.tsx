@@ -1,25 +1,23 @@
-import { useModel } from 'umi';
-
-import { SettingKey } from '@/services/Setting/constants';
+import { ESettingKey } from '@/services/base/constant';
 import rules from '@/utils/rules';
 import { Button, Col, Form, Input, Row } from 'antd';
 import { useEffect } from 'react';
-import { useIntl } from 'umi';
+import { useIntl, useModel } from 'umi';
 
 const NguoiKy = () => {
-    const intl = useIntl();
-	const { fetchSettingMapModel, settingMap, updateSettingModel } = useModel('danhmuc.loaibangluong');
+	const intl = useIntl();
+	const { getByKeyModel, settings, updateSettingModel } = useModel('tienich.caidat');
 	const [form] = Form.useForm();
 
 	const getData = () => {
-		fetchSettingMapModel(SettingKey.NGUOI_KY).then(() => {
-			form.setFieldsValue({ [SettingKey.NGUOI_KY]: settingMap?.NGUOI_KY?.value });
+		getByKeyModel(ESettingKey.NGUOI_KY).then(() => {
+			form.setFieldsValue({ [ESettingKey.NGUOI_KY]: settings?.NGUOI_KY?.value });
 		});
 	};
 
 	const onFinish = async (value: any) => {
 		try {
-			updateSettingModel({ key: SettingKey.NGUOI_KY, value: value?.[SettingKey.NGUOI_KY] });
+			updateSettingModel({ key: ESettingKey.NGUOI_KY, value: value?.[ESettingKey.NGUOI_KY] });
 			getData();
 		} catch (e) {
 			console.log(e);
@@ -35,7 +33,7 @@ const NguoiKy = () => {
 				<Row gutter={[12, 12]}>
 					<Col span={8}>
 						<Form.Item
-							name={[SettingKey.NGUOI_KY, 'phongTCHC']}
+							name={[settings.NGUOI_KY, 'phongTCHC']}
 							label={intl.formatMessage({ id: 'bangluong.nguoiky.phongtchc' })}
 							rules={[...rules.required]}
 						>
@@ -43,22 +41,26 @@ const NguoiKy = () => {
 						</Form.Item>
 					</Col>
 					<Col span={8}>
-						<Form.Item name={[SettingKey.NGUOI_KY, 'lapBang']} label={intl.formatMessage({ id: 'bangluong.nguoiky.lapbang' })} rules={[...rules.required]}>
+						<Form.Item
+							name={[settings.NGUOI_KY, 'lapBang']}
+							label={intl.formatMessage({ id: 'bangluong.nguoiky.lapbang' })}
+							rules={[...rules.required]}
+						>
 							<Input placeholder={intl.formatMessage({ id: 'bangluong.nguoiky.lapbang' })} />
 						</Form.Item>
 					</Col>
 					<Col span={8}>
 						<Form.Item
-							name={[SettingKey.NGUOI_KY, 'thuTruongDonVi']}
+							name={[settings.NGUOI_KY, 'thuTruongDonVi']}
 							label={intl.formatMessage({ id: 'bangluong.nguoiky.thutruong' })}
 							rules={[...rules.required]}
 						>
 							<Input placeholder={intl.formatMessage({ id: 'bangluong.nguoiky.thutruong' })} />
 						</Form.Item>
-					</Col>{' '}
+					</Col>
 					<Col span={8}>
 						<Form.Item
-							name={[SettingKey.NGUOI_KY, 'keToanTruong']}
+							name={[settings.NGUOI_KY, 'keToanTruong']}
 							label={intl.formatMessage({ id: 'bangluong.nguoiky.ketoantruong' })}
 							rules={[...rules.required]}
 						>

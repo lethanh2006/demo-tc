@@ -1,6 +1,6 @@
 import MyDatePicker from '@/components/MyDatePicker';
 import PhaseSecond from '@/pages/BangLuong/PhaseSecond';
-import { SettingKey } from '@/services/Setting/constants';
+import { ESettingKey } from '@/services/base/constant';
 import dayjs from '@/utils/dayjs';
 import { Card, Select, Space } from 'antd';
 import { useEffect, useState } from 'react';
@@ -13,14 +13,15 @@ const LuongTangThem = () => {
 	const [dataThang, setDataThang] = useState(dayjs().month());
 	//@ts-ignore
 	const [dataNam, setDataNam] = useState(dayjs().year());
-	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
+
+	const { getByKeyModel, settings } = useModel('tienich.caidat');
 
 	const thang = Number(searchParams.get('thang'));
 	const nam = Number(searchParams.get('nam'));
 
 	useEffect(() => {
-		fetchSettingMapModel(SettingKey.NGAY_QUYET_TOAN).then(() => {
-			const ngayQuyetToan = settingMap?.NGAY_QUYET_TOAN?.value ?? 1;
+		getByKeyModel(ESettingKey.NGAY_QUYET_TOAN).then(() => {
+			const ngayQuyetToan = settings?.NGAY_QUYET_TOAN?.value ?? 1;
 
 			//nếu ngày hiện tại nhỏ hơn nagyf quyêết toán thì lấy tháng -1
 			if (dayjs().date() < ngayQuyetToan) {

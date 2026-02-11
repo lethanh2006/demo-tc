@@ -7,6 +7,14 @@ import { useState } from 'react';
 
 type TSettingType = Partial<{
 	[ESettingKey.THONG_TIN_THANH_TOAN]: GiaoDich.TSetting; // Some type has `_id`
+	[ESettingKey.LUONG_CO_BAN]: any;
+	[ESettingKey.LUONG_CO_BAN_2]: any;
+	[ESettingKey.KHAU_TRU]: any;
+	[ESettingKey.NGAY_QUYET_TOAN]: any;
+	[ESettingKey.PHU_CAP_KHAC]: any;
+	[ESettingKey.PHU_CAP_AN_TRUA]: any;
+	[ESettingKey.QUY_TRINH_DUYET_LUONG]: any;
+	[ESettingKey.NGUOI_KY]: any;
 }>;
 
 export default () => {
