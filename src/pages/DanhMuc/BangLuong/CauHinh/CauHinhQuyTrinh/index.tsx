@@ -4,15 +4,15 @@ import ButtonExtend from '@/components/Table/ButtonExtend';
 import TableStaticData from '@/components/Table/TableStaticData';
 import { IColumn } from '@/components/Table/typing';
 import FormThemMoi from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhQuyTrinh/components/FormThemMoi';
-import { SettingKey } from '@/services/Setting/constants';
+import { ESettingKey } from '@/services/base/constant';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Popconfirm } from 'antd';
 import { useEffect } from 'react';
 import { useIntl } from 'umi';
 
 const CauHinhQuyTrinh = () => {
-    const intl = useIntl();
-	const { fetchSettingMapModel, settingMap, updateSettingModel } = useModel('danhmuc.loaibangluong');
+	const intl = useIntl();
+	const { getByKeyModel, settings, updateSettingModel } = useModel('tienich.caidat');
 	const {
 		dataCauHinhQuyTrinhThanhToan,
 		setVisibleCauHinhQuyTrinhThanhToan,
@@ -23,8 +23,8 @@ const CauHinhQuyTrinh = () => {
 	} = useModel('setting');
 
 	const getData = () => {
-		fetchSettingMapModel(SettingKey.QUY_TRINH_DUYET_LUONG).then(() => {
-			const dataQuyTrinh = settingMap?.QUY_TRINH_DUYET_LUONG?.value ?? [];
+		getByKeyModel(ESettingKey.QUY_TRINH_DUYET_LUONG).then(() => {
+			const dataQuyTrinh = settings?.QUY_TRINH_DUYET_LUONG?.value ?? [];
 			setDataCauHinhQuyTrinhThanhToan(dataQuyTrinh?.map((val: any) => ({ ...val })));
 		});
 	};
@@ -67,7 +67,7 @@ const CauHinhQuyTrinh = () => {
 						onConfirm={() => {
 							const data = [...dataCauHinhQuyTrinhThanhToan]?.filter((item) => item?.id !== rec?.id);
 							setDataCauHinhQuyTrinhThanhToan(data);
-							updateSettingModel({ key: SettingKey.QUY_TRINH_DUYET_LUONG, value: data });
+							updateSettingModel({ key: ESettingKey.QUY_TRINH_DUYET_LUONG, value: data });
 						}}
 					>
 						<ButtonExtend
@@ -90,7 +90,7 @@ const CauHinhQuyTrinh = () => {
 		danhSachBuocXuLy.forEach((item, index) => {
 			item.buoc = index + 1;
 		});
-		updateSettingModel({ key: SettingKey.QUY_TRINH_DUYET_LUONG, value: danhSachBuocXuLy });
+		updateSettingModel({ key: ESettingKey.QUY_TRINH_DUYET_LUONG, value: danhSachBuocXuLy });
 		setDataCauHinhQuyTrinhThanhToan([...danhSachBuocXuLy]);
 	};
 

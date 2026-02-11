@@ -1,7 +1,7 @@
 import CauHinhPhuCap from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhPhuCap';
 import CauHinhQuyTrinh from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhQuyTrinh';
 import NguoiKy from '@/pages/DanhMuc/BangLuong/CauHinh/NguoiKy';
-import { SettingKey } from '@/services/Setting/constants';
+import { ESettingKey } from '@/services/base/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { Button, Card, Col, Collapse, Form, InputNumber, message, Row, Spin } from 'antd';
@@ -10,52 +10,47 @@ import { useIntl, useModel } from 'umi';
 const { Panel } = Collapse;
 
 const CauHinh = () => {
-    const intl = useIntl();
-	const { fetchSettingMapModel, settingMap, updateSettingModel, loading } = useModel('danhmuc.loaibangluong');
+	const intl = useIntl();
+	const { getByKeyModel, settings, loading, updateSettingModel } = useModel('tienich.caidat');
+
 	const [form] = Form.useForm();
 
 	const getData = async () => {
-		fetchSettingMapModel(SettingKey.LUONG_CO_BAN).then(() => {
-			form.setFieldsValue({ [SettingKey.LUONG_CO_BAN]: settingMap?.LUONG_CO_BAN?.value });
+		getByKeyModel(ESettingKey.LUONG_CO_BAN).then(() => {
+			form.setFieldsValue({ [ESettingKey.LUONG_CO_BAN]: settings?.LUONG_CO_BAN?.value });
 		});
-		fetchSettingMapModel(SettingKey.LUONG_CO_BAN_2).then(() => {
-			form.setFieldsValue({ [SettingKey.LUONG_CO_BAN_2]: settingMap?.LUONG_CO_BAN_2?.value });
+		getByKeyModel(ESettingKey.LUONG_CO_BAN_2).then(() => {
+			form.setFieldsValue({ [ESettingKey.LUONG_CO_BAN_2]: settings?.LUONG_CO_BAN_2?.value });
 		});
-		fetchSettingMapModel(SettingKey.KHAU_TRU).then(() => {
-			form.setFieldsValue({ [SettingKey.KHAU_TRU]: settingMap?.KHAU_TRU?.value });
+		getByKeyModel(ESettingKey.KHAU_TRU).then(() => {
+			form.setFieldsValue({ [ESettingKey.KHAU_TRU]: settings?.KHAU_TRU?.value });
 		});
-		fetchSettingMapModel(SettingKey.NGAY_QUYET_TOAN).then(() => {
-			form.setFieldsValue({ [SettingKey.NGAY_QUYET_TOAN]: settingMap?.NGAY_QUYET_TOAN?.value });
+		getByKeyModel(ESettingKey.NGAY_QUYET_TOAN).then(() => {
+			form.setFieldsValue({ [ESettingKey.NGAY_QUYET_TOAN]: settings?.NGAY_QUYET_TOAN?.value });
 		});
-		fetchSettingMapModel(SettingKey.PHU_CAP_KHAC).then(() => {
-			form.setFieldsValue({ [SettingKey.PHU_CAP_KHAC]: settingMap?.PHU_CAP_KHAC?.value });
+		getByKeyModel(ESettingKey.PHU_CAP_KHAC).then(() => {
+			form.setFieldsValue({ [ESettingKey.PHU_CAP_KHAC]: settings?.PHU_CAP_KHAC?.value });
 		});
 	};
 
 	const onFinish = async (value: any) => {
 		try {
 			await Promise.all([
-				updateSettingModel({
-					key: SettingKey.LUONG_CO_BAN,
-					value: value?.[SettingKey.LUONG_CO_BAN],
-					noNotif: true,
-				}),
-				updateSettingModel({
-					key: SettingKey.LUONG_CO_BAN_2,
-					value: value?.[SettingKey.LUONG_CO_BAN_2],
-					noNotif: true,
-				}),
-				updateSettingModel({ key: SettingKey.KHAU_TRU, value: value?.[SettingKey.KHAU_TRU], noNotif: true }),
-				updateSettingModel({
-					key: SettingKey.NGAY_QUYET_TOAN,
-					value: value?.[SettingKey.NGAY_QUYET_TOAN],
-					noNotif: true,
-				}),
-				updateSettingModel({
-					key: SettingKey.PHU_CAP_KHAC,
-					value: value?.[SettingKey.PHU_CAP_KHAC],
-					noNotif: true,
-				}),
+				updateSettingModel({ key: ESettingKey.LUONG_CO_BAN, value: value?.[ESettingKey.LUONG_CO_BAN] }).catch((er) =>
+					console.log(er),
+				),
+				updateSettingModel({ key: ESettingKey.LUONG_CO_BAN_2, value: value?.[ESettingKey.LUONG_CO_BAN_2] }).catch(
+					(er) => console.log(er),
+				),
+				updateSettingModel({ key: ESettingKey.KHAU_TRU, value: value?.[ESettingKey.KHAU_TRU] }).catch((er) =>
+					console.log(er),
+				),
+				updateSettingModel({ key: ESettingKey.NGAY_QUYET_TOAN, value: value?.[ESettingKey.NGAY_QUYET_TOAN] }).catch(
+					(er) => console.log(er),
+				),
+				updateSettingModel({ key: ESettingKey.PHU_CAP_KHAC, value: value?.[ESettingKey.PHU_CAP_KHAC] }).catch((er) =>
+					console.log(er),
+				),
 			]).then(() => {
 				message.success(intl.formatMessage({ id: 'bangluong.msg.luuthanhcong' }));
 				getData();
@@ -96,7 +91,11 @@ const CauHinh = () => {
 							<Form onFinish={onFinish} layout={'vertical'} form={form}>
 								<Row gutter={[12, 12]}>
 									<Col span={24} md={6}>
-										<Form.Item name={SettingKey.LUONG_CO_BAN} label={intl.formatMessage({ id: 'bangluong.field.luongcoban' })} rules={[...rules.required]}>
+										<Form.Item
+											name={ESettingKey.LUONG_CO_BAN}
+											label={intl.formatMessage({ id: 'bangluong.field.luongcoban' })}
+											rules={[...rules.required]}
+										>
 											<InputNumber
 												formatter={inputFormat}
 												parser={inputParse}
@@ -107,7 +106,11 @@ const CauHinh = () => {
 										</Form.Item>
 									</Col>
 									<Col span={24} md={6}>
-										<Form.Item name={SettingKey.LUONG_CO_BAN_2} label={intl.formatMessage({ id: 'bangluong.field.luongcoban2' })} rules={[...rules.required]}>
+										<Form.Item
+											name={ESettingKey.LUONG_CO_BAN_2}
+											label={intl.formatMessage({ id: 'bangluong.field.luongcoban2' })}
+											rules={[...rules.required]}
+										>
 											<InputNumber
 												formatter={inputFormat}
 												parser={inputParse}
@@ -118,7 +121,11 @@ const CauHinh = () => {
 										</Form.Item>
 									</Col>
 									<Col span={24} md={6}>
-										<Form.Item name={SettingKey.KHAU_TRU} label={intl.formatMessage({ id: 'bangluong.field.khautruphantram' })} rules={[...rules.required]}>
+										<Form.Item
+											name={ESettingKey.KHAU_TRU}
+											label={intl.formatMessage({ id: 'bangluong.field.khautruphantram' })}
+											rules={[...rules.required]}
+										>
 											<InputNumber
 												// formatter={inputFormat}
 												// parser={inputParse}
@@ -130,7 +137,11 @@ const CauHinh = () => {
 										</Form.Item>
 									</Col>
 									<Col span={24} md={6}>
-										<Form.Item name={SettingKey.NGAY_QUYET_TOAN} label={intl.formatMessage({ id: 'bangluong.field.ngayquyettoan' })} rules={[...rules.required]}>
+										<Form.Item
+											name={ESettingKey.NGAY_QUYET_TOAN}
+											label={intl.formatMessage({ id: 'bangluong.field.ngayquyettoan' })}
+											rules={[...rules.required]}
+										>
 											<InputNumber
 												// formatter={inputFormat}
 												// parser={inputParse}
@@ -143,7 +154,7 @@ const CauHinh = () => {
 									</Col>
 									<Col span={24} md={6}>
 										<Form.Item
-											name={SettingKey.PHU_CAP_KHAC}
+											name={ESettingKey.PHU_CAP_KHAC}
 											label={intl.formatMessage({ id: 'bangluong.field.chenhlech' })}
 											rules={[...rules.required]}
 										>

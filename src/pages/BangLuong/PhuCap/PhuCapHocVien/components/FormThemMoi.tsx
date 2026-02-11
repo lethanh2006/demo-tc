@@ -1,22 +1,22 @@
 import { AutoCompleteCanBo } from '@/pages/ToChucNhanSu/NhanSu/Select';
-import { SettingKey } from '@/services/Setting/constants';
+import { ESettingKey } from '@/services/base/constant';
 import { ThongTinNhanSu } from '@/services/ToChucNhanSu/NhanSu/typings';
 import dayjs from '@/utils/dayjs';
 import { inputFormat, inputFormatLamTron, inputParse, resetFieldsForm } from '@/utils/utils';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { Button, Card, Col, Divider, Form, Input, InputNumber, Row } from 'antd';
 import _ from 'lodash';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useIntl, useModel } from 'umi';
 
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const intl = useIntl();
-	// const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
+	const { getByKeyModel, settings } = useModel('tienich.caidat');
 	const { getData } = props;
 	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel, formSubmiting } = useModel(
 		'tochucnhansu.phucap.phucaphocvien',
 	);
-	// const [luongCoBan, setLuongCoBan] = useState<number>(0);
+	const [luongCoBan, setLuongCoBan] = useState<number>(0);
 
 	const [form] = Form.useForm();
 
@@ -29,9 +29,9 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 	const truyLinh = Form.useWatch('truyLinh', form);
 
 	const getDataDinhMuc = () => {
-		fetchSettingMapModel(SettingKey.LUONG_CO_BAN).then(() => {
+		getByKeyModel(ESettingKey.LUONG_CO_BAN).then(() => {
 			// form.setFieldsValue({ dinhMuc: settingMap?.PHU_CAP_AN_TRUA?.value?.dinhMuc });
-			setLuongCoBan(settingMap?.LUONG_CO_BAN?.value);
+			setLuongCoBan(settings?.LUONG_CO_BAN?.value);
 		});
 	};
 
@@ -67,8 +67,8 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 	}, [record, visibleForm]);
 
 	useEffect(() => {
-		if (!settingMap?.LUONG_CO_BAN?.value) getDataDinhMuc();
-		else setLuongCoBan(settingMap?.LUONG_CO_BAN?.value);
+		if (!settings?.LUONG_CO_BAN?.value) getDataDinhMuc();
+		else setLuongCoBan(settings?.LUONG_CO_BAN?.value);
 	}, [edit, isView, visibleForm]);
 
 	useEffect(() => {

@@ -7,14 +7,14 @@ import rules from '@/utils/rules';
 import { inputFormat, inputFormatLamTron, inputParse, resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Col, Form, Input, InputNumber, Row } from 'antd';
 import _ from 'lodash';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useIntl, useModel } from 'umi';
 import { TablePhuCapTangThem } from './TablePhuCapTangThem';
 
 const FormThemMoi = (props: { getData?: () => void }) => {
 	const intl = useIntl();
 	const { getData } = props;
-	const { settingMap } = useModel('danhmuc.loaibangluong');
+	const { settings } = useModel('tienich.caidat');
 	const { edit, isView, setVisibleForm, visibleForm, record, putModel, postModel, formSubmiting } = useModel(
 		'tochucnhansu.phucap.phucaptangthem',
 	);
@@ -76,8 +76,8 @@ const FormThemMoi = (props: { getData?: () => void }) => {
 
 	useEffect(() => {
 		if (!edit) {
-			if (!settingMap?.PHU_CAP_AN_TRUA?.value) getDataDinhMuc();
-			else form.setFieldsValue({ dinhMuc: settingMap?.PHU_CAP_AN_TRUA?.value?.dinhMuc });
+			if (!settings?.PHU_CAP_AN_TRUA?.value) getDataDinhMuc();
+			else form.setFieldsValue({ dinhMuc: settings?.PHU_CAP_AN_TRUA?.value?.dinhMuc });
 		}
 	}, [edit, isView, visibleForm]);
 

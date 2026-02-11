@@ -3,7 +3,7 @@ import { Button, Card, Col, Form, InputNumber, Row, Select } from 'antd';
 import { useIntl, useModel } from 'umi';
 
 import SelectDonVi from '@/pages/ToChucNhanSu/DonVi/Select';
-import { SettingKey } from '@/services/Setting/constants';
+import { ESettingKey } from '@/services/base/constant';
 import { ToChucNhanSu } from '@/services/ToChucNhanSu/typing';
 import rules from '@/utils/rules';
 import { nanoid } from 'nanoid';
@@ -11,7 +11,7 @@ import { useEffect } from 'react';
 
 const FormThemMoi = () => {
 	const intl = useIntl();
-	const { updateSettingModel } = useModel('danhmuc.loaibangluong');
+	const { updateSettingModel } = useModel('tienich.caidat');
 	const {
 		recordCauHinhQuyTrinhThanhToan,
 		editCauHinhQuyTrinhThanhToan,
@@ -35,8 +35,8 @@ const FormThemMoi = () => {
 				dataRes?.push({ ...values, id: nanoid() });
 			}
 			setDataCauHinhQuyTrinhThanhToan(dataRes);
-			updateSettingModel({ key: SettingKey.QUY_TRINH_DUYET_LUONG, value: dataRes });
-			setVisibleCauHinhQuyTrinhThanhToan(false);
+			updateSettingModel({ key: ESettingKey.QUY_TRINH_DUYET_LUONG, value: dataRes }).catch((er) => console.log(er)),
+				setVisibleCauHinhQuyTrinhThanhToan(false);
 		} catch (e) {
 			console.log(e);
 		}

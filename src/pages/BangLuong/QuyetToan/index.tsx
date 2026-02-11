@@ -3,7 +3,7 @@ import { useIntl, useModel, useSearchParams } from 'umi';
 
 import MyDatePicker from '@/components/MyDatePicker';
 import DanhSachQuyetToan from '@/pages/BangLuong/QuyetToan/components/DanhSachQuyetToan';
-import { SettingKey } from '@/services/Setting/constants';
+import { ESettingKey } from '@/services/base/constant';
 import dayjs from '@/utils/dayjs';
 import { history } from '@@/core/history';
 import { Card, Space } from 'antd';
@@ -15,11 +15,11 @@ const QuyetToan = () => {
 	const [dataThang, setDataThang] = useState(dayjs().month());
 	//@ts-ignore
 	const [dataNam, setDataNam] = useState(dayjs().year());
-	const { fetchSettingMapModel, settingMap } = useModel('danhmuc.loaibangluong');
+	const { getByKeyModel, settings } = useModel('tienich.caidat');
 
 	useEffect(() => {
-		fetchSettingMapModel(SettingKey.NGAY_QUYET_TOAN).then(() => {
-			const ngayQuyetToan = settingMap?.NGAY_QUYET_TOAN?.value ?? 1;
+		getByKeyModel(ESettingKey.NGAY_QUYET_TOAN).then(() => {
+			const ngayQuyetToan = settings?.NGAY_QUYET_TOAN?.value ?? 1;
 
 			//nếu ngày hiện tại nhỏ hơn nagyf quyêết toán thì lấy tháng -1
 			if (dayjs().date() < ngayQuyetToan) {

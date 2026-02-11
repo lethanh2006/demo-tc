@@ -1,4 +1,4 @@
-import { SettingKey } from '@/services/Setting/constants';
+import { ESettingKey } from '@/services/base/constant';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { Button, Col, Form, InputNumber, Row } from 'antd';
@@ -6,19 +6,19 @@ import { useEffect } from 'react';
 import { useIntl, useModel } from 'umi';
 
 const CauHinhPhuCap = () => {
-    const intl = useIntl();
-	const { fetchSettingMapModel, settingMap, updateSettingModel } = useModel('danhmuc.loaibangluong');
+	const intl = useIntl();
+	const { getByKeyModel, settings, updateSettingModel } = useModel('tienich.caidat');
 	const [form] = Form.useForm();
 
 	const getData = () => {
-		fetchSettingMapModel(SettingKey.PHU_CAP_AN_TRUA).then(() => {
-			form.setFieldsValue({ [SettingKey.PHU_CAP_AN_TRUA]: settingMap?.PHU_CAP_AN_TRUA?.value });
+		getByKeyModel(ESettingKey.PHU_CAP_AN_TRUA).then(() => {
+			form.setFieldsValue({ [ESettingKey.PHU_CAP_AN_TRUA]: settings?.PHU_CAP_AN_TRUA?.value });
 		});
 	};
 
 	const onFinish = async (value: any) => {
 		try {
-			updateSettingModel({ key: SettingKey.PHU_CAP_AN_TRUA, value: value?.[SettingKey.PHU_CAP_AN_TRUA] });
+			updateSettingModel({ key: ESettingKey.PHU_CAP_AN_TRUA, value: value?.[ESettingKey.PHU_CAP_AN_TRUA] });
 			getData();
 		} catch (e) {
 			console.log(e);
@@ -33,7 +33,11 @@ const CauHinhPhuCap = () => {
 			<Form onFinish={onFinish} layout={'vertical'} form={form}>
 				<Row gutter={[12, 12]}>
 					<Col span={8}>
-						<Form.Item name={[SettingKey.PHU_CAP_AN_TRUA, 'dinhMuc']} label={intl.formatMessage({ id: 'bangluong.cauhinh.dinhmuc' })} rules={[...rules.required]}>
+						<Form.Item
+							name={[ESettingKey.PHU_CAP_AN_TRUA, 'dinhMuc']}
+							label={intl.formatMessage({ id: 'bangluong.cauhinh.dinhmuc' })}
+							rules={[...rules.required]}
+						>
 							<InputNumber
 								formatter={inputFormat}
 								parser={inputParse}
@@ -45,7 +49,7 @@ const CauHinhPhuCap = () => {
 					</Col>
 					<Col span={8}>
 						<Form.Item
-							name={[SettingKey.PHU_CAP_AN_TRUA, 'tyLeNgayCongToiThieu']}
+							name={[ESettingKey.PHU_CAP_AN_TRUA, 'tyLeNgayCongToiThieu']}
 							label={intl.formatMessage({ id: 'bangluong.cauhinh.songaycongtoithieu' })}
 							rules={[...rules.required]}
 						>
