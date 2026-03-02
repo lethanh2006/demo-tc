@@ -126,7 +126,7 @@ const PrintBienLai = React.forwardRef((props: any, ref: any) => {
 					<div style={{ display: 'flex', justifyContent: 'space-between' }}>
 						<div style={{ textAlign: 'center' }}>
 							<div>
-								<b>{unitName.toUpperCase()}</b>
+								<b>{intl.formatMessage({ id: unitName }).toUpperCase()}</b>
 							</div>
 							<b>{intl.formatMessage({ id: 'thongtinthu.hoadon.bienlai.bophan' })}</b>
 						</div>

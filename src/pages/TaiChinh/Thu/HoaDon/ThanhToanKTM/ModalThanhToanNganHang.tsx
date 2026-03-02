@@ -13,6 +13,7 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 	const { getAllModel: getHinhThuc, defaultHinhThuc } = useModel('danhmuc.hinhthucthanhtoan');
 	const { initialState } = useModel('@@initialState');
 	const intl = useIntl();
+
 	// thông tin người nộp tiền
 	const userFullname =
 		record?.userFullname ??
@@ -22,7 +23,7 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 	const userCode = record?.userCode ?? initialState?.currentUser?.preferred_username ?? '';
 	/** Nội dung chuyển khoản */
 	const addInfo = removeVietnameseTones(
-		`${userCode ?? ''} ${userFullname ?? ''} ${record?.name ?? intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoanktm.noptien' })}`
+		`${userCode ?? ''} ${userFullname ?? ''} ${record?.name ?? intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoanktm.noptien' })}`,
 	).toUpperCase();
 
 	// Thông tin thanh toán từ cài đặt
@@ -36,7 +37,9 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 			huongDanThanhToan: urlHuongDanThanhToan,
 		};
 	/** Tên ngân hàng: Lấy từ Hình thức hoặc Tên trường */
-	const unitInfo = removeVietnameseTones(hinhThucFinal.tenNganHang ?? unitName).toUpperCase();
+	const unitInfo = removeVietnameseTones(
+		hinhThucFinal.tenNganHang ?? intl.formatMessage({ id: unitName }).toUpperCase(),
+	).toUpperCase();
 
 	useEffect(() => {
 		getByKeyModel(ESettingKey.THONG_TIN_THANH_TOAN)
@@ -49,9 +52,7 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 
 	const renderLopThuong = () => (
 		<Row gutter={[12, 12]}>
-			<Col span={24}>
-				{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.caption' })}
-			</Col>
+			<Col span={24}>{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.caption' })}</Col>
 
 			<Col span={24} md={{ span: 10, push: 14 }}>
 				<Space direction='vertical' style={{ alignItems: 'center' }}>
@@ -98,21 +99,18 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 					) : null}
 					{hinhThucFinal.loaiKenhThanhToan === ELoaiHinhThucThanhToan.CO_DINH ? (
 						<>
-							- {intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.nganhang' })}:{' '}
-							{hinhThucFinal.maNganHang}
-							<br />- {intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.tentk' })}:{' '}
-							{unitInfo}
+							- {intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.nganhang' })}: {hinhThucFinal.maNganHang}
+							<br />- {intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.tentk' })}: {unitInfo}
 							<br />- {intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.sotk' })}:{' '}
 							<b>{hinhThucFinal.soTaiKhoanThanhToanCoDinh}</b>
-							<br />
-							- {intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.noidungck' })}
+							<br />- {intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.noidungck' })}
 							<br />- {intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.vidu' })}:{' '}
 							<i>23123456P NGUYEN VAN A HocphiHK2NH20232024</i>
 						</>
 					) : (
 						<>
-							{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.mathanhtoan' })}:{' '}
-							<b>{record?.identityCode}</b> <br />
+							{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.mathanhtoan' })}: <b>{record?.identityCode}</b>{' '}
+							<br />
 							{intl.formatMessage({ id: 'thongtinthu.hoadon.ktm.huongdan.sotk247' })}:{' '}
 							<b>
 								{hinhThucFinal.tienToSTK}

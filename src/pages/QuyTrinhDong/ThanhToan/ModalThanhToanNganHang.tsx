@@ -14,12 +14,11 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 			? `${initialState.currentUser.family_name} ${initialState.currentUser?.given_name ?? ''}`
 			: initialState?.currentUser?.name);
 	const userCode = record?.userCode ?? initialState?.currentUser?.preferred_username ?? '';
+
 	const addInfo = removeVietnameseTones(
-		`${userCode ?? ''} ${userFullname ?? ''} ${
-			record?.name ?? intl.formatMessage({ id: 'quytrinhdong.noptien' })
-		}`,
+		`${userCode ?? ''} ${userFullname ?? ''} ${record?.name ?? intl.formatMessage({ id: 'quytrinhdong.noptien' })}`,
 	).toUpperCase();
-	const unitInfo = removeVietnameseTones(unitName).toUpperCase();
+	const unitInfo = removeVietnameseTones(intl.formatMessage({ id: unitName })).toUpperCase();
 
 	// useEffect(() => {
 	// 	getLopHc();
@@ -40,7 +39,8 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 				<p>
 					2. {intl.formatMessage({ id: 'quytrinhdong.sudungbanking' })}:
 					<br />
-					{intl.formatMessage({ id: 'quytrinhdong.thanhtoantheohuongdanchitiet' }) || 'Thí sinh thực hiện thanh toán theo hướng dẫn chi tiết tại'}{' '}
+					{intl.formatMessage({ id: 'quytrinhdong.thanhtoantheohuongdanchitiet' }) ||
+						'Thí sinh thực hiện thanh toán theo hướng dẫn chi tiết tại'}{' '}
 					<a
 						target='_blank'
 						href='https://xettuyen.hvpnvn.edu.vn/api/file/64d502982f7f8d0cac246178/hd_thanhtoan.pdf'
@@ -50,7 +50,8 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 					</a>
 					<br />
 					{intl.formatMessage({ id: 'quytrinhdong.mathanhtoanla' })}: <b>{record?.identityCode}</b> <br />
-					{intl.formatMessage({ id: 'quytrinhdong.sotaikhoan' })} với thí sinh chuyển khoản 24/7: <b>v100098{record?.identityCode}</b>
+					{intl.formatMessage({ id: 'quytrinhdong.sotaikhoan' })} với thí sinh chuyển khoản 24/7:{' '}
+					<b>v100098{record?.identityCode}</b>
 				</p>
 				<p>
 					<b>
@@ -80,7 +81,8 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 	const renderPhanHieu = () => (
 		<Row gutter={[12, 12]}>
 			<Col span={24}>
-				{intl.formatMessage({ id: 'quytrinhdong.thanhtoanchuyenkhoan_qr' }) || 'THÍ SINH CÓ THỂ SỬ DỤNG PHƯƠNG THỨC THANH TOÁN CHUYỂN KHOẢN VÀO SỐ TÀI KHOẢN NGÂN HÀNG CỦA HỌC VIỆN HOẶC MÃ QR'}
+				{intl.formatMessage({ id: 'quytrinhdong.thanhtoanchuyenkhoan_qr' }) ||
+					'THÍ SINH CÓ THỂ SỬ DỤNG PHƯƠNG THỨC THANH TOÁN CHUYỂN KHOẢN VÀO SỐ TÀI KHOẢN NGÂN HÀNG CỦA HỌC VIỆN HOẶC MÃ QR'}
 			</Col>
 			<Col xs={24} md={14}>
 				<b>
@@ -90,8 +92,9 @@ const ModalThanhToanNganHang = (props: { visible: boolean; onOk: () => void }) =
 					1. {intl.formatMessage({ id: 'quytrinhdong.chuyenkhoanhv' })}:
 					<br />- {intl.formatMessage({ id: 'quytrinhdong.tentuongphuhuong' })}: PHAN HIEU HOC VIEN PHU NU VIET NAM
 					<br />- {intl.formatMessage({ id: 'quytrinhdong.sotaikhoan' })}: <b>123000079922</b>
-					<br />
-					- {intl.formatMessage({ id: 'quytrinhdong.noidungchuyenkhoan' })}: [{intl.formatMessage({ id: 'quytrinhdong.masinhvien' })}] [{intl.formatMessage({ id: 'quytrinhdong.hovaten' })}] [{intl.formatMessage({ id: 'quytrinhdong.noidung' })}]
+					<br />- {intl.formatMessage({ id: 'quytrinhdong.noidungchuyenkhoan' })}: [
+					{intl.formatMessage({ id: 'quytrinhdong.masinhvien' })}] [{intl.formatMessage({ id: 'quytrinhdong.hovaten' })}
+					] [{intl.formatMessage({ id: 'quytrinhdong.noidung' })}]
 					<br />- {intl.formatMessage({ id: 'quytrinhdong.vidu' })}: <i>23123456P NGUYEN VAN A HocphiHK2NH20232024</i>
 				</p>
 				<p>

@@ -1,9 +1,9 @@
 import { coQuanChuQuan, unitName } from '@/services/base/constant';
 import dayjs from '@/utils/dayjs';
+import { useIntl } from '@umijs/max';
 import { Col, Row } from 'antd';
 import React from 'react';
 import './style.less';
-import { useIntl } from '@umijs/max';
 
 /**
  * PRINT TEMPLATE
@@ -47,7 +47,7 @@ const PrintTemplate = React.forwardRef(
 							<Col span={12} style={{ textAlign: 'center' }}>
 								{!!tenPhongBan ? (
 									<>
-										<div>{unitName.toUpperCase()}</div>
+										<div>{intl.formatMessage({ id: unitName }).toUpperCase()}</div>
 										<span className='tieu-ngu'>{tenPhongBan.toUpperCase()}</span>
 									</>
 								) : (
