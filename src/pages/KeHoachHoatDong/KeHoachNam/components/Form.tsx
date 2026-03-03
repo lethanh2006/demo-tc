@@ -79,7 +79,7 @@ const FormKeHoachNam = (props: any) => {
 						</Form.Item>
 					</Col>
 					<Col span={24} md={12}>
-						<Form.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvIdauMoi' })}>
+						<Form.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvidauMoi' })}>
 							<Input
 								value={record?.donViDauMoi?.tenDonVi}
 								disabled
