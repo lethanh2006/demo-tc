@@ -74,7 +74,7 @@ const FormItemToChucCongViec = (props: {
 			onCell,
 		},
 		{
-			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvIdauMoi' }),
+			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvidauMoi' }),
 			dataIndex: 'donViDauMoi',
 			width: 150,
 			render: (val, rec) => rec.donViDauMoi?.tenDonVi,
@@ -175,8 +175,8 @@ const FormItemToChucCongViec = (props: {
 					edit
 						? intl.formatMessage({ id: 'global.button.chinhsua' })
 						: isView
-						? intl.formatMessage({ id: 'global.button.xemchitiet' })
-						: intl.formatMessage({ id: 'global.button.themmoi' })
+							? intl.formatMessage({ id: 'global.button.xemchitiet' })
+							: intl.formatMessage({ id: 'global.button.themmoi' })
 				} ${intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.congviectitle' })}`}
 				open={visibleForm}
 				width={600}
