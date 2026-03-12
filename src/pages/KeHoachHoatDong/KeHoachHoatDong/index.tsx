@@ -125,15 +125,18 @@ const KeHoachHoatDongPage = () => {
 	const columns: IColumn<any>[] = [
 		{
 			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.mahoatdong' }),
+			dataIndex: ['keHoachNam', 'maHoatDong'],
 			width: 120,
 			render: (val, rec) => rec?.keHoachNam?.maHoatDong,
+			filterType: 'string',
 			onCell,
 		},
 		{
 			title: intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.tenhoatdongkehoachnam' }),
-			dataIndex: 'keHoachNamId',
+			dataIndex: ['keHoachNam', 'noiDung'],
 			width: 150,
 			render: (val, rec) => <ExpandText>{rec.keHoachNam?.noiDung}</ExpandText>,
+			filterType: 'string',
 			onCell,
 		},
 		{
