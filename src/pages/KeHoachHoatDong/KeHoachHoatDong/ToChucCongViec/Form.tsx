@@ -76,7 +76,7 @@ const FormToChucCongViec = (props: { onOk: (val: KeHoachNam.IToChucCongViec) => 
 							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.canhaphutrach' })}>
 								{record?.caNhanPhuTrach?.ten ?? '--'}
 							</Descriptions.Item>
-							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvIdauMoi' })} span={2}>
+							<Descriptions.Item label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvidauMoi' })} span={2}>
 								{record?.donViDauMoi?.tenDonVi ?? '--'}
 							</Descriptions.Item>
 							<Descriptions.Item
@@ -119,7 +119,7 @@ const FormToChucCongViec = (props: { onOk: (val: KeHoachNam.IToChucCongViec) => 
 						<Col xs={24}>
 							<Form.Item
 								name='donViDauMoi'
-								label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvIdauMoi' })}
+								label={intl.formatMessage({ id: 'thongtinchi.kehoachhoatdong.donvidauMoi' })}
 								rules={[...rules.required]}
 							>
 								{/* <SelectDonVi
