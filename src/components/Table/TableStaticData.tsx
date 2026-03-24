@@ -9,8 +9,8 @@ import _ from 'lodash';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Highlighter from 'react-highlight-words';
 import { useIntl, useModel } from 'umi';
-import { ResizableTitle } from './components/ResizableTitle';
 import { ColumnSettings } from './components/ColumnSettings';
+import { ResizableTitle } from './components/ResizableTitle';
 import { TableProvider, useTableContext } from './components/TableContext';
 import { useApplyColumnSettings } from './hooks/useApplyColumnSettings';
 import ModalExpandable from './ModalExpandable';
@@ -37,7 +37,7 @@ const TableStaticContent: React.FC<TableStaticProps> = (props) => {
 		() =>
 			(props?.data ?? []).map((item: any, index: number) => ({
 				...item,
-				key: item?._id ?? String(index),
+				key: item?._id ? `${item._id}-${index}` : String(index),
 				index: index + 1,
 				children:
 					!props.hideChildrenRows && item?.children && Array.isArray(item.children) && item.children.length
@@ -186,7 +186,6 @@ const TableStaticContent: React.FC<TableStaticProps> = (props) => {
 				dataIndex: 'index',
 				align: 'center',
 				width: 40,
-				fixed: 'left',
 				render: (val: string, rec: any) => {
 					const phanVungHienTai = dsPhanVung?.find((item: any) => item?.ma === rec?.dataPartitionCode);
 					const maMau = phanVungHienTai?.maMau ?? 'var(--color-primary)';

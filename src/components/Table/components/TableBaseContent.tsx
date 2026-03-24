@@ -1,9 +1,9 @@
+import PageCard from '@/components/PageCard';
 import { MenuOutlined } from '@ant-design/icons';
 import { closestCenter, DndContext, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Card, ConfigProvider, Empty, Space, Table, type PaginationProps } from 'antd';
-import { ResizableTitle } from './ResizableTitle';
+import { ConfigProvider, Empty, Space, Table, type PaginationProps } from 'antd';
 import type { FilterValue } from 'antd/lib/table/interface';
 import _ from 'lodash';
 import { useEffect, useMemo, useRef } from 'react';
@@ -13,6 +13,7 @@ import ModalFilter from '../Filter/ModalFilter';
 import { useTableColumns } from '../hooks/useTableColumns';
 import ModalImport from '../Import';
 import type { TableBaseProps, TFilter } from '../typing';
+import { ResizableTitle } from './ResizableTitle';
 import { useTableContext } from './TableContext';
 import { TableFormModal } from './TableFormModal';
 import { TableHeader } from './TableHeader';
@@ -55,13 +56,13 @@ export const TableBaseContent = (props: TableBaseProps) => {
 			model?.[props.dataState || 'danhSach']?.map((item: any, index: number) => ({
 				...item,
 				index: index + 1 + (page - 1) * limit * (props.pageable === false ? 0 : 1),
-				key: item?._id ?? index,
+				key: item?._id ? `${item._id}-${index}` : index,
 				children:
 					!props.hideChildrenRows && item?.children && Array.isArray(item.children) && item.children.length
 						? item.children
 						: undefined,
 			})) || [],
-		[model?.[props.dataState || 'danhSach'], page, limit, props.pageable, props.hideChildrenRows]
+		[model?.[props.dataState || 'danhSach'], page, limit, props.pageable, props.hideChildrenRows],
 	);
 
 	useEffect(() => {
@@ -300,16 +301,9 @@ export const TableBaseContent = (props: TableBaseProps) => {
 			{props.hideCard ? (
 				mainContent
 			) : (
-				<Card 
-					title={props.title || false} 
-					variant={props.border ? 'outlined' : 'borderless'} 
-					extra={props.cardExtra} 
-					className='card-borderless card-big-title'
-				>
-					<Card>
-						{mainContent}
-					</Card>
-				</Card>
+				<PageCard title={props.title || false} extra={props.cardExtra} bordered={props.border}>
+					{mainContent}
+				</PageCard>
 			)}
 
 			<TableFormModal />
