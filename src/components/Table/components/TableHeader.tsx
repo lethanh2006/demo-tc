@@ -48,12 +48,13 @@ export const TableHeader: React.FC = () => {
 	} = useTableContext();
 	const {
 		globalSearch = true,
-		minimizeGlobalSearch,
+		minimizeGlobalSearch = size === 'small',
 		create: btnCreate = true,
 		export: btnExport,
 		filter: btnFilter = true,
 		import: btnImport,
 		reload: btnReload = true,
+		columnSetting: btnColumnSetting = true,
 	} = buttons || {};
 	const [globalSearchText, setGlobalSearchText] = useState<string>('');
 	const canOpenModalFilter = btnFilter && hasFilter && disableFilterModal !== true;
@@ -287,7 +288,7 @@ export const TableHeader: React.FC = () => {
 									allowClear
 									value={globalSearchText}
 									placeholder={globalSearchPlaceholder}
-									style={{ width: 280 }}
+									style={{ width: 250 }}
 									autoFocus
 									onChange={(e) => {
 										const nextValue = e.target.value;
@@ -386,8 +387,7 @@ export const TableHeader: React.FC = () => {
 						</div>
 					</Tooltip>
 				)}
-
-				<ColumnSettings />
+				{btnColumnSetting && <ColumnSettings />}
 			</div>
 		</div>
 	);
