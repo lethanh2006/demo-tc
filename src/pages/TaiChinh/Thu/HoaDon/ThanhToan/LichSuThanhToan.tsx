@@ -130,28 +130,29 @@ const LichSuThanhToan = (props: { getData?: () => void }) => {
 		},
 		{
 			title: intl.formatMessage({ id: 'thongtinthu.hoadon.chitiet.thaotac' }),
-			width: 60,
+			width: 90,
 			align: 'center',
 			fixed: 'right',
 			render: (val, rec) =>
-				rec.type === ETransactionType.DEPOSIT && rec.isManual ? (
-					<ButtonExtend
-						disabled={rec.status === ETransactionStatus.CANCEL}
-						icon={<CloseOutlined />}
-						tooltip={intl.formatMessage({ id: 'thongtinthu.hoadon.lichsu.huygd' })}
-						danger
-						type='link'
-						onClick={onDelete(rec)}
-					/>
-				) : rec.type === ETransactionType.DEPOSIT ? (
-					<ButtonExtend
-						disabled={rec.status !== ETransactionStatus.PENDING}
-						icon={<DollarOutlined />}
-						tooltip={intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.thanhtoanktm' })}
-						className='btn-success'
-						type='link'
-						onClick={onPay(rec)}
-					/>
+				rec.type === ETransactionType.DEPOSIT ? (
+					<>
+						<ButtonExtend
+							disabled={rec.status !== ETransactionStatus.PENDING}
+							icon={<DollarOutlined />}
+							tooltip={intl.formatMessage({ id: 'thongtinthu.hoadon.thanhtoan.thanhtoanktm' })}
+							className='btn-success'
+							type='link'
+							onClick={onPay(rec)}
+						/>
+						<ButtonExtend
+							disabled={rec.status === ETransactionStatus.CANCEL}
+							icon={<CloseOutlined />}
+							tooltip={intl.formatMessage({ id: 'thongtinthu.hoadon.lichsu.huygd' })}
+							danger
+							type='link'
+							onClick={onDelete(rec)}
+						/>
+					</>
 				) : null,
 		},
 	];
