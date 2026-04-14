@@ -2,6 +2,7 @@ import CauHinhPhuCap from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhPhuCap';
 import CauHinhQuyTrinh from '@/pages/DanhMuc/BangLuong/CauHinh/CauHinhQuyTrinh';
 import NguoiKy from '@/pages/DanhMuc/BangLuong/CauHinh/NguoiKy';
 import { ESettingKey } from '@/services/base/constant';
+import { ipTaiChinh } from '@/utils/ip';
 import rules from '@/utils/rules';
 import { inputFormat, inputParse } from '@/utils/utils';
 import { Button, Card, Col, Collapse, Form, InputNumber, message, Row, Spin } from 'antd';
@@ -16,19 +17,19 @@ const CauHinh = () => {
 	const [form] = Form.useForm();
 
 	const getData = async () => {
-		getByKeyModel(ESettingKey.LUONG_CO_BAN).then(() => {
+		getByKeyModel(ESettingKey.LUONG_CO_BAN, ipTaiChinh).then(() => {
 			form.setFieldsValue({ [ESettingKey.LUONG_CO_BAN]: settings?.LUONG_CO_BAN?.value });
 		});
-		getByKeyModel(ESettingKey.LUONG_CO_BAN_2).then(() => {
+		getByKeyModel(ESettingKey.LUONG_CO_BAN_2, ipTaiChinh).then(() => {
 			form.setFieldsValue({ [ESettingKey.LUONG_CO_BAN_2]: settings?.LUONG_CO_BAN_2?.value });
 		});
-		getByKeyModel(ESettingKey.KHAU_TRU).then(() => {
+		getByKeyModel(ESettingKey.KHAU_TRU, ipTaiChinh).then(() => {
 			form.setFieldsValue({ [ESettingKey.KHAU_TRU]: settings?.KHAU_TRU?.value });
 		});
-		getByKeyModel(ESettingKey.NGAY_QUYET_TOAN).then(() => {
+		getByKeyModel(ESettingKey.NGAY_QUYET_TOAN, ipTaiChinh).then(() => {
 			form.setFieldsValue({ [ESettingKey.NGAY_QUYET_TOAN]: settings?.NGAY_QUYET_TOAN?.value });
 		});
-		getByKeyModel(ESettingKey.PHU_CAP_KHAC).then(() => {
+		getByKeyModel(ESettingKey.PHU_CAP_KHAC, ipTaiChinh).then(() => {
 			form.setFieldsValue({ [ESettingKey.PHU_CAP_KHAC]: settings?.PHU_CAP_KHAC?.value });
 		});
 	};
