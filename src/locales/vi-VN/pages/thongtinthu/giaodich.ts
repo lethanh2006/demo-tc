@@ -57,14 +57,19 @@ export default {
 	'thongtinthu.giaodich.hoantien.warning': 'Chú ý: Sau khi hoàn, số tiền sẽ được cộng vào số dư ví của sinh viên',
 	'thongtinthu.giaodich.hoantien.ghichu': 'Ghi chú',
 	'thongtinthu.giaodich.hoantien.nhapghichu': 'Nhập ghi chú',
+
 	'thongtinthu.giaodich.modaldoisoat.title': 'Tra cứu đối soát ngân hàng',
-	'thongtinthu.giaodich.modaldoisoat.taptin': 'Tập tin',
+	'thongtinthu.giaodich.modaldoisoat.taptin': 'Tập tin minh chứng đối soát (lấy từ ngân hàng thụ hưởng)',
 	'thongtinthu.giaodich.modaldoisoat.taitaptinmau': 'Tải tập tin mẫu',
 	'thongtinthu.giaodich.modaldoisoat.sudungtapdulieumau':
 		'Sử dụng tập dữ liệu mẫu để việc xử lý được thực hiện nhanh chóng và chính xác',
 	'thongtinthu.giaodich.modaldoisoat.luulichsu': 'Lưu lịch sử đối soát với các giao dịch thành công',
 	'thongtinthu.giaodich.modaldoisoat.luulichsutooltip':
 		'Dùng để tính tổng tiền thu được trong ngày khi xuất Hóa đơn điện tử',
+	'thongtinthu.giaodich.modaldoisoat.chedo': 'Đối soát theo',
+	'thongtinthu.giaodich.modaldoisoat.magiaodich': 'Mã giao dịch/tài khoản định danh (Mặc định)',
+	'thongtinthu.giaodich.modaldoisoat.cccd': 'CCCD/Số tiền giao dịch (thường dùng để đối soát giao dịch xét tuyển)',
+
 	'thongtinthu.giaodich.modaldoisoat.gdcothongtin': 'GD có thông tin trên hệ thống',
 	'thongtinthu.giaodich.modaldoisoat.gdthanhcong': 'GD thành công',
 	'thongtinthu.giaodich.modaldoisoat.gdchuathanhcong': 'GD chưa thành công',

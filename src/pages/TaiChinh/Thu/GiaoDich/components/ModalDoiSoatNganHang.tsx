@@ -5,13 +5,13 @@ import TableStaticData from '@/components/Table/TableStaticData';
 import type { IColumn } from '@/components/Table/typing';
 import UploadFile from '@/components/Upload/UploadFile';
 import { colorTransactionStatus, ETransactionStatus, transactionStatus } from '@/services/TaiChinh/constant';
-import { xemTruocDoiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
+import { doiSoatNganHang, xemTruocDoiSoatNganHang } from '@/services/TaiChinh/Thu/GiaoDich';
 import type { GiaoDich } from '@/services/TaiChinh/Thu/GiaoDich/typing';
 import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
 import { genExcelFile, inputFormat, resetFieldsForm } from '@/utils/utils';
 import { CheckOutlined, DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
-import { Button, Card, Checkbox, Col, Form, Row, Spin, Tag, Tooltip } from 'antd';
+import { Button, Card, Checkbox, Col, Form, Radio, Row, Spin, Tag, Tooltip } from 'antd';
 import fileDownload from 'js-file-download';
 import { useEffect, useState } from 'react';
 import { useIntl, useModel } from 'umi';
@@ -30,6 +30,7 @@ const ModalDoiSoatNganHang = (props: {
 	const [dataResult, setDataResult] = useState<Record<string, any>[]>([]);
 	const [valueForm, setValueForm] = useState<any>();
 	const intl = useIntl();
+	const initValueForm = { luuDoiSoat: true, checkCccd: 'default' };
 
 	const mapResult = Object.values(ETransactionStatus).reduce<Partial<Record<ETransactionStatus, number>>>(
 		(pre, cur) => {
@@ -46,7 +47,7 @@ const ModalDoiSoatNganHang = (props: {
 
 	useEffect(() => {
 		if (!visible) {
-			resetFieldsForm(form, { luuDoiSoat: true });
+			resetFieldsForm(form, initValueForm);
 			resetFieldsForm(formGachNo, { transactionDate: dayjs() });
 			setDataResult([]);
 		}
@@ -55,7 +56,8 @@ const ModalDoiSoatNganHang = (props: {
 	const onFinish = (values: any): void => {
 		setValueForm(values);
 		setLoading(true);
-		xemTruocDoiSoatNganHang(values, values?.luuDoiSoat)
+
+		xemTruocDoiSoatNganHang(values, values?.luuDoiSoat, values?.checkCccd === 'cccd')
 			.then((res) => {
 				setDataResult(res.data?.data ?? []);
 			})
@@ -176,7 +178,7 @@ const ModalDoiSoatNganHang = (props: {
 
 	const contentForm = () => (
 		<Spin spinning={loading}>
-			<Form form={form} layout='vertical' onFinish={onFinish}>
+			<Form form={form} layout='vertical' onFinish={onFinish} initialValues={initValueForm}>
 				<Row gutter={[12, 0]} style={{ marginBottom: 12 }}>
 					<Col span={24}>
 						<Form.Item
@@ -194,6 +196,17 @@ const ModalDoiSoatNganHang = (props: {
 						<Button icon={<DownloadOutlined />} type='link' onClick={() => onDownloadTemplate()}>
 							{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.taitaptinmau' })}
 						</Button>
+					</Col>
+
+					<Col span={24}>
+						<Form.Item name='checkCccd' label={intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.chedo' })}>
+							<Radio.Group>
+								<Radio value='default'>
+									{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.magiaodich' })}
+								</Radio>
+								<Radio value='cccd'>{intl.formatMessage({ id: 'thongtinthu.giaodich.modaldoisoat.cccd' })}</Radio>
+							</Radio.Group>
+						</Form.Item>
 					</Col>
 
 					<Col span={24}>
