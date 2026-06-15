@@ -1,7 +1,7 @@
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { IColumn } from '@/components/Table/typing';
-import FormThemMoi from '@/pages/QuanLyBieuThue/components/Form';
+import FormDanhMucBieuThue from '@/pages/DanhMuc/BieuThue/components/FormDanhMucBieuThue';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Popconfirm, Popover } from 'antd';
 import { useIntl, useModel } from 'umi';
@@ -9,18 +9,18 @@ import TableBacThue from './components/FormItemBacThue';
 
 const Bangluong = () => {
 	const intl = useIntl();
-	const { getModel, handleEdit, deleteModel } = useModel('quanlybacthue.quanlybacthue');
+	const { getModel, handleEdit, deleteModel } = useModel('danhmuc.quanlybacthue');
 
-	const columns: IColumn<QuanLyBieuThue.IRecord>[] = [
+	const columns: IColumn<DanhMucBieuThue.IRecord>[] = [
 		{
 			title: intl.formatMessage({ id: 'bieuthue.field.nam' }),
 			dataIndex: 'nam',
-			width: 60,
+			width: 100,
 			sortable: true,
 		},
 		{
 			title: intl.formatMessage({ id: 'bieuthue.field.giamtru' }),
-			width: 120,
+			width: 200,
 			children: [
 				{
 					title: intl.formatMessage({ id: 'bieuthue.field.giamtru.banthan' }),
@@ -60,7 +60,7 @@ const Bangluong = () => {
 			align: 'center',
 			width: 90,
 			fixed: 'right',
-			render: (record: QuanLyBieuThue.IRecord) => (
+			render: (record: DanhMucBieuThue.IRecord) => (
 				<>
 					<ButtonExtend
 						tooltip={intl.formatMessage({ id: 'global.button.chinhsua' })}
@@ -89,9 +89,9 @@ const Bangluong = () => {
 		<>
 			<TableBase
 				widthDrawer={1000}
-				Form={FormThemMoi}
+				Form={FormDanhMucBieuThue}
 				title={intl.formatMessage({ id: 'bieuthue.title' })}
-				modelName={'quanlybacthue.quanlybacthue'}
+				modelName={'danhmuc.quanlybacthue'}
 				columns={columns}
 			/>
 		</>

@@ -1,4 +1,3 @@
-// import type { LichThi } from '@/services/LichThi/typings';
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
 import { Button, Card, Form, InputNumber } from 'antd';
@@ -8,12 +7,12 @@ import { useIntl, useModel } from 'umi';
 const FormBacThue = (props: {
 	onCancel: any;
 	edit: boolean;
-	record?: QuanLyBieuThue.IFormBacThue;
-	onSubmit: (values: QuanLyBieuThue.IFormBacThue) => void;
+	record?: DanhMucBieuThue.IFormBacThue;
+	onSubmit: (values: DanhMucBieuThue.IFormBacThue) => void;
 }) => {
 	const intl = useIntl();
 	const [form] = Form.useForm();
-	const { formSubmiting } = useModel('quanlybacthue.quanlybacthue');
+	const { formSubmiting } = useModel('danhmuc.quanlybacthue');
 
 	useEffect(() => {
 		if (props.edit) {
@@ -21,7 +20,7 @@ const FormBacThue = (props: {
 		} else resetFieldsForm(form);
 	}, [props.record]);
 
-	const onFinish = async (values: QuanLyBieuThue.IFormBacThue) => {
+	const onFinish = async (values: DanhMucBieuThue.IFormBacThue) => {
 		props.onSubmit(values);
 		props.onCancel();
 	};

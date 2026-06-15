@@ -6,10 +6,10 @@ import { useEffect } from 'react';
 import { useIntl, useModel } from 'umi';
 import TableBacThue from './FormItemBacThue';
 
-const FormThemMoi = () => {
+const FormDanhMucBieuThue = () => {
 	const intl = useIntl();
 	const { edit, formSubmiting, setVisibleForm, record, visibleForm, postModel, putModel, getAllModel, isView } =
-		useModel('quanlybacthue.quanlybacthue');
+		useModel('danhmuc.quanlybacthue');
 	const [form] = Form.useForm();
 	const currentYear = dayjs().year();
 	useEffect(() => {
@@ -18,7 +18,8 @@ const FormThemMoi = () => {
 			form.setFieldsValue({
 				nam: currentYear,
 			});
-		} else if (record?._id) {
+		} else if (!visibleForm) resetFieldsForm(form);
+		else if (record?._id) {
 			form.setFieldsValue({
 				nam: record.nam,
 				dinhMucGiamTruCaNhan: record.dinhMucGiamTruCaNhan,
@@ -27,7 +28,7 @@ const FormThemMoi = () => {
 		}
 	}, [record?._id, visibleForm]);
 
-	const onFinish = async (values: any) => {
+	const onFinish = (values: any) => {
 		const payload = {
 			nam: Number(values.nam),
 			dinhMucGiamTruCaNhan: Number(values.dinhMucGiamTruCaNhan),
@@ -36,18 +37,14 @@ const FormThemMoi = () => {
 		};
 
 		if (edit) {
-			await putModel(record?._id ?? '', payload);
+			putModel(record?._id ?? '', payload);
 		} else {
-			await postModel(payload);
+			postModel(payload);
 		}
 
-		await getAllModel();
+		getAllModel();
 		setVisibleForm(false);
 	};
-
-	useEffect(() => {
-		if (!visibleForm) resetFieldsForm(form, { khauTru: false, laPhuCapChucVu: false, luongNS: false, luongHP: false });
-	}, [record?._id, visibleForm]);
 
 	return (
 		<>
@@ -122,4 +119,4 @@ const FormThemMoi = () => {
 		</>
 	);
 };
-export default FormThemMoi;
+export default FormDanhMucBieuThue;

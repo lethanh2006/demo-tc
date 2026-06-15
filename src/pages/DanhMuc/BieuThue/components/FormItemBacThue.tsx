@@ -8,22 +8,22 @@ import { useIntl, useModel } from 'umi';
 import FormBacThue from './FormBacThue';
 
 type Props = {
-	data?: QuanLyBieuThue.IFormBacThue[];
+	data?: DanhMucBieuThue.IFormBacThue[];
 	readOnly?: boolean;
 };
 
 const TableBacThue = ({ data, readOnly = false }: Props) => {
 	const intl = useIntl();
-	const { record, setRecord, isView } = useModel('quanlybacthue.quanlybacthue');
+	const { record, setRecord, isView } = useModel('danhmuc.quanlybacthue');
 	const [visibleForm, setVisibleForm] = useState(false);
-	const [recEdit, setRecEdit] = useState<QuanLyBieuThue.IFormBacThue>();
+	const [recEdit, setRecEdit] = useState<DanhMucBieuThue.IFormBacThue>();
 	const [edit, setEdit] = useState<boolean>(false);
 	const tableData = data ?? record?.bacThue ?? [];
-	const handleSubmit = (values: QuanLyBieuThue.IFormBacThue) => {
+	const handleSubmit = (values: DanhMucBieuThue.IFormBacThue) => {
 		if (edit) {
 			setRecord((prev: any) => ({
 				...prev,
-				bacThue: (prev?.bacThue || []).map((item: QuanLyBieuThue.IFormBacThue) =>
+				bacThue: (prev?.bacThue || []).map((item: DanhMucBieuThue.IFormBacThue) =>
 					item.threshold === recEdit?.threshold ? values : item,
 				),
 			}));
@@ -36,13 +36,13 @@ const TableBacThue = ({ data, readOnly = false }: Props) => {
 
 		onCancel();
 	};
-	const handleDelete = (rec: QuanLyBieuThue.IFormBacThue) => {
+	const handleDelete = (rec: DanhMucBieuThue.IFormBacThue) => {
 		setRecord((prev: any) => ({
 			...prev,
-			bacThue: (prev?.bacThue || []).filter((item: QuanLyBieuThue.IFormBacThue) => item.threshold !== rec.threshold),
+			bacThue: (prev?.bacThue || []).filter((item: DanhMucBieuThue.IFormBacThue) => item.threshold !== rec.threshold),
 		}));
 	};
-	const columns: IColumn<QuanLyBieuThue.IFormBacThue>[] = [
+	const columns: IColumn<DanhMucBieuThue.IFormBacThue>[] = [
 		{
 			title: intl.formatMessage({ id: 'bieuthue.field.tinhthuetrenthang' }),
 			dataIndex: 'threshold',
@@ -58,7 +58,7 @@ const TableBacThue = ({ data, readOnly = false }: Props) => {
 		{
 			title: intl.formatMessage({ id: 'bieuthue.field.thaotac' }),
 			align: 'center',
-			width: 60,
+			width: 90,
 			fixed: 'right',
 			hidden: readOnly || isView,
 			render: (val, rec) => (
@@ -118,7 +118,7 @@ const TableBacThue = ({ data, readOnly = false }: Props) => {
 				</Button>
 			</TableStaticData>
 
-			<Modal destroyOnClose footer={null} styles={{ body: { padding: 0 } }} open={visibleForm} onCancel={onCancel}>
+			<Modal footer={null} styles={{ body: { padding: 0 } }} open={visibleForm} onCancel={onCancel}>
 				<FormBacThue edit={edit} onCancel={onCancel} onSubmit={handleSubmit} record={recEdit} />
 			</Modal>
 		</div>

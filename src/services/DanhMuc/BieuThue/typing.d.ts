@@ -1,4 +1,4 @@
-declare module QuanLyBieuThue {
+declare module DanhMucBieuThue {
 	interface IRecord {
 		nam: number;
 		dinhMucGiamTruNguoiPhuThuoc: number;

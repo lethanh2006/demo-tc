@@ -347,14 +347,6 @@
 		],
 	},
 
-	//Quản Lý biểu thuế
-	{
-		name: 'QuanLyBieuThue',
-		path: 'bieu-thue',
-		component: 'QuanLyBieuThue',
-		icon: 'FileDoneOutlined',
-	},
-
 	// GROUP TITLE
 	{
 		name: 'OtherGroup',
@@ -430,6 +422,11 @@
 		icon: 'FileDoneOutlined',
 		// component: 'BangChamCong',
 		routes: [
+			{
+				path: 'bieu-thue',
+				name: 'BieuThue',
+				component: 'DanhMuc/BieuThue',
+			},
 			// {
 			// 	path: 'bang-luong-page',
 			// 	name: 'BangLuong',

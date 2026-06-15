@@ -78,11 +78,10 @@ export default {
 	'menu.DanhMuc.KhoanChi': 'Khoản chi',
 	'menu.DanhMuc.KhoanChi.KhoanChi': 'Khoản chi',
 	'menu.DanhMuc.KhoanChi.KeHoachHoatDong': 'Kế hoạch hoạt động',
+	'menu.DanhMuc.BieuThue': 'Biểu Thuế',
 
 	'menu.CauHinh': 'Cấu hình hệ thống',
 	'menu.CauHinh.BangLuong': 'Bảng lương',
 	'menu.CauHinh.ThanhToan': 'Thông tin thanh toán',
 	'menu.CauHinh.HinhThucThanhToan': 'Hình thức thanh toán',
-
-	'menu.QuanLyBieuThue': 'Quản lý biểu thuế',
 };
