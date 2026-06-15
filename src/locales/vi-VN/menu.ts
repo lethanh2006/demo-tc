@@ -83,4 +83,6 @@ export default {
 	'menu.CauHinh.BangLuong': 'Bảng lương',
 	'menu.CauHinh.ThanhToan': 'Thông tin thanh toán',
 	'menu.CauHinh.HinhThucThanhToan': 'Hình thức thanh toán',
+
+	'menu.QuanLyBieuThue': 'Quản lý biểu thuế',
 };

@@ -3,9 +3,10 @@ import { AppModules, EModuleKey } from '@/services/base/constant';
 const ipRoot = APP_CONFIG_IP_ROOT; // ip dev
 
 // Ip Chính => Mặc định dùng trong các useInitModel
-const ip3 = ipRoot + 'tai-chinh-api-v2'; // ip dev
+// const ip3 = ipRoot + 'tai-chinh-api-v2'; // ip dev
 // const ip3 = 'http://localhost:3000';
 // const ip3 = 'http://192.168.1.48:3002';
+const ip3 = 'http://172.16.11.78:3002';
 
 // Ip khác
 const ipTaiChinh = ipRoot + 'ph-tc';
@@ -33,14 +34,13 @@ const oneSignalClient = APP_CONFIG_ONE_SIGNAL_ID;
 
 export {
 	currentRole,
-	replaceRole,
 	ip3,
-	ipTaiChinh,
-	ipDaoTao,
 	ipCore,
+	ipDaoTao,
+	ipNhanSu,
 	ipNotif,
 	ipSlink,
-	ipNhanSu,
+	ipTaiChinh,
 	keycloakAuthEndpoint,
 	keycloakAuthority,
 	keycloakClientID,
@@ -48,6 +48,7 @@ export {
 	keycloakUserInfoEndpoint,
 	oneSignalClient,
 	oneSignalRole,
+	replaceRole,
 	resourceServerClientId,
 	sentryDSN,
 };

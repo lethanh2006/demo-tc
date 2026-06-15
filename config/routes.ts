@@ -347,6 +347,14 @@
 		],
 	},
 
+	//Quản Lý biểu thuế
+	{
+		name: 'QuanLyBieuThue',
+		path: 'bieu-thue',
+		component: 'QuanLyBieuThue',
+		icon: 'FileDoneOutlined',
+	},
+
 	// GROUP TITLE
 	{
 		name: 'OtherGroup',
