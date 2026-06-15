@@ -5,7 +5,7 @@ import FormThemMoi from '@/pages/QuanLyBieuThue/components/Form';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Popconfirm, Popover } from 'antd';
 import { useIntl, useModel } from 'umi';
-import TableBacThue from './components/TableBacThue';
+import TableBacThue from './components/FormItemBacThue';
 
 const Bangluong = () => {
 	const intl = useIntl();

@@ -4,7 +4,7 @@ import { Button, Card, Col, Form, InputNumber, Row } from 'antd';
 import dayjs from 'dayjs';
 import { useEffect } from 'react';
 import { useIntl, useModel } from 'umi';
-import TableBacThue from './TableBacThue';
+import TableBacThue from './FormItemBacThue';
 
 const FormThemMoi = () => {
 	const intl = useIntl();
@@ -28,7 +28,7 @@ const FormThemMoi = () => {
 	}, [record?._id, visibleForm]);
 
 	const onFinish = async (values: any) => {
-		const payload: QuanLyBieuThue.IFormThemMoi = {
+		const payload = {
 			nam: Number(values.nam),
 			dinhMucGiamTruCaNhan: Number(values.dinhMucGiamTruCaNhan),
 			dinhMucGiamTruNguoiPhuThuoc: Number(values.dinhMucGiamTruNguoiPhuThuoc),
