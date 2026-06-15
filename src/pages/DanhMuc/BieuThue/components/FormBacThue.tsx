@@ -17,7 +17,10 @@ const FormBacThue = (props: {
 	useEffect(() => {
 		if (props.edit) {
 			form.setFieldsValue(props.record);
-		} else resetFieldsForm(form);
+		} else {
+			console.log(111, form);
+			resetFieldsForm(form);
+		}
 	}, [props.record]);
 
 	const onFinish = async (values: DanhMucBieuThue.IFormBacThue) => {

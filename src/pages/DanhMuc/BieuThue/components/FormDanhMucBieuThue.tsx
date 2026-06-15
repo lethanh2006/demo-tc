@@ -28,11 +28,9 @@ const FormDanhMucBieuThue = () => {
 		}
 	}, [record?._id, visibleForm]);
 
-	const onFinish = (values: any) => {
+	const onFinish = (values: DanhMucBieuThue.IRecord) => {
 		const payload = {
-			nam: Number(values.nam),
-			dinhMucGiamTruCaNhan: Number(values.dinhMucGiamTruCaNhan),
-			dinhMucGiamTruNguoiPhuThuoc: Number(values.dinhMucGiamTruNguoiPhuThuoc),
+			...values,
 			bacThue: record?.bacThue || [],
 		};
 

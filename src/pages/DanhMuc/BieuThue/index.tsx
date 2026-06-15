@@ -7,7 +7,7 @@ import { Button, Popconfirm, Popover } from 'antd';
 import { useIntl, useModel } from 'umi';
 import TableBacThue from './components/FormItemBacThue';
 
-const Bangluong = () => {
+const DanhMucBieuThue = () => {
 	const intl = useIntl();
 	const { getModel, handleEdit, deleteModel } = useModel('danhmuc.quanlybacthue');
 
@@ -71,7 +71,7 @@ const Bangluong = () => {
 
 					<Popconfirm
 						onConfirm={() => deleteModel(record._id, getModel)}
-						title={intl.formatMessage({ id: 'bangluong.confirm.delete' })}
+						title={intl.formatMessage({ id: 'DanhMucBieuThue.confirm.delete' })}
 						placement='topRight'
 					>
 						<ButtonExtend
@@ -97,4 +97,4 @@ const Bangluong = () => {
 		</>
 	);
 };
-export default Bangluong;
+export default DanhMucBieuThue;
