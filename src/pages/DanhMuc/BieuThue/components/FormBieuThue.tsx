@@ -9,7 +9,7 @@ import TableBacThue from './TableBacThue';
 
 const FormDanhMucBieuThue = () => {
 	const intl = useIntl();
-	const { edit, formSubmiting, setVisibleForm, record, visibleForm, postModel, putModel, getAllModel, isView } =
+	const { edit, formSubmiting, setVisibleForm, record, visibleForm, postModel, putModel, isView } =
 		useModel('danhmuc.bieuthue');
 	const [form] = Form.useForm();
 	const currentYear = dayjs().year();
@@ -40,9 +40,6 @@ const FormDanhMucBieuThue = () => {
 		} else {
 			postModel(payload);
 		}
-
-		getAllModel();
-		setVisibleForm(false);
 	};
 
 	return (
