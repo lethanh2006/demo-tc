@@ -5,7 +5,7 @@ import { Button, Col, Divider, Form, Input, Row } from 'antd';
 import dayjs from 'dayjs';
 import { useEffect } from 'react';
 import { useIntl, useModel } from 'umi';
-import TableBacThue from './FormItemBacThue';
+import TableBacThue from './TableBacThue';
 
 const FormDanhMucBieuThue = () => {
 	const intl = useIntl();

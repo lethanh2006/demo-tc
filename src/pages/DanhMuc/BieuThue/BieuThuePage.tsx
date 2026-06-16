@@ -1,11 +1,11 @@
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { IColumn } from '@/components/Table/typing';
-import FormDanhMucBieuThue from '@/pages/DanhMuc/BieuThue/components/Form';
+import FormDanhMucBieuThue from '@/pages/DanhMuc/BieuThue/components/FormBieuThue';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Popconfirm, Popover } from 'antd';
 import { useIntl, useModel } from 'umi';
-import TableBacThue from './components/FormItemBacThue';
+import TableBacThue from './components/TableBacThue';
 
 const DanhMucBieuThue = () => {
 	const intl = useIntl();

@@ -46,6 +46,10 @@ const TableBacThue = ({ data, readOnly = false }: Props) => {
 		}));
 	};
 
+	const onCancel = () => {
+		setVisibleForm(false);
+	};
+
 	const columns: IColumn<DanhMucBieuThue.IFormBacThue>[] = [
 		{
 			title: intl.formatMessage({ id: 'bieuthue.field.tinhthuetrenthang' }),
@@ -93,10 +97,6 @@ const TableBacThue = ({ data, readOnly = false }: Props) => {
 			),
 		},
 	];
-
-	const onCancel = () => {
-		setVisibleForm(false);
-	};
 
 	return (
 		<div>
