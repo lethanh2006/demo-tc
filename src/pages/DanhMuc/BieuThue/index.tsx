@@ -70,7 +70,10 @@ const DanhMucBieuThue = () => {
 					/>
 
 					<Popconfirm
-						onConfirm={() => deleteModel(record._id, getModel)}
+						onConfirm={() => {
+							deleteModel(record._id, getModel);
+							console.log(record._id);
+						}}
 						title={intl.formatMessage({ id: 'bieuthue.confirm.delete' })}
 						placement='topRight'
 					>

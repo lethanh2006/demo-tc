@@ -24,7 +24,7 @@ const FormBacThue = (props: {
 
 	const onFinish = async (values: DanhMucBieuThue.IFormBacThue) => {
 		const payload = {
-			threshold: values.threshold,
+			threshold: Number(values.threshold),
 			taxRate: values.taxRate / 100,
 		};
 

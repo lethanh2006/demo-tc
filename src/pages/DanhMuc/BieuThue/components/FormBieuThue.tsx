@@ -9,7 +9,7 @@ import TableBacThue from './TableBacThue';
 
 const FormDanhMucBieuThue = () => {
 	const intl = useIntl();
-	const { edit, formSubmiting, setVisibleForm, record, visibleForm, postModel, putModel, isView } =
+	const { edit, formSubmiting, setVisibleForm, record, visibleForm, postModel, putModel, getAllModel, isView } =
 		useModel('danhmuc.bieuthue');
 	const [form] = Form.useForm();
 	const currentYear = dayjs().year();
@@ -22,7 +22,10 @@ const FormDanhMucBieuThue = () => {
 			});
 		} else if (!visibleForm) resetFieldsForm(form);
 		else if (record?._id) {
-			form.setFieldsValue(record);
+			form.setFieldsValue({
+				...record,
+				nam: record?.nam ? dayjs(String(record.nam), 'YYYY') : undefined,
+			});
 		}
 	}, [record?._id, visibleForm]);
 
