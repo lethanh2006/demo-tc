@@ -519,6 +519,13 @@
 					},
 				],
 			},
+			{
+				path: 'bieu-thue',
+				name: 'BieuThue',
+				access: 'accessFilter',
+				maChucNang: 'tai-chinh|bang-luong|nguon-chi',
+				component: 'DanhMuc/BieuThue',
+			},
 		],
 	},
 
