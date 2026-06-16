@@ -14,7 +14,7 @@ type Props = {
 
 const TableBacThue = ({ data, readOnly = false }: Props) => {
 	const intl = useIntl();
-	const { record, setRecord, isView } = useModel('danhmuc.quanlybacthue');
+	const { record, setRecord, isView } = useModel('danhmuc.quanlybieuthue');
 	const [visibleForm, setVisibleForm] = useState(false);
 	const [recEdit, setRecEdit] = useState<DanhMucBieuThue.IFormBacThue>();
 	const [edit, setEdit] = useState<boolean>(false);

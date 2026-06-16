@@ -1,7 +1,7 @@
 import TableBase from '@/components/Table';
 import ButtonExtend from '@/components/Table/ButtonExtend';
 import { IColumn } from '@/components/Table/typing';
-import FormDanhMucBieuThue from '@/pages/DanhMuc/BieuThue/components/FormDanhMucBieuThue';
+import FormDanhMucBieuThue from '@/pages/DanhMuc/BieuThue/components/Form';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { Button, Popconfirm, Popover } from 'antd';
 import { useIntl, useModel } from 'umi';
@@ -9,7 +9,7 @@ import TableBacThue from './components/FormItemBacThue';
 
 const DanhMucBieuThue = () => {
 	const intl = useIntl();
-	const { getModel, handleEdit, deleteModel } = useModel('danhmuc.quanlybacthue');
+	const { getModel, handleEdit, deleteModel } = useModel('danhmuc.quanlybieuthue');
 
 	const columns: IColumn<DanhMucBieuThue.IRecord>[] = [
 		{
@@ -91,7 +91,7 @@ const DanhMucBieuThue = () => {
 				widthDrawer={1000}
 				Form={FormDanhMucBieuThue}
 				title={intl.formatMessage({ id: 'bieuthue.title' })}
-				modelName={'danhmuc.quanlybacthue'}
+				modelName={'danhmuc.quanlybieuthue'}
 				columns={columns}
 			/>
 		</>

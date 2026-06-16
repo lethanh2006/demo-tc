@@ -9,7 +9,7 @@ import TableBacThue from './FormItemBacThue';
 const FormDanhMucBieuThue = () => {
 	const intl = useIntl();
 	const { edit, formSubmiting, setVisibleForm, record, visibleForm, postModel, putModel, getAllModel, isView } =
-		useModel('danhmuc.quanlybacthue');
+		useModel('danhmuc.quanlybieuthue');
 	const [form] = Form.useForm();
 	const currentYear = dayjs().year();
 	useEffect(() => {
