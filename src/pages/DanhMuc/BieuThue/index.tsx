@@ -9,7 +9,7 @@ import TableBacThue from './components/FormItemBacThue';
 
 const DanhMucBieuThue = () => {
 	const intl = useIntl();
-	const { getModel, handleEdit, deleteModel } = useModel('danhmuc.quanlybieuthue');
+	const { edit, getModel, handleEdit, deleteModel } = useModel('danhmuc.bieuthue');
 
 	const columns: IColumn<DanhMucBieuThue.IRecord>[] = [
 		{
@@ -91,7 +91,12 @@ const DanhMucBieuThue = () => {
 				widthDrawer={1000}
 				Form={FormDanhMucBieuThue}
 				title={intl.formatMessage({ id: 'bieuthue.title' })}
-				modelName={'danhmuc.quanlybieuthue'}
+				modelName={'danhmuc.bieuthue'}
+				modalTitle={
+					edit
+						? intl.formatMessage({ id: 'bieuthue.chinhsuabieuthue' })
+						: intl.formatMessage({ id: 'bieuthue.themmoibieuthue' })
+				}
 				columns={columns}
 			/>
 		</>

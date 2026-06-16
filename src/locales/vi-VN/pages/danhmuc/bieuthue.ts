@@ -1,5 +1,5 @@
 export default {
-	'bieuthue.title': 'Quản lý biểu thuế',
+	'bieuthue.title': 'Biểu thuế',
 	'bieuthue.field.nam': 'Năm',
 	'bieuthue.field.bacthue': 'Bậc thuế',
 	'bieuthue.field.giamtru': 'Khoản giảm trừ',
@@ -10,11 +10,14 @@ export default {
 	'bieuthue.field.mucthuetoida': 'Mức thuế tối đa',
 	'bieuthue.title.detail': 'Chi tiết bậc thuế',
 
-	'bieuthue.themmoibacthue': 'Thêm mới bậc thuế',
 	'bieuthue.field.tinhthuetrenthang': 'Thu nhập tính thuế/tháng',
 	'bieuthue.field.thuesuat': 'Thuế suất',
 
-	'bieuthue.themmoi': 'Thêm mới bậc thuế',
+	'bieuthue.themmoi': 'Thêm mới',
+	'bieuthue.themmoibieuthue': 'Thêm mới biểu thuế',
+	'bieuthue.chinhsuabieuthue': 'Chỉnh sửa biểu thuế',
+	'bieuthue.themmoibacthue': 'Thêm mới bậc thuế',
+	'bieuthue.chinhsuabacthue': 'Chỉnh sửa bậc thuế',
 	'bieuthue.luulai': 'Lưu Lại',
 	'bieuthue.huy': 'Huỷ',
 	'bieuthue.chinhsua': 'Chỉnh sửa',

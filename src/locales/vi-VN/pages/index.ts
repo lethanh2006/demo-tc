@@ -1,6 +1,6 @@
 import baocaothongke from './baocaothongke';
 import danhmuc from './danhmuc';
-import quanlybieuthue from './danhmuc/quanlybieuthue';
+import bieuthue from './danhmuc/bieuthue';
 import login from './login';
 import quy from './quy';
 import quytrinhdong from './quytrinhdong';
@@ -19,5 +19,5 @@ export default {
 	...baocaothongke,
 	...quy,
 	...thongbao,
-	...quanlybieuthue,
+	...bieuthue,
 };

@@ -422,11 +422,6 @@
 		icon: 'FileDoneOutlined',
 		// component: 'BangChamCong',
 		routes: [
-			{
-				path: 'bieu-thue',
-				name: 'BieuThue',
-				component: 'DanhMuc/BieuThue',
-			},
 			// {
 			// 	path: 'bang-luong-page',
 			// 	name: 'BangLuong',
@@ -523,6 +518,11 @@
 						maChucNang: 'tai-chinh|khoan-chi|khhd',
 					},
 				],
+			},
+			{
+				path: 'bieu-thue',
+				name: 'BieuThue',
+				component: 'DanhMuc/BieuThue',
 			},
 		],
 	},

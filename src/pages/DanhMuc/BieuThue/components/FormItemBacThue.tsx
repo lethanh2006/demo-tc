@@ -14,11 +14,13 @@ type Props = {
 
 const TableBacThue = ({ data, readOnly = false }: Props) => {
 	const intl = useIntl();
-	const { record, setRecord, isView } = useModel('danhmuc.quanlybieuthue');
+	const { record, setRecord, isView } = useModel('danhmuc.bieuthue');
 	const [visibleForm, setVisibleForm] = useState(false);
 	const [recEdit, setRecEdit] = useState<DanhMucBieuThue.IFormBacThue>();
 	const [edit, setEdit] = useState<boolean>(false);
+
 	const tableData = data ?? record?.bacThue ?? [];
+
 	const handleSubmit = (values: DanhMucBieuThue.IFormBacThue) => {
 		if (edit) {
 			setRecord((prev: any) => ({
@@ -36,12 +38,14 @@ const TableBacThue = ({ data, readOnly = false }: Props) => {
 
 		onCancel();
 	};
+
 	const handleDelete = (rec: DanhMucBieuThue.IFormBacThue) => {
 		setRecord((prev: any) => ({
 			...prev,
 			bacThue: (prev?.bacThue || []).filter((item: DanhMucBieuThue.IFormBacThue) => item.threshold !== rec.threshold),
 		}));
 	};
+
 	const columns: IColumn<DanhMucBieuThue.IFormBacThue>[] = [
 		{
 			title: intl.formatMessage({ id: 'bieuthue.field.tinhthuetrenthang' }),
@@ -98,7 +102,7 @@ const TableBacThue = ({ data, readOnly = false }: Props) => {
 		<div>
 			<TableStaticData
 				size='small'
-				otherProps={{ pagination: false, scroll: { y: 150 } }}
+				otherProps={{ pagination: false, scroll: { y: 200 } }}
 				addStt
 				columns={columns}
 				data={tableData}
@@ -118,7 +122,17 @@ const TableBacThue = ({ data, readOnly = false }: Props) => {
 				</Button>
 			</TableStaticData>
 
-			<Modal destroyOnClose footer={null} styles={{ body: { padding: 0 } }} open={visibleForm} onCancel={onCancel}>
+			<Modal
+				destroyOnClose
+				title={
+					edit
+						? intl.formatMessage({ id: 'bieuthue.chinhsuabacthue' })
+						: intl.formatMessage({ id: 'bieuthue.themmoibacthue' })
+				}
+				footer={null}
+				open={visibleForm}
+				onCancel={onCancel}
+			>
 				<FormBacThue edit={edit} onCancel={onCancel} onSubmit={handleSubmit} record={recEdit} />
 			</Modal>
 		</div>
