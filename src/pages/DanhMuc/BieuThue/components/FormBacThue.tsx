@@ -18,7 +18,6 @@ const FormBacThue = (props: {
 		if (props.edit) {
 			form.setFieldsValue(props.record);
 		} else {
-			console.log(111, form);
 			resetFieldsForm(form);
 		}
 	}, [props.record]);

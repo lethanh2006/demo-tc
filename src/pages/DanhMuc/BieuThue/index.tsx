@@ -71,7 +71,7 @@ const DanhMucBieuThue = () => {
 
 					<Popconfirm
 						onConfirm={() => deleteModel(record._id, getModel)}
-						title={intl.formatMessage({ id: 'DanhMucBieuThue.confirm.delete' })}
+						title={intl.formatMessage({ id: 'bieuthue.confirm.delete' })}
 						placement='topRight'
 					>
 						<ButtonExtend

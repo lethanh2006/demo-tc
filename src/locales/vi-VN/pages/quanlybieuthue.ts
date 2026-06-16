@@ -3,8 +3,8 @@ export default {
 	'bieuthue.field.nam': 'Năm',
 	'bieuthue.field.bacthue': 'Bậc thuế',
 	'bieuthue.field.giamtru': 'Khoản giảm trừ',
-	'bieuthue.field.giamtru.banthan': 'Bản thân',
-	'bieuthue.field.giamtru.phuthuoc': 'Phụ thuộc',
+	'bieuthue.field.giamtru.banthan': 'Khoản giảm trừ Bản thân',
+	'bieuthue.field.giamtru.phuthuoc': 'Khoản giảm trừ Phụ thuộc',
 	'bieuthue.field.giamtru.khac': 'Khác',
 	'bieuthue.field.thaotac': 'Thao tác',
 	'bieuthue.field.mucthuetoida': 'Mức thuế tối đa',
@@ -14,7 +14,7 @@ export default {
 	'bieuthue.field.tinhthuetrenthang': 'Thu nhập tính thuế/tháng',
 	'bieuthue.field.thuesuat': 'Thuế suất',
 
-	'bieuthue.themmoi': 'Thêm mới biểu thuế',
+	'bieuthue.themmoi': 'Thêm mới bậc thuế',
 	'bieuthue.luulai': 'Lưu Lại',
 	'bieuthue.huy': 'Huỷ',
 	'bieuthue.chinhsua': 'Chỉnh sửa',
@@ -25,4 +25,6 @@ export default {
 	'bieuthue.placeholder.bacthue': 'Nhập bậc thuế',
 	'bieuthue.placeholder.tinhthuetrenthang': 'Nhập thu nhập tính thuế/tháng',
 	'bieuthue.placeholder.thuesuat': 'Nhập thuế suất',
+
+	'bieuthue.confirm.delete': 'Bạn có chắc chắn muốn xóa biểu thuế này?',
 };

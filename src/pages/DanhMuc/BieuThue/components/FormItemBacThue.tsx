@@ -118,7 +118,7 @@ const TableBacThue = ({ data, readOnly = false }: Props) => {
 				</Button>
 			</TableStaticData>
 
-			<Modal footer={null} styles={{ body: { padding: 0 } }} open={visibleForm} onCancel={onCancel}>
+			<Modal destroyOnClose footer={null} styles={{ body: { padding: 0 } }} open={visibleForm} onCancel={onCancel}>
 				<FormBacThue edit={edit} onCancel={onCancel} onSubmit={handleSubmit} record={recEdit} />
 			</Modal>
 		</div>

@@ -33,13 +33,14 @@ const oneSignalClient = APP_CONFIG_ONE_SIGNAL_ID;
 
 export {
 	currentRole,
+	replaceRole,
 	ip3,
-	ipCore,
+	ipTaiChinh,
 	ipDaoTao,
-	ipNhanSu,
+	ipCore,
 	ipNotif,
 	ipSlink,
-	ipTaiChinh,
+	ipNhanSu,
 	keycloakAuthEndpoint,
 	keycloakAuthority,
 	keycloakClientID,
@@ -47,7 +48,6 @@ export {
 	keycloakUserInfoEndpoint,
 	oneSignalClient,
 	oneSignalRole,
-	replaceRole,
 	resourceServerClientId,
 	sentryDSN,
 };

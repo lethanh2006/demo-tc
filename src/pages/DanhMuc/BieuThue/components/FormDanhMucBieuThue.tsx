@@ -1,6 +1,6 @@
 import rules from '@/utils/rules';
 import { resetFieldsForm } from '@/utils/utils';
-import { Button, Card, Col, Form, InputNumber, Row } from 'antd';
+import { Button, Card, Col, Divider, Form, InputNumber, Row } from 'antd';
 import dayjs from 'dayjs';
 import { useEffect } from 'react';
 import { useIntl, useModel } from 'umi';
@@ -20,11 +20,7 @@ const FormDanhMucBieuThue = () => {
 			});
 		} else if (!visibleForm) resetFieldsForm(form);
 		else if (record?._id) {
-			form.setFieldsValue({
-				nam: record.nam,
-				dinhMucGiamTruCaNhan: record.dinhMucGiamTruCaNhan,
-				dinhMucGiamTruNguoiPhuThuoc: record.dinhMucGiamTruNguoiPhuThuoc,
-			});
+			form.setFieldsValue(record);
 		}
 	}, [record?._id, visibleForm]);
 
@@ -95,6 +91,8 @@ const FormDanhMucBieuThue = () => {
 							</Form.Item>
 						</Col>
 						<Col span={24}>
+							<Divider orientation='left'>{intl.formatMessage({ id: 'bieuthue.field.bacthue' })}</Divider>
+
 							<TableBacThue />
 						</Col>
 					</Row>

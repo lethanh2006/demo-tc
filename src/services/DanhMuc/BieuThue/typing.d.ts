@@ -10,6 +10,5 @@ declare module DanhMucBieuThue {
 	interface IFormBacThue {
 		threshold: number;
 		taxRate: number;
-		maxTax?: number;
 	}
 }
