@@ -176,6 +176,7 @@ export default {
 	'global.table.customfilter.label.nhomdieukien': 'Nhóm điều kiện:',
 	'global.table.customfilter.placeholder.chondieukien': 'Chọn điều kiện',
 	'global.table.customfilter.placeholder.chongiatri': 'Chọn giá trị',
+	'global.table.customfilter.tim': 'Tìm',
 	'global.table.import.match.cot': 'Cột {colName}: {title}',
 	'global.table.import.preview.invalidRows':
 		'Có ô chứa dữ liệu không hợp lệ tại các dòng {rows} (đã được đánh dấu trong bảng), vui lòng kiểm tra lại!',
@@ -210,8 +211,8 @@ export default {
 
 	'global.tablestatic.button.themmoi': 'Thêm mới',
 	'global.tablestatic.button.themmoi.tooltip': 'Thêm mới dữ liệu',
-	'global.tablestatic.button.xoa': 'Tải lại',
-	'global.tablestatic.button.xoa.tooltip': 'Tải lại dữ liệu',
+	'global.tablestatic.button.tailai': 'Tải lại',
+	'global.tablestatic.button.tailai.tooltip': 'Tải lại dữ liệu',
 	'global.tablestatic.button.tongso': 'Tổng số',
 	'global.tablestatic.button.tongso.tooltip': 'Tổng số dữ liệu',
 
@@ -234,10 +235,15 @@ export default {
 	'global.uploadfile.button.chontep': 'Chọn tệp',
 	'global.uploadfile.tepdinhkem': 'Tệp đính kèm',
 
+	'app.copyright.produced': 'CopyRight',
+	'app.locale.image': 'vi-VN.svg',
+
 	// PDFViewer
 	'global.pdfviewer.dangtai': 'Đang tải...',
 	'global.pdfviewer.dangtaitailieu': 'Đang tải tài liệu. Vui lòng chờ trong giây lát...',
 	'global.pdfviewer.truoc': 'Trước',
 	'global.pdfviewer.sau': 'Sau',
 	'global.pdfviewer.trang': 'Trang {pageNumber} trên tổng số {numPages}',
+
+	'global.noticeion.all': 'Đã đọc tất cả thông báo',
 };

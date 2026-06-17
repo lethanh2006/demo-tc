@@ -16,4 +16,7 @@ export default {
 	'global.button.xoa': 'Xóa',
 	'global.button.xemchitiet': 'Xem chi tiết',
 	'global.button.capnhat': 'Cập nhật',
+	'global.button.chitiet': 'Chi tiết',
+	'global.button.teptin': 'Xem tệp tin',
+	'global.button.xacNhan': 'Xác nhận',
 };
