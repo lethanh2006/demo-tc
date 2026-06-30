@@ -17,4 +17,6 @@ export default {
 	'global.button.teptin': 'View File',
 	'global.button.xacNhan': 'Confirm',
 	'global.button.xoa': 'Delete',
+	'global.button.xemchitiet': 'View Details',
+	'global.button.capnhat': 'Update',
 };

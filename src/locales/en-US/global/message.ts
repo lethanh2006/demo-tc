@@ -6,4 +6,9 @@ export default {
 	'global.message.validated': 'Data Validated',
 	'global.message.imported': 'Data Imported',
 	'global.message.formsubmiting': 'Submitting Data',
+
+	'message.confirm.activate': 'Are you sure you want to activate?',
+	'message.confirm.deactivate': 'Are you sure you want to deactivate?',
+	'message.activateSuccess': 'Activated successfully',
+	'message.deactivateSuccess': 'Deactivated successfully',
 };
