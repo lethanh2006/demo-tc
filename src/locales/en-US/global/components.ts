@@ -233,6 +233,9 @@ export default {
 	'global.uploadfile.button.chontep': 'Select File',
 	'global.uploadfile.tepdinhkem': 'Attachment',
 
+	'app.copyright.produced': 'CopyRight',
+	'app.locale.image': 'en-US.svg',
+
 	// PDFViewer
 	'global.pdfviewer.dangtai': 'Loading...',
 	'global.pdfviewer.dangtaitailieu': 'Loading document. Please wait...',

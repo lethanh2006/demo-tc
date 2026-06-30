@@ -1,0 +1,16 @@
+export default {
+  'baocaothongke.baocaothu.title': 'Revenue Statistics',
+  'baocaothongke.baocaothu.xuatThongKe': 'Export Statistics',
+  'baocaothongke.baocaothu.tongPhaiThu': 'Total Receivables',
+  'baocaothongke.baocaothu.tongDaThu': 'Total Collected',
+  'baocaothongke.baocaothu.fileName': 'Revenue Statistics',
+  'baocaothongke.baocaothu.theoDichVu': 'Statistics of collected amount by service',
+  'baocaothongke.baocaothu.khongCoDuLieu': 'No statistical data available',
+  'baocaothongke.baocaothu.theoThoiGian': 'Statistics by Time',
+  'baocaothongke.baocaothu.theoTrangThai': 'Statistics by Status',
+  'baocaothongke.baocaothu.soTien': 'Amount',
+  'baocaothongke.title': 'Statistical Reports',
+  'baocaothongke.tab.thu': 'Revenue',
+  'baocaothongke.tab.chi': 'Expenditure',
+  'baocaothongke.tab.quy': 'Fund',
+};
