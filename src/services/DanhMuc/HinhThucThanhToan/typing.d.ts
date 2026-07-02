@@ -19,5 +19,7 @@ declare module HinhThucThanhToan {
 
 		//		linkQR: string;
 		huongDanThanhToan: string;
+
+		code: string;
 	}
 }
