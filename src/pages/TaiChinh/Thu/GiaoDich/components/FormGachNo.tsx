@@ -1,7 +1,8 @@
 import MyDatePicker from '@/components/MyDatePicker';
+import SelectHinhThucThanhToan from '@/pages/DanhMuc/HinhThucThanhToan/components/Select';
 import dayjs from '@/utils/dayjs';
 import rules from '@/utils/rules';
-import { Col, Form, Input, Row, Select } from 'antd';
+import { Col, Form, Input, Row } from 'antd';
 import { useIntl } from 'umi';
 
 const FormGachNoThuCong = () => {
@@ -15,13 +16,7 @@ const FormGachNoThuCong = () => {
 						name='bankName'
 						rules={[...rules.required]}
 					>
-						<Select
-							placeholder={intl.formatMessage({ id: 'thongtinthu.giaodich.modalgachno.chonnganhang' })}
-							options={[
-								{ label: 'bidv', value: 'bidv' },
-								{ label: 'agribank', value: 'agribank' },
-							]}
-						/>
+						<SelectHinhThucThanhToan selectCode />
 					</Form.Item>
 				</Col>
 				<Col span={24} md={12}>
@@ -48,9 +43,7 @@ const FormGachNoThuCong = () => {
 				</Col>
 			</Row>
 
-			<i style={{ color: 'red' }}>
-				{intl.formatMessage({ id: 'thongtinthu.giaodich.modalgachno.notekiemtraky' })}
-			</i>
+			<i style={{ color: 'red' }}>{intl.formatMessage({ id: 'thongtinthu.giaodich.modalgachno.notekiemtraky' })}</i>
 		</>
 	);
 };

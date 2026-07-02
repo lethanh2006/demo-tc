@@ -13,11 +13,12 @@ const SelectHinhThucThanhToan = (props: {
 	disabled?: boolean;
 	placeholder?: string;
 	selectMa?: boolean;
+	selectCode?: boolean;
 	style?: React.CSSProperties;
 }) => {
-	const { value, onChange, multiple, allowClear, placeholder, disabled, selectMa, style } = props;
+	const { value, onChange, multiple, allowClear, placeholder, disabled, selectMa, selectCode, style } = props;
 	const { danhSach, getAllModel, loading } = useModel('danhmuc.hinhthucthanhtoan');
-    const intl = useIntl();
+	const intl = useIntl();
 
 	useEffect(() => {
 		if (!danhSach.length) getAllModel();
@@ -33,7 +34,7 @@ const SelectHinhThucThanhToan = (props: {
 			onChange={onChange}
 			options={danhSach.map((item) => ({
 				key: item._id,
-				value: selectMa ? item.maNganHang : item._id,
+				value: selectCode ? item.code : selectMa ? item.maNganHang : item._id,
 				label: [item.maNganHang, item.tenNganHang].join(' - '),
 			}))}
 			showSearch
